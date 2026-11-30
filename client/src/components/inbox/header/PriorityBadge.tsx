@@ -74,6 +74,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({
         priorityTooltip.togglePriorityTooltip(email.id);
       }}
     >
+      {/* Text gets its own <span>s: page translation detaches bare text nodes React inserts beside. */}
       {isCalculating ? (
         <>
           <span
@@ -87,7 +88,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({
               animation: 'spin 1s linear infinite',
             }}
           />
-          🔄 {t('email.calculating')}
+          <span>{`🔄 ${t('email.calculating')}`}</span>
         </>
       ) : isUnresolved ? (
         <span title={t('email.priorityUnavailableHint')}>{t('email.priorityUnavailable')}</span>
@@ -98,7 +99,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({
               ✅
             </span>
           )}
-          {`${priority.label} (${priorityScore.toFixed(0)})`}
+          <span>{`${priority.label} (${priorityScore.toFixed(0)})`}</span>
         </>
       )}
 

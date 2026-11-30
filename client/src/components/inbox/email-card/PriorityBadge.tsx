@@ -42,6 +42,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({
         whiteSpace: 'nowrap',
       }}
     >
+      {/* Text gets its own <span>s: page translation detaches bare text nodes React inserts beside. */}
       {isProcessingPriority ? (
         <>
           <span
@@ -55,7 +56,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({
               animation: 'spin 1s linear infinite',
             }}
           />
-          {t('email.calculating')}
+          <span>{t('email.calculating')}</span>
         </>
       ) : (
         <>
@@ -64,7 +65,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({
               ✅
             </span>
           )}
-          {`${priorityLabel} (${priorityScore.toFixed(0)})`}
+          <span>{`${priorityLabel} (${priorityScore.toFixed(0)})`}</span>
         </>
       )}
     </span>

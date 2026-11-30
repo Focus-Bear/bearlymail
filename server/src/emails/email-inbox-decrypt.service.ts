@@ -25,26 +25,30 @@ import { unsubscribeMethodFromStored } from "./unsubscribe/list-unsubscribe.pars
 /** Display name used for the null-category (uncategorized) bucket. */
 const OTHER_CATEGORY_NAME = "Other";
 
+/** The phishing verdict and the sender checks shown beside it. */
+function phishingFieldsOf(
+  row: RawEmailRow,
+): Pick<
+  RawEmailRow,
+  | "phishingConfidence"
+  | "phishingReason"
+  | "phishingCheckedAt"
+  | "senderAuthResults"
+> {
+  return {
+    phishingConfidence: row.phishingConfidence,
+    phishingReason: row.phishingReason,
+    phishingCheckedAt: row.phishingCheckedAt,
+    senderAuthResults: row.senderAuthResults,
+  };
+}
+
 /**
  * Decryption and label-conversion helpers extracted from EmailInboxService.
  * Handles raw-row decryption, label normalization, and category-ID propagation.
  *
  * Extracted to keep EmailInboxService under the 800-line limit.
  */
-/** The phishing verdict and the sender checks shown beside it. */
-function phishingFieldsOf(
-  row: RawEmailRow,
-): Pick<
-  RawEmailRow,
-  "phishingConfidence" | "phishingReason" | "senderAuthResults"
-> {
-  return {
-    phishingConfidence: row.phishingConfidence,
-    phishingReason: row.phishingReason,
-    senderAuthResults: row.senderAuthResults,
-  };
-}
-
 @Injectable()
 export class EmailInboxDecryptService {
   private readonly logger = new Logger(EmailInboxDecryptService.name);

@@ -297,7 +297,9 @@ export class SummarizationService {
 
   private resolvePhishingSignalFromLLM(
     llmPhishing:
-      import("./phishing-detection.service").PhishingLLMResult | null,
+      | import("./phishing-detection.service").PhishingLLMResult
+      | null
+      | undefined,
   ): PhishingSignal | null {
     if (!llmPhishing || !llmPhishing.is_phishing) return null;
     return { confidence: llmPhishing.confidence, reason: llmPhishing.reason };
@@ -467,15 +469,20 @@ export class SummarizationService {
       });
 
       const phishingSignal = this.resolvePhishingSignalFromLLM(result.phishing);
+      // undefined: the phishing check failed, which is no verdict, not "safe".
+      const phishingVerdictMissing = result.phishing === undefined;
 
-      this.phishingCache.set(cacheKey, {
-        signal: phishingSignal,
-        expiresAt: Date.now() + MILLISECONDS.HOUR,
-      });
+      if (!phishingVerdictMissing) {
+        this.phishingCache.set(cacheKey, {
+          signal: phishingSignal,
+          expiresAt: Date.now() + MILLISECONDS.HOUR,
+        });
+      }
 
       return {
         summary: result.summary,
         phishingSignal,
+        phishingVerdictMissing,
         sentimentScore: result.sentiment?.score ?? null,
         sentimentExplanation: result.sentiment?.explanation ?? null,
         actionItems: result.actionItems ?? null,
@@ -595,8 +602,10 @@ export class SummarizationService {
       return {
         summary,
         // No model verdict without the model, but the deterministic one never
-        // needed it (see phishing-red-flags.ts).
+        // needed it (see phishing-red-flags.ts). Without either, there is no
+        // verdict at all, so a stored one must be kept.
         phishingSignal: deterministicVerdict,
+        phishingVerdictMissing: deterministicVerdict === null,
         sentimentScore: null,
         sentimentExplanation: null,
         actionItems: null,
@@ -712,7 +721,8 @@ export class SummarizationService {
    *
    * `phishingSignal` is the verdict the same analysis produced; it replaces
    * the stored one, so re-running the summary is how an email processed by
-   * older detection rules gets re-checked. Omit it to leave the stored verdict.
+   * older detection rules gets re-checked. Omit it to leave the stored verdict
+   * (also what to do when the analysis gave no verdict at all).
    */
   async persistSummaryForThread(
     userId: string,

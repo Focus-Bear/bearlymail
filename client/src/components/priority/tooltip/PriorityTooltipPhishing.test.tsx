@@ -18,7 +18,7 @@ describe('PriorityTooltipPhishing', () => {
           phishingConfidence: 'high',
           phishingReason: SENDGRID_REASON,
           senderAuthResults: { spf: 'pass', dkim: 'pass', dmarc: 'pass' },
-          summarySource: 'llm',
+          phishingCheckedAt: '2026-11-30T05:00:00.000Z',
         }}
       />
     );
@@ -35,7 +35,9 @@ describe('PriorityTooltipPhishing', () => {
   });
 
   it('says the email was checked and found clean', () => {
-    render(<PriorityTooltipPhishing email={{ phishingConfidence: null, summarySource: 'llm' }} />);
+    render(
+      <PriorityTooltipPhishing email={{ phishingConfidence: null, phishingCheckedAt: '2026-11-30T05:00:00.000Z' }} />
+    );
 
     const section = screen.getByTestId('priority-tooltip-phishing');
     expect(section).toHaveAttribute('data-verdict', 'safe');
@@ -45,7 +47,7 @@ describe('PriorityTooltipPhishing', () => {
   });
 
   it('says when the check has not run yet instead of calling the email safe', () => {
-    render(<PriorityTooltipPhishing email={{ phishingConfidence: null, summarySource: 'deterministic' }} />);
+    render(<PriorityTooltipPhishing email={{ phishingConfidence: null, phishingCheckedAt: null }} />);
 
     const section = screen.getByTestId('priority-tooltip-phishing');
     expect(section).toHaveAttribute('data-verdict', 'notChecked');

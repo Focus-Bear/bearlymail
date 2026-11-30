@@ -167,6 +167,7 @@ describe("LLMSummaryProcessorService.ensureThreadSummaryFresh", () => {
       expect.objectContaining({
         phishingConfidence: "high",
         phishingReason: verdict.reason,
+        phishingCheckedAt: expect.any(Date),
       }),
     );
     expect(email.phishingConfidence).toBe("high");
@@ -214,6 +215,49 @@ describe("LLMSummaryProcessorService.ensureThreadSummaryFresh", () => {
         phishingReason: null,
       }),
     );
+  });
+
+  it("keeps the stored verdict when the analysis gave none at all", async () => {
+    const emailRepository = { update: jest.fn() };
+    const service = makeService({
+      emailRepository,
+      emailThreadRepository: {
+        findOne: jest
+          .fn()
+          .mockResolvedValue({ id: "t1", lastSummarizedAt: null }),
+        update: jest.fn(),
+      },
+      summarizationService: {
+        summarizeEmailWithAutoRule: jest.fn().mockResolvedValue({
+          summary: "Your sending is paused.",
+          sentimentScore: null,
+          phishingSignal: null,
+          phishingVerdictMissing: true,
+        }),
+      },
+      emailsService: {
+        getThreadEmails: jest
+          .fn()
+          .mockResolvedValue([
+            { id: "e1", receivedAt: new Date("2026-11-24") },
+          ]),
+      },
+    });
+    const email = {
+      id: "e1",
+      emailThreadId: "t1",
+      threadId: "pt1",
+      receivedAt: new Date("2026-11-24"),
+      summary: null,
+      phishingConfidence: "high",
+    } as unknown as Email;
+
+    await service.ensureThreadSummaryFresh(email, "user-1", "worker-1");
+
+    const [, payload] = emailRepository.update.mock.calls[0];
+    expect(payload).not.toHaveProperty("phishingConfidence");
+    expect(payload).not.toHaveProperty("phishingCheckedAt");
+    expect(email.phishingConfidence).toBe("high");
   });
 
   it("is a no-op when the stored summary already covers the new email", async () => {
@@ -412,5 +456,66 @@ describe("LLMSummaryProcessorService.tryIncrementalAnalysis ordering", () => {
     expect(protoCategoriesService.findActiveByUser).toHaveBeenCalledWith(
       "user-1",
     );
+  });
+});
+
+describe("LLMSummaryProcessorService background summary save", () => {
+  const save = async (result: Record<string, unknown>) => {
+    const emailRepository = { update: jest.fn() };
+    const service = makeService({
+      emailRepository,
+      emailsService: {
+        getThreadEmails: jest.fn().mockResolvedValue([{ id: "e1" }]),
+      },
+    });
+    const email = { id: "e1", threadId: "pt1", from: "" } as unknown as Email;
+    await (
+      service as unknown as {
+        persistSingleSummaryResult: (
+          batchId: string,
+          result: unknown,
+          jobEntry: unknown,
+        ) => Promise<boolean>;
+      }
+    ).persistSingleSummaryResult(
+      "batch-1",
+      {
+        emailId: "e1",
+        email,
+        summary: "Your sending is paused.",
+        sentimentScore: null,
+        actionItems: null,
+        meetingProposal: null,
+        error: null,
+        ...result,
+      },
+      { userId: "user-1", emailId: "e1", email },
+    );
+    return emailRepository.update.mock.calls[0][1];
+  };
+
+  it("stores the verdict and marks the email checked", async () => {
+    const payload = await save({
+      phishingConfidence: "high",
+      phishingReason: "Claims to be SendGrid.",
+    });
+
+    expect(payload).toEqual(
+      expect.objectContaining({
+        phishingConfidence: "high",
+        phishingCheckedAt: expect.any(Date),
+      }),
+    );
+  });
+
+  it("keeps the stored verdict when the analysis gave none at all", async () => {
+    const payload = await save({
+      phishingConfidence: null,
+      phishingReason: null,
+      phishingVerdictMissing: true,
+    });
+
+    expect(payload).not.toHaveProperty("phishingConfidence");
+    expect(payload).not.toHaveProperty("phishingCheckedAt");
   });
 });

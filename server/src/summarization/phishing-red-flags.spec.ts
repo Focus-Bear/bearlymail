@@ -132,6 +132,17 @@ describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-
     );
   });
 
+  it("counts an unquoted href as a link", () => {
+    const { phishingSignals } = buildPhishingContext([
+      {
+        ...SENDGRID_INDUSTRY_CONFIRMATION_LURE,
+        htmlBody:
+          "<p>Your sending is paused.</p><a href=https://evil.example/login>Log in</a>",
+      },
+    ]);
+    expect(phishingSignals.offBrandLinkDomains).toContain("evil.example");
+  });
+
   it("does not count the DOCTYPE or xmlns URL as a link", () => {
     const { phishingSignals } = buildPhishingContext([
       SENDGRID_INDUSTRY_CONFIRMATION_LURE,

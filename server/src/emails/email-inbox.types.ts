@@ -130,6 +130,8 @@ export interface RawEmailRow {
   correspondentName: string | null;
   phishingConfidence: "low" | "medium" | "high" | null;
   phishingReason: string | null;
+  /** When a full analysis last gave a verdict; NULL = never checked. */
+  phishingCheckedAt: Date | null;
   /** Shown with the phishing verdict in the priority popover. */
   senderAuthResults: SenderAuthResults | null;
   /** Encrypted JSON; only the derived method is sent to the client. */

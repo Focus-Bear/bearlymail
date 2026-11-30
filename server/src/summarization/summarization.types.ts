@@ -50,6 +50,12 @@ export interface EmailWithHtmlBody {
 export interface SummarizeWithPhishingResult {
   summary: string;
   phishingSignal: PhishingSignal | null;
+  /**
+   * True when this analysis gave no phishing verdict at all (the model left the
+   * answer out, or failed and the rules found nothing). Then `phishingSignal`
+   * is null but means "no opinion", and any stored verdict is kept.
+   */
+  phishingVerdictMissing?: boolean;
   sentimentScore: number | null;
   sentimentExplanation: string | null;
   actionItems: Array<{ description: string; confidence: number }> | null;

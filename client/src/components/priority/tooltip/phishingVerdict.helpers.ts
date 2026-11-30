@@ -18,12 +18,10 @@ export type PhishingVerdict = (typeof PHISHING_VERDICTS)[keyof typeof PHISHING_V
 
 export type PhishingVerdictEmail = Pick<
   Email,
-  'phishingConfidence' | 'phishingReason' | 'senderAuthResults' | 'summarySource'
+  'phishingConfidence' | 'phishingReason' | 'senderAuthResults' | 'phishingCheckedAt'
 >;
 
 const PHISHING_CONFIDENCE_LOW = 'low' as const;
-// The phishing check runs with the AI summary; a deterministic or derived
-// preview summary means it has not run for this email yet.
 const ANALYSED_SUMMARY_SOURCE = 'llm' as const;
 const AUTH_METHODS = ['spf', 'dkim', 'dmarc'] as const;
 const AUTH_RESULT_SEPARATOR = ' · ';
@@ -38,7 +36,10 @@ export function getPhishingVerdict(email: PhishingVerdictEmail): PhishingVerdict
   if (phishingConfidence === PHISHING_CONFIDENCE_LOW) {
     return PHISHING_VERDICTS.SUSPICIOUS;
   }
-  return email.summarySource === ANALYSED_SUMMARY_SOURCE ? PHISHING_VERDICTS.SAFE : PHISHING_VERDICTS.NOT_CHECKED;
+  // Only an email the check actually ran on is "safe". An AI summary alone
+  // isn't proof: emails summarised before the verdict was stored on every path
+  // have one with no verdict.
+  return email.phishingCheckedAt ? PHISHING_VERDICTS.SAFE : PHISHING_VERDICTS.NOT_CHECKED;
 }
 
 function capitalise(text: string): string {
@@ -81,7 +82,8 @@ export interface SummaryPhishingSignal {
 /**
  * The email with the verdict of a summary it just regenerated, which the
  * server also stores, so the badge popover and banner update without a reload.
- * `undefined` means the response carried no verdict field at all.
+ * `undefined` means the response carried no verdict field at all (the check
+ * failed), so the email keeps the verdict it had.
  */
 export function applySummaryPhishingSignal(
   email: Email | null,
@@ -94,6 +96,7 @@ export function applySummaryPhishingSignal(
     ...email,
     phishingConfidence: signal?.confidence ?? null,
     phishingReason: signal?.reason ?? null,
+    phishingCheckedAt: new Date().toISOString(),
     summarySource: ANALYSED_SUMMARY_SOURCE,
   };
 }

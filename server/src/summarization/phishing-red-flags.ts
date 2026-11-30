@@ -164,7 +164,10 @@ function isRelayedSender(fromName: string | null | undefined): boolean {
 }
 
 const URL_PATTERN = /https?:\/\/[^\s"'<>)]+/gi;
-const HREF_PATTERN = /\bhref\s*=\s*(["'])([^"'<>]{1,2000})\1/gi;
+// Quoted or unquoted: HTML allows `href=https://…`, and a phish can use it to
+// keep its off-brand link out of a quotes-only match.
+const HREF_PATTERN =
+  /\bhref\s*=\s*(?:(["'])([^"'<>]{1,2000})\1|([^\s"'<>`=]{1,2000}))/gi;
 
 // Bounded spans keep matching linear: an anchor's attributes and its text are
 // each capped, so mail made of thousands of unclosed `<a href>` tags cannot
@@ -227,7 +230,9 @@ export function detectImpersonatedBrand(
 /** Every href in the HTML; its other URLs (DOCTYPE, xmlns, images) are not links. */
 function hrefsOf(htmlBody: string | null | undefined): string[] {
   if (!htmlBody) return [];
-  return [...htmlBody.matchAll(HREF_PATTERN)].map((match) => match[2]);
+  return [...htmlBody.matchAll(HREF_PATTERN)].map(
+    (match) => match[2] ?? match[3],
+  );
 }
 
 /** Hostnames of every http(s) link in the text and HTML bodies. */

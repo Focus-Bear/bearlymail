@@ -8,24 +8,24 @@ import {
   splitPhishingReasons,
 } from './phishingVerdict.helpers';
 
+const CHECKED_AT = '2026-11-30T05:00:00.000Z';
+
 describe('getPhishingVerdict', () => {
   it.each([
     ['high', PHISHING_VERDICTS.PHISHING],
     ['medium', PHISHING_VERDICTS.PHISHING],
     ['low', PHISHING_VERDICTS.SUSPICIOUS],
   ] as const)('reads %s confidence as %s', (phishingConfidence, verdict) => {
-    expect(getPhishingVerdict({ phishingConfidence, summarySource: 'llm' })).toBe(verdict);
+    expect(getPhishingVerdict({ phishingConfidence, phishingCheckedAt: CHECKED_AT })).toBe(verdict);
   });
 
-  it('is safe when the AI summary ran and flagged nothing', () => {
-    expect(getPhishingVerdict({ phishingConfidence: null, summarySource: 'llm' })).toBe(PHISHING_VERDICTS.SAFE);
+  it('is safe when the check ran and flagged nothing', () => {
+    expect(getPhishingVerdict({ phishingConfidence: null, phishingCheckedAt: CHECKED_AT })).toBe(PHISHING_VERDICTS.SAFE);
   });
 
-  it.each([
-    ['a deterministic placeholder summary', 'deterministic' as const],
-    ['only a preview derived from the body', null],
-  ])('is not checked yet with %s', (_label, summarySource) => {
-    expect(getPhishingVerdict({ phishingConfidence: null, summarySource })).toBe(PHISHING_VERDICTS.NOT_CHECKED);
+  it('is not checked yet when the check never ran, even if there is an AI summary', () => {
+    const summarisedBeforeTheFix = { phishingConfidence: null, phishingCheckedAt: null, summarySource: 'llm' as const };
+    expect(getPhishingVerdict(summarisedBeforeTheFix)).toBe(PHISHING_VERDICTS.NOT_CHECKED);
   });
 });
 
@@ -69,14 +69,18 @@ describe('applySummaryPhishingSignal', () => {
 
   it('stores the verdict of a regenerated summary', () => {
     expect(applySummaryPhishingSignal(email, { confidence: 'high', reason: 'Brand mismatch.' })).toEqual(
-      expect.objectContaining({ phishingConfidence: 'high', phishingReason: 'Brand mismatch.', summarySource: 'llm' })
+      expect.objectContaining({
+        phishingConfidence: 'high',
+        phishingReason: 'Brand mismatch.',
+        phishingCheckedAt: expect.any(String),
+      })
     );
   });
 
   it('clears the verdict when the regenerated summary found none', () => {
     const flagged = { ...email, phishingConfidence: 'high', phishingReason: 'Old reason' } as Email;
     expect(applySummaryPhishingSignal(flagged, null)).toEqual(
-      expect.objectContaining({ phishingConfidence: null, phishingReason: null })
+      expect.objectContaining({ phishingConfidence: null, phishingReason: null, phishingCheckedAt: expect.any(String) })
     );
   });
 

@@ -267,6 +267,8 @@ export interface Email {
   // Phishing detection signal (populated after summarisation)
   phishingConfidence?: 'low' | 'medium' | 'high' | null;
   phishingReason?: string | null;
+  /** When a full analysis last gave a phishing verdict; null/absent means never checked. */
+  phishingCheckedAt?: string | null;
   /** SPF/DKIM/DMARC results from the receiving server; null when the provider exposes none. */
   senderAuthResults?: SenderAuthResults | null;
   /** How BearlyMail can unsubscribe the user (from List-Unsubscribe, or a body link); null/absent when it can't. */

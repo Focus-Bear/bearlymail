@@ -126,6 +126,12 @@ export class SummarizationController {
       summaryType = rule?.type ?? SUMMARY_TYPES.TLDR;
     }
 
+    // undefined when the analysis gave no verdict: the stored one is kept, and
+    // the field is left out of the response so the client keeps it too.
+    const phishingSignal = result.phishingVerdictMissing
+      ? undefined
+      : (result.phishingSignal ?? null);
+
     // Persist the full-thread summary to the DB so subsequent page loads show
     // the refreshed version. Fire-and-forget — the response is already correct.
     this.summarizationService
@@ -134,7 +140,7 @@ export class SummarizationController {
         result.threadId,
         result.emailThreadId,
         result.summary,
-        { summaryType, phishingSignal: result.phishingSignal ?? null },
+        { summaryType, phishingSignal },
       )
       .catch(() => {
         // Non-critical: response already contains the correct summary
@@ -142,7 +148,7 @@ export class SummarizationController {
 
     return {
       summary: result.summary,
-      phishingSignal: result.phishingSignal ?? null,
+      phishingSignal,
       summaryDebug: result.summaryDebug,
     };
   }

@@ -36,6 +36,7 @@ Fixture replay of the ten routed suites with the production definitions (60 case
 | --- | --- | --- |
 | `categorise-summary.md` | Implemented: Choice over exact existing categories plus Other | Shared production/evaluation helper. Accept Choice confidence ≥0.85 (lowered from 0.9 after production shadow logs showed 91% Gemini agreement at 0.85–0.90); otherwise Gemini. |
 | `categorise-summary-jev.md` | Implemented: dedicated Choice policy | Inlines both shared policy fragments, preserves GitHub facts and actor identity. |
+| `categorise-summary-jev-github.md` | Implemented: GitHub-mail variant of the Choice policy | Used when the sender is on GitHub or the thread has GitHub facts. Adds a commit-between-siblings preface and says the relay address is never the actor. The request also sends the facts as named state fields plus `senderRole`. |
 | `check-phishing-only.md` | Choice: legitimate, phishing, insufficient evidence | Jev primary; uncertain/error → Gemini. Keep `confirm_phishing` on independent Gemini to avoid having the same model confirm itself. Preserve known ESP/link evidence rules and evaluate false positives as well as attacks. A static Jev verdict must not pretend to be a generated explanation. |
 | `check-category-duplicate.md` | Choice over existing exact category IDs plus none | Pass ordered candidates as typed metadata; do not recover identity from prose. Test related-but-distinct categories. |
 | `classify-contact-type.md` | Choice over all eight contact types | Preserve lead/customer/team/advisor/stranger/bot/partner/spammer distinctions and downstream confidence semantics. |
@@ -185,3 +186,54 @@ Caveats: these are small regression sets, partly tuned during development, not h
 ## Migration checks
 
 For each subsequent adapter, reuse production request/output code in promptfoo. Measure raw Jev and the actual Gemini fallback path independently; record fallback frequency, combined latency, token usage and API errors. Add malformed-response, timeout, threshold-boundary and missing-key tests. Do not treat concentrated probabilities as proof of correctness or permission to perform actions. Category fixtures are regressions used during tuning, not a held-out accuracy estimate.
+
+## GitHub-mail Jev prompt (2026-11-30)
+
+**Diagnosis.** Most of Jev's uncertainty on the heaviest account (100 categories) was one sibling pair: **PR Merged Notifications vs GitHub Bot PR Updates**, on human-authored, merged PRs delivered by `notifications@github.com`.
+
+- Jev usually named the right category, but at 0.5–0.7 confidence: the relay address made the sender look like a bot, even though the facts line said the PR author and actor were human.
+- Jev's prompt already carried the same rules and facts as Gemini's. The missing piece was making the actor explicit.
+
+**Change.** Only GitHub mail is affected:
+
+- Jev's state now carries the facts line split into named fields (`githubState`, `githubEvent`, `githubPrAuthor`, ...).
+- It also carries `senderRole`, which names the human or bot that acted.
+- The instructions gain a commit-between-siblings preface and say the relay address is never the actor.
+- Other mail keeps the general prompt: the same preface lowered acceptance there (34.6% → 32.9% on the holdout).
+
+**Replay.** 893 production threads the LLM step categorised in the last 30 days, on the account that makes about 97% of categorise calls:
+
+- 593 were decided by Gemini after Jev declined, and are labelled with Gemini's pick.
+- 254 were decided by Jev, and are labelled with its own pick.
+- GitHub facts were rebuilt as production builds them.
+
+Variants were tuned on 60% of rows and reported on a fixed 40% holdout. Each cell is acceptance @0.85 / agreement with the label when accepted.
+
+| Holdout (348 rows) | Gemini-labelled (234) | Jev-labelled (96) | All | Jev input tokens |
+| --- | --- | --- | --- | --- |
+| Before | 5.1% / 58.3% | 75.0% / 100% | 25.9% / 93.3% | 7,062 |
+| GitHub prompt (as shipped) | 32.9% / 90.9% | 80.2% / 100% | **46.0% / 95.0%** | 7,140 |
+
+- **By sender**, GitHub mail went from about 4% to 70% accepted at 98% agreement. Non-GitHub mail is unchanged by construction.
+- **Labelled `categorise-summary.yaml` fixtures:** 14/18 accepted, all correct, against 12/18 before.
+
+**Rejected candidates (tune split):**
+
+| Candidate | All rows: accepted / agreement | Why rejected |
+| --- | --- | --- |
+| Concise Jev-only policy (5.6K tokens) | 35.6% / 87.1% | Agreement fell |
+| Tie-break preface alone | 30.6% / 93.4% | Little gain |
+| Relay rule alone | 30.8% / 93.5% | Little gain |
+| Named GitHub fields alone | 29.0% / 93.7% | No gain |
+
+Only the combination moved Jev.
+
+**What is left.** The remaining near-ties are near-duplicate categories in the user's taxonomy:
+- Newsletters vs Marketing & Service Onboarding.
+- Meetings & Events with external people vs Industry Events.
+- Weekly Internal Progress Updates vs Automated Meeting Records.
+- Order Fulfillment vs Shipping & Delivery.
+- PR Merged Notifications vs Product Updates, for release PRs.
+
+The scratch harness and its export are kept out of the repo, because the export is user email data.
+

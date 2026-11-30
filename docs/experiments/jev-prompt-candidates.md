@@ -201,4 +201,27 @@ Replay with `node promptfoo/replay-jev-two-stage.cjs --fixtures`, or pass an exp
 | Single-stage | 13 |
 | Two-stage | 12 |
 
-The fixtures are easy, so they cannot show the gain production needs. The flag stays off until a production replay shows higher acceptance without worse agreement.
+The fixtures are easy, so they cannot show the gain production needs.
+
+### Production replay (2026-11-30)
+
+**Data.** 493 threads the LLM step categorised in the last 21 days on the 100-category account (101 options with Other).
+
+- 290 were decided by Gemini after Jev declined, and are labelled with Gemini's pick.
+- 160 were decided by Jev at ≥0.85, and are labelled with Jev's own pick, so they favour Jev.
+- The replay has no GitHub facts.
+- Family coverage: 84 of 100 categories are in a family, both in `user_contexts.familyId` and in the taxonomy. Stage 1 therefore offers 34 options instead of 101.
+
+| Rows | Path | Accepted | Agree with label | Wrong category, same family | Wrong family |
+| --- | --- | --- | --- | --- | --- |
+| All 493 | Single-stage @0.85 | 33.9% | 92.2% | 2.4% | 5.4% |
+| All 493 | Two-stage @0.85/0.85 | 30.2% | 92.6% | 1.3% | 6.0% |
+| 290 Gemini-labelled | Single-stage | 5.2% | 46.7% | 20.0% | 33.3% |
+| 290 Gemini-labelled | Two-stage | 4.8% | 64.3% | 7.1% | 28.6% |
+
+- **The family question is not easy for Jev.** Stage 1 cleared 0.85 on only 47% of all rows, and on only 30% of the Gemini-labelled rows.
+- **Lowering the stage-2 threshold is not supported.** On the Gemini-labelled rows, agreement at 0.5–0.85 stays at 50–65%.
+- **The family-narrowed Gemini fallback is unsafe.** When stage 2 declined, the reference category was in the family on only 83% of rows. Narrowing would remove the right answer from Gemini's list on the remaining 17%.
+- **Jev input is 6.5K tokens per case** for two-stage, against 7.0K for single-stage.
+
+**Result: two-stage accepts fewer cases at the same agreement, so `JEV_TWO_STAGE_CATEGORISATION` stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.

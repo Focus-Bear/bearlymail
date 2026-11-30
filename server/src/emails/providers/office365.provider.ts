@@ -64,6 +64,7 @@ import {
 import {
   isAuthError,
   retryOnceAfterAuthRefresh,
+  scanMessagesUntilReconnectNeeded,
 } from "./office365/office365-operations";
 import { getRawMessage as getRawMessageFromGraph } from "./office365/office365-raw-message";
 import {
@@ -736,16 +737,11 @@ export class Office365Provider implements EmailProvider {
       });
       this.progressUpdateCounters.set(userId, 0);
 
-      for (let i = 0; i < total; i++) {
-        if (!messages[i].id) continue;
-        try {
-          await this.processScanEmail(userId, messages[i].id);
-        } catch (scanError: unknown) {
-          this.logger.warn(
-            `[scanHistory] Message ${messages[i].id} failed: ${getErrorMessage(scanError)}`,
-          );
-        }
-      }
+      await scanMessagesUntilReconnectNeeded(
+        messages.slice(0, total).map((message) => message.id),
+        (messageId) => this.processScanEmail(userId, messageId),
+        this.logger,
+      );
 
       const finalProgress = await this.usersService.incrementScanProgress(
         userId,

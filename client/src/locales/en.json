@@ -3109,8 +3109,8 @@
     },
     "search": {
       "label": "Search help articles",
-      "placeholder": "Search help, e.g. \"snooze\", \"connect Outlook\", \"not getting emails\"",
-      "noResults": "No articles match \"{{query}}\". Try different words, or use Send Feedback above to ask us directly.",
+      "placeholder": "Search help, e.g. \"connect Outlook\"",
+      "noResults": "No articles match \"{{query}}\". Try different words, or clear the search and use Send Feedback to ask us directly.",
       "resultsLabel": "Search results"
     },
     "articles": {
@@ -3493,7 +3493,7 @@
           },
           "section4": {
             "title": "Contact support",
-            "content": "Use Send Feedback at the top of any Help page to report a bug or suggest an improvement. You can attach a screenshot, and we read every message. You can also email support@focusbear.io."
+            "content": "Use Send Feedback to report a bug or suggest an improvement. It's under the search box on the Help page, and at the top of every help article. You can attach a screenshot, and we read every message. You can also email support@focusbear.io."
           }
         }
       },

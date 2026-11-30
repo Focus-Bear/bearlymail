@@ -818,14 +818,14 @@ export class EmailsController {
   async markAsRead(@Request() req, @Param("id") id: string) {
     const email = await this.emailsService.markAsRead(req.user.userId, id);
     this.readStatusSyncService.queueProviderSync(req.user.userId, [id]);
-    return email;
+    return prepareEmailForClient(email);
   }
 
   @Put(":id/unread")
   async markAsUnread(@Request() req, @Param("id") id: string) {
     const email = await this.emailsService.markAsUnread(req.user.userId, id);
     this.readStatusSyncService.queueProviderSync(req.user.userId, [id]);
-    return email;
+    return prepareEmailForClient(email);
   }
 
   @Post("bulk/read")
@@ -902,7 +902,9 @@ export class EmailsController {
   @Put(":id/star")
   async toggleStar(@Request() req, @Param("id") id: string) {
     assertEmailId(id);
-    return this.emailsService.toggleStar(req.user.userId, id);
+    return prepareEmailForClient(
+      await this.emailsService.toggleStar(req.user.userId, id),
+    );
   }
 
   @Put(":id/star-count")
@@ -913,7 +915,13 @@ export class EmailsController {
   ) {
     assertEmailId(id);
     assertValidStarCount(body?.starCount);
-    return this.emailsService.setStarCount(req.user.userId, id, body.starCount);
+    return prepareEmailForClient(
+      await this.emailsService.setStarCount(
+        req.user.userId,
+        id,
+        body.starCount,
+      ),
+    );
   }
 
   @Post(":id/block-sender")

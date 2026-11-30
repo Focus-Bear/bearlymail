@@ -16,9 +16,13 @@ interface ClientBoundEmail {
  * client. The unsubscribe URLs (with their per-recipient tokens) stay on the
  * server, which performs the action; the client only gets the method. A
  * non-array attachments value from bad stored data is normalised to null so
- * clients never hit `?.some is not a function` (#1589).
+ * clients never hit `?.some is not a function` (#1589). No email (an unknown
+ * id) is passed through unchanged.
  */
-export function prepareEmailForClient<T extends ClientBoundEmail>(email: T): T {
+export function prepareEmailForClient<
+  T extends ClientBoundEmail | null | undefined,
+>(email: T): T {
+  if (!email) return email;
   const unsubscribeMethod = unsubscribeMethodFromStored(
     email.unsubscribeOptions,
   );

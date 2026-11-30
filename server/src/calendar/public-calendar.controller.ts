@@ -20,6 +20,7 @@ import {
   PUBLIC_SLOTS_THROTTLE,
 } from "../constants/booking-constants";
 import { DAYS } from "../constants/time-constants";
+import { BookingPageDisabledException } from "./booking-page-disabled.exception";
 import { CalendarService } from "./calendar.service";
 import {
   parsePublicBookingRequest,
@@ -110,6 +111,9 @@ export class PublicCalendarController {
         afterDate,
       );
     } catch (error) {
+      if (error instanceof BookingPageDisabledException) {
+        throw error;
+      }
       const message = error instanceof Error ? error.message : "Unknown error";
       this.logger.warn(
         `Public calendar slots unavailable for user ${userId}: ${message}`,

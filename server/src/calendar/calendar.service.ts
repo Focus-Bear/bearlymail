@@ -32,6 +32,7 @@ import {
 import { UsersService } from "../users/users.service";
 import { logError } from "../utils/logger";
 import { BookingNotificationService } from "./booking-notification.service";
+import { BookingPageDisabledException } from "./booking-page-disabled.exception";
 import {
   BookSlotOptions,
   CalendarAgendaService,
@@ -247,6 +248,9 @@ export class CalendarService {
     const resolvedUserId = await this.resolvePublicBookingHostUserId(userId);
     const prefs =
       await this.schedulingPreferencesService.getPreferences(resolvedUserId);
+    if (prefs.bookingPageEnabled === false) {
+      throw new BookingPageDisabledException();
+    }
     // Pass limit+1 to detect hasMore without fetching unlimited slots
     const slots = await this.getAvailableTimeSlots(
       resolvedUserId,
@@ -274,6 +278,8 @@ export class CalendarService {
    *
    * @param ownSlot - when moving a booking, its current slot, which is on the
    *   host's calendar but must not count as a clash with the new time.
+   * @throws BookingPageDisabledException when the host turned the page off,
+   *   which stops both new bookings and rescheduling.
    */
   async resolveBookableSlot(
     userId: string,
@@ -301,6 +307,9 @@ export class CalendarService {
     }
     const prefs =
       await this.schedulingPreferencesService.getPreferences(userId);
+    if (prefs.bookingPageEnabled === false) {
+      throw new BookingPageDisabledException();
+    }
     const durationMinutes =
       durationOverrideMinutes || prefs.slotDurationMinutes || MINUTES.THIRTY;
     const gapMs =

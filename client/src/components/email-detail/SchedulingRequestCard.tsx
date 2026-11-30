@@ -23,6 +23,7 @@ import {
 } from 'constants/numbers';
 import { STRING_NONE, STRING_TRANSPARENT } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
+import { useBookingPageEnabled } from 'hooks/useBookingPageEnabled';
 import { useProposedTimeDecisionReplies } from 'hooks/useProposedTimeDecisionReplies';
 
 import { ConflictingEvent, ConflictingEventsList } from './ConflictingEventsList';
@@ -40,6 +41,8 @@ export { hasProposedTimeDecision } from './meetingProposal';
 
 
 interface SchedulingActionButtonsProps {
+  /** Off when the user turned off their booking page, so there is no link to copy. */
+  showCopyLink: boolean;
   linkCopied: boolean;
   drafting: boolean;
   onCopyLink: () => void;
@@ -47,6 +50,7 @@ interface SchedulingActionButtonsProps {
 }
 
 const SchedulingActionButtons: React.FC<SchedulingActionButtonsProps> = ({
+  showCopyLink,
   linkCopied,
   drafting,
   onCopyLink,
@@ -55,27 +59,29 @@ const SchedulingActionButtons: React.FC<SchedulingActionButtonsProps> = ({
   const { t } = useTranslation();
   return (
     <div style={{ display: 'flex', gap: theme.spacing.sm, flexWrap: 'wrap' }}>
-      <button
-        onClick={onCopyLink}
-        style={{
-          flex: 1,
-          minWidth: '120px',
-          padding: `${theme.spacing.sm} ${theme.spacing.md}`,
-          backgroundColor: linkCopied ? theme.colors.accent.success : theme.colors.primary.main,
-          color: COLOR_NAMED_WHITE,
-          border: STRING_NONE,
-          borderRadius: theme.borderRadius.md,
-          fontWeight: theme.typography.fontWeight.semibold,
-          cursor: 'pointer',
-          fontSize: theme.typography.fontSize.lg,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: theme.spacing.xs,
-        }}
-      >
-        {linkCopied ? t('emailDetail.schedulingRequest.linkCopied') : t('emailDetail.schedulingRequest.copyLink')}
-      </button>
+      {showCopyLink && (
+        <button
+          onClick={onCopyLink}
+          style={{
+            flex: 1,
+            minWidth: '120px',
+            padding: `${theme.spacing.sm} ${theme.spacing.md}`,
+            backgroundColor: linkCopied ? theme.colors.accent.success : theme.colors.primary.main,
+            color: COLOR_NAMED_WHITE,
+            border: STRING_NONE,
+            borderRadius: theme.borderRadius.md,
+            fontWeight: theme.typography.fontWeight.semibold,
+            cursor: 'pointer',
+            fontSize: theme.typography.fontSize.lg,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: theme.spacing.xs,
+          }}
+        >
+          {linkCopied ? t('emailDetail.schedulingRequest.linkCopied') : t('emailDetail.schedulingRequest.copyLink')}
+        </button>
+      )}
 
       <button
         onClick={onDraftReply}
@@ -746,6 +752,7 @@ function resolveDescriptionKey(
 export const SchedulingRequestCard: React.FC<SchedulingRequestCardProps> = ({ email, onDraftReply, schedulingActions = [] }) => {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const isBookingPageEnabled = useBookingPageEnabled();
   const [linkCopied, setLinkCopied] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const [proposal, setProposal] = useState<MeetingProposal | null>(null);
@@ -970,6 +977,7 @@ export const SchedulingRequestCard: React.FC<SchedulingRequestCardProps> = ({ em
           )}
           {!showProposedTimeCard && (
             <SchedulingActionButtons
+              showCopyLink={isBookingPageEnabled}
               linkCopied={linkCopied}
               drafting={drafting}
               onCopyLink={handleCopyLink}

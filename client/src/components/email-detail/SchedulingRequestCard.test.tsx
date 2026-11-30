@@ -43,6 +43,11 @@ vi.mock('utils/posthog', () => ({
   captureEvent: vi.fn(),
 }));
 
+let mockIsBookingPageEnabled = true;
+vi.mock('hooks/useBookingPageEnabled', () => ({
+  useBookingPageEnabled: () => mockIsBookingPageEnabled,
+}));
+
 vi.mock('theme/theme', () => ({
   theme: {
     spacing: { xs: '4px', sm: '8px', md: '12px', lg: '16px', xl: '24px' },
@@ -159,6 +164,7 @@ const windowFullyBookedResponse = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockIsBookingPageEnabled = true;
   (axios.isAxiosError as unknown as jest.Mock) = vi.fn(() => false);
 });
 
@@ -196,6 +202,18 @@ describe('SchedulingRequestCard — loading behaviour (#1788)', () => {
     expect(
       screen.queryByText('emailDetail.schedulingRequest.checkingProposal')
     ).not.toBeInTheDocument();
+  });
+
+  it('offers no booking link to copy when the booking page is turned off', async () => {
+    mockIsBookingPageEnabled = false;
+    mockedAxios.post.mockResolvedValueOnce({ data: noProposalResponse });
+
+    render(<SchedulingRequestCard email={makeEmail()} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('emailDetail.schedulingRequest.draftReply')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('emailDetail.schedulingRequest.copyLink')).not.toBeInTheDocument();
   });
 });
 

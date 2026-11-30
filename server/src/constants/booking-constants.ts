@@ -5,6 +5,9 @@ export const MAX_BOOKING_HORIZON_DAYS = 180;
 export const MAX_GUEST_NAME_LENGTH = 200;
 export const MAX_GUEST_EMAIL_LENGTH = 254;
 
+/** Error code the public booking endpoints return when the host turned the page off. */
+export const BOOKING_PAGE_DISABLED = "BOOKING_PAGE_DISABLED";
+
 const BOOKING_WRITES_PER_WINDOW = 10;
 const BOOKING_WINDOW_MINUTES = 10;
 const MS_PER_MINUTE = 60_000;

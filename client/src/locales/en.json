@@ -1386,7 +1386,9 @@
         "thu": "Thu",
         "fri": "Fri",
         "sat": "Sat"
-      }
+      },
+      "bookingPageToggle": "Turn your booking page on or off",
+      "bookingPageOff": "Your booking page is off. Nobody can book or move a meeting from your link, and AI meeting replies won't include it. Guests can still cancel. Turn it on to share it again."
     },
     "autoResponder": {
       "title": "Auto-Responder",
@@ -4550,6 +4552,10 @@
           "section3": {
             "title": "If no times show up",
             "content": "Your booking page reads your Google Calendar to find free times. Check your settings in Settings → Scheduling, and make sure your Google Calendar is connected."
+          },
+          "section4": {
+            "title": "Turn your booking page off",
+            "content": "Under Your Booking Link, switch the toggle off. Nobody can book or move a meeting from your link, and AI meeting replies won't include it. Meetings already booked stay on your calendar, and guests can still cancel them. Switch it back on to share the link again."
           }
         }
       },
@@ -4886,7 +4892,8 @@
       "alreadyCancelled": "This booking has been cancelled and cannot be rescheduled.",
       "loadMore": "Load more times",
       "loadingMore": "Loading more...",
-      "failedToLoadMore": "Failed to load more time slots. Please try again."
+      "failedToLoadMore": "Failed to load more time slots. Please try again.",
+      "turnedOff": "This meeting can't be moved here because the organiser turned off their booking page. You can still cancel it with the link in your invitation, or contact them to find a new time."
     },
     "cancel": {
       "title": "Cancel Booking",
@@ -4924,6 +4931,11 @@
       "hostHeadline": "Unable to load your availability",
       "hostHint": "You are signed in as the host. Only you see this message; guests still get a generic error.",
       "ownerFallback": "Could not load time slots. Check Scheduling in Settings and your Google Calendar connection."
+    },
+    "turnedOff": {
+      "headline": "This booking page is turned off",
+      "guestDetail": "The person who sent you this link isn't taking bookings here right now. Please contact them to find a time.",
+      "hostDetail": "You turned off your booking page, so nobody can book time with you here. Turn it back on in Settings → Scheduling."
     }
   },
   "consent": {

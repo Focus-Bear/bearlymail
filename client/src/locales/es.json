@@ -622,7 +622,8 @@
       "alreadyCancelled": "Esta reserva ha sido cancelada y no se puede reprogramar.",
       "loadMore": "Cargar más horarios",
       "loadingMore": "Cargando más...",
-      "failedToLoadMore": "No se pudieron cargar más horarios. Por favor, intente de nuevo."
+      "failedToLoadMore": "No se pudieron cargar más horarios. Por favor, intente de nuevo.",
+      "turnedOff": "Esta reunión no se puede mover aquí porque el organizador desactivó su página de reservas. Aún puedes cancelarla con el enlace de tu invitación, o ponerte en contacto con él para buscar otra hora."
     },
     "cancel": {
       "title": "Cancelar reserva",
@@ -660,6 +661,11 @@
       "hostHeadline": "No se pudo cargar tu disponibilidad",
       "hostHint": "Has iniciado sesión como anfitrión. Solo tú ves este mensaje; los invitados siguen viendo un error genérico.",
       "ownerFallback": "No se pudieron cargar los horarios. Revisa Programación en Ajustes y tu conexión con Google Calendar."
+    },
+    "turnedOff": {
+      "headline": "Esta página de reservas está desactivada",
+      "guestDetail": "La persona que te envió este enlace no acepta reservas aquí por ahora. Ponte en contacto con ella para buscar un horario.",
+      "hostDetail": "Desactivaste tu página de reservas, así que nadie puede reservar tiempo contigo aquí. Vuelve a activarla en Ajustes → Programación."
     }
   },
   "calendar": {
@@ -3257,6 +3263,10 @@
           "section3": {
             "title": "Si no aparecen horarios",
             "content": "Tu página de reservas consulta tu Google Calendar para encontrar huecos libres. Revisa tus preferencias en Ajustes → Programación y asegúrate de que tu Google Calendar esté conectado."
+          },
+          "section4": {
+            "title": "Desactiva tu página de reservas",
+            "content": "En Tu enlace de reserva, desactiva el interruptor. Nadie puede reservar ni mover una reunión desde tu enlace, y las respuestas de reunión de la IA no lo incluirán. Las reuniones ya reservadas siguen en tu calendario y los invitados aún pueden cancelarlas. Vuelve a activarlo para compartir el enlace de nuevo."
           }
         }
       },
@@ -6163,7 +6173,9 @@
         "thu": "Jue",
         "fri": "Vie",
         "sat": "Sáb"
-      }
+      },
+      "bookingPageToggle": "Activar o desactivar tu página de reservas",
+      "bookingPageOff": "Tu página de reservas está desactivada. Nadie puede reservar ni mover una reunión desde tu enlace, y las respuestas de reunión de la IA no lo incluirán. Los invitados aún pueden cancelar. Actívala para volver a compartirla."
     },
     "autoResponder": {
       "title": "Respuesta automática",

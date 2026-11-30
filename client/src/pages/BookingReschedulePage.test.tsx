@@ -125,4 +125,21 @@ describe('BookingReschedulePage', () => {
       expect(screen.getByText('booking.reschedule.success')).toBeInTheDocument();
     });
   });
+
+  it('says the booking page is off and hides the times when the host turned it off', async () => {
+    mockedAxios.isAxiosError.mockReturnValue(true);
+    mockedAxios.get.mockImplementation((url: string) => {
+      if (url.includes('/booking/')) {
+        return Promise.resolve({ data: mockBooking });
+      }
+      return Promise.reject({ response: { status: 404, data: { error: 'BOOKING_PAGE_DISABLED' } } });
+    });
+
+    renderWithRouter('test-token');
+
+    await waitFor(() => {
+      expect(screen.getByText('booking.reschedule.turnedOff')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('booking.reschedule.confirmReschedule')).not.toBeInTheDocument();
+  });
 });

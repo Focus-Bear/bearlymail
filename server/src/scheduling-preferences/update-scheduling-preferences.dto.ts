@@ -1,6 +1,7 @@
 import {
   ArrayNotEmpty,
   IsArray,
+  IsBoolean,
   IsInt,
   IsNumber,
   IsOptional,
@@ -79,4 +80,8 @@ export class UpdateSchedulingPreferencesDto {
   @IsString()
   @Validate(IsIanaTimezone)
   timezone?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  bookingPageEnabled?: boolean;
 }

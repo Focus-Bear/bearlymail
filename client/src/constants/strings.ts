@@ -95,6 +95,8 @@ export const DEBUG_TAB_STATS = 'stats' as const;
 export const BOOKING_STATUS_SUCCESS = 'success' as const;
 export const BOOKING_STATUS_SUBMITTING = 'submitting' as const;
 export const BOOKING_STATUS_CANCELLED = 'cancelled' as const;
+/** Error code the public booking endpoints send when the host turned the page off. */
+export const BOOKING_PAGE_DISABLED = 'BOOKING_PAGE_DISABLED';
 
 // Action types
 export const ACTION_TYPE_CUSTOM = 'Custom' as const;

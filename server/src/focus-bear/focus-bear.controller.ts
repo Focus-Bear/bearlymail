@@ -162,7 +162,8 @@ export class FocusBearController {
     rawState: string | undefined,
     req: ExpressRequest,
   ): string | null {
-    const state = rawState ? parseBrowserBoundOAuthState(rawState, req) : null;
+    // Always verified, whatever was sent: a missing state is parsed as an empty one, which fails.
+    const state = parseBrowserBoundOAuthState(rawState ?? "", req);
     return state?.action === AUTH_ACTION_TYPES.CONNECT ? state.userId : null;
   }
 

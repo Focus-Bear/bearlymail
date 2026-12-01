@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
   Request,
@@ -99,6 +100,24 @@ export class SummarizationController {
       id,
     );
     return { rule: matchedRule };
+  }
+
+  /**
+   * POST /summarize/:id/phishing-check — runs the phishing check for an email
+   * that was never checked (e.g. summarised before verdicts were stored) and
+   * stores the verdict. `checked: false` means the check gave no verdict, so
+   * nothing was stored and it can be tried again.
+   */
+  @Post(":id/phishing-check")
+  async checkPhishing(
+    @Request() req,
+    @Param("id", new ParseUUIDPipe()) id: string,
+  ) {
+    const stored = await this.summarizationService.checkAndStorePhishingVerdict(
+      req.user.userId,
+      id,
+    );
+    return stored ? { checked: true, ...stored } : { checked: false };
   }
 
   // Parameterized route comes LAST to avoid matching "rules" as an ID

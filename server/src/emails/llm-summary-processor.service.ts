@@ -66,8 +66,8 @@ type SummaryLlmCallResult = {
     durationMinutes: number | null;
   } | null;
   error: unknown;
-  // True when produced by the incremental path, which only updates the summary
-  // text and does not recompute phishing/sentiment/category for the new email.
+  // True when produced by the incremental path, which updates the summary text
+  // and runs the phishing check, but doesn't recompute sentiment or category.
   incremental?: boolean;
 };
 
@@ -374,12 +374,20 @@ export class LLMSummaryProcessorService {
               ),
             );
           if (incrementalSummary !== null) {
+            // The incremental summary has no phishing verdict of its own, so
+            // check the new email separately: otherwise new mail in an
+            // already-summarised thread is never checked.
+            const phishing = await this.userEncryptionService.withUserKey(
+              userId,
+              () =>
+                this.summarizationService.checkEmailForPhishing(userId, email),
+            );
             return {
               emailId,
               email,
               summary: incrementalSummary as string,
-              phishingConfidence: null,
-              phishingReason: null,
+              ...toStoredPhishingVerdict(phishing.phishingSignal),
+              phishingVerdictMissing: phishing.phishingVerdictMissing,
               sentimentScore: null,
               sentimentExplanation: null,
               actionItems: null,
@@ -470,10 +478,9 @@ export class LLMSummaryProcessorService {
         summarySource: "llm" as const,
         isProcessingSummary: false,
         ...(sentimentScore !== null ? { sentimentScore } : {}),
-        // The incremental path doesn't re-run phishing detection, and an
-        // analysis with no verdict has nothing to say: leave any existing flags
-        // intact rather than overwriting them with null.
-        ...(incremental || phishingVerdictMissing
+        // An analysis with no verdict has nothing to say: leave any existing
+        // flags intact rather than overwriting them with null.
+        ...(phishingVerdictMissing
           ? {}
           : {
               phishingConfidence: phishingConfidence ?? null,

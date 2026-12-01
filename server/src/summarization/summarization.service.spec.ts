@@ -1,3 +1,4 @@
+import { NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 
@@ -27,6 +28,7 @@ describe("SummarizationService", () => {
     generateText: jest.fn(),
     summarizeEmailWithPhishingCheck: jest.fn(),
     summarizeCustomPromptWithPhishing: jest.fn(),
+    checkAndConfirmPhishing: jest.fn(),
   };
 
   const mockSummarizationRuleRepository = {
@@ -115,6 +117,93 @@ describe("SummarizationService", () => {
 
   afterEach(() => {
     jest.clearAllMocks();
+  });
+
+  describe("phishing check on its own", () => {
+    const USER_ID = "user-123";
+    const oldEmail = {
+      id: "email-old",
+      subject: "Your PR was merged",
+      body: "Merged #42 into main.",
+      from: "notifications@github.com",
+      fromName: "GitHub",
+      threadId: "thread-old",
+    };
+
+    beforeEach(() => {
+      mockEmailsService.getEmailById.mockResolvedValue(oldEmail);
+      mockEmailsService.getThreadEmails.mockResolvedValue([oldEmail]);
+    });
+
+    it("stores 'checked, no phishing' when the model clears the email", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
+
+      const stored = await service.checkAndStorePhishingVerdict(
+        USER_ID,
+        oldEmail.id,
+      );
+
+      expect(stored).toEqual({
+        phishingConfidence: null,
+        phishingReason: null,
+        phishingCheckedAt: expect.any(Date),
+      });
+      expect(mockEmailRepository.update).toHaveBeenCalledWith(
+        { id: oldEmail.id, userId: USER_ID },
+        stored,
+      );
+    });
+
+    it("stores the warning when the model flags the email", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue({
+        is_phishing: true,
+        confidence: "high",
+        reason: "Impersonates GitHub",
+      });
+
+      const stored = await service.checkAndStorePhishingVerdict(
+        USER_ID,
+        oldEmail.id,
+      );
+
+      expect(stored).toMatchObject({
+        phishingConfidence: "high",
+        phishingReason: "Impersonates GitHub",
+      });
+    });
+
+    it("stores nothing when the check gives no verdict, so it can be tried again", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(undefined);
+
+      expect(
+        await service.checkAndStorePhishingVerdict(USER_ID, oldEmail.id),
+      ).toBeNull();
+      expect(mockEmailRepository.update).not.toHaveBeenCalled();
+    });
+
+    it("treats a thrown error as no verdict, never as safe", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockRejectedValue(
+        new Error("Bedrock down"),
+      );
+
+      const result = await service.checkEmailForPhishing(
+        USER_ID,
+        oldEmail as unknown as Email,
+      );
+
+      expect(result).toEqual({
+        phishingSignal: null,
+        phishingVerdictMissing: true,
+      });
+    });
+
+    it("404s for an unknown email", async () => {
+      mockEmailsService.getEmailById.mockResolvedValue(null);
+
+      await expect(
+        service.checkAndStorePhishingVerdict(USER_ID, "missing"),
+      ).rejects.toBeInstanceOf(NotFoundException);
+    });
   });
 
   describe("persistSummaryForThread", () => {

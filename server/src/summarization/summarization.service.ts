@@ -23,6 +23,7 @@ import { matchAny } from "./pattern-matcher";
 import {
   PhishingSignal,
   PhishingSignals,
+  StoredPhishingVerdict,
   toStoredPhishingVerdict,
 } from "./phishing-detection.service";
 import {
@@ -34,6 +35,7 @@ import {
 } from "./summarization.helpers";
 import {
   EmailWithHtmlBody,
+  PhishingCheckResult,
   SummarizationRule,
   SummarizeWithPhishingResult,
   SummarizeWithPhishingResultFull,
@@ -303,6 +305,77 @@ export class SummarizationService {
   ): PhishingSignal | null {
     if (!llmPhishing || !llmPhishing.is_phishing) return null;
     return { confidence: llmPhishing.confidence, reason: llmPhishing.reason };
+  }
+
+  /**
+   * The phishing check alone for one email, for mail that doesn't get a full
+   * summary: the incremental summary path, and emails summarised before the
+   * verdict was stored. Uses the same thread signals, cache and confirmation as
+   * the full path. A failed check is no verdict, never "safe".
+   */
+  async checkEmailForPhishing(
+    userId: string,
+    email: Email,
+  ): Promise<PhishingCheckResult> {
+    const cacheKey = buildPhishingCacheKey(email.from, email.subject);
+    const cached = this.phishingCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return { phishingSignal: cached.signal, phishingVerdictMissing: false };
+    }
+    try {
+      const allThreadEmails = await this.getRecentThreadEmailsChronological(
+        userId,
+        email.threadId,
+      );
+      const { phishingSignals } = buildPhishingContext(allThreadEmails);
+      const emailWithHtml = email as EmailWithHtmlBody;
+      const verdict = await this.llmService.checkAndConfirmPhishing({
+        emailBody: cleanEmailContent(
+          emailWithHtml.body,
+          emailWithHtml.htmlBody,
+        ),
+        emailSubject: email.subject || "",
+        phishingSignals,
+        userId,
+      });
+      if (verdict === undefined) {
+        return { phishingSignal: null, phishingVerdictMissing: true };
+      }
+      const phishingSignal = this.resolvePhishingSignalFromLLM(verdict);
+      this.phishingCache.set(cacheKey, {
+        signal: phishingSignal,
+        expiresAt: Date.now() + MILLISECONDS.HOUR,
+      });
+      return { phishingSignal, phishingVerdictMissing: false };
+    } catch (error) {
+      logError(
+        "Phishing-only check failed",
+        error instanceof Error ? error : new Error(String(error)),
+      );
+      return { phishingSignal: null, phishingVerdictMissing: true };
+    }
+  }
+
+  /**
+   * Runs the phishing check for an email that was never checked and stores the
+   * verdict on it. Returns the stored columns, or null when the check gave no
+   * verdict (nothing is stored, so it can be tried again).
+   */
+  async checkAndStorePhishingVerdict(
+    userId: string,
+    emailId: string,
+  ): Promise<StoredPhishingVerdict | null> {
+    const email = await this.emailsService.getEmailById(userId, emailId);
+    if (!email) {
+      throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
+    }
+    const result = await this.checkEmailForPhishing(userId, email);
+    if (result.phishingVerdictMissing) {
+      return null;
+    }
+    const columns = toStoredPhishingVerdict(result.phishingSignal);
+    await this.emailRepository.update({ id: email.id, userId }, columns);
+    return columns;
   }
 
   /** Summarize an email + check for phishing in one LLM call. LLM verdict only — keyword signals are hints, not verdicts. */

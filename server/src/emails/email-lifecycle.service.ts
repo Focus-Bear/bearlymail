@@ -28,6 +28,10 @@ import { UsersService } from "../users/users.service";
 import { computeEmailHmac, computeRecipientsHmac } from "../utils/hmac-email";
 import { EmailProviderManager } from "./email-provider-manager.service";
 import { EmailThreadService } from "./email-thread.service";
+import {
+  applyExplicitUrgencyWithoutAi,
+  detectExplicitUrgency,
+} from "./explicit-urgency.helper";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.service";
 
@@ -77,6 +81,13 @@ export function backfillSyncCreateEmailOptions(): CreateEmailOptions {
     countTowardVolume: true,
     skipEagerReplySuggestions: true,
   };
+}
+
+function overVolumeReasonPrefix(urgentPhrase: string | undefined): string {
+  const aiSkipped = "AI skipped (org over email volume limit)";
+  return urgentPhrase
+    ? `${aiSkipped}, explicitly urgent ("${urgentPhrase}")`
+    : aiSkipped;
 }
 
 @Injectable()
@@ -198,7 +209,7 @@ export class EmailLifecycleService {
       options,
     );
     email.batchDecisionReason = deferAi
-      ? `AI skipped (org over email volume limit) — ${batchResult.batchDecisionReason}`
+      ? `${overVolumeReasonPrefix(gate.urgentPhrase)} — ${batchResult.batchDecisionReason}`
       : batchResult.batchDecisionReason;
     this.logBatchDecision(userId, thread, batchResult, starCount, options);
 
@@ -261,7 +272,11 @@ export class EmailLifecycleService {
     thread: EmailThread,
     email: Email,
     options?: { countTowardVolume?: boolean },
-  ): Promise<{ saved?: Email; deferAiButBatch?: boolean }> {
+  ): Promise<{
+    saved?: Email;
+    deferAiButBatch?: boolean;
+    urgentPhrase?: string;
+  }> {
     const deferredEmail = await this.maybeDeferInactiveUser(
       userId,
       thread,
@@ -274,9 +289,29 @@ export class EmailLifecycleService {
       this.logger.warn(
         `Email over org volume limit — skipping AI but batching normally (thread ${thread.id})`,
       );
-      return { deferAiButBatch: true };
+      const urgentPhrase = this.applyExplicitUrgencyOverVolume(thread, email);
+      return { deferAiButBatch: true, urgentPhrase };
     }
     return {};
+  }
+
+  /**
+   * Without AI an over-limit email keeps the thread's old (usually zero)
+   * score, so "the server is down, need help URGENTLY" landed as Low and sat in
+   * a batch (#560). The cheap explicit-urgency signal still lifts it to the
+   * urgent band, which lets the batch decision deliver it straight away.
+   */
+  private applyExplicitUrgencyOverVolume(
+    thread: EmailThread,
+    email: Email,
+  ): string | undefined {
+    const urgentPhrase = detectExplicitUrgency(email);
+    if (!urgentPhrase) return undefined;
+    applyExplicitUrgencyWithoutAi(thread, urgentPhrase);
+    this.logger.log(
+      `Over-limit email is explicitly urgent — raised thread ${thread.id} to the urgent band`,
+    );
+    return urgentPhrase;
   }
 
   private async maybeDeferInactiveUser(

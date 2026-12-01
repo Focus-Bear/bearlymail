@@ -20,6 +20,7 @@ import {
 } from "./email-lifecycle.service";
 import { EmailProviderManager } from "./email-provider-manager.service";
 import { EmailThreadService } from "./email-thread.service";
+import { EXPLICIT_URGENCY_SCORE } from "./explicit-urgency.helper";
 import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.service";
 
 jest.mock("../utils/hmac-email", () => ({
@@ -809,6 +810,44 @@ describe("EmailLifecycleService", () => {
         expect.anything(),
       );
       expect(result.id).toBe("email-1");
+    });
+
+    it("still lifts an explicitly urgent email to the urgent band when over the limit (#560)", async () => {
+      const thread = makeThread();
+      const emailObj = mockPartial<Email>({
+        ...makeEmail(),
+        subject: "URGENT-SERVER IS DOWN",
+        body: "Hi Davina, The server is down, need help URGENTLY. Thanks, Kim",
+        unsubscribeOptions: null,
+      });
+      arrangeActiveUser(thread, emailObj);
+      subscriptionsService.trackEmailForUser.mockResolvedValue({
+        allowed: false,
+        percentUsed: 105,
+      });
+      const determineBatchSpy = jest.spyOn(service, "determineBatchDecision");
+
+      await service.createEmail(
+        "user-1",
+        {
+          subject: "URGENT-SERVER IS DOWN",
+          from: "kim@test.com",
+          threadId: "thread-1",
+        },
+        { countTowardVolume: true },
+      );
+
+      expect(thread.priorityScore).toBe(EXPLICIT_URGENCY_SCORE);
+      expect(thread.prioritySource).toBe("rule");
+      expect(thread.aiProcessingDeferred).toBe(true);
+      expect(determineBatchSpy).toHaveBeenCalledWith(
+        "user-1",
+        thread,
+        expect.any(Number),
+        EXPLICIT_URGENCY_SCORE,
+        expect.anything(),
+      );
+      expect(emailObj.batchDecisionReason).toContain("explicitly urgent");
     });
 
     it("processes normally when under the limit", async () => {

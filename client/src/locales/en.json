@@ -364,9 +364,16 @@
     "unsubscribe": "Unsubscribe",
     "unsubscribeFlow": {
       "confirmTitle": "Unsubscribe from {{sender}}?",
-      "confirmOneClick": "BearlyMail will ask {{sender}} to take you off their mailing list. There's nothing else you need to do.",
-      "confirmMailto": "BearlyMail will send a short unsubscribe email from your account to {{sender}}'s mailing list.",
-      "confirmLink": "BearlyMail will open {{sender}}'s unsubscribe page in a new tab so you can finish there.",
+      "confirmOneClick": "BearlyMail will use the one-click unsubscribe link built into {{sender}}'s emails to take you off their list. No email is sent from your account, and there's nothing else you need to do.",
+      "confirmMailtoTitle": "Send an unsubscribe email to {{sender}}?",
+      "confirmMailto": "{{sender}} only takes unsubscribe requests by email, so BearlyMail will send this email from your account. Nothing else is sent.",
+      "confirmLink": "BearlyMail will open {{sender}}'s unsubscribe page in a new tab so you can finish there. No email is sent from your account.",
+      "sendEmail": "Send email",
+      "emailPreview": {
+        "to": "To",
+        "subject": "Subject",
+        "body": "Message"
+      },
       "openLinkTitle": "Finish on their page",
       "openLinkMessage": "{{sender}} didn't accept the one-click request. Open their unsubscribe page to finish.",
       "openLinkConfirm": "Open page",
@@ -3999,12 +4006,12 @@
             "title": "Unsubscribe",
             "content": "You'll only see Unsubscribe when the email offers a way to unsubscribe. Nothing happens until you confirm.",
             "item0": "In the email list, open the ⋮ menu on the email and choose Unsubscribe. In an open email, click Unsubscribe in the toolbar.",
-            "item1": "Read the confirmation, then click Unsubscribe."
+            "item1": "Read the confirmation, then click Unsubscribe (or Send email, if the list only takes requests by email)."
           },
           "section1": {
             "title": "Three ways it can work",
-            "item0": "One-click: BearlyMail asks the sender to take you off their list. There's nothing else to do.",
-            "item1": "By email: BearlyMail sends a short unsubscribe email from your account to the sender's mailing list.",
+            "item0": "One-click: BearlyMail uses the unsubscribe link built into the sender's emails. No email is sent from your account, and there's nothing else to do.",
+            "item1": "By email: some lists only take unsubscribe requests by email. BearlyMail shows you the exact email (who it goes to, the subject and the message) and only sends it from your account when you click Send email.",
             "item2": "Web page: BearlyMail opens the sender's unsubscribe page in a new tab so you can finish there. If a one-click request fails, you'll be asked to Open page instead."
           },
           "section2": {

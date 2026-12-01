@@ -22,8 +22,9 @@ vi.mock('hooks/useResponsiveBreakpoints', () => ({
   useResponsiveBreakpoints: () => ({ isMobile: breakpoints.isMobile, isTablet: false, isDesktop: !breakpoints.isMobile }),
 }));
 
-vi.mock('axios', () => ({ default: { post: vi.fn() } }));
+vi.mock('axios', () => ({ default: { post: vi.fn(), get: vi.fn() } }));
 const mockedPost = vi.mocked(axios.post);
+const mockedGet = vi.mocked(axios.get);
 
 vi.mock('utils/posthog', () => ({ captureEvent: vi.fn() }));
 
@@ -98,8 +99,11 @@ describe('EmailActionsRow Unsubscribe', () => {
   const openMenu = () => fireEvent.click(screen.getByRole('button', { name: 'emailDetail.moreOptions' }));
   const menuItemCount = () => screen.getAllByRole('menuitem').length;
 
+  const MAILTO_PREVIEW = { to: 'unsub@lists.example.test', subject: 'unsubscribe', body: 'unsubscribe' };
+
   beforeEach(() => {
     mockedPost.mockReset();
+    mockedGet.mockReset();
   });
 
   it('offers Unsubscribe next to Block sender when the email has a List-Unsubscribe method', () => {
@@ -119,19 +123,62 @@ describe('EmailActionsRow Unsubscribe', () => {
     expect(screen.getByRole('menuitem', { name: 'inbox.blockSender' })).toBeInTheDocument();
   });
 
-  it('asks before doing anything, and Cancel leaves the sender alone', () => {
+  it('by email: shows the exact email before sending anything, and Cancel sends nothing', async () => {
+    mockedGet.mockResolvedValueOnce({ data: { method: UNSUBSCRIBE_METHODS.MAILTO, mailto: MAILTO_PREVIEW } });
     renderRow(newsletter(UNSUBSCRIBE_METHODS.MAILTO));
     openMenu();
     fireEvent.click(screen.getByRole('menuitem', { name: 'inbox.unsubscribe' }));
 
-    expect(screen.getByRole('dialog', { name: 'inbox.unsubscribeFlow.confirmTitle' })).toBeInTheDocument();
-    expect(screen.getByText('inbox.unsubscribeFlow.confirmMailto')).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'inbox.unsubscribeFlow.confirmMailtoTitle' })).toBeInTheDocument();
+    const preview = screen.getByTestId('unsubscribe-email-preview');
+    expect(preview).toHaveTextContent(MAILTO_PREVIEW.to);
+    expect(preview).toHaveTextContent(MAILTO_PREVIEW.subject);
+    expect(screen.getByRole('button', { name: 'inbox.unsubscribeFlow.sendEmail' })).toBeInTheDocument();
     expect(mockedPost).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'common.cancel' }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(mockedPost).not.toHaveBeenCalled();
+  });
+
+  it('by email: Send email sends it with the mailto method the user saw', async () => {
+    mockedGet.mockResolvedValueOnce({ data: { method: UNSUBSCRIBE_METHODS.MAILTO, mailto: MAILTO_PREVIEW } });
+    mockedPost.mockResolvedValueOnce({
+      data: { outcome: UNSUBSCRIBE_OUTCOMES.UNSUBSCRIBED, method: UNSUBSCRIBE_METHODS.MAILTO, siblingCount: 0 },
+    });
+    renderRow(newsletter(UNSUBSCRIBE_METHODS.MAILTO));
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'inbox.unsubscribe' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'inbox.unsubscribeFlow.sendEmail' }));
+
+    await waitFor(() =>
+      expect(mockedPost).toHaveBeenCalledWith(expect.stringMatching(/\/emails\/email-1\/unsubscribe$/), {
+        method: UNSUBSCRIBE_METHODS.MAILTO,
+      })
+    );
+  });
+
+  it('by email: never offers to send an email it could not show', async () => {
+    mockedGet.mockRejectedValueOnce(new Error('network'));
+    renderRow(newsletter(UNSUBSCRIBE_METHODS.MAILTO));
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'inbox.unsubscribe' }));
+
+    expect(await screen.findByRole('dialog', { name: 'inbox.unsubscribeFlow.errorTitle' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'inbox.unsubscribeFlow.sendEmail' })).not.toBeInTheDocument();
+    expect(mockedPost).not.toHaveBeenCalled();
+  });
+
+  it('one-click: says no email is sent, without fetching a preview', () => {
+    renderRow(newsletter(UNSUBSCRIBE_METHODS.ONE_CLICK));
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'inbox.unsubscribe' }));
+
+    expect(screen.getByRole('dialog', { name: 'inbox.unsubscribeFlow.confirmTitle' })).toBeInTheDocument();
+    expect(screen.getByText('inbox.unsubscribeFlow.confirmOneClick')).toBeInTheDocument();
+    expect(screen.queryByTestId('unsubscribe-email-preview')).not.toBeInTheDocument();
+    expect(mockedGet).not.toHaveBeenCalled();
   });
 
   it('unsubscribes with the confirmed method, then archives the email and its siblings on request', async () => {

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
 import { ConfirmModal } from 'components/ConfirmModal';
-import { EMOJI_LINK } from 'constants/emojis';
+import { UnsubscribeEmailPreview } from 'components/inbox/actions/UnsubscribeEmailPreview';
+import { EMOJI_EMAIL, EMOJI_LINK } from 'constants/emojis';
 import { UNSUBSCRIBE_METHODS, UNSUBSCRIBE_OUTCOMES, UnsubscribeMethod } from 'constants/unsubscribe';
 import { UNSUBSCRIBE_FLOW_STEPS, UnsubscribeFlow } from 'hooks/useUnsubscribeFlow';
 
@@ -23,20 +24,26 @@ const StepDialog: React.FC<{ flow: UnsubscribeFlow }> = ({ flow }) => {
   const { step, senderName } = flow;
 
     switch (step.kind) {
-      case UNSUBSCRIBE_FLOW_STEPS.CONFIRM:
+      case UNSUBSCRIBE_FLOW_STEPS.CONFIRM: {
+        const isMailto = step.mailto !== null;
         return (
           <ConfirmModal
             isOpen
-            icon={EMOJI_LINK}
-            title={t('inbox.unsubscribeFlow.confirmTitle', { sender: senderName })}
+            icon={isMailto ? EMOJI_EMAIL : EMOJI_LINK}
+            title={t(isMailto ? 'inbox.unsubscribeFlow.confirmMailtoTitle' : 'inbox.unsubscribeFlow.confirmTitle', {
+              sender: senderName,
+            })}
             message={t(CONFIRM_MESSAGE_KEYS[step.action.method], { sender: senderName })}
-            confirmLabel={t('inbox.unsubscribe')}
+            confirmLabel={t(isMailto ? 'inbox.unsubscribeFlow.sendEmail' : 'inbox.unsubscribe')}
             cancelLabel={t('common.cancel')}
             confirmColor={theme.colors.primary.main}
             onConfirm={() => void flow.confirm()}
             onCancel={flow.dismiss}
-          />
+          >
+            {step.mailto && <UnsubscribeEmailPreview message={step.mailto} />}
+          </ConfirmModal>
         );
+      }
       case UNSUBSCRIBE_FLOW_STEPS.OPEN_LINK:
         return (
           <ConfirmModal

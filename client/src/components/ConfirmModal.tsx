@@ -18,6 +18,8 @@ interface ConfirmModalProps {
   /** Optional third action rendered between cancel and confirm. */
   secondaryLabel?: string;
   onSecondary?: () => void;
+  /** Extra content under the message, e.g. a preview of what confirming does. */
+  children?: React.ReactNode;
 }
 
 /** Escape answers the dialog with its cancel action, like clicking the backdrop. */
@@ -53,6 +55,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   onCancel,
   secondaryLabel,
   onSecondary,
+  children,
 }) => {
   useCancelOnEscape(isOpen, onCancel);
 
@@ -94,6 +97,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
       >
         <ConfirmModalHeader icon={icon} title={title} />
         <ConfirmModalBody message={message} />
+        {children && <div style={{ marginTop: theme.spacing.md }}>{children}</div>}
         <ConfirmModalFooter
           confirmLabel={confirmLabel}
           cancelLabel={cancelLabel}

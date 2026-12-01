@@ -5343,6 +5343,9 @@
     "veryLow": "Very Low",
     "tooltip": {
       "correctPrioritization": "Correct prioritization",
+      "scoreOutOfMax": "Priority Score: {{score}}/{{max}}",
+      "scoreBarLabel": "Priority score {{score}} out of {{max}}, split by what contributed to it",
+      "expediteCalculation": "Click to expedite calculation",
       "adjustContext": "Adjust context",
       "learnMore": "Learn more",
       "hoverToSeeDetails": "Hover to see details",

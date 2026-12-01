@@ -1,21 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { theme } from 'theme/theme';
 
-import {
-  TOOLTIP_MAX_WIDTH_SMALL,
-  TOOLTIP_MIN_WIDTH_SMALL,
-  VIEWPORT_HEIGHT_75,
-  Z_INDEX_MODAL_OVERLAY,
-} from 'constants/numbers';
+import { popupContainerStyle, PRIORITY_POPUP_WIDTH_PX } from 'components/priority/tooltip/priorityPopup.styles';
+import { VIEWPORT_HEIGHT_75, Z_INDEX_MODAL_OVERLAY } from 'constants/numbers';
 import { KEY_ESCAPE } from 'constants/strings';
+
+/** Keeps the popup clear of the screen edges on phones. */
+const VIEWPORT_GUTTER_PX = 16;
 
 interface PriorityTooltipContainerProps {
   emailId: string;
   children: React.ReactNode;
-  minWidth?: string;
-  maxWidth?: string;
   /** Escape closes the popover when given. */
   onClose?: () => void;
 }
@@ -33,13 +29,7 @@ function useFocusWhileOpen(dialogRef: React.RefObject<HTMLDivElement | null>): v
   }, [dialogRef]);
 }
 
-export const PriorityTooltipContainer: React.FC<PriorityTooltipContainerProps> = ({
-  emailId,
-  children,
-  minWidth = `${TOOLTIP_MIN_WIDTH_SMALL}px`,
-  maxWidth = `${TOOLTIP_MAX_WIDTH_SMALL}px`,
-  onClose,
-}) => {
+export const PriorityTooltipContainer: React.FC<PriorityTooltipContainerProps> = ({ emailId, children, onClose }) => {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
   useFocusWhileOpen(dialogRef);
@@ -63,18 +53,15 @@ export const PriorityTooltipContainer: React.FC<PriorityTooltipContainerProps> =
         left: '50%',
         top: '50%',
         transform: 'translate(-50%, -50%)',
-        backgroundColor: theme.colors.background.paper,
-        border: `1px solid ${theme.colors.border.light}`,
-        borderRadius: theme.borderRadius.md,
-        padding: theme.spacing.md,
-        boxShadow: theme.shadows.xl,
+        ...popupContainerStyle,
         zIndex: Z_INDEX_MODAL_OVERLAY,
-        minWidth,
-        maxWidth,
+        width: `min(${PRIORITY_POPUP_WIDTH_PX}px, calc(100vw - ${VIEWPORT_GUTTER_PX * 2}px))`,
+        boxSizing: 'border-box',
+        // Focus is moved here only so keyboard users land inside the popup; the
+        // container itself isn't a control, so it shows no focus ring.
+        outline: 'none',
         maxHeight: VIEWPORT_HEIGHT_75,
         overflowY: 'auto',
-        fontSize: theme.typography.fontSize.xs,
-        color: theme.colors.text.primary,
         textAlign: 'left',
       }}
       onClick={event => {

@@ -196,6 +196,18 @@ export const colors = {
     },
   },
 
+  // Priority score popup (Figma "BearlyMail PopUp", #572)
+  priorityPopup: {
+    border: '#D8D8D8',
+    cardBorder: '#F2C18B',
+    barTrack: '#C6B29C',
+    mutedText: '#5D5D5D',
+    closeIcon: '#676767',
+    factorValue: '#F78000',
+    /** Colour per score factor, in breakdown order, on the stacked score bar and its own bar. */
+    factorPalette: ['#F78000', '#FFB665', '#C25E00', '#FFD8A8', '#E9902C'],
+  },
+
   // Focus and hover states
   interactive: {
     hover: '#FCF8F0', // Light White Lace hover
@@ -322,6 +334,7 @@ export const theme = {
     lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
     xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
     inner: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
+    popup: '3px 4px 11.4px 0 rgba(0, 0, 0, 0.25)',
   },
   transitions: {
     default: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',

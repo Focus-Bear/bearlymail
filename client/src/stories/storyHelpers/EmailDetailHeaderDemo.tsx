@@ -40,6 +40,8 @@ badgeI18n.use(initReactI18next).init({
         'priority.low': 'Low',
         'priority.veryLow': 'Very Low',
         'emailDetail.priorityScore': 'Priority Score: {{score}}',
+        'priority.tooltip.scoreOutOfMax': 'Priority Score: {{score}}/{{max}}',
+        'priority.tooltip.scoreBarLabel': 'Priority score {{score}} out of {{max}}, split by what contributed to it',
         'emailDetail.scoreBreakdown': 'Score Breakdown',
         'emailDetail.totalScore': 'Total Score',
         'priority.tooltip.correctPrioritization': 'Correct this prioritisation',

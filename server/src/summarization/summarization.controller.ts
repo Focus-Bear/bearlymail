@@ -16,6 +16,7 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { SUMMARY_TYPES } from "../llm/prompts";
 import { AiCapacityGuard } from "../subscriptions/ai-capacity.guard";
 import { validatePatterns } from "./pattern-matcher";
+import { PhishingCheckService } from "./phishing-check.service";
 import {
   SummarizationRule,
   SummarizationService,
@@ -24,7 +25,10 @@ import {
 @Controller("summarize")
 @UseGuards(JwtAuthGuard, AiCapacityGuard)
 export class SummarizationController {
-  constructor(private readonly summarizationService: SummarizationService) {}
+  constructor(
+    private readonly summarizationService: SummarizationService,
+    private readonly phishingCheckService: PhishingCheckService,
+  ) {}
 
   // Specific routes must come BEFORE parameterized routes to avoid conflicts
   @Get("rules")
@@ -113,7 +117,7 @@ export class SummarizationController {
     @Request() req,
     @Param("id", new ParseUUIDPipe()) id: string,
   ) {
-    const stored = await this.summarizationService.checkAndStorePhishingVerdict(
+    const stored = await this.phishingCheckService.checkAndStore(
       req.user.userId,
       id,
     );

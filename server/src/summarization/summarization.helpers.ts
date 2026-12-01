@@ -74,7 +74,9 @@ export type PhishingContextEmail = PhishingEmailContext & {
  * These signals are passed as context to the LLM; only when the deterministic
  * pre-checks' red flags combine (`deterministicVerdict`) do they decide alone.
  */
-export function buildPhishingContext(allThreadEmails: PhishingContextEmail[]): {
+export function buildPhishingContext(
+  allThreadEmails: PhishingContextEmail[],
+): {
   phishingSignals: PhishingSignals;
 } {
   const phishingSignals = allThreadEmails.reduce(

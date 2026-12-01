@@ -22,6 +22,7 @@ import {
   phishingColumnsFor,
   toStoredPhishingVerdict,
 } from "../summarization/phishing-detection.service";
+import { toPhishingResultFields } from "../summarization/phishing-only-check";
 import { SummarizationService } from "../summarization/summarization.service";
 import { parseCategoryName } from "../utils/category-name.util";
 import { extractEmailAddress } from "../utils/email-address.utils";
@@ -35,41 +36,14 @@ import {
   threadNeedsLocalModelRecategorisation,
 } from "./incremental-recategorise.helper";
 import { IncrementalSummaryHelperService } from "./incremental-summary-helper.service";
+import type {
+  SummaryJobEntry,
+  SummaryLlmCallResult,
+} from "./llm-summary-processor.types";
 import {
   recategoriseRuleThread,
   RuleThreadRecategoriseOutcome,
 } from "./rule-label-recategorise.helper";
-
-type SummaryJobEntry = {
-  job: Job<unknown>;
-  userId: string;
-  emailId: string;
-  email: Email;
-};
-
-type SummaryLlmCallResult = {
-  emailId: string;
-  email: Email;
-  summary: string | null;
-  phishingConfidence: "low" | "medium" | "high" | null;
-  phishingReason: string | null;
-  /** The analysis gave no phishing verdict, so the stored one is kept. */
-  phishingVerdictMissing?: boolean;
-  sentimentScore: number | null;
-  sentimentExplanation: string | null;
-  actionItems: Array<{ description: string; confidence: number }> | null;
-  meetingProposal: {
-    hasProposal: boolean;
-    proposedTime: string | null;
-    proposedTimeText: string | null;
-    topic: string | null;
-    durationMinutes: number | null;
-  } | null;
-  error: unknown;
-  // True when produced by the incremental path, which updates the summary text
-  // and runs the phishing check, but doesn't recompute sentiment or category.
-  incremental?: boolean;
-};
 
 // Constants for summary processing
 const SUMMARY_PROCESSOR_CONSTANTS = {
@@ -386,8 +360,7 @@ export class LLMSummaryProcessorService {
               emailId,
               email,
               summary: incrementalSummary as string,
-              ...toStoredPhishingVerdict(phishing.phishingSignal),
-              phishingVerdictMissing: phishing.phishingVerdictMissing,
+              ...toPhishingResultFields(phishing),
               sentimentScore: null,
               sentimentExplanation: null,
               actionItems: null,

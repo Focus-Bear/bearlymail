@@ -1,4 +1,3 @@
-import { NotFoundException } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 
@@ -119,7 +118,7 @@ describe("SummarizationService", () => {
     jest.clearAllMocks();
   });
 
-  describe("phishing check on its own", () => {
+  describe("checkEmailForPhishing", () => {
     const USER_ID = "user-123";
     const oldEmail = {
       id: "email-old",
@@ -128,81 +127,54 @@ describe("SummarizationService", () => {
       from: "notifications@github.com",
       fromName: "GitHub",
       threadId: "thread-old",
-    };
+    } as unknown as Email;
 
     beforeEach(() => {
-      mockEmailsService.getEmailById.mockResolvedValue(oldEmail);
       mockEmailsService.getThreadEmails.mockResolvedValue([oldEmail]);
     });
 
-    it("stores 'checked, no phishing' when the model clears the email", async () => {
+    it("reports 'checked, no phishing' when the model clears the email", async () => {
       mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
 
-      const stored = await service.checkAndStorePhishingVerdict(
-        USER_ID,
-        oldEmail.id,
-      );
-
-      expect(stored).toEqual({
-        phishingConfidence: null,
-        phishingReason: null,
-        phishingCheckedAt: expect.any(Date),
+      expect(await service.checkEmailForPhishing(USER_ID, oldEmail)).toEqual({
+        phishingSignal: null,
+        phishingVerdictMissing: false,
       });
-      expect(mockEmailRepository.update).toHaveBeenCalledWith(
-        { id: oldEmail.id, userId: USER_ID },
-        stored,
-      );
     });
 
-    it("stores the warning when the model flags the email", async () => {
+    it("reports the warning when the model flags the email", async () => {
       mockLLMService.checkAndConfirmPhishing.mockResolvedValue({
         is_phishing: true,
         confidence: "high",
         reason: "Impersonates GitHub",
       });
 
-      const stored = await service.checkAndStorePhishingVerdict(
-        USER_ID,
-        oldEmail.id,
-      );
-
-      expect(stored).toMatchObject({
-        phishingConfidence: "high",
-        phishingReason: "Impersonates GitHub",
+      expect(await service.checkEmailForPhishing(USER_ID, oldEmail)).toEqual({
+        phishingSignal: { confidence: "high", reason: "Impersonates GitHub" },
+        phishingVerdictMissing: false,
       });
     });
 
-    it("stores nothing when the check gives no verdict, so it can be tried again", async () => {
-      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(undefined);
+    it("reports no verdict when the check fails or throws, never 'safe'", async () => {
+      mockLLMService.checkAndConfirmPhishing
+        .mockResolvedValueOnce(undefined)
+        .mockRejectedValueOnce(new Error("Bedrock down"));
 
-      expect(
-        await service.checkAndStorePhishingVerdict(USER_ID, oldEmail.id),
-      ).toBeNull();
-      expect(mockEmailRepository.update).not.toHaveBeenCalled();
+      for (let attempt = 0; attempt < 2; attempt++) {
+        expect(await service.checkEmailForPhishing(USER_ID, oldEmail)).toEqual({
+          phishingSignal: null,
+          phishingVerdictMissing: true,
+        });
+      }
     });
 
-    it("treats a thrown error as no verdict, never as safe", async () => {
-      mockLLMService.checkAndConfirmPhishing.mockRejectedValue(
-        new Error("Bedrock down"),
-      );
+    it("reuses a recent verdict for the same sender and subject", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
 
-      const result = await service.checkEmailForPhishing(
-        USER_ID,
-        oldEmail as unknown as Email,
-      );
+      await service.checkEmailForPhishing(USER_ID, oldEmail);
+      await service.checkEmailForPhishing(USER_ID, oldEmail);
 
-      expect(result).toEqual({
-        phishingSignal: null,
-        phishingVerdictMissing: true,
-      });
-    });
-
-    it("404s for an unknown email", async () => {
-      mockEmailsService.getEmailById.mockResolvedValue(null);
-
-      await expect(
-        service.checkAndStorePhishingVerdict(USER_ID, "missing"),
-      ).rejects.toBeInstanceOf(NotFoundException);
+      expect(mockLLMService.checkAndConfirmPhishing).toHaveBeenCalledTimes(1);
     });
   });
 

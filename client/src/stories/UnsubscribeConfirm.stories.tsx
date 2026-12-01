@@ -2,6 +2,9 @@
  * The unsubscribe confirm dialog for each method. "By email" shows the exact
  * email that will be sent from the user's account before they agree to send it.
  */
+// The dialog is portalled to <body>, outside Storybook's wrapper, so it needs the app's global font.
+import '../index.css';
+
 import React from 'react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import type { Meta, StoryObj } from '@storybook/react';

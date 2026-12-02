@@ -63,8 +63,7 @@ export const PriorityTooltipBreakdown: React.FC<PriorityTooltipBreakdownProps> =
                 flexShrink: 0,
               }}
             >
-              {item.value >= 0 ? '+' : ''}
-              {item.value.toFixed(0)}
+              {`${item.value >= 0 ? '+' : ''}${item.value.toFixed(0)}`}
             </span>
           </div>
           {item.description && (

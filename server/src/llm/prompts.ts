@@ -110,6 +110,7 @@ export const UTILITY_PROMPT_IDS = {
   SUGGEST_CATEGORY_RULES: "suggest_category_rules",
   CATEGORISE_SUMMARY: "categorise_summary",
   CATEGORISE_SUMMARY_JEV: "categorise_summary_jev",
+  CATEGORISE_SUMMARY_JEV_GITHUB: "categorise_summary_jev_github",
   CATEGORISE_SUMMARY_JEV_FAMILY: "categorise_summary_jev_family",
   SUGGEST_PROTO_CATEGORY: "suggest_proto_category",
   IDENTIFY_CUSTOM_LABELS: "identify_custom_labels",
@@ -253,6 +254,10 @@ const PROMPT_FILE_MAP: Array<{
   {
     file: "categorise-summary-jev.md",
     key: UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV,
+  },
+  {
+    file: "categorise-summary-jev-github.md",
+    key: UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV_GITHUB,
   },
   {
     file: "categorise-summary-jev-family.md",

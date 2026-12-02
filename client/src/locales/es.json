@@ -3888,9 +3888,12 @@
       "openLinkConfirm": "Abrir página",
       "doneTitle": "Te diste de baja de {{sender}}",
       "finishInTabTitle": "Termina la baja en la pestaña nueva",
-      "archiveOffer": "¿Archivar este correo? Todo lo que {{sender}} siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
+      "archiveOffer": "¿Archivar este correo de {{sender}}?",
+      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}?",
+      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}?",
+      "blockWarningTitle": "Esto también bloquea {{address}}",
+      "blockWarningDetail": "Todo lo que envíe a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Ajustes → Entrega de correo electrónico → Remitentes bloqueados.",
+      "archiveAndBlock": "Archivar y bloquear",
       "keep": "Conservar",
       "errorTitle": "No se pudo dar de baja",
       "errorMessage": "Algo salió mal al darte de baja de {{sender}}. Inténtalo de nuevo.",
@@ -5657,8 +5660,11 @@
         "mailto_other": "{{count}} reciben un breve correo de cancelación desde tu cuenta:",
         "link_one": "1 requiere que termines en su sitio web. Recibirás el enlace después.",
         "link_other": "{{count}} requieren que termines en su sitio web. Recibirás los enlaces después.",
-        "archiveNote": "Sus correos en Triage se archivan y lo que envíen después se archiva automáticamente. Puedes deshacerlo en Remitentes bloqueados.",
-        "confirm": "Cancelar suscripción y archivar",
+        "archiveNote": "Sus correos en Triage se archivan.",
+        "blockWarningTitle_one": "Esto también bloquea 1 remitente",
+        "blockWarningTitle_other": "Esto también bloquea {{count}} remitentes",
+        "blockWarningDetail": "Todo lo que envíen a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Remitentes bloqueados.",
+        "confirm": "Cancelar suscripción, archivar y bloquear",
         "cancel": "Cancelar"
       },
       "result": {
@@ -5908,6 +5914,7 @@
       "bodyNotContainsPlaceholder": "enlace de baja\nresumen del día",
       "bodyNotContainsHelp": "Opcional. La regla NO coincide si CUALQUIERA de estas frases aparece en el cuerpo. Útil cuando el mismo remitente envía notificaciones deseadas y no deseadas.",
       "bodyPhraseSeparator": " · ",
+      "notificationSubtypeField": "El tipo de notificación es alguno de",
       "githubStateField": "El estado del PR/issue de GitHub es alguno de",
       "githubProjectStatusField": "El estado del tablero de proyecto de GitHub es alguno de",
       "githubAuthorKindField": "El autor del PR/issue de GitHub es un",
@@ -6146,7 +6153,8 @@
     },
     "guideAI": {
       "description": "Personalice cómo BearlyMail entiende y procesa sus correos electrónicos",
-      "title": "Guía nuestra IA"
+      "title": "Guía nuestra IA",
+      "sectionNavLabel": "Secciones de Guía nuestra IA"
     },
     "hide": "Esconder",
     "hideNonUrgent": "Ocultar correos electrónicos no urgentes durante (horas):",

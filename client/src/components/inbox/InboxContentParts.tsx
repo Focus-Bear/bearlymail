@@ -20,7 +20,11 @@ import { DebugView } from 'components/inbox/DebugView';
 import { EmailListItem } from 'components/inbox/EmailListItem';
 import { EmailListStates } from 'components/inbox/EmailListStates';
 import { FollowUpActions } from 'components/inbox/FollowUpActions';
-import { hasPendingCategorisation, OtherProtoGroup } from 'components/inbox/inboxCategoryHelpers';
+import {
+  hasPendingCategorisation,
+  isClientDerivedCategory,
+  OtherProtoGroup,
+} from 'components/inbox/inboxCategoryHelpers';
 import { familyGroupingAppliesTo, orderCategoriesByFamily } from 'components/inbox/inboxFamilyGrouping';
 import { InboxFamilyHeader } from 'components/inbox/InboxFamilyHeader';
 import { ProtoCategorySubAccordion } from 'components/inbox/ProtoCategorySubAccordion';
@@ -448,7 +452,8 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
       <CategoryAccordion
         key={categoryKey}
         category={categoryName}
-        categoryId={categoryItem.id}
+        // A client-derived section has no server category behind it to configure.
+        categoryId={isClientDerivedCategory(categoryItem) ? null : categoryItem.id}
         categoryKey={categoryKey}
         family={family}
         emails={categoryEmails}
@@ -642,7 +647,7 @@ next.add(family);
       {orderedCategories.map((categoryItem, catIdx) => {
         const categoryKey = getCategoryKey(categoryItem.id, categoryItem.name);
         const isExpanded = expandedCategories.has(categoryKey);
-        const isLoaded = (loadedCategoryNames ?? []).includes(categoryKey);
+        const isLoaded = isClientDerivedCategory(categoryItem) || (loadedCategoryNames ?? []).includes(categoryKey);
         const group = emailCategoryMap.get(categoryKey);
         const categoryEmails = group?.emails ?? [];
 

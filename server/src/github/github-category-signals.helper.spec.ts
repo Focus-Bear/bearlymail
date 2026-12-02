@@ -8,6 +8,7 @@ import {
   selectMetadataLinkForEmail,
   ThreadGithubMetadata,
 } from "./github-category-signals.helper";
+import { parseGithubFactsFields } from "./github-facts-fields";
 
 const GITHUB_SENDER = "qa-tester <notifications@github.com>";
 const EMAIL_RECEIVED_AT = new Date("2026-09-01T10:00:00.000Z");
@@ -254,6 +255,20 @@ describe("formatGithubFactsForPrompt", () => {
     const signals = buildGithubCategorySignals(commentEmail(), null);
 
     expect(formatGithubFactsForPrompt(signals!)).toContain("no fetched status");
+  });
+
+  it("round-trips through parseGithubFactsFields", () => {
+    const signals = buildGithubCategorySignals(commentEmail(), issueMetadata());
+
+    expect(
+      parseGithubFactsFields(formatGithubFactsForPrompt(signals!)),
+    ).toEqual(
+      expect.objectContaining({
+        githubItem: "issue #812 Focus-Bear/Mac-App",
+        githubState: "open",
+        githubProjectStatus: "QA passed (Mac App roadmap)",
+      }),
+    );
   });
 });
 

@@ -23,6 +23,7 @@ unsubscribeI18n.use(initReactI18next).init({
 });
 
 const SENDER = "Michael O'Sullivan";
+const SENDER_ADDRESS = 'michael@news.example.com';
 
 const MAILTO_MESSAGE: UnsubscribeMailtoMessage = {
   to: 'unsubscribe-4f2a9@lists.example.com',
@@ -39,6 +40,7 @@ function confirmFlow(method: UnsubscribeMethod, mailto: UnsubscribeMailtoMessage
     action,
     step: { kind: UNSUBSCRIBE_FLOW_STEPS.CONFIRM, action, mailto },
     senderName: SENDER,
+    senderAddress: SENDER_ADDRESS,
     start: noop,
     confirm: noopAsync,
     openFallbackLink: noop,

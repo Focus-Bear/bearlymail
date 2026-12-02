@@ -5,8 +5,8 @@
  */
 import { Email, InboxMode } from 'types/email';
 
-import { CategoryGroup, groupEmailsByCategory } from 'components/inbox/CategoryAccordion';
-import { CATEGORY_KEY_PENDING, CATEGORY_OTHER } from 'constants/strings';
+import { CategoryGroup, getEmailGroupKey, groupEmailsByCategory } from 'components/inbox/CategoryAccordion';
+import { CATEGORY_DANGEROUS_PHISHING, CATEGORY_KEY_PENDING, CATEGORY_OTHER } from 'constants/strings';
 import { getCategoryKey } from 'hooks/useEmailFetching';
 import { CategorySummaryItem } from 'store/slices/emailSlice';
 import { CATEGORY_KEY_UNCATEGORIZED } from 'store/slices/inboxDataSlice';
@@ -185,10 +185,98 @@ export function shouldFetchProtoCategories(
   return expandedCategories.has(getCategoryKey(otherCategory.id, otherCategory.name));
 }
 
+type DisplayCategory = { id: string | null; name: string; count: number };
+
+/**
+ * Sections the client builds from rows it already holds, with no server summary entry
+ * behind them: never fetched, never configured, and always loaded.
+ */
+export function isClientDerivedCategory(category: { id?: string | null }): boolean {
+  return category.id === CATEGORY_DANGEROUS_PHISHING;
+}
+
+/** The summary bucket that counted this row: its pending bucket, else its category. */
+function summaryBucketKeyOf(email: Email): string {
+  if (email.isCategoryPending) {
+    return CATEGORY_KEY_PENDING;
+  }
+  return getCategoryKey(email.category_id, email.category ?? CATEGORY_OTHER);
+}
+
+/**
+ * Loaded rows that render in the Dangerous / Phishing section, counted by the summary
+ * bucket that still counts them. The server summary has no phishing bucket, so without
+ * this the source category kept the thread in its count while its section had no row
+ * for it — a header with a count and nothing under it (report 2026-12-01).
+ */
+export function countPhishingRowsBySummaryBucket(filteredEmails: Email[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  filteredEmails.forEach(email => {
+    if (getEmailGroupKey(email) !== CATEGORY_DANGEROUS_PHISHING) {
+      return;
+    }
+    const bucketKey = summaryBucketKeyOf(email);
+    counts.set(bucketKey, (counts.get(bucketKey) ?? 0) + 1);
+  });
+  return counts;
+}
+
+/** Where the store's rows for one summary bucket went, for the admin empty-category panel. */
+export interface CategoryRowPlacement {
+  /** Rows the summary bucket counts (by category_id / pending flag). */
+  stored: number;
+  /** Of those, rows hidden because the local copy says archived. */
+  archivedLocally: number;
+  /** Of those, rows rendered under a different section (e.g. Dangerous / Phishing). */
+  renderedElsewhere: number;
+}
+
+export function describeCategoryRowPlacement(emails: Email[], categoryKey: string): CategoryRowPlacement {
+  const stored = emails.filter(email => summaryBucketKeyOf(email) === categoryKey);
+  const visible = stored.filter(email => !email.isArchived);
+  return {
+    stored: stored.length,
+    archivedLocally: stored.length - visible.length,
+    renderedElsewhere: visible.filter(email => getEmailGroupKey(email) !== categoryKey).length,
+  };
+}
+
+/**
+ * Moves the phishing rows' counts out of the summary buckets that hold them into a
+ * client-derived Dangerous / Phishing section, so every header count matches the rows
+ * rendered under it. A category left with no rows only because of that move is dropped
+ * even for the admin debug view: its emptiness is explained, not a bug to inspect.
+ */
+function moveRowsToPhishingSection(
+  categories: DisplayCategory[],
+  filteredEmails: Email[],
+  includeEmpty: boolean
+): DisplayCategory[] {
+  const movedByKey = countPhishingRowsBySummaryBucket(filteredEmails);
+  if (movedByKey.size === 0) {
+    return includeEmpty ? categories : categories.filter(cat => cat.count > 0);
+  }
+  const adjusted: DisplayCategory[] = [];
+  categories.forEach(cat => {
+    const moved = movedByKey.get(getCategoryKey(cat.id, cat.name)) ?? 0;
+    const count = Math.max(0, cat.count - moved);
+    const isEmptiedByMove = moved > 0 && count === 0;
+    if (count > 0 || (includeEmpty && !isEmptiedByMove)) {
+      adjusted.push({ ...cat, count });
+    }
+  });
+  const phishingCount = Array.from(movedByKey.values()).reduce((sum, moved) => sum + moved, 0);
+  return [
+    ...adjusted,
+    { id: CATEGORY_DANGEROUS_PHISHING, name: CATEGORY_DANGEROUS_PHISHING, count: phishingCount },
+  ];
+}
+
 /**
  * Categories to render as sections. A category whose reconciled count is 0 has no
  * rows to show and is left out (issue #2062), except when `includeEmpty` is set so
- * an admin in debug mode can still open its diagnostic panel.
+ * an admin in debug mode can still open its diagnostic panel. Loaded phishing rows
+ * get their own section (see moveRowsToPhishingSection).
  */
 export function buildDisplayCategories(
   summaryCategories: CategorySummaryItem[] | null,
@@ -196,8 +284,8 @@ export function buildDisplayCategories(
   stableCategoryOrder: string[],
   mode: InboxMode,
   includeEmpty = false
-): Array<{ id: string | null; name: string; count: number }> {
-  const source: Array<{ id: string | null; name: string; count: number }> =
+): DisplayCategory[] {
+  const source: DisplayCategory[] =
     summaryCategories ??
     groupEmailsByCategory(filteredEmails, mode).map(grp => ({
       id: null,
@@ -208,7 +296,7 @@ export function buildDisplayCategories(
   // Fix #1258: merge entries with duplicate display names (server-side dedup is
   // the primary fix; this is a defensive frontend layer that prevents duplicate
   // accordions if stale cached data slips through).
-  const mergedByName = new Map<string, { id: string | null; name: string; count: number }>();
+  const mergedByName = new Map<string, DisplayCategory>();
   for (const cat of source) {
     const existing = mergedByName.get(cat.name);
     if (existing) {
@@ -220,9 +308,12 @@ export function buildDisplayCategories(
   }
   const mergedSource = Array.from(mergedByName.values());
 
-  const nonEmptySource = includeEmpty ? mergedSource : mergedSource.filter(cat => cat.count > 0);
+  // Without a summary the sections are already grouped from the rows themselves.
+  const nonEmptySource = summaryCategories
+    ? moveRowsToPhishingSection(mergedSource, filteredEmails, includeEmpty)
+    : mergedSource.filter(cat => includeEmpty || cat.count > 0);
   if (stableCategoryOrder.length === 0) {
-    return pinPendingCategoryFirst(nonEmptySource);
+    return pinLeadingCategories(nonEmptySource);
   }
   const orderMap = new Map(stableCategoryOrder.map((key, idx) => [key, idx]));
   const sorted = nonEmptySource.slice().sort((itemA, itemB) => {
@@ -232,7 +323,7 @@ export function buildDisplayCategories(
     const orderB = orderMap.get(keyB) ?? Number.MAX_SAFE_INTEGER;
     return orderA - orderB;
   });
-  return pinPendingCategoryFirst(sorted);
+  return pinLeadingCategories(sorted);
 }
 
 /** True for the "AI deciding category" summary entry (threads still being categorised). */
@@ -248,13 +339,13 @@ export function hasPendingCategorisation(categories: Array<{ id?: string | null;
 /**
  * The pending bucket always renders first: it is where a new user's mail sits
  * until categorisation finishes, and its threads move out on their own. Pinning
- * it also keeps it from jumping around as the stable order is rebuilt.
+ * it also keeps it from jumping around as the stable order is rebuilt. The
+ * Dangerous / Phishing section follows it, so a likely phishing thread is seen
+ * before anything that might act on it.
  */
-function pinPendingCategoryFirst<T extends { id: string | null }>(categories: T[]): T[] {
-  const pendingIndex = categories.findIndex(isPendingCategoryItem);
-  if (pendingIndex <= 0) {
-    return categories;
-  }
-  const pending = categories[pendingIndex];
-  return [pending, ...categories.slice(0, pendingIndex), ...categories.slice(pendingIndex + 1)];
+function pinLeadingCategories<T extends { id: string | null }>(categories: T[]): T[] {
+  const isLeading = (category: T) => isPendingCategoryItem(category) || isClientDerivedCategory(category);
+  const pending = categories.filter(isPendingCategoryItem);
+  const phishing = categories.filter(isClientDerivedCategory);
+  return [...pending, ...phishing, ...categories.filter(category => !isLeading(category))];
 }

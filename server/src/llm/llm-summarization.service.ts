@@ -50,7 +50,8 @@ export interface StructuredSummary {
 
 /** Structured summary plus the verdict from the dedicated phishing check. */
 export type SummaryWithPhishing = StructuredSummary & {
-  phishing: PhishingLLMResult | null;
+  /** null: no signs of phishing. undefined: the check failed, so no verdict. */
+  phishing: PhishingLLMResult | null | undefined;
 };
 
 /**
@@ -449,8 +450,9 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
    * Run alongside the summary call so summarisation and phishing detection each
    * get a focused prompt — small models (Nova Micro) follow one-job prompts more
    * reliably than the combined summary+phishing prompt, and this avoids the
-   * combined-prompt false positives. Returns null if the check can't be parsed
-   * (treated as "no verdict" — the summary prompt carries no phishing field).
+   * combined-prompt false positives. Returns null when the model judged the
+   * email legitimate, and undefined when the check failed or couldn't be
+   * parsed: "no verdict", so a verdict stored earlier is kept, not cleared.
    */
   async checkPhishingOnly(
     emailBody: string,
@@ -458,7 +460,7 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
     phishingSignals: PhishingSignals,
     provider?: LLMProvider,
     userId?: string,
-  ): Promise<PhishingLLMResult | null> {
+  ): Promise<PhishingLLMResult | null | undefined> {
     const deterministic = phishingSignals.deterministicVerdict;
     if (deterministic) {
       // Red flags combined into a verdict the model may not overrule; asking it
@@ -473,7 +475,7 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
       userId,
       operation: LLM_OP_CHECK_PHISHING_ONLY,
     });
-    return outcome.ok ? outcome.verdict : null;
+    return outcome.ok ? outcome.verdict : undefined;
   }
 
   /**
@@ -490,8 +492,7 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
     provider: LLMProvider | undefined;
     userId: string | undefined;
     operation:
-      | typeof LLM_OP_CHECK_PHISHING_ONLY
-      | typeof LLM_OP_CONFIRM_PHISHING;
+      typeof LLM_OP_CHECK_PHISHING_ONLY | typeof LLM_OP_CONFIRM_PHISHING;
   }): Promise<{ ok: boolean; verdict: PhishingLLMResult | null }> {
     const {
       emailBody,
@@ -544,11 +545,11 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
           // deterministic red flag is never Jev's to clear.
           ...(operation === LLM_OP_CHECK_PHISHING_ONLY &&
             phishingSignals.redFlags.length === 0 && {
-            jevDecision: {
-              kind: JEV_DECISION_KINDS.PHISHING_CLEARANCE,
-              input: {},
-            },
-          }),
+              jevDecision: {
+                kind: JEV_DECISION_KINDS.PHISHING_CLEARANCE,
+                input: {},
+              },
+            }),
         },
         provider,
         userId,
@@ -577,13 +578,13 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
    * configured (or the confirmation call fails), the primary verdict stands.
    */
   async confirmPhishingVerdict(options: {
-    verdict: PhishingLLMResult | null;
+    verdict: PhishingLLMResult | null | undefined;
     emailBody: string;
     emailSubject: string;
     phishingSignals: PhishingSignals;
     primaryProvider: LLMProvider | undefined;
     userId?: string;
-  }): Promise<PhishingLLMResult | null> {
+  }): Promise<PhishingLLMResult | null | undefined> {
     const {
       verdict,
       emailBody,

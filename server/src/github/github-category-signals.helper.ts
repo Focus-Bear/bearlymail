@@ -31,6 +31,7 @@ import {
   isGitHubNotificationEmail,
   ParsedGitHubLink,
 } from "./github.service";
+import { GITHUB_FACTS_FIELD_SEPARATOR } from "./github-facts-fields";
 import type { GithubNotificationLinkType } from "./github-link-type.util";
 import {
   detectGithubNotificationFacts,
@@ -88,7 +89,6 @@ export interface GithubCategorySignals {
   metadataStale: boolean;
 }
 
-const PROMPT_FIELD_SEPARATOR = " · ";
 const LIST_SEPARATOR = ", ";
 const NO_FACTS_LABEL = "none available";
 const BOT_LOGIN_SUFFIX_PATTERN = /\[bot\]$/i;
@@ -405,7 +405,7 @@ export function formatGithubFactsForPrompt(
   } else if (signals.metadataStale) {
     parts.push("no fetched status");
   }
-  return parts.join(PROMPT_FIELD_SEPARATOR);
+  return parts.join(GITHUB_FACTS_FIELD_SEPARATOR);
 }
 
 /** `GitHub facts: …` / `GitHub facts: none available` for decision traces. */

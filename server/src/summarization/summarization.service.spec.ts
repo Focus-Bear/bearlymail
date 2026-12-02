@@ -159,7 +159,7 @@ describe("SummarizationService", () => {
         "thread-123",
         "et-123",
         "summary",
-        "bullet-points",
+        { summaryType: "bullet-points" },
       );
 
       expect(mockEmailRepository.update).toHaveBeenCalledWith(
@@ -169,6 +169,59 @@ describe("SummarizationService", () => {
           summarySource: "llm",
           summaryType: "bullet-points",
         },
+      );
+    });
+
+    it("stores the phishing verdict of the re-run analysis", async () => {
+      mockEmailsService.getThreadEmails.mockResolvedValue([
+        { id: "email-123", receivedAt: new Date("2024-01-01") },
+      ]);
+
+      await service.persistSummaryForThread(
+        "user-123",
+        "thread-123",
+        "et-123",
+        "summary",
+        {
+          phishingSignal: {
+            confidence: "high",
+            reason: "Claims to be SendGrid from botmd.io.",
+          },
+        },
+      );
+
+      expect(mockEmailRepository.update).toHaveBeenCalledWith(
+        expect.objectContaining({ id: expect.anything() }),
+        {
+          summary: "summary",
+          summarySource: "llm",
+          summaryType: null,
+          phishingConfidence: "high",
+          phishingReason: "Claims to be SendGrid from botmd.io.",
+          phishingCheckedAt: expect.any(Date),
+        },
+      );
+    });
+
+    it("clears the stored verdict when the re-run analysis finds none", async () => {
+      mockEmailsService.getThreadEmails.mockResolvedValue([
+        { id: "email-123", receivedAt: new Date("2024-01-01") },
+      ]);
+
+      await service.persistSummaryForThread(
+        "user-123",
+        "thread-123",
+        "et-123",
+        "summary",
+        { phishingSignal: null },
+      );
+
+      expect(mockEmailRepository.update).toHaveBeenCalledWith(
+        expect.objectContaining({ id: expect.anything() }),
+        expect.objectContaining({
+          phishingConfidence: null,
+          phishingReason: null,
+        }),
       );
     });
 
@@ -470,6 +523,91 @@ describe("SummarizationService", () => {
       expect(result.phishingSignal).toMatchObject({
         confidence: "high",
         reason: expect.stringContaining("Twilio SendGrid"),
+      });
+      expect(result.phishingVerdictMissing).toBe(false);
+    });
+
+    describe("when there is no verdict at all", () => {
+      const ordinaryEmail = {
+        id: "email-ordinary",
+        subject: "Lunch on Friday?",
+        body: "Are you free for lunch on Friday?",
+        from: "sam@example.com",
+        fromName: "Sam",
+        threadId: "thread-ordinary",
+      };
+
+      beforeEach(() => {
+        mockEmailsService.getEmailById.mockResolvedValue(ordinaryEmail);
+        mockEmailsService.getThreadEmails.mockResolvedValue([ordinaryEmail]);
+        mockUsersService.findOneForAuth.mockResolvedValue({
+          email: "user@example.com",
+        });
+      });
+
+      it("says so when the phishing check failed, instead of calling the email safe", async () => {
+        mockLLMService.summarizeEmailWithPhishingCheck.mockResolvedValue({
+          summary: "Sam asks about lunch.",
+          phishing: undefined,
+        });
+
+        const result = await service.summarizeEmailWithPhishing(
+          "user-123",
+          ordinaryEmail.id,
+          { type: "tldr" as const },
+        );
+
+        expect(result.phishingSignal).toBeNull();
+        expect(result.phishingVerdictMissing).toBe(true);
+      });
+
+      it("does not cache a failed check, so the next run asks again", async () => {
+        mockLLMService.summarizeEmailWithPhishingCheck.mockResolvedValue({
+          summary: "Sam asks about lunch.",
+          phishing: undefined,
+        });
+
+        await service.summarizeEmailWithPhishing("user-123", ordinaryEmail.id, {
+          type: "tldr" as const,
+        });
+        await service.summarizeEmailWithPhishing("user-123", ordinaryEmail.id, {
+          type: "tldr" as const,
+        });
+
+        expect(
+          mockLLMService.summarizeEmailWithPhishingCheck,
+        ).toHaveBeenCalledTimes(2);
+      });
+
+      it("says so when the model failed and the rules found nothing", async () => {
+        mockLLMService.summarizeEmailWithPhishingCheck.mockRejectedValue(
+          new Error("LLM service unavailable"),
+        );
+        mockLLMService.summarizeEmail.mockResolvedValue("Fallback summary");
+
+        const result = await service.summarizeEmailWithPhishing(
+          "user-123",
+          ordinaryEmail.id,
+          { type: "tldr" as const },
+        );
+
+        expect(result.phishingVerdictMissing).toBe(true);
+      });
+
+      it("still gives a clean verdict when the check ran and found nothing", async () => {
+        mockLLMService.summarizeEmailWithPhishingCheck.mockResolvedValue({
+          summary: "Sam asks about lunch.",
+          phishing: null,
+        });
+
+        const result = await service.summarizeEmailWithPhishing(
+          "user-123",
+          ordinaryEmail.id,
+          { type: "tldr" as const },
+        );
+
+        expect(result.phishingSignal).toBeNull();
+        expect(result.phishingVerdictMissing).toBe(false);
       });
     });
 

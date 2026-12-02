@@ -1552,7 +1552,11 @@
     "focusBearDurationTooLong": "Una tarea puede durar hasta 24 horas.",
     "focusBearDurationMinutes": "{{minutes}} min",
     "focusBearDurationHours": "{{hours}} h",
-    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "remoteImages": {
+      "blocked": "Las imágenes están ocultas para que los remitentes no sepan cuándo abres este correo.",
+      "show": "Mostrar imágenes"
+    }
   },
   "contacts": {
     "title": "Contactos",
@@ -1820,8 +1824,8 @@
     },
     "search": {
       "label": "Buscar artículos de ayuda",
-      "placeholder": "Busca en la ayuda, p. ej. «posponer», «conectar Outlook», «no me llegan correos»",
-      "noResults": "Ningún artículo coincide con «{{query}}». Prueba con otras palabras o usa Enviar comentarios arriba para preguntarnos directamente.",
+      "placeholder": "Busca en la ayuda, p. ej. «conectar Outlook»",
+      "noResults": "Ningún artículo coincide con «{{query}}». Prueba con otras palabras, o borra la búsqueda y usa Enviar comentarios para preguntarnos directamente.",
       "resultsLabel": "Resultados de la búsqueda"
     },
     "articles": {
@@ -2074,7 +2078,7 @@
             "title": "Entrega de correo electrónico",
             "item0": "Cuentas de Correo: conecta Gmail, Outlook / Office 365, Zoho o cualquier cuenta IMAP. Vuelve a conectar una cuenta aquí si deja de sincronizarse.",
             "item1": "Agrupación de correos electrónicos: con qué frecuencia llega el correo (Calma, Equilibrado o Siempre activo), o tus propios días y horas.",
-            "item2": "Suscripciones: date de baja de varias listas de correo a la vez.",
+            "item2": "Suscripciones a boletines: date de baja de varias listas de correo a la vez.",
             "item3": "Remitentes bloqueados: desbloquea personas y bloquea palabras clave en el asunto.",
             "item4": "Firma de Correo Electrónico y Seguimiento de aperturas."
           },
@@ -2204,7 +2208,7 @@
           },
           "section4": {
             "title": "Contactar con soporte",
-            "content": "Usa Enviar comentarios en la parte superior de cualquier página de Ayuda para informar de un error o sugerir una mejora. Puedes adjuntar una captura de pantalla, y leemos todos los mensajes. También puedes escribir a support@focusbear.io."
+            "content": "Usa Enviar comentarios para informar de un error o sugerir una mejora. Está debajo del buscador en la página de Ayuda y en la parte superior de cada artículo de ayuda. Puedes adjuntar una captura de pantalla, y leemos todos los mensajes. También puedes escribir a support@focusbear.io."
           }
         }
       },
@@ -2720,8 +2724,8 @@
           },
           "section3": {
             "title": "Limpiar varias a la vez",
-            "content": "Suscripciones muestra las listas de correo que te escribieron en los últimos 90 días, empezando por las más activas.",
-            "item0": "Ve a Ajustes → Entrega de correo electrónico → Suscripciones y haz clic en el título para abrir la lista.",
+            "content": "Suscripciones a boletines muestra las listas de correo que te escribieron en los últimos 90 días, empezando por las más activas.",
+            "item0": "Ve a Ajustes → Entrega de correo electrónico → Suscripciones a boletines y haz clic en el título para abrir la lista.",
             "item1": "Marca las que no quieras y haz clic en Cancelar suscripción y archivar.",
             "item2": "Revisa lo que va a pasar y haz clic en Cancelar suscripción y archivar para confirmar.",
             "item3": "Sus correos en Clasificación se archivan y los remitentes se añaden a Remitentes bloqueados. Algunas requieren que termines en su sitio web; al final recibes los enlaces."
@@ -3877,9 +3881,12 @@
       "openLinkConfirm": "Abrir página",
       "doneTitle": "Te diste de baja de {{sender}}",
       "finishInTabTitle": "Termina la baja en la pestaña nueva",
-      "archiveOffer": "¿Archivar este correo? Todo lo que {{sender}} siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
+      "archiveOffer": "¿Archivar este correo de {{sender}}?",
+      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}?",
+      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}?",
+      "blockWarningTitle": "Esto también bloquea {{address}}",
+      "blockWarningDetail": "Todo lo que envíe a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Ajustes → Entrega de correo electrónico → Remitentes bloqueados.",
+      "archiveAndBlock": "Archivar y bloquear",
       "keep": "Conservar",
       "errorTitle": "No se pudo dar de baja",
       "errorMessage": "Algo salió mal al darte de baja de {{sender}}. Inténtalo de nuevo.",
@@ -5445,7 +5452,25 @@
       "loading": "Cargando explicación de prioridad...",
       "loadError": "No se pudo cargar la explicación de prioridad.",
       "noData": "Aún no hay un desglose de prioridad disponible.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "dialogLabel": "Detalles de prioridad y phishing",
+      "phishing": {
+        "heading": "Comprobación de phishing",
+        "why": "Por qué:",
+        "senderChecks": "Comprobaciones del remitente (solo del dominio de envío)",
+        "verdict": {
+          "phishing": "Phishing",
+          "suspicious": "Sospechoso",
+          "safe": "Sin señales de phishing",
+          "notChecked": "Aún no comprobado"
+        },
+        "explanation": {
+          "phishing": "BearlyMail marcó este correo como phishing.",
+          "suspicious": "BearlyMail notó algo inusual, pero no lo suficiente para avisarte.",
+          "safe": "BearlyMail revisó este correo y no encontró señales de phishing.",
+          "notChecked": "La comprobación de phishing se hace con el resumen de IA. Abre el correo y vuelve a generar su resumen para comprobarlo ahora."
+        }
+      }
     },
     "veryLow": "Muy bajo"
   },
@@ -5596,7 +5621,7 @@
       "unblock": "Desbloquear"
     },
     "subscriptions": {
-      "title": "Suscripciones",
+      "title": "Suscripciones a boletines",
       "description": "Boletines y listas de correo que te escribieron en los últimos 90 días, los más activos primero. Marca los que no quieras: BearlyMail cancela tu suscripción, archiva sus correos en Triage y archiva automáticamente lo que sigan enviando.",
       "loading": "Buscando tus suscripciones…",
       "loadError": "No se pudieron cargar tus suscripciones.",
@@ -5628,8 +5653,11 @@
         "mailto_other": "{{count}} reciben un breve correo de cancelación desde tu cuenta:",
         "link_one": "1 requiere que termines en su sitio web. Recibirás el enlace después.",
         "link_other": "{{count}} requieren que termines en su sitio web. Recibirás los enlaces después.",
-        "archiveNote": "Sus correos en Triage se archivan y lo que envíen después se archiva automáticamente. Puedes deshacerlo en Remitentes bloqueados.",
-        "confirm": "Cancelar suscripción y archivar",
+        "archiveNote": "Sus correos en Triage se archivan.",
+        "blockWarningTitle_one": "Esto también bloquea 1 remitente",
+        "blockWarningTitle_other": "Esto también bloquea {{count}} remitentes",
+        "blockWarningDetail": "Todo lo que envíen a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Remitentes bloqueados.",
+        "confirm": "Cancelar suscripción, archivar y bloquear",
         "cancel": "Cancelar"
       },
       "result": {
@@ -5879,6 +5907,7 @@
       "bodyNotContainsPlaceholder": "enlace de baja\nresumen del día",
       "bodyNotContainsHelp": "Opcional. La regla NO coincide si CUALQUIERA de estas frases aparece en el cuerpo. Útil cuando el mismo remitente envía notificaciones deseadas y no deseadas.",
       "bodyPhraseSeparator": " · ",
+      "notificationSubtypeField": "El tipo de notificación es alguno de",
       "githubStateField": "El estado del PR/issue de GitHub es alguno de",
       "githubProjectStatusField": "El estado del tablero de proyecto de GitHub es alguno de",
       "githubAuthorKindField": "El autor del PR/issue de GitHub es un",
@@ -6117,7 +6146,8 @@
     },
     "guideAI": {
       "description": "Personalice cómo BearlyMail entiende y procesa sus correos electrónicos",
-      "title": "Guía nuestra IA"
+      "title": "Guía nuestra IA",
+      "sectionNavLabel": "Secciones de Guía nuestra IA"
     },
     "hide": "Esconder",
     "hideNonUrgent": "Ocultar correos electrónicos no urgentes durante (horas):",

@@ -87,6 +87,42 @@ export interface PhishingEmailContext {
   senderAuthResults?: SenderAuthResults | null;
 }
 
+/** The phishing columns stored on an email. */
+export interface StoredPhishingVerdict {
+  phishingConfidence: PhishingConfidence | null;
+  phishingReason: string | null;
+  phishingCheckedAt: Date;
+}
+
+/**
+ * The stored columns for a full analysis's verdict. No verdict clears them: a
+ * full analysis supersedes whatever an earlier one stored. `phishingCheckedAt`
+ * marks the email as checked, so "no warning" reads as safe, not unchecked.
+ */
+export function toStoredPhishingVerdict(
+  signal: PhishingSignal | null | undefined,
+): StoredPhishingVerdict {
+  return {
+    phishingConfidence: signal?.confidence ?? null,
+    phishingReason: signal?.reason ?? null,
+    phishingCheckedAt: new Date(),
+  };
+}
+
+/**
+ * The columns to store for an analysis result, or none when it gave no
+ * verdict at all (the model left the phishing answer out, or failed and the
+ * rules found nothing): an earlier warning must not be cleared by silence.
+ */
+export function phishingColumnsFor(result: {
+  phishingSignal?: PhishingSignal | null;
+  phishingVerdictMissing?: boolean;
+}): StoredPhishingVerdict | Record<string, never> {
+  return result.phishingVerdictMissing
+    ? {}
+    : toStoredPhishingVerdict(result.phishingSignal);
+}
+
 /**
  * The phishing verdict returned by the LLM as part of the summarisation response.
  */

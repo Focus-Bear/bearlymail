@@ -79,7 +79,10 @@
       "selectTier": "Seleccionar nivel",
       "revokePlan": "Revocar plan",
       "resetUsage": "Restablecer uso",
-      "managedByRevenueCat": "La facturación se gestiona con RevenueCat: los cambios manuales de plan están deshabilitados"
+      "managedByRevenueCat": "La facturación se gestiona con RevenueCat: los cambios manuales de plan están deshabilitados",
+      "stripeBilled": "Facturado vía Stripe",
+      "stripeCustomerNoSubscription": "Cliente de Stripe, sin suscripción activa",
+      "managedByStripe": "Una suscripción de Stripe factura a esta organización: cámbiala o cancélala en Stripe"
     },
     "reencryption": {
       "title": "Recifrado de datos KMS",
@@ -7013,6 +7016,10 @@
         "purchaseError": "Algo salió mal con la compra. Inténtalo de nuevo — no se te ha cobrado a menos que hayas visto una confirmación de pago.",
         "planUnavailable": "Ese plan no está disponible para comprar en este momento. Inténtalo más tarde o contáctanos.",
         "loadError": "No se pudieron cargar los planes. Inténtalo de nuevo más tarde.",
+        "manageBilling": "Gestionar facturación",
+        "openingBillingPortal": "Abriendo facturación…",
+        "billingPortalError": "No se pudo abrir la facturación. Vuelve a intentarlo o contáctanos.",
+        "changeInBillingNote": "Ya tienes una suscripción. Para cambiarla o cancelarla, usa Gestionar facturación: elegir un plan aquí iniciaría una segunda suscripción.",
         "purchaseSuccessToast": "Tu plan ya está activo."
       }
     }

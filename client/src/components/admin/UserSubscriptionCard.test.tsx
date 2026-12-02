@@ -131,4 +131,31 @@ describe('UserSubscriptionCard', () => {
       'admin.dashboard.managedByRevenueCat'
     );
   });
+
+  it('marks a Stripe-billed org and disables grant and revoke so admins cannot expire a paying org', () => {
+    render(
+      <UserSubscriptionCard
+        userData={buildUser({ org: buildOrg({ hasStripeSubscription: true, hasStripeCustomer: true }) })}
+        {...noopHandlers}
+      />
+    );
+
+    expect(screen.getByTestId('org-plan-stripe-billed')).toBeInTheDocument();
+    expect(screen.getByTestId('grant-plan-button')).toBeDisabled();
+    expect(screen.getByTestId('revoke-plan-button')).toBeDisabled();
+    expect(screen.getByTestId('revoke-plan-button')).toHaveAttribute('title', 'admin.dashboard.managedByStripe');
+  });
+
+  it('flags an expired org that still has a Stripe customer, so support knows to check Stripe', () => {
+    render(
+      <UserSubscriptionCard
+        userData={buildUser({ org: buildOrg({ planStatus: 'expired', hasStripeCustomer: true }) })}
+        {...noopHandlers}
+      />
+    );
+
+    expect(screen.getByTestId('org-plan-stripe-customer')).toBeInTheDocument();
+    expect(screen.queryByTestId('org-plan-stripe-billed')).not.toBeInTheDocument();
+    expect(screen.getByTestId('grant-plan-button')).toBeEnabled();
+  });
 });

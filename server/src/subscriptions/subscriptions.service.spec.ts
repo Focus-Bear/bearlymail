@@ -1,3 +1,4 @@
+import { ConflictException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
@@ -1859,6 +1860,8 @@ describe("SubscriptionsService", () => {
         trialEndsAt: null,
         maxSeats: 5,
         hasRevenueCatSubscription: true,
+        hasStripeSubscription: false,
+        hasStripeCustomer: false,
       });
     });
 
@@ -1974,6 +1977,21 @@ describe("SubscriptionsService", () => {
       expect(orgRepository.save).not.toHaveBeenCalled();
     });
 
+    it("should refuse (409) when a Stripe subscription is billing the org", async () => {
+      memberRepository.findOne.mockResolvedValue(
+        mockPartial({ organizationId: "org-1" }),
+      );
+      orgRepository.findOne.mockResolvedValue({
+        ...freshOrg(),
+        stripeSubscriptionId: "sub_live",
+      } as Organization);
+
+      await expect(
+        service.adminGrantPlan("admin-1", "user-1", "bearlymail_growth"),
+      ).rejects.toThrow(/Stripe/);
+      expect(orgRepository.save).not.toHaveBeenCalled();
+    });
+
     it("should reject an unknown tier", async () => {
       await expect(
         service.adminGrantPlan("admin-1", "user-1", "bearlymail_bogus"),
@@ -2021,6 +2039,25 @@ describe("SubscriptionsService", () => {
       await expect(
         service.adminRevokePlan("admin-1", "user-1"),
       ).rejects.toThrow(/RevenueCat/);
+      expect(orgRepository.save).not.toHaveBeenCalled();
+    });
+
+    // Revoking here while Stripe keeps billing would show the org as expired
+    // while its owner is still charged.
+    it("should refuse (409) when a Stripe subscription is billing the org", async () => {
+      memberRepository.findOne.mockResolvedValue(
+        mockPartial({ organizationId: "org-1" }),
+      );
+      orgRepository.findOne.mockResolvedValue({
+        ...mockOrg,
+        revenueCatOrgSubscriptionId: null,
+        planStatus: "active",
+        stripeSubscriptionId: "sub_live",
+      } as Organization);
+
+      await expect(
+        service.adminRevokePlan("admin-1", "user-1"),
+      ).rejects.toThrow(/Stripe/);
       expect(orgRepository.save).not.toHaveBeenCalled();
     });
 
@@ -2074,6 +2111,7 @@ describe("SubscriptionsService — Stripe webhooks", () => {
   let orgRepo: { findOne: jest.Mock; save: jest.Mock };
   let memberRepo: { find: jest.Mock };
   let captureEvent: jest.Mock;
+  let createCheckoutSession: jest.Mock;
 
   const makeOrg = () => ({
     id: "org-1",
@@ -2109,10 +2147,14 @@ describe("SubscriptionsService — Stripe webhooks", () => {
       bearlymail_growth: "price_growth",
       bearlymail_enterprise: "price_enterprise",
     };
+    createCheckoutSession = jest
+      .fn()
+      .mockResolvedValue("https://checkout.stripe.test/session");
     const stripeMock = {
       isConfigured: () => true,
       tierForPriceId: (id: string) => tierByPrice[id] ?? null,
       priceIdForTier: (tier: string) => currentPriceByTier[tier] ?? null,
+      createCheckoutSession,
     };
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -2255,6 +2297,80 @@ describe("SubscriptionsService — Stripe webhooks", () => {
     expect(saved.stripeSubscriptionId).toBeNull();
     expect(saved.maxSeats).toBe(1);
     expect(saved.grandfatheredEmailTracking).toBe(false);
+  });
+
+  describe("when the org is billed by a different subscription", () => {
+    const billedBySub2 = () => ({
+      ...makeOrg(),
+      planStatus: ORG_PLAN_STATUS.ACTIVE,
+      volumeTierProductId: "bearlymail_growth",
+      emailVolumeLimit: 10000,
+      stripeCustomerId: "cus_1",
+      stripeSubscriptionId: "sub_2",
+    });
+
+    it("keeps the plan when an older subscription is deleted", async () => {
+      orgRepo.findOne.mockImplementation(async ({ where }) =>
+        where.stripeCustomerId === "cus_1" ? billedBySub2() : null,
+      );
+      await service.handleStripeWebhook(
+        evt("customer.subscription.deleted", {
+          id: "sub_1",
+          customer: "cus_1",
+          status: "canceled",
+        }),
+      );
+      expect(orgRepo.save).not.toHaveBeenCalled();
+      expect(captureEvent).not.toHaveBeenCalled();
+    });
+
+    it("keeps the plan when an abandoned subscription stops being live", async () => {
+      orgRepo.findOne.mockResolvedValue(billedBySub2());
+      await service.handleStripeWebhook(
+        evt("customer.subscription.updated", {
+          id: "sub_1",
+          customer: "cus_1",
+          status: "incomplete_expired",
+          metadata: { orgId: "org-1" },
+          items: { data: [] },
+        }),
+      );
+      expect(orgRepo.save).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("createOrgCheckout", () => {
+    it("refuses a second checkout while a subscription is billing the org", async () => {
+      orgRepo.findOne.mockResolvedValue({
+        ...makeOrg(),
+        planStatus: ORG_PLAN_STATUS.ACTIVE,
+        stripeCustomerId: "cus_1",
+        stripeSubscriptionId: "sub_1",
+      });
+      await expect(
+        service.createOrgCheckout("org-1", "bearlymail_enterprise"),
+      ).rejects.toBeInstanceOf(ConflictException);
+      expect(createCheckoutSession).not.toHaveBeenCalled();
+    });
+
+    it("reuses the org's Stripe customer when it buys again after cancelling", async () => {
+      orgRepo.findOne.mockResolvedValue({
+        ...makeOrg(),
+        planStatus: ORG_PLAN_STATUS.EXPIRED,
+        stripeCustomerId: "cus_1",
+      });
+      const result = await service.createOrgCheckout(
+        "org-1",
+        "bearlymail_growth",
+      );
+      expect(result.url).toBe("https://checkout.stripe.test/session");
+      expect(createCheckoutSession).toHaveBeenCalledWith(
+        expect.objectContaining({
+          customerId: "cus_1",
+          priceId: "price_growth",
+        }),
+      );
+    });
   });
 
   it("resets the usage cycle on a recurring renewal invoice", async () => {

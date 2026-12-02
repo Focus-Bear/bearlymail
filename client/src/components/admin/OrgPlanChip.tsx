@@ -26,7 +26,7 @@ interface OrgPlanChipProps {
 /**
  * Compact summary of a user's org plan for the admin dashboard:
  * plan status, tier name, email usage against the volume limit,
- * trial end date (while trialling) and a RevenueCat-billing marker.
+ * trial end date (while trialling) and which billing provider, if any, holds it.
  */
 export const OrgPlanChip: React.FC<OrgPlanChipProps> = ({ org }) => {
   const { t } = useTranslation();
@@ -79,6 +79,16 @@ export const OrgPlanChip: React.FC<OrgPlanChipProps> = ({ org }) => {
       )}
       {org.hasRevenueCatSubscription && (
         <span style={{ color: theme.colors.text.tertiary }}>{t('admin.dashboard.revenueCatBilled')}</span>
+      )}
+      {org.hasStripeSubscription && (
+        <span data-testid="org-plan-stripe-billed" style={{ color: theme.colors.text.tertiary }}>
+          {t('admin.dashboard.stripeBilled')}
+        </span>
+      )}
+      {org.hasStripeCustomer && !org.hasStripeSubscription && (
+        <span data-testid="org-plan-stripe-customer" style={{ color: theme.colors.text.tertiary }}>
+          {t('admin.dashboard.stripeCustomerNoSubscription')}
+        </span>
       )}
     </div>
   );

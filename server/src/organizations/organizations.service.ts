@@ -60,6 +60,10 @@ export interface VolumeUsage {
   includesEmailTracking: boolean;
   /** Whether the plan includes the CRM (Growth $15/mo and up). */
   includesCrm: boolean;
+  /** The org has a Stripe customer, so the billing portal can open. */
+  hasBillingAccount: boolean;
+  /** A Stripe subscription is billing the org; plan changes go through the portal. */
+  hasStripeSubscription: boolean;
 }
 
 @Injectable()
@@ -327,6 +331,8 @@ export class OrganizationsService {
       selfHosted: this.isSelfHosted,
       includesEmailTracking: this.isSelfHosted || orgIncludesEmailTracking(org),
       includesCrm: this.isSelfHosted || orgIncludesCrm(org),
+      hasBillingAccount: !!org.stripeCustomerId,
+      hasStripeSubscription: !!org.stripeSubscriptionId,
     };
   }
 

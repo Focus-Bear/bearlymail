@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { TFunction } from 'i18next';
 import { theme } from 'theme/theme';
 
 import { GrantPlanForm } from 'components/admin/GrantPlanForm';
@@ -8,6 +9,16 @@ import { AdminOrgPlanInfo } from 'hooks/useAdminDashboard';
 
 const DISABLED_OPACITY = 0.5;
 const PLAN_ACTIVE = 'active';
+
+function providerManagedTitle(rcManaged: boolean, stripeManaged: boolean, translate: TFunction): string | undefined {
+  if (rcManaged) {
+    return translate('admin.dashboard.managedByRevenueCat');
+  }
+  if (stripeManaged) {
+    return translate('admin.dashboard.managedByStripe');
+  }
+  return undefined;
+}
 
 interface OrgPlanActionsProps {
   userId: string;
@@ -23,7 +34,8 @@ interface OrgPlanActionsProps {
 /**
  * Grant / revoke / reset-usage controls for a user's org plan. Grant and
  * revoke are disabled (with an explanatory tooltip) when the org's billing
- * is live in RevenueCat, so admins can't fight real billing from here.
+ * is live in RevenueCat or Stripe: revoking here would leave the provider
+ * charging an org we show as expired.
  */
 export const OrgPlanActions: React.FC<OrgPlanActionsProps> = ({
   userId,
@@ -37,7 +49,9 @@ export const OrgPlanActions: React.FC<OrgPlanActionsProps> = ({
 }) => {
   const { t } = useTranslation();
   const rcManaged = org?.hasRevenueCatSubscription === true;
-  const rcTitle = rcManaged ? t('admin.dashboard.managedByRevenueCat') : undefined;
+  const stripeManaged = org?.hasStripeSubscription === true;
+  const providerManaged = rcManaged || stripeManaged;
+  const providerTitle = providerManagedTitle(rcManaged, stripeManaged, t);
 
   if (isGranting) {
     return <GrantPlanForm onGrant={tier => onGrantPlan(userId, tier)} onCancel={onGrantCancel} />;
@@ -53,16 +67,16 @@ export const OrgPlanActions: React.FC<OrgPlanActionsProps> = ({
     <div style={{ display: 'flex', gap: theme.spacing.sm, alignItems: 'center', flexWrap: 'wrap' }}>
       <button
         onClick={() => onGrantClick(userId)}
-        disabled={rcManaged}
-        title={rcTitle}
+        disabled={providerManaged}
+        title={providerTitle}
         data-testid="grant-plan-button"
         style={{
           ...smallButtonStyle,
           backgroundColor: theme.colors.primary.main,
           color: STRING_WHITE,
           border: STRING_NONE,
-          cursor: rcManaged ? 'not-allowed' : STRING_POINTER,
-          opacity: rcManaged ? DISABLED_OPACITY : 1,
+          cursor: providerManaged ? 'not-allowed' : STRING_POINTER,
+          opacity: providerManaged ? DISABLED_OPACITY : 1,
         }}
       >
         {t('admin.dashboard.grantPlan')}
@@ -70,16 +84,16 @@ export const OrgPlanActions: React.FC<OrgPlanActionsProps> = ({
       {org?.planStatus === PLAN_ACTIVE && (
         <button
           onClick={() => onRevokePlan(userId)}
-          disabled={rcManaged}
-          title={rcTitle}
+          disabled={providerManaged}
+          title={providerTitle}
           data-testid="revoke-plan-button"
           style={{
             ...smallButtonStyle,
             backgroundColor: STRING_TRANSPARENT,
             color: theme.colors.accent.error,
             border: `1px solid ${theme.colors.accent.error}`,
-            cursor: rcManaged ? 'not-allowed' : STRING_POINTER,
-            opacity: rcManaged ? DISABLED_OPACITY : 1,
+            cursor: providerManaged ? 'not-allowed' : STRING_POINTER,
+            opacity: providerManaged ? DISABLED_OPACITY : 1,
           }}
         >
           {t('admin.dashboard.revokePlan')}

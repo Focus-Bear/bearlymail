@@ -134,6 +134,10 @@ export interface AdminOrgPlanSummary {
   trialEndsAt: Date | null;
   maxSeats: number;
   hasRevenueCatSubscription: boolean;
+  /** A Stripe subscription is billing this org right now. */
+  hasStripeSubscription: boolean;
+  /** The org has a Stripe customer (it has paid, or tried to, at least once). */
+  hasStripeCustomer: boolean;
 }
 
 @Injectable()
@@ -675,6 +679,8 @@ export class SubscriptionsService {
       trialEndsAt: org.trialEndsAt,
       maxSeats: org.maxSeats,
       hasRevenueCatSubscription: !!org.revenueCatOrgSubscriptionId,
+      hasStripeSubscription: !!org.stripeSubscriptionId,
+      hasStripeCustomer: !!org.stripeCustomerId,
     };
   }
 
@@ -723,13 +729,20 @@ export class SubscriptionsService {
   }
 
   /**
-   * An org whose billing is live in RevenueCat must not be manually
-   * overridden — the next webhook would silently fight the admin's change.
+   * An org whose billing is live in RevenueCat or Stripe must not be manually
+   * overridden: the next webhook would silently fight the admin's change, and
+   * revoking the plan here would leave the provider charging an org we show
+   * as expired.
    */
-  private assertNotRevenueCatManaged(org: Organization): void {
+  private assertNotProviderManaged(org: Organization): void {
     if (org.revenueCatOrgSubscriptionId) {
       throw new ConflictException(
         "This organisation has a live RevenueCat subscription — manage the plan through RevenueCat instead",
+      );
+    }
+    if (org.stripeSubscriptionId) {
+      throw new ConflictException(
+        "This organisation has a live Stripe subscription — change or cancel it in Stripe instead",
       );
     }
   }
@@ -754,7 +767,7 @@ export class SubscriptionsService {
       // ensurePersonalOrg throws NotFoundException when the user doesn't exist.
       org = await this.organizationsService.ensurePersonalOrg(userId);
     }
-    this.assertNotRevenueCatManaged(org);
+    this.assertNotProviderManaged(org);
 
     org.planStatus = ORG_PLAN_STATUS.ACTIVE;
     org.volumeTierProductId = tier;
@@ -781,7 +794,7 @@ export class SubscriptionsService {
     if (!org) {
       throw new NotFoundException("User has no organisation");
     }
-    this.assertNotRevenueCatManaged(org);
+    this.assertNotProviderManaged(org);
 
     org.planStatus = ORG_PLAN_STATUS.EXPIRED;
     org.volumeTierProductId = null;
@@ -1026,6 +1039,13 @@ export class SubscriptionsService {
     if (!org) {
       throw new NotFoundException("Organisation not found");
     }
+    // A second Checkout would start a second subscription while the first
+    // keeps billing; plan changes go through the billing portal instead.
+    if (org.stripeSubscriptionId) {
+      throw new ConflictException(
+        "This organisation already has a subscription — change or cancel it from Manage billing",
+      );
+    }
     const owner = await this.userRepository.findOne({
       where: { id: org.ownerId },
     });
@@ -1153,6 +1173,14 @@ export class SubscriptionsService {
       );
       return;
     }
+    if (
+      org.stripeSubscriptionId &&
+      org.stripeSubscriptionId !== subscriptionId
+    ) {
+      this.logger.error(
+        `Org ${org.id} completed a checkout for ${subscriptionId} while ${org.stripeSubscriptionId} is still billing it — cancel one in Stripe`,
+      );
+    }
     const before = captureOrgPlanState(org);
     // New checkouts are always on a current Price, never a retired one.
     await this.activateOrgStripeTier(org, tierId, {
@@ -1184,6 +1212,7 @@ export class SubscriptionsService {
     }
     const before = captureOrgPlanState(org);
     if (!STRIPE_LIVE_SUB_STATUSES.includes(subscription.status)) {
+      if (this.isSupersededStripeSubscription(org, subscription.id)) return;
       await this.deactivateOrgStripe(org);
       this.trackPlanTransition(org, before, {
         reason: SUBSCRIPTION_CANCEL_REASONS.NOT_LIVE,
@@ -1226,6 +1255,7 @@ export class SubscriptionsService {
       customerId: this.stripeIdOf(subscription.customer),
     });
     if (!org) return;
+    if (this.isSupersededStripeSubscription(org, subscription.id)) return;
     const before = captureOrgPlanState(org);
     await this.deactivateOrgStripe(org);
     this.trackPlanTransition(org, before, {
@@ -1233,6 +1263,26 @@ export class SubscriptionsService {
       stripeStatus: subscription.status,
     });
     this.logger.log(`Org ${org.id} downgraded (Stripe subscription deleted)`);
+  }
+
+  /**
+   * True when a subscription that is ending is not the one billing the org.
+   * Orgs are also matched by metadata and customer id, so without this check
+   * an old or abandoned subscription ending would drop the org to the free
+   * tier while its current subscription keeps charging.
+   */
+  private isSupersededStripeSubscription(
+    org: Organization,
+    subscriptionId: string,
+  ): boolean {
+    const currentSubscriptionId = org.stripeSubscriptionId;
+    if (!currentSubscriptionId || currentSubscriptionId === subscriptionId) {
+      return false;
+    }
+    this.logger.warn(
+      `Stripe subscription ${subscriptionId} ended for org ${org.id}, which is billed by ${currentSubscriptionId} — plan left unchanged`,
+    );
+    return true;
   }
 
   /**

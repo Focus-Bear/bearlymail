@@ -602,7 +602,25 @@ describe("OrganizationsService", () => {
         selfHosted: false,
         includesEmailTracking: false,
         includesCrm: false,
+        hasBillingAccount: false,
+        hasStripeSubscription: false,
       });
+    });
+
+    it("reports the Stripe billing account and live subscription so the client offers Manage billing", async () => {
+      mockOrgRepo.findOneOrFail.mockResolvedValue(
+        makeOrg({
+          volumeTierProductId: "bearlymail_starter",
+          planStatus: "active",
+          stripeCustomerId: "cus_123",
+          stripeSubscriptionId: "sub_123",
+        } as Partial<Organization>),
+      );
+
+      const result = await service.getVolumeUsage(ORG_ID);
+
+      expect(result.hasBillingAccount).toBe(true);
+      expect(result.hasStripeSubscription).toBe(true);
     });
 
     it("reports email tracking and the CRM as included on an active Growth plan", async () => {

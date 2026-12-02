@@ -32,6 +32,7 @@ import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
 import {
   getCategoryIcon,
   getCategoryTranslationKey,
+  hasCategorySettings,
   isDefaultCategory,
   makeArchiveKeyDownHandler,
 } from './categoryAccordion.helpers';
@@ -163,7 +164,6 @@ interface CategoryAccordionHeaderProps {
   family?: string;
   emailCount: number;
   isExpanded: boolean;
-  isOtherCategory: boolean;
   isPendingCategory: boolean;
   hasArchiveAll: boolean;
   /** Overflow (⋮) menu items for this category; the menu is hidden when empty. */
@@ -178,7 +178,6 @@ interface CategoryHeaderLeftProps {
   family?: string;
   emailCount: number;
   isExpanded: boolean;
-  isOtherCategory: boolean;
   isPendingCategory: boolean;
   t: (tKey: string) => string;
 }
@@ -207,7 +206,6 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
   family,
   emailCount,
   isExpanded,
-  isOtherCategory,
   isPendingCategory,
   t,
 }) => {
@@ -272,7 +270,7 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
       {/* The "Other" bucket isn't a real category, so it has no settings page to open —
           it offers the Recategorise action below instead of the cog. The cog is an anchor
           so middle-click/cmd-click work; it always opens settings in a new tab. */}
-      {!isOtherCategory && !isPendingCategory && (
+      {hasCategorySettings(category) && (
         <a
           href={categorySettingsUrl(category)}
           target="_blank"
@@ -309,7 +307,6 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
   family,
   emailCount,
   isExpanded,
-  isOtherCategory,
   isPendingCategory,
   hasArchiveAll,
   overflowItems,
@@ -390,7 +387,6 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
         family={family}
         emailCount={emailCount}
         isExpanded={isExpanded}
-        isOtherCategory={isOtherCategory}
         isPendingCategory={isPendingCategory}
         t={t}
       />
@@ -546,7 +542,7 @@ export const CategoryAccordion: React.FC<CategoryAccordionProps> = ({
       },
     });
   }
-  if (!isOtherCategory && !isPendingCategory && categoryId) {
+  if (hasCategorySettings(category) && categoryId) {
     overflowItems.push({
       key: 'auto-archive',
       label: t('inbox.category.autoArchiveMenuItem'),
@@ -597,7 +593,6 @@ export const CategoryAccordion: React.FC<CategoryAccordionProps> = ({
         family={family}
         emailCount={emailCount}
         isExpanded={isExpanded}
-        isOtherCategory={isOtherCategory}
         isPendingCategory={isPendingCategory}
         hasArchiveAll={Boolean(onArchiveAll)}
         overflowItems={overflowItems}

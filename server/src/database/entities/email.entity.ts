@@ -297,6 +297,14 @@ export class Email {
   phishingReason: string | null;
 
   @Column({
+    type: "timestamptz",
+    nullable: true,
+    comment:
+      "When a full analysis last gave a phishing verdict for this email (phishingConfidence NULL then means none found). NULL means it was never checked.",
+  })
+  phishingCheckedAt: Date | null;
+
+  @Column({
     type: "jsonb",
     nullable: true,
     comment:

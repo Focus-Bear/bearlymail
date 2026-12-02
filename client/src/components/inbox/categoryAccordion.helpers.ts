@@ -34,6 +34,17 @@ export function getCategoryTranslationKey(category: string): string | null {
   return DEFAULT_CATEGORY_TRANSLATIONS[category] || null;
 }
 
+/** Buckets that are not a user category have no settings page or category workflows. */
+const CATEGORIES_WITHOUT_SETTINGS: ReadonlySet<string> = new Set([
+  CATEGORY_OTHER,
+  CATEGORY_PENDING,
+  CATEGORY_DANGEROUS_PHISHING,
+]);
+
+export function hasCategorySettings(category: string): boolean {
+  return !CATEGORIES_WITHOUT_SETTINGS.has(category);
+}
+
 export function getCategoryIcon(category: string): string {
   const icons: Record<string, string> = {
     [CATEGORY_NEWSLETTERS]: '📰',

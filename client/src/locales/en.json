@@ -372,9 +372,12 @@
       "openLinkConfirm": "Open page",
       "doneTitle": "You're unsubscribed from {{sender}}",
       "finishInTabTitle": "Finish unsubscribing in the new tab",
-      "archiveOffer": "Archive this email? Anything else {{sender}} sends will be archived automatically.",
-      "archiveOfferWithOthers_one": "Archive this email and {{count}} other email from {{sender}}? Anything else they send will be archived automatically.",
-      "archiveOfferWithOthers_other": "Archive this email and {{count}} other emails from {{sender}}? Anything else they send will be archived automatically.",
+      "archiveOffer": "Archive this email from {{sender}}?",
+      "archiveOfferWithOthers_one": "Archive this email and {{count}} other email from {{sender}}?",
+      "archiveOfferWithOthers_other": "Archive this email and {{count}} other emails from {{sender}}?",
+      "blockWarningTitle": "This also blocks {{address}}",
+      "blockWarningDetail": "Everything it sends from now on is archived automatically and skips your inbox, including receipts, invoices or account notices if they come from the same address. You can undo this in Settings → Email Delivery → Blocked Senders.",
+      "archiveAndBlock": "Archive & block",
       "keep": "Keep",
       "errorTitle": "Couldn't unsubscribe",
       "errorMessage": "Something went wrong unsubscribing from {{sender}}. Please try again.",
@@ -990,7 +993,11 @@
     "focusBearDurationTooLong": "A task can be up to 24 hours.",
     "focusBearDurationMinutes": "{{minutes}} min",
     "focusBearDurationHours": "{{hours}} h",
-    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "remoteImages": {
+      "blocked": "Images are hidden so senders can't tell when you open this email.",
+      "show": "Show images"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -1213,6 +1220,7 @@
       "bodyNotContainsPlaceholder": "unsubscribe link\ndigest summary",
       "bodyNotContainsHelp": "Optional. The rule fails to match if ANY of these phrases appears in the body. Useful when the same sender produces both wanted and unwanted notifications.",
       "bodyPhraseSeparator": " · ",
+      "notificationSubtypeField": "Notification type is any of",
       "githubStateField": "GitHub PR/issue state is any of",
       "githubProjectStatusField": "GitHub project board status is any of",
       "githubAuthorKindField": "GitHub PR/issue author is a",
@@ -1751,7 +1759,7 @@
       }
     },
     "subscriptions": {
-      "title": "Subscriptions",
+      "title": "Newsletter Subscriptions",
       "description": "Newsletters and mailing lists that emailed you in the last 90 days, busiest first. Tick the ones you don't want: BearlyMail unsubscribes you, archives their emails in Triage, and auto-archives anything they still send.",
       "loading": "Finding your subscriptions…",
       "loadError": "Couldn't load your subscriptions.",
@@ -1783,8 +1791,11 @@
         "mailto_other": "{{count}} get a short unsubscribe email from your account:",
         "link_one": "1 needs you to finish on their website. You'll get the link afterwards.",
         "link_other": "{{count}} need you to finish on their website. You'll get the links afterwards.",
-        "archiveNote": "Their emails in Triage are archived, and anything they send later is archived automatically. You can undo that in Blocked senders.",
-        "confirm": "Unsubscribe & archive",
+        "archiveNote": "Their emails in Triage are archived.",
+        "blockWarningTitle_one": "This also blocks 1 sender",
+        "blockWarningTitle_other": "This also blocks {{count}} senders",
+        "blockWarningDetail": "Everything they send from now on is archived automatically and skips your inbox, including receipts, invoices or account notices if they come from the same address. You can undo this in Blocked Senders.",
+        "confirm": "Unsubscribe, archive & block",
         "cancel": "Cancel"
       },
       "result": {
@@ -1852,7 +1863,8 @@
     },
     "guideAI": {
       "title": "Guide Our AI",
-      "description": "Customize how BearlyMail understands and processes your emails"
+      "description": "Customize how BearlyMail understands and processes your emails",
+      "sectionNavLabel": "Guide Our AI sections"
     },
     "tone": {
       "viewEmail": "View email"
@@ -3109,8 +3121,8 @@
     },
     "search": {
       "label": "Search help articles",
-      "placeholder": "Search help, e.g. \"snooze\", \"connect Outlook\", \"not getting emails\"",
-      "noResults": "No articles match \"{{query}}\". Try different words, or use Send Feedback above to ask us directly.",
+      "placeholder": "Search help, e.g. \"connect Outlook\"",
+      "noResults": "No articles match \"{{query}}\". Try different words, or clear the search and use Send Feedback to ask us directly.",
       "resultsLabel": "Search results"
     },
     "articles": {
@@ -3363,7 +3375,7 @@
             "title": "Email Delivery",
             "item0": "Email Accounts: connect Gmail, Outlook / Office 365, Zoho or any IMAP account. Reconnect an account here if it stops syncing.",
             "item1": "Email Batching: how often email arrives (Calm, Balanced or Always on), or your own days and times.",
-            "item2": "Subscriptions: unsubscribe from several mailing lists at once.",
+            "item2": "Newsletter Subscriptions: unsubscribe from several mailing lists at once.",
             "item3": "Blocked Senders: unblock people, and block keywords in subject lines.",
             "item4": "Email Signature and Open tracking."
           },
@@ -3493,7 +3505,7 @@
           },
           "section4": {
             "title": "Contact support",
-            "content": "Use Send Feedback at the top of any Help page to report a bug or suggest an improvement. You can attach a screenshot, and we read every message. You can also email support@focusbear.io."
+            "content": "Use Send Feedback to report a bug or suggest an improvement. It's under the search box on the Help page, and at the top of every help article. You can attach a screenshot, and we read every message. You can also email support@focusbear.io."
           }
         }
       },
@@ -4009,8 +4021,8 @@
           },
           "section3": {
             "title": "Clean up several at once",
-            "content": "Subscriptions lists the mailing lists that emailed you in the last 90 days, busiest first.",
-            "item0": "Go to Settings → Email Delivery → Subscriptions and click the heading to open the list.",
+            "content": "Newsletter Subscriptions lists the mailing lists that emailed you in the last 90 days, busiest first.",
+            "item0": "Go to Settings → Email Delivery → Newsletter Subscriptions and click the heading to open the list.",
             "item1": "Tick the ones you don't want and click Unsubscribe & archive.",
             "item2": "Check what will happen, then click Unsubscribe & archive to confirm.",
             "item3": "Their emails in Triage are archived, and the senders are added to Blocked Senders. Some need you to finish on their website; you get the links at the end."
@@ -5371,7 +5383,25 @@
       "loading": "Loading priority explanation...",
       "loadError": "Failed to load priority explanation.",
       "noData": "No priority breakdown is available yet.",
-      "retry": "Retry"
+      "retry": "Retry",
+      "dialogLabel": "Priority and phishing details",
+      "phishing": {
+        "heading": "Phishing check",
+        "why": "Why:",
+        "senderChecks": "Sender checks (for the sending domain only)",
+        "verdict": {
+          "phishing": "Phishing",
+          "suspicious": "Suspicious",
+          "safe": "No signs of phishing",
+          "notChecked": "Not checked yet"
+        },
+        "explanation": {
+          "phishing": "BearlyMail flagged this email as phishing.",
+          "suspicious": "BearlyMail noticed something unusual, but not enough to warn you.",
+          "safe": "BearlyMail checked this email and found no signs of phishing.",
+          "notChecked": "The phishing check runs with the AI summary. Open the email and regenerate its summary to check it now."
+        }
+      }
     },
     "override": {
       "title": "Override Priority Score",

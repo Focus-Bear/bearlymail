@@ -18,6 +18,10 @@ import { extractPlainSummary } from "../llm/llm-summary-utils";
 import { PriorityCacheService } from "../priority/priority-cache.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { JobPerformanceTracker } from "../queue/job-performance-tracker";
+import {
+  phishingColumnsFor,
+  toStoredPhishingVerdict,
+} from "../summarization/phishing-detection.service";
 import { SummarizationService } from "../summarization/summarization.service";
 import { parseCategoryName } from "../utils/category-name.util";
 import { extractEmailAddress } from "../utils/email-address.utils";
@@ -49,6 +53,8 @@ type SummaryLlmCallResult = {
   summary: string | null;
   phishingConfidence: "low" | "medium" | "high" | null;
   phishingReason: string | null;
+  /** The analysis gave no phishing verdict, so the stored one is kept. */
+  phishingVerdictMissing?: boolean;
   sentimentScore: number | null;
   sentimentExplanation: string | null;
   actionItems: Array<{ description: string; confidence: number }> | null;
@@ -401,8 +407,8 @@ export class LLMSummaryProcessorService {
             emailId,
             email,
             summary: result.summary,
-            phishingConfidence: result.phishingSignal?.confidence ?? null,
-            phishingReason: result.phishingSignal?.reason ?? null,
+            ...toStoredPhishingVerdict(result.phishingSignal),
+            phishingVerdictMissing: result.phishingVerdictMissing ?? false,
             sentimentScore: result.sentimentScore,
             sentimentExplanation: result.sentimentExplanation,
             actionItems: result.actionItems ?? null,
@@ -445,6 +451,7 @@ export class LLMSummaryProcessorService {
       summary,
       phishingConfidence,
       phishingReason,
+      phishingVerdictMissing,
       sentimentScore,
       actionItems,
       meetingProposal,
@@ -463,13 +470,15 @@ export class LLMSummaryProcessorService {
         summarySource: "llm" as const,
         isProcessingSummary: false,
         ...(sentimentScore !== null ? { sentimentScore } : {}),
-        // The incremental path doesn't re-run phishing detection, so leave any
-        // existing flags intact rather than overwriting them with null.
-        ...(incremental
+        // The incremental path doesn't re-run phishing detection, and an
+        // analysis with no verdict has nothing to say: leave any existing flags
+        // intact rather than overwriting them with null.
+        ...(incremental || phishingVerdictMissing
           ? {}
           : {
               phishingConfidence: phishingConfidence ?? null,
               phishingReason: phishingReason ?? null,
+              phishingCheckedAt: new Date(),
             }),
         ...(actionItems !== null ? { actionItemsJson: actionItems } : {}),
       },
@@ -809,12 +818,18 @@ export class LLMSummaryProcessorService {
         email.threadId,
       );
       const threadEmailIds = threadEmails.map((entry) => entry.id);
+      // This full re-summarisation also ran the phishing check, and it marks the
+      // thread summarised, so the background summary job (the other place a
+      // verdict is stored) skips it. Dropping the verdict here left phishing
+      // that reached the priority pipeline first with no warning (#1090).
+      const phishingColumns = phishingColumnsFor(result);
       await this.emailRepository.update(
         { id: In(threadEmailIds) },
         {
           summary: freshSummary,
           summarySource: "llm" as const,
           isProcessingSummary: false,
+          ...phishingColumns,
           ...(result.sentimentScore !== null &&
           result.sentimentScore !== undefined
             ? { sentimentScore: result.sentimentScore }
@@ -831,6 +846,7 @@ export class LLMSummaryProcessorService {
       );
       // Reflect in memory so the immediate caller (priority/category) reads it.
       email.summary = freshSummary;
+      Object.assign(email, phishingColumns);
       this.logger.log(
         `[Worker ${workerId}] Refreshed full thread summary before priority/category for thread ${email.emailThreadId}`,
       );

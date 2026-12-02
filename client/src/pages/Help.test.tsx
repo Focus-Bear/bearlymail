@@ -115,6 +115,20 @@ describe('Help search', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('zzqxv');
   });
+
+  it('comes before the cards, which hide while searching and come back once cleared', () => {
+    renderAt(ROUTE_HELP);
+    const replayLink = () => screen.queryByRole('link', { name: en.help.replayTour.button });
+    const searchBox = screen.getByRole('searchbox', { name: SEARCH_LABEL });
+
+    expect(searchBox.compareDocumentPosition(replayLink()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    search('outlook');
+    expect(replayLink()).toBeNull();
+
+    search('');
+    expect(replayLink()).not.toBeNull();
+  });
 });
 
 describe('Help article navigation', () => {

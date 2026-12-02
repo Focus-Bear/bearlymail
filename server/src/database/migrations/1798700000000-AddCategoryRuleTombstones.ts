@@ -11,8 +11,8 @@ import { MigrationInterface, QueryRunner } from "typeorm";
  *   encrypted spec so the generator can skip candidates the deleted rule
  *   covered. Rows go with the user and with the category.
  */
-export class AddCategoryRuleTombstones1798500000000 implements MigrationInterface {
-  name = "AddCategoryRuleTombstones1798500000000";
+export class AddCategoryRuleTombstones1798700000000 implements MigrationInterface {
+  name = "AddCategoryRuleTombstones1798700000000";
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(

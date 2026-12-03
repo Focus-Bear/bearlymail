@@ -47,6 +47,7 @@ import {
 import { StripeService } from "./stripe.service";
 import {
   STRIPE_BILLING_REASON_CYCLE,
+  STRIPE_ENDED_SUB_STATUSES,
   STRIPE_LIVE_SUB_STATUSES,
   STRIPE_WEBHOOK_EVENTS,
 } from "./stripe-billing.constants";
@@ -1213,7 +1214,15 @@ export class SubscriptionsService {
     const before = captureOrgPlanState(org);
     if (!STRIPE_LIVE_SUB_STATUSES.includes(subscription.status)) {
       if (this.isSupersededStripeSubscription(org, subscription.id)) return;
-      await this.deactivateOrgStripe(org);
+      // A past_due subscription is still retrying the card, so the org keeps
+      // pointing at it: checkout stays blocked and the owner is sent to the
+      // billing portal, rather than buying a second subscription that bills
+      // alongside the first once a retry succeeds.
+      await this.deactivateOrgStripe(org, {
+        keepSubscription: !STRIPE_ENDED_SUB_STATUSES.includes(
+          subscription.status,
+        ),
+      });
       this.trackPlanTransition(org, before, {
         reason: SUBSCRIPTION_CANCEL_REASONS.NOT_LIVE,
         stripeStatus: subscription.status,
@@ -1359,14 +1368,23 @@ export class SubscriptionsService {
     return Math.max(org.maxSeats, tierSeats);
   }
 
-  /** Downgrades an org to the free tier when its Stripe plan ends. */
-  private async deactivateOrgStripe(org: Organization): Promise<void> {
+  /**
+   * Downgrades an org to the free tier when its Stripe plan stops being live.
+   * `keepSubscription` leaves the subscription id in place for one that can
+   * still charge (e.g. past_due), so it keeps counting as the org's billing.
+   */
+  private async deactivateOrgStripe(
+    org: Organization,
+    opts: { keepSubscription?: boolean } = {},
+  ): Promise<void> {
     org.maxSeats = FREE_TIER_SEATS;
     org.grandfatheredEmailTracking = false;
     org.volumeTierProductId = null;
     org.emailVolumeLimit = FREE_TIER_EMAIL_LIMIT;
     org.planStatus = ORG_PLAN_STATUS.EXPIRED;
-    org.stripeSubscriptionId = null;
+    if (!opts.keepSubscription) {
+      org.stripeSubscriptionId = null;
+    }
     await this.orgRepository.save(org);
     await this.syncOrgSeatSubscriptions(org, "EXPIRATION");
   }

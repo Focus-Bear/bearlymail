@@ -2339,6 +2339,57 @@ describe("SubscriptionsService — Stripe webhooks", () => {
     });
   });
 
+  describe("when the subscription stops being live", () => {
+    const billedBySub1 = () => ({
+      ...makeOrg(),
+      planStatus: ORG_PLAN_STATUS.ACTIVE,
+      volumeTierProductId: "bearlymail_growth",
+      emailVolumeLimit: 10000,
+      stripeCustomerId: "cus_1",
+      stripeSubscriptionId: "sub_1",
+    });
+    const updatedTo = (status: string) =>
+      evt("customer.subscription.updated", {
+        id: "sub_1",
+        customer: "cus_1",
+        status,
+        metadata: { orgId: "org-1" },
+        items: { data: [] },
+      });
+
+    it.each(["past_due", "unpaid", "incomplete", "paused"])(
+      "expires the plan but keeps a %s subscription, which can still charge",
+      async (status) => {
+        orgRepo.findOne.mockResolvedValue(billedBySub1());
+        await service.handleStripeWebhook(updatedTo(status));
+        const saved = orgRepo.save.mock.calls[0][0];
+        expect(saved.planStatus).toBe(ORG_PLAN_STATUS.EXPIRED);
+        expect(saved.stripeSubscriptionId).toBe("sub_1");
+      },
+    );
+
+    it.each(["canceled", "incomplete_expired"])(
+      "forgets a %s subscription, so the org can buy again",
+      async (status) => {
+        orgRepo.findOne.mockResolvedValue(billedBySub1());
+        await service.handleStripeWebhook(updatedTo(status));
+        const saved = orgRepo.save.mock.calls[0][0];
+        expect(saved.planStatus).toBe(ORG_PLAN_STATUS.EXPIRED);
+        expect(saved.stripeSubscriptionId).toBeNull();
+      },
+    );
+
+    it("refuses a new checkout after a failed payment, so a retry can't bill twice", async () => {
+      const org = billedBySub1();
+      orgRepo.findOne.mockResolvedValue(org);
+      await service.handleStripeWebhook(updatedTo("past_due"));
+      await expect(
+        service.createOrgCheckout("org-1", "bearlymail_growth"),
+      ).rejects.toBeInstanceOf(ConflictException);
+      expect(createCheckoutSession).not.toHaveBeenCalled();
+    });
+  });
+
   describe("createOrgCheckout", () => {
     it("refuses a second checkout while a subscription is billing the org", async () => {
       orgRepo.findOne.mockResolvedValue({

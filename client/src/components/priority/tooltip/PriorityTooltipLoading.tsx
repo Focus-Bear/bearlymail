@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
+import { popupContainerStyle } from 'components/priority/tooltip/priorityPopup.styles';
 import { TOOLTIP_MAX_WIDTH_MEDIUM, TOOLTIP_MIN_WIDTH_MEDIUM, Z_INDEX_MODAL_OVERLAY } from 'constants/numbers';
 
 interface PriorityTooltipLoadingProps {
@@ -20,11 +21,7 @@ export const PriorityTooltipLoading: React.FC<PriorityTooltipLoadingProps> = ({ 
         left: '50%',
         top: '50%',
         transform: 'translate(-50%, -50%)',
-        backgroundColor: theme.colors.background.paper,
-        border: `1px solid ${theme.colors.border.light}`,
-        borderRadius: theme.borderRadius.md,
-        padding: theme.spacing.md,
-        boxShadow: theme.shadows.xl,
+        ...popupContainerStyle,
         zIndex: Z_INDEX_MODAL_OVERLAY,
         minWidth: `${TOOLTIP_MIN_WIDTH_MEDIUM}px`,
         maxWidth: `${TOOLTIP_MAX_WIDTH_MEDIUM}px`,

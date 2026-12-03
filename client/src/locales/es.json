@@ -5426,6 +5426,9 @@
     "tooltip": {
       "adjustContext": "Ajustar el contexto",
       "correctPrioritization": "Corregir la prioridad",
+      "scoreOutOfMax": "Puntuación de prioridad: {{score}}/{{max}}",
+      "scoreBarLabel": "Puntuación de prioridad {{score}} de {{max}}, dividida según lo que la compone",
+      "expediteCalculation": "Haz clic para acelerar el cálculo",
       "hoverToSeeDetails": "Pase el cursor para ver detalles",
       "learnMore": "Más información",
       "category": "Categoría",

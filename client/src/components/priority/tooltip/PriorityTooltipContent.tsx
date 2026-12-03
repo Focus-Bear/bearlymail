@@ -86,7 +86,7 @@ export const PriorityTooltipContent: React.FC<PriorityTooltipContentProps> = ({
             onCategoryOverride={onCategoryOverride}
           />
         )}
-        <PriorityTooltipBreakdown breakdown={priorityExplanation.breakdown || []} onExpedite={onExpedite} />
+        <PriorityTooltipBreakdown breakdown={priorityExplanation.breakdown || []} />
         <PriorityTooltipActions emailId={emailId} onProvideFeedback={onProvideFeedback} />
       </div>
     );

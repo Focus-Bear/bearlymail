@@ -20,21 +20,36 @@ const SYSTEM_NOUNS =
   "server|site|website|app|system|service|production|prod|database|network|api|email";
 
 /**
- * Wording a sender only uses when they need the reader now. Deliberately
- * narrow: this signal bypasses the AI, so it must stay cheap to trust.
+ * Reports of something broken. Scams rarely claim an outage, so these count
+ * whoever sends them.
  */
-const EXPLICIT_URGENCY_PATTERNS: readonly RegExp[] = [
-  /\burgent(?:ly)?\b/i,
-  /\bemergency\b/i,
-  /\basap\b/i,
-  /\burgente(?:mente)?\b/i,
-  /\bemergencia\b/i,
+const STRONG_URGENCY_PATTERNS: readonly RegExp[] = [
   /\boutage\b/i,
   new RegExp(
     `\\b(?:${SYSTEM_NOUNS})s? (?:is|are|went|has gone|have gone|has been|have been) (?:down|offline)\\b`,
     "i",
   ),
 ];
+
+/**
+ * Urgency words. They are also what scams ("URGENT: verify your account") and
+ * everyday asks ("let me know ASAP") use, so callers that act on them without
+ * the AI should only trust them from a known sender.
+ */
+const WEAK_URGENCY_PATTERNS: readonly RegExp[] = [
+  /\burgent(?:ly)?\b/i,
+  /\bemergency\b/i,
+  /\basap\b/i,
+  /\burgente(?:mente)?\b/i,
+  /\bemergencia\b/i,
+];
+
+export interface ExplicitUrgency {
+  /** The words that matched, e.g. "server is down" or "URGENT". */
+  phrase: string;
+  /** True for a report of something broken, false for an urgency word. */
+  strong: boolean;
+}
 
 /**
  * Phrases that mention urgency without claiming it ("not urgent", "if this is
@@ -58,10 +73,22 @@ function stripUrgencyDisclaimers(text: string): string {
   );
 }
 
+function findFirstMatch(
+  text: string,
+  patterns: readonly RegExp[],
+): string | null {
+  for (const pattern of patterns) {
+    const match = pattern.exec(text);
+    if (match) return match[0];
+  }
+  return null;
+}
+
 /**
- * Returns the phrase that makes an email explicitly urgent ("URGENT", "server
- * is down", …), or null. Bulk mail (anything offering an unsubscribe) is never
- * explicitly urgent — "URGENT: sale ends tonight" is marketing, not a request.
+ * Returns what makes an email explicitly urgent ("server is down", "URGENT",
+ * …), preferring a strong match, or null. Bulk mail (anything offering an
+ * unsubscribe) is never explicitly urgent — "URGENT: sale ends tonight" is
+ * marketing, not a request.
  *
  * Used where priority is decided WITHOUT the LLM (over the plan's volume cap,
  * learned rules, the local model) so those cheap paths can never rate a
@@ -69,7 +96,7 @@ function stripUrgencyDisclaimers(text: string): string {
  */
 export function detectExplicitUrgency(
   email: Pick<Email, "subject" | "body" | "htmlBody" | "unsubscribeOptions">,
-): string | null {
+): ExplicitUrgency | null {
   if (email.unsubscribeOptions) return null;
   const bodyOpening = buildRuleMatchText(
     email.body,
@@ -79,11 +106,43 @@ export function detectExplicitUrgency(
   const text = stripUrgencyDisclaimers(
     `${email.subject ?? ""}\n${bodyOpening}`,
   );
-  for (const pattern of EXPLICIT_URGENCY_PATTERNS) {
-    const match = pattern.exec(text);
-    if (match) return match[0];
-  }
-  return null;
+  const strongPhrase = findFirstMatch(text, STRONG_URGENCY_PATTERNS);
+  if (strongPhrase) return { phrase: strongPhrase, strong: true };
+  const weakPhrase = findFirstMatch(text, WEAK_URGENCY_PATTERNS);
+  return weakPhrase ? { phrase: weakPhrase, strong: false } : null;
+}
+
+/**
+ * Without AI an over-limit email keeps the thread's old (usually zero) score,
+ * so "the server is down, need help URGENTLY" landed as Low and sat in a batch
+ * (#560). This lifts an explicitly urgent one to the urgent band, which lets
+ * the batch decision deliver it straight away. Returns the phrase that did it.
+ *
+ * With no AI there is no phishing check either, so urgency words ("URGENT",
+ * "ASAP") only count when `isSenderKnown` says yes; a stranger's "URGENT:
+ * verify your account" stays where it was. Reports of something broken count
+ * from anyone, and the sender is only looked up when it matters.
+ */
+export async function raiseOverLimitExplicitUrgency(
+  thread: EmailThread,
+  email: Pick<Email, "subject" | "body" | "htmlBody" | "unsubscribeOptions">,
+  isSenderKnown: () => Promise<boolean>,
+): Promise<string | undefined> {
+  const urgency = detectExplicitUrgency(email);
+  if (!urgency) return undefined;
+  if (!urgency.strong && !(await isSenderKnown())) return undefined;
+  applyExplicitUrgencyWithoutAi(thread, urgency.phrase);
+  return urgency.phrase;
+}
+
+/** Start of the batch-decision reason for an email whose AI was skipped over the limit. */
+export function overVolumeReasonPrefix(
+  urgentPhrase: string | undefined,
+): string {
+  const aiSkipped = "AI skipped (org over email volume limit)";
+  return urgentPhrase
+    ? `${aiSkipped}, explicitly urgent ("${urgentPhrase}")`
+    : aiSkipped;
 }
 
 /**

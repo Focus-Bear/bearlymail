@@ -6983,7 +6983,7 @@
       "planTrialDaysLeft_other": "Prueba — quedan {{count}} días",
       "planActive": "Plan: {{tier}}",
       "planExpiredWarning": "Tu período de prueba ha expirado — los correos que superen el límite gratuito ({{limit}}/ciclo) no recibirán procesamiento con IA.",
-      "planFreeLimitReachedWarning": "Has usado los {{limit}} correos gratuitos procesados con IA de este ciclo. La IA ya no prioriza los correos nuevos, así que podrías pasar por alto alguno urgente; solo se siguen marcando los que dicen ser urgentes (p. ej., \"URGENTE\", \"emergencia\"). Actualiza tu plan para que todos los correos se prioricen.",
+      "planFreeLimitReachedWarning": "Has usado los {{limit}} correos gratuitos procesados con IA de este ciclo. La IA ya no prioriza los correos nuevos, así que podrías pasar por alto alguno urgente; solo se siguen marcando los que dicen \"URGENTE\" y vienen de personas que conoces, o los que avisan de una caída (p. ej., \"server is down\"). Actualiza tu plan para que todos los correos se prioricen.",
       "planUpgrade": "Actualizar plan",
       "tierStarter": "Starter",
       "tierGrowth": "Growth",

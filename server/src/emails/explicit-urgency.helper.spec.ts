@@ -3,6 +3,7 @@ import {
   applyExplicitUrgencyWithoutAi,
   detectExplicitUrgency,
   EXPLICIT_URGENCY_SCORE,
+  raiseOverLimitExplicitUrgency,
 } from "./explicit-urgency.helper";
 
 const email = (
@@ -18,7 +19,7 @@ const email = (
   }) as unknown as Parameters<typeof detectExplicitUrgency>[0];
 
 describe("detectExplicitUrgency", () => {
-  it("flags the #560 report (urgent subject, outage body)", () => {
+  it("flags the #560 report as strong (prefers the outage over the urgency word)", () => {
     expect(
       detectExplicitUrgency(
         email(
@@ -26,22 +27,37 @@ describe("detectExplicitUrgency", () => {
           "Hi Davina, The server is down, need help URGENTLY. Thanks, Kim",
         ),
       ),
-    ).toBe("URGENT");
+    ).toEqual({ phrase: "SERVER IS DOWN", strong: true });
   });
 
   it.each([
-    ["Need this ASAP", "", "ASAP"],
     [
       "Quick question",
       "Our website went down an hour ago",
       "website went down",
     ],
     ["Status", "We have an outage in the EU region", "outage"],
-    ["Help", "This is an emergency, please call me", "emergency"],
     ["Re: deploy", "production is offline since 9am", "production is offline"],
+  ])(
+    "flags reports of something broken as strong: %s / %s",
+    (subject, body, phrase) => {
+      expect(detectExplicitUrgency(email(subject, body))).toEqual({
+        phrase,
+        strong: true,
+      });
+    },
+  );
+
+  it.each([
+    ["Need this ASAP", "", "ASAP"],
+    ["URGENT: verify your account", "Click here to confirm", "URGENT"],
+    ["Help", "This is an emergency, please call me", "emergency"],
     ["URGENTE: servidor caído", "", "URGENTE"],
-  ])("flags %s / %s", (subject, body, phrase) => {
-    expect(detectExplicitUrgency(email(subject, body))).toBe(phrase);
+  ])("flags urgency words as weak: %s / %s", (subject, body, phrase) => {
+    expect(detectExplicitUrgency(email(subject, body))).toEqual({
+      phrase,
+      strong: false,
+    });
   });
 
   it.each([
@@ -91,5 +107,62 @@ describe("applyExplicitUrgencyWithoutAi", () => {
     applyExplicitUrgencyWithoutAi(thread, "URGENT");
     expect(thread.priorityScore).toBe(99);
     expect(thread.prioritySource).toBe("llm");
+  });
+});
+
+describe("raiseOverLimitExplicitUrgency", () => {
+  it("raises a report of something broken without looking up the sender", async () => {
+    const thread = { priorityScore: 0 } as EmailThread;
+    const isSenderKnown = jest.fn().mockResolvedValue(false);
+
+    const phrase = await raiseOverLimitExplicitUrgency(
+      thread,
+      email("Help", "The server is down"),
+      isSenderKnown,
+    );
+
+    expect(phrase).toBe("server is down");
+    expect(thread.priorityScore).toBe(EXPLICIT_URGENCY_SCORE);
+    expect(isSenderKnown).not.toHaveBeenCalled();
+  });
+
+  it("leaves an urgency word from an unknown sender alone (a scam staple)", async () => {
+    const thread = { priorityScore: 0 } as EmailThread;
+
+    const phrase = await raiseOverLimitExplicitUrgency(
+      thread,
+      email("URGENT: verify your account", "Confirm your password here"),
+      jest.fn().mockResolvedValue(false),
+    );
+
+    expect(phrase).toBeUndefined();
+    expect(thread.priorityScore).toBe(0);
+  });
+
+  it("raises an urgency word from a known sender", async () => {
+    const thread = { priorityScore: 0 } as EmailThread;
+
+    const phrase = await raiseOverLimitExplicitUrgency(
+      thread,
+      email("Need the contract ASAP"),
+      jest.fn().mockResolvedValue(true),
+    );
+
+    expect(phrase).toBe("ASAP");
+    expect(thread.priorityScore).toBe(EXPLICIT_URGENCY_SCORE);
+  });
+
+  it("does nothing when the email isn't urgent", async () => {
+    const thread = { priorityScore: 0 } as EmailThread;
+    const isSenderKnown = jest.fn().mockResolvedValue(true);
+
+    expect(
+      await raiseOverLimitExplicitUrgency(
+        thread,
+        email("Lunch on Friday?"),
+        isSenderKnown,
+      ),
+    ).toBeUndefined();
+    expect(isSenderKnown).not.toHaveBeenCalled();
   });
 });

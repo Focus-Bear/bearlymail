@@ -6980,7 +6980,7 @@
       "planTrialDaysLeft_other": "Trial — {{count}} days left",
       "planActive": "Plan: {{tier}}",
       "planExpiredWarning": "Your trial has expired — emails beyond the free limit ({{limit}}/cycle) won't get AI processing.",
-      "planFreeLimitReachedWarning": "You've used this cycle's {{limit}} free AI-processed emails. New emails aren't being prioritised by AI, so urgent ones may be missed — only emails that say they're urgent (e.g. \"URGENT\", \"server is down\") are still flagged. Upgrade to keep every email prioritised.",
+      "planFreeLimitReachedWarning": "You've used this cycle's {{limit}} free AI-processed emails. New emails aren't being prioritised by AI, so urgent ones may be missed — only emails reporting something down (e.g. \"server is down\"), or saying \"URGENT\" from people you know, are still flagged. Upgrade to keep every email prioritised.",
       "planUpgrade": "Upgrade",
       "tierStarter": "Starter",
       "tierGrowth": "Growth",

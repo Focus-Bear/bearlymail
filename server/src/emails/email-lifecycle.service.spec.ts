@@ -6,6 +6,7 @@ import { BatchScheduleService } from "../batch-schedule/batch-schedule.service";
 import { BlockedKeywordsService } from "../blocked-keywords/blocked-keywords.service";
 import { BlockedSendersService } from "../blocked-senders/blocked-senders.service";
 import { JOB_NAMES } from "../constants/job-names";
+import { isKnownSender } from "../contacts/known-sender.helper";
 import { ActionItem } from "../database/entities/action-item.entity";
 import { Contact } from "../database/entities/contact.entity";
 import { Email } from "../database/entities/email.entity";
@@ -26,6 +27,10 @@ import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.servic
 jest.mock("../utils/hmac-email", () => ({
   computeEmailHmac: jest.fn().mockReturnValue("hmac-hash"),
   computeRecipientsHmac: jest.fn().mockReturnValue("hmac-recipients"),
+}));
+
+jest.mock("../contacts/known-sender.helper", () => ({
+  isKnownSender: jest.fn().mockResolvedValue(false),
 }));
 
 jest.mock("../queue/job-priorities", () => ({
@@ -135,6 +140,9 @@ describe("EmailLifecycleService", () => {
           provide: UsersService,
           useValue: {
             isUserActive: jest.fn().mockResolvedValue(true),
+            findOneForSummary: jest
+              .fn()
+              .mockResolvedValue({ email: "me@test.com" }),
           },
         },
         {
@@ -848,6 +856,58 @@ describe("EmailLifecycleService", () => {
         expect.anything(),
       );
       expect(emailObj.batchDecisionReason).toContain("explicitly urgent");
+    });
+
+    describe("urgency words over the limit (scams use them too)", () => {
+      const createOverLimitEmail = async (subject: string, body: string) => {
+        const thread = makeThread();
+        const emailObj = mockPartial<Email>({
+          ...makeEmail(),
+          subject,
+          body,
+          from: "stranger@test.com",
+          unsubscribeOptions: null,
+        });
+        arrangeActiveUser(thread, emailObj);
+        subscriptionsService.trackEmailForUser.mockResolvedValue({
+          allowed: false,
+          percentUsed: 105,
+        });
+        await service.createEmail(
+          "user-1",
+          { subject, from: "stranger@test.com", threadId: "thread-1" },
+          { countTowardVolume: true },
+        );
+        return thread;
+      };
+
+      it("does not raise an urgency word from an unknown sender", async () => {
+        jest.mocked(isKnownSender).mockResolvedValueOnce(false);
+
+        const thread = await createOverLimitEmail(
+          "URGENT: verify your account",
+          "Click here to confirm your password",
+        );
+
+        expect(thread.priorityScore).not.toBe(EXPLICIT_URGENCY_SCORE);
+        expect(isKnownSender).toHaveBeenCalledWith(
+          expect.anything(),
+          "user-1",
+          "me@test.com",
+          "stranger@test.com",
+        );
+      });
+
+      it("raises an urgency word from a known sender", async () => {
+        jest.mocked(isKnownSender).mockResolvedValueOnce(true);
+
+        const thread = await createOverLimitEmail(
+          "Need the contract ASAP",
+          "Can you send it over?",
+        );
+
+        expect(thread.priorityScore).toBe(EXPLICIT_URGENCY_SCORE);
+      });
     });
 
     it("processes normally when under the limit", async () => {

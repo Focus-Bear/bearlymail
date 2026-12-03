@@ -10,6 +10,7 @@ import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
 import { PRIORITY_SCORES } from "../constants/priority-constants";
 import { SECONDS } from "../constants/time-constants";
+import { isKnownSender } from "../contacts/known-sender.helper";
 import { ActionItem } from "../database/entities/action-item.entity";
 import { BatchSchedule } from "../database/entities/batch-schedule.entity";
 import { Contact } from "../database/entities/contact.entity";
@@ -29,8 +30,8 @@ import { computeEmailHmac, computeRecipientsHmac } from "../utils/hmac-email";
 import { EmailProviderManager } from "./email-provider-manager.service";
 import { EmailThreadService } from "./email-thread.service";
 import {
-  applyExplicitUrgencyWithoutAi,
-  detectExplicitUrgency,
+  overVolumeReasonPrefix,
+  raiseOverLimitExplicitUrgency,
 } from "./explicit-urgency.helper";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.service";
@@ -81,13 +82,6 @@ export function backfillSyncCreateEmailOptions(): CreateEmailOptions {
     countTowardVolume: true,
     skipEagerReplySuggestions: true,
   };
-}
-
-function overVolumeReasonPrefix(urgentPhrase: string | undefined): string {
-  const aiSkipped = "AI skipped (org over email volume limit)";
-  return urgentPhrase
-    ? `${aiSkipped}, explicitly urgent ("${urgentPhrase}")`
-    : aiSkipped;
 }
 
 @Injectable()
@@ -289,29 +283,27 @@ export class EmailLifecycleService {
       this.logger.warn(
         `Email over org volume limit — skipping AI but batching normally (thread ${thread.id})`,
       );
-      const urgentPhrase = this.applyExplicitUrgencyOverVolume(thread, email);
+      const urgentPhrase = await raiseOverLimitExplicitUrgency(
+        thread,
+        email,
+        () => this.isSenderKnown(userId, email.from),
+      );
+      if (urgentPhrase) {
+        this.logger.log(`Over-limit urgent email raised thread ${thread.id}`);
+      }
       return { deferAiButBatch: true, urgentPhrase };
     }
     return {};
   }
 
-  /**
-   * Without AI an over-limit email keeps the thread's old (usually zero)
-   * score, so "the server is down, need help URGENTLY" landed as Low and sat in
-   * a batch (#560). The cheap explicit-urgency signal still lifts it to the
-   * urgent band, which lets the batch decision deliver it straight away.
-   */
-  private applyExplicitUrgencyOverVolume(
-    thread: EmailThread,
-    email: Email,
-  ): string | undefined {
-    const urgentPhrase = detectExplicitUrgency(email);
-    if (!urgentPhrase) return undefined;
-    applyExplicitUrgencyWithoutAi(thread, urgentPhrase);
-    this.logger.log(
-      `Over-limit email is explicitly urgent — raised thread ${thread.id} to the urgent band`,
-    );
-    return urgentPhrase;
+  /** In the user's contacts, or emailed by them before (see isKnownSender). */
+  private async isSenderKnown(userId: string, sender: string) {
+    const user = await this.usersService.findOneForSummary(userId);
+    const repositories = {
+      contactRepository: this.contactRepository,
+      emailRepository: this.emailRepository,
+    };
+    return isKnownSender(repositories, userId, user?.email ?? "", sender);
   }
 
   private async maybeDeferInactiveUser(

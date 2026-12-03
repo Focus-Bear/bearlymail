@@ -472,7 +472,8 @@ export class OrganizationsService {
 
   /**
    * Accepts an invite for an existing authenticated user.
-   * If the user already has an active membership, throws.
+   * The user's own free, single-seat personal org is replaced by the team;
+   * any other active membership (a team, or a paid plan) makes it throw.
    */
   async acceptInvite(
     token: string,
@@ -505,7 +506,10 @@ export class OrganizationsService {
     const alreadyMember = await this.memberRepo.findOne({
       where: { userId: acceptingUserId, status: MEMBER_STATUS.ACTIVE },
     });
-    if (alreadyMember) {
+    const personalOrgToDrop = alreadyMember
+      ? await this.findDisposablePersonalOrg(alreadyMember, member)
+      : null;
+    if (alreadyMember && !personalOrgToDrop) {
       throw new ConflictException(
         "You are already a member of an organisation",
       );
@@ -517,11 +521,52 @@ export class OrganizationsService {
     member.inviteToken = null;
     member.inviteExpires = null;
 
-    const saved = await this.memberRepo.save(member);
+    const saved = personalOrgToDrop
+      ? await this.orgRepo.manager.transaction(async (tx) => {
+          // Deleting the org cascades to its single owner membership.
+          await tx.delete(Organization, { id: personalOrgToDrop.id });
+          return tx.save(member);
+        })
+      : await this.memberRepo.save(member);
     this.logger.log(
       `User ${acceptingUserId} accepted invite to org ${member.organizationId}`,
     );
     return saved;
+  }
+
+  /**
+   * Every sign-in gives the user an "org of one" (see ensurePersonalOrg), so an
+   * invitee almost always already has an active membership. That personal org
+   * can be dropped when joining a team as long as nothing would be lost: the
+   * user owns it alone and it has no paid plan. Returns it in that case, else
+   * null (a real team or a paid plan still blocks the invite).
+   */
+  private async findDisposablePersonalOrg(
+    existing: OrganizationMember,
+    invite: OrganizationMember,
+  ): Promise<Organization | null> {
+    if (
+      existing.role !== MEMBER_ROLES.OWNER ||
+      existing.organizationId === invite.organizationId
+    ) {
+      return null;
+    }
+    const org = await this.orgRepo.findOne({
+      where: { id: existing.organizationId },
+    });
+    if (
+      !org ||
+      org.ownerId !== existing.userId ||
+      org.planStatus === ORG_PLAN_STATUS.ACTIVE ||
+      org.stripeSubscriptionId ||
+      org.revenueCatOrgSubscriptionId
+    ) {
+      return null;
+    }
+    const activeMembers = await this.memberRepo.count({
+      where: { organizationId: org.id, status: MEMBER_STATUS.ACTIVE },
+    });
+    return activeMembers === 1 ? org : null;
   }
 
   // ─── Update member role ──────────────────────────────────────────────────────

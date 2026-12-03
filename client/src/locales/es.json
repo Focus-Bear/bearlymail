@@ -2710,12 +2710,12 @@
             "title": "Darse de baja",
             "content": "Solo verás Darse de baja cuando el correo ofrezca una forma de darse de baja. No pasa nada hasta que confirmas.",
             "item0": "En la lista de correos, abre el menú ⋮ del correo y elige Darse de baja. Con un correo abierto, haz clic en Darse de baja en la barra de herramientas.",
-            "item1": "Lee la confirmación y haz clic en Darse de baja."
+            "item1": "Lee la confirmación y haz clic en Darse de baja (o en Enviar correo, si la lista solo acepta bajas por correo)."
           },
           "section1": {
             "title": "Tres formas en que puede funcionar",
-            "item0": "Con un clic: BearlyMail pide al remitente que te quite de su lista. No tienes que hacer nada más.",
-            "item1": "Por correo: BearlyMail envía un breve correo de baja desde tu cuenta a la lista del remitente.",
+            "item0": "Con un clic: BearlyMail usa el enlace de baja que incluyen los correos del remitente. No se envía ningún correo desde tu cuenta y no tienes que hacer nada más.",
+            "item1": "Por correo: algunas listas solo aceptan bajas por correo. BearlyMail te muestra el correo exacto (a quién va, el asunto y el mensaje) y solo lo envía desde tu cuenta cuando haces clic en Enviar correo.",
             "item2": "Página web: BearlyMail abre la página de baja del remitente en una pestaña nueva para que termines allí. Si falla la baja con un clic, se te pedirá Abrir página."
           },
           "section2": {
@@ -3873,9 +3873,16 @@
     "unsubscribe": "Darse de baja",
     "unsubscribeFlow": {
       "confirmTitle": "¿Darte de baja de {{sender}}?",
-      "confirmOneClick": "BearlyMail pedirá a {{sender}} que te quite de su lista de correo. No tienes que hacer nada más.",
-      "confirmMailto": "BearlyMail enviará un breve correo de baja desde tu cuenta a la lista de correo de {{sender}}.",
-      "confirmLink": "BearlyMail abrirá la página de baja de {{sender}} en una pestaña nueva para que termines allí.",
+      "confirmOneClick": "BearlyMail usará el enlace de baja con un clic que incluyen los correos de {{sender}} para quitarte de su lista. No se envía ningún correo desde tu cuenta y no tienes que hacer nada más.",
+      "confirmMailtoTitle": "¿Enviar un correo de baja a {{sender}}?",
+      "confirmMailto": "{{sender}} solo acepta bajas por correo, así que BearlyMail enviará este correo desde tu cuenta. No se envía nada más.",
+      "confirmLink": "BearlyMail abrirá la página de baja de {{sender}} en una pestaña nueva para que termines allí. No se envía ningún correo desde tu cuenta.",
+      "sendEmail": "Enviar correo",
+      "emailPreview": {
+        "to": "Para",
+        "subject": "Asunto",
+        "body": "Mensaje"
+      },
       "openLinkTitle": "Termina en su página",
       "openLinkMessage": "{{sender}} no aceptó la baja con un clic. Abre su página de baja para terminar.",
       "openLinkConfirm": "Abrir página",

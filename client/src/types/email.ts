@@ -154,7 +154,7 @@ export interface GitHubLink {
  * `categorizationSource` bucket (see server `category-source.helper.ts`); the
  * popover maps each kind to a translated "Categorised by" label.
  */
-export type CategorizationSource = 'user' | 'rule' | 'local' | 'proto' | 'ai';
+export type CategorizationSource = 'user' | 'rule' | 'local' | 'proto' | 'work_item' | 'ai';
 
 /**
  * Which AI engine made a decision: an LLM vendor or TypeSafe AI's Jev. Mirrors
@@ -245,6 +245,11 @@ export interface Email {
   hasPrivateNote?: boolean;
   /** The auto-responder saved a reply draft here that the user hasn't sent, edited or discarded yet. */
   hasAutoResponseDraft?: boolean;
+  /**
+   * Opaque id of the PR/issue/task this thread's tool notifications are about;
+   * threads sharing it are updates on one work item.
+   */
+  workItemKey?: string | null;
   // Emergency delivery flag - true if email was delivered early due to high priority
   wasDeliveredEarly?: boolean;
   // Batching info for debug

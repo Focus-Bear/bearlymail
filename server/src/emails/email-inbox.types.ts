@@ -105,6 +105,7 @@ export interface RawEmailRow {
   isRead: boolean;
   isProcessingPriority: boolean;
   keepInAction: boolean;
+  workItemKey?: string | null;
   isProcessingSummary: boolean;
   receivedAt: Date;
   starCount: number;

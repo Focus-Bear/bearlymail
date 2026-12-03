@@ -25,6 +25,7 @@ import { decryptUserContextEntityForApi } from "../encryption/entity-api-decrypt
 import { getJobPriority } from "../queue/job-priorities";
 import { allocateUniqueCategoryKey } from "../utils/category-key.util";
 import { parseCategoryName } from "../utils/category-name.util";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { RULE_CATEGORY_SOURCE } from "./category-precedence.helper";
 import { EmailCrudService } from "./email-crud.service";
 import { EmailProviderManager } from "./email-provider-manager.service";
@@ -428,6 +429,13 @@ export class EmailArchiveService {
         // a category the user set by hand — including an explicit "Other".
         categorySource: "user" as const,
       },
+    );
+
+    // The user filed one notification of a PR/issue/task: file the rest of
+    // that item with it.
+    await alignWorkItemCategoryAfterWrite(
+      this.emailThreadRepository,
+      thread.id,
     );
 
     this.logger.log(

@@ -27,6 +27,7 @@ import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { SuggestedRepliesService } from "../suggested-replies/suggested-replies.service";
 import { UsersService } from "../users/users.service";
 import { computeEmailHmac, computeRecipientsHmac } from "../utils/hmac-email";
+import { tagThreadWorkItemSafely } from "../work-items/work-item-thread.helper";
 import { EmailProviderManager } from "./email-provider-manager.service";
 import { EmailThreadService } from "./email-thread.service";
 import {
@@ -237,6 +238,12 @@ export class EmailLifecycleService {
     const { userId, email, thread, batchResult, deferAi } = args;
     const savedEmail = await this.emailRepository.save(email);
     await this.updateThreadAfterSave(userId, thread, batchResult, savedEmail);
+    // Before the refine job, so the category it picks aligns across the item.
+    await tagThreadWorkItemSafely(
+      this.emailThreadRepository,
+      thread,
+      savedEmail,
+    );
     this.logLabelsSaved(savedEmail);
     if (!deferAi) {
       await this.queuePostSaveJobs(

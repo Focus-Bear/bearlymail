@@ -150,7 +150,7 @@ export async function runInboxQuery(
     `SELECT
           thread."starCount", thread."isArchived", thread."urgencyScore",
           thread."priorityExplanation", thread."priorityScore", thread."isProcessingPriority",
-          thread."keepInAction",
+          thread."keepInAction", thread."workItemKey",
           thread."githubMetadata", thread."categoryExplanation",
           thread."protoCategoryId", thread."categoryId", thread."categorySource",
           thread."categoryDecisionProvider", thread."prioritySource", thread."priorityDecisionProvider",

@@ -13,6 +13,7 @@
  * rule/local/LLM pipeline like any other), so attributing them to "GitHub"
  * would misreport which engine actually decided.
  */
+import { WORK_ITEM_CATEGORY_SOURCE } from "../work-items/work-item.constants";
 import {
   LOCAL_CATEGORY_SOURCE,
   PRIORITY_CATEGORY_SOURCE,
@@ -22,11 +23,7 @@ import {
 } from "./category-precedence.helper";
 
 export type CategorizationSourceKind =
-  | "user"
-  | "rule"
-  | "local"
-  | "proto"
-  | "ai";
+  "user" | "rule" | "local" | "proto" | "work_item" | "ai";
 
 /**
  * Derives the categorisation-source bucket from the thread's stored provenance.
@@ -47,6 +44,9 @@ export function deriveCategorizationSource(input: {
   }
   if (categorySource === LOCAL_CATEGORY_SOURCE) {
     return "local";
+  }
+  if (categorySource === WORK_ITEM_CATEGORY_SOURCE) {
+    return "work_item";
   }
   if (protoCategoryId) {
     return "proto";

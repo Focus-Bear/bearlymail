@@ -3591,6 +3591,11 @@
     "autoResponseBadge_other": "{{count}} respuestas automáticas · Último envío {{sentAt}}",
     "autoResponseDraftBadge": "Borrador de respuesta listo",
     "autoResponseDraftBadgeTitle": "La respuesta automática redactó una respuesta. Abre el correo para revisarla y enviarla.",
+    "workItemUpdates": "{{count}} actualización de este elemento",
+    "workItemUpdates_other": "{{count}} actualizaciones de este elemento",
+    "workItemUpdatesTitle": "Todas estas notificaciones tratan del mismo PR, incidencia o tarea.",
+    "workItemArchiveAll": "Archivar las {{count}}",
+    "workItemArchiveAllLabel": "Archivar las {{count}} actualizaciones de este elemento",
     "actionTab": "Acción",
     "toggleDebug": "Alternar panel de depuración",
     "moreInboxActions": "Más acciones de la bandeja de entrada",
@@ -5444,6 +5449,7 @@
         "rule": "Regla determinista",
         "local": "Modelo local",
         "proto": "Categoría sugerida (pendiente de promoción)",
+        "workItem": "Archivado con las actualizaciones del mismo PR, incidencia o tarea",
         "user": "Tu elección manual"
       },
       "aiProvider": {

@@ -27,6 +27,11 @@ export interface InboxEmail extends Email {
    * Keeps the Action↔Follow-Up split from dropping the thread into Follow-Up.
    */
   keepInAction: boolean;
+  /**
+   * Opaque fingerprint of the PR/issue/task this thread's tool notifications
+   * are about; threads sharing it are one work item and render as one card.
+   */
+  workItemKey?: string | null;
   githubMetadata: unknown;
   threadUpdatedAt: Date;
   category: string | null;

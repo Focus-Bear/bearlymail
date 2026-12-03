@@ -28,6 +28,15 @@ describe("deriveCategorizationSource", () => {
     ).toBe("local");
   });
 
+  it("maps a work-item alignment to 'work_item'", () => {
+    expect(
+      deriveCategorizationSource({
+        categorySource: "work_item",
+        protoCategoryId: null,
+      }),
+    ).toBe("work_item");
+  });
+
   it("maps a proto-category routing to 'proto' even when the AI picked it", () => {
     expect(
       deriveCategorizationSource({

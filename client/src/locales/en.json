@@ -487,6 +487,11 @@
     "autoResponseBadge_other": "{{count}} auto-responses · Last sent {{sentAt}}",
     "autoResponseDraftBadge": "Reply draft ready",
     "autoResponseDraftBadgeTitle": "The auto-responder wrote a reply. Open the email to check it and send it.",
+    "workItemUpdates": "{{count}} update on this item",
+    "workItemUpdates_other": "{{count}} updates on this item",
+    "workItemUpdatesTitle": "These notifications are all about the same PR, issue or task.",
+    "workItemArchiveAll": "Archive all {{count}}",
+    "workItemArchiveAllLabel": "Archive all {{count}} updates on this item",
     "note": "Note",
     "phishingFlag": "Phishing",
     "unknownDate": "unknown date",
@@ -5375,6 +5380,7 @@
         "rule": "Deterministic rule",
         "local": "Local model",
         "proto": "Suggested category (pending promotion)",
+        "workItem": "Filed with related updates on the same PR, issue or task",
         "user": "Your manual choice"
       },
       "aiProvider": {

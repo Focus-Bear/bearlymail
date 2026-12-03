@@ -18,6 +18,7 @@ export const ANALYTICS_EVENTS = {
   AUTO_ARCHIVE_PROPOSAL_APPROVED: 'auto_archive_proposal_approved',
   AUTO_ARCHIVE_PROPOSAL_DISMISSED: 'auto_archive_proposal_dismissed',
   AUTO_ARCHIVE_SCAN_REQUESTED: 'auto_archive_scan_requested',
+  BILLING_PORTAL_OPENED: 'billing_portal_opened',
   BLOCKED_KEYWORD_ADDED: 'blocked_keyword_added',
   BULK_ARCHIVE_CLICKED: 'bulk_archive_clicked',
   BULK_FOLLOWUPS_GENERATE_CLICKED: 'bulk_followups_generate_clicked',

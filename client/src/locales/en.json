@@ -2355,7 +2355,10 @@
       "selectTier": "Select tier",
       "revokePlan": "Revoke plan",
       "resetUsage": "Reset usage",
-      "managedByRevenueCat": "Billing is managed by RevenueCat — manual plan changes are disabled"
+      "managedByRevenueCat": "Billing is managed by RevenueCat — manual plan changes are disabled",
+      "stripeBilled": "Billed via Stripe",
+      "stripeCustomerNoSubscription": "Stripe customer, no live subscription",
+      "managedByStripe": "A Stripe subscription is billing this org — change or cancel it in Stripe"
     },
     "reencryption": {
       "title": "KMS data re-encryption",
@@ -7030,6 +7033,10 @@
         "purchaseError": "Something went wrong with the purchase. Please try again — you haven't been charged unless you saw a payment confirmation.",
         "planUnavailable": "That plan isn't available for purchase right now. Please try again later or contact us.",
         "loadError": "Couldn't load the plans. Please try again later.",
+        "manageBilling": "Manage billing",
+        "openingBillingPortal": "Opening billing…",
+        "billingPortalError": "Couldn't open billing. Please try again or contact us.",
+        "changeInBillingNote": "You already have a subscription. To change or cancel it, use Manage billing — choosing a plan here would start a second subscription.",
         "purchaseSuccessToast": "Your plan is now active."
       }
     }

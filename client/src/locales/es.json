@@ -4124,8 +4124,8 @@
           "title": "Los correos electrónicos verdaderamente urgentes llegan inmediatamente"
         },
         "workflow": {
-          "description": "Los nuevos correos electrónicos se envían a Triage para tomar decisiones rápidas. Los correos electrónicos destacados se mueven a Proceso para un trabajo concentrado. No más desplazamientos interminables para encontrar lo que necesita atención.",
-          "title": "Triaje → Flujo de trabajo del proceso"
+          "description": "Los correos nuevos llegan a Triaje para que decidas rápido. Prioriza uno (Puede esperar, Ponte a ello u Oh mierda) y pasa a Acción para trabajar en él con calma. ¿Esperas una respuesta? Aparece en Seguimiento. Se acabó desplazarte sin fin para encontrar lo que necesita atención.",
+          "title": "Triaje → Acción"
         }
       },
       "heading": "Cómo funciona"
@@ -4956,10 +4956,8 @@
       "deliveryTitle": "Entrega programada",
       "finish": "Finalizar",
       "next": "Próximo",
-      "processContent": "Prioriza un correo electrónico para moverlo aquí. Este es su espacio de trabajo enfocado a los correos electrónicos que necesitan acción.",
       "prioritiseContent": "¿Hay que hacer algo? Elige lo urgente que es para ti: Puede esperar, Ponte a ello u Oh mierda Al elegir uno, el correo pasa a la pestaña Acción, donde tus tareas se ordenan por prioridad.",
       "prioritiseTitle": "Priorízalo",
-      "processTitle": "Pestaña Proceso",
       "skip": "Saltar",
       "snoozeContent": "¿Todavía no puedes ocuparte? Posponer oculta el correo y lo devuelve a tu bandeja cuando tú elijas. Haz clic en Posponer, escribe cuándo quieres que vuelva, como 4h, 5pm, mañana o el próximo lunes, y pulsa Intro. En Gmail también se sincroniza.",
       "snoozeTitle": "Pospónlo",

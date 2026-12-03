@@ -2983,8 +2983,6 @@
       "triageContent": "New emails land in this tab, most important first. Decide on each one: reply, archive, snooze — or prioritise it to move it to Action.",
       "backgroundSortingTitle": "Still sorting the rest",
       "backgroundSortingContent": "We sorted your newest emails first so you could get started. The rest are still being processed in the background and will move into their categories as they're sorted. This bar shows how far along it is, and disappears when it's done.",
-      "processTitle": "Process Tab",
-      "processContent": "Prioritise an email to move it here. This is your focused workspace for emails that need action.",
       "actionTitle": "Action Tab",
       "actionContent": "Emails you prioritise move to this tab. It's your focused to-do list for the emails that need real work.",
       "deliveryTitle": "Scheduled Delivery",
@@ -6015,8 +6013,8 @@
           "description": "Every batch is automatically ranked 0-100 by importance based on your behavior patterns. Deal with the CEO's question first, not the Zoom recording notification."
         },
         "workflow": {
-          "title": "Triage → Process workflow",
-          "description": "New emails go to Triage for quick decisions. Starred emails move to Process for focused work. No more endless scrolling to find what needs attention."
+          "title": "Triage → Action workflow",
+          "description": "New emails go to Triage for quick decisions. Prioritise one (Can wait, Get on it or Oh sh$t) and it moves to Action for focused work. Waiting on a reply? It shows up in Follow Up. No more endless scrolling to find what needs attention."
         },
         "snoozing": {
           "title": "Smart snoozing that actually works",

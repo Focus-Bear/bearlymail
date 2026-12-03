@@ -5400,13 +5400,17 @@
           "phishing": "Phishing",
           "suspicious": "Suspicious",
           "safe": "No signs of phishing",
-          "notChecked": "Not checked yet"
+          "notChecked": "Not checked yet",
+          "checking": "Checking now…",
+          "checkFailed": "Couldn't check right now"
         },
         "explanation": {
           "phishing": "BearlyMail flagged this email as phishing.",
           "suspicious": "BearlyMail noticed something unusual, but not enough to warn you.",
           "safe": "BearlyMail checked this email and found no signs of phishing.",
-          "notChecked": "The phishing check runs with the AI summary. Open the email and regenerate its summary to check it now."
+          "notChecked": "BearlyMail hasn't checked this email for phishing yet.",
+          "checking": "BearlyMail is checking this email for phishing.",
+          "checkFailed": "The phishing check couldn't run just now. Try again in a moment."
         }
       }
     },

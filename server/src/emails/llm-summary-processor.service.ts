@@ -22,6 +22,7 @@ import {
   phishingColumnsFor,
   toStoredPhishingVerdict,
 } from "../summarization/phishing-detection.service";
+import { toPhishingResultFields } from "../summarization/phishing-only-check";
 import { SummarizationService } from "../summarization/summarization.service";
 import { parseCategoryName } from "../utils/category-name.util";
 import { extractEmailAddress } from "../utils/email-address.utils";
@@ -35,41 +36,14 @@ import {
   threadNeedsLocalModelRecategorisation,
 } from "./incremental-recategorise.helper";
 import { IncrementalSummaryHelperService } from "./incremental-summary-helper.service";
+import type {
+  SummaryJobEntry,
+  SummaryLlmCallResult,
+} from "./llm-summary-processor.types";
 import {
   recategoriseRuleThread,
   RuleThreadRecategoriseOutcome,
 } from "./rule-label-recategorise.helper";
-
-type SummaryJobEntry = {
-  job: Job<unknown>;
-  userId: string;
-  emailId: string;
-  email: Email;
-};
-
-type SummaryLlmCallResult = {
-  emailId: string;
-  email: Email;
-  summary: string | null;
-  phishingConfidence: "low" | "medium" | "high" | null;
-  phishingReason: string | null;
-  /** The analysis gave no phishing verdict, so the stored one is kept. */
-  phishingVerdictMissing?: boolean;
-  sentimentScore: number | null;
-  sentimentExplanation: string | null;
-  actionItems: Array<{ description: string; confidence: number }> | null;
-  meetingProposal: {
-    hasProposal: boolean;
-    proposedTime: string | null;
-    proposedTimeText: string | null;
-    topic: string | null;
-    durationMinutes: number | null;
-  } | null;
-  error: unknown;
-  // True when produced by the incremental path, which only updates the summary
-  // text and does not recompute phishing/sentiment/category for the new email.
-  incremental?: boolean;
-};
 
 // Constants for summary processing
 const SUMMARY_PROCESSOR_CONSTANTS = {
@@ -374,12 +348,19 @@ export class LLMSummaryProcessorService {
               ),
             );
           if (incrementalSummary !== null) {
+            // The incremental summary has no phishing verdict of its own, so
+            // check the new email separately: otherwise new mail in an
+            // already-summarised thread is never checked.
+            const phishing = await this.userEncryptionService.withUserKey(
+              userId,
+              () =>
+                this.summarizationService.checkEmailForPhishing(userId, email),
+            );
             return {
               emailId,
               email,
               summary: incrementalSummary as string,
-              phishingConfidence: null,
-              phishingReason: null,
+              ...toPhishingResultFields(phishing),
               sentimentScore: null,
               sentimentExplanation: null,
               actionItems: null,
@@ -470,10 +451,9 @@ export class LLMSummaryProcessorService {
         summarySource: "llm" as const,
         isProcessingSummary: false,
         ...(sentimentScore !== null ? { sentimentScore } : {}),
-        // The incremental path doesn't re-run phishing detection, and an
-        // analysis with no verdict has nothing to say: leave any existing flags
-        // intact rather than overwriting them with null.
-        ...(incremental || phishingVerdictMissing
+        // An analysis with no verdict has nothing to say: leave any existing
+        // flags intact rather than overwriting them with null.
+        ...(phishingVerdictMissing
           ? {}
           : {
               phishingConfidence: phishingConfidence ?? null,

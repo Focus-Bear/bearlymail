@@ -46,6 +46,13 @@ export interface EmailWithHtmlBody {
   receivedAt?: Date | string;
 }
 
+/** A phishing check run on its own, without a summary. */
+export interface PhishingCheckResult {
+  phishingSignal: PhishingSignal | null;
+  /** True when the check gave no verdict: nothing should be stored. */
+  phishingVerdictMissing: boolean;
+}
+
 /** Shared return type for summarize-with-phishing operations. */
 export interface SummarizeWithPhishingResult {
   summary: string;

@@ -177,6 +177,8 @@ export const ERROR_CODE_EMAIL_PROVIDER_REQUIRED = 'EMAIL_PROVIDER_REQUIRED' as c
 export const API_ENDPOINT_USERS_ME = '/users/me' as const;
 /** POST: imports the next batch of older inbox mail ("process another 500"). */
 export const API_ENDPOINT_IMPORT_OLDER_EMAILS = '/emails/import-older' as const;
+/** POST: runs the phishing check for an email that was never checked, and stores the verdict. */
+export const apiEndpointPhishingCheck = (emailId: string) => `/summarize/${emailId}/phishing-check`;
 
 /** Result statuses of API_ENDPOINT_IMPORT_OLDER_EMAILS — mirrors the server's IMPORT_OLDER_STATUS. */
 export const IMPORT_OLDER_STATUS = {

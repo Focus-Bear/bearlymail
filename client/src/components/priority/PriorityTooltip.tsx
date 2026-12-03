@@ -101,7 +101,7 @@ export const PriorityTooltip: React.FC<PriorityTooltipProps> = ({
   onCategoryOverride,
 }) => {
   const { t } = useTranslation();
-  const phishingSection = phishing ? <PriorityTooltipPhishing email={phishing} /> : null;
+  const phishingSection = phishing ? <PriorityTooltipPhishing emailId={emailId} email={phishing} /> : null;
 
   if (priorityExplanationError && !loadingPriorityExplanation) {
     return (

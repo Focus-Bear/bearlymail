@@ -454,6 +454,38 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
    * email legitimate, and undefined when the check failed or couldn't be
    * parsed: "no verdict", so a verdict stored earlier is kept, not cleared.
    */
+  /**
+   * The dedicated phishing check and its confirmation on their own, for mail
+   * that doesn't get a full summary (incremental updates, or a check run on
+   * demand). Same meaning as the full path: null is legitimate, undefined is
+   * no verdict.
+   */
+  async checkAndConfirmPhishing(options: {
+    emailBody: string;
+    emailSubject: string;
+    phishingSignals: PhishingSignals;
+    provider?: LLMProvider;
+    userId?: string;
+  }): Promise<PhishingLLMResult | null | undefined> {
+    const { emailBody, emailSubject, phishingSignals, provider, userId } =
+      options;
+    const verdict = await this.checkPhishingOnly(
+      emailBody,
+      emailSubject,
+      phishingSignals,
+      provider,
+      userId,
+    );
+    return this.confirmPhishingVerdict({
+      verdict,
+      emailBody,
+      emailSubject,
+      phishingSignals,
+      primaryProvider: provider,
+      userId,
+    });
+  }
+
   async checkPhishingOnly(
     emailBody: string,
     emailSubject: string,

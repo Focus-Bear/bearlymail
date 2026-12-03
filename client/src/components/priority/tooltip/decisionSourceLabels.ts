@@ -24,6 +24,7 @@ const CATEGORISATION_SOURCE_LABEL_KEYS: Record<Exclude<CategorizationSource, typ
   rule: 'priority.tooltip.categorisedBy.rule',
   local: 'priority.tooltip.categorisedBy.local',
   proto: 'priority.tooltip.categorisedBy.proto',
+  work_item: 'priority.tooltip.categorisedBy.workItem',
   user: 'priority.tooltip.categorisedBy.user',
 };
 

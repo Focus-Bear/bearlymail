@@ -24,6 +24,7 @@ import { LocalModelSupervisionService } from "../local-model/local-model-supervi
 import { bandMidpointScore } from "../local-model/priority-band";
 import { getJobPriority } from "../queue/job-priorities";
 import { parseCategoryName } from "../utils/category-name.util";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { BackgroundSummaryQueueService } from "./background-summary-queue.service";
 import {
   analyzedEmailFromEmail,
@@ -371,6 +372,10 @@ export class LocalModelPromotionService {
           categoryDecisionTrace: decisionTrace,
         },
       },
+    );
+    await alignWorkItemCategoryAfterWrite(
+      this.emailThreadRepository,
+      emailThreadId,
     );
     if (applied === 0) {
       this.logger.log(

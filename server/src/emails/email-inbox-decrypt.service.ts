@@ -119,6 +119,7 @@ export class EmailInboxDecryptService {
       summary: this.deriveInboxSummary(row),
       isProcessingPriority: row.isProcessingPriority,
       keepInAction: row.keepInAction ?? false,
+      workItemKey: row.workItemKey ?? null,
       isProcessingSummary: row.isProcessingSummary,
       receivedAt: row.receivedAt,
       labels: labels || [],

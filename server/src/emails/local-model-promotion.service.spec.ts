@@ -3,6 +3,12 @@ import { ENV_BOOLEAN_STRING } from "../constants/service-constants";
 import { LocalModelPrediction } from "../local-model/local-model.types";
 import { LocalModelPromotionService } from "./local-model-promotion.service";
 
+// Work-item alignment reads the thread back; these mocked repositories have
+// no rows, and alignment is covered in work-items/.
+jest.mock("../work-items/work-item-thread.helper", () => ({
+  alignWorkItemCategoryAfterWrite: jest.fn(),
+}));
+
 const CONFIDENT: LocalModelPrediction = {
   category: "GitHub PR Updates",
   categoryConfidence: 0.95,

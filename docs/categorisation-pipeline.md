@@ -77,6 +77,7 @@ These run outside the three-stage flow and also write `categoryId`:
 | **Proto auto-promotion** (`proto-categories.service.ts`) | A proto reaching `PROMOTION_THRESHOLD` (5) threads, synchronously during stage 3 | Re-runs dedup against real categories; folds into an existing category or creates a new one, then **bulk re-points every thread in the proto**. |
 | **Category consolidation** (`category-consolidation.service.ts`) | `POST /context/consolidate-categories` | Family-scoped LLM dedup; merges loser → survivor, re-pointing threads AND category rules. |
 | **User manual override** (`POST /emails/:id/category-override`) | User action | Writes `categoryId` + a `CategoryOverride` audit row. |
+| **Work-item alignment** (`work-items/work-item-thread.helper.ts`) | After every single-thread category write (stages 1–3) and after a user override | Files every open thread of the same PR/issue/task under one anchor category (user choice → newest "needs you" notification → newest update), as source `work_item` through the precedence guard. See [work-item-grouping.md](work-item-grouping.md). |
 | **Recategorisation** (`context-category.service.ts`) | "Generate categories from Other" | Not a direct writer — enqueues `REFINE_PRIORITY` with `forceRecalculate` for `categoryId IS NULL` threads. |
 
 ## Category rules (deterministic)
@@ -105,6 +106,7 @@ Name matching is a *fallback*. Anything that can carry the UUID should carry the
 | `LOCAL_MODEL_SHADOW_ENABLED` | off | Log local-vs-LLM agreement without writing categories |
 | `LOCAL_MODEL_LIVE_ENABLED` | off | Stage 2 local-model promotion (a confident priority applies even without a confident category). Ignored while Jev decisions are available |
 | `JEV_DECISIONS_ENABLED` | on (needs `TYPESAFE_AI_API_KEY`) | Jev-first priority scores and other typed decisions; `false` hands priority back to the local model / LLM |
+| `WORK_ITEM_GROUPING_ENABLED` | on | Tag tool notifications with their work item and align the item's category; `false` is a kill switch |
 | `LOCAL_MODEL_HOLDOUT_SAMPLE_RATE` | 0 | % of confident local decisions diverted to the LLM for applied-accuracy eval |
 
 ## Known sharp edges

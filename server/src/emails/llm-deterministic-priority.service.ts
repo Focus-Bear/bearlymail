@@ -15,6 +15,7 @@ import { EmailThread } from "../database/entities/email-thread.entity";
 import { PriorityRule } from "../database/entities/priority-rule.entity";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { shouldSkipWithRule } from "../priority-rules/priority-rules-skip.helper";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { BackgroundSummaryQueueService } from "./background-summary-queue.service";
 import {
   analyzedEmailFromEmail,
@@ -149,6 +150,10 @@ export class LLMDeterministicPriorityService {
         userId,
         workerId,
       });
+      await alignWorkItemCategoryAfterWrite(
+        this.emailThreadRepository,
+        email.emailThreadId as string,
+      );
       await this.priorityRulesService.recordHit(priorityMatch.ruleId);
       await this.cloudWatchService.putMetric(METRIC_PRIORITY_RULE_SKIP, 1);
       this.logger.log(

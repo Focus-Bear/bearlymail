@@ -22,6 +22,7 @@ import {
 } from "./category-decision-trace.helper";
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
+import { detectExplicitUrgency } from "./explicit-urgency.helper";
 import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
@@ -101,6 +102,11 @@ export class LLMDeterministicPriorityService {
     preloaded?: DeterministicRulePreload,
   ): Promise<boolean> {
     if (!PRIORITY_RULE_SKIP.enabled() || !email.emailThreadId || !thread) {
+      return false;
+    }
+    // A learned rule keys on sender/subject shape, not on what this message
+    // says, so an explicitly urgent email always goes to the LLM (#560).
+    if (detectExplicitUrgency(email)) {
       return false;
     }
     try {

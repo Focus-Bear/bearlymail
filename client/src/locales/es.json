@@ -2710,12 +2710,12 @@
             "title": "Darse de baja",
             "content": "Solo verás Darse de baja cuando el correo ofrezca una forma de darse de baja. No pasa nada hasta que confirmas.",
             "item0": "En la lista de correos, abre el menú ⋮ del correo y elige Darse de baja. Con un correo abierto, haz clic en Darse de baja en la barra de herramientas.",
-            "item1": "Lee la confirmación y haz clic en Darse de baja."
+            "item1": "Lee la confirmación y haz clic en Darse de baja (o en Enviar correo, si la lista solo acepta bajas por correo)."
           },
           "section1": {
             "title": "Tres formas en que puede funcionar",
-            "item0": "Con un clic: BearlyMail pide al remitente que te quite de su lista. No tienes que hacer nada más.",
-            "item1": "Por correo: BearlyMail envía un breve correo de baja desde tu cuenta a la lista del remitente.",
+            "item0": "Con un clic: BearlyMail usa el enlace de baja que incluyen los correos del remitente. No se envía ningún correo desde tu cuenta y no tienes que hacer nada más.",
+            "item1": "Por correo: algunas listas solo aceptan bajas por correo. BearlyMail te muestra el correo exacto (a quién va, el asunto y el mensaje) y solo lo envía desde tu cuenta cuando haces clic en Enviar correo.",
             "item2": "Página web: BearlyMail abre la página de baja del remitente en una pestaña nueva para que termines allí. Si falla la baja con un clic, se te pedirá Abrir página."
           },
           "section2": {
@@ -3873,17 +3873,27 @@
     "unsubscribe": "Darse de baja",
     "unsubscribeFlow": {
       "confirmTitle": "¿Darte de baja de {{sender}}?",
-      "confirmOneClick": "BearlyMail pedirá a {{sender}} que te quite de su lista de correo. No tienes que hacer nada más.",
-      "confirmMailto": "BearlyMail enviará un breve correo de baja desde tu cuenta a la lista de correo de {{sender}}.",
-      "confirmLink": "BearlyMail abrirá la página de baja de {{sender}} en una pestaña nueva para que termines allí.",
+      "confirmOneClick": "BearlyMail usará el enlace de baja con un clic que incluyen los correos de {{sender}} para quitarte de su lista. No se envía ningún correo desde tu cuenta y no tienes que hacer nada más.",
+      "confirmMailtoTitle": "¿Enviar un correo de baja a {{sender}}?",
+      "confirmMailto": "{{sender}} solo acepta bajas por correo, así que BearlyMail enviará este correo desde tu cuenta. No se envía nada más.",
+      "confirmLink": "BearlyMail abrirá la página de baja de {{sender}} en una pestaña nueva para que termines allí. No se envía ningún correo desde tu cuenta.",
+      "sendEmail": "Enviar correo",
+      "emailPreview": {
+        "to": "Para",
+        "subject": "Asunto",
+        "body": "Mensaje"
+      },
       "openLinkTitle": "Termina en su página",
       "openLinkMessage": "{{sender}} no aceptó la baja con un clic. Abre su página de baja para terminar.",
       "openLinkConfirm": "Abrir página",
       "doneTitle": "Te diste de baja de {{sender}}",
       "finishInTabTitle": "Termina la baja en la pestaña nueva",
-      "archiveOffer": "¿Archivar este correo? Todo lo que {{sender}} siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
+      "archiveOffer": "¿Archivar este correo de {{sender}}?",
+      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}?",
+      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}?",
+      "blockWarningTitle": "Esto también bloquea {{address}}",
+      "blockWarningDetail": "Todo lo que envíe a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Ajustes → Entrega de correo electrónico → Remitentes bloqueados.",
+      "archiveAndBlock": "Archivar y bloquear",
       "keep": "Conservar",
       "errorTitle": "No se pudo dar de baja",
       "errorMessage": "Algo salió mal al darte de baja de {{sender}}. Inténtalo de nuevo.",
@@ -4114,8 +4124,8 @@
           "title": "Los correos electrónicos verdaderamente urgentes llegan inmediatamente"
         },
         "workflow": {
-          "description": "Los nuevos correos electrónicos se envían a Triage para tomar decisiones rápidas. Los correos electrónicos destacados se mueven a Proceso para un trabajo concentrado. No más desplazamientos interminables para encontrar lo que necesita atención.",
-          "title": "Triaje → Flujo de trabajo del proceso"
+          "description": "Los correos nuevos llegan a Triaje para que decidas rápido. Prioriza uno (Puede esperar, Ponte a ello u Oh mierda) y pasa a Acción para trabajar en él con calma. ¿Esperas una respuesta? Aparece en Seguimiento. Se acabó desplazarte sin fin para encontrar lo que necesita atención.",
+          "title": "Triaje → Acción"
         }
       },
       "heading": "Cómo funciona"
@@ -4946,10 +4956,8 @@
       "deliveryTitle": "Entrega programada",
       "finish": "Finalizar",
       "next": "Próximo",
-      "processContent": "Prioriza un correo electrónico para moverlo aquí. Este es su espacio de trabajo enfocado a los correos electrónicos que necesitan acción.",
       "prioritiseContent": "¿Hay que hacer algo? Elige lo urgente que es para ti: Puede esperar, Ponte a ello u Oh mierda Al elegir uno, el correo pasa a la pestaña Acción, donde tus tareas se ordenan por prioridad.",
       "prioritiseTitle": "Priorízalo",
-      "processTitle": "Pestaña Proceso",
       "skip": "Saltar",
       "snoozeContent": "¿Todavía no puedes ocuparte? Posponer oculta el correo y lo devuelve a tu bandeja cuando tú elijas. Haz clic en Posponer, escribe cuándo quieres que vuelva, como 4h, 5pm, mañana o el próximo lunes, y pulsa Intro. En Gmail también se sincroniza.",
       "snoozeTitle": "Pospónlo",
@@ -5462,13 +5470,17 @@
           "phishing": "Phishing",
           "suspicious": "Sospechoso",
           "safe": "Sin señales de phishing",
-          "notChecked": "Aún no comprobado"
+          "notChecked": "Aún no comprobado",
+          "checking": "Comprobando…",
+          "checkFailed": "No se pudo comprobar ahora"
         },
         "explanation": {
           "phishing": "BearlyMail marcó este correo como phishing.",
           "suspicious": "BearlyMail notó algo inusual, pero no lo suficiente para avisarte.",
           "safe": "BearlyMail revisó este correo y no encontró señales de phishing.",
-          "notChecked": "La comprobación de phishing se hace con el resumen de IA. Abre el correo y vuelve a generar su resumen para comprobarlo ahora."
+          "notChecked": "BearlyMail todavía no ha comprobado si este correo es phishing.",
+          "checking": "BearlyMail está comprobando si este correo es phishing.",
+          "checkFailed": "La comprobación de phishing no se pudo hacer ahora. Vuelve a intentarlo en un momento."
         }
       }
     },
@@ -5653,8 +5665,11 @@
         "mailto_other": "{{count}} reciben un breve correo de cancelación desde tu cuenta:",
         "link_one": "1 requiere que termines en su sitio web. Recibirás el enlace después.",
         "link_other": "{{count}} requieren que termines en su sitio web. Recibirás los enlaces después.",
-        "archiveNote": "Sus correos en Triage se archivan y lo que envíen después se archiva automáticamente. Puedes deshacerlo en Remitentes bloqueados.",
-        "confirm": "Cancelar suscripción y archivar",
+        "archiveNote": "Sus correos en Triage se archivan.",
+        "blockWarningTitle_one": "Esto también bloquea 1 remitente",
+        "blockWarningTitle_other": "Esto también bloquea {{count}} remitentes",
+        "blockWarningDetail": "Todo lo que envíen a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Remitentes bloqueados.",
+        "confirm": "Cancelar suscripción, archivar y bloquear",
         "cancel": "Cancelar"
       },
       "result": {
@@ -5904,6 +5919,7 @@
       "bodyNotContainsPlaceholder": "enlace de baja\nresumen del día",
       "bodyNotContainsHelp": "Opcional. La regla NO coincide si CUALQUIERA de estas frases aparece en el cuerpo. Útil cuando el mismo remitente envía notificaciones deseadas y no deseadas.",
       "bodyPhraseSeparator": " · ",
+      "notificationSubtypeField": "El tipo de notificación es alguno de",
       "githubStateField": "El estado del PR/issue de GitHub es alguno de",
       "githubProjectStatusField": "El estado del tablero de proyecto de GitHub es alguno de",
       "githubAuthorKindField": "El autor del PR/issue de GitHub es un",
@@ -6142,7 +6158,8 @@
     },
     "guideAI": {
       "description": "Personalice cómo BearlyMail entiende y procesa sus correos electrónicos",
-      "title": "Guía nuestra IA"
+      "title": "Guía nuestra IA",
+      "sectionNavLabel": "Secciones de Guía nuestra IA"
     },
     "hide": "Esconder",
     "hideNonUrgent": "Ocultar correos electrónicos no urgentes durante (horas):",
@@ -6986,6 +7003,7 @@
       "planTrialDaysLeft_other": "Prueba — quedan {{count}} días",
       "planActive": "Plan: {{tier}}",
       "planExpiredWarning": "Tu período de prueba ha expirado — los correos que superen el límite gratuito ({{limit}}/ciclo) no recibirán procesamiento con IA.",
+      "planFreeLimitReachedWarning": "Has usado los {{limit}} correos gratuitos procesados con IA de este ciclo. La IA ya no prioriza los correos nuevos, así que podrías pasar por alto alguno urgente; solo se siguen marcando los que dicen \"URGENTE\" y vienen de personas que conoces, o los que avisan de una caída (p. ej., \"server is down\"). Actualiza tu plan para que todos los correos se prioricen.",
       "planUpgrade": "Actualizar plan",
       "tierStarter": "Starter",
       "tierGrowth": "Growth",

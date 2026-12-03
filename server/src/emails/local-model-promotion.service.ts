@@ -31,6 +31,7 @@ import {
 } from "./category-decision-trace.helper";
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
+import { detectExplicitUrgency } from "./explicit-urgency.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
 const METRIC_LOCAL_MODEL_SKIP = "LocalModelSkip";
@@ -109,6 +110,11 @@ export class LocalModelPromotionService {
       !email.emailThreadId ||
       !thread
     ) {
+      return false;
+    }
+    // The model's high-priority recall is weak; an explicitly urgent email
+    // always gets the LLM's judgement rather than a confident Low (#560).
+    if (detectExplicitUrgency(email)) {
       return false;
     }
     try {

@@ -151,6 +151,23 @@ describe("LocalModelPromotionService.tryHandle", () => {
     expect(predict).not.toHaveBeenCalled();
   });
 
+  it("leaves an explicitly urgent email to the LLM without asking the model (#560)", async () => {
+    const { service, predict, threadUpdate } = makeService({
+      prediction: { ...CONFIDENT, priorityBand: "low" },
+      categoryId: "cat-1",
+    });
+    const urgentEmail = {
+      ...(EMAIL as object),
+      subject: "URGENT-SERVER IS DOWN",
+      body: "The server is down, need help URGENTLY",
+    } as never;
+    expect(await service.tryHandle("u1", urgentEmail, THREAD, "w1")).toBe(
+      false,
+    );
+    expect(predict).not.toHaveBeenCalled();
+    expect(threadUpdate).not.toHaveBeenCalled();
+  });
+
   it("returns false when there is no prediction (cold start / error)", async () => {
     const { service, threadUpdate } = makeService({ prediction: null });
     expect(await service.tryHandle("u1", EMAIL, THREAD, "w1")).toBe(false);

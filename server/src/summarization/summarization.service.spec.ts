@@ -27,6 +27,7 @@ describe("SummarizationService", () => {
     generateText: jest.fn(),
     summarizeEmailWithPhishingCheck: jest.fn(),
     summarizeCustomPromptWithPhishing: jest.fn(),
+    checkAndConfirmPhishing: jest.fn(),
   };
 
   const mockSummarizationRuleRepository = {
@@ -115,6 +116,66 @@ describe("SummarizationService", () => {
 
   afterEach(() => {
     jest.clearAllMocks();
+  });
+
+  describe("checkEmailForPhishing", () => {
+    const USER_ID = "user-123";
+    const oldEmail = {
+      id: "email-old",
+      subject: "Your PR was merged",
+      body: "Merged #42 into main.",
+      from: "notifications@github.com",
+      fromName: "GitHub",
+      threadId: "thread-old",
+    } as unknown as Email;
+
+    beforeEach(() => {
+      mockEmailsService.getThreadEmails.mockResolvedValue([oldEmail]);
+    });
+
+    it("reports 'checked, no phishing' when the model clears the email", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
+
+      expect(await service.checkEmailForPhishing(USER_ID, oldEmail)).toEqual({
+        phishingSignal: null,
+        phishingVerdictMissing: false,
+      });
+    });
+
+    it("reports the warning when the model flags the email", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue({
+        is_phishing: true,
+        confidence: "high",
+        reason: "Impersonates GitHub",
+      });
+
+      expect(await service.checkEmailForPhishing(USER_ID, oldEmail)).toEqual({
+        phishingSignal: { confidence: "high", reason: "Impersonates GitHub" },
+        phishingVerdictMissing: false,
+      });
+    });
+
+    it("reports no verdict when the check fails or throws, never 'safe'", async () => {
+      mockLLMService.checkAndConfirmPhishing
+        .mockResolvedValueOnce(undefined)
+        .mockRejectedValueOnce(new Error("Bedrock down"));
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        expect(await service.checkEmailForPhishing(USER_ID, oldEmail)).toEqual({
+          phishingSignal: null,
+          phishingVerdictMissing: true,
+        });
+      }
+    });
+
+    it("reuses a recent verdict for the same sender and subject", async () => {
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
+
+      await service.checkEmailForPhishing(USER_ID, oldEmail);
+      await service.checkEmailForPhishing(USER_ID, oldEmail);
+
+      expect(mockLLMService.checkAndConfirmPhishing).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe("persistSummaryForThread", () => {

@@ -5,8 +5,12 @@
  */
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { mockPartial } from 'test/mockUtils';
+import { simulatePageTranslation } from 'test/simulatePageTranslation';
 import type { Email } from 'types/email';
+
+import { PRIORITY_CALCULATED_FLASH_MS } from 'constants/numbers';
 
 import { PriorityBadge } from './PriorityBadge';
 
@@ -101,5 +105,52 @@ describe('header PriorityBadge', () => {
     expect(badge).toHaveAttribute('tabindex', '-1');
     fireEvent.keyDown(badge, { key: 'Enter' });
     expect(tooltip.togglePriorityTooltip).not.toHaveBeenCalled();
+  });
+});
+
+describe('header PriorityBadge under browser page translation', () => {
+  const PRIORITY_SCORE = 72;
+  const priorityTooltip = makeTooltipState(null);
+
+  const emailWith = (isProcessingPriority: boolean) =>
+    mockPartial<Email>({ id: 'email-1', priorityScore: PRIORITY_SCORE, isProcessingPriority });
+
+  const badge = (isProcessingPriority: boolean) => (
+    <MemoryRouter>
+      <PriorityBadge email={emailWith(isProcessingPriority)} priorityTooltip={priorityTooltip} />
+    </MemoryRouter>
+  );
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('swaps the calculating text for the score once prioritised', () => {
+    const { rerender } = render(badge(true));
+    expect(screen.getByText(/email\.calculating/)).toBeInTheDocument();
+
+    rerender(badge(false));
+
+    expect(screen.queryByText(/email\.calculating/)).not.toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`\\(${PRIORITY_SCORE}\\)`))).toBeInTheDocument();
+  });
+
+  it('survives browser page translation while the priority recalculates', () => {
+    const { container, rerender } = render(badge(false));
+    simulatePageTranslation(container);
+
+    expect(() => rerender(badge(true))).not.toThrow();
+    simulatePageTranslation(container);
+    expect(() => rerender(badge(false))).not.toThrow();
+    simulatePageTranslation(container);
+    expect(() =>
+      act(() => {
+        vi.advanceTimersByTime(PRIORITY_CALCULATED_FLASH_MS + 1);
+      })
+    ).not.toThrow();
   });
 });

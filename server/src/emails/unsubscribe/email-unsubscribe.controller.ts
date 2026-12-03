@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
   Param,
@@ -17,6 +18,7 @@ import { UnsubscribeEmailDto } from "../dto/unsubscribe-email.dto";
 import {
   ArchiveSenderResult,
   EmailUnsubscribeService,
+  UnsubscribePreview,
   UnsubscribeResult,
 } from "./email-unsubscribe.service";
 
@@ -26,6 +28,22 @@ export class EmailUnsubscribeController {
   constructor(
     private readonly emailUnsubscribeService: EmailUnsubscribeService,
   ) {}
+
+  /**
+   * GET /emails/:id/unsubscribe/preview — what confirming would do, shown in
+   * the confirm dialog before anything happens. For mailto that's the exact
+   * email that would be sent from the user's account.
+   */
+  @Get(":id/unsubscribe/preview")
+  async preview(
+    @Request() req,
+    @Param("id", new ParseUUIDPipe()) id: string,
+  ): Promise<UnsubscribePreview> {
+    return this.emailUnsubscribeService.getUnsubscribePreview(
+      req.user.userId,
+      id,
+    );
+  }
 
   /**
    * POST /emails/:id/unsubscribe — one-click POST or mailto send, or the

@@ -25,6 +25,7 @@ import {
   PhishingSignals,
   toStoredPhishingVerdict,
 } from "./phishing-detection.service";
+import { runPhishingOnlyCheck, toPhishingSignal } from "./phishing-only-check";
 import {
   buildPhishingCacheKey,
   buildPhishingContext,
@@ -34,6 +35,7 @@ import {
 } from "./summarization.helpers";
 import {
   EmailWithHtmlBody,
+  PhishingCheckResult,
   SummarizationRule,
   SummarizeWithPhishingResult,
   SummarizeWithPhishingResultFull,
@@ -295,14 +297,17 @@ export class SummarizationService {
     }
   }
 
-  private resolvePhishingSignalFromLLM(
-    llmPhishing:
-      | import("./phishing-detection.service").PhishingLLMResult
-      | null
-      | undefined,
-  ): PhishingSignal | null {
-    if (!llmPhishing || !llmPhishing.is_phishing) return null;
-    return { confidence: llmPhishing.confidence, reason: llmPhishing.reason };
+  /** The phishing check alone for one email (see runPhishingOnlyCheck). */
+  async checkEmailForPhishing(
+    userId: string,
+    email: Email,
+  ): Promise<PhishingCheckResult> {
+    return runPhishingOnlyCheck(this.llmService, this.phishingCache, {
+      userId,
+      email,
+      loadThreadEmails: () =>
+        this.getRecentThreadEmailsChronological(userId, email.threadId),
+    });
   }
 
   /** Summarize an email + check for phishing in one LLM call. LLM verdict only — keyword signals are hints, not verdicts. */
@@ -468,7 +473,7 @@ export class SummarizationService {
         existingActions,
       });
 
-      const phishingSignal = this.resolvePhishingSignalFromLLM(result.phishing);
+      const phishingSignal = toPhishingSignal(result.phishing);
       // undefined: the phishing check failed, which is no verdict, not "safe".
       const phishingVerdictMissing = result.phishing === undefined;
 

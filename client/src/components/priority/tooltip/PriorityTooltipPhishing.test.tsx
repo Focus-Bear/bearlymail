@@ -1,7 +1,12 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import axios from 'axios';
 
 import { PriorityTooltipPhishing } from './PriorityTooltipPhishing';
+import { resetAutoCheckedEmailIds } from './usePhishingCheck';
+
+vi.mock('axios', () => ({ default: { post: vi.fn() } }));
+const mockedPost = vi.mocked(axios.post);
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -52,5 +57,64 @@ describe('PriorityTooltipPhishing', () => {
     const section = screen.getByTestId('priority-tooltip-phishing');
     expect(section).toHaveAttribute('data-verdict', 'notChecked');
     expect(section).toHaveTextContent('priority.tooltip.phishing.explanation.notChecked');
+  });
+});
+
+describe('PriorityTooltipPhishing — checking emails that were never checked', () => {
+  const UNCHECKED = { phishingConfidence: null, phishingCheckedAt: null };
+  const verdictOf = () =>
+    screen.getByRole('region', { name: /priority\.tooltip\.phishing\.heading/ }).getAttribute('data-verdict');
+
+  beforeEach(() => {
+    mockedPost.mockReset();
+    resetAutoCheckedEmailIds();
+  });
+
+  it('runs the check straight away and shows the result', async () => {
+    mockedPost.mockResolvedValueOnce({
+      data: { checked: true, phishingConfidence: null, phishingReason: null, phishingCheckedAt: '2026-12-01T00:00:00Z' },
+    });
+
+    render(<PriorityTooltipPhishing emailId="email-1" email={UNCHECKED} />);
+
+    expect(screen.getByText(/priority\.tooltip\.phishing\.verdict\.checking/)).toBeInTheDocument();
+    expect(await screen.findByText(/priority\.tooltip\.phishing\.verdict\.safe/)).toBeInTheDocument();
+    expect(verdictOf()).toBe('safe');
+    expect(mockedPost).toHaveBeenCalledWith(expect.stringMatching(/\/summarize\/email-1\/phishing-check$/));
+  });
+
+  it('says when the check could not run, and Try again runs it again', async () => {
+    mockedPost.mockResolvedValueOnce({ data: { checked: false } }).mockResolvedValueOnce({
+      data: { checked: true, phishingConfidence: 'high', phishingReason: 'Lookalike domain', phishingCheckedAt: 'x' },
+    });
+
+    render(<PriorityTooltipPhishing emailId="email-2" email={UNCHECKED} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'common.retry' }));
+
+    expect(await screen.findByText(/priority\.tooltip\.phishing\.verdict\.phishing/)).toBeInTheDocument();
+    expect(mockedPost).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks each email automatically only once per session', async () => {
+    mockedPost.mockResolvedValue({ data: { checked: false } });
+
+    const { unmount } = render(<PriorityTooltipPhishing emailId="email-3" email={UNCHECKED} />);
+    await screen.findByRole('button', { name: 'common.retry' });
+    unmount();
+    render(<PriorityTooltipPhishing emailId="email-3" email={UNCHECKED} />);
+
+    expect(mockedPost).toHaveBeenCalledTimes(1);
+  });
+
+  it('never re-checks an email that already has a verdict', () => {
+    render(
+      <PriorityTooltipPhishing
+        emailId="email-4"
+        email={{ phishingConfidence: null, phishingCheckedAt: '2026-11-30T05:00:00.000Z' }}
+      />
+    );
+
+    expect(mockedPost).not.toHaveBeenCalled();
   });
 });

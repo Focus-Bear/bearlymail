@@ -28,7 +28,12 @@ export const UNSUBSCRIBE_FLOW_STEPS = {
 
 export type UnsubscribeFlowStep =
   | { kind: typeof UNSUBSCRIBE_FLOW_STEPS.IDLE }
-  | { kind: typeof UNSUBSCRIBE_FLOW_STEPS.CONFIRM; action: UnsubscribeAction }
+  | {
+      kind: typeof UNSUBSCRIBE_FLOW_STEPS.CONFIRM;
+      action: UnsubscribeAction;
+      /** For a mailto unsubscribe, the exact email confirming sends from the user's account. */
+      mailto: UnsubscribeMailtoMessage | null;
+    }
   | { kind: typeof UNSUBSCRIBE_FLOW_STEPS.WORKING }
   | { kind: typeof UNSUBSCRIBE_FLOW_STEPS.OPEN_LINK; url: string; siblingCount: number }
   | {
@@ -38,6 +43,18 @@ export type UnsubscribeFlowStep =
       siblingCount: number | null;
     }
   | { kind: typeof UNSUBSCRIBE_FLOW_STEPS.ERROR };
+
+/** The email a mailto unsubscribe sends (mirrors the server's UnsubscribeMailtoMessage). */
+export interface UnsubscribeMailtoMessage {
+  to: string;
+  subject: string;
+  body: string;
+}
+
+interface UnsubscribePreviewResponse {
+  method: UnsubscribeMethod;
+  mailto?: UnsubscribeMailtoMessage;
+}
 
 interface UnsubscribeResponse {
   outcome: UnsubscribeOutcome;
@@ -71,6 +88,11 @@ function openPlaceholderTab(): Window | null {
 }
 
 
+async function fetchUnsubscribePreview(emailId: string): Promise<UnsubscribePreviewResponse> {
+  const response = await axios.get<UnsubscribePreviewResponse>(`${API_URL}${UNSUBSCRIBE_ENDPOINTS.preview(emailId)}`);
+  return response.data;
+}
+
 async function postUnsubscribe(emailId: string, method: UnsubscribeMethod): Promise<UnsubscribeResponse> {
   const response = await axios.post<UnsubscribeResponse>(`${API_URL}${UNSUBSCRIBE_ENDPOINTS.unsubscribe(emailId)}`, {
     method,
@@ -94,6 +116,8 @@ export interface UnsubscribeFlow {
   action: UnsubscribeAction | null;
   step: UnsubscribeFlowStep;
   senderName: string;
+  /** The address a confirmed archive blocks (blocking is per address, not per name). */
+  senderAddress: string;
   start: () => void;
   confirm: () => Promise<void>;
   openFallbackLink: () => void;
@@ -112,26 +136,56 @@ export function useUnsubscribeFlow({ email, onArchiveEmail }: UseUnsubscribeFlow
 
   const dismiss = useCallback(() => setStep(IDLE_STEP), []);
 
+  const fail = useCallback(
+    (method: UnsubscribeMethod) => {
+      captureEvent(ANALYTICS_EVENTS.EMAIL_UNSUBSCRIBE_FAILED, { email_id: email.id, method });
+      setStep({ kind: UNSUBSCRIBE_FLOW_STEPS.ERROR });
+    },
+    [email.id]
+  );
+
+  /**
+   * A mailto unsubscribe sends an email from the user's account, so the confirm step shows that
+   * email first. If it can't be loaded the flow stops rather than asking them to send it unseen.
+   */
+  const confirmAfterMailtoPreview = useCallback(
+    async (mailtoAction: UnsubscribeAction) => {
+      setStep({ kind: UNSUBSCRIBE_FLOW_STEPS.WORKING });
+      try {
+        const preview = await fetchUnsubscribePreview(email.id);
+        if (preview.method === UNSUBSCRIBE_METHODS.MAILTO && !preview.mailto) {
+          fail(preview.method);
+          return;
+        }
+        setStep({
+          kind: UNSUBSCRIBE_FLOW_STEPS.CONFIRM,
+          action: { ...mailtoAction, method: preview.method },
+          mailto: preview.mailto ?? null,
+        });
+      } catch (error) {
+        console.error('Error loading the unsubscribe preview:', error);
+        fail(mailtoAction.method);
+      }
+    },
+    [email.id, fail]
+  );
+
   const start = useCallback(() => {
     if (!action) {
       return;
     }
     captureEvent(ANALYTICS_EVENTS.EMAIL_UNSUBSCRIBE_CLICKED, { email_id: email.id, method: action.method });
-    setStep({ kind: UNSUBSCRIBE_FLOW_STEPS.CONFIRM, action });
-  }, [action, email.id]);
+    if (action.method === UNSUBSCRIBE_METHODS.MAILTO) {
+      void confirmAfterMailtoPreview(action);
+      return;
+    }
+    setStep({ kind: UNSUBSCRIBE_FLOW_STEPS.CONFIRM, action, mailto: null });
+  }, [action, email.id, confirmAfterMailtoPreview]);
 
   const finish = useCallback(
     (outcome: UnsubscribeOutcome, method: UnsubscribeMethod, siblingCount: number | null) => {
       captureEvent(ANALYTICS_EVENTS.EMAIL_UNSUBSCRIBE_COMPLETED, { email_id: email.id, method, outcome });
       setStep({ kind: UNSUBSCRIBE_FLOW_STEPS.OFFER_ARCHIVE, outcome, siblingCount });
-    },
-    [email.id]
-  );
-
-  const fail = useCallback(
-    (method: UnsubscribeMethod) => {
-      captureEvent(ANALYTICS_EVENTS.EMAIL_UNSUBSCRIBE_FAILED, { email_id: email.id, method });
-      setStep({ kind: UNSUBSCRIBE_FLOW_STEPS.ERROR });
     },
     [email.id]
   );
@@ -210,5 +264,5 @@ export function useUnsubscribeFlow({ email, onArchiveEmail }: UseUnsubscribeFlow
     }
   }, [email.id, onArchiveEmail]);
 
-  return { action, step, senderName, start, confirm, openFallbackLink, archiveSender, dismiss };
+  return { action, step, senderName, senderAddress: email.from, start, confirm, openFallbackLink, archiveSender, dismiss };
 }

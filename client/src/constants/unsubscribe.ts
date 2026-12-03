@@ -19,6 +19,8 @@ export type UnsubscribeOutcome = (typeof UNSUBSCRIBE_OUTCOMES)[keyof typeof UNSU
 
 export const UNSUBSCRIBE_ENDPOINTS = {
   unsubscribe: (emailId: string) => `/emails/${emailId}/unsubscribe`,
+  /** What confirming would do; for mailto, the exact email it sends. */
+  preview: (emailId: string) => `/emails/${emailId}/unsubscribe/preview`,
   archiveSender: (emailId: string) => `/emails/${emailId}/unsubscribe/archive-sender`,
   /** Settings → Subscriptions: the mailing lists the user could unsubscribe from. */
   mailingLists: '/mailing-lists',

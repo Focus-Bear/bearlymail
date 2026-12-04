@@ -33,7 +33,11 @@ import {
 } from "./bedrock-prompt-cache";
 import { ClaudeCliClient } from "./claude-cli.helper";
 import { buildGeminiGenerationConfig } from "./gemini-request.helper";
-import { JevCategoryClient, type JevDeclinedPick } from "./jev-category-client";
+import {
+  type JevAcceptedPick,
+  JevCategoryClient,
+  type JevDeclinedPick,
+} from "./jev-category-client";
 import { JevDecisionClient } from "./jev-decisions/jev-decision-client";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import type {
@@ -174,12 +178,14 @@ export class LLMCoreService {
   async categoriseWithJev(
     params: CategoriseFromSummaryParams,
     onDeclined?: (pick: JevDeclinedPick) => void,
+    onAccepted?: (pick: JevAcceptedPick) => void,
   ): Promise<CategoriseFromSummaryResult | null> {
     const keys = await this.findUserKeys(params.userId);
     return this.jevCategories.categorise(
       params,
       this.jevCredentialsFor(keys, params.userId),
       onDeclined,
+      onAccepted,
     );
   }
 

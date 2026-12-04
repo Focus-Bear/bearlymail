@@ -103,11 +103,26 @@ describe("JevCategoryClient", () => {
     });
   });
 
-  it("does not report a pick it was trusted with", async () => {
+  it("reports a pick it was trusted with as accepted, not declined", async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify(response())));
     const onDeclined = jest.fn();
-    await client.categorise(PARAMS, CREDENTIALS, onDeclined);
+    const onAccepted = jest.fn();
+    await client.categorise(PARAMS, CREDENTIALS, onDeclined, onAccepted);
     expect(onDeclined).not.toHaveBeenCalled();
+    expect(onAccepted).toHaveBeenCalledWith({
+      categoryName: "QA passed",
+      confidence: 1,
+      family: { family: "GitHub / Issues", confidence: 1 },
+    });
+  });
+
+  it("does not report a below-threshold pick as accepted", async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify(response("1", 0.84))),
+    );
+    const onAccepted = jest.fn();
+    await client.categorise(PARAMS, CREDENTIALS, undefined, onAccepted);
+    expect(onAccepted).not.toHaveBeenCalled();
   });
 
   it("accepts the threshold boundary", async () => {
@@ -216,7 +231,19 @@ describe("JevCategoryClient", () => {
         .mockResolvedValueOnce(
           new Response(JSON.stringify(answerTo(JEV.QUESTION_ID, "2"))),
         );
-      const result = await twoStage.categorise(FAMILY_PARAMS, CREDENTIALS);
+      const onAccepted = jest.fn();
+      const result = await twoStage.categorise(
+        FAMILY_PARAMS,
+        CREDENTIALS,
+        undefined,
+        onAccepted,
+      );
+      expect(onAccepted).toHaveBeenCalledWith(
+        expect.objectContaining({
+          categoryName: "Github QA passed issues",
+          decision: JEV_TWO_STAGE.DECISION,
+        }),
+      );
       expect(result).toEqual(
         expect.objectContaining({
           categoryNumber: 2,

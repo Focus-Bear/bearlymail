@@ -2,7 +2,7 @@ import { JEV, JEV_TWO_STAGE } from "../constants/jev.constants";
 import { PERCENTAGES } from "../constants/percentages";
 import { OTHER_FAMILY } from "../context/category-family.taxonomy";
 import type { LoggerPort } from "../shared/email-intelligence/ports";
-import type { JevDeclinedPick } from "./jev-category-client";
+import type { JevAcceptedPick, JevDeclinedPick } from "./jev-category-client";
 import {
   buildFamilyOptions,
   buildJevFamilyRequest,
@@ -40,6 +40,7 @@ export type TwoStageOutcome =
   | {
       kind: typeof TWO_STAGE_OUTCOMES.ACCEPTED;
       result: CategoriseFromSummaryResult;
+      pick: JevAcceptedPick;
     }
   | {
       kind: typeof TWO_STAGE_OUTCOMES.DECLINED;
@@ -98,8 +99,8 @@ export async function categoriseInTwoStages(
     return isFamilyAccepted
       ? acceptedResult(
           null,
-          JEV.OTHER_CATEGORY,
           `Jev found no fitting category (choice confidence ${percent(familyAnswer.confidence)}%).`,
+          acceptedPick(JEV.OTHER_CATEGORY, familyAnswer.confidence, null),
         )
       : DECLINED_WITHOUT_PICK;
   }
@@ -118,8 +119,8 @@ export async function categoriseInTwoStages(
       return declined(categoryName, familyAnswer.confidence, familyPick);
     return acceptedResult(
       index + 1,
-      categoryName,
       `Jev selected "${categoryName}" (choice confidence ${percent(familyAnswer.confidence)}%).`,
+      acceptedPick(categoryName, familyAnswer.confidence, familyPick),
     );
   }
   if (!isFamilyAccepted)
@@ -163,24 +164,38 @@ async function chooseWithinFamily(
   }
   return acceptedResult(
     index + 1,
-    categoryName,
     `Jev selected "${categoryName}" in the ${familyPick.family} family (family confidence ${percent(familyPick.confidence)}%, category confidence ${percent(categoryAnswer.confidence)}%).`,
+    acceptedPick(categoryName, categoryAnswer.confidence, familyPick),
   );
+}
+
+function acceptedPick(
+  categoryName: string,
+  confidence: number,
+  family: { family: string; confidence: number } | null,
+): JevAcceptedPick {
+  return {
+    categoryName,
+    confidence,
+    family,
+    decision: JEV_TWO_STAGE.DECISION,
+  };
 }
 
 function acceptedResult(
   categoryNumber: number | null,
-  categoryName: string,
   reasoning: string,
+  pick: JevAcceptedPick,
 ): TwoStageOutcome {
   return {
     kind: TWO_STAGE_OUTCOMES.ACCEPTED,
     result: {
       categoryNumber: categoryNumber ?? Number(JEV.OTHER_OPTION),
-      categoryName,
+      categoryName: pick.categoryName,
       categoryConfidence: "HIGH",
       reasoning,
     },
+    pick,
   };
 }
 

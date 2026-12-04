@@ -181,11 +181,14 @@ export class LLMCoreService {
     onAccepted?: (pick: JevAcceptedPick) => void,
   ): Promise<CategoriseFromSummaryResult | null> {
     const keys = await this.findUserKeys(params.userId);
+    // The accepted-answer audit is BearlyMail's own measurement: on the user's
+    // own AI account it would bill their key and resend their summary.
+    const reportAccepted = usesOwnAiAccount(keys) ? undefined : onAccepted;
     return this.jevCategories.categorise(
       params,
       this.jevCredentialsFor(keys, params.userId),
       onDeclined,
-      onAccepted,
+      reportAccepted,
     );
   }
 

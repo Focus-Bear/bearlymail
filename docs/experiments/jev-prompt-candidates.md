@@ -277,3 +277,65 @@ The fixtures are easy, so they cannot show the gain production needs.
 - **Jev input is 6.5K tokens per case** for two-stage, against 7.0K for single-stage.
 
 **Result: two-stage accepts fewer cases at the same agreement, so `JEV_TWO_STAGE_CATEGORISATION` stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.
+
+## Priority shadow logging (2026-12-05)
+
+Jev's priority decisions are rarely trusted: over 7 days, `prioritise-email-prompts` was accepted 17% of the time and `incremental-priority-check` 31%. Three properties of the confidence rule probably explain most of the gap:
+
+- **Score confidence is the top level's probability.** A 73% critical / 27% high split (urgency 93) reads as 0.73, although the score barely moves.
+- **Yes/no confidence is |2p−1|.** P(yes)=0.85 counts as 0.70.
+- **Decision confidence is the minimum over every answer used**, so one weak answer sends the case to the fallback.
+
+Nothing recorded whether the fallback agreed with Jev's below-threshold answers, so these rules could not be recalibrated. Decisions that set `shadow` on their definition (`jev-decisions/jev-decision.types.ts`) now write two content-free lines. Acceptance is unchanged. Both are written from `LLMCoreService.generateText`, so worker and prioritisation-Lambda traffic log the same way (`/ecs/bearlymail/worker`, `/aws/lambda/bearlymail-email-prioritiser`).
+
+- **`[JEV-ANSWER-METRICS]`**, for every answer, accepted or not. Fields: `decision`, `outcome`, `confidence`, `threshold`, and `min_key` (the answer that set the minimum). Then, for each used answer key:
+  - `.conf`: documented confidence;
+  - `.p_yes`: raw P(yes), yes/no answers only;
+  - `.points`: interpolated score, Score answers only;
+  - `.sd`: standard deviation of the score in points;
+  - `.adj`: probability within ±1 level of the top level.
+
+  Use this line to count how many answers a looser rule would accept.
+- **`[JEV-DECISION-SHADOW]`**, only when Jev was below threshold and the fallback answered. Fields:
+  - `fallback_provider`: Nova and Gemini may agree differently;
+  - `agreed`: accepting Jev would have given a materially equal outcome;
+  - each side's values (`jev_*`, `fallback_*`), with per-field `*_agreed` flags;
+  - the same per-answer metrics as the metrics line.
+
+  Use this line to estimate accuracy for any band of any metric.
+
+The `agreed` rules (`jev-decisions/priority-shadow-compare.ts`):
+
+- **Prioritise:** urgency and goal alignment each within `SCORE_AGREEMENT_TOLERANCE_POINTS` (15, one Jev level).
+- **Incremental:** the same `needsFullRecalc` verdict, and the urgency delta within 15 when the recalculation would be skipped.
+
+Raw values are logged, so the tolerance can be changed afterwards. The prioritise prompt has no newsletter field, so the newsletter verdict appears only as Jev's `newsletter.p_yes`.
+
+**How to read it.** Lines end in an ANSI colour code, so parse with regexes. Agreement by ±1-level urgency mass:
+
+```
+filter @message like "[JEV-DECISION-SHADOW]"
+| parse @message /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) min_key=(?<minKey>[A-Za-z]+) fallback_provider=(?<fallbackProvider>[a-z_-]+) agreed=(?<agreed>true|false)/
+| parse @message /urgencyScore\.adj=(?<urgencyAdj>[0-9.]+)/
+| filter decision = "prioritise-email-prompts"
+| fields floor(urgencyAdj * 10) / 10 as band, if(agreed = "true", 1, 0) as agreedNum
+| stats count(*) as answers, avg(agreedNum) as agreement by band
+| sort band desc
+```
+
+Share a candidate rule would accept. Run it with and without the three rule filters and compare the counts:
+
+```
+filter @message like "[JEV-ANSWER-METRICS]"
+| parse @message /decision=(?<decision>[a-z_-]+) outcome=(?<outcome>[a-z_]+)/
+| parse @message /newsletter\.p_yes=(?<newsletterP>[0-9.]+)/
+| parse @message /urgencyScore\.adj=(?<urgencyAdj>[0-9.]+)/
+| parse @message /goalAlignmentScore\.adj=(?<goalAdj>[0-9.]+)/
+| filter decision = "prioritise-email-prompts"
+| filter newsletterP >= 0.85 or newsletterP <= 0.15
+| filter not ispresent(urgencyAdj) or urgencyAdj >= 0.9
+| filter not ispresent(goalAdj) or goalAdj >= 0.9
+| stats count(*) as answers by outcome
+```
+
+A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Agreement only covers answers that were below threshold. Accepted answers are never compared, so they are not covered. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.

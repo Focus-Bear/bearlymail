@@ -15,6 +15,35 @@ export interface JevDecisionDefinition<Input> {
   minConfidence: number;
   questions(input: Input): Record<string, JevQuestion>;
   compose(input: Input, answers: Record<string, JevAnswer>): JevDecisionOutcome;
+  /** Opt-in calibration logging; never changes what is accepted. */
+  shadow?: JevDecisionShadow;
+}
+
+/** Content-free comparison values (numbers and flags only), in log order. */
+export type JevShadowFields = Record<string, number | boolean>;
+
+export interface JevShadowComparison {
+  /** Accepting Jev would have given a materially equal outcome. */
+  agreed: boolean;
+  /** Raw values on both sides plus per-field agreement, so tolerances can be re-chosen. */
+  fields: JevShadowFields;
+}
+
+/** A decision's contract body: the `result` object, or the whole JSON when there is none. */
+export type JevContractResult = Record<string, unknown>;
+
+/**
+ * How a decision is calibrated against its LLM fallback: per-answer metrics
+ * for every Jev answer, and a comparison when Jev was below threshold.
+ */
+export interface JevDecisionShadow {
+  /** Point value of each Score question's levels, in level order, so spreads read in points. */
+  scoreLevels: Readonly<Record<string, readonly number[]>>;
+  /** Null when the fallback result lacks the compared fields. */
+  compare(
+    jevResult: JevContractResult,
+    fallbackResult: JevContractResult,
+  ): JevShadowComparison | null;
 }
 
 type NoInput = Record<string, never>;

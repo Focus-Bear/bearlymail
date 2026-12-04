@@ -1161,6 +1161,50 @@ describe("LLMCoreService", () => {
       expect(onProviderResolved).toHaveBeenCalledTimes(1);
       expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.GEMINI);
     });
+
+    it("returns the prompt's answer unchanged and shadow-logs it against Jev's", async () => {
+      respondWithPriorityScores(0.4);
+      const geminiText =
+        '{"result":{"urgencyScore":40,"goalAlignmentScore":0}}';
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: geminiText,
+        usageMetadata: undefined,
+      });
+      const logSpy = jest.spyOn(Logger.prototype, "log");
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      const out = await service.generateText(
+        priorityRequest(jest.fn()),
+        LLMProvider.GEMINI,
+      );
+
+      expect(out).toBe(geminiText);
+      expect(logSpy).toHaveBeenCalledWith(
+        expect.stringMatching(
+          /^\[JEV-DECISION-SHADOW\] decision=prioritise-email-prompts confidence=0\.40 min_key=urgencyScore fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=50 fallback_urgency=40 /,
+        ),
+      );
+      logSpy.mockRestore();
+    });
+
+    it("still returns the prompt's answer when it cannot be compared", async () => {
+      respondWithPriorityScores(0.4);
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: "not json",
+        usageMetadata: undefined,
+      });
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      await expect(
+        service.generateText(priorityRequest(jest.fn()), LLMProvider.GEMINI),
+      ).resolves.toBe("not json");
+    });
   });
 
   describe("provider reporting (onProviderResolved)", () => {

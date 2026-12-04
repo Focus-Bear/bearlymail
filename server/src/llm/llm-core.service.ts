@@ -51,7 +51,7 @@ import {
   generateWithOpenAIReasoningModel,
   generateWithOpenAIStandardModel,
 } from "./openai-text-generation";
-import { reportProvider } from "./provider-report.util";
+import { reportProvider, trackResolvedProvider } from "./provider-report.util";
 import { TokenUsageService } from "./token-usage.service";
 import { UserAiKeyRejectedException } from "./user-ai-key-rejected.exception";
 import { UserAiKeysService } from "./user-ai-keys.service";
@@ -282,12 +282,30 @@ export class LLMCoreService {
   ): Promise<string> {
     const effectiveUserId = userId || request.userId;
     const keys = await this.findUserKeys(effectiveUserId);
-    const jevOutput = await this.jevDecisions.decide(
+    const jevAttempt = await this.jevDecisions.decide(
       request,
       effectiveUserId,
       this.jevCredentialsFor(keys, effectiveUserId),
     );
-    if (jevOutput !== null) return jevOutput;
+    if (jevAttempt.output !== null) return jevAttempt.output;
+    const tracked = trackResolvedProvider(request);
+    const fallbackText = await this.generateWithoutJev(
+      tracked.request,
+      keys,
+      provider,
+      userId,
+    );
+    jevAttempt.compareWithFallback(fallbackText, tracked.resolvedProvider());
+    return fallbackText;
+  }
+
+  private async generateWithoutJev(
+    request: LLMRequest,
+    keys: UserAiKeys,
+    provider?: LLMProvider,
+    userId?: string,
+  ): Promise<string> {
+    const effectiveUserId = userId || request.userId;
     if (effectiveUserId && usesOwnAiAccount(keys)) {
       return this.generateOnOwnAccount(
         request,

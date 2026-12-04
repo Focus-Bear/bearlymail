@@ -55,3 +55,5 @@ export const ICON_CLEAR_FORMATTING = 'T̶ₓ';
 export const EMOJI_SHIELD = '🛡️';
 export const EMOJI_PHISHING = '🛑';
 export const EMOJI_ROBOT = '🤖';
+export const EMOJI_OUTBOX = '📤';
+export const EMOJI_CLOCK_FACE = '🕐';

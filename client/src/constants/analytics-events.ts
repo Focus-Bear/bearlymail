@@ -79,6 +79,7 @@ export const ANALYTICS_EVENTS = {
   HELP_LINK_CLICKED: 'help_link_clicked',
   HELP_REPLAY_TOUR_CLICKED: 'help_replay_tour_clicked',
   INBOX_MODE_CHANGED: 'inbox_mode_changed',
+  INBOX_SENT_VIEW_OPENED: 'inbox_sent_view_opened',
   INBOX_VIEWED: 'inbox_viewed',
   KEYWORD_UNBLOCKED: 'keyword_unblocked',
   OPENAI_API_KEY_REMOVED: 'openai_api_key_removed',

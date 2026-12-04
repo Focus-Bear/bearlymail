@@ -805,6 +805,7 @@ All email endpoints require `JwtAuthGuard` + `GmailRequiredGuard`.
 | ------ | ---------------------------------------------- | ------------------------------------------- |
 | GET    | `/emails/inbox?mode=triage\|action\|follow-up` | Get inbox emails                            |
 | GET    | `/emails/tab-counts`                           | Get counts for each mode tab                |
+| GET    | `/emails/sent?limit=&offset=`                  | The user's sent emails, newest first (Sent view; sender HMAC matched against the user's own addresses) |
 | GET    | `/emails/batch-status`                         | Get next batch delivery time                |
 | GET    | `/emails/search?q=...`                         | Search emails (LLM-ranked)                  |
 | GET    | `/emails/stats?days=30`                        | Email analytics                             |

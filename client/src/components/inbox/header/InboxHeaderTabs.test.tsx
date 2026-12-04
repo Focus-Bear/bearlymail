@@ -82,6 +82,30 @@ describe('InboxHeaderTabs — moved-to-Action feedback', () => {
   });
 });
 
+describe('InboxHeaderTabs — icons', () => {
+  const tabCounts = { triage: 3, action: 7, followUp: 0 };
+
+  it.each([
+    ['tab-icon-triage', 'inbox.triageTab (3)'],
+    ['tab-icon-action', 'inbox.actionTab (7)'],
+    ['tab-icon-follow-up', 'inbox.followUpTab (0)'],
+  ])('shows %s before the label, hidden from screen readers', (iconTestId, label) => {
+    renderTabs({ tabCounts });
+
+    const tab = screen.getByRole('button', { name: label });
+    const icon = screen.getByTestId(iconTestId);
+    expect(tab.firstElementChild).toBe(icon);
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('draws icons in the text colour so they follow the selected and unselected pill', () => {
+    renderTabs({ tabCounts, mode: 'action' });
+
+    expect(screen.getByTestId('tab-icon-action')).toHaveAttribute('stroke', 'currentColor');
+    expect(screen.getByTestId('tab-icon-triage')).toHaveAttribute('stroke', 'currentColor');
+  });
+});
+
 describe('InboxHeaderTabs — filtered count', () => {
   const tabCounts = { triage: 499, action: 4, followUp: 2 };
 

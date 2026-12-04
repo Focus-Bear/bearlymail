@@ -5,10 +5,11 @@ import { theme } from 'theme/theme';
 import type { FocusBearTaskSource } from 'utils/focusBearTaskLink';
 import { captureEvent } from 'utils/posthog';
 
+import { ActionItemDescription } from 'components/email-detail-inline/ActionItemDescription';
 import { SaveToFocusBearButton } from 'components/email-detail-inline/SaveToFocusBearButton';
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
+import { ACTION_ITEM_SOURCE_LLM } from 'constants/strings';
 
-const ACTION_ITEM_SOURCE_LLM = 'llm';
 const ACTION_ITEMS_ACCENT = '#16A34A';
 
 interface ActionItem {
@@ -22,6 +23,7 @@ interface ActionItemListProps {
   actionItems: ActionItem[];
   onToggleActionItem: (itemId: string, completed: boolean) => void;
   onDeleteActionItem: (itemId: string) => void;
+  onEditActionItem: (itemId: string, description: string) => void;
   /** The email the items came from; when set, each open item gets "Save to Focus Bear". */
   focusBearTaskSource?: FocusBearTaskSource;
 }
@@ -68,9 +70,21 @@ export const ActionItemList: React.FC<ActionItemListProps> = ({
   actionItems,
   onToggleActionItem,
   onDeleteActionItem,
+  onEditActionItem,
   focusBearTaskSource,
 }) => {
   const { t } = useTranslation();
+
+  const saveEditedDescription = (item: ActionItem) => {
+    const itemId = item.id;
+    if (!itemId) {
+      return undefined;
+    }
+    return (description: string) => {
+      captureEvent(ANALYTICS_EVENTS.ACTION_ITEM_EDITED, { source: item.source });
+      onEditActionItem(itemId, description);
+    };
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.sm }}>
@@ -97,17 +111,12 @@ export const ActionItemList: React.FC<ActionItemListProps> = ({
               cursor: 'pointer',
             }}
           />
-          <span
-            style={{
-              flex: 1,
-              fontSize: theme.typography.fontSize.sm,
-              lineHeight: 1.4,
-              textDecoration: item.isCompleted ? 'line-through' : 'none',
-              color: item.isCompleted ? theme.colors.text.tertiary : theme.colors.text.primary,
-              wordBreak: 'break-word',
-            }}
-          >
-            {item.description}
+          <span style={{ flex: 1, minWidth: 0, fontSize: theme.typography.fontSize.sm, lineHeight: 1.4 }}>
+            <ActionItemDescription
+              description={item.description}
+              isCompleted={item.isCompleted}
+              onSave={saveEditedDescription(item)}
+            />
             {item.source === ACTION_ITEM_SOURCE_LLM && (
               <span
                 style={{

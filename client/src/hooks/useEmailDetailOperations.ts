@@ -428,6 +428,7 @@ export function useEmailDetailOperations(
     handleExtractActions,
     handleAddActionItem,
     handleToggleActionItem,
+    handleEditActionItem,
     handleDeleteActionItem,
     handleRegenerateActionItems,
   } = useEmailDetailActionItems({
@@ -1089,6 +1090,7 @@ export function useEmailDetailOperations(
     handleExtractActions,
     handleAddActionItem,
     handleToggleActionItem,
+    handleEditActionItem,
     handleDeleteActionItem,
     handleRegenerateActionItems,
     handleSaveNote,

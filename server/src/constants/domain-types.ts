@@ -39,6 +39,15 @@ export const ACTION_ITEM_TYPES = {
 export type ActionItemType =
   (typeof ACTION_ITEM_TYPES)[keyof typeof ACTION_ITEM_TYPES];
 
+/** Who wrote an action item's text. Editing an AI suggestion makes it the user's. */
+export const ACTION_ITEM_SOURCES = {
+  USER: "user",
+  LLM: "llm",
+} as const;
+
+export type ActionItemSource =
+  (typeof ACTION_ITEM_SOURCES)[keyof typeof ACTION_ITEM_SOURCES];
+
 /** Which detector found a meeting proposal — surfaced in the scheduling card's admin debug panel. */
 export const PROPOSAL_DETECTION_SOURCES = {
   LLM: "llm",

@@ -182,18 +182,17 @@ export class McpCategoryMergeService {
 
     return this.dataSource.transaction(async (manager) => {
       const contexts = manager.getRepository(UserContext);
-      const alternateNamesBefore = await this.loadAlternateNames(contexts, {
+      const alternateNamesBefore = await this.loadTargetAlternateNames(
+        contexts,
         userId,
-        categoryIds: [target.categoryId],
-      });
+        target,
+      );
       const counts = await this.mergeEachSource(userId, request, manager);
-      const alternateNamesAfter =
-        (
-          await this.loadAlternateNames(contexts, {
-            userId,
-            categoryIds: [target.categoryId],
-          })
-        ).get(target.categoryId) ?? [];
+      const alternateNamesAfter = await this.loadTargetAlternateNames(
+        contexts,
+        userId,
+        target,
+      );
       await recordSettingsAudit(manager.getRepository(AuditLog), context, {
         action: AUDIT_ACTIONS.CATEGORY_MERGED,
         targetType: AUDIT_TARGET_TYPES.CATEGORY,
@@ -202,8 +201,7 @@ export class McpCategoryMergeService {
           before: {
             target,
             sources,
-            targetAlternateNames:
-              alternateNamesBefore.get(target.categoryId) ?? [],
+            targetAlternateNames: alternateNamesBefore,
           },
           after: { target, targetAlternateNames: alternateNamesAfter },
           ruleIds: movedRuleIds,
@@ -251,6 +249,18 @@ export class McpCategoryMergeService {
         alternateNames: alternateNames.get(source.categoryId),
       })),
     );
+  }
+
+  private async loadTargetAlternateNames(
+    contexts: Repository<UserContext>,
+    userId: string,
+    target: McpCategory,
+  ): Promise<string[]> {
+    const byId = await this.loadAlternateNames(contexts, {
+      userId,
+      categoryIds: [target.categoryId],
+    });
+    return byId.get(target.categoryId) ?? [];
   }
 
   /** alternateNames is encrypted JSON, so it's read through the entity transformer. */

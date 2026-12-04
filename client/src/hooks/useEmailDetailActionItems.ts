@@ -11,7 +11,7 @@ import { captureEvent } from 'utils/posthog';
 
 import { API_URL } from 'config/api';
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
-import { ACTION_ITEM_SOURCE_LLM } from 'constants/strings';
+import { ACTION_ITEM_SOURCE_LLM, ACTION_ITEM_SOURCE_USER } from 'constants/strings';
 
 type ActionItem = { id?: string; description: string; isCompleted: boolean; source: string };
 
@@ -92,7 +92,7 @@ export function useEmailDetailActionItems({
         description: newActionItem,
         emailId: email.id,
         emailThreadId: email.threadId,
-        source: 'user',
+        source: ACTION_ITEM_SOURCE_USER,
       });
       setNewActionItem('');
       fetchActionItems();
@@ -108,6 +108,22 @@ export function useEmailDetailActionItems({
         await axios.put(`${API_URL}/action-items/${itemId}`, { isCompleted: completed });
       } catch (error) {
         console.error('Error toggling action item:', error);
+        fetchActionItems();
+      }
+    },
+    [setActionItems, fetchActionItems]
+  );
+
+  const handleEditActionItem = useCallback(
+    async (itemId: string, description: string) => {
+      try {
+        // The server marks a reworded item as the user's, so mirror that here.
+        setActionItems(prev =>
+          prev.map(item => (item.id === itemId ? { ...item, description, source: ACTION_ITEM_SOURCE_USER } : item))
+        );
+        await axios.put(`${API_URL}/action-items/${itemId}`, { description });
+      } catch (error) {
+        console.error('Error editing action item:', error);
         fetchActionItems();
       }
     },
@@ -171,6 +187,7 @@ export function useEmailDetailActionItems({
     handleExtractActions,
     handleAddActionItem,
     handleToggleActionItem,
+    handleEditActionItem,
     handleDeleteActionItem,
     handleRegenerateActionItems,
   };

@@ -30,6 +30,7 @@ interface ActionItemsSectionProps {
   onAddActionItem: () => void;
   onToggleActionItem: (itemId: string, completed: boolean) => void;
   onDeleteActionItem: (itemId: string) => void;
+  onEditActionItem: (itemId: string, description: string) => void;
   onExtractActions: () => void;
   onRegenerateActionItems?: () => void;
   /** When provided, shows a dismiss (X) button on the card header. */
@@ -46,6 +47,7 @@ export const ActionItemsSection: React.FC<ActionItemsSectionProps> = ({
   onAddActionItem,
   onToggleActionItem,
   onDeleteActionItem,
+  onEditActionItem,
   onExtractActions,
   onRegenerateActionItems,
   onDismiss,
@@ -123,6 +125,7 @@ export const ActionItemsSection: React.FC<ActionItemsSectionProps> = ({
         actionItems={actionItems}
         onToggleActionItem={onToggleActionItem}
         onDeleteActionItem={onDeleteActionItem}
+        onEditActionItem={onEditActionItem}
         focusBearTaskSource={focusBearTaskSource}
       />
       <ActionItemInput

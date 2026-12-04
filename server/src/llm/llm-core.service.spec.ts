@@ -1554,6 +1554,58 @@ describe("LLMCoreService", () => {
           `Bearer ${USER_JEV_KEY}`,
         );
       });
+
+      describe("accepted-answer audit", () => {
+        const confidentJevAnswer = () =>
+          new Response(
+            JSON.stringify({
+              model: JEV.DEFAULT_MODEL,
+              answers: {
+                category: {
+                  type: "choice",
+                  choice: "1",
+                  confidence: 1,
+                  probabilities: { "0": 0, "1": 1 },
+                },
+              },
+              usage: { input_tokens: 10, output_tokens: 1 },
+            }),
+          );
+
+        it("does not report the accepted pick for a user on their own AI account, so no audit bills their key", async () => {
+          jest.spyOn(global, "fetch").mockResolvedValue(confidentJevAnswer());
+          const onAccepted = jest.fn();
+          const { service } = makeService(configWithJev, {
+            openai: USER_OPENAI_KEY,
+            typesafe: USER_JEV_KEY,
+          });
+
+          const result = await service.categoriseWithJev(
+            categoriseParams,
+            undefined,
+            onAccepted,
+          );
+
+          expect(result?.categoryName).toBe("QA passed");
+          expect(onAccepted).not.toHaveBeenCalled();
+        });
+
+        it("reports the accepted pick when only Jev runs on the user's key", async () => {
+          jest.spyOn(global, "fetch").mockResolvedValue(confidentJevAnswer());
+          const onAccepted = jest.fn();
+          const { service } = makeService(configWithJev, {
+            typesafe: USER_JEV_KEY,
+          });
+
+          await service.categoriseWithJev(
+            categoriseParams,
+            undefined,
+            onAccepted,
+          );
+
+          expect(onAccepted).toHaveBeenCalledTimes(1);
+        });
+      });
     });
 
     describe("chatWithTools (Ask AI)", () => {

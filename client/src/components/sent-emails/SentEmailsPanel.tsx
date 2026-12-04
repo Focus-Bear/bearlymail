@@ -13,7 +13,7 @@ interface SentEmailsPanelProps {
   onBack?: () => void;
 }
 
-const LINK_BUTTON_STYLE: React.CSSProperties = {
+const getLinkButtonStyle = (): React.CSSProperties => ({
   display: 'inline-flex',
   alignItems: 'center',
   gap: theme.spacing.xs,
@@ -24,9 +24,9 @@ const LINK_BUTTON_STYLE: React.CSSProperties = {
   color: theme.colors.primary.main,
   fontSize: theme.typography.fontSize.base,
   fontWeight: theme.typography.fontWeight.medium,
-};
+});
 
-const SECONDARY_BUTTON_STYLE: React.CSSProperties = {
+const getSecondaryButtonStyle = (): React.CSSProperties => ({
   alignSelf: 'center',
   padding: `${theme.spacing.sm} ${theme.spacing.lg}`,
   backgroundColor: theme.colors.background.paper,
@@ -34,20 +34,20 @@ const SECONDARY_BUTTON_STYLE: React.CSSProperties = {
   borderRadius: theme.borderRadius.md,
   color: theme.colors.text.primary,
   cursor: 'pointer',
-};
+});
 
-const MESSAGE_STYLE: React.CSSProperties = {
+const getMessageStyle = (): React.CSSProperties => ({
   padding: `${theme.spacing.xl} ${theme.spacing.md}`,
   textAlign: 'center',
   color: theme.colors.text.secondary,
-};
+});
 
 const SentEmailsHeader: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
   const { t } = useTranslation();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.sm }}>
       {onBack && (
-        <button type="button" onClick={onBack} style={LINK_BUTTON_STYLE}>
+        <button type="button" onClick={onBack} style={getLinkButtonStyle()}>
           <FiArrowLeft aria-hidden="true" />
           {t('sentEmails.backToInbox')}
         </button>
@@ -72,9 +72,9 @@ const SentEmailsHeader: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
 const SentEmailsError: React.FC<{ onRetry: () => void }> = ({ onRetry }) => {
   const { t } = useTranslation();
   return (
-    <div role="alert" style={{ ...MESSAGE_STYLE, display: 'flex', flexDirection: 'column', gap: theme.spacing.md }}>
+    <div role="alert" style={{ ...getMessageStyle(), display: 'flex', flexDirection: 'column', gap: theme.spacing.md }}>
       {t('sentEmails.loadFailed')}
-      <button type="button" onClick={onRetry} style={SECONDARY_BUTTON_STYLE}>
+      <button type="button" onClick={onRetry} style={getSecondaryButtonStyle()}>
         {t('common.retry')}
       </button>
     </div>
@@ -84,7 +84,7 @@ const SentEmailsError: React.FC<{ onRetry: () => void }> = ({ onRetry }) => {
 const SentEmailsEmpty: React.FC = () => {
   const { t } = useTranslation();
   return (
-    <div style={MESSAGE_STYLE} data-testid="sent-emails-empty">
+    <div style={getMessageStyle()} data-testid="sent-emails-empty">
       <div style={{ fontWeight: theme.typography.fontWeight.semibold, color: theme.colors.text.primary }}>
         {t('sentEmails.empty')}
       </div>
@@ -104,7 +104,7 @@ export const SentEmailsPanel: React.FC<SentEmailsPanelProps> = ({ onOpenEmail, o
   const renderBody = () => {
     if (isPending) {
       return (
-        <div role="status" style={MESSAGE_STYLE}>
+        <div role="status" style={getMessageStyle()}>
           {t('sentEmails.loading')}
         </div>
       );
@@ -129,7 +129,7 @@ export const SentEmailsPanel: React.FC<SentEmailsPanelProps> = ({ onOpenEmail, o
             type="button"
             onClick={() => void fetchNextPage()}
             disabled={isFetchingNextPage}
-            style={SECONDARY_BUTTON_STYLE}
+            style={getSecondaryButtonStyle()}
           >
             {isFetchingNextPage ? t('sentEmails.loadingMore') : t('sentEmails.loadMore')}
           </button>

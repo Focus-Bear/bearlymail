@@ -10,7 +10,7 @@ interface SentEmailCardProps {
   onOpen: (emailId: string, event: React.MouseEvent) => void;
 }
 
-const CARD_STYLE: React.CSSProperties = {
+const getCardStyle = (): React.CSSProperties => ({
   display: 'block',
   width: '100%',
   textAlign: 'left',
@@ -22,13 +22,13 @@ const CARD_STYLE: React.CSSProperties = {
   color: theme.colors.text.primary,
   font: 'inherit',
   transition: theme.transitions.fast,
-};
+});
 
-const SINGLE_LINE_STYLE: React.CSSProperties = {
+const getSingleLineStyle = (): React.CSSProperties => ({
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-};
+});
 
 /** Recipients by display name where the header has one, e.g. "Carol, bob@example.com". */
 function formatRecipients(toHeader: string): string {
@@ -49,24 +49,24 @@ export const SentEmailCard: React.FC<SentEmailCardProps> = ({ email, onOpen }) =
     <button
       type="button"
       onClick={event => onOpen(email.id, event)}
-      style={CARD_STYLE}
+      style={getCardStyle()}
       data-testid="sent-email-card"
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: theme.spacing.md }}>
-        <span style={{ ...SINGLE_LINE_STYLE, fontWeight: theme.typography.fontWeight.semibold }}>
+        <span style={{ ...getSingleLineStyle(), fontWeight: theme.typography.fontWeight.semibold }}>
           {t('sentEmails.to', { recipients })}
         </span>
         <span style={{ flexShrink: 0, fontSize: theme.typography.fontSize.sm, color: theme.colors.text.tertiary }}>
           {humanizeTimestamp(email.sentAt)}
         </span>
       </div>
-      <div style={{ ...SINGLE_LINE_STYLE, marginTop: theme.spacing.xs, fontWeight: theme.typography.fontWeight.medium }}>
+      <div style={{ ...getSingleLineStyle(), marginTop: theme.spacing.xs, fontWeight: theme.typography.fontWeight.medium }}>
         {subject}
       </div>
       {email.snippet && (
         <div
           style={{
-            ...SINGLE_LINE_STYLE,
+            ...getSingleLineStyle(),
             marginTop: theme.spacing.xs,
             fontSize: theme.typography.fontSize.sm,
             color: theme.colors.text.secondary,

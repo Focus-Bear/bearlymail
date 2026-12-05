@@ -16,3 +16,25 @@ export function reportProvider(
   request.onProviderResolved?.(provider);
   return answer;
 }
+
+/**
+ * A copy of `request` that also remembers which engine answered it, for
+ * callers that need the provider after the call (still reported to the
+ * original `onProviderResolved`).
+ */
+export function trackResolvedProvider(request: LLMRequest): {
+  request: LLMRequest;
+  resolvedProvider: () => AiDecisionProvider | null;
+} {
+  let resolved: AiDecisionProvider | null = null;
+  return {
+    request: {
+      ...request,
+      onProviderResolved: (provider) => {
+        resolved = provider;
+        request.onProviderResolved?.(provider);
+      },
+    },
+    resolvedProvider: () => resolved,
+  };
+}

@@ -12,7 +12,9 @@ import {
   scored,
   trackAnswers,
 } from "./jev-answer.helpers";
+import { interpolateLevel } from "./jev-answer-metrics";
 import type { JevDecisionRegistry } from "./jev-decision.types";
+import { comparePriorityScores } from "./priority-shadow-compare";
 
 type PriorityLevel = { label: string; score: number };
 
@@ -30,13 +32,13 @@ function levelQuestion(
   };
 }
 
+function levelPoints(levels: readonly PriorityLevel[]): number[] {
+  return levels.map((level) => level.score);
+}
+
 /** Jev's score is an expected level index, so interpolate between levels. */
 function levelScore(answer: JevAnswer, levels: readonly PriorityLevel[]) {
-  const position = scored(answer);
-  const lower = levels[Math.floor(position)];
-  const upper = levels[Math.ceil(position)];
-  const fraction = position - Math.floor(position);
-  return Math.round(lower.score + (upper.score - lower.score) * fraction);
+  return Math.round(interpolateLevel(scored(answer), levelPoints(levels)));
 }
 
 /** An honest verdict line: Jev returns levels, never a written rationale. */
@@ -117,6 +119,13 @@ export const PRIORITY_SCORE_DECISIONS: Pick<
         generationRequired: false,
         usedKeys: tracked.usedKeys(),
       };
+    },
+    shadow: {
+      scoreLevels: {
+        urgencyScore: levelPoints(JEV_PRIORITY_LEVELS.URGENCY),
+        goalAlignmentScore: levelPoints(JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT),
+      },
+      compare: comparePriorityScores,
     },
   },
 };

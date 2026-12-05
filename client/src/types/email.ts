@@ -337,7 +337,22 @@ export interface PriorityExplanation {
   breakdown: Array<{ factor: string; value: number; description: string }>;
 }
 
-export type InboxMode = 'triage' | 'action' | 'follow-up' | 'blocked' | 'autoresponded' | 'scheduled';
+export type InboxMode = 'triage' | 'action' | 'follow-up' | 'blocked' | 'autoresponded' | 'scheduled' | 'sent';
+
+/** One message the user sent, as listed by the Sent view (GET /emails/sent). */
+export interface SentEmail {
+  id: string;
+  threadId: string;
+  to: string;
+  subject: string;
+  snippet: string;
+  sentAt: string;
+}
+
+export interface SentEmailsPage {
+  emails: SentEmail[];
+  hasMore: boolean;
+}
 
 /**
  * Get the priority score for an email.

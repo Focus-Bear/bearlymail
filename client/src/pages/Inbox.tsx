@@ -29,7 +29,14 @@ import { LoadingState, PrioritisationInterstitial } from 'components/inbox/state
 import { SuggestArchiveWorkflowModal } from 'components/inbox/SuggestArchiveWorkflowModal';
 import { selectTriageContentRegion, TriageContentRegion } from 'components/inbox/triageContentRegion';
 import { API_URL } from 'config/api';
-import { ERROR_CODE_GMAIL_REQUIRED, MODE_SCHEDULED, MODE_TRIAGE } from 'constants/strings';
+import {
+  ERROR_CODE_GMAIL_REQUIRED,
+  MODE_ACTION,
+  MODE_AUTORESPONDED,
+  MODE_BLOCKED,
+  MODE_SENT,
+  MODE_TRIAGE,
+} from 'constants/strings';
 import { useInboxActions, useInboxData, useInboxFiltersCtx, useInboxUI } from 'contexts/InboxContext';
 import { InboxProvider } from 'contexts/InboxProvider';
 import { useDebugMode } from 'hooks/useDebugMode';
@@ -37,11 +44,13 @@ import { useDistractionFriction } from 'hooks/useDistractionFriction';
 import { useFirstImportRefresh } from 'hooks/useFirstImportRefresh';
 import {
   HIGH_PRIORITY_THRESHOLD,
+  isFilterableMode,
   isPriorityFilterActiveForMode,
   PRIORITY_FILTER_SOURCE,
   PriorityFilterSource,
   VERY_HIGH_PRIORITY_THRESHOLD,
 } from 'hooks/useInboxFilters';
+import { useLastInboxTab } from 'hooks/useLastInboxTab';
 import { GATE_FILTER_SWITCHED_KEY, usePrioritisationGate } from 'hooks/usePrioritisationGate';
 import { PriorityCounts, usePriorityCounts } from 'hooks/usePriorityCounts';
 import { useSidebarState } from 'hooks/useSidebarState';
@@ -132,6 +141,7 @@ const InboxView: React.FC = () => {
       clearFilters,
     },
   } = useInboxFiltersCtx();
+  const lastInboxTab = useLastInboxTab(mode);
 
   const {
     isCollapsed: isSidebarCollapsed,
@@ -459,14 +469,15 @@ const InboxView: React.FC = () => {
           isAdmin={user?.isAdmin}
           debugViewOpen={debugPanel.debugViewOpen}
           onToggleDebug={() => debugPanel.setDebugViewOpen(!debugPanel.debugViewOpen)}
-          onViewBlockedEmails={() => setMode('blocked')}
-          onViewAutoRespondedEmails={() => setMode('autoresponded')}
+          onViewSentEmails={() => setMode(MODE_SENT)}
+          onViewBlockedEmails={() => setMode(MODE_BLOCKED)}
+          onViewAutoRespondedEmails={() => setMode(MODE_AUTORESPONDED)}
         />
         <ActionMoveFeedbackLayer feedback={actionMoveFeedback} />
         <InboxFilters
           onFilterChange={fetchEmails}
-          // Scheduled sends are not threads; the panel would show another tab's counts.
-          isFilterBarVisible={isFilterBarVisible && mode !== MODE_SCHEDULED}
+          // Scheduled and sent emails are not threads; the panel would show another tab's counts.
+          isFilterBarVisible={isFilterBarVisible && isFilterableMode(mode)}
           filters={filters}
           connectedAccounts={connectedAccounts}
           availableCategories={availableCategories}
@@ -655,7 +666,8 @@ const InboxView: React.FC = () => {
               priorityCounts={priorityCounts}
               existingActionCount={distraction.existingActionCount}
               existingFollowUpCount={distraction.existingFollowUpCount}
-              onTakeAction={() => setMode('action')}
+              onTakeAction={() => setMode(MODE_ACTION)}
+              onBackFromSent={() => setMode(lastInboxTab)}
               onUnlockPriorityTier={(minPriority: number | null, maxPriority: number | null) => {
                 // Gated peek below High → open the friction modal instead of unlocking.
                 if (distraction.requestUnlock(minPriority, maxPriority)) {

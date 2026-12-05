@@ -1726,6 +1726,18 @@
     "typeNew": "Nuevo Correo",
     "sidebarLabel": "Programados"
   },
+  "sentEmails": {
+    "title": "Enviados",
+    "backToInbox": "Volver a la bandeja de entrada",
+    "to": "Para: {{recipients}}",
+    "noSubject": "(sin asunto)",
+    "loading": "Cargando correos enviados…",
+    "loadFailed": "No se pudieron cargar tus correos enviados.",
+    "empty": "Aún no hay correos enviados",
+    "emptyHint": "Los correos que envíes aparecerán aquí cuando tu buzón se haya sincronizado.",
+    "loadMore": "Cargar más",
+    "loadingMore": "Cargando…"
+  },
   "footer": {
     "focusBear": "Oso de enfoque",
     "focusBearLogo": "Logotipo del oso de enfoque",
@@ -3599,6 +3611,7 @@
     "actionTab": "Acción",
     "toggleDebug": "Alternar panel de depuración",
     "moreInboxActions": "Más acciones de la bandeja de entrada",
+    "viewSentEmails": "Enviados",
     "viewBlockedEmails": "Ver correos bloqueados",
     "viewAutoRespondedEmails": "Ver hilos con respuesta automática",
     "andMore": "y {{count}} más",

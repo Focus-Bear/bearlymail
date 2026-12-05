@@ -85,6 +85,8 @@ export interface InboxContentProps {
   onUnlockPriorityTier?: (minPriority: number | null, maxPriority: number | null) => void;
   /** Called when user clicks "Show all emails" to clear the priority filter */
   onClearFilters?: () => void;
+  /** Leaves the Sent view for the inbox tab the user came from. */
+  onBackFromSent?: () => void;
 }
 
 export const InboxContent: React.FC<InboxContentProps> = props => {
@@ -137,6 +139,7 @@ export const InboxContent: React.FC<InboxContentProps> = props => {
     onTakeAction,
     onUnlockPriorityTier,
     onClearFilters,
+    onBackFromSent,
   } = props;
 
   const {
@@ -242,6 +245,7 @@ export const InboxContent: React.FC<InboxContentProps> = props => {
     onTakeAction,
     onUnlockPriorityTier,
     onClearFilters,
+    onBackFromSent,
     unprioritisedCount: priorityCounts?.unprioritised ?? 0,
   };
 

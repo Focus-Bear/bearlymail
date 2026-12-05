@@ -11,6 +11,7 @@ import {
   MODE_BLOCKED,
   MODE_FOLLOW_UP,
   MODE_SCHEDULED,
+  MODE_SENT,
   MODE_TRIAGE,
 } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
@@ -42,6 +43,7 @@ const VALID_MODES: InboxMode[] = [
   MODE_BLOCKED,
   MODE_AUTORESPONDED,
   MODE_SCHEDULED,
+  MODE_SENT,
 ];
 
 function isValidMode(mode: string | undefined): mode is InboxMode {

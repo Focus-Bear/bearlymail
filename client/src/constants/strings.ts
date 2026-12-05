@@ -47,6 +47,7 @@ export const MODE_FOLLOW_UP = 'follow-up' as const;
 export const MODE_BLOCKED = 'blocked' as const;
 export const MODE_AUTORESPONDED = 'autoresponded' as const;
 export const MODE_SCHEDULED = 'scheduled' as const;
+export const MODE_SENT = 'sent' as const;
 
 export type InboxModeType =
   | typeof MODE_TRIAGE
@@ -54,7 +55,11 @@ export type InboxModeType =
   | typeof MODE_FOLLOW_UP
   | typeof MODE_BLOCKED
   | typeof MODE_AUTORESPONDED
-  | typeof MODE_SCHEDULED;
+  | typeof MODE_SCHEDULED
+  | typeof MODE_SENT;
+
+/** The modes shown as the inbox's tabs; every other mode is reached from the overflow menu. */
+export const INBOX_TAB_MODES: readonly InboxModeType[] = [MODE_TRIAGE, MODE_ACTION, MODE_FOLLOW_UP];
 
 /** sessionStorage key holding the inbox mode the user last viewed (written by useInboxState). */
 export const LAST_INBOX_MODE_STORAGE_KEY = 'bearlymail_lastInboxMode';
@@ -177,6 +182,8 @@ export const ERROR_CODE_EMAIL_PROVIDER_REQUIRED = 'EMAIL_PROVIDER_REQUIRED' as c
 export const API_ENDPOINT_USERS_ME = '/users/me' as const;
 /** POST: imports the next batch of older inbox mail ("process another 500"). */
 export const API_ENDPOINT_IMPORT_OLDER_EMAILS = '/emails/import-older' as const;
+/** GET: the signed-in user's sent emails, newest first (`limit`/`offset` paging). */
+export const API_ENDPOINT_SENT_EMAILS = '/emails/sent' as const;
 /** POST: runs the phishing check for an email that was never checked, and stores the verdict. */
 export const apiEndpointPhishingCheck = (emailId: string) => `/summarize/${emailId}/phishing-check`;
 

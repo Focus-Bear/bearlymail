@@ -587,6 +587,7 @@ const EmailDetailContent: React.FC<EmailDetailContentProps> = ({
       onAddActionItem={ops.handleAddActionItem}
       onToggleActionItem={ops.handleToggleActionItem}
       onDeleteActionItem={ops.handleDeleteActionItem}
+      onEditActionItem={ops.handleEditActionItem}
       onExtractActions={ops.handleExtractActions}
       onRegenerateActionItems={ops.handleRegenerateActionItems}
       onDismiss={() => hideCard('actionItems')}

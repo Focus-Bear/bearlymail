@@ -813,6 +813,9 @@
       "customRules": "Custom Rules"
     },
     "deleteActionItem": "Delete action item",
+    "editActionItem": "Edit task: {{description}}",
+    "editActionItemInput": "Task title",
+    "clickToEditActionItem": "Click to edit",
     "saveToFocusBear": "Save to Focus Bear",
     "focusBearTaskNotes": "From {{sender}}: \"{{subject}}\"",
     "regenerateActions": "Regenerate Actions",

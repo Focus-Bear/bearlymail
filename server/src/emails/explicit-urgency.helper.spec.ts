@@ -74,6 +74,20 @@ describe("detectExplicitUrgency", () => {
     expect(detectExplicitUrgency(email(subject, body))).toBeNull();
   });
 
+  it.each([
+    ["Server down - need your help today", "server down"],
+    ["URGENT - production server down, need help now", "server down"],
+    ["Website offline", "Website offline"],
+  ])(
+    "flags a verbless outage report as strong (#577): %s",
+    (subject, phrase) => {
+      expect(detectExplicitUrgency(email(subject))).toEqual({
+        phrase: expect.stringMatching(new RegExp(phrase, "i")),
+        strong: true,
+      });
+    },
+  );
+
   it("ignores bulk mail that offers an unsubscribe", () => {
     expect(
       detectExplicitUrgency(

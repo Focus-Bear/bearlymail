@@ -7,6 +7,7 @@ import { FOLLOW_UP_GENERATION_STATUS } from "../constants/domain-statuses";
 import { ERROR_MESSAGES } from "../constants/error-messages";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
+import { STAR_COUNTS } from "../constants/priority-constants";
 import { QUERY_LIMITS } from "../constants/query-limits";
 import { SECONDS } from "../constants/time-constants";
 import { ContextService } from "../context/context.service";
@@ -171,6 +172,14 @@ export class FollowUpsService {
     if (!expectedReplyHours || expectedReplyHours <= 0) {
       return null;
     }
+
+    // Follow Up lists starred threads only, so star it like a reply does (#579).
+    // Done first so a retried send job that finds an existing follow-up still stars.
+    await this.emailsService.updateThreadStarCount(
+      userId,
+      threadId,
+      STAR_COUNTS.LOW,
+    );
 
     const existing = await this.findActiveFollowUpByThread(userId, threadId);
     if (existing) {

@@ -1,7 +1,10 @@
 import {
   NEWSLETTER_DISCOUNT,
+  PRIORITY_SCORES,
   SENTIMENT_THRESHOLDS,
 } from "../constants/priority-constants";
+import type { Email } from "../database/entities/email.entity";
+import { detectExplicitUrgency } from "./explicit-urgency.helper";
 
 export const SCORE_CONTRIBUTION_WEIGHTS = {
   SENTIMENT_MULTIPLIER: 30,
@@ -70,5 +73,58 @@ export function calculateScoreContributions(llmResult: {
     urgencyContribution,
     goalAlignmentContribution,
     sentimentContribution,
+  };
+}
+
+/**
+ * Points that lift a critically urgent email (urgency dimension at or above
+ * `CRITICAL_URGENCY_THRESHOLD`) to the HIGH band. The composite is a sum with
+ * no base, so urgency 100 with no goal match totals only 40 and read "Low"
+ * while the same urgency already skips the batch (#577). Zero otherwise.
+ */
+export function criticalUrgencyFloorBoost(
+  urgencyScore: number,
+  scoreSoFar: number,
+): number {
+  if (urgencyScore < PRIORITY_SCORES.CRITICAL_URGENCY_THRESHOLD) return 0;
+  return Math.max(0, PRIORITY_SCORES.HIGH_THRESHOLD - scoreSoFar);
+}
+
+/** The breakdown row that applies `criticalUrgencyFloorBoost`, or null. */
+export function criticalUrgencyFloorItem(
+  urgencyScore: number,
+  breakdown: Array<{ value?: number }>,
+): { factor: string; value: number; description: string } | null {
+  const value = criticalUrgencyFloorBoost(
+    urgencyScore,
+    breakdown.reduce((sum, item) => sum + (item.value || 0), 0),
+  );
+  return value > 0
+    ? {
+        factor: "🚨 Critical urgency",
+        value,
+        description: "Critically urgent emails are never rated below High",
+      }
+    : null;
+}
+
+/**
+ * A report that something is broken ("server down") is critical whatever the
+ * model said. Only outage patterns count, never bare words like "URGENT",
+ * which scams use too (#577).
+ */
+export function raiseUrgencyForOutageReport<
+  T extends { urgencyScore: number; urgencyExplanation?: string },
+>(
+  email: Pick<Email, "subject" | "body" | "htmlBody" | "unsubscribeOptions">,
+  result: T,
+): T {
+  const urgency = detectExplicitUrgency(email);
+  const critical = PRIORITY_SCORES.CRITICAL_URGENCY_THRESHOLD;
+  if (!urgency?.strong || (result.urgencyScore || 0) >= critical) return result;
+  return {
+    ...result,
+    urgencyScore: critical,
+    urgencyExplanation: `The email reports "${urgency.phrase}"`,
   };
 }

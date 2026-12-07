@@ -23,10 +23,15 @@ import {
   fetchValidationWindows,
   ValidationWindows,
 } from "./category-rules-derive-exclusions.helper";
-import { selectCleanGithubConditions } from "./category-rules-github-breakdown.helper";
-import type { GithubRuleConditions } from "./category-rules-github-conditions.helper";
+import {
+  type GithubFactsConditions,
+  selectCleanGithubConditions,
+} from "./category-rules-github-breakdown.helper";
 import { describeGithubConditions } from "./category-rules-github-conditions.helper";
-import { isGithubNotificationSubtype } from "./category-rules-notification-subtype.helper";
+import {
+  isGithubNotificationSubtype,
+  notificationSubtypesOf,
+} from "./category-rules-notification-subtype.helper";
 import {
   buildNotificationSubtypeBreakdown,
   selectCleanSubtypes,
@@ -274,7 +279,7 @@ function buildGithubFactsSpec(
   normalizeCompositeSpecDto: DraftCompositeSpecDeps["normalizeCompositeSpecDto"],
   categoryName: string,
   sender: string,
-  conditions: GithubRuleConditions,
+  conditions: GithubFactsConditions,
 ): CompositeCategoryRuleSpec | null {
   try {
     return normalizeCompositeSpecDto({
@@ -520,13 +525,15 @@ async function draftStructuralSubtypeRule(
  * metadata. Probes each fact the seed satisfies (board status, lifecycle
  * state, author kind, labels) as a sender + fact rule against the validation
  * windows and pins the cleanest one — so "board status QA passed → QA passed"
- * is draftable with no phrases at all. Returns null (plus the breakdown, for
+ * is draftable with no phrases at all. A fact that is not clean on its own is
+ * retried narrowed to the seed's sub-stream (`github:issue` + "QA passed").
+ * Returns null (plus the breakdown, for
  * the reviewer) when nothing is clean or the candidate fails validation, so
  * the caller falls back to sub-stream then phrase drafting. No LLM call.
  */
 async function draftGithubFactsRule(
   context: DraftContext,
-  seed: GithubCategorySignals,
+  seed: { facts: GithubCategorySignals; subtype: string | undefined },
   windows: ValidationWindows,
 ): Promise<{
   draft: Omit<DraftCompositeSpecResult, "sampleEmails"> | null;
@@ -540,7 +547,8 @@ async function draftGithubFactsRule(
     normaliseSender: deps.normaliseSender,
     targetCategoryId: categoryId,
     familyIdByCategoryId: windows.familyIdByCategoryId,
-    seed,
+    seed: seed.facts,
+    seedSubtype: seed.subtype,
   });
   const factsSpec = conditions
     ? buildGithubFactsSpec(
@@ -569,7 +577,7 @@ async function draftGithubFactsRule(
     windows,
   });
   deps.logger.log(
-    `[CategoryRules][github-facts] pinned=[${describeGithubConditions(factsSpec).join("; ")}] TP=${outcome.truePositives} FP=${outcome.falsePositives} passes=${outcome.passes} for user ${userId} category="${categoryName}"`,
+    `[CategoryRules][github-facts] pinned=[${describeGithubConditions(factsSpec).join("; ")}] subtypes=[${notificationSubtypesOf(factsSpec).join(",")}] TP=${outcome.truePositives} FP=${outcome.falsePositives} passes=${outcome.passes} for user ${userId} category="${categoryName}"`,
   );
   if (!outcome.passes || !outcome.finalSpec) {
     return { draft: null, breakdown };
@@ -697,7 +705,12 @@ async function draftStructuralRule(
   if (seed.seedGithubFacts) {
     const facts = await draftGithubFactsRule(
       context,
-      seed.seedGithubFacts,
+      {
+        facts: seed.seedGithubFacts,
+        subtype: isGithubNotificationSubtype(seed.seedSubtype)
+          ? seed.seedSubtype
+          : undefined,
+      },
       windows,
     );
     evidence.githubBreakdown = facts.breakdown;

@@ -390,12 +390,32 @@ export function decryptValidationRow(
 }
 
 /**
+ * The matching view per decrypted row, memoised: a draft probes dozens of
+ * candidate specs against the same windows, and rebuilding the cleaned body,
+ * sub-stream and GitHub facts for every probe dominated its cost. Keyed by the
+ * row object so entries are collected with the window.
+ */
+const matchMetadataByRow = new WeakMap<DecryptedValidationRow, EmailMetadata>();
+
+/**
  * The rule-matching view of a decrypted validation row: cleaned body text,
  * the notification subtype resolved from the RAW body/HTML, and the GitHub
  * facts built from the thread's metadata — exactly what the live category
  * step evaluates rules against, so validation never disagrees with processing.
  */
 export function validationRowToEmailMetadata(
+  row: DecryptedValidationRow,
+): EmailMetadata {
+  const cached = matchMetadataByRow.get(row);
+  if (cached) {
+    return cached;
+  }
+  const metadata = buildValidationRowMetadata(row);
+  matchMetadataByRow.set(row, metadata);
+  return metadata;
+}
+
+function buildValidationRowMetadata(
   row: DecryptedValidationRow,
 ): EmailMetadata {
   return {

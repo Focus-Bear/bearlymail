@@ -74,6 +74,33 @@ describe("detectExplicitUrgency", () => {
     expect(detectExplicitUrgency(email(subject, body))).toBeNull();
   });
 
+  it.each([
+    ["Server down - need your help today", "server down"],
+    ["URGENT - production server down, need help now", "server down"],
+    ["Website down!", "Website down"],
+    ["Is the API down?", "API down"],
+    ["Prod down", "Prod down"],
+  ])(
+    "flags a verbless outage report as strong (#577): %s",
+    (subject, phrase) => {
+      expect(detectExplicitUrgency(email(subject))).toEqual({
+        phrase: expect.stringMatching(new RegExp(phrase, "i")),
+        strong: true,
+      });
+    },
+  );
+
+  it.each([
+    "Read your email offline anytime",
+    "Work on the app offline",
+    "Prices on our website down 20% this week",
+    "Sales system down 5% this quarter",
+    "We'll bring the server down at 2am Sunday for the upgrade",
+    "The site down time report is attached",
+  ])("does not read an everyday phrase as an outage: %s", (subject) => {
+    expect(detectExplicitUrgency(email(subject))).toBeNull();
+  });
+
   it("ignores bulk mail that offers an unsubscribe", () => {
     expect(
       detectExplicitUrgency(

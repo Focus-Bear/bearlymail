@@ -24,6 +24,28 @@ export const JEV = {
   MIN_ACCEPTED_CONFIDENCE: 0.85,
 } as const;
 
+/** Default fraction of accepted Jev categorisations re-checked by the LLM fallback. */
+const DEFAULT_ACCEPTED_AUDIT_SAMPLE_RATE = 0.1;
+const ACCEPTED_AUDIT_SAMPLE_RATE_ENV = "JEV_ACCEPTED_AUDIT_SAMPLE_RATE";
+
+/**
+ * Accepted Jev categorisations never reach the LLM, so nothing measures how
+ * often they are wrong, and users correct too few categories to stand in. A
+ * sample still runs the fallback in the background, logged as an accepted
+ * `[JEV-SHADOW]` record; Jev's answer is used either way.
+ */
+export const JEV_ACCEPTED_AUDIT = {
+  SAMPLE_RATE_ENV: ACCEPTED_AUDIT_SAMPLE_RATE_ENV,
+  /** Reads the env override fresh each call (0 turns the audit off); unset or invalid values use the default. */
+  sampleRate(): number {
+    const raw = process.env[ACCEPTED_AUDIT_SAMPLE_RATE_ENV]?.trim();
+    const parsed = raw ? Number(raw) : Number.NaN;
+    return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1
+      ? parsed
+      : DEFAULT_ACCEPTED_AUDIT_SAMPLE_RATE;
+  },
+} as const;
+
 /**
  * Two-stage categorisation: Jev picks the category family first (a few options),
  * then the category within that family. Off unless the env var is "true".

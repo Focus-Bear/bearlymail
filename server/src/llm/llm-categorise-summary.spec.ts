@@ -1,11 +1,16 @@
 import { Logger } from "@nestjs/common";
 
 import { JEV_DECISION_PROVIDER } from "../constants/ai-decision-provider.constants";
+import { JEV_ACCEPTED_AUDIT } from "../constants/jev.constants";
+import type { JevAcceptedPick } from "./jev-category-client";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import {
   categoriseFromSummary,
+  type CategoriseFromSummaryParams,
+  type CategoriseFromSummaryResult,
   categoriseOnlyWithEscalation as categoriseWithEscalation,
 } from "./llm-categorise-summary";
+import { LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT } from "./llm-operations";
 import { getPrompt } from "./prompts";
 
 // Isolate from filesystem/prompt loading
@@ -430,7 +435,7 @@ describe("categoriseWithEscalation", () => {
         params,
       );
       expect(logger.log).toHaveBeenCalledWith(
-        '[JEV-SHADOW] decision=categorise_summary confidence=0.84 agreed=true family_agreed=true family_confidence=0.97 family="GitHub / Issues"',
+        '[JEV-SHADOW] decision=categorise_summary confidence=0.84 agreed=true family_agreed=true family_confidence=0.97 family="GitHub / Issues" outcome=below_threshold',
       );
     });
 
@@ -442,7 +447,7 @@ describe("categoriseWithEscalation", () => {
         params,
       );
       expect(logger.log).toHaveBeenCalledWith(
-        '[JEV-SHADOW] decision=categorise_summary confidence=0.84 agreed=false family_agreed=true family_confidence=0.97 family="GitHub / Issues"',
+        '[JEV-SHADOW] decision=categorise_summary confidence=0.84 agreed=false family_agreed=true family_confidence=0.97 family="GitHub / Issues" outcome=below_threshold',
       );
     });
 
@@ -462,6 +467,129 @@ describe("categoriseWithEscalation", () => {
       expect(logger.log).not.toHaveBeenCalledWith(
         expect.stringContaining("[JEV-SHADOW]"),
       );
+    });
+  });
+
+  describe("Jev accepted-answer audit", () => {
+    const SAMPLED = () => 0;
+    const NOT_SAMPLED = () => 0.99;
+    const jevResult: CategoriseFromSummaryResult = {
+      categoryNumber: 1,
+      categoryName: "QA failed",
+      categoryConfidence: "HIGH",
+      reasoning: 'Jev selected "QA failed" (choice confidence 93%).',
+    };
+    const acceptedJev = jest.fn(
+      (
+        _params: CategoriseFromSummaryParams,
+        _onDeclined?: unknown,
+        onAccepted?: (pick: JevAcceptedPick) => void,
+      ) => {
+        onAccepted?.({
+          categoryName: "QA failed",
+          confidence: 0.93,
+          family: { family: "GitHub / Issues", confidence: 0.97 },
+        });
+        return Promise.resolve(jevResult);
+      },
+    );
+    const flushBackgroundWork = () =>
+      new Promise((resolve) => setImmediate(resolve));
+    const auditLine =
+      '[JEV-SHADOW] decision=categorise_summary confidence=0.93 agreed=false family_agreed=true family_confidence=0.97 family="GitHub / Issues" outcome=accepted';
+
+    beforeEach(() => {
+      (logger.log as jest.Mock).mockClear();
+      delete process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV];
+    });
+    afterAll(() => {
+      delete process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV];
+    });
+
+    it("re-runs the fallback for a sampled answer and logs agreement as accepted", async () => {
+      const generateText = jest.fn().mockResolvedValue(response(2, "HIGH"));
+      const result = await categoriseWithEscalation(
+        { generateText, categoriseWithJev: acceptedJev },
+        logger,
+        params,
+        { random: SAMPLED },
+      );
+      await flushBackgroundWork();
+
+      expect(result).toEqual({
+        ...jevResult,
+        decisionProvider: JEV_DECISION_PROVIDER,
+      });
+      expect(generateText).toHaveBeenCalledTimes(1);
+      expect(generateText.mock.calls[0][0]).toEqual(
+        expect.objectContaining({
+          operation: LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT,
+        }),
+      );
+      expect(logger.log).toHaveBeenCalledWith(auditLine);
+    });
+
+    it("returns Jev's answer without waiting for the audit", async () => {
+      const generateText = jest.fn(() => new Promise<string>(() => undefined));
+      const result = await categoriseWithEscalation(
+        { generateText, categoriseWithJev: acceptedJev },
+        logger,
+        params,
+        { random: SAMPLED },
+      );
+      expect(result?.categoryName).toBe("QA failed");
+      expect(generateText).toHaveBeenCalledTimes(1);
+    });
+
+    it("makes no fallback call for an answer outside the sample", async () => {
+      const generateText = jest.fn();
+      const result = await categoriseWithEscalation(
+        { generateText, categoriseWithJev: acceptedJev },
+        logger,
+        params,
+        { random: NOT_SAMPLED },
+      );
+      await flushBackgroundWork();
+
+      expect(result?.categoryName).toBe("QA failed");
+      expect(generateText).not.toHaveBeenCalled();
+      expect(logger.log).not.toHaveBeenCalledWith(
+        expect.stringContaining("[JEV-SHADOW]"),
+      );
+    });
+
+    it("keeps Jev's answer and logs no agreement when the audit fails", async () => {
+      const generateText = jest
+        .fn()
+        .mockRejectedValue(new Error("provider down"));
+      const result = await categoriseWithEscalation(
+        { generateText, categoriseWithJev: acceptedJev },
+        logger,
+        params,
+        { random: SAMPLED },
+      );
+      await flushBackgroundWork();
+
+      expect(result).toEqual({
+        ...jevResult,
+        decisionProvider: JEV_DECISION_PROVIDER,
+      });
+      expect(logger.log).not.toHaveBeenCalledWith(
+        expect.stringContaining("[JEV-SHADOW]"),
+      );
+    });
+
+    it("can be turned off with the env override", async () => {
+      process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV] = "0";
+      const generateText = jest.fn();
+      await categoriseWithEscalation(
+        { generateText, categoriseWithJev: acceptedJev },
+        logger,
+        params,
+        { random: SAMPLED },
+      );
+      await flushBackgroundWork();
+      expect(generateText).not.toHaveBeenCalled();
     });
   });
 
@@ -503,7 +631,7 @@ describe("categoriseWithEscalation", () => {
         }),
       );
       expect(logger.log).toHaveBeenCalledWith(
-        '[JEV-SHADOW] decision=categorise_summary_two_stage confidence=0.60 agreed=false family_agreed=true family_confidence=0.95 family="GitHub / Issues"',
+        '[JEV-SHADOW] decision=categorise_summary_two_stage confidence=0.60 agreed=false family_agreed=true family_confidence=0.95 family="GitHub / Issues" outcome=below_threshold',
       );
     });
 
@@ -539,7 +667,7 @@ describe("categoriseWithEscalation", () => {
       );
       expect(generateText).toHaveBeenCalledTimes(1);
       expect(logger.log).toHaveBeenCalledWith(
-        '[JEV-SHADOW] decision=categorise_summary_two_stage confidence=0.70 agreed=none family_agreed=true family_confidence=0.70 family="GitHub / Issues"',
+        '[JEV-SHADOW] decision=categorise_summary_two_stage confidence=0.70 agreed=none family_agreed=true family_confidence=0.70 family="GitHub / Issues" outcome=below_threshold',
       );
     });
   });

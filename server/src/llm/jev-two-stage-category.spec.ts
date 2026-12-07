@@ -60,6 +60,12 @@ describe("categoriseInTwoStages", () => {
         categoryName: "Github QA passed issues",
         categoryConfidence: "HIGH",
       }),
+      pick: {
+        categoryName: "Github QA passed issues",
+        confidence: 0.9,
+        family: { family: "GitHub / Issues", confidence: HIGH },
+        decision: JEV_TWO_STAGE.DECISION,
+      },
     });
     expect(requests.map((call) => call.questionId)).toEqual([
       JEV_TWO_STAGE.FAMILY_QUESTION_ID,
@@ -92,6 +98,10 @@ describe("categoriseInTwoStages", () => {
         categoryNumber: 2,
         categoryName: "Newsletters",
       }),
+      pick: expect.objectContaining({
+        categoryName: "Newsletters",
+        confidence: HIGH,
+      }),
     });
   });
 
@@ -101,6 +111,7 @@ describe("categoriseInTwoStages", () => {
     expect(outcome).toEqual({
       kind: TWO_STAGE_OUTCOMES.ACCEPTED,
       result: expect.objectContaining({ categoryName: "Unplaceable thing" }),
+      pick: expect.objectContaining({ categoryName: "Unplaceable thing" }),
     });
   });
 
@@ -152,6 +163,12 @@ describe("categoriseInTwoStages", () => {
         categoryNumber: 0,
         categoryName: JEV.OTHER_CATEGORY,
       }),
+      pick: {
+        categoryName: JEV.OTHER_CATEGORY,
+        confidence: HIGH,
+        family: null,
+        decision: JEV_TWO_STAGE.DECISION,
+      },
     });
     expect(await setup(answer(JEV.OTHER_OPTION, LOW)).run()).toEqual({
       kind: TWO_STAGE_OUTCOMES.DECLINED,

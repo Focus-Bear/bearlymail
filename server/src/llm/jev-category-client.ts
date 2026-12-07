@@ -32,8 +32,8 @@ import type {
 import { LLM_OP_CATEGORISE_SUMMARY } from "./llm-operations";
 import { isAuthFailure, type JevCredentials } from "./user-ai-routing";
 
-/** Jev's below-threshold pick, reported so agreement with the fallback can be measured. */
-export interface JevDeclinedPick {
+/** Jev's pick, reported so agreement with the LLM fallback can be measured. */
+interface JevPick {
   /** Null when two-stage Jev declined at the family, before naming a category. */
   categoryName: string | null;
   confidence: number;
@@ -41,6 +41,15 @@ export interface JevDeclinedPick {
   family: FamilyConfidence | null;
   /** Log label for the shadow record; defaults to single-stage categorisation. */
   decision?: string;
+}
+
+/** The answer Jev gave and BearlyMail used, for the sampled accuracy audit. */
+export interface JevAcceptedPick extends JevPick {
+  categoryName: string;
+}
+
+/** Jev's below-threshold pick, which the fallback then decided instead. */
+export interface JevDeclinedPick extends JevPick {
   /**
    * Two-stage only: Jev was sure of the family but not the category, so the
    * fallback may choose among just these categories.
@@ -63,6 +72,7 @@ export class JevCategoryClient {
     params: CategoriseFromSummaryParams,
     credentials: JevCredentials | null,
     onDeclined?: (pick: JevDeclinedPick) => void,
+    onAccepted?: (pick: JevAcceptedPick) => void,
   ): Promise<CategoriseFromSummaryResult | null> {
     if (
       !credentials ||
@@ -82,7 +92,10 @@ export class JevCategoryClient {
           askJev,
           logger: this.logger,
         });
-        if (outcome.kind === TWO_STAGE_OUTCOMES.ACCEPTED) return outcome.result;
+        if (outcome.kind === TWO_STAGE_OUTCOMES.ACCEPTED) {
+          onAccepted?.(outcome.pick);
+          return outcome.result;
+        }
         if (outcome.pick) onDeclined?.(outcome.pick);
         return null;
       }
@@ -90,25 +103,12 @@ export class JevCategoryClient {
         buildJevCategoryRequest(params, model),
         JEV.QUESTION_ID,
       );
-      const isAccepted = answer.confidence >= JEV.MIN_ACCEPTED_CONFIDENCE;
-      const family = topFamilyConfidence(answer.probabilities ?? {}, (choice) =>
-        categoryNameForChoice(choice, params),
+      return this.resolveSingleStageAnswer(
+        answer,
+        params,
+        onDeclined,
+        onAccepted,
       );
-      this.logConfidence(answer, params.categories.length, isAccepted, family);
-      const categoryNumber = Number(answer.choice);
-      const categoryName = categoryNameForChoice(answer.choice, params);
-      if (!isAccepted) {
-        if (categoryName)
-          onDeclined?.({ categoryName, confidence: answer.confidence, family });
-        return null;
-      }
-      if (!categoryName) throw new Error("Jev chose an unknown category");
-      return {
-        categoryNumber,
-        categoryName,
-        categoryConfidence: "HIGH",
-        reasoning: `Jev selected "${categoryName}" (choice confidence ${Math.round(answer.confidence * PERCENTAGES.ONE_HUNDRED)}%).`,
-      };
     } catch (error) {
       if (isAuthFailure(error)) credentials.onRejected?.();
       // Vendor errors may contain email data; keep fallback logs content-free.
@@ -117,6 +117,34 @@ export class JevCategoryClient {
       );
       return null;
     }
+  }
+
+  /** Accepts a confident single-stage answer; reports the pick either way. */
+  private resolveSingleStageAnswer(
+    answer: JevCategoryAnswer,
+    params: CategoriseFromSummaryParams,
+    onDeclined?: (pick: JevDeclinedPick) => void,
+    onAccepted?: (pick: JevAcceptedPick) => void,
+  ): CategoriseFromSummaryResult | null {
+    const isAccepted = answer.confidence >= JEV.MIN_ACCEPTED_CONFIDENCE;
+    const family = topFamilyConfidence(answer.probabilities ?? {}, (choice) =>
+      categoryNameForChoice(choice, params),
+    );
+    this.logConfidence(answer, params.categories.length, isAccepted, family);
+    const categoryName = categoryNameForChoice(answer.choice, params);
+    if (!isAccepted) {
+      if (categoryName)
+        onDeclined?.({ categoryName, confidence: answer.confidence, family });
+      return null;
+    }
+    if (!categoryName) throw new Error("Jev chose an unknown category");
+    onAccepted?.({ categoryName, confidence: answer.confidence, family });
+    return {
+      categoryNumber: Number(answer.choice),
+      categoryName,
+      categoryConfidence: "HIGH",
+      reasoning: `Jev selected "${categoryName}" (choice confidence ${Math.round(answer.confidence * PERCENTAGES.ONE_HUNDRED)}%).`,
+    };
   }
 
   private isTwoStageEnabled(): boolean {

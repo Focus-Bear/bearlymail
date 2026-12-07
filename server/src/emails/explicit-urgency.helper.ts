@@ -26,9 +26,13 @@ const SYSTEM_NOUNS =
 const STRONG_URGENCY_PATTERNS: readonly RegExp[] = [
   /\boutage\b/i,
   new RegExp(
-    `\\b(?:${SYSTEM_NOUNS})s? (?:(?:is|are|went|has gone|have gone|has been|have been) )?(?:down|offline)\\b`,
+    `\\b(?:${SYSTEM_NOUNS})s? (?:is|are|went|has gone|have gone|has been|have been) (?:down|offline)\\b`,
     "i",
   ),
+  // Headline style without a verb ("Server down - need help", "prod down!").
+  // Only when "down" ends the phrase: mid-sentence it is usually something
+  // else ("website down 20%", "bring the server down at 2am Sunday").
+  new RegExp(`\\b(?:${SYSTEM_NOUNS})s? down(?=\\s*(?:[-–—!?,.:;)]|$))`, "im"),
 ];
 
 /**

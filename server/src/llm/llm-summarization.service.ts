@@ -4,6 +4,7 @@ import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { RATIOS } from "../constants/percentages";
 import { QUERY_LIMITS } from "../constants/query-limits";
 import { StructuralError } from "../errors/structural-error";
+import { unwrapLinksInText } from "../summarization/link-unwrap";
 import {
   PhishingLLMResult,
   PhishingSignals,
@@ -545,7 +546,7 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
     const isThread =
       emailBody.includes("[Message") && emailBody.includes("---");
     const cleanedBody = cleanEmailContent(
-      emailBody,
+      unwrapLinksInText(emailBody),
       null,
       QUERY_LIMITS.LLM_BODY_PREVIEW_LENGTH,
     );

@@ -2,6 +2,7 @@ import { PHISHING_RED_FLAGS } from "../constants/phishing.constants";
 import { parseAuthenticationResults } from "../utils/authentication-results.util";
 import {
   BRAND_PARTNER_MARKETING,
+  CALENDAR_REPLY_VIA_CISCO_GATEWAY,
   COMPLIANCE_NEWSLETTER,
   ESP_NEWSLETTER,
   GENUINE_MAILGUN_BUSINESS_VERIFICATION,
@@ -13,6 +14,7 @@ import {
   SENDGRID_IMPERSONATION,
   SENDGRID_INDUSTRY_CONFIRMATION_LURE,
   SENDGRID_SUPPORT_CHAT_LURE,
+  wrapWithCiscoSecureEmail,
 } from "./__fixtures__/phishing-emails.fixture";
 import {
   assessPhishingRedFlags,
@@ -334,6 +336,94 @@ describe("phishing pre-checks — SendGrid support-chat pretext regression (2026
       senderAuthResults: { spf: "pass", dkim: "none", dmarc: "fail" },
     });
     expect(assessment.verdict?.confidence).toBe("high");
+  });
+});
+
+describe("phishing pre-checks — calendar reply through a Cisco gateway (2026-12-07_11-40-29)", () => {
+  const { phishingSignals } = buildPhishingContext([
+    CALENDAR_REPLY_VIA_CISCO_GATEWAY,
+  ]);
+
+  it("finds no disguised link: every wrapped link opens what its text shows", () => {
+    expect(phishingSignals.linkTextMismatches).toEqual([]);
+    expect(phishingSignals.redFlags).toEqual([]);
+    expect(phishingSignals.deterministicVerdict).toBeNull();
+  });
+
+  it("tells the model the destinations and the gateway, not the gateway's host", () => {
+    expect(phishingSignals.linkedDomains).toEqual(
+      expect.arrayContaining([
+        "meet.google.com",
+        "app.bearlymail.com",
+        "calendar.google.com",
+      ]),
+    );
+    expect(phishingSignals.linkedDomains).not.toContain("secure-web.cisco.com");
+    expect(phishingSignals.linkWrappers).toEqual([
+      "Cisco Secure Email",
+      "Google redirect",
+    ]);
+    expect(phishingSignals.senderAuthSummary).toBe(
+      "spf=pass, dkim=pass, dmarc=pass",
+    );
+  });
+});
+
+describe("phishing pre-checks — a real disguised link is still caught", () => {
+  const DISGUISED_LINK = `<a href="https://evil.example/login">https://bank.com</a>`;
+
+  it("flags visible text https://bank.com opening evil.example", () => {
+    expect(findLinkTextMismatches(DISGUISED_LINK)).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+  });
+
+  it("flags the same disguise when a gateway wraps it", () => {
+    const wrapped = `<a href="${wrapWithCiscoSecureEmail("https://evil.example/login")}">https://bank.com</a>`;
+    const safeLinked = `<a href="https://aus01.safelinks.protection.outlook.com/?url=${encodeURIComponent("https://evil.example/login")}&amp;data=x">https://bank.com</a>`;
+
+    expect(findLinkTextMismatches(wrapped)).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+    expect(findLinkTextMismatches(safeLinked)).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+  });
+
+  it("still decides high confidence when a wrapped disguise meets an account threat", () => {
+    const assessment = assessPhishingRedFlags({
+      senderDomain: "notices.example.org",
+      fromName: "Security Team",
+      subject: "Your account has been suspended",
+      body: "Your account is suspended. Verify your identity to restore access.",
+      htmlBody: `<a href="${wrapWithCiscoSecureEmail("https://evil.example/login")}">https://bank.com</a>`,
+    });
+
+    expect(assessment.redFlags).toContain(
+      PHISHING_RED_FLAGS.LINK_TEXT_MISMATCH,
+    );
+    expect(assessment.verdict?.confidence).toBe("high");
+  });
+
+  it("does not count generic link text, whatever the link opens", () => {
+    const genericLinks = [
+      "Yes",
+      "Join meeting",
+      "More options",
+      "Reply for advisor@uni.example.edu.au",
+    ]
+      .map((text) => `<a href="https://tracker.example.net/c/1">${text}</a>`)
+      .join("");
+
+    expect(findLinkTextMismatches(genericLinks)).toEqual([]);
+  });
+
+  it("skips a gateway link whose destination cannot be read", () => {
+    expect(
+      findLinkTextMismatches(
+        `<a href="https://secure-web.cisco.com/1TokenOnly">https://bank.com</a>`,
+      ),
+    ).toEqual([]);
   });
 });
 

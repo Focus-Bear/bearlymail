@@ -31,6 +31,11 @@ import {
   SenderAuthResults,
 } from "../utils/authentication-results.util";
 import { stripTags } from "../utils/html-strip.util";
+import {
+  destinationHostOf,
+  unwrapLink,
+  URL_IN_TEXT_PATTERN,
+} from "./link-unwrap";
 import type { PhishingSignal } from "./phishing-detection.service";
 
 export interface LinkTextMismatch {
@@ -163,7 +168,6 @@ function isRelayedSender(fromName: string | null | undefined): boolean {
   return Boolean(fromName && RELAYED_SENDER_PATTERN.test(fromName));
 }
 
-const URL_PATTERN = /https?:\/\/[^\s"'<>)]+/gi;
 // Quoted or unquoted: HTML allows `href=https://…`, and a phish can use it to
 // keep its off-brand link out of a quotes-only match.
 const HREF_PATTERN =
@@ -235,14 +239,17 @@ function hrefsOf(htmlBody: string | null | undefined): string[] {
   );
 }
 
-/** Hostnames of every http(s) link in the text and HTML bodies. */
+/** Destination hostnames of every http(s) link in the text and HTML bodies. */
 function linkHostsOf(
   body: string,
   htmlBody: string | null | undefined,
 ): string[] {
-  const urls = [...(body.match(URL_PATTERN) ?? []), ...hrefsOf(htmlBody)];
+  const urls = [
+    ...(body.match(URL_IN_TEXT_PATTERN) ?? []),
+    ...hrefsOf(htmlBody),
+  ];
   const hosts = urls
-    .map(hostnameOf)
+    .map(destinationHostOf)
     .filter((host): host is string => Boolean(host));
   return [...new Set(hosts)];
 }
@@ -312,8 +319,9 @@ function shownDomainOf(text: string): string | null {
 
 /**
  * Anchors whose visible text shows one domain but whose href opens another.
- * Links through ESP click trackers and mail-security proxies never show their
- * real destination, so those are skipped.
+ * Links wrapped by a mail-security gateway or redirector are compared by the
+ * destination they carry; ESP click trackers and wrappers whose destination is
+ * unreadable never show it, so those are skipped.
  */
 export function findLinkTextMismatches(
   htmlBody: string | null | undefined,
@@ -321,7 +329,9 @@ export function findLinkTextMismatches(
   if (!htmlBody) return [];
   const mismatches = new Map<string, LinkTextMismatch>();
   for (const match of htmlBody.matchAll(ANCHOR_PATTERN)) {
-    const linkedHost = hostnameOf(match[2]);
+    const link = unwrapLink(match[2]);
+    if (link.isOpaque) continue;
+    const linkedHost = hostnameOf(link.url);
     const shownHost = shownDomainOf(decodeAnchorText(match[3]));
     if (!linkedHost || !shownHost) continue;
     const linkedDomain = registeredDomainOf(linkedHost);

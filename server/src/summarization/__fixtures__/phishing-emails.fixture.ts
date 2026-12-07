@@ -195,3 +195,58 @@ export const COMPLIANCE_NEWSLETTER: PhishingContextEmail = {
   body: "Join our webinar on GDPR compliance for Microsoft 365, and how consent records work.",
   htmlBody: `<a href="https://contoso.example.test/webinar">Register</a>`,
 };
+
+/**
+ * Report 2026-12-07_11-40-29: a university staff member's reply to a Google
+ * Calendar invitation, flagged "Dangerous / Phishing" because "multiple links'
+ * visible text misrepresents the destination". The university's Cisco Secure
+ * Email gateway had rewritten every link to secure-web.cisco.com, nesting
+ * Google Calendar's own google.com/url redirect for the booking links. People,
+ * the meeting code, booking tokens and gateway tokens are redacted; the
+ * wrapper structure and the public service domains are kept because they ARE
+ * the pattern.
+ */
+const REDACTED_GATEWAY_TOKEN = "1RedactedGatewayToken0000";
+const REDACTED_BOOKING_LINK = "https://app.bearlymail.com/booking/redacted";
+const MEET_LINK = "https://meet.google.com/aaa-bbbb-ccc?hs=224";
+
+export function wrapWithCiscoSecureEmail(destination: string): string {
+  return `https://secure-web.cisco.com/${REDACTED_GATEWAY_TOKEN}/${encodeURIComponent(destination)}`;
+}
+
+export function wrapWithGoogleRedirect(destination: string): string {
+  return `https://www.google.com/url?q=${encodeURIComponent(destination)}&sa=D&source=calendar`;
+}
+
+const WRAPPED_RESCHEDULE_LINK = wrapWithCiscoSecureEmail(
+  wrapWithGoogleRedirect(`${REDACTED_BOOKING_LINK}/reschedule`),
+);
+
+export const CALENDAR_REPLY_VIA_CISCO_GATEWAY: PhishingContextEmail = {
+  from: "advisor@uni.example.edu.au",
+  fromName: "Uni Advisor",
+  subject:
+    "Re: Invitation: Product demo @ Wed 9 Dec 2026 2:30pm - 3pm (AEDT) (advisor@uni.example.edu.au)",
+  body: [
+    "Hi, unfortunately this clashes with another meeting. Are you able to do 10am on the 9th instead?",
+    "EXTERNAL EMAIL: Please do not click on any link or open any attachment unless you trust the sender and know the content is safe.",
+    "Join with Google Meet",
+    `meet.google.com/aaa-bbbb-ccc<${wrapWithCiscoSecureEmail(MEET_LINK)}>`,
+    `More phone numbers<${wrapWithCiscoSecureEmail("https://tel.meet/aaa-bbbb-ccc?pin=0000&hs=0")}>`,
+    `Reschedule: ${REDACTED_BOOKING_LINK}/reschedule<${WRAPPED_RESCHEDULE_LINK}>`,
+    `Sent by Google Calendar<${wrapWithCiscoSecureEmail("https://calendar.google.com/calendar/")}>`,
+  ].join("\n"),
+  htmlBody: `<html><body>
+<p>Hi, unfortunately this clashes with another meeting. Are you able to do 10am on the 9th instead?</p>
+<a href="${wrapWithCiscoSecureEmail(MEET_LINK)}">Join
+ with Google Meet</a>
+<a href="${wrapWithCiscoSecureEmail(MEET_LINK)}">meet.google.com/aaa-bbbb-ccc</a>
+<a href="tel:+61-3-0000-0000%3B000000000%23">+61 3 0000 0000</a>
+<a href="${WRAPPED_RESCHEDULE_LINK}">${REDACTED_BOOKING_LINK}/reschedule</a>
+<a href="${wrapWithCiscoSecureEmail("https://calendar.google.com/calendar/event?action=VIEW&eid=redacted")}">View
+ all guest info</a>
+<a href="${wrapWithCiscoSecureEmail("https://support.google.com/calendar/answer/37135#forwarding")}">Learn more</a>
+<a href="${wrapWithCiscoSecureEmail("http://www.example.com")}">www.example.com</a>
+</body></html>`,
+  senderAuthResults: { spf: "pass", dkim: "pass", dmarc: "pass" },
+};

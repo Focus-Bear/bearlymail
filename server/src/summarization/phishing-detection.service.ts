@@ -25,6 +25,11 @@ import {
   SenderAuthResults,
 } from "../utils/authentication-results.util";
 import {
+  destinationHostOf,
+  findLinkWrapperServices,
+  URL_IN_TEXT_PATTERN,
+} from "./link-unwrap";
+import {
   assessPhishingRedFlags,
   formatLinkTextMismatch,
 } from "./phishing-red-flags";
@@ -49,8 +54,10 @@ export interface PhishingSignals {
   hasDomainMismatch: boolean;
   /** The domain extracted from the sender's "from" address, or null if unparseable */
   senderDomain: string | null;
-  /** All unique hostnames found in body URLs */
+  /** All unique hostnames body URLs open, after unwrapping link wrappers */
   linkedDomains: string[];
+  /** Mail-security gateways and redirectors the links were wrapped by */
+  linkWrappers: string[];
   /** Which suspicious keyword patterns were matched (human-readable labels) */
   suspiciousKeywords: string[];
   /** Raw numeric score (for logging/debugging only — NOT used as a gate) */
@@ -226,19 +233,14 @@ function extractSenderDomain(from: string | undefined): string | null {
 }
 
 /**
- * Extract all unique hostnames mentioned in URLs inside the email body.
+ * Extract the unique hostnames that URLs inside the email body open: a link
+ * wrapped by a mail-security gateway counts as its destination.
  */
 function extractBodyDomains(body: string): Set<string> {
-  const domains = new Set<string>();
-  // Match http/https URLs
-  const urlRegex = /https?:\/\/([^/\s"'<>]+)/gi;
-  let match: RegExpExecArray | null;
-  while ((match = urlRegex.exec(body)) !== null) {
-    // Strip port numbers
-    const host = match[1].split(":")[0].toLowerCase();
-    if (host) domains.add(host);
-  }
-  return domains;
+  const hosts = (body.match(URL_IN_TEXT_PATTERN) ?? [])
+    .map(destinationHostOf)
+    .filter((host): host is string => Boolean(host));
+  return new Set(hosts);
 }
 
 /**
@@ -370,6 +372,7 @@ export const EMPTY_PHISHING_SIGNALS: PhishingSignals = {
   hasDomainMismatch: false,
   senderDomain: null,
   linkedDomains: [],
+  linkWrappers: [],
   suspiciousKeywords: [],
   rawScore: 0,
   senderDisplayName: "",
@@ -433,6 +436,7 @@ export function extractPhishingSignals(
     hasDomainMismatch: mismatch,
     senderDomain,
     linkedDomains,
+    linkWrappers: findLinkWrapperServices([body, context.htmlBody]),
     suspiciousKeywords,
     rawScore: domainWeight + keywordWeight,
     senderDisplayName: context.fromName?.trim() ?? "",
@@ -470,6 +474,7 @@ export function mergePhishingSignalSets(
     hasDomainMismatch: signalA.hasDomainMismatch || signalB.hasDomainMismatch,
     senderDomain: signalA.senderDomain ?? signalB.senderDomain,
     linkedDomains: mergedDomains,
+    linkWrappers: union(signalA.linkWrappers, signalB.linkWrappers),
     suspiciousKeywords: mergedKeywords,
     rawScore: Math.max(signalA.rawScore, signalB.rawScore),
     senderDisplayName: signalA.senderDisplayName || signalB.senderDisplayName,

@@ -47,6 +47,7 @@ tests:
         linkTextMismatches: []
         accountThreats: []
         securityLures: []
+        linkWrappers: []
         offBrandLinkDomains: []
         redFlags: []
     assert:
@@ -104,6 +105,7 @@ tests:
         linkTextMismatches: []
         accountThreats: []
         securityLures: []
+        linkWrappers: []
         offBrandLinkDomains: []
         redFlags: []
     assert:
@@ -150,6 +152,7 @@ tests:
         linkTextMismatches: []
         accountThreats: []
         securityLures: []
+        linkWrappers: []
         offBrandLinkDomains: []
         redFlags: []
     assert:
@@ -204,6 +207,7 @@ tests:
         linkTextMismatches: []
         accountThreats: []
         securityLures: []
+        linkWrappers: []
         offBrandLinkDomains: []
         redFlags: []
     assert:
@@ -255,6 +259,7 @@ tests:
         linkTextMismatches: []
         accountThreats: []
         securityLures: []
+        linkWrappers: []
         offBrandLinkDomains: []
         redFlags: []
     assert:
@@ -308,6 +313,7 @@ tests:
           - "blocked until you act"
           - "verify account/consent/details"
         securityLures: []
+        linkWrappers: []
         offBrandLinkDomains: []
         redFlags:
           - "brand impersonation"
@@ -358,6 +364,7 @@ tests:
           - "if this was not you"
           - "quotes your account details"
           - "a support conversation about your account"
+        linkWrappers: []
         offBrandLinkDomains:
           - "example.org"
         redFlags:
@@ -376,5 +383,73 @@ tests:
           }
           if (!['medium', 'high'].includes(parsed.phishing.confidence)) {
             throw new Error(`Expected medium/high confidence, got: ${parsed.phishing.confidence}`);
+          }
+          return true;
+
+  # Report 2026-12-07_11-40-29 (redacted): a university staff member's reply to
+  # a Google Calendar invitation. The university's Cisco Secure Email gateway
+  # rewrote every link and added an "EXTERNAL EMAIL" caution; the old link-text
+  # check read the rewrites as disguised links and the model flagged it High.
+  # With the wrappers unwrapped there is no red flag, only the expected
+  # cross-domain calendar/booking links and passing authentication.
+  - description: "Calendar-invite reply whose links a university mail gateway rewrote must not be flagged"
+    vars:
+      subject: "Re: Invitation: Product demo @ Wed 9 Dec 2026 2:30pm - 3pm (AEDT) (advisor@uni.example.edu.au)"
+      contextNote: ""
+      body: |
+        Hi, unfortunately this clashes with another meeting (2pm-4pm). Are you able to do 10am on the 9th or the following Wednesday?
+
+        Sorry once again
+
+        Uni Advisor
+        Accessibility Advisor, Example University
+
+        From: Organiser <organiser@example.com>
+        Subject: Invitation: Product demo @ Wed 9 Dec 2026 2:30pm - 3pm (AEDT)
+
+        EXTERNAL EMAIL: Please do not click on any link or open any attachment unless you trust the sender and know the content is safe.
+
+        Product demo
+        Join with Google Meet
+        meet.google.com/aaa-bbbb-ccc
+        More phone numbers
+        Manage this booking:
+        • Reschedule: https://app.bearlymail.com/booking/redacted/reschedule
+        • Cancel: https://app.bearlymail.com/booking/redacted/cancel
+        View all guest info
+        Sent by Google Calendar https://calendar.google.com/calendar/
+      phishingSignals:
+        hasDomainMismatch: true
+        senderDomain: "uni.example.edu.au"
+        linkedDomains:
+          - "meet.google.com"
+          - "app.bearlymail.com"
+          - "tel.meet"
+          - "calendar.google.com"
+          - "support.google.com"
+          - "www.example.com"
+        suspiciousKeywords: []
+        rawScore: 3
+        senderDisplayName: "Uni Advisor"
+        replyToDomain: ""
+        senderAuthSummary: "spf=pass, dkim=pass, dmarc=pass"
+        linkTextMismatches: []
+        accountThreats: []
+        securityLures: []
+        linkWrappers:
+          - "Cisco Secure Email"
+          - "Google redirect"
+        offBrandLinkDomains: []
+        redFlags: []
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const firstBrace = text.indexOf('{');
+          const lastBrace = text.lastIndexOf('}');
+          if (firstBrace === -1 || lastBrace === -1) throw new Error('No JSON object found');
+          const parsed = JSON.parse(text.slice(firstBrace, lastBrace + 1));
+          if (parsed.phishing && parsed.phishing.is_phishing) {
+            throw new Error(`False positive: calendar reply flagged. Reason: ${parsed.phishing.reason}`);
           }
           return true;

@@ -28,6 +28,7 @@ import {
 import {
   formatSenderAuthResults,
   hasSenderAuthFailure,
+  isSenderDomainVerified,
   SenderAuthResults,
 } from "../utils/authentication-results.util";
 import { stripTags } from "../utils/html-strip.util";
@@ -318,13 +319,30 @@ function shownDomainOf(text: string): string | null {
 }
 
 /**
+ * The sender's registered domain when DMARC proves the From address is
+ * theirs, else null. Link text showing that domain is the sender pointing at
+ * their own site, whatever click tracker its href goes through.
+ */
+export function verifiedSenderDomainOf(
+  senderDomain: string | null,
+  senderAuthResults: SenderAuthResults | null | undefined,
+): string | null {
+  if (!senderDomain || !isSenderDomainVerified(senderAuthResults)) return null;
+  return registeredDomainOf(senderDomain);
+}
+
+/**
  * Anchors whose visible text shows one domain but whose href opens another.
  * Links wrapped by a mail-security gateway or redirector are compared by the
  * destination they carry; ESP click trackers and wrappers whose destination is
- * unreadable never show it, so those are skipped.
+ * unreadable never show it, so those are skipped. So is text showing the
+ * sender's own verified domain: a disguise borrows a domain the reader trusts,
+ * and a sender cannot borrow its own — but per-sender trackers (Mailtrack,
+ * sales-outreach tools on custom tracking domains) are too many to list.
  */
 export function findLinkTextMismatches(
   htmlBody: string | null | undefined,
+  verifiedSenderDomain: string | null = null,
 ): LinkTextMismatch[] {
   if (!htmlBody) return [];
   const mismatches = new Map<string, LinkTextMismatch>();
@@ -337,6 +355,7 @@ export function findLinkTextMismatches(
     const linkedDomain = registeredDomainOf(linkedHost);
     const shownDomain = registeredDomainOf(shownHost);
     if (linkedDomain === shownDomain) continue;
+    if (shownDomain === verifiedSenderDomain) continue;
     if (LINK_REWRITE_DOMAINS.has(linkedDomain)) continue;
     mismatches.set(`${shownDomain}>${linkedDomain}`, {
       shownDomain,
@@ -442,7 +461,10 @@ export function assessPhishingRedFlags(
   input: PhishingRedFlagInput,
 ): PhishingRedFlagAssessment {
   const brand = detectImpersonatedBrand(input.fromName, input.senderDomain);
-  const linkTextMismatches = findLinkTextMismatches(input.htmlBody);
+  const linkTextMismatches = findLinkTextMismatches(
+    input.htmlBody,
+    verifiedSenderDomainOf(input.senderDomain, input.senderAuthResults),
+  );
   const fullText = [input.subject ?? "", input.body].join("\n");
   const accountThreats = findAccountThreats(fullText);
   const securityLures = findSecurityLures(fullText);

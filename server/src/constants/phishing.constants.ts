@@ -291,6 +291,10 @@ export const LINK_REWRITE_DOMAINS: ReadonlySet<string> = new Set([
   "customeriomail.com",
   "mlsend.com",
   "klclick.com",
+  // Mailtrack / Mailsuite: per-sender open and click tracking for Gmail users
+  // (`l.gotourl.es/l/<token>`), so one person's reply carries it too.
+  "gotourl.es",
+  "mailtrack.io",
   "outlook.com",
   "urldefense.com",
   "mimecast.com",

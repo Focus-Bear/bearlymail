@@ -453,3 +453,54 @@ tests:
             throw new Error(`False positive: calendar reply flagged. Reason: ${parsed.phishing.reason}`);
           }
           return true;
+
+  # Report 2026-12-07_11-40-29, update (redacted): a founder's cold email whose
+  # links show the company's own site but go through Mailtrack/Mailsuite's
+  # per-sender click tracker (l.gotourl.es). The old link-text check read
+  # "text shows the sender's site, link opens gotourl.es" as a disguise and the
+  # model called it a link-shortening phish. Text showing the sender's own
+  # DMARC-verified domain is no longer a mismatch.
+  - description: "Founder's email through a Mailtrack click tracker must not be flagged"
+    vars:
+      subject: "Quick idea for Focus Bear"
+      contextNote: ""
+      body: |
+        Hi Jeremy,
+
+        I run a small AI communication-coaching startup and thought there might be a fit with Focus Bear's users.
+
+        You can see what we do at example-coach.ai — happy to set up a 15-minute call if it's useful.
+
+        Best,
+        Alex
+        Founder, Example Coach
+        example-coach.ai
+      phishingSignals:
+        hasDomainMismatch: false
+        senderDomain: "example-coach.ai"
+        linkedDomains:
+          - "example-coach.ai"
+          - "l.gotourl.es"
+        suspiciousKeywords: []
+        rawScore: 0
+        senderDisplayName: "Alex"
+        replyToDomain: ""
+        senderAuthSummary: "spf=pass, dkim=pass, dmarc=pass"
+        linkTextMismatches: []
+        accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
+        redFlags: []
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const firstBrace = text.indexOf('{');
+          const lastBrace = text.lastIndexOf('}');
+          if (firstBrace === -1 || lastBrace === -1) throw new Error('No JSON object found');
+          const parsed = JSON.parse(text.slice(firstBrace, lastBrace + 1));
+          if (parsed.phishing && parsed.phishing.is_phishing) {
+            throw new Error(`False positive: tracked founder email flagged. Reason: ${parsed.phishing.reason}`);
+          }
+          return true;

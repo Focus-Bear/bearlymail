@@ -1,9 +1,15 @@
 import type { EmailMetadata } from "../category-rules/category-rules.types";
 import { BODY_PREVIEW_LENGTHS } from "../constants/llm-constants";
 import { Email } from "../database/entities/email.entity";
-import type { GithubCategorySignals } from "../github/github-category-signals.helper";
+import type { EmailThread } from "../database/entities/email-thread.entity";
+import {
+  buildGithubCategorySignals,
+  type GithubCategorySignals,
+  withoutUnsettledGithubFacts,
+} from "../github/github-category-signals.helper";
 import { buildRuleMatchText } from "../llm/email-content-cleaner";
 import { resolveNotificationSubtype } from "../utils/notification-subtype.util";
+import { githubSignalsEmailFields } from "./email-github-signals.helper";
 
 /**
  * Builds the metadata used to evaluate deterministic category/priority rules
@@ -37,4 +43,23 @@ export function buildRuleEmailMetadata(
         htmlBody: email.htmlBody,
       }) ?? undefined,
   };
+}
+
+/**
+ * {@link buildRuleEmailMetadata} with the GitHub facts the thread ALREADY
+ * caches, for the paths that match rules without refreshing the metadata (batch
+ * apply, rule-based LLM skip, re-categorisation). Without them a rule pinned to
+ * a GitHub fact (author kind, state, board status, labels) can never match
+ * there. Facts the cached fetch cannot vouch for are dropped (see
+ * {@link withoutUnsettledGithubFacts}).
+ */
+export function buildRuleEmailMetadataFromThread(
+  email: Email,
+  thread: Pick<EmailThread, "githubMetadata"> | null | undefined,
+): EmailMetadata {
+  const signals = buildGithubCategorySignals(
+    githubSignalsEmailFields(email),
+    thread?.githubMetadata ?? null,
+  );
+  return buildRuleEmailMetadata(email, withoutUnsettledGithubFacts(signals));
 }

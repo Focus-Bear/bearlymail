@@ -24,7 +24,7 @@ import {
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
 import { detectExplicitUrgency } from "./explicit-urgency.helper";
-import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
+import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
 const METRIC_PRIORITY_RULE_SKIP = "PriorityRuleSkip";
@@ -111,7 +111,7 @@ export class LLMDeterministicPriorityService {
       return false;
     }
     try {
-      const emailMetadata = buildRuleEmailMetadata(email);
+      const emailMetadata = buildRuleEmailMetadataFromThread(email, thread);
       const priorityMatch = await this.priorityRulesService.peekMatchingRule(
         userId,
         emailMetadata,

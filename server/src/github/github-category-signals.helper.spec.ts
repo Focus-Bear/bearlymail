@@ -7,6 +7,7 @@ import {
   needsGithubMetadataRefresh,
   selectMetadataLinkForEmail,
   ThreadGithubMetadata,
+  withoutUnsettledGithubFacts,
 } from "./github-category-signals.helper";
 import { parseGithubFactsFields } from "./github-facts-fields";
 
@@ -297,5 +298,36 @@ describe("trace formatting", () => {
         null,
       ),
     ).toBeNull();
+  });
+});
+
+describe("withoutUnsettledGithubFacts", () => {
+  it("returns fresh signals unchanged", () => {
+    const signals = buildGithubCategorySignals(commentEmail(), issueMetadata());
+
+    expect(withoutUnsettledGithubFacts(signals)).toBe(signals);
+  });
+
+  it("drops the volatile facts of a fetch that predates the email but keeps the author kind", () => {
+    const signals = buildGithubCategorySignals(
+      commentEmail(),
+      issueMetadata({}, FETCHED_BEFORE_EMAIL),
+    );
+
+    const settled = withoutUnsettledGithubFacts(signals);
+
+    expect(settled).toEqual(
+      expect.objectContaining({
+        state: null,
+        projectStatuses: [],
+        labels: [],
+        authorKind: "human",
+        metadataStale: true,
+      }),
+    );
+  });
+
+  it("passes null through", () => {
+    expect(withoutUnsettledGithubFacts(null)).toBeNull();
   });
 });

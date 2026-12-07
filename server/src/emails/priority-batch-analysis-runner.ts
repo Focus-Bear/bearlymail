@@ -17,6 +17,7 @@ import {
 } from "../database/entities/user-context.entity";
 import { DebugService } from "../debug/debug.service";
 import { DEBUG_FEATURES } from "../debug/debug-feature-names";
+import { isGitHubNotificationEmail } from "../github/github.service";
 import {
   buildEmailCategoryInputs,
   buildProtoCategoryInputs,
@@ -39,7 +40,7 @@ import { applyCategoryRuleToResult } from "./category-rule-apply.helper";
 import { groupEmailsByThread } from "./group-emails-by-thread.helper";
 import { LLMPriorityResultService } from "./llm-priority-result.service";
 import { LLMSummaryProcessorService } from "./llm-summary-processor.service";
-import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
+import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
 
 /** Delay in seconds before re-queuing a fallback email for retry. */
 const PRIORITY_RETRY_DELAY_SECONDS = 60;
@@ -306,6 +307,7 @@ export class PriorityBatchAnalysisRunner {
     contexts: Array<{ contextKey: string; contextValue: string }>,
   ): Promise<void> {
     const unwrittenThreadIds = new Set<string>();
+    const githubThreads = await this.loadGithubThreadsForRules(emailsToProcess);
     for (const email of emailsToProcess) {
       const llmResult = batchResults.get(email.id);
       const isWritten =
@@ -313,6 +315,9 @@ export class PriorityBatchAnalysisRunner {
         (await this.applySingleBatchResult(workerId, userId, email, {
           llmResult,
           contexts,
+          thread: email.emailThreadId
+            ? githubThreads.get(email.emailThreadId)
+            : undefined,
         }));
       if (!isWritten && email.emailThreadId) {
         unwrittenThreadIds.add(email.emailThreadId);
@@ -350,9 +355,11 @@ export class PriorityBatchAnalysisRunner {
     options: {
       llmResult: BatchPriorityResult;
       contexts: Array<{ contextKey: string; contextValue: string }>;
+      /** The thread's cached GitHub metadata; absent for non-GitHub mail. */
+      thread?: Pick<EmailThread, "githubMetadata">;
     },
   ): Promise<boolean> {
-    const { llmResult, contexts } = options;
+    const { llmResult, contexts, thread } = options;
     try {
       // Apply deterministic category rules and capture the rule-trace snapshot
       // here too — the single-email path does this in `resolveCategoryHint`,
@@ -362,7 +369,7 @@ export class PriorityBatchAnalysisRunner {
       const { match: categoryRuleMatch, snapshot: ruleTraceSnapshot } =
         await this.categoryRulesService.findMatchingRuleWithTrace(
           userId,
-          buildRuleEmailMetadata(email),
+          buildRuleEmailMetadataFromThread(email, thread),
         );
       applyCategoryRuleToResult(
         llmResult,
@@ -414,6 +421,32 @@ export class PriorityBatchAnalysisRunner {
       );
       return false;
     }
+  }
+
+  /**
+   * The cached GitHub metadata of the batch's GitHub-notification threads, so
+   * rules pinned to GitHub facts can match here as they do on the single-email
+   * path. One query, only for GitHub mail; no GitHub API call.
+   */
+  private async loadGithubThreadsForRules(
+    emails: Email[],
+  ): Promise<Map<string, Pick<EmailThread, "id" | "githubMetadata">>> {
+    const threadIds = [
+      ...new Set(
+        emails
+          .filter((email) => isGitHubNotificationEmail(email.from || ""))
+          .map((email) => email.emailThreadId)
+          .filter((threadId): threadId is string => Boolean(threadId)),
+      ),
+    ];
+    if (threadIds.length === 0) {
+      return new Map();
+    }
+    const threads = await this.emailThreadRepository.find({
+      where: { id: In(threadIds) },
+      select: { id: true, githubMetadata: true },
+    });
+    return new Map(threads.map((thread) => [thread.id, thread]));
   }
 
   private async unlockUnwrittenThreads(

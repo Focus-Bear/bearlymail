@@ -40,6 +40,7 @@ import {
   PromotedCategoryInfo,
 } from "./proto-promotion-date.helper";
 import { reassignPromotedProtoThreads } from "./proto-promotion-reassign.helper";
+import { resolvePromotionThreshold } from "./proto-promotion-threshold.helper";
 
 /**
  * Lowercases, trims, and strips decorative emoji from a category name so the
@@ -241,9 +242,30 @@ export class ProtoCategoriesService {
     return (await this.countRealCategories(userId)) < MAX_BOOTSTRAP_CATEGORIES;
   }
 
+  /** Emails a proto category of this user's needs before auto-promotion. */
+  async getPromotionThreshold(userId: string): Promise<number> {
+    return resolvePromotionThreshold(await this.countRealCategories(userId));
+  }
+
   /**
-   * Assign a thread to an existing proto category and increment count
-   * Triggers promotion if count exceeds threshold
+   * Whether an existing proto has enough emails to be auto-promoted. Bootstrap
+   * promotion happens at creation, so below the standard threshold nothing
+   * promotes here and the category count query is skipped.
+   */
+  private async hasReachedPromotionThreshold(
+    protoCategory: ProtoCategory,
+  ): Promise<boolean> {
+    if (protoCategory.emailCount < ProtoCategory.PROMOTION_THRESHOLD) {
+      return false;
+    }
+    const threshold = await this.getPromotionThreshold(protoCategory.userId);
+    return protoCategory.emailCount >= threshold;
+  }
+
+  /**
+   * Assign a thread to an existing proto category and increment count.
+   * Promotes it once the count reaches the user's threshold, which rises with
+   * the size of their taxonomy (see resolvePromotionThreshold).
    */
   async assignThreadToProtoCategory(
     protoCategoryId: string,
@@ -274,7 +296,7 @@ export class ProtoCategoriesService {
       `Assigned thread ${threadId} to proto category "${protoCategory.name}" (count: ${protoCategory.emailCount})`,
     );
 
-    if (protoCategory.emailCount >= ProtoCategory.PROMOTION_THRESHOLD) {
+    if (await this.hasReachedPromotionThreshold(protoCategory)) {
       return this.promoteToCategory(protoCategory);
     }
 

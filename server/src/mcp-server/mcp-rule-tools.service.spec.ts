@@ -22,11 +22,27 @@ import {
 import { McpRuleToolsService } from "./mcp-rule-tools.service";
 import { McpToolInputError } from "./mcp-tool-args";
 
+const STRUCTURAL_RULE_ID = "77777777-7777-4777-8777-777777777777";
+
 const QA_CONDITIONS = {
   fromMatchesAny: ["notifications@github.com"],
   subjectContainsAny: ["Focus-Bear/"],
   bodyContainsAny: ["Pass ✅"],
   bodyNotContainsAny: ["Fail"],
+};
+
+/** An auto-generated structural rule: the sub-stream is the whole signal, so its phrase lists are stored empty. */
+const STRUCTURAL_RULE = {
+  ...RULES_BY_USER[OWNER][0],
+  id: STRUCTURAL_RULE_ID,
+  compositeSpec: {
+    v: 3 as const,
+    fromMatchesAny: ["notifications@github.com"],
+    subjectContainsAny: [],
+    bodyContainsAny: [],
+    bodyNotContainsAny: ["merged"],
+    notificationSubtypeAny: ["github:pr:comment:human", "github:pr:push:human"],
+  },
 };
 
 describe("McpRuleToolsService", () => {
@@ -199,6 +215,75 @@ describe("McpRuleToolsService", () => {
         mocks.categoryRulesService.updateCategoryRule.mock.calls[0][2];
       expect(dto.compositeSpec).not.toHaveProperty("githubAuthorKind");
       expect(dto.compositeSpec.subjectNotContainsAny).toEqual(["PR"]);
+    });
+
+    describe("a structural rule stored with empty phrase lists", () => {
+      beforeEach(() => {
+        mocks.categoryRulesService.listRules.mockResolvedValue([
+          ...RULES_BY_USER[OWNER],
+          STRUCTURAL_RULE,
+        ]);
+        mocks.categoryRulesService.updateCategoryRule.mockResolvedValue(
+          STRUCTURAL_RULE,
+        );
+      });
+
+      it("takes a partial update, treating the stored empty lists as absent", async () => {
+        const bodyNotContainsAny = [
+          "merged",
+          "closed",
+          "approved",
+          "requested changes",
+          "deployed",
+        ];
+        await service.updateRule(callContext(OWNER), {
+          ruleId: STRUCTURAL_RULE_ID,
+          conditions: { bodyNotContainsAny },
+        });
+
+        const dto =
+          mocks.categoryRulesService.updateCategoryRule.mock.calls[0][2];
+        expect(dto.compositeSpec).toEqual(
+          expect.objectContaining({
+            senderMatchesAny: ["notifications@github.com"],
+            bodyNotContainsAny,
+            notificationSubtypeAny:
+              STRUCTURAL_RULE.compositeSpec.notificationSubtypeAny,
+          }),
+        );
+        expect(dto.compositeSpec).not.toHaveProperty("subjectContainsAny");
+        expect(dto.compositeSpec).not.toHaveProperty("bodyContainsAny");
+      });
+
+      it("removes optional phrase lists passed as null", async () => {
+        await service.updateRule(callContext(OWNER), {
+          ruleId: STRUCTURAL_RULE_ID,
+          conditions: { subjectContainsAny: null, bodyContainsAny: null },
+        });
+
+        const dto =
+          mocks.categoryRulesService.updateCategoryRule.mock.calls[0][2];
+        expect(dto.compositeSpec).not.toHaveProperty("subjectContainsAny");
+        expect(dto.compositeSpec).not.toHaveProperty("bodyContainsAny");
+      });
+
+      it("still rejects a non-empty but invalid list, and an empty sender list", async () => {
+        await expect(
+          service.updateRule(callContext(OWNER), {
+            ruleId: STRUCTURAL_RULE_ID,
+            conditions: { subjectContainsAny: [42] },
+          }),
+        ).rejects.toThrow(/conditions\.subjectContainsAny/);
+        await expect(
+          service.updateRule(callContext(OWNER), {
+            ruleId: STRUCTURAL_RULE_ID,
+            conditions: { fromMatchesAny: [] },
+          }),
+        ).rejects.toThrow(/conditions\.fromMatchesAny.*at least 1/);
+        expect(
+          mocks.categoryRulesService.updateCategoryRule,
+        ).not.toHaveBeenCalled();
+      });
     });
 
     it("can move or toggle a legacy rule but not edit its conditions", async () => {

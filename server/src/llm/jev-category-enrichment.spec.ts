@@ -139,6 +139,21 @@ describe("category selection and independent enrichment", () => {
     );
   });
 
+  it("keeps the verdict when the second look returns a malformed suggestion", async () => {
+    const client = {
+      categoriseWithJev: jest.fn().mockResolvedValue(OTHER),
+      generateText: jest.fn().mockResolvedValue(
+        JSON.stringify({
+          result: { protoCategorySuggestion: { name: "x" } },
+        }),
+      ),
+    };
+    expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
+      ...OTHER,
+      decisionProvider: JEV_DECISION_PROVIDER,
+    });
+  });
+
   it("ignores an existing-category number outside the list", async () => {
     const client = {
       categoriseWithJev: jest.fn().mockResolvedValue(OTHER),

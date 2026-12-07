@@ -102,6 +102,15 @@ function toNewCategory(
   };
 }
 
+/** Only an explicit null suggestion means "leave it in Other"; anything else is unreadable. */
+function toStaysOther(
+  result: Record<string, unknown>,
+): OtherVerdictReview | null {
+  return result.protoCategorySuggestion === null
+    ? { outcome: OTHER_REVIEW_OUTCOMES.STAYS_OTHER }
+    : null;
+}
+
 /**
  * Second look at an "Other" verdict before a new category is proposed: the
  * model may instead point at an existing category that covers the email, or
@@ -143,9 +152,8 @@ export async function reviewOtherVerdict(
     if (!result) return null;
     return (
       toExistingCategory(result, params) ??
-      toNewCategory(result, params) ?? {
-        outcome: OTHER_REVIEW_OUTCOMES.STAYS_OTHER,
-      }
+      toNewCategory(result, params) ??
+      toStaysOther(result)
     );
   } catch {
     logger.warn("Second look at Other unavailable; preserving Other verdict");

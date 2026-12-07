@@ -64,7 +64,7 @@ new email persisted (email-lifecycle.service.ts)
 2. `canonicaliseCategoryName` + `lookupCategoryContextId` resolve the name to a `categoryId`.
 3. A matched category rule's `ruleCategoryId` wins when the name no longer resolves (rename protection).
 4. Only when `categoryId` is still null: `applyDirectProtoMatch` fuzzy-matches the name against proto-categories (exact emoji-stripped name, else Levenshtein/embedding candidates confirmed by a strong LLM — see #2550/#2467 guards).
-5. LLM said "Other" with a `protoCategorySuggestion`: match a full category → match/assign an existing proto (may auto-promote) → create a new proto.
+5. Every "Other" verdict first gets a second look (`reviewOtherVerdict`, prompt `suggest_proto_category`): it can file the email into an existing category that covers it, leave a one-off (test or empty mail) in Other with no suggestion, or propose a new category for recurring mail nothing covers. Only then, with a `protoCategorySuggestion`: match a full category → match/assign an existing proto (may auto-promote) → create a new proto.
 6. GitHub reserved-category override supersedes the result when the thread has GitHub links.
 
 ## Out-of-band writers

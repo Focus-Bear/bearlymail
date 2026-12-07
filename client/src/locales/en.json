@@ -413,6 +413,7 @@
     "followUpTab": "Follow Up",
     "toggleDebug": "Toggle debug panel",
     "moreInboxActions": "More inbox actions",
+    "viewSentEmails": "Sent",
     "viewBlockedEmails": "View blocked emails",
     "viewAutoRespondedEmails": "View auto-responded threads",
     "emailDetails": "Email Details",
@@ -812,6 +813,9 @@
       "customRules": "Custom Rules"
     },
     "deleteActionItem": "Delete action item",
+    "editActionItem": "Edit task: {{description}}",
+    "editActionItemInput": "Task title",
+    "clickToEditActionItem": "Click to edit",
     "saveToFocusBear": "Save to Focus Bear",
     "focusBearTaskNotes": "From {{sender}}: \"{{subject}}\"",
     "regenerateActions": "Regenerate Actions",
@@ -2976,6 +2980,18 @@
     "typeReply": "Reply",
     "typeNew": "New Email",
     "sidebarLabel": "Scheduled"
+  },
+  "sentEmails": {
+    "title": "Sent",
+    "backToInbox": "Back to inbox",
+    "to": "To: {{recipients}}",
+    "noSubject": "(no subject)",
+    "loading": "Loading sent emails…",
+    "loadFailed": "Couldn't load your sent emails.",
+    "empty": "No sent emails yet",
+    "emptyHint": "Emails you send show up here once your mailbox has synced.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…"
   },
   "footer": {
     "madeBy": "Made by",

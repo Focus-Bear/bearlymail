@@ -12,6 +12,7 @@ import { EmailsModule } from "../emails/emails.module";
 import { FollowUpsModule } from "../follow-ups/follow-ups.module";
 import { PersonalAccessTokensModule } from "../personal-access-tokens/personal-access-tokens.module";
 import { McpAuthFailureGuard } from "./mcp-auth-failure.guard";
+import { McpCategoryMergeService } from "./mcp-category-merge.service";
 import { McpCategoryToolsService } from "./mcp-category-tools.service";
 import { McpDraftToolsService } from "./mcp-draft-tools.service";
 import { McpRateLimitGuard } from "./mcp-rate-limit.guard";
@@ -52,6 +53,7 @@ import { McpSettingsWriteLimiter } from "./mcp-settings-write-limiter.service";
     McpSendToolsService,
     McpDraftToolsService,
     McpCategoryToolsService,
+    McpCategoryMergeService,
     McpRuleToolsService,
   ],
 })

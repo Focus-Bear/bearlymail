@@ -23,6 +23,11 @@ import type {
   JevDecisionOutcome,
   JevDecisionRequest,
 } from "./jev-decision.types";
+import {
+  type JevFallbackComparer,
+  NO_FALLBACK_COMPARISON,
+  startJevDecisionShadow,
+} from "./jev-decision-shadow";
 
 /**
  * The policy and input go in state once; repeating them in every question
@@ -55,6 +60,23 @@ export function withPolicyReference(
 
 type ConfigReader = (key: string) => string | undefined;
 
+export interface JevDecisionAttempt {
+  /** Jev's answer in the caller's JSON contract; null means run the LLM fallback. */
+  output: string | null;
+  /** Call with the fallback's text so a below-threshold answer is shadow-logged against it. */
+  compareWithFallback: JevFallbackComparer;
+}
+
+interface JevVerdict {
+  outcome: JevOutcome;
+  confidence: number | null;
+}
+
+const NO_JEV_ANSWER: JevDecisionAttempt = {
+  output: null,
+  compareWithFallback: NO_FALLBACK_COMPARISON,
+};
+
 /**
  * True when typed Jev decisions can run: the TypeSafe key is configured and
  * the `JEV_DECISIONS_ENABLED` kill switch is not off.
@@ -67,9 +89,10 @@ export function isJevDecisionsAvailable(getConfig: ConfigReader): boolean {
 }
 
 /**
- * Tries Jev before an LLM request that carries a `jevDecision`. Returns the
- * JSON text the caller already parses when Jev is confident and no generated
- * text is needed; otherwise null, and the original LLM call runs unchanged.
+ * Tries Jev before an LLM request that carries a `jevDecision`. Its output is
+ * the JSON text the caller already parses when Jev is confident and no
+ * generated text is needed; otherwise null, and the original LLM call runs
+ * unchanged.
  */
 export class JevDecisionClient {
   constructor(
@@ -86,9 +109,9 @@ export class JevDecisionClient {
     request: LLMRequest,
     userId: string | undefined,
     credentials: JevCredentials | null,
-  ): Promise<string | null> {
+  ): Promise<JevDecisionAttempt> {
     const decision = request.jevDecision;
-    if (!decision || !credentials || !this.isEnabled()) return null;
+    if (!decision || !credentials || !this.isEnabled()) return NO_JEV_ANSWER;
     const { apiKey } = credentials;
     try {
       const definition = this.definitionFor(decision);
@@ -106,19 +129,50 @@ export class JevDecisionClient {
         confidence: verdict.confidence,
         threshold: definition.minConfidence,
       });
+      const compareWithFallback = this.startShadow(
+        decision.kind,
+        definition,
+        verdict,
+        response,
+        outcome,
+      );
       if (verdict.outcome !== JEV_OUTCOMES.ACCEPTED) {
-        return null;
+        return { output: null, compareWithFallback };
       }
       const output = JSON.stringify(outcome.output);
-      return reportProvider(request, JEV_DECISION_PROVIDER, output);
+      return {
+        output: reportProvider(request, JEV_DECISION_PROVIDER, output),
+        compareWithFallback,
+      };
     } catch (error) {
       if (isAuthFailure(error)) credentials.onRejected?.();
       // Vendor errors may contain email data; keep fallback logs content-free.
       this.logger.warn(
         `Jev ${decision.kind} decision unavailable; using the LLM fallback`,
       );
-      return null;
+      return NO_JEV_ANSWER;
     }
+  }
+
+  /** Calibration logging for decisions that opt in; never affects acceptance. */
+  private startShadow(
+    kind: JevDecisionRequest["kind"],
+    definition: JevDecisionDefinition<JevDecisionRequest["input"]>,
+    verdict: JevVerdict,
+    response: JevResponse,
+    outcome: JevDecisionOutcome,
+  ): JevFallbackComparer {
+    if (!definition.shadow) return NO_FALLBACK_COMPARISON;
+    return startJevDecisionShadow(this.logger, {
+      decision: kind,
+      shadow: definition.shadow,
+      outcome: verdict.outcome,
+      confidence: verdict.confidence,
+      threshold: definition.minConfidence,
+      answers: response.answers,
+      usedKeys: outcome.usedKeys,
+      jevOutput: outcome.output,
+    });
   }
 
   private isEnabled(): boolean {
@@ -169,7 +223,7 @@ export class JevDecisionClient {
     outcome: JevDecisionOutcome,
     response: JevResponse,
     minConfidence: number,
-  ): { outcome: JevOutcome; confidence: number | null } {
+  ): JevVerdict {
     const confidences = outcome.usedKeys.map((key) =>
       jevAnswerConfidence(response.answers[key]),
     );

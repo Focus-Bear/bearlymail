@@ -4,6 +4,7 @@ import {
   PAT_SCOPES,
   PatScope,
 } from "../constants/personal-access-tokens.constants";
+import { McpCategoryMergeService } from "./mcp-category-merge.service";
 import { McpCategoryToolsService } from "./mcp-category-tools.service";
 import { McpDraftToolsService } from "./mcp-draft-tools.service";
 import { McpReadToolsService } from "./mcp-read-tools.service";
@@ -27,6 +28,7 @@ describe("McpServerToolsService", () => {
   let draftTools: jest.Mocked<McpDraftToolsService>;
   let categoryTools: jest.Mocked<McpCategoryToolsService>;
   let ruleTools: jest.Mocked<McpRuleToolsService>;
+  let categoryMerge: jest.Mocked<McpCategoryMergeService>;
   let settingsWriteLimiter: { assertWithinLimit: jest.Mock };
   let service: McpServerToolsService;
 
@@ -56,6 +58,9 @@ describe("McpServerToolsService", () => {
       deleteRules: jest.fn(),
       updateRule: jest.fn(),
     } as unknown as jest.Mocked<McpRuleToolsService>;
+    categoryMerge = {
+      mergeCategories: jest.fn().mockResolvedValue({ dryRun: true }),
+    } as unknown as jest.Mocked<McpCategoryMergeService>;
     settingsWriteLimiter = { assertWithinLimit: jest.fn() };
     service = new McpServerToolsService(
       readTools,
@@ -63,6 +68,7 @@ describe("McpServerToolsService", () => {
       categoryTools,
       ruleTools,
       draftTools,
+      categoryMerge,
       settingsWriteLimiter as never,
     );
   });
@@ -113,6 +119,7 @@ describe("McpServerToolsService", () => {
       MCP_TOOL_NAMES.CREATE_CATEGORY,
       MCP_TOOL_NAMES.UPDATE_CATEGORY,
       MCP_TOOL_NAMES.DELETE_CATEGORY,
+      MCP_TOOL_NAMES.MERGE_CATEGORIES,
       MCP_TOOL_NAMES.CREATE_RULE,
       MCP_TOOL_NAMES.UPDATE_RULE,
       MCP_TOOL_NAMES.SET_RULES_ENABLED,
@@ -139,6 +146,38 @@ describe("McpServerToolsService", () => {
       expect(withWrite).not.toContain(MCP_TOOL_NAMES.SEND_EMAIL);
     });
 
+    it("hides and refuses merge_categories without settings:write", async () => {
+      const scopes = [PAT_SCOPES.MAIL_READ, PAT_SCOPES.MAIL_SEND];
+      expect(service.listTools(scopes).map((tool) => tool.name)).not.toContain(
+        MCP_TOOL_NAMES.MERGE_CATEGORIES,
+      );
+      const result = await service.callTool(
+        contextWith(scopes),
+        MCP_TOOL_NAMES.MERGE_CATEGORIES,
+        { sourceCategoryIds: ["a"], targetCategoryId: "b", dryRun: true },
+      );
+      expect(result.isError).toBe(true);
+      expect(categoryMerge.mergeCategories).not.toHaveBeenCalled();
+    });
+
+    it("runs merge_categories with settings:write, counting it against the change limit", async () => {
+      const context = contextWith([
+        PAT_SCOPES.MAIL_READ,
+        PAT_SCOPES.SETTINGS_WRITE,
+      ]);
+      const args = { sourceCategoryIds: ["a"], targetCategoryId: "b" };
+      const result = await service.callTool(
+        context,
+        MCP_TOOL_NAMES.MERGE_CATEGORIES,
+        args,
+      );
+      expect(result.isError).toBeUndefined();
+      expect(categoryMerge.mergeCategories).toHaveBeenCalledWith(context, args);
+      expect(settingsWriteLimiter.assertWithinLimit).toHaveBeenCalledWith(
+        "user-1",
+      );
+    });
+
     it("refuses a settings write without settings:write, without running it", async () => {
       const result = await service.callTool(
         contextWith([PAT_SCOPES.MAIL_READ, PAT_SCOPES.MAIL_SEND]),
@@ -156,6 +195,7 @@ describe("McpServerToolsService", () => {
       );
       [
         MCP_TOOL_NAMES.DELETE_CATEGORY,
+        MCP_TOOL_NAMES.MERGE_CATEGORIES,
         MCP_TOOL_NAMES.DELETE_RULES,
         MCP_TOOL_NAMES.UPDATE_RULE,
         MCP_TOOL_NAMES.SET_RULES_ENABLED,
@@ -176,6 +216,7 @@ describe("McpServerToolsService", () => {
       );
       [
         MCP_TOOL_NAMES.DELETE_CATEGORY,
+        MCP_TOOL_NAMES.MERGE_CATEGORIES,
         MCP_TOOL_NAMES.DELETE_RULES,
         MCP_TOOL_NAMES.SET_RULES_ENABLED,
       ].forEach((name) => {
@@ -187,6 +228,9 @@ describe("McpServerToolsService", () => {
         /^DESTRUCTIVE/,
       );
       expect(byName.get(MCP_TOOL_NAMES.DELETE_CATEGORY)?.description).toMatch(
+        /^DESTRUCTIVE/,
+      );
+      expect(byName.get(MCP_TOOL_NAMES.MERGE_CATEGORIES)?.description).toMatch(
         /^DESTRUCTIVE/,
       );
     });

@@ -154,7 +154,10 @@ export class SuggestedActionsService {
         userId,
         emailThreadId: threadId,
         emailId: email.id,
-        description: `${action.type}: ${action.reason}`,
+        // The type is stored in actionType; prefixing it here leaked the raw
+        // label ("scheduling_request: …") into the task list. The column is
+        // NOT NULL, so fall back to the type if the model gave no reason.
+        description: action.reason || action.type,
         actionType: action.type,
         confidenceScore: action.confidence,
         reason: action.reason,

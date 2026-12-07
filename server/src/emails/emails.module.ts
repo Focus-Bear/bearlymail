@@ -84,6 +84,8 @@ import { EmailSearchService } from "./email-search.service";
 import { EmailSearchOpsController } from "./email-search-ops.controller";
 import { EmailSearchRankingService } from "./email-search-ranking.service";
 import { EmailSendController } from "./email-send.controller";
+import { EmailSentController } from "./email-sent.controller";
+import { EmailSentService } from "./email-sent.service";
 import {
   EMAIL_DEPS_REPOS,
   EMAIL_DEPS_REPOS_A,
@@ -194,12 +196,14 @@ import { MailingListsService } from "./unsubscribe/mailing-lists.service";
     EmailDebugController,
     EmailSendController,
     EmailAssignmentController,
+    EmailSentController,
     EmailUnsubscribeController,
     MailingListsController,
     EmailsController,
   ],
   providers: [
     SyncHistoryService,
+    EmailSentService,
     EmailUnsubscribeService,
     MailingListsService,
     EmailEmlDownloadService,

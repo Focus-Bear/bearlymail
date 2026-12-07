@@ -30,9 +30,17 @@ import { InboxFamilyHeader } from 'components/inbox/InboxFamilyHeader';
 import { ProtoCategorySubAccordion } from 'components/inbox/ProtoCategorySubAccordion';
 import { AnalysingPriorityCategory } from 'components/inbox/states/AnalysingPriorityCategory';
 import { ScheduledEmailsManager } from 'components/scheduled-emails/ScheduledEmailsManager';
+import { SentEmailsPanel } from 'components/sent-emails/SentEmailsPanel';
 import { API_URL } from 'config/api';
 import { INBOX_FETCH_LIMIT } from 'constants/numbers';
-import { CATEGORY_OTHER, MODE_FOLLOW_UP, MODE_SCHEDULED, MODE_TRIAGE, PARAM_CATEGORY_IDS } from 'constants/strings';
+import {
+  CATEGORY_OTHER,
+  MODE_FOLLOW_UP,
+  MODE_SCHEDULED,
+  MODE_SENT,
+  MODE_TRIAGE,
+  PARAM_CATEGORY_IDS,
+} from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 import { OTHER_FAMILY, useCategoryFamilyMap } from 'hooks/useCategoryFamilies';
 import { useCategoryPagination } from 'hooks/useCategoryPagination';
@@ -817,6 +825,8 @@ export interface InboxEmailListPanelProps {
   onClearFilters?: () => void;
   /** Count of threads not yet prioritised (priorityScore IS NULL) — used for the virtual "Analysing priority..." category */
   unprioritisedCount?: number;
+  /** Leaves the Sent view for the inbox tab the user came from. */
+  onBackFromSent?: () => void;
 }
 
 export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => {
@@ -875,6 +885,7 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
     onUnlockPriorityTier,
     onClearFilters,
     unprioritisedCount,
+    onBackFromSent,
   } = props;
 
   const { isDebugModeEnabled } = useDebugMode();
@@ -951,8 +962,8 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
     renderItem,
   };
 
-  // Scheduled mode: render ScheduledEmailsManager inside the inbox shell
-  if (mode === MODE_SCHEDULED) {
+  // Scheduled and Sent load their own lists; render them inside the inbox shell
+  if (mode === MODE_SCHEDULED || mode === MODE_SENT) {
     return (
       <div
         ref={emailListRef}
@@ -967,7 +978,11 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
         }}
       >
         <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-          <ScheduledEmailsManager />
+          {mode === MODE_SENT ? (
+            <SentEmailsPanel onOpenEmail={onEmailSelect} onBack={onBackFromSent} />
+          ) : (
+            <ScheduledEmailsManager />
+          )}
         </div>
       </div>
     );

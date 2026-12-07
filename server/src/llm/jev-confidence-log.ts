@@ -45,7 +45,8 @@ export interface JevConfidenceRecord {
 
 const DECIMAL_PLACES = 2;
 
-function formatNumber(value: number | null): string {
+/** Two decimals, or "none"; shared by every Jev calibration log line. */
+export function formatNumber(value: number | null): string {
   return value === null ? "none" : value.toFixed(DECIMAL_PLACES);
 }
 

@@ -2,14 +2,10 @@ import type { EmailMetadata } from "../category-rules/category-rules.types";
 import { BODY_PREVIEW_LENGTHS } from "../constants/llm-constants";
 import { Email } from "../database/entities/email.entity";
 import type { EmailThread } from "../database/entities/email-thread.entity";
-import {
-  buildGithubCategorySignals,
-  type GithubCategorySignals,
-  withoutUnsettledGithubFacts,
-} from "../github/github-category-signals.helper";
+import type { GithubCategorySignals } from "../github/github-category-signals.helper";
 import { buildRuleMatchText } from "../llm/email-content-cleaner";
 import { resolveNotificationSubtype } from "../utils/notification-subtype.util";
-import { githubSignalsEmailFields } from "./email-github-signals.helper";
+import { settledGithubSignalsFromThread } from "./email-github-signals.helper";
 
 /**
  * Builds the metadata used to evaluate deterministic category/priority rules
@@ -51,15 +47,14 @@ export function buildRuleEmailMetadata(
  * apply, rule-based LLM skip, re-categorisation). Without them a rule pinned to
  * a GitHub fact (author kind, state, board status, labels) can never match
  * there. Facts the cached fetch cannot vouch for are dropped (see
- * {@link withoutUnsettledGithubFacts}).
+ * {@link settledGithubSignalsFromThread}).
  */
 export function buildRuleEmailMetadataFromThread(
   email: Email,
   thread: Pick<EmailThread, "githubMetadata"> | null | undefined,
 ): EmailMetadata {
-  const signals = buildGithubCategorySignals(
-    githubSignalsEmailFields(email),
-    thread?.githubMetadata ?? null,
+  return buildRuleEmailMetadata(
+    email,
+    settledGithubSignalsFromThread(email, thread),
   );
-  return buildRuleEmailMetadata(email, withoutUnsettledGithubFacts(signals));
 }

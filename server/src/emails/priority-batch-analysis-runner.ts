@@ -17,7 +17,10 @@ import {
 } from "../database/entities/user-context.entity";
 import { DebugService } from "../debug/debug.service";
 import { DEBUG_FEATURES } from "../debug/debug-feature-names";
-import { isGitHubNotificationEmail } from "../github/github.service";
+import {
+  type GithubCategorySignals,
+  githubFactsTraceDetail,
+} from "../github/github-category-signals.helper";
 import {
   buildEmailCategoryInputs,
   buildProtoCategoryInputs,
@@ -35,12 +38,19 @@ import { getJobPriority } from "../queue/job-priorities";
 import { parseCategoryValue } from "../utils/category-name.util";
 import { mapWithConcurrency } from "../utils/concurrency.util";
 import { buildBatchEmailPayloads } from "./batch-email-payloads.helper";
+import {
+  type GithubSignalsByEmailId,
+  loadSettledGithubSignalsByEmailId,
+  settledGithubSignalsByEmailId,
+  withGithubFacts,
+} from "./batch-github-facts.helper";
 import { buildBatchPriorityDebugPayloads } from "./batch-priority-debug-payloads.helper";
 import { applyCategoryRuleToResult } from "./category-rule-apply.helper";
+import { githubSignalsEmailFields } from "./email-github-signals.helper";
 import { groupEmailsByThread } from "./group-emails-by-thread.helper";
 import { LLMPriorityResultService } from "./llm-priority-result.service";
 import { LLMSummaryProcessorService } from "./llm-summary-processor.service";
-import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
+import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
 
 /** Delay in seconds before re-queuing a fallback email for retry. */
 const PRIORITY_RETRY_DELAY_SECONDS = 60;
@@ -190,11 +200,18 @@ export class PriorityBatchAnalysisRunner {
     const threadMapForPayload = await this.loadThreadMapForEmails(
       emailsNeedingFullAnalysis,
     );
-    const batchEmails = buildBatchEmailPayloads(
+    const githubSignals = settledGithubSignalsByEmailId(
       emailsNeedingFullAnalysis,
       threadMapForPayload,
-      this.buildCategoryIdNameMap(contexts),
-      opts.forceFullAnalysisEmailIds,
+    );
+    const batchEmails = withGithubFacts(
+      buildBatchEmailPayloads(
+        emailsNeedingFullAnalysis,
+        threadMapForPayload,
+        this.buildCategoryIdNameMap(contexts),
+        opts.forceFullAnalysisEmailIds,
+      ),
+      githubSignals,
     );
     tracker.endPhase("processing");
     tracker.startPhase("llmCall");
@@ -216,7 +233,7 @@ export class PriorityBatchAnalysisRunner {
       userId,
       emailsNeedingFullAnalysis,
       batchResults,
-      { contexts, tracker },
+      { contexts, tracker, githubSignals },
     );
 
     // Instrument each batch email for redundancy tracking (issue #1595)
@@ -269,17 +286,21 @@ export class PriorityBatchAnalysisRunner {
     userId: string,
     emailsNeedingFullAnalysis: Email[],
     batchResults: Map<string, BatchPriorityResult>,
-    options: { contexts: UserContext[]; tracker: JobPerformanceTracker },
+    options: {
+      contexts: UserContext[];
+      tracker: JobPerformanceTracker;
+      githubSignals: GithubSignalsByEmailId;
+    },
   ): Promise<void> {
-    const { contexts, tracker } = options;
+    const { contexts, tracker, githubSignals } = options;
     tracker.startPhase("dbUpdate");
     await this.serialiseApply(userId, () =>
-      this.applyBatchResults(
+      this.applyBatchResultsWithGithubSignals(
         workerId,
         userId,
         emailsNeedingFullAnalysis,
         batchResults,
-        contexts,
+        { contexts, githubSignals },
       ),
     );
     tracker.endPhase("dbUpdate");
@@ -306,8 +327,36 @@ export class PriorityBatchAnalysisRunner {
     batchResults: Map<string, BatchPriorityResult>,
     contexts: Array<{ contextKey: string; contextValue: string }>,
   ): Promise<void> {
+    const githubSignals = await loadSettledGithubSignalsByEmailId(
+      this.emailThreadRepository,
+      emailsToProcess,
+    );
+    await this.applyBatchResultsWithGithubSignals(
+      workerId,
+      userId,
+      emailsToProcess,
+      batchResults,
+      { contexts, githubSignals },
+    );
+  }
+
+  /**
+   * {@link applyBatchResults} with the batch's settled GitHub facts already
+   * built (the analysis step built them for the categoriser), so rule matching
+   * and the decision trace see the same facts the categoriser was given.
+   */
+  private async applyBatchResultsWithGithubSignals(
+    workerId: string,
+    userId: string,
+    emailsToProcess: Email[],
+    batchResults: Map<string, BatchPriorityResult>,
+    options: {
+      contexts: Array<{ contextKey: string; contextValue: string }>;
+      githubSignals: GithubSignalsByEmailId;
+    },
+  ): Promise<void> {
+    const { contexts, githubSignals } = options;
     const unwrittenThreadIds = new Set<string>();
-    const githubThreads = await this.loadGithubThreadsForRules(emailsToProcess);
     for (const email of emailsToProcess) {
       const llmResult = batchResults.get(email.id);
       const isWritten =
@@ -315,9 +364,7 @@ export class PriorityBatchAnalysisRunner {
         (await this.applySingleBatchResult(workerId, userId, email, {
           llmResult,
           contexts,
-          thread: email.emailThreadId
-            ? githubThreads.get(email.emailThreadId)
-            : undefined,
+          githubSignals: githubSignals.get(email.id) ?? null,
         }));
       if (!isWritten && email.emailThreadId) {
         unwrittenThreadIds.add(email.emailThreadId);
@@ -355,11 +402,11 @@ export class PriorityBatchAnalysisRunner {
     options: {
       llmResult: BatchPriorityResult;
       contexts: Array<{ contextKey: string; contextValue: string }>;
-      /** The thread's cached GitHub metadata; absent for non-GitHub mail. */
-      thread?: Pick<EmailThread, "githubMetadata">;
+      /** The settled GitHub facts; null for non-GitHub mail. */
+      githubSignals: GithubCategorySignals | null;
     },
   ): Promise<boolean> {
-    const { llmResult, contexts, thread } = options;
+    const { llmResult, contexts, githubSignals } = options;
     try {
       // Apply deterministic category rules and capture the rule-trace snapshot
       // here too — the single-email path does this in `resolveCategoryHint`,
@@ -369,13 +416,18 @@ export class PriorityBatchAnalysisRunner {
       const { match: categoryRuleMatch, snapshot: ruleTraceSnapshot } =
         await this.categoryRulesService.findMatchingRuleWithTrace(
           userId,
-          buildRuleEmailMetadataFromThread(email, thread),
+          buildRuleEmailMetadata(email, githubSignals),
         );
       applyCategoryRuleToResult(
         llmResult,
         categoryRuleMatch,
         ruleTraceSnapshot,
       );
+      llmResult.githubFactsTrace =
+        githubFactsTraceDetail(
+          githubSignalsEmailFields(email),
+          githubSignals,
+        ) ?? undefined;
       const finalScore = await this.priorityResultService.applyPriorityResult(
         email,
         llmResult as Parameters<
@@ -421,32 +473,6 @@ export class PriorityBatchAnalysisRunner {
       );
       return false;
     }
-  }
-
-  /**
-   * The cached GitHub metadata of the batch's GitHub-notification threads, so
-   * rules pinned to GitHub facts can match here as they do on the single-email
-   * path. One query, only for GitHub mail; no GitHub API call.
-   */
-  private async loadGithubThreadsForRules(
-    emails: Email[],
-  ): Promise<Map<string, Pick<EmailThread, "id" | "githubMetadata">>> {
-    const threadIds = [
-      ...new Set(
-        emails
-          .filter((email) => isGitHubNotificationEmail(email.from || ""))
-          .map((email) => email.emailThreadId)
-          .filter((threadId): threadId is string => Boolean(threadId)),
-      ),
-    ];
-    if (threadIds.length === 0) {
-      return new Map();
-    }
-    const threads = await this.emailThreadRepository.find({
-      where: { id: In(threadIds) },
-      select: { id: true, githubMetadata: true },
-    });
-    return new Map(threads.map((thread) => [thread.id, thread]));
   }
 
   private async unlockUnwrittenThreads(

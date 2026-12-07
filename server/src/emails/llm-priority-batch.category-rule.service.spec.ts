@@ -81,6 +81,7 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
   let mockBoss: jest.Mocked<PgBoss>;
   let mockCategoryRules: { findMatchingRuleWithTrace: jest.Mock };
   let mockThreadRepository: jest.Mocked<Repository<EmailThread>>;
+  let mockPriorityResult: jest.Mocked<LLMPriorityResultService>;
   let ruleMatch: CategoryRuleMatch | null;
 
   const RULE_TRACE_SNAPSHOT = {
@@ -108,7 +109,7 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
       ),
     };
 
-    const mockPriorityResult = {
+    mockPriorityResult = {
       applyPriorityResult: jest.fn().mockResolvedValue(75),
     } as unknown as jest.Mocked<LLMPriorityResultService>;
 
@@ -299,6 +300,15 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
       expect.objectContaining({
         github: expect.objectContaining({ authorKind: "bot", state: "open" }),
       }),
+    );
+    expect(mockPriorityResult.applyPriorityResult).toHaveBeenCalledWith(
+      email,
+      expect.objectContaining({
+        githubFactsTrace: expect.stringContaining("state: open"),
+      }),
+      [],
+      USER_ID,
+      WORKER_ID,
     );
   });
 

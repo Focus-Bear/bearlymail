@@ -12,6 +12,7 @@ import {
 } from "@nestjs/common";
 
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { ACTION_ITEM_SOURCES } from "../constants/domain-types";
 import { ActionItemsService } from "./action-items.service";
 import {
   CreateActionItemDto,
@@ -48,7 +49,11 @@ export class ActionItemsController {
   ) {
     const { description, isCompleted } = body;
     return this.actionItemsService.update(req.user.userId, id, {
-      ...(description !== undefined && { description }),
+      // Rewording an AI suggestion makes it the user's, so "Regenerate" keeps it.
+      ...(description !== undefined && {
+        description,
+        source: ACTION_ITEM_SOURCES.USER,
+      }),
       ...(isCompleted !== undefined && { isCompleted }),
     });
   }

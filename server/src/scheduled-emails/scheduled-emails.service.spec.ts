@@ -303,7 +303,7 @@ describe("ScheduledEmailsService", () => {
 
     const entity = (
       emailType: "forward" | "new",
-      body: string,
+      body: string | null,
     ): ScheduledEmail =>
       ({
         id: "sched-3",
@@ -343,6 +343,20 @@ describe("ScheduledEmailsService", () => {
       expect(arg.body).toContain("From: Nicola <nicola@example.com>");
       expect(arg.body).toContain("Numbers attached");
       expect(arg.body).not.toMatch(/<\/?(p|div|br)/);
+    });
+
+    it("sends a forward scheduled with no note (stored as NULL), starting at the header", async () => {
+      const sendEmail = wireMocks(jest.fn().mockResolvedValue({ ...ORIGINAL }));
+
+      await (service as any).sendScheduledEmail(entity("forward", null));
+
+      const arg = sendEmail.mock.calls[0][1];
+      const FORWARD_HEADER = "---------- Forwarded message ---------";
+      expect(arg.body.startsWith(FORWARD_HEADER)).toBe(true);
+      expect(arg.body).toContain("Numbers attached");
+      expect(arg.htmlBody.startsWith(FORWARD_HEADER)).toBe(true);
+      expect(arg.htmlBody).toContain("<div>Numbers attached</div>");
+      expect(arg.htmlBody).toContain("Daniel</div>");
     });
 
     it("still sends the note when the original email can no longer be loaded", async () => {

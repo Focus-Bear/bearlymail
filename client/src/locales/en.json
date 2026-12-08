@@ -369,17 +369,27 @@
     "unsubscribe": "Unsubscribe",
     "unsubscribeFlow": {
       "confirmTitle": "Unsubscribe from {{sender}}?",
-      "confirmOneClick": "BearlyMail will ask {{sender}} to take you off their mailing list. There's nothing else you need to do.",
-      "confirmMailto": "BearlyMail will send a short unsubscribe email from your account to {{sender}}'s mailing list.",
-      "confirmLink": "BearlyMail will open {{sender}}'s unsubscribe page in a new tab so you can finish there.",
+      "confirmOneClick": "BearlyMail will use the one-click unsubscribe link built into {{sender}}'s emails to take you off their list. No email is sent from your account, and there's nothing else you need to do.",
+      "confirmMailtoTitle": "Send an unsubscribe email to {{sender}}?",
+      "confirmMailto": "{{sender}} only takes unsubscribe requests by email, so BearlyMail will send this email from your account. Nothing else is sent.",
+      "confirmLink": "BearlyMail will open {{sender}}'s unsubscribe page in a new tab so you can finish there. No email is sent from your account.",
+      "sendEmail": "Send email",
+      "emailPreview": {
+        "to": "To",
+        "subject": "Subject",
+        "body": "Message"
+      },
       "openLinkTitle": "Finish on their page",
       "openLinkMessage": "{{sender}} didn't accept the one-click request. Open their unsubscribe page to finish.",
       "openLinkConfirm": "Open page",
       "doneTitle": "You're unsubscribed from {{sender}}",
       "finishInTabTitle": "Finish unsubscribing in the new tab",
-      "archiveOffer": "Archive this email? Anything else {{sender}} sends will be archived automatically.",
-      "archiveOfferWithOthers_one": "Archive this email and {{count}} other email from {{sender}}? Anything else they send will be archived automatically.",
-      "archiveOfferWithOthers_other": "Archive this email and {{count}} other emails from {{sender}}? Anything else they send will be archived automatically.",
+      "archiveOffer": "Archive this email from {{sender}}?",
+      "archiveOfferWithOthers_one": "Archive this email and {{count}} other email from {{sender}}?",
+      "archiveOfferWithOthers_other": "Archive this email and {{count}} other emails from {{sender}}?",
+      "blockWarningTitle": "This also blocks {{address}}",
+      "blockWarningDetail": "Everything it sends from now on is archived automatically and skips your inbox, including receipts, invoices or account notices if they come from the same address. You can undo this in Settings → Email Delivery → Blocked Senders.",
+      "archiveAndBlock": "Archive & block",
       "keep": "Keep",
       "errorTitle": "Couldn't unsubscribe",
       "errorMessage": "Something went wrong unsubscribing from {{sender}}. Please try again.",
@@ -408,6 +418,7 @@
     "followUpTab": "Follow Up",
     "toggleDebug": "Toggle debug panel",
     "moreInboxActions": "More inbox actions",
+    "viewSentEmails": "Sent",
     "viewBlockedEmails": "View blocked emails",
     "viewAutoRespondedEmails": "View auto-responded threads",
     "emailDetails": "Email Details",
@@ -482,6 +493,11 @@
     "autoResponseBadge_other": "{{count}} auto-responses · Last sent {{sentAt}}",
     "autoResponseDraftBadge": "Reply draft ready",
     "autoResponseDraftBadgeTitle": "The auto-responder wrote a reply. Open the email to check it and send it.",
+    "workItemUpdates": "{{count}} update on this item",
+    "workItemUpdates_other": "{{count}} updates on this item",
+    "workItemUpdatesTitle": "These notifications are all about the same PR, issue or task.",
+    "workItemArchiveAll": "Archive all {{count}}",
+    "workItemArchiveAllLabel": "Archive all {{count}} updates on this item",
     "note": "Note",
     "phishingFlag": "Phishing",
     "unknownDate": "unknown date",
@@ -802,6 +818,9 @@
       "customRules": "Custom Rules"
     },
     "deleteActionItem": "Delete action item",
+    "editActionItem": "Edit task: {{description}}",
+    "editActionItemInput": "Task title",
+    "clickToEditActionItem": "Click to edit",
     "saveToFocusBear": "Save to Focus Bear",
     "focusBearTaskNotes": "From {{sender}}: \"{{subject}}\"",
     "regenerateActions": "Regenerate Actions",
@@ -995,7 +1014,11 @@
     "focusBearDurationTooLong": "A task can be up to 24 hours.",
     "focusBearDurationMinutes": "{{minutes}} min",
     "focusBearDurationHours": "{{hours}} h",
-    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "remoteImages": {
+      "blocked": "Images are hidden so senders can't tell when you open this email.",
+      "show": "Show images"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -1218,6 +1241,7 @@
       "bodyNotContainsPlaceholder": "unsubscribe link\ndigest summary",
       "bodyNotContainsHelp": "Optional. The rule fails to match if ANY of these phrases appears in the body. Useful when the same sender produces both wanted and unwanted notifications.",
       "bodyPhraseSeparator": " · ",
+      "notificationSubtypeField": "Notification type is any of",
       "githubStateField": "GitHub PR/issue state is any of",
       "githubProjectStatusField": "GitHub project board status is any of",
       "githubAuthorKindField": "GitHub PR/issue author is a",
@@ -1391,7 +1415,9 @@
         "thu": "Thu",
         "fri": "Fri",
         "sat": "Sat"
-      }
+      },
+      "bookingPageToggle": "Turn your booking page on or off",
+      "bookingPageOff": "Your booking page is off. Nobody can book or move a meeting from your link, and AI meeting replies won't include it. Guests can still cancel. Turn it on to share it again."
     },
     "autoResponder": {
       "title": "Auto-Responder",
@@ -1637,20 +1663,11 @@
         "incomplete": "Pick at least one day and one time. Your schedule saves once it has both.",
         "and": "and"
       },
-      "presets": {
-        "label": "How often should email arrive?",
-        "calm": {
-          "label": "Calm",
-          "hint": "Twice a day on weekdays"
-        },
-        "balanced": {
-          "label": "Balanced",
-          "hint": "Four times a day on weekdays"
-        },
-        "alwaysOn": {
-          "label": "Always on",
-          "hint": "As soon as it arrives"
-        }
+      "turnOn": "Turn batching back on",
+      "turnOff": {
+        "label": "Hold to turn off batching",
+        "warning": "Not recommended. Without batching, every email lands the moment it arrives, which fragments your focus. To turn it off, press and hold for 5 seconds.",
+        "holding": "Keep holding to turn off batching…"
       }
     },
     "emailAccounts": {
@@ -1754,7 +1771,7 @@
       }
     },
     "subscriptions": {
-      "title": "Subscriptions",
+      "title": "Newsletter Subscriptions",
       "description": "Newsletters and mailing lists that emailed you in the last 90 days, busiest first. Tick the ones you don't want: BearlyMail unsubscribes you, archives their emails in Triage, and auto-archives anything they still send.",
       "loading": "Finding your subscriptions…",
       "loadError": "Couldn't load your subscriptions.",
@@ -1786,8 +1803,11 @@
         "mailto_other": "{{count}} get a short unsubscribe email from your account:",
         "link_one": "1 needs you to finish on their website. You'll get the link afterwards.",
         "link_other": "{{count}} need you to finish on their website. You'll get the links afterwards.",
-        "archiveNote": "Their emails in Triage are archived, and anything they send later is archived automatically. You can undo that in Blocked senders.",
-        "confirm": "Unsubscribe & archive",
+        "archiveNote": "Their emails in Triage are archived.",
+        "blockWarningTitle_one": "This also blocks 1 sender",
+        "blockWarningTitle_other": "This also blocks {{count}} senders",
+        "blockWarningDetail": "Everything they send from now on is archived automatically and skips your inbox, including receipts, invoices or account notices if they come from the same address. You can undo this in Blocked Senders.",
+        "confirm": "Unsubscribe, archive & block",
         "cancel": "Cancel"
       },
       "result": {
@@ -1855,7 +1875,8 @@
     },
     "guideAI": {
       "title": "Guide Our AI",
-      "description": "Customize how BearlyMail understands and processes your emails"
+      "description": "Customize how BearlyMail understands and processes your emails",
+      "sectionNavLabel": "Guide Our AI sections"
     },
     "tone": {
       "viewEmail": "View email"
@@ -2339,7 +2360,10 @@
       "selectTier": "Select tier",
       "revokePlan": "Revoke plan",
       "resetUsage": "Reset usage",
-      "managedByRevenueCat": "Billing is managed by RevenueCat — manual plan changes are disabled"
+      "managedByRevenueCat": "Billing is managed by RevenueCat — manual plan changes are disabled",
+      "stripeBilled": "Billed via Stripe",
+      "stripeCustomerNoSubscription": "Stripe customer, no live subscription",
+      "managedByStripe": "A Stripe subscription is billing this org — change or cancel it in Stripe"
     },
     "reencryption": {
       "title": "KMS data re-encryption",
@@ -2953,6 +2977,18 @@
     "typeNew": "New Email",
     "sidebarLabel": "Scheduled"
   },
+  "sentEmails": {
+    "title": "Sent",
+    "backToInbox": "Back to inbox",
+    "to": "To: {{recipients}}",
+    "noSubject": "(no subject)",
+    "loading": "Loading sent emails…",
+    "loadFailed": "Couldn't load your sent emails.",
+    "empty": "No sent emails yet",
+    "emptyHint": "Emails you send show up here once your mailbox has synced.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…"
+  },
   "footer": {
     "madeBy": "Made by",
     "focusBear": "Focus Bear",
@@ -2967,8 +3003,6 @@
       "triageContent": "New emails land in this tab, most important first. Decide on each one: reply, archive, snooze — or prioritise it to move it to Action.",
       "backgroundSortingTitle": "Still sorting the rest",
       "backgroundSortingContent": "We sorted your newest emails first so you could get started. The rest are still being processed in the background and will move into their categories as they're sorted. This bar shows how far along it is, and disappears when it's done.",
-      "processTitle": "Process Tab",
-      "processContent": "Prioritise an email to move it here. This is your focused workspace for emails that need action.",
       "actionTitle": "Action Tab",
       "actionContent": "Emails you prioritise move to this tab. It's your focused to-do list for the emails that need real work.",
       "deliveryTitle": "Scheduled Delivery",
@@ -3112,8 +3146,8 @@
     },
     "search": {
       "label": "Search help articles",
-      "placeholder": "Search help, e.g. \"snooze\", \"connect Outlook\", \"not getting emails\"",
-      "noResults": "No articles match \"{{query}}\". Try different words, or use Send Feedback above to ask us directly.",
+      "placeholder": "Search help, e.g. \"connect Outlook\"",
+      "noResults": "No articles match \"{{query}}\". Try different words, or clear the search and use Send Feedback to ask us directly.",
       "resultsLabel": "Search results"
     },
     "articles": {
@@ -3287,7 +3321,7 @@
           },
           "section1": {
             "title": "Changing your delivery times",
-            "content": "Go to Settings → Email Delivery → Email Batching and choose Calm (twice a day on weekdays), Balanced (four times a day on weekdays) or Always on (as soon as it arrives). To set your own, click Change, then pick the Delivery Days, add or remove Delivery Times and choose your timezone. Changes save by themselves."
+            "content": "Go to Settings → Email Delivery → Email Batching and click Change. Choose how often email arrives (Twice daily, Three times or Four times), set each batch time, and pick your Delivery Days and timezone. Changes save by themselves. Turning batching off isn't recommended because it fragments your focus, so the Hold to turn off batching button only works if you hold it for 5 seconds."
           },
           "section2": {
             "title": "Urgent emails still get through",
@@ -3365,8 +3399,8 @@
           "section0": {
             "title": "Email Delivery",
             "item0": "Email Accounts: connect Gmail, Outlook / Office 365, Zoho or any IMAP account. Reconnect an account here if it stops syncing.",
-            "item1": "Email Batching: how often email arrives (Calm, Balanced or Always on), or your own days and times.",
-            "item2": "Subscriptions: unsubscribe from several mailing lists at once.",
+            "item1": "Email Batching: how often email arrives (Twice daily, Three times or Four times), the batch times, and your delivery days.",
+            "item2": "Newsletter Subscriptions: unsubscribe from several mailing lists at once.",
             "item3": "Blocked Senders: unblock people, and block keywords in subject lines.",
             "item4": "Email Signature and Open tracking."
           },
@@ -3496,7 +3530,7 @@
           },
           "section4": {
             "title": "Contact support",
-            "content": "Use Send Feedback at the top of any Help page to report a bug or suggest an improvement. You can attach a screenshot, and we read every message. You can also email support@focusbear.io."
+            "content": "Use Send Feedback to report a bug or suggest an improvement. It's under the search box on the Help page, and at the top of every help article. You can attach a screenshot, and we read every message. You can also email support@focusbear.io."
           }
         }
       },
@@ -3998,12 +4032,12 @@
             "title": "Unsubscribe",
             "content": "You'll only see Unsubscribe when the email offers a way to unsubscribe. Nothing happens until you confirm.",
             "item0": "In the email list, open the ⋮ menu on the email and choose Unsubscribe. In an open email, click Unsubscribe in the toolbar.",
-            "item1": "Read the confirmation, then click Unsubscribe."
+            "item1": "Read the confirmation, then click Unsubscribe (or Send email, if the list only takes requests by email)."
           },
           "section1": {
             "title": "Three ways it can work",
-            "item0": "One-click: BearlyMail asks the sender to take you off their list. There's nothing else to do.",
-            "item1": "By email: BearlyMail sends a short unsubscribe email from your account to the sender's mailing list.",
+            "item0": "One-click: BearlyMail uses the unsubscribe link built into the sender's emails. No email is sent from your account, and there's nothing else to do.",
+            "item1": "By email: some lists only take unsubscribe requests by email. BearlyMail shows you the exact email (who it goes to, the subject and the message) and only sends it from your account when you click Send email.",
             "item2": "Web page: BearlyMail opens the sender's unsubscribe page in a new tab so you can finish there. If a one-click request fails, you'll be asked to Open page instead."
           },
           "section2": {
@@ -4012,8 +4046,8 @@
           },
           "section3": {
             "title": "Clean up several at once",
-            "content": "Subscriptions lists the mailing lists that emailed you in the last 90 days, busiest first.",
-            "item0": "Go to Settings → Email Delivery → Subscriptions and click the heading to open the list.",
+            "content": "Newsletter Subscriptions lists the mailing lists that emailed you in the last 90 days, busiest first.",
+            "item0": "Go to Settings → Email Delivery → Newsletter Subscriptions and click the heading to open the list.",
             "item1": "Tick the ones you don't want and click Unsubscribe & archive.",
             "item2": "Check what will happen, then click Unsubscribe & archive to confirm.",
             "item3": "Their emails in Triage are archived, and the senders are added to Blocked Senders. Some need you to finish on their website; you get the links at the end."
@@ -4555,6 +4589,10 @@
           "section3": {
             "title": "If no times show up",
             "content": "Your booking page reads your Google Calendar to find free times. Check your settings in Settings → Scheduling, and make sure your Google Calendar is connected."
+          },
+          "section4": {
+            "title": "Turn your booking page off",
+            "content": "Under Your Booking Link, switch the toggle off. Nobody can book or move a meeting from your link, and AI meeting replies won't include it. Meetings already booked stay on your calendar, and guests can still cancel them. Switch it back on to share the link again."
           }
         }
       },
@@ -4891,7 +4929,8 @@
       "alreadyCancelled": "This booking has been cancelled and cannot be rescheduled.",
       "loadMore": "Load more times",
       "loadingMore": "Loading more...",
-      "failedToLoadMore": "Failed to load more time slots. Please try again."
+      "failedToLoadMore": "Failed to load more time slots. Please try again.",
+      "turnedOff": "This meeting can't be moved here because the organiser turned off their booking page. You can still cancel it with the link in your invitation, or contact them to find a new time."
     },
     "cancel": {
       "title": "Cancel Booking",
@@ -4929,6 +4968,11 @@
       "hostHeadline": "Unable to load your availability",
       "hostHint": "You are signed in as the host. Only you see this message; guests still get a generic error.",
       "ownerFallback": "Could not load time slots. Check Scheduling in Settings and your Google Calendar connection."
+    },
+    "turnedOff": {
+      "headline": "This booking page is turned off",
+      "guestDetail": "The person who sent you this link isn't taking bookings here right now. Please contact them to find a time.",
+      "hostDetail": "You turned off your booking page, so nobody can book time with you here. Turn it back on in Settings → Scheduling."
     }
   },
   "consent": {
@@ -5332,6 +5376,9 @@
     "veryLow": "Very Low",
     "tooltip": {
       "correctPrioritization": "Correct prioritization",
+      "scoreOutOfMax": "Priority Score: {{score}}/{{max}}",
+      "scoreBarLabel": "Priority score {{score}} out of {{max}}, split by what contributed to it",
+      "expediteCalculation": "Click to expedite calculation",
       "adjustContext": "Adjust context",
       "learnMore": "Learn more",
       "hoverToSeeDetails": "Hover to see details",
@@ -5345,6 +5392,7 @@
         "rule": "Deterministic rule",
         "local": "Local model",
         "proto": "Suggested category (pending promotion)",
+        "workItem": "Filed with related updates on the same PR, issue or task",
         "user": "Your manual choice"
       },
       "aiProvider": {
@@ -5364,7 +5412,31 @@
       "loading": "Loading priority explanation...",
       "loadError": "Failed to load priority explanation.",
       "noData": "No priority breakdown is available yet.",
-      "retry": "Retry"
+      "retry": "Retry",
+      "dialogLabel": "Priority and phishing details",
+      "phishing": {
+        "heading": "Phishing check",
+        "why": "Why:",
+        "senderChecks": "Sender checks (for the sending domain only)",
+        "verdict": {
+          "phishing": "Phishing",
+          "suspicious": "Suspicious",
+          "safe": "No signs of phishing",
+          "notChecked": "Not checked yet",
+          "checking": "Checking now…",
+          "checkFailed": "Couldn't check right now",
+          "aiLimitReached": "Didn't run"
+        },
+        "explanation": {
+          "phishing": "BearlyMail flagged this email as phishing.",
+          "suspicious": "BearlyMail noticed something unusual, but not enough to warn you.",
+          "safe": "BearlyMail checked this email and found no signs of phishing.",
+          "notChecked": "BearlyMail hasn't checked this email for phishing yet.",
+          "checking": "BearlyMail is checking this email for phishing.",
+          "checkFailed": "The phishing check couldn't run just now. Try again in a moment.",
+          "aiLimitReached": "This cycle's AI processing is used up, so BearlyMail didn't check this email for phishing. Be careful with its links and attachments. New email is checked again once you upgrade or your plan renews."
+        }
+      }
     },
     "override": {
       "title": "Override Priority Score",
@@ -5968,8 +6040,8 @@
           "description": "Every batch is automatically ranked 0-100 by importance based on your behavior patterns. Deal with the CEO's question first, not the Zoom recording notification."
         },
         "workflow": {
-          "title": "Triage → Process workflow",
-          "description": "New emails go to Triage for quick decisions. Starred emails move to Process for focused work. No more endless scrolling to find what needs attention."
+          "title": "Triage → Action workflow",
+          "description": "New emails go to Triage for quick decisions. Prioritise one (Can wait, Get on it or Oh sh$t) and it moves to Action for focused work. Waiting on a reply? It shows up in Follow Up. No more endless scrolling to find what needs attention."
         },
         "snoozing": {
           "title": "Smart snoozing that actually works",
@@ -6952,6 +7024,7 @@
       "planTrialDaysLeft_other": "Trial — {{count}} days left",
       "planActive": "Plan: {{tier}}",
       "planExpiredWarning": "Your trial has expired — emails beyond the free limit ({{limit}}/cycle) won't get AI processing.",
+      "planFreeLimitReachedWarning": "You've used this cycle's {{limit}} free AI-processed emails. New emails aren't being prioritised by AI, so urgent ones may be missed — only emails reporting something down (e.g. \"server is down\"), or saying \"URGENT\" from people you know, are still flagged. Upgrade to keep every email prioritised.",
       "planUpgrade": "Upgrade",
       "tierStarter": "Starter",
       "tierGrowth": "Growth",
@@ -6981,6 +7054,10 @@
         "purchaseError": "Something went wrong with the purchase. Please try again — you haven't been charged unless you saw a payment confirmation.",
         "planUnavailable": "That plan isn't available for purchase right now. Please try again later or contact us.",
         "loadError": "Couldn't load the plans. Please try again later.",
+        "manageBilling": "Manage billing",
+        "openingBillingPortal": "Opening billing…",
+        "billingPortalError": "Couldn't open billing. Please try again or contact us.",
+        "changeInBillingNote": "You already have a subscription. To change or cancel it, use Manage billing — choosing a plan here would start a second subscription.",
         "purchaseSuccessToast": "Your plan is now active."
       }
     }

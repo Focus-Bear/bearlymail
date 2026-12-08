@@ -10,6 +10,7 @@ import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
 import { PRIORITY_SCORES } from "../constants/priority-constants";
 import { SECONDS } from "../constants/time-constants";
+import { isKnownSender } from "../contacts/known-sender.helper";
 import { ActionItem } from "../database/entities/action-item.entity";
 import { BatchSchedule } from "../database/entities/batch-schedule.entity";
 import { Contact } from "../database/entities/contact.entity";
@@ -26,8 +27,13 @@ import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { SuggestedRepliesService } from "../suggested-replies/suggested-replies.service";
 import { UsersService } from "../users/users.service";
 import { computeEmailHmac, computeRecipientsHmac } from "../utils/hmac-email";
+import { tagThreadWorkItemSafely } from "../work-items/work-item-thread.helper";
 import { EmailProviderManager } from "./email-provider-manager.service";
 import { EmailThreadService } from "./email-thread.service";
+import {
+  overVolumeReasonPrefix,
+  raiseOverLimitExplicitUrgency,
+} from "./explicit-urgency.helper";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.service";
 
@@ -198,7 +204,7 @@ export class EmailLifecycleService {
       options,
     );
     email.batchDecisionReason = deferAi
-      ? `AI skipped (org over email volume limit) — ${batchResult.batchDecisionReason}`
+      ? `${overVolumeReasonPrefix(gate.urgentPhrase)} — ${batchResult.batchDecisionReason}`
       : batchResult.batchDecisionReason;
     this.logBatchDecision(userId, thread, batchResult, starCount, options);
 
@@ -232,6 +238,12 @@ export class EmailLifecycleService {
     const { userId, email, thread, batchResult, deferAi } = args;
     const savedEmail = await this.emailRepository.save(email);
     await this.updateThreadAfterSave(userId, thread, batchResult, savedEmail);
+    // Before the refine job, so the category it picks aligns across the item.
+    await tagThreadWorkItemSafely(
+      this.emailThreadRepository,
+      thread,
+      savedEmail,
+    );
     this.logLabelsSaved(savedEmail);
     if (!deferAi) {
       await this.queuePostSaveJobs(
@@ -261,7 +273,11 @@ export class EmailLifecycleService {
     thread: EmailThread,
     email: Email,
     options?: { countTowardVolume?: boolean },
-  ): Promise<{ saved?: Email; deferAiButBatch?: boolean }> {
+  ): Promise<{
+    saved?: Email;
+    deferAiButBatch?: boolean;
+    urgentPhrase?: string;
+  }> {
     const deferredEmail = await this.maybeDeferInactiveUser(
       userId,
       thread,
@@ -274,9 +290,27 @@ export class EmailLifecycleService {
       this.logger.warn(
         `Email over org volume limit — skipping AI but batching normally (thread ${thread.id})`,
       );
-      return { deferAiButBatch: true };
+      const urgentPhrase = await raiseOverLimitExplicitUrgency(
+        thread,
+        email,
+        () => this.isSenderKnown(userId, email.from),
+      );
+      if (urgentPhrase) {
+        this.logger.log(`Over-limit urgent email raised thread ${thread.id}`);
+      }
+      return { deferAiButBatch: true, urgentPhrase };
     }
     return {};
+  }
+
+  /** In the user's contacts, or emailed by them before (see isKnownSender). */
+  private async isSenderKnown(userId: string, sender: string) {
+    const user = await this.usersService.findOneForSummary(userId);
+    const repositories = {
+      contactRepository: this.contactRepository,
+      emailRepository: this.emailRepository,
+    };
+    return isKnownSender(repositories, userId, user?.email ?? "", sender);
   }
 
   private async maybeDeferInactiveUser(

@@ -9,6 +9,7 @@ import {
   PAT_SCOPES,
   PatScope,
 } from "../constants/personal-access-tokens.constants";
+import { McpCategoryMergeService } from "./mcp-category-merge.service";
 import { McpCategoryToolsService } from "./mcp-category-tools.service";
 import { McpDraftToolsService } from "./mcp-draft-tools.service";
 import { McpReadToolsService } from "./mcp-read-tools.service";
@@ -61,6 +62,7 @@ export class McpServerToolsService {
     categoryTools: McpCategoryToolsService,
     ruleTools: McpRuleToolsService,
     draftTools: McpDraftToolsService,
+    categoryMerge: McpCategoryMergeService,
     private readonly settingsWriteLimiter: McpSettingsWriteLimiter,
   ) {
     this.handlers = {
@@ -94,6 +96,8 @@ export class McpServerToolsService {
         categoryTools.updateCategory(context, args),
       [MCP_TOOL_NAMES.DELETE_CATEGORY]: (context, args) =>
         categoryTools.deleteCategory(context, args),
+      [MCP_TOOL_NAMES.MERGE_CATEGORIES]: (context, args) =>
+        categoryMerge.mergeCategories(context, args),
       [MCP_TOOL_NAMES.LIST_RULES]: (context, args) =>
         ruleTools.listRules(context, args),
       [MCP_TOOL_NAMES.GET_RULE]: (context, args) =>

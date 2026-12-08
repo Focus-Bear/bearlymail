@@ -71,6 +71,7 @@ describe("chooseEmailCategory", () => {
     expect(client.categoriseWithJev).toHaveBeenCalledWith(
       expect.objectContaining({ categories: userCategories }),
       expect.any(Function),
+      expect.any(Function),
     );
     expect(chosen.categoryFields.category).toBe("🔐 Login & Access");
   });

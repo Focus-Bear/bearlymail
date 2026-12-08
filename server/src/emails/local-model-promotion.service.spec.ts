@@ -3,6 +3,12 @@ import { ENV_BOOLEAN_STRING } from "../constants/service-constants";
 import { LocalModelPrediction } from "../local-model/local-model.types";
 import { LocalModelPromotionService } from "./local-model-promotion.service";
 
+// Work-item alignment reads the thread back; these mocked repositories have
+// no rows, and alignment is covered in work-items/.
+jest.mock("../work-items/work-item-thread.helper", () => ({
+  alignWorkItemCategoryAfterWrite: jest.fn(),
+}));
+
 const CONFIDENT: LocalModelPrediction = {
   category: "GitHub PR Updates",
   categoryConfidence: 0.95,
@@ -149,6 +155,23 @@ describe("LocalModelPromotionService.tryHandle", () => {
     });
     expect(await service.tryHandle("u1", EMAIL, THREAD, "w1")).toBe(false);
     expect(predict).not.toHaveBeenCalled();
+  });
+
+  it("leaves an explicitly urgent email to the LLM without asking the model (#560)", async () => {
+    const { service, predict, threadUpdate } = makeService({
+      prediction: { ...CONFIDENT, priorityBand: "low" },
+      categoryId: "cat-1",
+    });
+    const urgentEmail = {
+      ...(EMAIL as object),
+      subject: "URGENT-SERVER IS DOWN",
+      body: "The server is down, need help URGENTLY",
+    } as never;
+    expect(await service.tryHandle("u1", urgentEmail, THREAD, "w1")).toBe(
+      false,
+    );
+    expect(predict).not.toHaveBeenCalled();
+    expect(threadUpdate).not.toHaveBeenCalled();
   });
 
   it("returns false when there is no prediction (cold start / error)", async () => {

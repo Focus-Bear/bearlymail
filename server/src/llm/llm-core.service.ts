@@ -33,7 +33,8 @@ import {
 } from "./bedrock-prompt-cache";
 import { ClaudeCliClient } from "./claude-cli.helper";
 import { buildGeminiGenerationConfig } from "./gemini-request.helper";
-import { JevCategoryClient, type JevDeclinedPick } from "./jev-category-client";
+import type { JevAcceptedPick, JevDeclinedPick } from "./jev-category-client";
+import { JevCategoryClient } from "./jev-category-client";
 import { JevDecisionClient } from "./jev-decisions/jev-decision-client";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import type {
@@ -51,7 +52,7 @@ import {
   generateWithOpenAIReasoningModel,
   generateWithOpenAIStandardModel,
 } from "./openai-text-generation";
-import { reportProvider } from "./provider-report.util";
+import { reportProvider, trackResolvedProvider } from "./provider-report.util";
 import { TokenUsageService } from "./token-usage.service";
 import { UserAiKeyRejectedException } from "./user-ai-key-rejected.exception";
 import { UserAiKeysService } from "./user-ai-keys.service";
@@ -174,12 +175,17 @@ export class LLMCoreService {
   async categoriseWithJev(
     params: CategoriseFromSummaryParams,
     onDeclined?: (pick: JevDeclinedPick) => void,
+    onAccepted?: (pick: JevAcceptedPick) => void,
   ): Promise<CategoriseFromSummaryResult | null> {
     const keys = await this.findUserKeys(params.userId);
+    // The accepted-answer audit is BearlyMail's own measurement: on the user's
+    // own AI account it would bill their key and resend their summary.
+    const reportAccepted = usesOwnAiAccount(keys) ? undefined : onAccepted;
     return this.jevCategories.categorise(
       params,
       this.jevCredentialsFor(keys, params.userId),
       onDeclined,
+      reportAccepted,
     );
   }
 
@@ -282,12 +288,30 @@ export class LLMCoreService {
   ): Promise<string> {
     const effectiveUserId = userId || request.userId;
     const keys = await this.findUserKeys(effectiveUserId);
-    const jevOutput = await this.jevDecisions.decide(
+    const jevAttempt = await this.jevDecisions.decide(
       request,
       effectiveUserId,
       this.jevCredentialsFor(keys, effectiveUserId),
     );
-    if (jevOutput !== null) return jevOutput;
+    if (jevAttempt.output !== null) return jevAttempt.output;
+    const tracked = trackResolvedProvider(request);
+    const fallbackText = await this.generateWithoutJev(
+      tracked.request,
+      keys,
+      provider,
+      userId,
+    );
+    jevAttempt.compareWithFallback(fallbackText, tracked.resolvedProvider());
+    return fallbackText;
+  }
+
+  private async generateWithoutJev(
+    request: LLMRequest,
+    keys: UserAiKeys,
+    provider?: LLMProvider,
+    userId?: string,
+  ): Promise<string> {
+    const effectiveUserId = userId || request.userId;
     if (effectiveUserId && usesOwnAiAccount(keys)) {
       return this.generateOnOwnAccount(
         request,

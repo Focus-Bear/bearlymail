@@ -22,6 +22,16 @@ export function isPlanExpiredWarningVisible(volumeUsage?: VolumeUsage): boolean 
   return volumeUsage.planStatus !== PLAN_TRIAL && volumeUsage.planStatus !== PLAN_ACTIVE;
 }
 
+/**
+ * Once the free allowance is used up, new mail gets no AI priority at all, so
+ * the warning says plainly that urgent emails can be missed (#560) instead of
+ * the softer "emails beyond the limit" wording.
+ */
+function expiredWarningKey({ emailsUsed, emailLimit }: VolumeUsage): string {
+  const isFreeLimitReached = emailLimit > 0 && emailsUsed >= emailLimit;
+  return isFreeLimitReached ? 'team.settings.planFreeLimitReachedWarning' : 'team.settings.planExpiredWarning';
+}
+
 const trialBadgeStyle: React.CSSProperties = {
   display: 'inline-block',
   backgroundColor: theme.colors.primary.main,
@@ -112,7 +122,7 @@ export const PlanStatusBanner: React.FC<PlanStatusBannerProps> = ({ volumeUsage,
   return (
     <div style={expiredBoxStyle}>
       <p style={{ color: theme.colors.error.main, fontSize: '14px', margin: '0 0 12px 0', fontWeight: 500 }}>
-        {t('team.settings.planExpiredWarning', { limit: emailLimit })}
+        {t(expiredWarningKey(volumeUsage), { limit: emailLimit })}
       </p>
       {onUpgradeClick ? (
         <button

@@ -25,6 +25,24 @@ import { unsubscribeMethodFromStored } from "./unsubscribe/list-unsubscribe.pars
 /** Display name used for the null-category (uncategorized) bucket. */
 const OTHER_CATEGORY_NAME = "Other";
 
+/** The phishing verdict and the sender checks shown beside it. */
+function phishingFieldsOf(
+  row: RawEmailRow,
+): Pick<
+  RawEmailRow,
+  | "phishingConfidence"
+  | "phishingReason"
+  | "phishingCheckedAt"
+  | "senderAuthResults"
+> {
+  return {
+    phishingConfidence: row.phishingConfidence,
+    phishingReason: row.phishingReason,
+    phishingCheckedAt: row.phishingCheckedAt,
+    senderAuthResults: row.senderAuthResults,
+  };
+}
+
 /**
  * Decryption and label-conversion helpers extracted from EmailInboxService.
  * Handles raw-row decryption, label normalization, and category-ID propagation.
@@ -101,6 +119,7 @@ export class EmailInboxDecryptService {
       summary: this.deriveInboxSummary(row),
       isProcessingPriority: row.isProcessingPriority,
       keepInAction: row.keepInAction ?? false,
+      workItemKey: row.workItemKey ?? null,
       isProcessingSummary: row.isProcessingSummary,
       receivedAt: row.receivedAt,
       labels: labels || [],
@@ -147,8 +166,8 @@ export class EmailInboxDecryptService {
       correspondentName: row.correspondentName
         ? EncryptionHelper.tryDecrypt(row.correspondentName)
         : null,
-      phishingConfidence: row.phishingConfidence,
-      phishingReason: row.phishingReason,
+      ...phishingFieldsOf(row),
+      summarySource: row.summarySource,
       unsubscribeMethod: unsubscribeMethodFromStored(
         this.decryptEncryptedJsonField<unknown>(
           row.unsubscribeOptions ?? undefined,

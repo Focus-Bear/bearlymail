@@ -49,6 +49,33 @@ export interface ArchiveSenderResult {
   archivedCount: number;
 }
 
+/** The exact email a mailto unsubscribe sends from the user's account. */
+export interface UnsubscribeMailtoMessage {
+  to: string;
+  subject: string;
+  body: string;
+}
+
+/**
+ * What confirming would do, so the client can say it before the user agrees:
+ * for mailto, the email itself (the client has only the method otherwise).
+ */
+export interface UnsubscribePreview {
+  method: UnsubscribeMethod;
+  mailto?: UnsubscribeMailtoMessage;
+}
+
+/** The message sent for a mailto: target. The preview and the send both use it, so they can't drift. */
+export function toMailtoMessage(
+  mailto: MailtoTarget,
+): UnsubscribeMailtoMessage {
+  return {
+    to: mailto.address,
+    subject: mailto.subject ?? UNSUBSCRIBE.MAILTO_DEFAULT_SUBJECT,
+    body: mailto.body ?? UNSUBSCRIBE.MAILTO_DEFAULT_BODY,
+  };
+}
+
 /**
  * The latest email of each of the sender's threads still in Triage, leaving
  * out the thread `$3` when it is given (the card the user unsubscribed from,
@@ -98,6 +125,22 @@ export class EmailUnsubscribeService {
     private readonly emailArchiveService: EmailArchiveService,
     private readonly blockedSendersService: BlockedSendersService,
   ) {}
+
+  async getUnsubscribePreview(
+    userId: string,
+    emailId: string,
+  ): Promise<UnsubscribePreview> {
+    const email = await this.findEmailOrThrow(userId, emailId);
+    const options = this.readOptions(email);
+    const method = preferredUnsubscribeMethod(options);
+    if (!options || !method) {
+      throw new NotFoundException(ERROR_MESSAGES.NO_UNSUBSCRIBE_OPTION);
+    }
+    if (method === UNSUBSCRIBE_METHODS.MAILTO && options.mailto) {
+      return { method, mailto: toMailtoMessage(options.mailto) };
+    }
+    return { method };
+  }
 
   /**
    * @param confirmedMethod - the method the user confirmed in the client. A
@@ -219,10 +262,11 @@ export class EmailUnsubscribeService {
     const provider = await this.resolveProvider(userId, email);
     // Sent straight through the provider, like other automated sends, so it is
     // never open-tracked and never becomes a follow-up.
+    const message = toMailtoMessage(mailto);
     await provider.sendEmail(userId, {
-      to: [{ email: mailto.address }],
-      subject: mailto.subject ?? UNSUBSCRIBE.MAILTO_DEFAULT_SUBJECT,
-      body: mailto.body ?? UNSUBSCRIBE.MAILTO_DEFAULT_BODY,
+      to: [{ email: message.to }],
+      subject: message.subject,
+      body: message.body,
     });
   }
 

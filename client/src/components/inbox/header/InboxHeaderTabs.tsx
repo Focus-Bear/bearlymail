@@ -1,5 +1,7 @@
 import React, { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { IconType } from 'react-icons';
+import { FiCheckSquare, FiClock, FiInbox } from 'react-icons/fi';
 import { theme } from 'theme/theme';
 import { InboxMode } from 'types/email';
 import { captureEvent } from 'utils/posthog';
@@ -62,6 +64,35 @@ const MovedToActionBadge: React.FC<{ count: number }> = ({ count }) => {
   );
 };
 
+/**
+ * Triage = the inbox to sort, Action = a to-do to tick off, Follow Up = waiting on a reply.
+ * Sized in em and drawn in currentColor, so each icon follows its pill's font size and
+ * selected/unselected colour.
+ */
+const TAB_ICONS: Record<typeof MODE_TRIAGE | typeof MODE_ACTION | typeof MODE_FOLLOW_UP, IconType> = {
+  [MODE_TRIAGE]: FiInbox,
+  [MODE_ACTION]: FiCheckSquare,
+  [MODE_FOLLOW_UP]: FiClock,
+};
+
+const TAB_ICON_SIZE = '1em';
+
+/** On a phone the three tabs share one row; the label truncates rather than spill past its pill. */
+const TAB_LABEL_STYLE: React.CSSProperties = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' };
+
+const TabIcon: React.FC<{ tabMode: keyof typeof TAB_ICONS }> = ({ tabMode }) => {
+  const Icon = TAB_ICONS[tabMode];
+  return (
+    <Icon
+      size={TAB_ICON_SIZE}
+      aria-hidden="true"
+      focusable="false"
+      style={{ flexShrink: 0 }}
+      data-testid={`tab-icon-${tabMode}`}
+    />
+  );
+};
+
 function getTabButtonStyle({
   isActive,
   isMobile,
@@ -72,6 +103,11 @@ function getTabButtonStyle({
   isLoading: boolean;
 }): React.CSSProperties {
   return {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.spacing.xs,
+    minWidth: 0,
     padding: isMobile ? `${theme.spacing.xs} ${theme.spacing.sm}` : `${theme.spacing.sm} ${theme.spacing.lg}`,
     backgroundColor: isActive ? theme.colors.primary.subtle : 'transparent',
     color: isActive ? theme.colors.primary.main : theme.colors.text.secondary,
@@ -190,7 +226,8 @@ export const InboxHeaderTabs: React.FC<InboxHeaderTabsProps> = ({
         style={getTabStyle('triage')}
         title={getTabTitle('triage')}
       >
-        {getTabLabel('triage')}
+        <TabIcon tabMode={MODE_TRIAGE} />
+        <span style={TAB_LABEL_STYLE}>{getTabLabel('triage')}</span>
       </button>
       <button
         ref={actionTabRef}
@@ -202,7 +239,8 @@ export const InboxHeaderTabs: React.FC<InboxHeaderTabsProps> = ({
         title={getTabTitle('action')}
         onAnimationEnd={event => endEmphasisOnOwnAnimation(event, actionTabEmphasis, onActionTabEmphasisEnd)}
       >
-        {getTabLabel('action')}
+        <TabIcon tabMode={MODE_ACTION} />
+        <span style={TAB_LABEL_STYLE}>{getTabLabel('action')}</span>
         <MovedToActionBadge count={actionMovedCount} />
       </button>
       <button
@@ -213,7 +251,8 @@ export const InboxHeaderTabs: React.FC<InboxHeaderTabsProps> = ({
         style={getTabStyle('follow-up')}
         title={getTabTitle('follow-up')}
       >
-        {getTabLabel('follow-up')}
+        <TabIcon tabMode={MODE_FOLLOW_UP} />
+        <span style={TAB_LABEL_STYLE}>{getTabLabel('follow-up')}</span>
       </button>
     </div>
   );

@@ -1,0 +1,256 @@
+import type { Repository } from "typeorm";
+
+import type { EmailThread } from "../database/entities/email-thread.entity";
+import { updateThreadCategoryWithPrecedence } from "../emails/category-precedence.helper";
+import {
+  WORK_ITEM_ALIGNED_EXPLANATION,
+  WORK_ITEM_CATEGORY_SOURCE,
+} from "./work-item.constants";
+import { fingerprintWorkItemKey } from "./work-item-extractor";
+import {
+  alignWorkItemCategory,
+  assignWorkItemToThread,
+} from "./work-item-thread.helper";
+
+jest.mock("../emails/category-precedence.helper", () => ({
+  ...jest.requireActual("../emails/category-precedence.helper"),
+  updateThreadCategoryWithPrecedence: jest.fn(),
+}));
+
+const updateWithPrecedenceMock =
+  updateThreadCategoryWithPrecedence as jest.Mock;
+
+const USER_ID = "user-1";
+const PR_KEY = fingerprintWorkItemKey("github:acme/widgets#42");
+const ISSUE_KEY = fingerprintWorkItemKey("github:acme/widgets#7");
+const RECEIVED_AT = new Date("2026-12-03T09:00:00Z");
+
+const PR_OPENED = {
+  from: "octocat <notifications@github.com>",
+  subject: "[acme/widgets] Add a widget (PR #42)",
+  body: "Fixes #7\n\nYou can view, comment on, or merge this pull request online at: https://github.com/acme/widgets/pull/42",
+  receivedAt: RECEIVED_AT,
+};
+
+const REVIEW_REQUEST = {
+  ...PR_OPENED,
+  subject: "Re: [acme/widgets] Add a widget (PR #42)",
+  body: "@octocat requested your review on: #42 Add a widget.\n\nYou are receiving this because your review was requested.",
+};
+
+interface GroupRow {
+  id: string;
+  categoryId: string | null;
+  categorySource: string | null;
+  workItemNeedsYouAt: Date | null;
+  lastReceivedAt: Date;
+}
+
+function buildRepository(options: {
+  existingRelated?: { workItemKey: string } | null;
+  thread?: { id: string; userId: string; workItemKey: string | null } | null;
+  group?: GroupRow[];
+}) {
+  const getRawMany = jest.fn().mockResolvedValue(options.group ?? []);
+  const builder = {
+    select: jest.fn().mockReturnThis(),
+    addSelect: jest.fn().mockReturnThis(),
+    where: jest.fn().mockReturnThis(),
+    andWhere: jest.fn().mockReturnThis(),
+    getRawMany,
+  };
+  const findOne = jest
+    .fn()
+    .mockImplementation(({ where }: { where: { id?: string } }) =>
+      Promise.resolve(
+        where.id ? (options.thread ?? null) : (options.existingRelated ?? null),
+      ),
+    );
+  const repository = {
+    findOne,
+    update: jest.fn().mockResolvedValue({ affected: 1 }),
+    createQueryBuilder: jest.fn().mockReturnValue(builder),
+  };
+  return {
+    repository: repository as unknown as Repository<EmailThread>,
+    mocks: repository,
+  };
+}
+
+function freshThread(
+  overrides: Partial<EmailThread> = {},
+): Pick<EmailThread, "id" | "userId" | "workItemKey" | "workItemNeedsYouAt"> {
+  return {
+    id: "thread-pr",
+    userId: USER_ID,
+    workItemKey: null,
+    workItemNeedsYouAt: null,
+    ...overrides,
+  };
+}
+
+describe("assignWorkItemToThread", () => {
+  const originalFlag = process.env.WORK_ITEM_GROUPING_ENABLED;
+  afterEach(() => {
+    if (originalFlag === undefined) {
+      delete process.env.WORK_ITEM_GROUPING_ENABLED;
+    } else {
+      process.env.WORK_ITEM_GROUPING_ENABLED = originalFlag;
+    }
+  });
+
+  it("tags a new thread with its own item when no related item is known", async () => {
+    const { repository, mocks } = buildRepository({ existingRelated: null });
+
+    const key = await assignWorkItemToThread(
+      repository,
+      freshThread(),
+      PR_OPENED,
+    );
+
+    expect(key).toBe(PR_KEY);
+    expect(mocks.update).toHaveBeenCalledWith(
+      { id: "thread-pr" },
+      { workItemKey: PR_KEY },
+    );
+  });
+
+  it("joins the issue a PR closes when that issue is already in the mailbox", async () => {
+    const { repository } = buildRepository({
+      existingRelated: { workItemKey: ISSUE_KEY },
+    });
+
+    const key = await assignWorkItemToThread(
+      repository,
+      freshThread(),
+      PR_OPENED,
+    );
+
+    expect(key).toBe(ISSUE_KEY);
+  });
+
+  it("never re-keys a thread that already belongs to an item", async () => {
+    const { repository, mocks } = buildRepository({});
+
+    const key = await assignWorkItemToThread(
+      repository,
+      freshThread({ workItemKey: ISSUE_KEY }),
+      PR_OPENED,
+    );
+
+    expect(key).toBe(ISSUE_KEY);
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("records when a notification asks something of the user", async () => {
+    const { repository, mocks } = buildRepository({});
+
+    await assignWorkItemToThread(
+      repository,
+      freshThread({ workItemKey: PR_KEY }),
+      REVIEW_REQUEST,
+    );
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      { id: "thread-pr" },
+      { workItemNeedsYouAt: RECEIVED_AT },
+    );
+  });
+
+  it("leaves mail from people untouched", async () => {
+    const { repository, mocks } = buildRepository({});
+
+    const key = await assignWorkItemToThread(repository, freshThread(), {
+      from: "A Person <person@example.com>",
+      subject: "Lunch?",
+      body: "",
+      receivedAt: RECEIVED_AT,
+    });
+
+    expect(key).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("does nothing when the kill switch is off", async () => {
+    process.env.WORK_ITEM_GROUPING_ENABLED = "false";
+    const { repository, mocks } = buildRepository({});
+
+    expect(
+      await assignWorkItemToThread(repository, freshThread(), PR_OPENED),
+    ).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("alignWorkItemCategory", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    updateWithPrecedenceMock.mockResolvedValue(1);
+  });
+
+  it("files every other open thread of the item under the anchor's category", async () => {
+    const { repository } = buildRepository({
+      thread: { id: "thread-pr", userId: USER_ID, workItemKey: ISSUE_KEY },
+      group: [
+        {
+          id: "thread-issue",
+          categoryId: "cat-topic",
+          categorySource: "priority",
+          workItemNeedsYouAt: null,
+          lastReceivedAt: new Date("2026-12-01T09:00:00Z"),
+        },
+        {
+          id: "thread-pr",
+          categoryId: "cat-review",
+          categorySource: "priority",
+          workItemNeedsYouAt: RECEIVED_AT,
+          lastReceivedAt: RECEIVED_AT,
+        },
+      ],
+    });
+
+    const moved = await alignWorkItemCategory(repository, "thread-pr");
+
+    expect(moved).toBe(1);
+    expect(updateWithPrecedenceMock).toHaveBeenCalledWith(repository, {
+      where: { userId: USER_ID },
+      whereIdIn: ["thread-issue"],
+      source: WORK_ITEM_CATEGORY_SOURCE,
+      set: {
+        categoryId: "cat-review",
+        categorySource: WORK_ITEM_CATEGORY_SOURCE,
+        categoryDecisionProvider: null,
+        categoryExplanation: WORK_ITEM_ALIGNED_EXPLANATION,
+        protoCategoryId: null,
+      },
+    });
+  });
+
+  it("skips threads that are not part of any item", async () => {
+    const { repository, mocks } = buildRepository({
+      thread: { id: "thread-1", userId: USER_ID, workItemKey: null },
+    });
+
+    expect(await alignWorkItemCategory(repository, "thread-1")).toBe(0);
+    expect(mocks.createQueryBuilder).not.toHaveBeenCalled();
+    expect(updateWithPrecedenceMock).not.toHaveBeenCalled();
+  });
+
+  it("does not move anything while no thread of the item has a category", async () => {
+    const { repository } = buildRepository({
+      thread: { id: "thread-pr", userId: USER_ID, workItemKey: PR_KEY },
+      group: [
+        {
+          id: "thread-pr",
+          categoryId: null,
+          categorySource: null,
+          workItemNeedsYouAt: null,
+          lastReceivedAt: RECEIVED_AT,
+        },
+      ],
+    });
+
+    expect(await alignWorkItemCategory(repository, "thread-pr")).toBe(0);
+    expect(updateWithPrecedenceMock).not.toHaveBeenCalled();
+  });
+});

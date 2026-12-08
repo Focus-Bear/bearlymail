@@ -369,6 +369,25 @@ describe("RepliesController", () => {
       );
     });
 
+    it("queues a forward with an empty note", async () => {
+      await controller.sendReply(mockRequest, emailId, {
+        reply: "",
+        isForward: "true",
+        recipients: "someone@example.com",
+        forwardAttachmentIds: JSON.stringify(["attach-1"]),
+      });
+
+      expect(mockEmailSendQueueService.queueReply).toHaveBeenCalledWith(
+        userId,
+        emailId,
+        expect.objectContaining({
+          body: "",
+          isForward: true,
+          forwardAttachmentIds: ["attach-1"],
+        }),
+      );
+    });
+
     it("coerces keepInAction string 'true' to boolean", async () => {
       await controller.sendReply(mockRequest, emailId, {
         reply: "Thanks",

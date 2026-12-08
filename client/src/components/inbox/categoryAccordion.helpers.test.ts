@@ -9,6 +9,7 @@ import { groupEmailsByCategory } from 'components/inbox/CategoryAccordion';
 import {
   getCategoryIcon,
   getCategoryTranslationKey,
+  hasCategorySettings,
   isDefaultCategory,
   makeArchiveKeyDownHandler,
 } from './categoryAccordion.helpers';
@@ -67,6 +68,16 @@ describe('getCategoryTranslationKey', () => {
 
   it('returns null for unknown category', () => {
     expect(getCategoryTranslationKey('My Custom Category')).toBeNull();
+  });
+});
+
+describe('hasCategorySettings', () => {
+  it('is true for a user category', () => {
+    expect(hasCategorySettings('Follow-up & Chasing Replies')).toBe(true);
+  });
+
+  it.each(['Other', 'AI deciding category', 'Dangerous / Phishing'])('is false for the %s bucket', bucket => {
+    expect(hasCategorySettings(bucket)).toBe(false);
   });
 });
 

@@ -11,6 +11,7 @@ import { SchedulingPreferencesService } from "../scheduling-preferences/scheduli
 import { mockPartial } from "../test/helpers/mock-utils";
 import { UsersService } from "../users/users.service";
 import { BookingNotificationService } from "./booking-notification.service";
+import { BookingPageDisabledException } from "./booking-page-disabled.exception";
 import { CalendarService } from "./calendar.service";
 import { CalendarAgendaService } from "./calendar-agenda.service";
 import {
@@ -56,6 +57,20 @@ describe("CalendarService", () => {
     googleCalendarAccessToken: "access-token",
     googleCalendarRefreshToken: "refresh-token",
   };
+
+  const turnBookingPageOff = () =>
+    (
+      service.schedulingPreferencesService.getPreferences as jest.Mock
+    ).mockResolvedValue({
+      availabilityStartHour: 9,
+      availabilityEndHour: 17,
+      availabilityDays: [1, 2, 3, 4, 5],
+      meetingGapMinutes: 30,
+      deepWorkHoursPerDay: 2,
+      slotDurationMinutes: 30,
+      timezone: "UTC",
+      bookingPageEnabled: false,
+    });
 
   const mockEmail = {
     id: "email-1",
@@ -147,6 +162,7 @@ describe("CalendarService", () => {
               deepWorkHoursPerDay: 2,
               slotDurationMinutes: 30,
               timezone: "UTC",
+              bookingPageEnabled: true,
             }),
           },
         },
@@ -844,6 +860,69 @@ describe("CalendarService", () => {
       expect(result).toContain(BOOKING_URL);
       consoleErrorSpy.mockRestore();
     });
+
+    describe("when the booking page is turned off", () => {
+      beforeEach(() => {
+        turnBookingPageOff();
+        emailsService.getEmailById.mockResolvedValue(mockEmail);
+        delete process.env.CALENDAR_BOOKING_URL;
+      });
+
+      it("sends no link, so the reply asks for times instead", async () => {
+        usersService.findOne.mockResolvedValue({
+          ...mockUser,
+          calendarBookingUrl: null,
+        });
+        llmService.generateMeetingReply.mockResolvedValue("What suits you?");
+
+        await service.generateMeetingReply("user-1", "email-1");
+
+        expect(llmService.generateMeetingReply).toHaveBeenCalledWith(
+          expect.anything(),
+          [],
+          "",
+          undefined,
+          "user-1",
+          { emailExamples: [] },
+        );
+      });
+
+      it("still uses the user's own booking link", async () => {
+        usersService.findOne.mockResolvedValue({
+          ...mockUser,
+          calendarBookingUrl: BOOKING_URL,
+        });
+        llmService.generateMeetingReply.mockResolvedValue("Book here");
+
+        await service.generateMeetingReply("user-1", "email-1");
+
+        expect(llmService.generateMeetingReply).toHaveBeenCalledWith(
+          expect.anything(),
+          [],
+          BOOKING_URL,
+          undefined,
+          "user-1",
+          { emailExamples: [] },
+        );
+      });
+
+      it("falls back to asking for times, with no link, when the AI fails", async () => {
+        usersService.findOne.mockResolvedValue({
+          ...mockUser,
+          calendarBookingUrl: null,
+        });
+        llmService.generateMeetingReply.mockRejectedValue(new Error("down"));
+        const consoleErrorSpy = jest
+          .spyOn(console, "error")
+          .mockImplementation();
+
+        const result = await service.generateMeetingReply("user-1", "email-1");
+
+        expect(result).toContain("What times work best for you?");
+        expect(result).not.toContain("/book/");
+        consoleErrorSpy.mockRestore();
+      });
+    });
   });
 
   describe("calculateFreeSlots", () => {
@@ -984,6 +1063,16 @@ describe("CalendarService", () => {
   });
 
   describe("getAvailableSlotsWithTimezone", () => {
+    it("refuses without reading the calendar when the booking page is off", async () => {
+      usersService.findOne.mockResolvedValue(mockUser);
+      turnBookingPageOff();
+
+      await expect(
+        service.getAvailableSlotsWithTimezone("user-1"),
+      ).rejects.toBeInstanceOf(BookingPageDisabledException);
+      expect(mockCalendar.freebusy.query).not.toHaveBeenCalled();
+    });
+
     it("should return slots, timezone, and hasMore", async () => {
       usersService.findOne.mockResolvedValue(mockUser);
       mockCalendar.freebusy.query.mockResolvedValue({
@@ -1485,6 +1574,15 @@ describe("CalendarService", () => {
         expect(result).toEqual(mockEvent);
       });
 
+      it("refuses to move the booking when the booking page is off", async () => {
+        turnBookingPageOff();
+
+        await expect(
+          service.rescheduleBooking("test-token", "2024-01-16T14:00:00Z"),
+        ).rejects.toBeInstanceOf(BookingPageDisabledException);
+        expect(mockCalendar.events.patch).not.toHaveBeenCalled();
+      });
+
       it.each([
         ["in the past", "2024-01-15T14:00:00Z"],
         ["outside working hours", "2024-01-16T03:00:00Z"],
@@ -1594,6 +1692,15 @@ describe("CalendarService", () => {
 
         expect(slot.durationMinutes).toBe(30);
         expect(slot.start.toISOString()).toBe("2024-01-16T14:00:00.000Z");
+      });
+
+      it("refuses a new booking when the booking page is off", async () => {
+        turnBookingPageOff();
+
+        await expect(
+          service.resolveBookableSlot("user-1", "2024-01-16T14:00:00Z"),
+        ).rejects.toBeInstanceOf(BookingPageDisabledException);
+        expect(mockCalendar.freebusy.query).not.toHaveBeenCalled();
       });
     });
 

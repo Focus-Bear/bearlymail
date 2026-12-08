@@ -15,7 +15,7 @@ import { InboxMode } from 'types/email';
 import { API_URL } from 'config/api';
 import { BREAKPOINT_TABLET } from 'constants/numbers';
 import { PRIORITY_BUCKET_DEFS, PRIORITY_BUCKET_RANGES } from 'constants/priorityBuckets';
-import { MODE_TRIAGE } from 'constants/strings';
+import { MODE_SCHEDULED, MODE_SENT, MODE_TRIAGE } from 'constants/strings';
 import { CATEGORY_KEY_UNCATEGORIZED } from 'store/slices/inboxDataSlice';
 
 /**
@@ -76,6 +76,14 @@ export function resolveEffectiveFilters(mode: InboxMode, filters?: InboxFilter):
 export function isPriorityFilterActiveForMode(mode: InboxMode, filters: InboxFilter): boolean {
   const hasBound = filters.minPriority !== null || filters.maxPriority !== null;
   return hasBound && !isGuidedPriorityFilterSuppressed(mode, filters);
+}
+
+/** Scheduled and sent emails are not inbox threads, so category and priority filters do not apply. */
+const UNFILTERABLE_MODES: ReadonlySet<InboxMode> = new Set<InboxMode>([MODE_SCHEDULED, MODE_SENT]);
+
+/** Whether the inbox filter toggle and filter bar apply to `mode`. */
+export function isFilterableMode(mode: InboxMode): boolean {
+  return !UNFILTERABLE_MODES.has(mode);
 }
 
 export interface ConnectedAccount {

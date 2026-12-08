@@ -66,6 +66,21 @@ const RULE_ID_LIST = {
   maxItems: MCP_SETTINGS.MAX_RULE_IDS_PER_CALL,
 } as const;
 
+const CATEGORY_ID_LIST = {
+  type: "array",
+  items: CATEGORY_ID,
+  minItems: 1,
+  maxItems: MCP_SETTINGS.MAX_MERGE_SOURCE_CATEGORIES,
+  uniqueItems: true,
+} as const;
+
+const FAMILY_ID = {
+  type: ["string", "null"],
+  format: "uuid",
+  description:
+    "Family to file the category under (`familyId` from list_categories' `families`). null moves it to Other / Uncategorised.",
+} as const;
+
 const CATEGORY_NAME = {
   type: "string",
   minLength: 1,
@@ -175,7 +190,7 @@ const CATEGORY_TOOL_SPECS: readonly McpToolSpec[] = [
   {
     name: MCP_TOOL_NAMES.LIST_CATEGORIES,
     title: "List email categories",
-    description: `List the user's email categories with their descriptions and how many rules (and enabled rules) file mail into each. ${
+    description: `List the user's email categories with their descriptions, the family each is grouped under (familyId null = Other / Uncategorised), and how many rules (and enabled rules) file mail into each. Also lists the user's families. ${
       USER_DATA_NOTE
     }`,
     inputSchema: {
@@ -219,7 +234,7 @@ const CATEGORY_TOOL_SPECS: readonly McpToolSpec[] = [
   {
     name: MCP_TOOL_NAMES.UPDATE_CATEGORY,
     title: "Rename or describe email category",
-    description: `Change a category's name and/or description. Omitted fields keep their current value. Rules stay attached (they point at the category's id). Returns the before and after values. ${
+    description: `Change a category's name, description and/or family. Omitted fields keep their current value. Rules stay attached (they point at the category's id). Returns the before and after values. ${
       CHANGE_NOTE
     }`,
     inputSchema: {
@@ -228,6 +243,7 @@ const CATEGORY_TOOL_SPECS: readonly McpToolSpec[] = [
         categoryId: CATEGORY_ID,
         name: CATEGORY_NAME,
         description: CATEGORY_DESCRIPTION,
+        familyId: FAMILY_ID,
       },
       required: ["categoryId"],
       additionalProperties: false,
@@ -251,6 +267,36 @@ const CATEGORY_TOOL_SPECS: readonly McpToolSpec[] = [
       additionalProperties: false,
     },
     annotations: { title: "Delete email category", ...DESTRUCTIVE_ANNOTATIONS },
+    allowedScopes: SETTINGS_WRITE_SCOPES,
+  },
+  {
+    name: MCP_TOOL_NAMES.MERGE_CATEGORIES,
+    title: "Merge duplicate email categories",
+    description: `DESTRUCTIVE: merge up to ${MCP_SETTINGS.MAX_MERGE_SOURCE_CATEGORIES} duplicate categories into one surviving target category. Every thread, rule and workflow condition of each source moves to the target, the sources' names become alternate names of the target, and the sources are deleted. It can't be undone. Use this instead of delete_category when categories are duplicates. Run with dryRun first (it reports each source's thread and rule counts and the target's resulting alternate names) and get the user's OK. ${
+      CHANGE_NOTE
+    }`,
+    inputSchema: {
+      type: "object",
+      properties: {
+        sourceCategoryIds: {
+          ...CATEGORY_ID_LIST,
+          description:
+            "Categories to merge away (`categoryId` from list_categories). They're deleted after their mail and rules move to the target.",
+        },
+        targetCategoryId: {
+          ...CATEGORY_ID,
+          description:
+            "The category that survives (`categoryId` from list_categories). Can't be one of the sources.",
+        },
+        ...DRY_RUN_PROPERTY,
+      },
+      required: ["sourceCategoryIds", "targetCategoryId"],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Merge duplicate email categories",
+      ...DESTRUCTIVE_ANNOTATIONS,
+    },
     allowedScopes: SETTINGS_WRITE_SCOPES,
   },
 ];
@@ -363,7 +409,7 @@ const RULE_TOOL_SPECS: readonly McpToolSpec[] = [
   {
     name: MCP_TOOL_NAMES.DELETE_RULES,
     title: "Delete rules",
-    description: `DESTRUCTIVE: permanently delete up to ${MCP_SETTINGS.MAX_RULE_IDS_PER_CALL} rules. It can't be undone; prefer set_rules_enabled(false) unless the user asked to delete. Run with dryRun first and get the user's OK. The result echoes each deleted rule in full. ${
+    description: `DESTRUCTIVE: permanently delete up to ${MCP_SETTINGS.MAX_RULE_IDS_PER_CALL} rules. It can't be undone; prefer set_rules_enabled(false) unless the user asked to delete. Deleting an auto-generated rule also stops BearlyMail generating it, or a narrower copy, again. Run with dryRun first and get the user's OK. The result echoes each deleted rule in full. ${
       CHANGE_NOTE
     }`,
     inputSchema: {

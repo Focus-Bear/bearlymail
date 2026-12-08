@@ -7,6 +7,7 @@
  */
 import React from 'react';
 import { act, render, screen } from '@testing-library/react';
+import { simulatePageTranslation } from 'test/simulatePageTranslation';
 
 import { PRIORITY_CALCULATED_FLASH_MS } from 'constants/numbers';
 
@@ -78,5 +79,20 @@ describe('PriorityBadge', () => {
 
     rerender(<PriorityBadge {...defaultProps} isProcessingPriority={false} />);
     expect(screen.getByLabelText('email.priorityCalculated')).toBeInTheDocument();
+  });
+
+  it('survives browser page translation across the spinner, ✅ and label transitions', () => {
+    const { container, rerender } = render(<PriorityBadge {...defaultProps} isProcessingPriority={false} />);
+    simulatePageTranslation(container);
+
+    expect(() => rerender(<PriorityBadge {...defaultProps} isProcessingPriority />)).not.toThrow();
+    simulatePageTranslation(container);
+    expect(() => rerender(<PriorityBadge {...defaultProps} isProcessingPriority={false} />)).not.toThrow();
+    simulatePageTranslation(container);
+    expect(() =>
+      act(() => {
+        vi.advanceTimersByTime(PRIORITY_CALCULATED_FLASH_MS + 1);
+      })
+    ).not.toThrow();
   });
 });

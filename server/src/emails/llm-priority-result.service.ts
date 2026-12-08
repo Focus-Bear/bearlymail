@@ -40,7 +40,11 @@ import type {
   PriorityDimensions,
   PriorityExplanationPayload,
 } from "./priority-explanation.types";
-import { calculateScoreContributions } from "./score-contributions.helper";
+import {
+  calculateScoreContributions,
+  criticalUrgencyFloorItem,
+  raiseUrgencyForOutageReport,
+} from "./score-contributions.helper";
 
 type PriorityLlmResult = {
   urgencyScore: number;
@@ -141,10 +145,11 @@ export class LLMPriorityResultService {
     const user = await this.usersService.findOne(userId);
     const githubUsername = user?.githubUsername ?? null;
 
+    const scored = raiseUrgencyForOutageReport(email, llmResult);
     const { breakdown, dimensions, finalScore } =
       this.calculatePriorityBreakdown(
         email,
-        llmResult,
+        scored,
         contexts,
         thread,
         githubUsername,
@@ -168,7 +173,7 @@ export class LLMPriorityResultService {
       await this.persistPriorityToThread({
         email,
         thread,
-        llmResult,
+        llmResult: scored,
         contexts,
         userId,
         workerId,
@@ -449,6 +454,9 @@ export class LLMPriorityResultService {
         description: failingCiOnOwnPr,
       });
     }
+
+    const floorItem = criticalUrgencyFloorItem(urgencyScore, breakdown);
+    if (floorItem) breakdown.push(floorItem);
 
     const finalScore = breakdown.reduce(
       (sum, item) => sum + (item.value || 0),

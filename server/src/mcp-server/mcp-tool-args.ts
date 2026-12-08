@@ -125,6 +125,30 @@ export function requiredId(args: ToolArgs, key: string): string {
   return value;
 }
 
+/** An id that may be omitted; null counts as "clear it" and returns null. */
+export function optionalNullableId(
+  args: ToolArgs,
+  key: string,
+): string | null | undefined {
+  const value = args[key];
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+  return requiredId(args, key);
+}
+
+/** Like {@link requiredIdList}, but a repeated id is an error, not silently dropped. */
+export function requiredDistinctIdList(
+  args: ToolArgs,
+  key: string,
+  max: number,
+): string[] {
+  const ids = requiredIdList(args, key, max);
+  if (ids.length !== (args[key] as unknown[]).length) {
+    throw new McpToolInputError(`\`${key}\` lists the same id more than once`);
+  }
+  return ids;
+}
+
 /** One or more distinct BearlyMail ids, at most `max`. */
 export function requiredIdList(
   args: ToolArgs,

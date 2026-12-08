@@ -242,15 +242,13 @@ export class ScheduledEmailsService {
     // HTML-aware: appends the signature with <br><br> for HTML bodies, \n\n for
     // plain — reused from the immediate-send helpers so scheduled and immediate
     // sends format identically.
-    const bodyWithSignature = appendSignature(
-      scheduledEmail.body,
-      user?.emailSignature,
-    );
+    const body = scheduledEmail.body ?? "";
+    const bodyWithSignature = appendSignature(body, user?.emailSignature);
     // Replies are composed as HTML (`<p>…</p>`). Without an htmlBody the provider
     // sends text/plain only, so the recipient sees raw tags (the reported bug:
     // scheduled replies arrived unrendered). Send the HTML as htmlBody when the
     // body is HTML — mirroring the immediate reply path. Plain bodies stay plain.
-    const htmlBodyWithSignature = looksLikeHtml(scheduledEmail.body)
+    const htmlBodyWithSignature = looksLikeHtml(body)
       ? bodyWithSignature
       : undefined;
 
@@ -522,7 +520,7 @@ export class ScheduledEmailsService {
     const original = await this.findOriginalEmail(userId, emailId);
     if (!original) {
       return {
-        body: appendSignature(scheduledEmail.body, signature),
+        body: appendSignature(scheduledEmail.body ?? "", signature),
         htmlBody: undefined,
       };
     }

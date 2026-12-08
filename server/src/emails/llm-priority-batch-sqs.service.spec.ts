@@ -22,6 +22,7 @@ import { PriorityCacheService } from "../priority/priority-cache.service";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { JobPerformanceTracker } from "../queue/job-performance-tracker";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { EmailsService } from "./emails.service";
 import { LLMDeterministicPriorityService } from "./llm-deterministic-priority.service";
 import { LLMPriorityBatchService } from "./llm-priority-batch.service";
@@ -61,6 +62,7 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
   let mockEmailRepository: jest.Mocked<Repository<Email>>;
   let mockThreadRepository: jest.Mocked<Repository<EmailThread>>;
   let mockTracker: jest.Mocked<JobPerformanceTracker>;
+  let mockCheckAiCapacity: jest.Mock;
   let mockStaleRuleRelease: jest.Mock;
   let mockSummaryProcessor: {
     tryIncrementalAnalysis: jest.Mock;
@@ -153,6 +155,10 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
       applyPriorityResult: jest.fn().mockResolvedValue(undefined),
     } as unknown as jest.Mocked<LLMPriorityResultService>;
 
+    mockCheckAiCapacity = jest
+      .fn()
+      .mockResolvedValue({ allowed: true, percentUsed: 0 });
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         LLMPriorityBatchService,
@@ -169,6 +175,10 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
         { provide: LLMSummaryProcessorService, useValue: mockSummaryProcessor },
         { provide: ProtoCategoriesService, useValue: mockProtoCategories },
         { provide: DebugService, useValue: mockDebug },
+        {
+          provide: SubscriptionsService,
+          useValue: { checkAiCapacity: mockCheckAiCapacity },
+        },
         {
           provide: StaleRuleCategoryService,
           useValue: { release: mockStaleRuleRelease },
@@ -214,6 +224,31 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
   afterEach(() => {
     delete process.env.USE_LAMBDA_PRIORITISATION;
     jest.restoreAllMocks();
+  });
+
+  describe("runBatchRefinement over the AI volume limit", () => {
+    it("runs no AI and releases the threads' Calculating lock", async () => {
+      process.env.USE_LAMBDA_PRIORITISATION = "true";
+      mockCheckAiCapacity.mockResolvedValue({
+        allowed: false,
+        percentUsed: 104,
+      });
+
+      const locked = await service.runBatchRefinement(
+        USER_ID,
+        ["email-1", "email-2"],
+        "worker-1",
+        mockTracker,
+      );
+
+      expect(locked).toEqual([]);
+      expect(mockSqsDispatch.dispatchBatch).not.toHaveBeenCalled();
+      expect(mockPriorityAnalysis.analyzePriorityBatch).not.toHaveBeenCalled();
+      expect(mockThreadRepository.update).toHaveBeenCalledWith(
+        expect.anything(),
+        { isProcessingPriority: false },
+      );
+    });
   });
 
   describe("runBatchRefinement with USE_LAMBDA_PRIORITISATION=true", () => {
@@ -368,6 +403,66 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
       expect(summaryOf("email-3")).toBe(
         `fresh summary of ${EMAIL_THREAD_ID_1}`,
       );
+    });
+  });
+
+  describe("runBatchRefinement — GitHub facts for the categoriser", () => {
+    it("sends GitHub mail's cached facts line with its payload, and none for other mail", async () => {
+      const prUrl = "https://github.com/Focus-Bear/backend/pull/482";
+      const githubEmail = {
+        ...EMAIL_1,
+        from: '"devin-ai-integration[bot]" <notifications@github.com>',
+        subject: "[Focus-Bear/backend] Add retry to sync (PR #482)",
+        body: `View it on GitHub: ${prUrl}`,
+        receivedAt: new Date("2026-09-01T10:00:00.000Z"),
+      };
+      mockEmailsService.getEmailById.mockImplementation(
+        async (_userId: string, emailId: string) =>
+          (emailId === "email-1" ? githubEmail : EMAIL_2) as Email,
+      );
+      mockThreadRepository.find.mockResolvedValue([
+        {
+          id: EMAIL_THREAD_ID_1,
+          githubMetadata: {
+            links: [
+              {
+                type: "pr",
+                owner: "Focus-Bear",
+                repo: "backend",
+                number: 482,
+                url: prUrl,
+                status: {
+                  state: "open",
+                  author: { login: "devin-ai-integration[bot]", type: "Bot" },
+                },
+                fetchedAt: "2026-09-01T11:00:00.000Z",
+              },
+            ],
+          },
+        },
+        { id: EMAIL_THREAD_ID_2 },
+      ] as unknown as EmailThread[]);
+      jest
+        .spyOn(service, "shouldSkipPriorityRecalculation")
+        .mockResolvedValue(false);
+
+      await service.runBatchRefinement(
+        USER_ID,
+        ["email-1", "email-2"],
+        "worker-1",
+        mockTracker,
+      );
+
+      const [payloads] =
+        mockPriorityAnalysis.analyzePriorityBatch.mock.calls[0];
+      const factsOf = (emailId: string) =>
+        payloads.find((payload) => payload.emailKey === emailId)?.githubFacts;
+      expect(factsOf("email-1")).toContain("Item: PR #482 Focus-Bear/backend");
+      expect(factsOf("email-1")).toContain("state: open");
+      expect(factsOf("email-1")).toContain(
+        "PR author: bot (devin-ai-integration[bot])",
+      );
+      expect(factsOf("email-2")).toBeUndefined();
     });
   });
 

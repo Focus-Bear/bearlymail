@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { buildSendReplyFormData, type SendReplyPayload,sendReplyRequest } from './useEmailDetailSendHelpers';
+import { buildSendReplyFormData, type SendReplyPayload, sendReplyRequest, shouldCheckTone } from './useEmailDetailSendHelpers';
 
 vi.mock('axios', () => ({
   default: { post: vi.fn() },
@@ -74,5 +74,39 @@ describe('buildSendReplyFormData', () => {
 
   it('omits it when the composer made no choice, so the account setting applies', () => {
     expect(buildSendReplyFormData(basePayload).get('trackOpens')).toBeNull();
+  });
+});
+
+describe('shouldCheckTone', () => {
+  const fresh = { isDraftOverride: false, isDisputeAccepted: false };
+
+  it('checks a freshly written note', () => {
+    expect(shouldCheckTone({ ...fresh, draft: '<p>FYI</p>' })).toBe(true);
+  });
+
+  it('skips a forward with no note', () => {
+    expect(shouldCheckTone({ ...fresh, draft: '' })).toBe(false);
+  });
+
+  it('skips text the user already chose to send as-is', () => {
+    expect(shouldCheckTone({ ...fresh, draft: 'Hi', isDraftOverride: true })).toBe(false);
+    expect(shouldCheckTone({ ...fresh, draft: 'Hi', isDisputeAccepted: true })).toBe(false);
+  });
+});
+
+describe('sending a forward with no note', () => {
+  it('sends an empty reply field in the multipart form', () => {
+    const formData = buildSendReplyFormData({
+      emailId: 'email-1',
+      draft: '',
+      recipients: 'someone@example.com',
+      cc: null,
+      bcc: null,
+      replyMode: 'forward',
+      files: [new File(['x'], 'note.txt')],
+    });
+
+    expect(formData.get('reply')).toBe('');
+    expect(formData.get('isForward')).toBe('true');
   });
 });

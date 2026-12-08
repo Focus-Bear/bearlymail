@@ -2,12 +2,19 @@ import { PHISHING_RED_FLAGS } from "../constants/phishing.constants";
 import { parseAuthenticationResults } from "../utils/authentication-results.util";
 import {
   BRAND_PARTNER_MARKETING,
+  CALENDAR_REPLY_VIA_CISCO_GATEWAY,
+  COMPLIANCE_NEWSLETTER,
   ESP_NEWSLETTER,
+  GENUINE_MAILGUN_BUSINESS_VERIFICATION,
+  GENUINE_POSTMARK_USE_CASE_REQUEST,
   GENUINE_SENDGRID_SUSPENSION,
   GENUINE_SENDGRID_TWO_FACTOR_NOTICE,
   GITHUB_VERIFY_EMAIL,
+  MAILGUN_COMPLIANCE_LURE,
   SENDGRID_IMPERSONATION,
+  SENDGRID_INDUSTRY_CONFIRMATION_LURE,
   SENDGRID_SUPPORT_CHAT_LURE,
+  wrapWithCiscoSecureEmail,
 } from "./__fixtures__/phishing-emails.fixture";
 import {
   assessPhishingRedFlags,
@@ -70,6 +77,7 @@ describe("phishing pre-checks — SendGrid impersonation regression", () => {
       "act to restore access",
       "blocked until you act",
       "verify account/consent/details",
+      "a compliance or verification hold",
     ]);
   });
 });
@@ -83,6 +91,14 @@ describe("phishing pre-checks — legitimate controls stay unflagged", () => {
       "the real SendGrid's two-factor change notice",
       GENUINE_SENDGRID_TWO_FACTOR_NOTICE,
     ],
+    [
+      "the real Mailgun holding an account for business verification",
+      GENUINE_MAILGUN_BUSINESS_VERIFICATION,
+    ],
+    [
+      "the real Postmark asking for the use case",
+      GENUINE_POSTMARK_USE_CASE_REQUEST,
+    ],
   ])("%s has no red flags and no verdict", (_label, email) => {
     const { phishingSignals } = buildPhishingContext([email]);
     expect(phishingSignals.redFlags).toEqual([]);
@@ -94,6 +110,93 @@ describe("phishing pre-checks — legitimate controls stay unflagged", () => {
     expect(phishingSignals.redFlags).toEqual([
       PHISHING_RED_FLAGS.BRAND_IMPERSONATION,
     ]);
+    expect(phishingSignals.deterministicVerdict).toBeNull();
+  });
+});
+
+describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-24-28, 24 Nov)", () => {
+  it("decides high confidence on the 'confirm your industry to resume sending' lure", () => {
+    const { phishingSignals } = buildPhishingContext([
+      SENDGRID_INDUSTRY_CONFIRMATION_LURE,
+    ]);
+    expect(phishingSignals.deterministicVerdict).toEqual({
+      confidence: "high",
+      reason: expect.stringContaining(
+        "The sender name claims to be Twilio SendGrid but the email comes from botmd.io",
+      ),
+    });
+    expect(phishingSignals.accountThreats).toEqual(
+      expect.arrayContaining([
+        "account or sending paused/suspended",
+        "act to restore access",
+        "business details required to keep sending",
+      ]),
+    );
+  });
+
+  it("counts an unquoted href as a link", () => {
+    const { phishingSignals } = buildPhishingContext([
+      {
+        ...SENDGRID_INDUSTRY_CONFIRMATION_LURE,
+        htmlBody:
+          "<p>Your sending is paused.</p><a href=https://evil.example/login>Log in</a>",
+      },
+    ]);
+    expect(phishingSignals.offBrandLinkDomains).toContain("evil.example");
+  });
+
+  it("does not count the DOCTYPE or xmlns URL as a link", () => {
+    const { phishingSignals } = buildPhishingContext([
+      SENDGRID_INDUSTRY_CONFIRMATION_LURE,
+    ]);
+    expect(phishingSignals.offBrandLinkDomains).toEqual([]);
+    expect(phishingSignals.redFlags).toEqual([
+      PHISHING_RED_FLAGS.BRAND_IMPERSONATION,
+    ]);
+  });
+
+  it("decides on a compliance hold and a details request with no 'paused' wording", () => {
+    const { phishingSignals } = buildPhishingContext([MAILGUN_COMPLIANCE_LURE]);
+    expect(phishingSignals.accountThreats).toEqual([
+      "a compliance or verification hold",
+      "business details required to keep sending",
+    ]);
+    expect(phishingSignals.deterministicVerdict?.confidence).toBe("high");
+    expect(phishingSignals.deterministicVerdict?.reason).toContain(
+      "claims to be Mailgun",
+    );
+  });
+
+  it.each([
+    [
+      "GDPR compliance error: verify consent",
+      "a compliance or verification hold",
+    ],
+    ["Your account is pending review", "a compliance or verification hold"],
+    [
+      "Please select your industry to continue sending",
+      "act to restore access",
+    ],
+    ["Your campaigns have been halted", "account or sending paused/suspended"],
+    [
+      "Your sending limits were reduced today",
+      "sending limits reduced or revoked",
+    ],
+  ])("finds the hold in %p", (text, label) => {
+    expect(findAccountThreats(text)).toContain(label);
+  });
+
+  it.each([
+    "Join our webinar on GDPR compliance for Microsoft 365.",
+    "Book your quarterly account review with your manager.",
+    "We updated our privacy policy.",
+  ])("does not read ordinary mail as a hold: %p", (text) => {
+    expect(findAccountThreats(text)).toEqual([]);
+  });
+
+  it("leaves a brand partner's compliance newsletter to the model", () => {
+    const { phishingSignals } = buildPhishingContext([COMPLIANCE_NEWSLETTER]);
+    expect(phishingSignals.accountThreats).toEqual([]);
     expect(phishingSignals.deterministicVerdict).toBeNull();
   });
 });
@@ -233,6 +336,155 @@ describe("phishing pre-checks — SendGrid support-chat pretext regression (2026
       senderAuthResults: { spf: "pass", dkim: "none", dmarc: "fail" },
     });
     expect(assessment.verdict?.confidence).toBe("high");
+  });
+});
+
+describe("phishing pre-checks — calendar reply through a Cisco gateway (2026-12-07_11-40-29)", () => {
+  const { phishingSignals } = buildPhishingContext([
+    CALENDAR_REPLY_VIA_CISCO_GATEWAY,
+  ]);
+
+  it("finds no disguised link: every wrapped link opens what its text shows", () => {
+    expect(phishingSignals.linkTextMismatches).toEqual([]);
+    expect(phishingSignals.redFlags).toEqual([]);
+    expect(phishingSignals.deterministicVerdict).toBeNull();
+  });
+
+  it("tells the model the destinations and the gateway, not the gateway's host", () => {
+    expect(phishingSignals.linkedDomains).toEqual(
+      expect.arrayContaining([
+        "meet.google.com",
+        "app.bearlymail.com",
+        "calendar.google.com",
+      ]),
+    );
+    expect(phishingSignals.linkedDomains).not.toContain("secure-web.cisco.com");
+    expect(phishingSignals.linkWrappers).toEqual([
+      "Cisco Secure Email",
+      "Google redirect",
+    ]);
+    expect(phishingSignals.senderAuthSummary).toBe(
+      "spf=pass, dkim=pass, dmarc=pass",
+    );
+  });
+});
+
+describe("phishing pre-checks — a real disguised link is still caught", () => {
+  const DISGUISED_LINK = `<a href="https://evil.example/login">https://bank.com</a>`;
+
+  it("flags visible text https://bank.com opening evil.example", () => {
+    expect(findLinkTextMismatches(DISGUISED_LINK)).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+  });
+
+  it("flags the same disguise when a gateway wraps it", () => {
+    const wrapped = `<a href="${wrapWithCiscoSecureEmail("https://evil.example/login")}">https://bank.com</a>`;
+    const safeLinked = `<a href="https://aus01.safelinks.protection.outlook.com/?url=${encodeURIComponent("https://evil.example/login")}&amp;data=x">https://bank.com</a>`;
+
+    expect(findLinkTextMismatches(wrapped)).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+    expect(findLinkTextMismatches(safeLinked)).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+  });
+
+  it("still decides high confidence when a wrapped disguise meets an account threat", () => {
+    const assessment = assessPhishingRedFlags({
+      senderDomain: "notices.example.org",
+      fromName: "Security Team",
+      subject: "Your account has been suspended",
+      body: "Your account is suspended. Verify your identity to restore access.",
+      htmlBody: `<a href="${wrapWithCiscoSecureEmail("https://evil.example/login")}">https://bank.com</a>`,
+    });
+
+    expect(assessment.redFlags).toContain(
+      PHISHING_RED_FLAGS.LINK_TEXT_MISMATCH,
+    );
+    expect(assessment.verdict?.confidence).toBe("high");
+  });
+
+  it("does not count generic link text, whatever the link opens", () => {
+    const genericLinks = [
+      "Yes",
+      "Join meeting",
+      "More options",
+      "Reply for advisor@uni.example.edu.au",
+    ]
+      .map((text) => `<a href="https://tracker.example.net/c/1">${text}</a>`)
+      .join("");
+
+    expect(findLinkTextMismatches(genericLinks)).toEqual([]);
+  });
+
+  it("skips a gateway link whose destination cannot be read", () => {
+    expect(
+      findLinkTextMismatches(
+        `<a href="https://secure-web.cisco.com/1TokenOnly">https://bank.com</a>`,
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe("phishing pre-checks — links through a per-sender click tracker (2026-12-07_11-40-29 update)", () => {
+  const MAILTRACK_LINK = `<a href="https://l.gotourl.es/l/0123456789abcdef?u=1234567">example-coach.ai</a>`;
+  const CUSTOM_TRACKER_LINK = `<a href="https://track.outreach-tool.example/c/abc">www.example-coach.ai</a>`;
+  const DMARC_PASS = parseAuthenticationResults(
+    "mx.google.com; spf=pass smtp.mailfrom=example-coach.ai; dkim=pass header.d=example-coach.ai; dmarc=pass header.from=example-coach.ai",
+  );
+
+  it("ignores a Mailtrack/Mailsuite tracked link, whoever sends it", () => {
+    expect(findLinkTextMismatches(MAILTRACK_LINK)).toEqual([]);
+  });
+
+  it("ignores text showing the sender's own DMARC-verified domain on an unknown tracker", () => {
+    const assessment = assessPhishingRedFlags({
+      senderDomain: "mail.example-coach.ai",
+      fromName: "Alex from Example Coach",
+      subject: "Quick idea",
+      body: "See what we do at example-coach.ai.",
+      htmlBody: CUSTOM_TRACKER_LINK,
+      senderAuthResults: DMARC_PASS,
+    });
+
+    expect(assessment.linkTextMismatches).toEqual([]);
+    expect(assessment.redFlags).toEqual([]);
+  });
+
+  it("still flags the sender's own domain on an unknown tracker without a DMARC pass", () => {
+    const baseInput = {
+      senderDomain: "example-coach.ai",
+      body: "See what we do.",
+      htmlBody: CUSTOM_TRACKER_LINK,
+    };
+    const disguise = {
+      shownDomain: "example-coach.ai",
+      linkedDomain: "outreach-tool.example",
+    };
+
+    expect(assessPhishingRedFlags(baseInput).linkTextMismatches).toEqual([
+      disguise,
+    ]);
+    expect(
+      assessPhishingRedFlags({
+        ...baseInput,
+        senderAuthResults: { spf: "pass", dkim: "pass", dmarc: "fail" },
+      }).linkTextMismatches,
+    ).toEqual([disguise]);
+  });
+
+  it("still flags another domain's text from a DMARC-verified sender", () => {
+    const assessment = assessPhishingRedFlags({
+      senderDomain: "example-coach.ai",
+      body: "Sign in to your bank.",
+      htmlBody: `<a href="https://evil.example/login">https://bank.com</a>`,
+      senderAuthResults: DMARC_PASS,
+    });
+
+    expect(assessment.linkTextMismatches).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
   });
 });
 

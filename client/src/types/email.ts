@@ -154,7 +154,7 @@ export interface GitHubLink {
  * `categorizationSource` bucket (see server `category-source.helper.ts`); the
  * popover maps each kind to a translated "Categorised by" label.
  */
-export type CategorizationSource = 'user' | 'rule' | 'local' | 'proto' | 'ai';
+export type CategorizationSource = 'user' | 'rule' | 'local' | 'proto' | 'work_item' | 'ai';
 
 /**
  * Which AI engine made a decision: an LLM vendor or TypeSafe AI's Jev. Mirrors
@@ -189,6 +189,9 @@ export interface OpenTrackingSummary {
   lastAutomaticOpenAt: string | null;
   recentOpens?: RecentOpen[];
 }
+
+/** SPF/DKIM/DMARC outcomes, e.g. { spf: 'pass', dmarc: 'fail' }. */
+export type SenderAuthResults = Partial<Record<'spf' | 'dkim' | 'dmarc', string>>;
 
 export interface Email {
   id: string;
@@ -242,6 +245,11 @@ export interface Email {
   hasPrivateNote?: boolean;
   /** The auto-responder saved a reply draft here that the user hasn't sent, edited or discarded yet. */
   hasAutoResponseDraft?: boolean;
+  /**
+   * Opaque id of the PR/issue/task this thread's tool notifications are about;
+   * threads sharing it are updates on one work item.
+   */
+  workItemKey?: string | null;
   // Emergency delivery flag - true if email was delivered early due to high priority
   wasDeliveredEarly?: boolean;
   // Batching info for debug
@@ -264,6 +272,10 @@ export interface Email {
   // Phishing detection signal (populated after summarisation)
   phishingConfidence?: 'low' | 'medium' | 'high' | null;
   phishingReason?: string | null;
+  /** When a full analysis last gave a phishing verdict; null/absent means never checked. */
+  phishingCheckedAt?: string | null;
+  /** SPF/DKIM/DMARC results from the receiving server; null when the provider exposes none. */
+  senderAuthResults?: SenderAuthResults | null;
   /** How BearlyMail can unsubscribe the user (from List-Unsubscribe, or a body link); null/absent when it can't. */
   unsubscribeMethod?: UnsubscribeMethod | null;
   // Email category for grouping (e.g., Newsletters, Sales, Customer Support)
@@ -325,7 +337,22 @@ export interface PriorityExplanation {
   breakdown: Array<{ factor: string; value: number; description: string }>;
 }
 
-export type InboxMode = 'triage' | 'action' | 'follow-up' | 'blocked' | 'autoresponded' | 'scheduled';
+export type InboxMode = 'triage' | 'action' | 'follow-up' | 'blocked' | 'autoresponded' | 'scheduled' | 'sent';
+
+/** One message the user sent, as listed by the Sent view (GET /emails/sent). */
+export interface SentEmail {
+  id: string;
+  threadId: string;
+  to: string;
+  subject: string;
+  snippet: string;
+  sentAt: string;
+}
+
+export interface SentEmailsPage {
+  emails: SentEmail[];
+  hasMore: boolean;
+}
 
 /**
  * Get the priority score for an email.

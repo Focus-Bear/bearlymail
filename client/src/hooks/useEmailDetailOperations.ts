@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Email, GitHubLink, PriorityExplanation } from 'types/email';
+import { Email, GitHubLink, PriorityExplanation, SummaryDebugInfo } from 'types/email';
 import { ReplySendOptions } from 'types/replySend';
 import {
   extractCleanBody,
@@ -18,11 +18,13 @@ import { emailMentionsGitHub } from 'utils/githubUtils';
 import { replaceBlobUrlsWithCids } from 'utils/inlineImageUtils';
 import { PENDING_SEND_KIND, rememberPendingSend } from 'utils/pendingSends';
 import { captureEvent } from 'utils/posthog';
+import { canSendReplyDraft } from 'utils/replyDraftRequirement';
 import { resolveReplyInboxMode } from 'utils/suggestRepliesRequest';
 import { getCurrentTimeInTimezone } from 'utils/timezoneUtils';
 import { buildToneCheckContext } from 'utils/toneCheckContext';
 
 import { isToneCheckBlocking } from 'components/email-detail-inline/toneCheckResult.helpers';
+import { applySummaryPhishingSignal, SummaryPhishingSignal } from 'components/priority/tooltip/phishingVerdict.helpers';
 import { SuggestedAction } from 'components/quick-actions/QuickActionsMenu';
 import { API_URL } from 'config/api';
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
@@ -49,9 +51,16 @@ import { useEmailDetailActionItems } from './useEmailDetailActionItems';
 import { useEmailDetailArchiveOps } from './useEmailDetailArchiveOps';
 import { useEmailDetailDraftOps } from './useEmailDetailDraftOps';
 import { EmailDetailOperationsOptions, EmailDetailState } from './useEmailDetailOperations.types';
-import { routeAfterSend, SendReplyPayload, sendReplyRequest } from './useEmailDetailSendHelpers';
+import { routeAfterSend, SendReplyPayload, sendReplyRequest, shouldCheckTone } from './useEmailDetailSendHelpers';
 
 export type { EmailDetailOperationsOptions, EmailDetailState };
+
+/** What POST /summarize/:id returns. */
+interface SummaryResponse {
+  summary: string;
+  summaryDebug?: SummaryDebugInfo | null;
+  phishingSignal?: SummaryPhishingSignal | null;
+}
 
 export function useEmailDetailOperations(
   id: string | undefined,
@@ -216,6 +225,15 @@ export function useEmailDetailOperations(
     }
   }, [setCustomRules]);
 
+  const applySummaryResponse = useCallback(
+    (data: SummaryResponse) => {
+      setSummary(data.summary);
+      setSummaryDebug(data.summaryDebug ?? null);
+      setEmail(previous => applySummaryPhishingSignal(previous, data.phishingSignal));
+    },
+    [setSummary, setSummaryDebug, setEmail]
+  );
+
   const handleUseCustomRule = useCallback(
     async (rule: { whenToUse: string; howToSummarize: string; ruleId?: string }) => {
       if (!id) {
@@ -255,8 +273,7 @@ export function useEmailDetailOperations(
         }
 
         if (response.data && response.data.summary) {
-          setSummary(response.data.summary);
-          setSummaryDebug(response.data.summaryDebug ?? null);
+          applySummaryResponse(response.data);
         } else {
           console.error('Invalid response from summarization API:', response.data);
           setSummary(null);
@@ -276,7 +293,7 @@ export function useEmailDetailOperations(
         }
       }
     },
-    [id, setIsGeneratingSummary, setSummaryType, setSummary, setSummaryDebug]
+    [id, setIsGeneratingSummary, setSummaryType, applySummaryResponse]
   );
 
   const handleSummarize = useCallback(
@@ -299,8 +316,7 @@ export function useEmailDetailOperations(
         if (controller.signal.aborted) {
           return;
         }
-        setSummary(response.data.summary);
-        setSummaryDebug(response.data.summaryDebug ?? null);
+        applySummaryResponse(response.data);
       } catch (error) {
         if (axios.isCancel(error)) {
           return;
@@ -314,7 +330,7 @@ export function useEmailDetailOperations(
         }
       }
     },
-    [id, setIsGeneratingSummary, setSummaryType, setSummary, setSummaryDebug]
+    [id, setIsGeneratingSummary, setSummaryType, applySummaryResponse]
   );
 
   const fetchEmail = useCallback(async () => {
@@ -413,6 +429,7 @@ export function useEmailDetailOperations(
     handleExtractActions,
     handleAddActionItem,
     handleToggleActionItem,
+    handleEditActionItem,
     handleDeleteActionItem,
     handleRegenerateActionItems,
   } = useEmailDetailActionItems({
@@ -705,15 +722,20 @@ export function useEmailDetailOperations(
         inlineImages,
         trackOpens,
       } = sendOptions;
-      const rawDraft = draftOverride || draft;
-      if (!id || !rawDraft) {
+      const rawDraft = draftOverride || draft || '';
+      if (!id || !canSendReplyDraft(rawDraft, replyMode)) {
         return;
       }
       // Swap blob: preview URLs back to cid: references before tone-check and send.
       const draftToSend = replaceBlobUrlsWithCids(rawDraft);
 
-      // Skip tone check if using revised text from tone check or dispute was already accepted
-      if (!draftOverride && !disputeResult?.accepted) {
+      if (
+        shouldCheckTone({
+          draft: draftToSend,
+          isDraftOverride: Boolean(draftOverride),
+          isDisputeAccepted: Boolean(disputeResult?.accepted),
+        })
+      ) {
         // Cancel any in-flight tone check before starting a new one
         if (toneCheckAbortRef.current) {
           toneCheckAbortRef.current.abort();
@@ -1074,6 +1096,7 @@ export function useEmailDetailOperations(
     handleExtractActions,
     handleAddActionItem,
     handleToggleActionItem,
+    handleEditActionItem,
     handleDeleteActionItem,
     handleRegenerateActionItems,
     handleSaveNote,

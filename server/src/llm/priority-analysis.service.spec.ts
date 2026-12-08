@@ -139,6 +139,15 @@ function createGatedAnalyzer(result: PriorityResult) {
   return { state, analyzePriority, releaseAll };
 }
 
+/** The GitHub facts line each analyzePriority call received, by email subject. */
+function githubFactsBySubject(
+  calls: Array<Parameters<AnalyzePriority>>,
+): Map<string, string | null | undefined> {
+  return new Map(
+    calls.map(([options]) => [options.email.subject, options.githubFacts]),
+  );
+}
+
 /** analyzePriority stub that throws for one subject and succeeds otherwise. */
 function failForSubject(
   failingSubject: string,
@@ -986,6 +995,24 @@ describe("PriorityAnalysisService", () => {
             index === failingKeyIndex,
           );
         }
+      });
+
+      it("hands each email's GitHub facts line to its category step", async () => {
+        const githubFacts = "Item: PR #482 Focus-Bear/backend · state: open";
+        const analyzePrioritySpy = jest
+          .spyOn(PriorityAnalyzer.prototype, "analyzePriority")
+          .mockResolvedValue(priorityResult);
+
+        await service.analyzePriorityBatch(
+          [{ ...newEmails[0], githubFacts }, newEmails[1]],
+          USER_WITH_CATEGORIES,
+        );
+
+        const factsBySubject = githubFactsBySubject(
+          analyzePrioritySpy.mock.calls,
+        );
+        expect(factsBySubject.get(newEmails[0].subject)).toBe(githubFacts);
+        expect(factsBySubject.get(newEmails[1].subject)).toBeUndefined();
       });
     });
   });

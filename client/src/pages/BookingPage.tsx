@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { theme } from 'theme/theme';
-import { getAxiosResponseErrorMessage } from 'utils/axios-error-message';
+import { getBookingFailureMessage, isBookingPageTurnedOff } from 'utils/axios-error-message';
 
 import { BookingErrorState } from 'components/booking/BookingErrorState';
 import { BookingForm } from 'components/booking/BookingForm';
@@ -41,6 +41,7 @@ const BookingPage: React.FC = () => {
   const { userId } = useParams<{ userId: string }>();
   const { t } = useTranslation();
   const { user } = useAuth();
+  const isHostView = Boolean(userId && user?.id && user.id === userId);
   const [slots, setSlots] = useState<TimeSlot[]>([]);
   const [timezone, setTimezone] = useState<string>('');
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
@@ -57,6 +58,7 @@ const BookingPage: React.FC = () => {
     typeof BOOKING_IDLE | typeof BOOKING_SUBMITTING | typeof BOOKING_SUCCESS | typeof BOOKING_ERROR
   >(BOOKING_IDLE);
   const [error, setError] = useState('');
+  const [isTurnedOff, setIsTurnedOff] = useState(false);
   const [meetLink, setMeetLink] = useState<string | undefined>(undefined);
 
   const fetchSlots = useCallback(
@@ -91,19 +93,19 @@ const BookingPage: React.FC = () => {
         setSlotOffset(currentOffset + currentLimit);
       } catch (error) {
         console.error('Error fetching slots:', error);
-        const isHostView = Boolean(userId && user?.id && user.id === userId);
-        const serverMessage = getAxiosResponseErrorMessage(error);
-        if (isHostView) {
-          setError(serverMessage ?? t('booking.error.ownerFallback'));
-        } else {
-          setError(t('booking.failedToLoad'));
+        if (isBookingPageTurnedOff(error)) {
+          setIsTurnedOff(true);
+          return;
         }
+        setError(
+          getBookingFailureMessage(error, isHostView, t('booking.failedToLoad'), t('booking.error.ownerFallback'))
+        );
       } finally {
         setLoading(false);
         setLoadingMore(false);
       }
     },
-    [userId, user?.id, t]
+    [userId, isHostView, t]
   );
 
   useEffect(() => {
@@ -151,13 +153,11 @@ const BookingPage: React.FC = () => {
     } catch (error) {
       console.error('Error booking slot:', error);
       setBookingStatus(BOOKING_ERROR);
-      const isHostView = Boolean(userId && user?.id && user.id === userId);
-      const serverMessage = getAxiosResponseErrorMessage(error);
-      if (isHostView && serverMessage) {
-        setError(serverMessage);
-      } else {
-        setError(t('booking.failedToBook'));
+      if (isBookingPageTurnedOff(error)) {
+        setIsTurnedOff(true);
+        return;
       }
+      setError(getBookingFailureMessage(error, isHostView, t('booking.failedToBook')));
     }
   };
 
@@ -165,9 +165,9 @@ const BookingPage: React.FC = () => {
     return <BookingLoadingState />;
   }
 
-  if (error && slots.length === 0) {
-    const isHostView = Boolean(userId && user?.id && user.id === userId);
-    return <BookingErrorState showHostDiagnostic={isHostView} hostDiagnosticText={isHostView ? error : undefined} />;
+  if (isTurnedOff || (error && slots.length === 0)) {
+    // The error text is only shown to the host (showHostDiagnostic).
+    return <BookingErrorState showHostDiagnostic={isHostView} hostDiagnosticText={error} isTurnedOff={isTurnedOff} />;
   }
 
   if (bookingStatus === BOOKING_STATUS_SUCCESS) {

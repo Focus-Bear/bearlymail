@@ -28,9 +28,15 @@ import {
 import {
   formatSenderAuthResults,
   hasSenderAuthFailure,
+  isSenderDomainVerified,
   SenderAuthResults,
 } from "../utils/authentication-results.util";
 import { stripTags } from "../utils/html-strip.util";
+import {
+  destinationHostOf,
+  unwrapLink,
+  URL_IN_TEXT_PATTERN,
+} from "./link-unwrap";
 import type { PhishingSignal } from "./phishing-detection.service";
 
 export interface LinkTextMismatch {
@@ -61,19 +67,27 @@ export interface PhishingRedFlagAssessment {
   verdict: PhishingSignal | null;
 }
 
-/** Pressure to act before an account, service or sending is restored. */
+/**
+ * Pressure to act before an account, service or sending is restored.
+ *
+ * Sending platforms (SendGrid, Mailchimp, Mailgun, Postmark, Brevo, SES…) are
+ * impersonated with administrative pretexts rather than security ones: a
+ * compliance or consent "error", or business details ("confirm your
+ * industry") that must be given before sending resumes. Those are matched as
+ * the hold itself, not by any one lure's wording.
+ */
 const ACCOUNT_THREAT_PATTERNS: ReadonlyArray<{
   pattern: RegExp;
   label: string;
 }> = [
   {
     pattern:
-      /\b(account|sending|service|access|mailbox|e-?mail)\b[^.!?\n]{0,40}\b(paused|suspended|locked|disabled|restricted|on hold|deactivated|blocked|frozen)\b/i,
+      /\b(account|sending|service|access|mailbox|e-?mail|campaigns?|deliver(y|ies))\b[^.!?\n]{0,40}\b(paused|suspended|locked|disabled|restricted|on hold|deactivated|blocked|frozen|halted)\b/i,
     label: "account or sending paused/suspended",
   },
   {
     pattern:
-      /\b(resume|restore|reactivate|unlock)\s+(your\s+)?(sending|service|access|account|mailbox)\b/i,
+      /\b(resume|restore|reactivate|unlock|re-?enable)\s+(your\s+)?(sending|service|access|account|mailbox|campaigns?|deliver(y|ies))\b|\b(continue|keep)\s+sending\b/i,
     label: "act to restore access",
   },
   {
@@ -85,6 +99,21 @@ const ACCOUNT_THREAT_PATTERNS: ReadonlyArray<{
     pattern:
       /\bverify\s+(your\s+)?(consent|account|identity|password|payment|billing|details|information)\b/i,
     label: "verify account/consent/details",
+  },
+  {
+    pattern:
+      /\b(compliance|consent|policy|verification)\s+(error|failure|violation|hold)\b|\baccount\s+(is\s+)?(under|pending)\s+review\b/i,
+    label: "a compliance or verification hold",
+  },
+  {
+    pattern:
+      /\b(confirm|verify|update|complete|select|provide)\s+(your\s+)?(account['’]?s?\s+)?(industry|use[- ]case|business\s+(type|category|details|information)|sender\s+(identity|details|information)|company\s+(details|information))\b/i,
+    label: "business details required to keep sending",
+  },
+  {
+    pattern:
+      /\b(sending|send|email)\s+(limits?|quota|privileges?|reputation)\b[^.!?\n]{0,40}\b(reduced|exceeded|reached|revoked|lowered|restricted|suspended)\b/i,
+    label: "sending limits reduced or revoked",
   },
 ];
 
@@ -140,7 +169,10 @@ function isRelayedSender(fromName: string | null | undefined): boolean {
   return Boolean(fromName && RELAYED_SENDER_PATTERN.test(fromName));
 }
 
-const URL_PATTERN = /https?:\/\/[^\s"'<>)]+/gi;
+// Quoted or unquoted: HTML allows `href=https://…`, and a phish can use it to
+// keep its off-brand link out of a quotes-only match.
+const HREF_PATTERN =
+  /\bhref\s*=\s*(?:(["'])([^"'<>]{1,2000})\1|([^\s"'<>`=]{1,2000}))/gi;
 
 // Bounded spans keep matching linear: an anchor's attributes and its text are
 // each capped, so mail made of thousands of unclosed `<a href>` tags cannot
@@ -200,16 +232,25 @@ export function detectImpersonatedBrand(
   return isBrandDomain ? null : claimed;
 }
 
-/** Hostnames of every http(s) URL in the text and HTML bodies. */
+/** Every href in the HTML; its other URLs (DOCTYPE, xmlns, images) are not links. */
+function hrefsOf(htmlBody: string | null | undefined): string[] {
+  if (!htmlBody) return [];
+  return [...htmlBody.matchAll(HREF_PATTERN)].map(
+    (match) => match[2] ?? match[3],
+  );
+}
+
+/** Destination hostnames of every http(s) link in the text and HTML bodies. */
 function linkHostsOf(
   body: string,
   htmlBody: string | null | undefined,
 ): string[] {
-  const urls = [body, htmlBody ?? ""].flatMap(
-    (text) => text.match(URL_PATTERN) ?? [],
-  );
+  const urls = [
+    ...(body.match(URL_IN_TEXT_PATTERN) ?? []),
+    ...hrefsOf(htmlBody),
+  ];
   const hosts = urls
-    .map(hostnameOf)
+    .map(destinationHostOf)
     .filter((host): host is string => Boolean(host));
   return [...new Set(hosts)];
 }
@@ -278,22 +319,43 @@ function shownDomainOf(text: string): string | null {
 }
 
 /**
+ * The sender's registered domain when DMARC proves the From address is
+ * theirs, else null. Link text showing that domain is the sender pointing at
+ * their own site, whatever click tracker its href goes through.
+ */
+export function verifiedSenderDomainOf(
+  senderDomain: string | null,
+  senderAuthResults: SenderAuthResults | null | undefined,
+): string | null {
+  if (!senderDomain || !isSenderDomainVerified(senderAuthResults)) return null;
+  return registeredDomainOf(senderDomain);
+}
+
+/**
  * Anchors whose visible text shows one domain but whose href opens another.
- * Links through ESP click trackers and mail-security proxies never show their
- * real destination, so those are skipped.
+ * Links wrapped by a mail-security gateway or redirector are compared by the
+ * destination they carry; ESP click trackers and wrappers whose destination is
+ * unreadable never show it, so those are skipped. So is text showing the
+ * sender's own verified domain: a disguise borrows a domain the reader trusts,
+ * and a sender cannot borrow its own — but per-sender trackers (Mailtrack,
+ * sales-outreach tools on custom tracking domains) are too many to list.
  */
 export function findLinkTextMismatches(
   htmlBody: string | null | undefined,
+  verifiedSenderDomain: string | null = null,
 ): LinkTextMismatch[] {
   if (!htmlBody) return [];
   const mismatches = new Map<string, LinkTextMismatch>();
   for (const match of htmlBody.matchAll(ANCHOR_PATTERN)) {
-    const linkedHost = hostnameOf(match[2]);
+    const link = unwrapLink(match[2]);
+    if (link.isOpaque) continue;
+    const linkedHost = hostnameOf(link.url);
     const shownHost = shownDomainOf(decodeAnchorText(match[3]));
     if (!linkedHost || !shownHost) continue;
     const linkedDomain = registeredDomainOf(linkedHost);
     const shownDomain = registeredDomainOf(shownHost);
     if (linkedDomain === shownDomain) continue;
+    if (shownDomain === verifiedSenderDomain) continue;
     if (LINK_REWRITE_DOMAINS.has(linkedDomain)) continue;
     mismatches.set(`${shownDomain}>${linkedDomain}`, {
       shownDomain,
@@ -399,7 +461,10 @@ export function assessPhishingRedFlags(
   input: PhishingRedFlagInput,
 ): PhishingRedFlagAssessment {
   const brand = detectImpersonatedBrand(input.fromName, input.senderDomain);
-  const linkTextMismatches = findLinkTextMismatches(input.htmlBody);
+  const linkTextMismatches = findLinkTextMismatches(
+    input.htmlBody,
+    verifiedSenderDomainOf(input.senderDomain, input.senderAuthResults),
+  );
   const fullText = [input.subject ?? "", input.body].join("\n");
   const accountThreats = findAccountThreats(fullText);
   const securityLures = findSecurityLures(fullText);

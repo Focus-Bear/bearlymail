@@ -79,7 +79,10 @@
       "selectTier": "Seleccionar nivel",
       "revokePlan": "Revocar plan",
       "resetUsage": "Restablecer uso",
-      "managedByRevenueCat": "La facturación se gestiona con RevenueCat: los cambios manuales de plan están deshabilitados"
+      "managedByRevenueCat": "La facturación se gestiona con RevenueCat: los cambios manuales de plan están deshabilitados",
+      "stripeBilled": "Facturado vía Stripe",
+      "stripeCustomerNoSubscription": "Cliente de Stripe, sin suscripción activa",
+      "managedByStripe": "Una suscripción de Stripe factura a esta organización: cámbiala o cancélala en Stripe"
     },
     "reencryption": {
       "title": "Recifrado de datos KMS",
@@ -627,7 +630,8 @@
       "alreadyCancelled": "Esta reserva ha sido cancelada y no se puede reprogramar.",
       "loadMore": "Cargar más horarios",
       "loadingMore": "Cargando más...",
-      "failedToLoadMore": "No se pudieron cargar más horarios. Por favor, intente de nuevo."
+      "failedToLoadMore": "No se pudieron cargar más horarios. Por favor, intente de nuevo.",
+      "turnedOff": "Esta reunión no se puede mover aquí porque el organizador desactivó su página de reservas. Aún puedes cancelarla con el enlace de tu invitación, o ponerte en contacto con él para buscar otra hora."
     },
     "cancel": {
       "title": "Cancelar reserva",
@@ -665,6 +669,11 @@
       "hostHeadline": "No se pudo cargar tu disponibilidad",
       "hostHint": "Has iniciado sesión como anfitrión. Solo tú ves este mensaje; los invitados siguen viendo un error genérico.",
       "ownerFallback": "No se pudieron cargar los horarios. Revisa Programación en Ajustes y tu conexión con Google Calendar."
+    },
+    "turnedOff": {
+      "headline": "Esta página de reservas está desactivada",
+      "guestDetail": "La persona que te envió este enlace no acepta reservas aquí por ahora. Ponte en contacto con ella para buscar un horario.",
+      "hostDetail": "Desactivaste tu página de reservas, así que nadie puede reservar tiempo contigo aquí. Vuelve a activarla en Ajustes → Programación."
     }
   },
   "calendar": {
@@ -1332,6 +1341,9 @@
     "createCustomRule": "Crear regla de resumen personalizada",
     "delete": "Borrar",
     "deleteActionItem": "Eliminar elemento de acción",
+    "editActionItem": "Editar tarea: {{description}}",
+    "editActionItemInput": "Título de la tarea",
+    "clickToEditActionItem": "Haz clic para editar",
     "saveToFocusBear": "Guardar en Focus Bear",
     "focusBearTaskNotes": "De {{sender}}: \"{{subject}}\"",
     "draftReply": "Borrador de respuesta",
@@ -1551,7 +1563,11 @@
     "focusBearDurationTooLong": "Una tarea puede durar hasta 24 horas.",
     "focusBearDurationMinutes": "{{minutes}} min",
     "focusBearDurationHours": "{{hours}} h",
-    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min"
+    "focusBearDurationHoursMinutes": "{{hours}} h {{minutes}} min",
+    "remoteImages": {
+      "blocked": "Las imágenes están ocultas para que los remitentes no sepan cuándo abres este correo.",
+      "show": "Mostrar imágenes"
+    }
   },
   "contacts": {
     "title": "Contactos",
@@ -1718,6 +1734,18 @@
     "typeNew": "Nuevo Correo",
     "sidebarLabel": "Programados"
   },
+  "sentEmails": {
+    "title": "Enviados",
+    "backToInbox": "Volver a la bandeja de entrada",
+    "to": "Para: {{recipients}}",
+    "noSubject": "(sin asunto)",
+    "loading": "Cargando correos enviados…",
+    "loadFailed": "No se pudieron cargar tus correos enviados.",
+    "empty": "Aún no hay correos enviados",
+    "emptyHint": "Los correos que envíes aparecerán aquí cuando tu buzón se haya sincronizado.",
+    "loadMore": "Cargar más",
+    "loadingMore": "Cargando…"
+  },
   "footer": {
     "focusBear": "Oso de enfoque",
     "focusBearLogo": "Logotipo del oso de enfoque",
@@ -1819,8 +1847,8 @@
     },
     "search": {
       "label": "Buscar artículos de ayuda",
-      "placeholder": "Busca en la ayuda, p. ej. «posponer», «conectar Outlook», «no me llegan correos»",
-      "noResults": "Ningún artículo coincide con «{{query}}». Prueba con otras palabras o usa Enviar comentarios arriba para preguntarnos directamente.",
+      "placeholder": "Busca en la ayuda, p. ej. «conectar Outlook»",
+      "noResults": "Ningún artículo coincide con «{{query}}». Prueba con otras palabras, o borra la búsqueda y usa Enviar comentarios para preguntarnos directamente.",
       "resultsLabel": "Resultados de la búsqueda"
     },
     "articles": {
@@ -1994,7 +2022,7 @@
           },
           "section1": {
             "title": "Cambiar las horas de entrega",
-            "content": "Ve a Ajustes → Entrega de correo electrónico → Agrupación de correos electrónicos y elige Calma (dos veces al día de lunes a viernes), Equilibrado (cuatro veces al día de lunes a viernes) o Siempre activo (en cuanto llega). Para ponerlo a tu gusto, haz clic en Cambiar, elige los Días de entrega, añade o quita Plazos de entrega y selecciona tu zona horaria. Los cambios se guardan solos."
+            "content": "Ve a Ajustes → Entrega de correo electrónico → Agrupación de correos electrónicos y haz clic en Cambiar. Elige con qué frecuencia llega el correo (Dos veces al día, Tres veces o Cuatro veces), ajusta la hora de cada lote y elige los Días de entrega y tu zona horaria. Los cambios se guardan solos. No se recomienda desactivar la agrupación porque fragmenta tu concentración, así que el botón Mantén pulsado para desactivar la agrupación solo funciona si lo mantienes pulsado durante 5 segundos."
           },
           "section2": {
             "title": "Los urgentes llegan igualmente",
@@ -2072,8 +2100,8 @@
           "section0": {
             "title": "Entrega de correo electrónico",
             "item0": "Cuentas de Correo: conecta Gmail, Outlook / Office 365, Zoho o cualquier cuenta IMAP. Vuelve a conectar una cuenta aquí si deja de sincronizarse.",
-            "item1": "Agrupación de correos electrónicos: con qué frecuencia llega el correo (Calma, Equilibrado o Siempre activo), o tus propios días y horas.",
-            "item2": "Suscripciones: date de baja de varias listas de correo a la vez.",
+            "item1": "Agrupación de correos electrónicos: con qué frecuencia llega el correo (Dos veces al día, Tres veces o Cuatro veces), la hora de cada lote y tus días de entrega.",
+            "item2": "Suscripciones a boletines: date de baja de varias listas de correo a la vez.",
             "item3": "Remitentes bloqueados: desbloquea personas y bloquea palabras clave en el asunto.",
             "item4": "Firma de Correo Electrónico y Seguimiento de aperturas."
           },
@@ -2203,7 +2231,7 @@
           },
           "section4": {
             "title": "Contactar con soporte",
-            "content": "Usa Enviar comentarios en la parte superior de cualquier página de Ayuda para informar de un error o sugerir una mejora. Puedes adjuntar una captura de pantalla, y leemos todos los mensajes. También puedes escribir a support@focusbear.io."
+            "content": "Usa Enviar comentarios para informar de un error o sugerir una mejora. Está debajo del buscador en la página de Ayuda y en la parte superior de cada artículo de ayuda. Puedes adjuntar una captura de pantalla, y leemos todos los mensajes. También puedes escribir a support@focusbear.io."
           }
         }
       },
@@ -2705,12 +2733,12 @@
             "title": "Darse de baja",
             "content": "Solo verás Darse de baja cuando el correo ofrezca una forma de darse de baja. No pasa nada hasta que confirmas.",
             "item0": "En la lista de correos, abre el menú ⋮ del correo y elige Darse de baja. Con un correo abierto, haz clic en Darse de baja en la barra de herramientas.",
-            "item1": "Lee la confirmación y haz clic en Darse de baja."
+            "item1": "Lee la confirmación y haz clic en Darse de baja (o en Enviar correo, si la lista solo acepta bajas por correo)."
           },
           "section1": {
             "title": "Tres formas en que puede funcionar",
-            "item0": "Con un clic: BearlyMail pide al remitente que te quite de su lista. No tienes que hacer nada más.",
-            "item1": "Por correo: BearlyMail envía un breve correo de baja desde tu cuenta a la lista del remitente.",
+            "item0": "Con un clic: BearlyMail usa el enlace de baja que incluyen los correos del remitente. No se envía ningún correo desde tu cuenta y no tienes que hacer nada más.",
+            "item1": "Por correo: algunas listas solo aceptan bajas por correo. BearlyMail te muestra el correo exacto (a quién va, el asunto y el mensaje) y solo lo envía desde tu cuenta cuando haces clic en Enviar correo.",
             "item2": "Página web: BearlyMail abre la página de baja del remitente en una pestaña nueva para que termines allí. Si falla la baja con un clic, se te pedirá Abrir página."
           },
           "section2": {
@@ -2719,8 +2747,8 @@
           },
           "section3": {
             "title": "Limpiar varias a la vez",
-            "content": "Suscripciones muestra las listas de correo que te escribieron en los últimos 90 días, empezando por las más activas.",
-            "item0": "Ve a Ajustes → Entrega de correo electrónico → Suscripciones y haz clic en el título para abrir la lista.",
+            "content": "Suscripciones a boletines muestra las listas de correo que te escribieron en los últimos 90 días, empezando por las más activas.",
+            "item0": "Ve a Ajustes → Entrega de correo electrónico → Suscripciones a boletines y haz clic en el título para abrir la lista.",
             "item1": "Marca las que no quieras y haz clic en Cancelar suscripción y archivar.",
             "item2": "Revisa lo que va a pasar y haz clic en Cancelar suscripción y archivar para confirmar.",
             "item3": "Sus correos en Clasificación se archivan y los remitentes se añaden a Remitentes bloqueados. Algunas requieren que termines en su sitio web; al final recibes los enlaces."
@@ -3262,6 +3290,10 @@
           "section3": {
             "title": "Si no aparecen horarios",
             "content": "Tu página de reservas consulta tu Google Calendar para encontrar huecos libres. Revisa tus preferencias en Ajustes → Programación y asegúrate de que tu Google Calendar esté conectado."
+          },
+          "section4": {
+            "title": "Desactiva tu página de reservas",
+            "content": "En Tu enlace de reserva, desactiva el interruptor. Nadie puede reservar ni mover una reunión desde tu enlace, y las respuestas de reunión de la IA no lo incluirán. Las reuniones ya reservadas siguen en tu calendario y los invitados aún pueden cancelarlas. Vuelve a activarlo para compartir el enlace de nuevo."
           }
         }
       },
@@ -3579,9 +3611,15 @@
     "autoResponseBadge_other": "{{count}} respuestas automáticas · Último envío {{sentAt}}",
     "autoResponseDraftBadge": "Borrador de respuesta listo",
     "autoResponseDraftBadgeTitle": "La respuesta automática redactó una respuesta. Abre el correo para revisarla y enviarla.",
+    "workItemUpdates": "{{count}} actualización de este elemento",
+    "workItemUpdates_other": "{{count}} actualizaciones de este elemento",
+    "workItemUpdatesTitle": "Todas estas notificaciones tratan del mismo PR, incidencia o tarea.",
+    "workItemArchiveAll": "Archivar las {{count}}",
+    "workItemArchiveAllLabel": "Archivar las {{count}} actualizaciones de este elemento",
     "actionTab": "Acción",
     "toggleDebug": "Alternar panel de depuración",
     "moreInboxActions": "Más acciones de la bandeja de entrada",
+    "viewSentEmails": "Enviados",
     "viewBlockedEmails": "Ver correos bloqueados",
     "viewAutoRespondedEmails": "Ver hilos con respuesta automática",
     "andMore": "y {{count}} más",
@@ -3864,17 +3902,27 @@
     "unsubscribe": "Darse de baja",
     "unsubscribeFlow": {
       "confirmTitle": "¿Darte de baja de {{sender}}?",
-      "confirmOneClick": "BearlyMail pedirá a {{sender}} que te quite de su lista de correo. No tienes que hacer nada más.",
-      "confirmMailto": "BearlyMail enviará un breve correo de baja desde tu cuenta a la lista de correo de {{sender}}.",
-      "confirmLink": "BearlyMail abrirá la página de baja de {{sender}} en una pestaña nueva para que termines allí.",
+      "confirmOneClick": "BearlyMail usará el enlace de baja con un clic que incluyen los correos de {{sender}} para quitarte de su lista. No se envía ningún correo desde tu cuenta y no tienes que hacer nada más.",
+      "confirmMailtoTitle": "¿Enviar un correo de baja a {{sender}}?",
+      "confirmMailto": "{{sender}} solo acepta bajas por correo, así que BearlyMail enviará este correo desde tu cuenta. No se envía nada más.",
+      "confirmLink": "BearlyMail abrirá la página de baja de {{sender}} en una pestaña nueva para que termines allí. No se envía ningún correo desde tu cuenta.",
+      "sendEmail": "Enviar correo",
+      "emailPreview": {
+        "to": "Para",
+        "subject": "Asunto",
+        "body": "Mensaje"
+      },
       "openLinkTitle": "Termina en su página",
       "openLinkMessage": "{{sender}} no aceptó la baja con un clic. Abre su página de baja para terminar.",
       "openLinkConfirm": "Abrir página",
       "doneTitle": "Te diste de baja de {{sender}}",
       "finishInTabTitle": "Termina la baja en la pestaña nueva",
-      "archiveOffer": "¿Archivar este correo? Todo lo que {{sender}} siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
-      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}? Todo lo que siga enviando se archivará automáticamente.",
+      "archiveOffer": "¿Archivar este correo de {{sender}}?",
+      "archiveOfferWithOthers_one": "¿Archivar este correo y {{count}} correo más de {{sender}}?",
+      "archiveOfferWithOthers_other": "¿Archivar este correo y {{count}} correos más de {{sender}}?",
+      "blockWarningTitle": "Esto también bloquea {{address}}",
+      "blockWarningDetail": "Todo lo que envíe a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Ajustes → Entrega de correo electrónico → Remitentes bloqueados.",
+      "archiveAndBlock": "Archivar y bloquear",
       "keep": "Conservar",
       "errorTitle": "No se pudo dar de baja",
       "errorMessage": "Algo salió mal al darte de baja de {{sender}}. Inténtalo de nuevo.",
@@ -4105,8 +4153,8 @@
           "title": "Los correos electrónicos verdaderamente urgentes llegan inmediatamente"
         },
         "workflow": {
-          "description": "Los nuevos correos electrónicos se envían a Triage para tomar decisiones rápidas. Los correos electrónicos destacados se mueven a Proceso para un trabajo concentrado. No más desplazamientos interminables para encontrar lo que necesita atención.",
-          "title": "Triaje → Flujo de trabajo del proceso"
+          "description": "Los correos nuevos llegan a Triaje para que decidas rápido. Prioriza uno (Puede esperar, Ponte a ello u Oh mierda) y pasa a Acción para trabajar en él con calma. ¿Esperas una respuesta? Aparece en Seguimiento. Se acabó desplazarte sin fin para encontrar lo que necesita atención.",
+          "title": "Triaje → Acción"
         }
       },
       "heading": "Cómo funciona"
@@ -4937,10 +4985,8 @@
       "deliveryTitle": "Entrega programada",
       "finish": "Finalizar",
       "next": "Próximo",
-      "processContent": "Prioriza un correo electrónico para moverlo aquí. Este es su espacio de trabajo enfocado a los correos electrónicos que necesitan acción.",
       "prioritiseContent": "¿Hay que hacer algo? Elige lo urgente que es para ti: Puede esperar, Ponte a ello u Oh mierda Al elegir uno, el correo pasa a la pestaña Acción, donde tus tareas se ordenan por prioridad.",
       "prioritiseTitle": "Priorízalo",
-      "processTitle": "Pestaña Proceso",
       "skip": "Saltar",
       "snoozeContent": "¿Todavía no puedes ocuparte? Posponer oculta el correo y lo devuelve a tu bandeja cuando tú elijas. Haz clic en Posponer, escribe cuándo quieres que vuelva, como 4h, 5pm, mañana o el próximo lunes, y pulsa Intro. En Gmail también se sincroniza.",
       "snoozeTitle": "Pospónlo",
@@ -5410,6 +5456,9 @@
     "tooltip": {
       "adjustContext": "Ajustar el contexto",
       "correctPrioritization": "Corregir la prioridad",
+      "scoreOutOfMax": "Puntuación de prioridad: {{score}}/{{max}}",
+      "scoreBarLabel": "Puntuación de prioridad {{score}} de {{max}}, dividida según lo que la compone",
+      "expediteCalculation": "Haz clic para acelerar el cálculo",
       "hoverToSeeDetails": "Pase el cursor para ver detalles",
       "learnMore": "Más información",
       "category": "Categoría",
@@ -5422,6 +5471,7 @@
         "rule": "Regla determinista",
         "local": "Modelo local",
         "proto": "Categoría sugerida (pendiente de promoción)",
+        "workItem": "Archivado con las actualizaciones del mismo PR, incidencia o tarea",
         "user": "Tu elección manual"
       },
       "aiProvider": {
@@ -5441,7 +5491,31 @@
       "loading": "Cargando explicación de prioridad...",
       "loadError": "No se pudo cargar la explicación de prioridad.",
       "noData": "Aún no hay un desglose de prioridad disponible.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "dialogLabel": "Detalles de prioridad y phishing",
+      "phishing": {
+        "heading": "Comprobación de phishing",
+        "why": "Por qué:",
+        "senderChecks": "Comprobaciones del remitente (solo del dominio de envío)",
+        "verdict": {
+          "phishing": "Phishing",
+          "suspicious": "Sospechoso",
+          "safe": "Sin señales de phishing",
+          "notChecked": "Aún no comprobado",
+          "checking": "Comprobando…",
+          "checkFailed": "No se pudo comprobar ahora",
+          "aiLimitReached": "No se hizo"
+        },
+        "explanation": {
+          "phishing": "BearlyMail marcó este correo como phishing.",
+          "suspicious": "BearlyMail notó algo inusual, pero no lo suficiente para avisarte.",
+          "safe": "BearlyMail revisó este correo y no encontró señales de phishing.",
+          "notChecked": "BearlyMail todavía no ha comprobado si este correo es phishing.",
+          "checking": "BearlyMail está comprobando si este correo es phishing.",
+          "checkFailed": "La comprobación de phishing no se pudo hacer ahora. Vuelve a intentarlo en un momento.",
+          "aiLimitReached": "El procesamiento con IA de este ciclo se ha agotado, así que BearlyMail no ha comprobado si este correo es phishing. Ten cuidado con sus enlaces y archivos adjuntos. El correo nuevo se vuelve a comprobar cuando mejores tu plan o se renueve."
+        }
+      }
     },
     "veryLow": "Muy bajo"
   },
@@ -5592,7 +5666,7 @@
       "unblock": "Desbloquear"
     },
     "subscriptions": {
-      "title": "Suscripciones",
+      "title": "Suscripciones a boletines",
       "description": "Boletines y listas de correo que te escribieron en los últimos 90 días, los más activos primero. Marca los que no quieras: BearlyMail cancela tu suscripción, archiva sus correos en Triage y archiva automáticamente lo que sigan enviando.",
       "loading": "Buscando tus suscripciones…",
       "loadError": "No se pudieron cargar tus suscripciones.",
@@ -5624,8 +5698,11 @@
         "mailto_other": "{{count}} reciben un breve correo de cancelación desde tu cuenta:",
         "link_one": "1 requiere que termines en su sitio web. Recibirás el enlace después.",
         "link_other": "{{count}} requieren que termines en su sitio web. Recibirás los enlaces después.",
-        "archiveNote": "Sus correos en Triage se archivan y lo que envíen después se archiva automáticamente. Puedes deshacerlo en Remitentes bloqueados.",
-        "confirm": "Cancelar suscripción y archivar",
+        "archiveNote": "Sus correos en Triage se archivan.",
+        "blockWarningTitle_one": "Esto también bloquea 1 remitente",
+        "blockWarningTitle_other": "Esto también bloquea {{count}} remitentes",
+        "blockWarningDetail": "Todo lo que envíen a partir de ahora se archivará automáticamente y no llegará a tu bandeja de entrada, incluidos recibos, facturas o avisos de cuenta si vienen de la misma dirección. Puedes deshacerlo en Remitentes bloqueados.",
+        "confirm": "Cancelar suscripción, archivar y bloquear",
         "cancel": "Cancelar"
       },
       "result": {
@@ -5875,6 +5952,7 @@
       "bodyNotContainsPlaceholder": "enlace de baja\nresumen del día",
       "bodyNotContainsHelp": "Opcional. La regla NO coincide si CUALQUIERA de estas frases aparece en el cuerpo. Útil cuando el mismo remitente envía notificaciones deseadas y no deseadas.",
       "bodyPhraseSeparator": " · ",
+      "notificationSubtypeField": "El tipo de notificación es alguno de",
       "githubStateField": "El estado del PR/issue de GitHub es alguno de",
       "githubProjectStatusField": "El estado del tablero de proyecto de GitHub es alguno de",
       "githubAuthorKindField": "El autor del PR/issue de GitHub es un",
@@ -6009,20 +6087,11 @@
         "incomplete": "Elige al menos un día y una hora. Tu horario se guarda cuando tenga ambos.",
         "and": "y"
       },
-      "presets": {
-        "label": "¿Con qué frecuencia debe llegar el correo?",
-        "calm": {
-          "label": "Calma",
-          "hint": "Dos veces al día de lunes a viernes"
-        },
-        "balanced": {
-          "label": "Equilibrado",
-          "hint": "Cuatro veces al día de lunes a viernes"
-        },
-        "alwaysOn": {
-          "label": "Siempre activo",
-          "hint": "En cuanto llega"
-        }
+      "turnOn": "Volver a activar la agrupación",
+      "turnOff": {
+        "label": "Mantén pulsado para desactivar la agrupación",
+        "warning": "No se recomienda. Sin agrupación, cada correo llega en cuanto se recibe, lo que fragmenta tu concentración. Para desactivarla, mantén pulsado el botón durante 5 segundos.",
+        "holding": "Sigue pulsando para desactivar la agrupación…"
       }
     },
     "emailAccounts": {
@@ -6113,7 +6182,8 @@
     },
     "guideAI": {
       "description": "Personalice cómo BearlyMail entiende y procesa sus correos electrónicos",
-      "title": "Guía nuestra IA"
+      "title": "Guía nuestra IA",
+      "sectionNavLabel": "Secciones de Guía nuestra IA"
     },
     "hide": "Esconder",
     "hideNonUrgent": "Ocultar correos electrónicos no urgentes durante (horas):",
@@ -6169,7 +6239,9 @@
         "thu": "Jue",
         "fri": "Vie",
         "sat": "Sáb"
-      }
+      },
+      "bookingPageToggle": "Activar o desactivar tu página de reservas",
+      "bookingPageOff": "Tu página de reservas está desactivada. Nadie puede reservar ni mover una reunión desde tu enlace, y las respuestas de reunión de la IA no lo incluirán. Los invitados aún pueden cancelar. Actívala para volver a compartirla."
     },
     "autoResponder": {
       "title": "Respuesta automática",
@@ -6955,6 +7027,7 @@
       "planTrialDaysLeft_other": "Prueba — quedan {{count}} días",
       "planActive": "Plan: {{tier}}",
       "planExpiredWarning": "Tu período de prueba ha expirado — los correos que superen el límite gratuito ({{limit}}/ciclo) no recibirán procesamiento con IA.",
+      "planFreeLimitReachedWarning": "Has usado los {{limit}} correos gratuitos procesados con IA de este ciclo. La IA ya no prioriza los correos nuevos, así que podrías pasar por alto alguno urgente; solo se siguen marcando los que dicen \"URGENTE\" y vienen de personas que conoces, o los que avisan de una caída (p. ej., \"server is down\"). Actualiza tu plan para que todos los correos se prioricen.",
       "planUpgrade": "Actualizar plan",
       "tierStarter": "Starter",
       "tierGrowth": "Growth",
@@ -6984,6 +7057,10 @@
         "purchaseError": "Algo salió mal con la compra. Inténtalo de nuevo — no se te ha cobrado a menos que hayas visto una confirmación de pago.",
         "planUnavailable": "Ese plan no está disponible para comprar en este momento. Inténtalo más tarde o contáctanos.",
         "loadError": "No se pudieron cargar los planes. Inténtalo de nuevo más tarde.",
+        "manageBilling": "Gestionar facturación",
+        "openingBillingPortal": "Abriendo facturación…",
+        "billingPortalError": "No se pudo abrir la facturación. Vuelve a intentarlo o contáctanos.",
+        "changeInBillingNote": "Ya tienes una suscripción. Para cambiarla o cancelarla, usa Gestionar facturación: elegir un plan aquí iniciaría una segunda suscripción.",
         "purchaseSuccessToast": "Tu plan ya está activo."
       }
     }

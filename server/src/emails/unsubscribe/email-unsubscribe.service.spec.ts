@@ -172,6 +172,68 @@ describe("EmailUnsubscribeService", () => {
     expect(result.outcome).toBe(UNSUBSCRIBE_OUTCOMES.UNSUBSCRIBED);
   });
 
+  describe("preview", () => {
+    const MAILTO_ONLY = { ...ONE_CLICK_OPTIONS, oneClick: false };
+
+    it("mailto: shows the exact email that confirming sends", async () => {
+      useEmail(buildEmail({ unsubscribeOptions: MAILTO_ONLY }));
+
+      const preview = await service.getUnsubscribePreview(USER_ID, EMAIL_ID);
+      await service.unsubscribe(USER_ID, EMAIL_ID, UNSUBSCRIBE_METHODS.MAILTO);
+
+      expect(preview).toEqual({
+        method: UNSUBSCRIBE_METHODS.MAILTO,
+        mailto: {
+          to: MAILTO_ADDRESS,
+          subject: "unsubscribe",
+          body: UNSUBSCRIBE.MAILTO_DEFAULT_BODY,
+        },
+      });
+      expect(provider.sendEmail).toHaveBeenCalledWith(USER_ID, {
+        to: [{ email: preview.mailto?.to }],
+        subject: preview.mailto?.subject,
+        body: preview.mailto?.body,
+      });
+    });
+
+    it("mailto: uses the subject and body the list asked for", async () => {
+      useEmail(
+        buildEmail({
+          unsubscribeOptions: {
+            ...MAILTO_ONLY,
+            mailto: {
+              address: MAILTO_ADDRESS,
+              subject: "remove me",
+              body: "list-42",
+            },
+          },
+        }),
+      );
+
+      expect(
+        (await service.getUnsubscribePreview(USER_ID, EMAIL_ID)).mailto,
+      ).toEqual({ to: MAILTO_ADDRESS, subject: "remove me", body: "list-42" });
+    });
+
+    it("one-click: says no email is involved and sends nothing", async () => {
+      useEmail(buildEmail());
+
+      expect(await service.getUnsubscribePreview(USER_ID, EMAIL_ID)).toEqual({
+        method: UNSUBSCRIBE_METHODS.ONE_CLICK,
+      });
+      expect(provider.sendEmail).not.toHaveBeenCalled();
+      expect(postSpy).not.toHaveBeenCalled();
+    });
+
+    it("404s for an email with no way to unsubscribe", async () => {
+      useEmail(buildEmail({ unsubscribeOptions: null }));
+
+      await expect(
+        service.getUnsubscribePreview(USER_ID, EMAIL_ID),
+      ).rejects.toBeInstanceOf(NotFoundException);
+    });
+  });
+
   it("link: hands the https page back for the client to open", async () => {
     useEmail(
       buildEmail({

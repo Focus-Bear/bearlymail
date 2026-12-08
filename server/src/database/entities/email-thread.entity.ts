@@ -35,6 +35,10 @@ import { User } from "./user.entity";
 @Index(["userId", "priorityScore"])
 // For per-category inbox fetches (getInbox narrows threads by categoryId in SQL)
 @Index("IDX_email_threads_userId_categoryId", ["userId", "categoryId"])
+// For gathering every thread of one work item (work-items/)
+@Index("IDX_email_threads_userId_workItemKey", ["userId", "workItemKey"], {
+  where: '"workItemKey" IS NOT NULL',
+})
 // For batch-status queries
 @Index(["userId", "isBatched", "batchReleaseAt"])
 @Index(["userId", "syncStatus", "syncStatusUpdatedAt"])
@@ -305,9 +309,27 @@ export class EmailThread {
     type: "varchar",
     nullable: true,
     comment:
-      "Which writer last set the category: 'user' (manual override), 'rule' (deterministic category rule), 'local' (confident local-model prediction), 'priority' (LLM priority analysis), or 'summary' (legacy, removed summarization categoriser). Ranked by the category precedence guard (see emails/category-precedence.helper.ts) so lower-ranked automated writers cannot overwrite higher-ranked decisions.",
+      "Which writer last set the category: 'user' (manual override), 'rule' (deterministic category rule), 'local' (confident local-model prediction), 'priority' (LLM priority analysis), 'work_item' (aligned to the other notifications about the same PR/issue/task), or 'summary' (legacy, removed summarization categoriser). Ranked by the category precedence guard (see emails/category-precedence.helper.ts) so lower-ranked automated writers cannot overwrite higher-ranked decisions.",
   })
-  categorySource: "user" | "rule" | "local" | "priority" | "summary" | null;
+  categorySource:
+    "user" | "rule" | "local" | "priority" | "work_item" | "summary" | null;
+
+  @Column({
+    type: "varchar",
+    length: 64,
+    nullable: true,
+    comment:
+      "HMAC fingerprint of the work item (PR, issue, ticket, task) this thread's tool notifications are about — see server/src/work-items. Threads sharing it are one item: one category, one inbox card. Null for mail no work-item parser recognises.",
+  })
+  workItemKey: string | null;
+
+  @Column({
+    type: "timestamptz",
+    nullable: true,
+    comment:
+      "receivedAt of the newest notification in this thread addressed to the user (review requested, assigned, mentioned). Anchors the work item's category so later broadcast updates cannot move it.",
+  })
+  workItemNeedsYouAt: Date | null;
 
   @Column({
     type: "varchar",

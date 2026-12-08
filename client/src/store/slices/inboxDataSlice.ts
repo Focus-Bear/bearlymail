@@ -109,7 +109,11 @@ const inboxDataSlice = createSlice({
             existing?.isProcessingPriority === incoming.isProcessingPriority &&
             existing?.isProcessingSummary === incoming.isProcessingSummary &&
             existing?.isRead === incoming.isRead &&
-            existing?.category_id === incoming.category_id
+            existing?.category_id === incoming.category_id &&
+            // These decide whether and where the row renders; a stale copy would hide it.
+            existing?.isArchived === incoming.isArchived &&
+            existing?.isCategoryPending === incoming.isCategoryPending &&
+            existing?.phishingConfidence === incoming.phishingConfidence
           );
         });
 

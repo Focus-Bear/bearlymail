@@ -192,6 +192,7 @@ describe("loaded prompts render with the variables the services pass", () => {
     hasDomainMismatch: true,
     senderDomain: "commbank-secure-verify.xyz",
     linkedDomains: ["commbank-secure-verify.xyz", "bit.ly"],
+    linkWrappers: ["Cisco Secure Email", "Google redirect"],
     suspiciousKeywords: ["account suspended/locked", "urgency language"],
     rawScore: 8,
     senderDisplayName: "CommBank",
@@ -217,6 +218,9 @@ describe("loaded prompts render with the variables the services pass", () => {
     expect(rendered).toContain("Sender domain: commbank-secure-verify.xyz");
     expect(rendered).toContain(
       "Domains linked in body: commbank-secure-verify.xyz, bit.ly",
+    );
+    expect(rendered).toContain(
+      "Mail-security gateways or redirectors the links pass through (the domains above are their destinations): Cisco Secure Email, Google redirect",
     );
     expect(rendered).toContain("Domain mismatch detected: true");
     expect(rendered).toContain(

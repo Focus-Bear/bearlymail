@@ -10,6 +10,7 @@ import { LLMModule } from "../llm/llm.module";
 import { SchedulingPreferencesModule } from "../scheduling-preferences/scheduling-preferences.module";
 import { SubscriptionsModule } from "../subscriptions/subscriptions.module";
 import { UsersModule } from "../users/users.module";
+import { PhishingCheckService } from "./phishing-check.service";
 import { SummarizationController } from "./summarization.controller";
 import { SummarizationService } from "./summarization.service";
 
@@ -28,7 +29,7 @@ import { SummarizationService } from "./summarization.service";
     UsersModule,
   ],
   controllers: [SummarizationController],
-  providers: [SummarizationService],
+  providers: [SummarizationService, PhishingCheckService],
   exports: [SummarizationService],
 })
 export class SummarizationModule {}

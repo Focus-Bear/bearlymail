@@ -1,15 +1,18 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
+import { EntityManager, Repository } from "typeorm";
 
+import { CategoryArchiveStat } from "../database/entities/category-archive-stat.entity";
 import { CategoryFamily } from "../database/entities/category-family.entity";
 import { CategoryRule } from "../database/entities/category-rule.entity";
+import { CategoryRuleTombstone } from "../database/entities/category-rule-tombstone.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import {
   ContextKey,
   Source,
   UserContext,
 } from "../database/entities/user-context.entity";
+import { WorkflowRule } from "../database/entities/workflow-rule.entity";
 import { LLMService } from "../llm/llm.service";
 import { CategoryConsolidationService } from "./category-consolidation.service";
 import { CategoryFamilyService } from "./category-family.service";
@@ -46,7 +49,10 @@ describe("CategoryConsolidationService", () => {
   let contextRepo: jest.Mocked<Repository<UserContext>>;
   let threadRepo: jest.Mocked<Repository<EmailThread>>;
   let ruleRepo: jest.Mocked<Repository<CategoryRule>>;
+  let tombstoneRepo: jest.Mocked<Repository<CategoryRuleTombstone>>;
   let familyRepo: jest.Mocked<Repository<CategoryFamily>>;
+  let workflowRuleRepo: jest.Mocked<Repository<WorkflowRule>>;
+  let archiveStatRepo: jest.Mocked<Repository<CategoryArchiveStat>>;
   let llmService: { identifyDuplicateCategories: jest.Mock };
   let familyService: { ensureFamiliesForUser: jest.Mock };
 
@@ -90,6 +96,7 @@ describe("CategoryConsolidationService", () => {
     contextRepo = {
       find: jest.fn().mockResolvedValue(allContexts),
       delete: jest.fn().mockResolvedValue({ affected: 1 }),
+      update: jest.fn().mockResolvedValue({ affected: 1 }),
     } as unknown as jest.Mocked<Repository<UserContext>>;
 
     threadRepo = {
@@ -101,6 +108,19 @@ describe("CategoryConsolidationService", () => {
       delete: jest.fn().mockResolvedValue({ affected: 0 }),
       update: jest.fn().mockResolvedValue({ affected: 0 }),
     } as unknown as jest.Mocked<Repository<CategoryRule>>;
+
+    tombstoneRepo = {
+      update: jest.fn().mockResolvedValue({ affected: 0 }),
+    } as unknown as jest.Mocked<Repository<CategoryRuleTombstone>>;
+
+    workflowRuleRepo = {
+      find: jest.fn().mockResolvedValue([]),
+      update: jest.fn().mockResolvedValue({ affected: 1 }),
+    } as unknown as jest.Mocked<Repository<WorkflowRule>>;
+
+    archiveStatRepo = {
+      delete: jest.fn().mockResolvedValue({ affected: 0 }),
+    } as unknown as jest.Mocked<Repository<CategoryArchiveStat>>;
 
     familyRepo = {
       find: jest.fn().mockResolvedValue([
@@ -126,7 +146,19 @@ describe("CategoryConsolidationService", () => {
         { provide: getRepositoryToken(UserContext), useValue: contextRepo },
         { provide: getRepositoryToken(EmailThread), useValue: threadRepo },
         { provide: getRepositoryToken(CategoryRule), useValue: ruleRepo },
+        {
+          provide: getRepositoryToken(CategoryRuleTombstone),
+          useValue: tombstoneRepo,
+        },
         { provide: getRepositoryToken(CategoryFamily), useValue: familyRepo },
+        {
+          provide: getRepositoryToken(WorkflowRule),
+          useValue: workflowRuleRepo,
+        },
+        {
+          provide: getRepositoryToken(CategoryArchiveStat),
+          useValue: archiveStatRepo,
+        },
         { provide: LLMService, useValue: llmService },
         { provide: CategoryFamilyService, useValue: familyService },
       ],
@@ -151,7 +183,19 @@ describe("CategoryConsolidationService", () => {
       { userId: "u1", categoryId: "a1" },
       { categoryId: "a2" },
     );
-    expect(contextRepo.delete).toHaveBeenCalledWith("a1");
+    expect(contextRepo.delete).toHaveBeenCalledWith({
+      userId: "u1",
+      contextId: "a1",
+    });
+  });
+
+  it("moves a merged category's deleted-rule tombstones to the survivor", async () => {
+    await service.consolidate("u1");
+
+    expect(tombstoneRepo.update).toHaveBeenCalledWith(
+      { userId: "u1", categoryId: "a1" },
+      { categoryId: "a2" },
+    );
   });
 
   it("prunes only auto categories that never had a thread", async () => {
@@ -163,7 +207,9 @@ describe("CategoryConsolidationService", () => {
     });
     expect(contextRepo.delete).toHaveBeenCalledWith(["a5"]);
     // u1 is user-added + empty → never pruned.
-    const deletedIds = contextRepo.delete.mock.calls.flatMap((call) => call[0]);
+    const deletedIds = contextRepo.delete.mock.calls.flatMap((call) =>
+      Array.isArray(call[0]) ? call[0] : [(call[0] as FakeContext).contextId],
+    );
     expect(deletedIds).not.toContain("u1");
   });
 
@@ -286,6 +332,93 @@ describe("CategoryConsolidationService", () => {
       const result = await service.pruneNeverUsedCategories("u1");
       expect(result.prunedCount).toBe(0);
       expect(contextRepo.delete).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("mergeCategoryInto", () => {
+    const loser = { contextId: "a1", name: "🚀 App Store Notifications" };
+    const survivor = { contextId: "a2", name: "📱 App Store Notifications" };
+
+    it("moves threads, rules and tombstones, re-points workflows and deletes the loser", async () => {
+      threadRepo.update.mockResolvedValueOnce({ affected: 7 } as never);
+      ruleRepo.update.mockResolvedValueOnce({ affected: 2 } as never);
+      tombstoneRepo.update.mockResolvedValueOnce({ affected: 1 } as never);
+      workflowRuleRepo.find.mockResolvedValueOnce([
+        { id: "wf-1", condition: { categories: ["a1", "a2", "a9"] } },
+        { id: "wf-2", condition: { categories: ["a9"] } },
+      ] as never);
+
+      const counts = await service.mergeCategoryInto("u1", loser, survivor);
+
+      expect(counts).toEqual({
+        threadsMoved: 7,
+        rulesMoved: 2,
+        tombstonesMoved: 1,
+        workflowRulesRepointed: 1,
+      });
+      expect(ruleRepo.update).toHaveBeenCalledWith(
+        { userId: "u1", categoryId: "a1" },
+        { categoryId: "a2", categoryName: survivor.name },
+      );
+      expect(workflowRuleRepo.update).toHaveBeenCalledTimes(1);
+      expect(workflowRuleRepo.update).toHaveBeenCalledWith(
+        { id: "wf-1", userId: "u1" },
+        { condition: { categories: ["a2", "a9"] } },
+      );
+      expect(archiveStatRepo.delete).toHaveBeenCalledWith({
+        userId: "u1",
+        categoryId: "a1",
+      });
+      expect(contextRepo.delete).toHaveBeenCalledWith({
+        userId: "u1",
+        contextId: "a1",
+      });
+    });
+
+    it("adds the loser's name and alternate names to the survivor's, case-insensitively", async () => {
+      contextRepo.find.mockResolvedValueOnce([
+        { contextId: "a1", alternateNames: ["App store notifs", "ios alerts"] },
+        { contextId: "a2", alternateNames: ["iOS Alerts"] },
+      ] as never);
+
+      await service.mergeCategoryInto("u1", loser, survivor);
+
+      expect(contextRepo.update).toHaveBeenCalledWith(
+        { userId: "u1", contextId: "a2" },
+        {
+          alternateNames: [
+            "iOS Alerts",
+            "🚀 App Store Notifications",
+            "App store notifs",
+          ],
+        },
+      );
+    });
+
+    it("runs every write on the given transaction's repositories", async () => {
+      const transactional = {
+        update: jest.fn().mockResolvedValue({ affected: 0 }),
+        delete: jest.fn().mockResolvedValue({ affected: 0 }),
+        find: jest.fn().mockResolvedValue([]),
+      };
+      const manager = {
+        getRepository: jest.fn().mockReturnValue(transactional),
+      } as unknown as EntityManager;
+
+      await service.mergeCategoryInto("u1", loser, survivor, manager);
+
+      expect(transactional.update).toHaveBeenCalledWith(
+        { userId: "u1", categoryId: "a1" },
+        { categoryId: "a2" },
+      );
+      expect(transactional.delete).toHaveBeenCalledWith({
+        userId: "u1",
+        contextId: "a1",
+      });
+      [threadRepo.update, ruleRepo.update, contextRepo.delete].forEach(
+        (outsideTransaction) =>
+          expect(outsideTransaction).not.toHaveBeenCalled(),
+      );
     });
   });
 });

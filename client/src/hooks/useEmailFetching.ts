@@ -35,6 +35,7 @@ import {
   ERROR_NETWORK,
   MODE_AUTORESPONDED,
   MODE_SCHEDULED,
+  MODE_SENT,
   PARAM_CATEGORY_IDS,
 } from 'constants/strings';
 import { chunkKeys, planCategoryRefresh, refreshLimitFor } from 'hooks/categoryRefresh';
@@ -203,6 +204,9 @@ async function fetchAutoRespondedEmails(
     dispatch(markCategoryLoaded(getCategoryKey(category.id, category.name)));
   });
 }
+
+/** Views that load their own list (not inbox threads), so the inbox summary fetch is skipped. */
+const MODES_WITH_OWN_LIST: ReadonlySet<InboxMode> = new Set<InboxMode>([MODE_SCHEDULED, MODE_SENT]);
 
 /** Says whether a fetch's answer is still wanted, i.e. no newer summary fetch has started since. */
 type IsCurrent = () => boolean;
@@ -936,6 +940,9 @@ async function refreshInPlaceImpl({
   signal?: AbortSignal;
   isCurrent: IsCurrent;
 }) {
+  if (MODES_WITH_OWN_LIST.has(mode)) {
+    return;
+  }
   if (mode === MODE_AUTORESPONDED) {
     try {
       await fetchAutoRespondedEmails(dispatch, buildAutoRespondedParams, buildAutoRespondedSummary, signal);
@@ -1169,8 +1176,8 @@ async function fetchEmailsImpl({
   try {
     if (mode === MODE_AUTORESPONDED) {
       await fetchAutoRespondedEmails(dispatch, buildAutoRespondedParams, buildAutoRespondedSummary, signal);
-    } else if (mode === MODE_SCHEDULED) {
-      // Scheduled emails are managed by ScheduledEmailsManager, not the inbox email slice.
+    } else if (MODES_WITH_OWN_LIST.has(mode)) {
+      // Scheduled and sent emails are loaded by their own panels, not the inbox email slice.
       // Nothing to fetch here; clear loading state so the panel renders immediately.
       dispatch(setDecrypting(false));
       dispatch(setLoading(false));

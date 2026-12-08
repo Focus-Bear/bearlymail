@@ -69,3 +69,14 @@ export function hasSenderAuthFailure(
     results.dkim !== AUTH_RESULT_VALUES.PASS
   );
 }
+
+/**
+ * True when DMARC passed: the From domain is authenticated and aligned, so
+ * the sender really is that domain (which says nothing about whether the
+ * domain belongs to any brand its display name claims).
+ */
+export function isSenderDomainVerified(
+  results: SenderAuthResults | null | undefined,
+): boolean {
+  return results?.dmarc === AUTH_RESULT_VALUES.PASS;
+}

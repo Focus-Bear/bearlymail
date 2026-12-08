@@ -507,6 +507,64 @@ describe('useEmailDetailOperations', () => {
     });
   });
 
+  describe('handleSendReply – forward with no note', () => {
+    const createForwardState = (draft: string | null) => ({
+      ...createMockState(),
+      draft,
+      replyMode: 'forward' as const,
+      replySubject: 'Fwd: Test Subject',
+      disputeResult: null,
+    });
+
+    it('sends a forward whose note is empty, without a tone check', async () => {
+      const store = createTestStore([]);
+      const { result } = renderHook(() => useEmailDetailOperations(TEST_EMAIL_ID, createForwardState(''), {}), {
+        wrapper: createWrapper(store),
+      });
+
+      await act(async () => {
+        await result.current.handleSendReply({ files: [], forwardAttachmentIds: ['att-1'] });
+      });
+
+      expect(mockedAxios.post).not.toHaveBeenCalledWith(`${API_URL}/llm/check-tone`, expect.anything(), expect.anything());
+      expect(mockedAxios.post).toHaveBeenCalledWith(
+        `${API_URL}/replies/send/${TEST_EMAIL_ID}`,
+        expect.objectContaining({ reply: '', isForward: true, forwardAttachmentIds: ['att-1'] })
+      );
+    });
+
+    it('schedules a forward whose note is empty', async () => {
+      const store = createTestStore([]);
+      const scheduledSendAt = new Date('2030-01-01T09:00:00.000Z');
+      const { result } = renderHook(() => useEmailDetailOperations(TEST_EMAIL_ID, createForwardState(null), {}), {
+        wrapper: createWrapper(store),
+      });
+
+      await act(async () => {
+        await result.current.handleSendReply({ files: [], scheduledSendAt });
+      });
+
+      expect(mockedAxios.post).toHaveBeenCalledWith(
+        `${API_URL}/replies/send/${TEST_EMAIL_ID}`,
+        expect.objectContaining({ reply: '', isForward: true, scheduledSendAt: scheduledSendAt.toISOString() })
+      );
+    });
+
+    it('still refuses to send an empty reply', async () => {
+      const store = createTestStore([]);
+      const state = { ...createMockState(), draft: '' };
+      const { result } = renderHook(() => useEmailDetailOperations(TEST_EMAIL_ID, state, {}), {
+        wrapper: createWrapper(store),
+      });
+
+      await act(async () => {
+        await result.current.handleSendReply({ files: [] });
+      });
+
+      expect(mockedAxios.post).not.toHaveBeenCalledWith(`${API_URL}/replies/send/${TEST_EMAIL_ID}`, expect.anything());
+    });
+  });
+
   describe('handleSendReply – navigate back to correct inbox tab', () => {
     it('navigates to /inbox when no expectedReplyHours and no fromMode', async () => {
       const store = createTestStore([]);

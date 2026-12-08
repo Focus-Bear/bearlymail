@@ -91,12 +91,15 @@ export class ScheduledEmail {
   })
   subject: string;
 
+  // Nullable because a forward can be scheduled without a note, and the
+  // encrypting transformer stores an empty string as NULL.
   @Column({
     type: "text",
+    nullable: true,
     transformer: makeEncryptedColumnTransformer("scheduled_emails.body"),
     comment: "Email body (plain text or HTML)",
   })
-  body: string;
+  body: string | null;
 
   @Column("text", {
     transformer: makeEncryptedJsonTransformer("scheduled_emails.attachments"),

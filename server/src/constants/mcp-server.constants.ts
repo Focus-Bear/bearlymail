@@ -79,6 +79,10 @@ export const MCP_DRAFTS = {
 export const MCP_SETTINGS = {
   /** Most rules one bulk call (delete_rules, set_rules_enabled) may touch. */
   MAX_RULE_IDS_PER_CALL: 50,
+  /** Most categories one merge_categories call may fold into its target. */
+  MAX_MERGE_SOURCE_CATEGORIES: 20,
+  /** merge_categories' dry run also counts threads that arrived this recently. */
+  MERGE_RECENT_THREAD_DAYS: 30,
   /** Hard cap on category/rule changes through MCP per user per hour. */
   WRITE_LIMIT_PER_HOUR: 60,
   WRITE_LIMIT_WINDOW_MS: MILLISECONDS.HOUR,
@@ -92,6 +96,7 @@ export const MCP_SETTINGS = {
     CATEGORY_CREATED: "MCP_CATEGORY_CREATED",
     CATEGORY_UPDATED: "MCP_CATEGORY_UPDATED",
     CATEGORY_DELETED: "MCP_CATEGORY_DELETED",
+    CATEGORY_MERGED: "MCP_CATEGORY_MERGED",
     RULE_CREATED: "MCP_RULE_CREATED",
     RULE_UPDATED: "MCP_RULE_UPDATED",
     RULES_ENABLED_CHANGED: "MCP_RULES_ENABLED_CHANGED",
@@ -125,6 +130,7 @@ export const MCP_TOOL_NAMES = {
   CREATE_CATEGORY: "create_category",
   UPDATE_CATEGORY: "update_category",
   DELETE_CATEGORY: "delete_category",
+  MERGE_CATEGORIES: "merge_categories",
   LIST_RULES: "list_rules",
   GET_RULE: "get_rule",
   CREATE_RULE: "create_rule",

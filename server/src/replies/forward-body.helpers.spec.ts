@@ -1,5 +1,5 @@
 import { Email } from "../database/entities/email.entity";
-import { buildForwardBody } from "./forward-body.helpers";
+import { buildForwardBody, buildForwardHtmlBody } from "./forward-body.helpers";
 
 const original = (fields: Partial<Email>): Email =>
   ({
@@ -31,5 +31,39 @@ describe("buildForwardBody", () => {
     );
 
     expect(body.endsWith("Rich copy")).toBe(true);
+  });
+});
+
+describe("forwarding with no note", () => {
+  const FORWARD_HEADER = "---------- Forwarded message ---------";
+  const forwarded = original({
+    body: "Plain copy",
+    htmlBody: "<p>Rich copy</p>",
+  });
+
+  it.each(["", "   ", null])(
+    "starts the text part at the forward header (note %p)",
+    (note) => {
+      const body = buildForwardBody(note, forwarded);
+
+      expect(body.startsWith(FORWARD_HEADER)).toBe(true);
+      expect(body.endsWith("Plain copy")).toBe(true);
+    },
+  );
+
+  it.each(["", "  ", null])(
+    "starts the HTML part at the forward header (note %p)",
+    (note) => {
+      const html = buildForwardHtmlBody(note, forwarded);
+
+      expect(html.startsWith(FORWARD_HEADER)).toBe(true);
+      expect(html.endsWith("<p>Rich copy</p>")).toBe(true);
+    },
+  );
+
+  it("keeps a note, separated from the header, when there is one", () => {
+    const html = buildForwardHtmlBody("<p>FYI</p>", forwarded);
+
+    expect(html.startsWith(`<p>FYI</p><br><br>${FORWARD_HEADER}`)).toBe(true);
   });
 });

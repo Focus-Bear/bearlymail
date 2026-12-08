@@ -64,7 +64,53 @@ export const IMPERSONATED_BRANDS: readonly ImpersonatedBrand[] = [
   {
     brand: "Mailchimp",
     names: ["mailchimp"],
-    domains: ["mailchimp.com", "mcsv.net", "mcdlv.net", "intuit.com"],
+    domains: [
+      "mailchimp.com",
+      "mcsv.net",
+      "mcdlv.net",
+      "intuit.com",
+      "mandrillapp.com",
+    ],
+  },
+  {
+    brand: "Mailgun",
+    names: ["mailgun"],
+    domains: ["mailgun.com", "mailgun.net", "mailgun.org", "sinch.com"],
+  },
+  {
+    brand: "Postmark",
+    names: ["postmark", "postmarkapp"],
+    domains: ["postmarkapp.com", "wildbit.com", "activecampaign.com"],
+  },
+  {
+    brand: "Brevo",
+    names: ["brevo", "sendinblue"],
+    domains: ["brevo.com", "sendinblue.com", "brevosend.com"],
+  },
+  {
+    brand: "SparkPost",
+    names: ["sparkpost"],
+    domains: [
+      "sparkpost.com",
+      "sparkpostmail.com",
+      "messagebird.com",
+      "bird.com",
+    ],
+  },
+  {
+    brand: "Mailjet",
+    names: ["mailjet"],
+    domains: ["mailjet.com"],
+  },
+  {
+    brand: "Klaviyo",
+    names: ["klaviyo"],
+    domains: ["klaviyo.com", "klaviyomail.com"],
+  },
+  {
+    brand: "Constant Contact",
+    names: ["constant contact"],
+    domains: ["constantcontact.com"],
   },
   {
     brand: "PayPal",
@@ -226,7 +272,8 @@ export const IMPERSONATED_BRANDS: readonly ImpersonatedBrand[] = [
 /**
  * Link-rewriting services (ESP click tracking, mail-security proxies). Their
  * links never show the destination domain, so a visible-text/href mismatch
- * through one of them is normal and not a red flag.
+ * through one of them is normal and not a red flag. Wrappers that carry their
+ * destination (LINK_WRAPPERS) are unwrapped first; this list covers the rest.
  */
 export const LINK_REWRITE_DOMAINS: ReadonlySet<string> = new Set([
   "sendgrid.net",
@@ -244,11 +291,104 @@ export const LINK_REWRITE_DOMAINS: ReadonlySet<string> = new Set([
   "customeriomail.com",
   "mlsend.com",
   "klclick.com",
+  // Mailtrack / Mailsuite: per-sender open and click tracking for Gmail users
+  // (`l.gotourl.es/l/<token>`), so one person's reply carries it too.
+  "gotourl.es",
+  "mailtrack.io",
   "outlook.com",
   "urldefense.com",
   "mimecast.com",
   "google.com",
 ]);
+
+/** How a link wrapper carries the destination it redirects to. */
+export const LINK_WRAPPER_ENCODINGS = {
+  /** A query parameter holds the percent-encoded destination */
+  QUERY_PARAM: "queryParam",
+  /** The path after an opaque token is the percent-encoded destination */
+  PATH_AFTER_TOKEN: "pathAfterToken",
+  /** Proofpoint v2: `u=` with "-" for "%" and "_" for "/" */
+  PROOFPOINT_V2: "proofpointV2",
+  /** Proofpoint v3: the destination sits between "/v3/__" and "__;" */
+  PROOFPOINT_V3: "proofpointV3",
+} as const;
+
+export type LinkWrapperEncoding =
+  (typeof LINK_WRAPPER_ENCODINGS)[keyof typeof LINK_WRAPPER_ENCODINGS];
+
+/**
+ * A mail-security gateway or redirector that rewrites every link in an email
+ * to pass through itself. Organisations apply these to all mail, in both
+ * directions, so a wrapped link says nothing about the sender's intent; the
+ * destination inside it is what the phishing checks compare.
+ */
+export interface LinkWrapper {
+  service: string;
+  /** Matches this host and its subdomains */
+  host: string;
+  pathPrefix?: string;
+  encoding: LinkWrapperEncoding;
+  /** Query parameters that may carry the destination, in order of preference */
+  params?: readonly string[];
+}
+
+export const LINK_WRAPPERS: readonly LinkWrapper[] = [
+  {
+    service: "Microsoft Safe Links",
+    host: "safelinks.protection.outlook.com",
+    encoding: LINK_WRAPPER_ENCODINGS.QUERY_PARAM,
+    params: ["url"],
+  },
+  {
+    service: "Microsoft Safe Links",
+    host: "safelinks.protection.office365.us",
+    encoding: LINK_WRAPPER_ENCODINGS.QUERY_PARAM,
+    params: ["url"],
+  },
+  {
+    service: "Cisco Secure Email",
+    host: "secure-web.cisco.com",
+    encoding: LINK_WRAPPER_ENCODINGS.PATH_AFTER_TOKEN,
+  },
+  {
+    service: "Proofpoint URL Defense",
+    host: "urldefense.proofpoint.com",
+    pathPrefix: "/v2/url",
+    encoding: LINK_WRAPPER_ENCODINGS.PROOFPOINT_V2,
+    params: ["u"],
+  },
+  {
+    service: "Proofpoint URL Defense",
+    host: "urldefense.com",
+    pathPrefix: "/v3/__",
+    encoding: LINK_WRAPPER_ENCODINGS.PROOFPOINT_V3,
+  },
+  {
+    service: "Barracuda Link Protection",
+    host: "linkprotect.cudasvc.com",
+    pathPrefix: "/url",
+    encoding: LINK_WRAPPER_ENCODINGS.QUERY_PARAM,
+    params: ["a"],
+  },
+  {
+    service: "Trend Micro Click-Time Protection",
+    host: "trendmicro.com",
+    pathPrefix: "/wis/clicktime/v1/query",
+    encoding: LINK_WRAPPER_ENCODINGS.QUERY_PARAM,
+    params: ["url"],
+  },
+  {
+    // Google Calendar invites route every external link through it
+    service: "Google redirect",
+    host: "google.com",
+    pathPrefix: "/url",
+    encoding: LINK_WRAPPER_ENCODINGS.QUERY_PARAM,
+    params: ["q", "url"],
+  },
+];
+
+/** Cisco wrapping Google's redirect wrapping the destination is three deep. */
+export const MAX_LINK_UNWRAP_DEPTH = 5;
 
 /**
  * Second-level labels of multi-part public suffixes (".co.uk", ".com.au"). The

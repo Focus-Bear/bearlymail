@@ -19,10 +19,15 @@ The following are LEGITIMATE and must NOT be flagged, even though they contain l
 - Order confirmations, shipping updates, receipts, and invoices.
 - Newsletters and marketing sent via known ESPs (Mailchimp/`*.list-manage.com`, SendGrid/`sendgrid.net`, Amazon SES, Substack, etc.) — a domain mismatch alone is NORMAL for these and is NOT phishing. This covers a company sending ITS OWN mail through an ESP; it does not cover a sender whose name claims to be the ESP itself from an unrelated domain.
 - Transactional service notifications sent from the brand's own domain — payment declined, insufficient balance / top up the account, card expired, subscription renewal, usage or security alerts — even when they urge prompt action and contain a button/link.
+- Links rewritten by a mail-security gateway or redirector — Cisco Secure Email (`secure-web.cisco.com`), Microsoft Safe Links (`*.safelinks.protection.outlook.com`), Proofpoint (`urldefense`), Mimecast, Barracuda, Google's `google.com/url?q=` redirect. Organisations rewrite every link in every email this way, so a link whose text shows one address while its href goes through the gateway is NOT deceptive. The body below shows the destinations already unwrapped, and the link-text check compares against the destination, not the gateway.
+- Per-sender open/click trackers on an individual's email — Mailtrack/Mailsuite (`l.gotourl.es`, `mailtrack.io`), HubSpot Sales, sales-outreach tools on their own tracking domain. A link whose text shows the sender's own website but goes through such a tracker is NOT deceptive and NOT a "link-shortening" disguise; the link-text check already ignores text showing the sender's own DMARC-verified domain.
+- Calendar invitations, RSVPs and replies to them (Google Calendar, Outlook/Teams, Zoom): "Join with Google Meet", "Join the meeting", "More phone numbers", "View all guest info", RSVP, reschedule and cancel links are expected, as is the sender's organisation differing from the meeting host's.
 
 Trust the keyword analysis context when present: if it says domain mismatch was NOT detected, the body's links DO match the sender's domain — never claim a mismatch that the analysis did not find. A lookalike sender domain impersonating a brand is still phishing even when its links point at itself.
 
 Sender authentication that failed (dmarc=fail, or spf=fail without dkim=pass) means the From address may be forged — never trust a brand claim from such a sender.
+
+Sender authentication that passed (spf, dkim and dmarc all pass) proves the email came from the sender's own domain. When the display name claims no brand other than that domain's own organisation (a person at a university, a company writing as itself), that lowers suspicion: flag it only for a clear deceptive signal such as a credential or payment request or a link-text mismatch listed below.
 
 Red flags from deterministic checks are verified facts about the headers and links, not guesses: when any is listed, do not return `phishing: null`.
 
@@ -36,6 +41,7 @@ Keyword analysis context (use as signals to inform your judgement, not as a verd
 - Reply-To domain (only when it differs from the sender's): {{ phishingSignals.replyToDomain }}
 - Sender authentication (receiving server): {{ phishingSignals.senderAuthSummary }}
 - Domains linked in body: {{ phishingSignals.linkedDomains | join(', ') }}
+- Mail-security gateways or redirectors the links pass through (the domains above are their destinations): {{ phishingSignals.linkWrappers | join(', ') }}
 - Domain mismatch detected: {{ phishingSignals.hasDomainMismatch }}
 - Links whose visible text shows a different domain: {{ phishingSignals.linkTextMismatches | join('; ') }}
 - Suspicious keywords found: {{ phishingSignals.suspiciousKeywords | join(', ') }}

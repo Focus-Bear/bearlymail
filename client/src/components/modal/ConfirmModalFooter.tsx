@@ -45,6 +45,7 @@ export const ConfirmModalFooter: React.FC<ConfirmModalFooterProps> = ({
         display: 'flex',
         gap: theme.spacing.sm,
         justifyContent: 'flex-end',
+        marginTop: theme.spacing.lg,
       }}
     >
       {/* Cancel is the safe choice, so it takes focus and answers Enter. */}

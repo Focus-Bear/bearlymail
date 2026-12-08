@@ -6,14 +6,17 @@ import { AuthModule } from "../auth/auth.module";
 import { AwsModule } from "../aws/aws.module";
 import { CategoryKeysModule } from "../category-keys/category-keys.module";
 import { AutoResponseLog } from "../database/entities/auto-response-log.entity";
+import { CategoryArchiveStat } from "../database/entities/category-archive-stat.entity";
 import { CategoryConsolidationRun } from "../database/entities/category-consolidation-run.entity";
 import { CategoryFamily } from "../database/entities/category-family.entity";
 import { CategoryRule } from "../database/entities/category-rule.entity";
+import { CategoryRuleTombstone } from "../database/entities/category-rule-tombstone.entity";
 import { ContextAnalysis } from "../database/entities/context-analysis.entity";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { User } from "../database/entities/user.entity";
 import { UserContext } from "../database/entities/user-context.entity";
+import { WorkflowRule } from "../database/entities/workflow-rule.entity";
 import { EmailsModule } from "../emails/emails.module";
 import { LLMModule } from "../llm/llm.module";
 import { QueueModule } from "../queue/queue.module";
@@ -62,6 +65,9 @@ import { WritingStyleLearningService } from "./writing-style-learning.service";
       CategoryConsolidationRun,
       CategoryFamily,
       CategoryRule,
+      CategoryRuleTombstone,
+      CategoryArchiveStat,
+      WorkflowRule,
       User,
     ]),
     LLMModule,
@@ -106,6 +112,7 @@ import { WritingStyleLearningService } from "./writing-style-learning.service";
     ContextCrudService,
     ContextCategoryService,
     CategoryFamilyService,
+    CategoryConsolidationService,
     ContextAnalysisProgressService,
     OnboardingAnalysisStartService,
     WritingStyleLearningService,

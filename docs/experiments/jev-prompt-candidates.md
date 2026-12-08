@@ -36,6 +36,7 @@ Fixture replay of the ten routed suites with the production definitions (60 case
 | --- | --- | --- |
 | `categorise-summary.md` | Implemented: Choice over exact existing categories plus Other | Shared production/evaluation helper. Accept Choice confidence ≥0.85 (lowered from 0.9 after production shadow logs showed 91% Gemini agreement at 0.85–0.90); otherwise Gemini. |
 | `categorise-summary-jev.md` | Implemented: dedicated Choice policy | Inlines both shared policy fragments, preserves GitHub facts and actor identity. |
+| `categorise-summary-jev-github.md` | Implemented: GitHub-mail variant of the Choice policy | Used when the sender is on GitHub or the thread has GitHub facts. Adds a commit-between-siblings preface and says the relay address is never the actor. The request also sends the facts as named state fields plus `senderRole`. |
 | `check-phishing-only.md` | Choice: legitimate, phishing, insufficient evidence | Jev primary; uncertain/error → Gemini. Keep `confirm_phishing` on independent Gemini to avoid having the same model confirm itself. Preserve known ESP/link evidence rules and evaluate false positives as well as attacks. A static Jev verdict must not pretend to be a generated explanation. |
 | `check-category-duplicate.md` | Choice over existing exact category IDs plus none | Pass ordered candidates as typed metadata; do not recover identity from prose. Test related-but-distinct categories. |
 | `classify-contact-type.md` | Choice over all eight contact types | Preserve lead/customer/team/advisor/stranger/bot/partner/spammer distinctions and downstream confidence semantics. |
@@ -185,3 +186,156 @@ Caveats: these are small regression sets, partly tuned during development, not h
 ## Migration checks
 
 For each subsequent adapter, reuse production request/output code in promptfoo. Measure raw Jev and the actual Gemini fallback path independently; record fallback frequency, combined latency, token usage and API errors. Add malformed-response, timeout, threshold-boundary and missing-key tests. Do not treat concentrated probabilities as proof of correctness or permission to perform actions. Category fixtures are regressions used during tuning, not a held-out accuracy estimate.
+
+## GitHub-mail Jev prompt (2026-11-30)
+
+**Diagnosis.** Most of Jev's uncertainty on the heaviest account (100 categories) was one sibling pair: **PR Merged Notifications vs GitHub Bot PR Updates**, on human-authored, merged PRs delivered by `notifications@github.com`.
+
+- Jev usually named the right category, but at 0.5–0.7 confidence: the relay address made the sender look like a bot, even though the facts line said the PR author and actor were human.
+- Jev's prompt already carried the same rules and facts as Gemini's. The missing piece was making the actor explicit.
+
+**Change.** Only GitHub mail is affected:
+
+- Jev's state now carries the facts line split into named fields (`githubState`, `githubEvent`, `githubPrAuthor`, ...).
+- It also carries `senderRole`, which names the human or bot that acted.
+- The instructions gain a commit-between-siblings preface and say the relay address is never the actor.
+- Other mail keeps the general prompt: the same preface lowered acceptance there (34.6% → 32.9% on the holdout).
+
+**Replay.** 893 production threads the LLM step categorised in the last 30 days, on the account that makes about 97% of categorise calls:
+
+- 593 were decided by Gemini after Jev declined, and are labelled with Gemini's pick.
+- 254 were decided by Jev, and are labelled with its own pick.
+- GitHub facts were rebuilt as production builds them.
+
+Variants were tuned on 60% of rows and reported on a fixed 40% holdout. Each cell is acceptance @0.85 / agreement with the label when accepted.
+
+| Holdout (348 rows) | Gemini-labelled (234) | Jev-labelled (96) | All | Jev input tokens |
+| --- | --- | --- | --- | --- |
+| Before | 5.1% / 58.3% | 75.0% / 100% | 25.9% / 93.3% | 7,062 |
+| GitHub prompt (as shipped) | 32.9% / 90.9% | 80.2% / 100% | **46.0% / 95.0%** | 7,140 |
+
+- **By sender**, GitHub mail went from about 4% to 70% accepted at 98% agreement. Non-GitHub mail is unchanged by construction.
+- **Labelled `categorise-summary.yaml` fixtures:** 14/18 accepted, all correct, against 12/18 before.
+
+**Rejected candidates (tune split):**
+
+| Candidate | All rows: accepted / agreement | Why rejected |
+| --- | --- | --- |
+| Concise Jev-only policy (5.6K tokens) | 35.6% / 87.1% | Agreement fell |
+| Tie-break preface alone | 30.6% / 93.4% | Little gain |
+| Relay rule alone | 30.8% / 93.5% | Little gain |
+| Named GitHub fields alone | 29.0% / 93.7% | No gain |
+
+Only the combination moved Jev.
+
+**What is left.** The remaining near-ties are near-duplicate categories in the user's taxonomy:
+- Newsletters vs Marketing & Service Onboarding.
+- Meetings & Events with external people vs Industry Events.
+- Weekly Internal Progress Updates vs Automated Meeting Records.
+- Order Fulfillment vs Shipping & Delivery.
+- PR Merged Notifications vs Product Updates, for release PRs.
+
+The scratch harness and its export are kept out of the repo, because the export is user email data.
+
+
+## Two-stage categorisation (2026-11-28, behind `JEV_TWO_STAGE_CATEGORISATION`)
+
+Production logs from the week to 2026-11-27 showed single-stage Jev accepting 32% of `categorise_summary` calls (302 of 940). 97% of those calls came from one account with 102 categories, where Jev's probability spreads across near-duplicate siblings. Two-stage asks for the taxonomy family first (`categorise-summary-jev-family.md`), then for the category inside it.
+
+- Stage-1 options are the families, plus each category the taxonomy leaves unfamilied as its own option, plus Other.
+- On the 85-category fixture taxonomy (`MANY-CAT[real85]`), that is 23 options instead of 86, and the largest family has 13 categories.
+- Stage 2 declining hands Gemini only that family's categories. Stage 1 declining uses the unchanged Gemini path.
+
+Replay with `node promptfoo/replay-jev-two-stage.cjs --fixtures`, or pass an export of production cases. On the 18 labelled `categorise-summary.yaml` fixtures, both paths were 100% correct on what they accepted:
+
+| Path | Accepted |
+| --- | --- |
+| Single-stage | 13 |
+| Two-stage | 12 |
+
+The fixtures are easy, so they cannot show the gain production needs.
+
+### Production replay (2026-11-30)
+
+**Data.** 493 threads the LLM step categorised in the last 21 days on the 100-category account (101 options with Other).
+
+- 290 were decided by Gemini after Jev declined, and are labelled with Gemini's pick.
+- 160 were decided by Jev at ≥0.85, and are labelled with Jev's own pick, so they favour Jev.
+- The replay has no GitHub facts.
+- Family coverage: 84 of 100 categories are in a family, both in `user_contexts.familyId` and in the taxonomy. Stage 1 therefore offers 34 options instead of 101.
+
+| Rows | Path | Accepted | Agree with label | Wrong category, same family | Wrong family |
+| --- | --- | --- | --- | --- | --- |
+| All 493 | Single-stage @0.85 | 33.9% | 92.2% | 2.4% | 5.4% |
+| All 493 | Two-stage @0.85/0.85 | 30.2% | 92.6% | 1.3% | 6.0% |
+| 290 Gemini-labelled | Single-stage | 5.2% | 46.7% | 20.0% | 33.3% |
+| 290 Gemini-labelled | Two-stage | 4.8% | 64.3% | 7.1% | 28.6% |
+
+- **The family question is not easy for Jev.** Stage 1 cleared 0.85 on only 47% of all rows, and on only 30% of the Gemini-labelled rows.
+- **Lowering the stage-2 threshold is not supported.** On the Gemini-labelled rows, agreement at 0.5–0.85 stays at 50–65%.
+- **The family-narrowed Gemini fallback is unsafe.** When stage 2 declined, the reference category was in the family on only 83% of rows. Narrowing would remove the right answer from Gemini's list on the remaining 17%.
+- **Jev input is 6.5K tokens per case** for two-stage, against 7.0K for single-stage.
+
+**Result: two-stage accepts fewer cases at the same agreement, so `JEV_TWO_STAGE_CATEGORISATION` stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.
+
+## Priority shadow logging (2026-12-05)
+
+Jev's priority decisions are rarely trusted: over 7 days, `prioritise-email-prompts` was accepted 17% of the time and `incremental-priority-check` 31%. Three properties of the confidence rule probably explain most of the gap:
+
+- **Score confidence is the top level's probability.** A 73% critical / 27% high split (urgency 93) reads as 0.73, although the score barely moves.
+- **Yes/no confidence is |2p−1|.** P(yes)=0.85 counts as 0.70.
+- **Decision confidence is the minimum over every answer used**, so one weak answer sends the case to the fallback.
+
+Nothing recorded whether the fallback agreed with Jev's below-threshold answers, so these rules could not be recalibrated. Decisions that set `shadow` on their definition (`jev-decisions/jev-decision.types.ts`) now write two content-free lines. Acceptance is unchanged. Both are written from `LLMCoreService.generateText`, so worker and prioritisation-Lambda traffic log the same way (`/ecs/bearlymail/worker`, `/aws/lambda/bearlymail-email-prioritiser`).
+
+- **`[JEV-ANSWER-METRICS]`**, for every answer, accepted or not. Fields: `decision`, `outcome`, `confidence`, `threshold`, and `min_key` (the answer that set the minimum). Then, for each used answer key:
+  - `.conf`: documented confidence;
+  - `.p_yes`: raw P(yes), yes/no answers only;
+  - `.points`: interpolated score, Score answers only;
+  - `.sd`: standard deviation of the score in points;
+  - `.adj`: probability within ±1 level of the top level.
+
+  Use this line to count how many answers a looser rule would accept.
+- **`[JEV-DECISION-SHADOW]`**, only when Jev was below threshold and the fallback answered. Fields:
+  - `fallback_provider`: Nova and Gemini may agree differently;
+  - `agreed`: accepting Jev would have given a materially equal outcome;
+  - each side's values (`jev_*`, `fallback_*`), with per-field `*_agreed` flags;
+  - the same per-answer metrics as the metrics line.
+
+  Use this line to estimate accuracy for any band of any metric.
+
+The `agreed` rules (`jev-decisions/priority-shadow-compare.ts`):
+
+- **Prioritise:** urgency and goal alignment each within `SCORE_AGREEMENT_TOLERANCE_POINTS` (15, one Jev level).
+- **Incremental:** the same `needsFullRecalc` verdict, and the urgency delta within 15 when the recalculation would be skipped.
+
+Raw values are logged, so the tolerance can be changed afterwards. The prioritise prompt has no newsletter field, so the newsletter verdict appears only as Jev's `newsletter.p_yes`.
+
+**How to read it.** Lines end in an ANSI colour code, so parse with regexes. Agreement by ±1-level urgency mass:
+
+```
+filter @message like "[JEV-DECISION-SHADOW]"
+| parse @message /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) min_key=(?<minKey>[A-Za-z]+) fallback_provider=(?<fallbackProvider>[a-z_-]+) agreed=(?<agreed>true|false)/
+| parse @message /urgencyScore\.adj=(?<urgencyAdj>[0-9.]+)/
+| filter decision = "prioritise-email-prompts"
+| fields floor(urgencyAdj * 10) / 10 as band, if(agreed = "true", 1, 0) as agreedNum
+| stats count(*) as answers, avg(agreedNum) as agreement by band
+| sort band desc
+```
+
+Share a candidate rule would accept. Run it with and without the three rule filters and compare the counts:
+
+```
+filter @message like "[JEV-ANSWER-METRICS]"
+| parse @message /decision=(?<decision>[a-z_-]+) outcome=(?<outcome>[a-z_]+)/
+| parse @message /newsletter\.p_yes=(?<newsletterP>[0-9.]+)/
+| parse @message /urgencyScore\.adj=(?<urgencyAdj>[0-9.]+)/
+| parse @message /goalAlignmentScore\.adj=(?<goalAdj>[0-9.]+)/
+| filter decision = "prioritise-email-prompts"
+| filter newsletterP >= 0.85 or newsletterP <= 0.15
+| filter not ispresent(urgencyAdj) or urgencyAdj >= 0.9
+| filter not ispresent(goalAdj) or goalAdj >= 0.9
+| stats count(*) as answers by outcome
+```
+
+A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Agreement only covers answers that were below threshold. Accepted answers are never compared, so they are not covered. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.

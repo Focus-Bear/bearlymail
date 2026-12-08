@@ -1,35 +1,11 @@
 import type { TFunction } from 'i18next';
 
+import { formatBatchTime } from 'components/setup-wizard/batch-schedule-picker/batchSchedulePicker.helpers';
 import type { BatchSchedule } from 'hooks/settings/useBatchSchedule';
-
-import { formatTime12h } from './deliveryTimesManager.helpers';
-
-/** The delivery presets offered instead of setting days and times one by one (#482). */
-export const DELIVERY_PRESET = {
-  CALM: 'calm',
-  BALANCED: 'balanced',
-  ALWAYS_ON: 'alwaysOn',
-} as const;
-
-export type DeliveryPresetId = (typeof DELIVERY_PRESET)[keyof typeof DELIVERY_PRESET];
 
 const WEEKDAYS = [1, 2, 3, 4, 5];
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 const WEEKEND = [0, 6];
-
-const BATCHED_PRESETS: Record<
-  Exclude<DeliveryPresetId, 'alwaysOn'>,
-  Pick<BatchSchedule, 'deliveryDays' | 'deliveryTimes'>
-> = {
-  [DELIVERY_PRESET.CALM]: { deliveryDays: WEEKDAYS, deliveryTimes: ['11:00', '15:00'] },
-  [DELIVERY_PRESET.BALANCED]: { deliveryDays: WEEKDAYS, deliveryTimes: ['09:00', '11:00', '14:00', '16:00'] },
-};
-
-export const DELIVERY_PRESET_IDS: readonly DeliveryPresetId[] = [
-  DELIVERY_PRESET.CALM,
-  DELIVERY_PRESET.BALANCED,
-  DELIVERY_PRESET.ALWAYS_ON,
-];
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
@@ -43,36 +19,6 @@ function sameItems(left: readonly (number | string)[], right: readonly (number |
     .map(String)
     .sort()
     .every((value, index) => value === sortedRight[index]);
-}
-
-/**
- * The schedule with a preset applied. "Always on" only turns batching off, so
- * the user's days and times come back if they pick Calm or Balanced again.
- */
-export function applyDeliveryPreset(schedule: BatchSchedule, presetId: DeliveryPresetId): BatchSchedule {
-  if (presetId === DELIVERY_PRESET.ALWAYS_ON) {
-    return { ...schedule, isEnabled: false };
-  }
-  const preset = BATCHED_PRESETS[presetId];
-  return {
-    ...schedule,
-    isEnabled: true,
-    deliveryDays: [...preset.deliveryDays],
-    deliveryTimes: [...preset.deliveryTimes],
-  };
-}
-
-/** Which preset the schedule matches, or null when the user set their own days or times. */
-export function activeDeliveryPreset(schedule: BatchSchedule): DeliveryPresetId | null {
-  if (!schedule.isEnabled) {
-    return DELIVERY_PRESET.ALWAYS_ON;
-  }
-  const match = (Object.keys(BATCHED_PRESETS) as (keyof typeof BATCHED_PRESETS)[]).find(
-    id =>
-      sameItems(schedule.deliveryDays, BATCHED_PRESETS[id].deliveryDays) &&
-      sameItems(schedule.deliveryTimes, BATCHED_PRESETS[id].deliveryTimes)
-  );
-  return match ?? null;
 }
 
 /**
@@ -119,7 +65,7 @@ export function describeDeliverySchedule(schedule: BatchSchedule, translate: TFu
   if (!canSaveDeliverySchedule(schedule)) {
     return translate('settings.delivery.summary.incomplete');
   }
-  const times = joinList([...schedule.deliveryTimes].sort().map(formatTime12h), translate);
+  const times = joinList([...schedule.deliveryTimes].sort().map(formatBatchTime), translate);
   const sentence = translate('settings.delivery.summary.batched', {
     times,
     days: describeDays(schedule.deliveryDays, translate),

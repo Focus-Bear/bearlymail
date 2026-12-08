@@ -58,7 +58,8 @@ export const DeliveryTimezoneSelect: React.FC<{ timezone: string; onChange: (tz:
           fontSize: theme.typography.fontSize.sm,
           backgroundColor: theme.colors.background.paper,
           color: theme.colors.text.primary,
-          minWidth: '250px',
+          minWidth: 'min(250px, 100%)',
+          maxWidth: '100%',
         }}
       >
         {TIMEZONE_OPTIONS.map(tz => (

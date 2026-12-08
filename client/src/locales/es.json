@@ -2017,7 +2017,7 @@
           },
           "section1": {
             "title": "Cambiar las horas de entrega",
-            "content": "Ve a Ajustes → Entrega de correo electrónico → Agrupación de correos electrónicos y elige Calma (dos veces al día de lunes a viernes), Equilibrado (cuatro veces al día de lunes a viernes) o Siempre activo (en cuanto llega). Para ponerlo a tu gusto, haz clic en Cambiar, elige los Días de entrega, añade o quita Plazos de entrega y selecciona tu zona horaria. Los cambios se guardan solos."
+            "content": "Ve a Ajustes → Entrega de correo electrónico → Agrupación de correos electrónicos y haz clic en Cambiar. Elige con qué frecuencia llega el correo (Dos veces al día, Tres veces o Cuatro veces), ajusta la hora de cada lote y elige los Días de entrega y tu zona horaria. Los cambios se guardan solos. No se recomienda desactivar la agrupación porque fragmenta tu concentración, así que el botón Mantén pulsado para desactivar la agrupación solo funciona si lo mantienes pulsado durante 5 segundos."
           },
           "section2": {
             "title": "Los urgentes llegan igualmente",
@@ -2095,7 +2095,7 @@
           "section0": {
             "title": "Entrega de correo electrónico",
             "item0": "Cuentas de Correo: conecta Gmail, Outlook / Office 365, Zoho o cualquier cuenta IMAP. Vuelve a conectar una cuenta aquí si deja de sincronizarse.",
-            "item1": "Agrupación de correos electrónicos: con qué frecuencia llega el correo (Calma, Equilibrado o Siempre activo), o tus propios días y horas.",
+            "item1": "Agrupación de correos electrónicos: con qué frecuencia llega el correo (Dos veces al día, Tres veces o Cuatro veces), la hora de cada lote y tus días de entrega.",
             "item2": "Suscripciones a boletines: date de baja de varias listas de correo a la vez.",
             "item3": "Remitentes bloqueados: desbloquea personas y bloquea palabras clave en el asunto.",
             "item4": "Firma de Correo Electrónico y Seguimiento de aperturas."
@@ -6081,20 +6081,11 @@
         "incomplete": "Elige al menos un día y una hora. Tu horario se guarda cuando tenga ambos.",
         "and": "y"
       },
-      "presets": {
-        "label": "¿Con qué frecuencia debe llegar el correo?",
-        "calm": {
-          "label": "Calma",
-          "hint": "Dos veces al día de lunes a viernes"
-        },
-        "balanced": {
-          "label": "Equilibrado",
-          "hint": "Cuatro veces al día de lunes a viernes"
-        },
-        "alwaysOn": {
-          "label": "Siempre activo",
-          "hint": "En cuanto llega"
-        }
+      "turnOn": "Volver a activar la agrupación",
+      "turnOff": {
+        "label": "Mantén pulsado para desactivar la agrupación",
+        "warning": "No se recomienda. Sin agrupación, cada correo llega en cuanto se recibe, lo que fragmenta tu concentración. Para desactivarla, mantén pulsado el botón durante 5 segundos.",
+        "holding": "Sigue pulsando para desactivar la agrupación…"
       }
     },
     "emailAccounts": {

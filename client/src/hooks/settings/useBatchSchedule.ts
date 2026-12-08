@@ -24,7 +24,6 @@ function defaultBatchSchedule(): BatchSchedule {
 export const useBatchSchedule = () => {
   const [batchSchedule, setBatchSchedule] = useState<BatchSchedule>(defaultBatchSchedule);
   const [savedBatchSchedule, setSavedBatchSchedule] = useState<BatchSchedule | null>(null);
-  const [newDeliveryTime, setNewDeliveryTime] = useState('');
 
   const isBatchScheduleDirty =
     savedBatchSchedule !== null && JSON.stringify(batchSchedule) !== JSON.stringify(savedBatchSchedule);
@@ -66,10 +65,8 @@ export const useBatchSchedule = () => {
 
   return {
     batchSchedule,
-    newDeliveryTime,
     isBatchScheduleDirty,
     setBatchSchedule,
-    setNewDeliveryTime,
     fetchBatchSchedule,
     updateBatchSchedule,
   };

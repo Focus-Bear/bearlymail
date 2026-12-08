@@ -1,5 +1,5 @@
 /**
- * Settings declutter (#482): the delivery schedule as a sentence with presets,
+ * Settings declutter (#482): the delivery schedule as a sentence with the onboarding batch picker behind Change,
  * a closed "Advanced" section, and settings that save themselves (no Save
  * buttons). Saves are faked with a short delay so "Saving…" / "Saved ✓" show.
  */
@@ -21,21 +21,20 @@ const FAKE_SAVE_MS = 400;
 
 const fakeSave = () => new Promise<void>(resolve => setTimeout(resolve, FAKE_SAVE_MS));
 
-const DeliverySchedule: React.FC = () => {
-  const [schedule, setSchedule] = useState<BatchSchedule>({
-    deliveryDays: [1, 2, 3, 4, 5],
-    deliveryTimes: ['11:00', '15:00'],
-    timezone: 'Australia/Melbourne',
-    isEnabled: true,
-    urgentBypassSchedule: true,
-  });
-  const [newTime, setNewTime] = useState('');
+const TWICE_DAILY_SCHEDULE: BatchSchedule = {
+  deliveryDays: [1, 2, 3, 4, 5],
+  deliveryTimes: ['11:00', '15:00'],
+  timezone: 'Australia/Melbourne',
+  isEnabled: true,
+  urgentBypassSchedule: true,
+};
+
+const DeliverySchedule: React.FC<{ initial?: BatchSchedule }> = ({ initial = TWICE_DAILY_SCHEDULE }) => {
+  const [schedule, setSchedule] = useState<BatchSchedule>(initial);
   return (
     <EmailBatchingSection
       batchSchedule={schedule}
-      newDeliveryTime={newTime}
       onBatchScheduleChange={setSchedule}
-      onNewDeliveryTimeChange={setNewTime}
       onSaveBatchSchedule={async () => {
         await fakeSave();
         return true;
@@ -74,6 +73,10 @@ export default meta;
 type Story = StoryObj;
 
 export const DeliveryScheduleCard: Story = { render: () => <DeliverySchedule /> };
+
+export const DeliveryScheduleBatchingOff: Story = {
+  render: () => <DeliverySchedule initial={{ ...TWICE_DAILY_SCHEDULE, isEnabled: false }} />,
+};
 
 export const Advanced: Story = {
   render: () => (

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { theme } from 'theme/theme';
 
 import { COLOR_TRANSPARENT } from 'constants/colors';
@@ -13,16 +14,22 @@ interface DeliveryScheduleSummaryProps {
   /** Id of the days/times/time zone editor that "Change" opens. */
   editorId: string;
   onToggleEditing: () => void;
+  onTurnBatchingOn: () => void;
 }
 
-/** The schedule as one plain sentence, with one "Change" button for the details (#482). */
+/**
+ * The schedule as one plain sentence, with one "Change" button for the details
+ * (#482). With batching off the button turns it back on instead.
+ */
 export const DeliveryScheduleSummary: React.FC<DeliveryScheduleSummaryProps> = ({
   schedule,
   isEditing,
   editorId,
   onToggleEditing,
+  onTurnBatchingOn,
 }) => {
   const { t } = useTranslation();
+  const isBatchingOff = !schedule.isEnabled;
 
   return (
     <div
@@ -46,9 +53,9 @@ export const DeliveryScheduleSummary: React.FC<DeliveryScheduleSummaryProps> = (
       </p>
       <button
         type="button"
-        aria-expanded={isEditing}
-        aria-controls={editorId}
-        onClick={onToggleEditing}
+        aria-expanded={isBatchingOff ? undefined : isEditing}
+        aria-controls={isBatchingOff ? undefined : editorId}
+        onClick={isBatchingOff ? onTurnBatchingOn : onToggleEditing}
         style={{
           flexShrink: 0,
           padding: `${theme.spacing.xs} ${theme.spacing.md}`,
@@ -60,8 +67,15 @@ export const DeliveryScheduleSummary: React.FC<DeliveryScheduleSummaryProps> = (
           cursor: 'pointer',
         }}
       >
-        {isEditing ? t('settings.delivery.done') : t('settings.delivery.change')}
+        {summaryButtonLabel(isBatchingOff, isEditing, t)}
       </button>
     </div>
   );
 };
+
+function summaryButtonLabel(isBatchingOff: boolean, isEditing: boolean, translate: TFunction): string {
+  if (isBatchingOff) {
+    return translate('settings.delivery.turnOn');
+  }
+  return isEditing ? translate('settings.delivery.done') : translate('settings.delivery.change');
+}

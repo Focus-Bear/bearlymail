@@ -204,10 +204,8 @@ const Settings: React.FC = () => {
             batchSchedule={settingsData.batchSchedule}
             blockedSenders={settingsData.blockedSenders}
             blockedKeywords={settingsData.blockedKeywords}
-            newDeliveryTime={settingsData.newDeliveryTime}
             onFetchData={settingsData.fetchData}
             onBatchScheduleChange={settingsData.setBatchSchedule}
-            onNewDeliveryTimeChange={settingsData.setNewDeliveryTime}
             onSaveBatchSchedule={settingsData.updateBatchSchedule}
             onUnblockSender={settingsData.handleUnblockSender}
             onUnblockKeyword={settingsData.handleUnblockKeyword}

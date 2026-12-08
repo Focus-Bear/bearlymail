@@ -2,13 +2,7 @@ import type { TFunction } from 'i18next';
 
 import type { BatchSchedule } from 'hooks/settings/useBatchSchedule';
 
-import {
-  activeDeliveryPreset,
-  applyDeliveryPreset,
-  canSaveDeliverySchedule,
-  DELIVERY_PRESET,
-  describeDeliverySchedule,
-} from './deliverySchedule.helpers';
+import { canSaveDeliverySchedule, describeDeliverySchedule } from './deliverySchedule.helpers';
 
 const EN_TEXT: Record<string, string> = {
   'settings.delivery.summary.alwaysOn': 'New email shows up as soon as it arrives.',
@@ -78,31 +72,6 @@ describe('describeDeliverySchedule', () => {
     expect(describeDeliverySchedule(schedule({ deliveryTimes: [] }), translate)).toBe(
       'Pick at least one day and one time.'
     );
-  });
-});
-
-describe('delivery presets', () => {
-  it('recognises Calm and Balanced in any order, and a hand-made schedule as none', () => {
-    expect(activeDeliveryPreset(schedule({ deliveryTimes: ['15:00', '11:00'] }))).toBe(DELIVERY_PRESET.CALM);
-    expect(activeDeliveryPreset(applyDeliveryPreset(schedule(), DELIVERY_PRESET.BALANCED))).toBe(
-      DELIVERY_PRESET.BALANCED
-    );
-    expect(activeDeliveryPreset(schedule({ deliveryTimes: ['10:00'] }))).toBeNull();
-  });
-
-  it('Always on turns batching off but keeps the days and times to come back to', () => {
-    const custom = schedule({ deliveryTimes: ['10:00'] });
-    const alwaysOn = applyDeliveryPreset(custom, DELIVERY_PRESET.ALWAYS_ON);
-
-    expect(alwaysOn.isEnabled).toBe(false);
-    expect(alwaysOn.deliveryTimes).toEqual(['10:00']);
-    expect(activeDeliveryPreset(alwaysOn)).toBe(DELIVERY_PRESET.ALWAYS_ON);
-  });
-
-  it('picking Calm turns batching back on and keeps the time zone', () => {
-    const calm = applyDeliveryPreset(schedule({ isEnabled: false, timezone: 'Asia/Manila' }), DELIVERY_PRESET.CALM);
-
-    expect(calm).toMatchObject({ isEnabled: true, timezone: 'Asia/Manila', deliveryTimes: ['11:00', '15:00'] });
   });
 });
 

@@ -1658,20 +1658,11 @@
         "incomplete": "Pick at least one day and one time. Your schedule saves once it has both.",
         "and": "and"
       },
-      "presets": {
-        "label": "How often should email arrive?",
-        "calm": {
-          "label": "Calm",
-          "hint": "Twice a day on weekdays"
-        },
-        "balanced": {
-          "label": "Balanced",
-          "hint": "Four times a day on weekdays"
-        },
-        "alwaysOn": {
-          "label": "Always on",
-          "hint": "As soon as it arrives"
-        }
+      "turnOn": "Turn batching back on",
+      "turnOff": {
+        "label": "Hold to turn off batching",
+        "warning": "Not recommended. Without batching, every email lands the moment it arrives, which fragments your focus. To turn it off, press and hold for 5 seconds.",
+        "holding": "Keep holding to turn off batching…"
       }
     },
     "emailAccounts": {
@@ -3325,7 +3316,7 @@
           },
           "section1": {
             "title": "Changing your delivery times",
-            "content": "Go to Settings → Email Delivery → Email Batching and choose Calm (twice a day on weekdays), Balanced (four times a day on weekdays) or Always on (as soon as it arrives). To set your own, click Change, then pick the Delivery Days, add or remove Delivery Times and choose your timezone. Changes save by themselves."
+            "content": "Go to Settings → Email Delivery → Email Batching and click Change. Choose how often email arrives (Twice daily, Three times or Four times), set each batch time, and pick your Delivery Days and timezone. Changes save by themselves. Turning batching off isn't recommended because it fragments your focus, so the Hold to turn off batching button only works if you hold it for 5 seconds."
           },
           "section2": {
             "title": "Urgent emails still get through",
@@ -3403,7 +3394,7 @@
           "section0": {
             "title": "Email Delivery",
             "item0": "Email Accounts: connect Gmail, Outlook / Office 365, Zoho or any IMAP account. Reconnect an account here if it stops syncing.",
-            "item1": "Email Batching: how often email arrives (Calm, Balanced or Always on), or your own days and times.",
+            "item1": "Email Batching: how often email arrives (Twice daily, Three times or Four times), the batch times, and your delivery days.",
             "item2": "Newsletter Subscriptions: unsubscribe from several mailing lists at once.",
             "item3": "Blocked Senders: unblock people, and block keywords in subject lines.",
             "item4": "Email Signature and Open tracking."

@@ -12,7 +12,11 @@ import {
   UserContext,
 } from "../database/entities/user-context.entity";
 import { LLMCoreService } from "../llm/llm-core.service";
-import { MAX_BOOTSTRAP_CATEGORIES } from "./proto-categories.constants";
+import {
+  LARGE_TAXONOMY_CATEGORY_COUNT,
+  LARGE_TAXONOMY_PROMOTION_THRESHOLD,
+  MAX_BOOTSTRAP_CATEGORIES,
+} from "./proto-categories.constants";
 import { ProtoCategoriesService } from "./proto-categories.service";
 
 const mockProtoCategoryRepo = () => ({
@@ -558,6 +562,63 @@ describe("ProtoCategoriesService", () => {
       await expect(
         service.assignThreadToProtoCategory("missing-id", "thread-1"),
       ).rejects.toThrow(NotFoundException);
+    });
+
+    const assignToProtoWithCount = async (
+      emailCount: number,
+      realCategoryCount: number,
+    ) => {
+      (service["emailThreadRepository"].update as jest.Mock).mockResolvedValue(
+        {},
+      );
+      protoCategoryRepo.increment.mockResolvedValue({});
+      const proto = {
+        id: "proto-1",
+        userId: "user-1",
+        name: "GitHub Release Notifications",
+        emailCount,
+        isPromoted: false,
+      } as ProtoCategory;
+      protoCategoryRepo.findOne.mockResolvedValue(proto);
+      userContextRepo.count.mockResolvedValue(realCategoryCount);
+      const promote = jest
+        .spyOn(service, "promoteToCategory")
+        .mockResolvedValue({ ...proto, isPromoted: true });
+      await service.assignThreadToProtoCategory(proto.id, "thread-1");
+      return promote;
+    };
+
+    it("promotes at the standard threshold for a mid-sized taxonomy", async () => {
+      const promote = await assignToProtoWithCount(
+        ProtoCategory.PROMOTION_THRESHOLD,
+        LARGE_TAXONOMY_CATEGORY_COUNT - 1,
+      );
+      expect(promote).toHaveBeenCalled();
+    });
+
+    it("holds promotion at the standard threshold once the taxonomy is large", async () => {
+      const promote = await assignToProtoWithCount(
+        ProtoCategory.PROMOTION_THRESHOLD,
+        LARGE_TAXONOMY_CATEGORY_COUNT,
+      );
+      expect(promote).not.toHaveBeenCalled();
+    });
+
+    it("promotes at the large-taxonomy threshold", async () => {
+      const promote = await assignToProtoWithCount(
+        LARGE_TAXONOMY_PROMOTION_THRESHOLD,
+        LARGE_TAXONOMY_CATEGORY_COUNT + 20,
+      );
+      expect(promote).toHaveBeenCalled();
+    });
+
+    it("skips the category count below the standard threshold", async () => {
+      const promote = await assignToProtoWithCount(
+        ProtoCategory.PROMOTION_THRESHOLD - 1,
+        LARGE_TAXONOMY_CATEGORY_COUNT,
+      );
+      expect(promote).not.toHaveBeenCalled();
+      expect(userContextRepo.count).not.toHaveBeenCalled();
     });
   });
 

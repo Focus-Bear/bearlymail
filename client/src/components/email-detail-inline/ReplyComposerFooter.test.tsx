@@ -278,6 +278,15 @@ describe('ReplyComposerFooter', () => {
       expect(sendButton).toBeDisabled();
     });
 
+    it('enables Send for a forward with no note, and sends it', () => {
+      render(<ReplyComposerFooter {...defaultProps} draft="" replyMode="forward" />);
+
+      const sendButton = screen.getByRole('button', { name: 'emailDetail.send' });
+      expect(sendButton).toBeEnabled();
+      fireEvent.click(sendButton);
+      expect(defaultProps.onSend).toHaveBeenCalledTimes(1);
+    });
+
     it('disables Send button while sending', () => {
       render(<ReplyComposerFooter {...defaultProps} sending />);
 

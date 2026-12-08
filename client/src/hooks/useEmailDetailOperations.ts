@@ -18,6 +18,7 @@ import { emailMentionsGitHub } from 'utils/githubUtils';
 import { replaceBlobUrlsWithCids } from 'utils/inlineImageUtils';
 import { PENDING_SEND_KIND, rememberPendingSend } from 'utils/pendingSends';
 import { captureEvent } from 'utils/posthog';
+import { canSendReplyDraft } from 'utils/replyDraftRequirement';
 import { resolveReplyInboxMode } from 'utils/suggestRepliesRequest';
 import { getCurrentTimeInTimezone } from 'utils/timezoneUtils';
 import { buildToneCheckContext } from 'utils/toneCheckContext';
@@ -50,7 +51,7 @@ import { useEmailDetailActionItems } from './useEmailDetailActionItems';
 import { useEmailDetailArchiveOps } from './useEmailDetailArchiveOps';
 import { useEmailDetailDraftOps } from './useEmailDetailDraftOps';
 import { EmailDetailOperationsOptions, EmailDetailState } from './useEmailDetailOperations.types';
-import { routeAfterSend, SendReplyPayload, sendReplyRequest } from './useEmailDetailSendHelpers';
+import { routeAfterSend, SendReplyPayload, sendReplyRequest, shouldCheckTone } from './useEmailDetailSendHelpers';
 
 export type { EmailDetailOperationsOptions, EmailDetailState };
 
@@ -721,15 +722,20 @@ export function useEmailDetailOperations(
         inlineImages,
         trackOpens,
       } = sendOptions;
-      const rawDraft = draftOverride || draft;
-      if (!id || !rawDraft) {
+      const rawDraft = draftOverride || draft || '';
+      if (!id || !canSendReplyDraft(rawDraft, replyMode)) {
         return;
       }
       // Swap blob: preview URLs back to cid: references before tone-check and send.
       const draftToSend = replaceBlobUrlsWithCids(rawDraft);
 
-      // Skip tone check if using revised text from tone check or dispute was already accepted
-      if (!draftOverride && !disputeResult?.accepted) {
+      if (
+        shouldCheckTone({
+          draft: draftToSend,
+          isDraftOverride: Boolean(draftOverride),
+          isDisputeAccepted: Boolean(disputeResult?.accepted),
+        })
+      ) {
         // Cancel any in-flight tone check before starting a new one
         if (toneCheckAbortRef.current) {
           toneCheckAbortRef.current.abort();

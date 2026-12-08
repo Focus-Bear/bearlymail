@@ -16,6 +16,7 @@ tests:
         1. "Customer Support": Help requests and issues from existing customers
         2. "Sales": Sales discussions, pricing, demos
         3. "HR Admin": HR communications and internal admin
+      categoryCount: 4
       currentDate: Wednesday, March 18, 2026
     assert:
       - type: javascript
@@ -43,6 +44,7 @@ tests:
         2. "Sales": Sales discussions and demos
         3. "Customer Support": Support requests from existing customers
         4. "GitHub bot notifications": Automated GitHub notifications
+      categoryCount: 4
       currentDate: Wednesday, March 18, 2026
     assert:
       - type: javascript
@@ -75,6 +77,7 @@ tests:
         1. "Customer Support": Help requests and issues from existing customers
         2. "Sales": Sales discussions, pricing, demos
         3. "GitHub bot notifications": Automated GitHub notifications
+      categoryCount: 4
       currentDate: Wednesday, March 18, 2026
     assert:
       - type: javascript
@@ -96,6 +99,63 @@ tests:
 
           if (/techcrunch/i.test(proto.name)) {
             throw new Error(`Proto name must not be source-specific, got "${proto.name}"`);
+          }
+
+          return true;
+  - description: GitHub release notification fits a broader existing GitHub category
+    vars:
+      senderName: prashantwtl
+      senderEmail: notifications@github.com
+      subject: "[Focus-Bear/Mac-App] Release v596 - v3.36.596"
+      summary: Automated GitHub notification that a new release v3.36.596 of the
+        Focus-Bear Mac-App repository was published, with a changelog of merged
+        pull requests.
+      githubFacts: "repo Focus-Bear/Mac-App; release published by a human"
+      categories: |
+        1. 🐛 Human-reported Bug Issues — New GitHub issues raised by human developers or users reporting bugs
+        2. 🔧 GitHub PR Updates — Human-sent notifications about pull requests, commits, and repository changes that are not automated bot alerts
+        3. ❌ CI/CD & QA Pipeline Failures — Automated notifications regarding failed GitHub Actions or CI pipelines
+        4. 💰 Payments & Financials — Invoices, billing and receipts
+        5. Newsletters
+      categoryCount: 74
+    assert:
+      - type: javascript
+        value: >
+          const parsed = typeof output === 'string'
+            ? JSON.parse(output.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim())
+            : output;
+          const result = parsed?.result;
+
+          if (Number(result?.existingCategoryNumber) !== 2) {
+            throw new Error("Expected the release to fit 🔧 GitHub PR Updates (2), got: " + JSON.stringify(result));
+          }
+
+          if (result.protoCategorySuggestion) {
+            throw new Error("No new category should be suggested when an existing one fits: " + JSON.stringify(result.protoCategorySuggestion));
+          }
+
+          return true;
+  - description: An empty test email stays in Other without a new category
+    vars:
+      senderName: Alex Smith
+      senderEmail: alex@example.com
+      subject: test
+      summary: You received a test email with no content.
+      categories: |
+        1. 📧 Personal Outreach — Direct communications from friends about app ideas or networking
+        2. Sales pipeline — people who are interested in buying the product
+        3. 🔧 GitHub PR Updates — Notifications about pull requests and repository changes
+      categoryCount: 74
+    assert:
+      - type: javascript
+        value: >
+          const parsed = typeof output === 'string'
+            ? JSON.parse(output.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim())
+            : output;
+          const result = parsed?.result;
+
+          if (result?.protoCategorySuggestion) {
+            throw new Error("A one-off test email must not get a new category: " + JSON.stringify(result.protoCategorySuggestion));
           }
 
           return true;

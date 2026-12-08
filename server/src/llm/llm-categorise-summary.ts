@@ -16,7 +16,11 @@ import {
 } from "../utils/category-number.util";
 import { getErrorMessage } from "../utils/error-message.util";
 import type { JevAcceptedPick, JevDeclinedPick } from "./jev-category-client";
-import { suggestProtoCategory } from "./jev-category-enrichment";
+import {
+  OTHER_REVIEW_OUTCOMES,
+  type OtherVerdictReview,
+  reviewOtherVerdict,
+} from "./jev-category-enrichment";
 import {
   JEV_OUTCOMES,
   type JevShadowOutcome,
@@ -449,20 +453,41 @@ async function categoriseWithGemini(
   return escalated;
 }
 
+/**
+ * Selects a category, then gives every "Other" verdict a second look before a
+ * new category is proposed — including one that already carries an inline
+ * suggestion — because a proposed category becomes a real one after a few
+ * more emails, and most "Other"s turn out to fit a broader existing category.
+ */
 export async function categoriseWithEscalation(
   client: CategoryModelClient,
   logger: LoggerPort,
   params: CategoriseFromSummaryParams,
 ): Promise<CategoriseFromSummaryResult | null> {
   const result = await categoriseOnlyWithEscalation(client, logger, params);
-  if (
-    !result ||
-    result.categoryName !== OTHER_CATEGORY_NAME ||
-    result.protoCategorySuggestion
-  )
-    return result;
-  const suggestion = await suggestProtoCategory(client, logger, params);
-  return suggestion
-    ? { ...result, protoCategorySuggestion: suggestion }
-    : result;
+  if (!result || result.categoryName !== OTHER_CATEGORY_NAME) return result;
+  const review = await reviewOtherVerdict(client, logger, params);
+  return review ? applyOtherVerdictReview(result, review) : result;
+}
+
+function applyOtherVerdictReview(
+  otherVerdict: CategoriseFromSummaryResult,
+  review: OtherVerdictReview,
+): CategoriseFromSummaryResult {
+  const { protoCategorySuggestion: _inlineSuggestion, ...withoutSuggestion } =
+    otherVerdict;
+  switch (review.outcome) {
+    case OTHER_REVIEW_OUTCOMES.EXISTING_CATEGORY:
+      return {
+        categoryNumber: review.categoryNumber,
+        categoryName: review.categoryName,
+        categoryConfidence: "MEDIUM",
+        reasoning: review.reasoning,
+        decisionProvider: CATEGORY_FALLBACK_PROVIDER,
+      };
+    case OTHER_REVIEW_OUTCOMES.NEW_CATEGORY:
+      return { ...otherVerdict, protoCategorySuggestion: review.suggestion };
+    case OTHER_REVIEW_OUTCOMES.STAYS_OTHER:
+      return withoutSuggestion;
+  }
 }

@@ -427,6 +427,67 @@ describe("phishing pre-checks — a real disguised link is still caught", () => 
   });
 });
 
+describe("phishing pre-checks — links through a per-sender click tracker (2026-12-07_11-40-29 update)", () => {
+  const MAILTRACK_LINK = `<a href="https://l.gotourl.es/l/0123456789abcdef?u=1234567">example-coach.ai</a>`;
+  const CUSTOM_TRACKER_LINK = `<a href="https://track.outreach-tool.example/c/abc">www.example-coach.ai</a>`;
+  const DMARC_PASS = parseAuthenticationResults(
+    "mx.google.com; spf=pass smtp.mailfrom=example-coach.ai; dkim=pass header.d=example-coach.ai; dmarc=pass header.from=example-coach.ai",
+  );
+
+  it("ignores a Mailtrack/Mailsuite tracked link, whoever sends it", () => {
+    expect(findLinkTextMismatches(MAILTRACK_LINK)).toEqual([]);
+  });
+
+  it("ignores text showing the sender's own DMARC-verified domain on an unknown tracker", () => {
+    const assessment = assessPhishingRedFlags({
+      senderDomain: "mail.example-coach.ai",
+      fromName: "Alex from Example Coach",
+      subject: "Quick idea",
+      body: "See what we do at example-coach.ai.",
+      htmlBody: CUSTOM_TRACKER_LINK,
+      senderAuthResults: DMARC_PASS,
+    });
+
+    expect(assessment.linkTextMismatches).toEqual([]);
+    expect(assessment.redFlags).toEqual([]);
+  });
+
+  it("still flags the sender's own domain on an unknown tracker without a DMARC pass", () => {
+    const baseInput = {
+      senderDomain: "example-coach.ai",
+      body: "See what we do.",
+      htmlBody: CUSTOM_TRACKER_LINK,
+    };
+    const disguise = {
+      shownDomain: "example-coach.ai",
+      linkedDomain: "outreach-tool.example",
+    };
+
+    expect(assessPhishingRedFlags(baseInput).linkTextMismatches).toEqual([
+      disguise,
+    ]);
+    expect(
+      assessPhishingRedFlags({
+        ...baseInput,
+        senderAuthResults: { spf: "pass", dkim: "pass", dmarc: "fail" },
+      }).linkTextMismatches,
+    ).toEqual([disguise]);
+  });
+
+  it("still flags another domain's text from a DMARC-verified sender", () => {
+    const assessment = assessPhishingRedFlags({
+      senderDomain: "example-coach.ai",
+      body: "Sign in to your bank.",
+      htmlBody: `<a href="https://evil.example/login">https://bank.com</a>`,
+      senderAuthResults: DMARC_PASS,
+    });
+
+    expect(assessment.linkTextMismatches).toEqual([
+      { shownDomain: "bank.com", linkedDomain: "evil.example" },
+    ]);
+  });
+});
+
 describe("findOffBrandLinkDomains", () => {
   const sendgrid = detectImpersonatedBrand("SendGrid", "foundryhealth.com");
 

@@ -50,7 +50,8 @@ export function isSentinelCategoryKey(key: string): boolean {
  * A thread is "pending categorisation" when it has no resolved category yet and
  * the refine pipeline (rules → local model → LLM) is still running for it.
  * `isProcessingPriority` is set when the email is persisted for AI processing
- * and cleared once that pipeline writes the priority + category, so it is the
+ * (and when the onboarding sort re-queues a thread still in "Other") and
+ * cleared once that pipeline writes the priority + category, so it is the
  * in-flight signal for categorisation too. A null category with the flag clear
  * is a settled "Other".
  */

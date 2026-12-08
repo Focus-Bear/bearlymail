@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import axios from 'axios';
 
+import { PRIORITY_FILTER_SOURCE } from './useInboxFilters';
 import { getActiveTabVisibleCount, reconcileActiveTabCounts, useTabCounts } from './useTabCounts';
 
 vi.mock('axios');
@@ -565,17 +566,17 @@ describe('reconcileActiveTabCounts', () => {
   it.each([
     { minPriority: 30, maxPriority: null },
     { minPriority: null, maxPriority: 30 },
-  ])('preserves all-priority totals when a manual filter narrows the list: %j', bounds => {
+  ])('preserves all-priority totals when a filter picked on Follow Up narrows the list: %j', bounds => {
     expect(reconcileActiveTabCounts({
       counts: { ...counts, followUp: 9 }, mode: 'follow-up', summary,
-      filters: { accountIds: [], categories: [], ...bounds, priorityFilterSource: 'manual' },
+      filters: { accountIds: [], categories: [], ...bounds, priorityFilterSource: PRIORITY_FILTER_SOURCE.MANUAL_EVERY_TAB },
     })).toEqual({ ...counts, followUp: 9 });
   });
 
   it('never shows fewer threads than are visible even with a manual priority filter', () => {
     expect(reconcileActiveTabCounts({
       counts, mode: 'follow-up', summary,
-      filters: { accountIds: [], categories: [], minPriority: 30, maxPriority: null, priorityFilterSource: 'manual' },
+      filters: { accountIds: [], categories: [], minPriority: 30, maxPriority: null, priorityFilterSource: PRIORITY_FILTER_SOURCE.MANUAL_EVERY_TAB },
     })).toEqual({ ...counts, followUp: 5 });
   });
 

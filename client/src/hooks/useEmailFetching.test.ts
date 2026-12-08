@@ -754,8 +754,9 @@ describe('guided priority filter is Triage-only in param builders', () => {
     categories: [],
     minPriority: 15,
     maxPriority: 30,
-    priorityFilterSource: PRIORITY_FILTER_SOURCE.MANUAL,
+    priorityFilterSource: PRIORITY_FILTER_SOURCE.MANUAL_EVERY_TAB,
   };
+  const triagePickedFilter: InboxFilter = { ...manualMediumFilter, priorityFilterSource: PRIORITY_FILTER_SOURCE.MANUAL_TRIAGE };
 
   it('summary: guided filter IS sent for triage', () => {
     const params = buildSummaryParamsImpl(MODE_TRIAGE, guidedHighFilter);
@@ -773,7 +774,12 @@ describe('guided priority filter is Triage-only in param builders', () => {
     expect(params.has('minPriority')).toBe(false);
   });
 
-  it('summary: manual filter IS sent for all three modes', () => {
+  it('summary: a filter picked on Triage is NOT sent for action', () => {
+    expect(buildSummaryParamsImpl(MODE_TRIAGE, triagePickedFilter).get('minPriority')).toBe('15');
+    expect(buildSummaryParamsImpl(MODE_ACTION, triagePickedFilter).has('minPriority')).toBe(false);
+  });
+
+  it('summary: a filter picked on Action IS sent for all three modes', () => {
     for (const mode of [MODE_TRIAGE, MODE_ACTION, MODE_FOLLOW_UP] as const) {
       const params = buildSummaryParamsImpl(mode, manualMediumFilter);
       expect(params.get('minPriority')).toBe('15');

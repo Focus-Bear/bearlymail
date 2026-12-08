@@ -3943,17 +3943,22 @@
     },
     "guidedPeek": {
       "title": "¡Bien hecho — has clasificado todos los correos de alta prioridad! 🎉",
-      "actionCount_one": "{{count}} correo por accionar",
-      "actionCount_other": "{{count}} correos por accionar",
-      "followUpCount_one": "{{count}} correo por seguir",
-      "followUpCount_other": "{{count}} correos por seguir",
-      "workSummary": "Ahora tienes {{action}} y {{followUp}}.",
       "takeActionCta": "Ponte en acción 🐎",
       "peekCta": "¡Pero quiero ver los otros correos nuevos sin leer aunque sean de baja prioridad!"
     },
+    "nextStep": {
+      "both": "Siguiente paso: abre <actionLink>Acción ({{actionCount}})</actionLink> y ocúpate de los correos que marcaste con estrella; después revisa <followUpLink>Seguimiento ({{followUpCount}})</followUpLink> para ver las respuestas que aún esperas.",
+      "actionOnly": "Siguiente paso: abre <actionLink>Acción ({{actionCount}})</actionLink> y ocúpate de los correos que marcaste con estrella.",
+      "followUpOnly": "Siguiente paso: revisa <followUpLink>Seguimiento ({{followUpCount}})</followUpLink> para ver las respuestas que aún esperas."
+    },
+    "filtersHiding": {
+      "title": "Ningún correo coincide con tus filtros",
+      "body": "Puede que haya correos en esta pestaña que tus filtros están ocultando.",
+      "clear": "Quitar filtros"
+    },
     "distractionTax": {
       "title": "¿Seguro que quieres lo nuevo y brillante?",
-      "explanation": "📬 Ya tienes {{count}} conversaciones esperando en tus listas de Acción y Seguimiento — el tú del futuro dice que primero las despejes. Echar un vistazo ahora a correos nuevos de menor prioridad es como picar antes de la cena. Demuestra que va en serio y los desbloqueamos.",
+      "explanation": "Echar un vistazo ahora a correos nuevos de menor prioridad es como picar antes de la cena. Demuestra que va en serio y los desbloqueamos.",
       "chooseMethod": "Elige cómo desbloquear",
       "method": {
         "voice": "🎙️ Dilo en voz alta",

@@ -8,6 +8,7 @@ import {
   EmptyState,
   ErrorState,
   FilteredEmptyState,
+  FiltersHidingEmailsState,
   LoadingState,
   ProgressiveUnlockPrompt,
   SyncingState,
@@ -104,6 +105,10 @@ interface EmailListStatesProps {
   existingFollowUpCount?: number;
   /** Primary CTA on the guided peek prompt: go deal with the waiting Action work. */
   onTakeAction?: () => void;
+  /** Opens the Follow Up tab from the guided next-step sentence. */
+  onOpenFollowUp?: () => void;
+  /** Whether a filter is narrowing this tab's list (Triage-scoped priority filters excluded outside Triage). */
+  hasActiveFilters?: boolean;
   /** Called when user asks to peek at lower-priority emails (min=null, max=High floor) */
   onUnlockPriorityTier?: (minPriority: number | null, maxPriority: number | null) => void;
   /** Called when user clicks "Show all emails" to clear the priority filter */
@@ -119,6 +124,8 @@ interface EmptyInboxProps {
   existingFollowUpCount: number;
   mode: InboxMode;
   onTakeAction?: () => void;
+  onOpenFollowUp?: () => void;
+  hasActiveFilters: boolean;
   onUnlockPriorityTier?: (minPriority: number | null, maxPriority: number | null) => void;
   onClearFilters?: () => void;
 }
@@ -149,9 +156,16 @@ function EmptyInboxContent({
   existingFollowUpCount,
   mode,
   onTakeAction,
+  onOpenFollowUp,
+  hasActiveFilters,
   onUnlockPriorityTier,
   onClearFilters,
 }: EmptyInboxProps): React.ReactElement {
+  // Outside Triage an empty list under a filter is not "all dealt with": say the filter is hiding them.
+  if (mode !== MODE_TRIAGE && hasActiveFilters) {
+    return <FiltersHidingEmailsState onClearFilters={onClearFilters} />;
+  }
+
   const hasActiveFilter =
     (minPriority !== null && minPriority !== undefined) || (maxPriority !== null && maxPriority !== undefined);
   // The gate/prompt is only meaningful when the user has pre-existing Action or
@@ -176,6 +190,7 @@ function EmptyInboxContent({
           actionCount={existingActionCount}
           followUpCount={existingFollowUpCount}
           onTakeAction={onTakeAction}
+          onOpenFollowUp={onOpenFollowUp}
           onPeek={() => onUnlockPriorityTier(null, HIGH_PRIORITY_THRESHOLD)}
         />
       );
@@ -260,6 +275,8 @@ export const EmailListStates: React.FC<EmailListStatesProps> = ({
   existingActionCount = 0,
   existingFollowUpCount = 0,
   onTakeAction,
+  onOpenFollowUp,
+  hasActiveFilters = false,
   onUnlockPriorityTier,
   onClearFilters,
 }) => {
@@ -299,6 +316,8 @@ export const EmailListStates: React.FC<EmailListStatesProps> = ({
         existingFollowUpCount={existingFollowUpCount}
         mode={mode}
         onTakeAction={onTakeAction}
+        onOpenFollowUp={onOpenFollowUp}
+        hasActiveFilters={hasActiveFilters}
         onUnlockPriorityTier={onUnlockPriorityTier}
         onClearFilters={onClearFilters}
       />

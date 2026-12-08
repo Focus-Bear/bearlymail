@@ -1,8 +1,9 @@
 import axios, { AxiosError } from 'axios';
+import { isAiLimitError } from 'utils/aiLimitError';
 import { SESSION_EXPIRED_REASON } from 'utils/sessionState';
 
-import { HTTP_PAYMENT_REQUIRED, HTTP_UNAUTHORIZED } from 'constants/numbers';
-import { AI_VOLUME_LIMIT_REACHED_CODE, API_ENDPOINT_USERS_ME, HTTP_METHOD_GET } from 'constants/strings';
+import { HTTP_UNAUTHORIZED } from 'constants/numbers';
+import { API_ENDPOINT_USERS_ME, HTTP_METHOD_GET } from 'constants/strings';
 
 // Augment axios's request config so callers can pass `_skipInterceptor: true`
 // without unsafe casts. When set, the response interceptor below will not
@@ -70,10 +71,7 @@ export const setupAxiosInterceptors = (
       // persistent AiLimitBanner) and still reject so callers' own error
       // handling keeps working. No throttling here — the banner ignores
       // repeat notifications while visible and rate-limits re-shows.
-      if (
-        error.response?.status === HTTP_PAYMENT_REQUIRED &&
-        error.response?.data?.code === AI_VOLUME_LIMIT_REACHED_CODE
-      ) {
+      if (isAiLimitError(error)) {
         aiLimitNotifier?.();
         return Promise.reject(error);
       }

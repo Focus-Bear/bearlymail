@@ -62,12 +62,25 @@ const retryButtonStyle: React.CSSProperties = {
   font: 'inherit',
 };
 
-/** Heading and explanation keys: an unchecked email reads as being checked, or as a failed check. */
+const UNCHECKED_TEXT_KEYS: Record<Exclude<PhishingCheckStatus, typeof PHISHING_CHECK_STATUS.IDLE>, string> = {
+  [PHISHING_CHECK_STATUS.CHECKING]: 'checking',
+  [PHISHING_CHECK_STATUS.FAILED]: 'checkFailed',
+  [PHISHING_CHECK_STATUS.AI_LIMIT_REACHED]: 'aiLimitReached',
+};
+
+/** Heading and explanation keys: an unchecked email reads as being checked, a failed check, or a skipped one. */
 function verdictTextKey(verdict: PhishingVerdict, status: PhishingCheckStatus): string {
   if (verdict !== PHISHING_VERDICTS.NOT_CHECKED || status === PHISHING_CHECK_STATUS.IDLE) {
     return verdict;
   }
-  return status === PHISHING_CHECK_STATUS.CHECKING ? 'checking' : 'checkFailed';
+  return UNCHECKED_TEXT_KEYS[status];
+}
+
+/** A check skipped at the AI limit is a gap in protection, so it looks like a warning, not a neutral "not yet". */
+function verdictStyleFor(verdict: PhishingVerdict, status: PhishingCheckStatus) {
+  const isSkippedAtAiLimit =
+    verdict === PHISHING_VERDICTS.NOT_CHECKED && status === PHISHING_CHECK_STATUS.AI_LIMIT_REACHED;
+  return VERDICT_STYLES[isSkippedAtAiLimit ? PHISHING_VERDICTS.SUSPICIOUS : verdict];
 }
 
 /**
@@ -80,7 +93,7 @@ export const PriorityTooltipPhishing: React.FC<PriorityTooltipPhishingProps> = (
   const { email, status, retry } = usePhishingCheck(emailId, storedEmail);
   const verdict = getPhishingVerdict(email);
   const textKey = verdictTextKey(verdict, status);
-  const verdictStyle = VERDICT_STYLES[verdict];
+  const verdictStyle = verdictStyleFor(verdict, status);
   const reasons = splitPhishingReasons(email.phishingReason);
   const senderChecks = formatSenderAuthResults(email.senderAuthResults);
 

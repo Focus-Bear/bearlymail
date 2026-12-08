@@ -22,6 +22,7 @@ import { PriorityCacheService } from "../priority/priority-cache.service";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { JobPerformanceTracker } from "../queue/job-performance-tracker";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { EmailsService } from "./emails.service";
 import { LLMDeterministicPriorityService } from "./llm-deterministic-priority.service";
 import { LLMPriorityBatchService } from "./llm-priority-batch.service";
@@ -61,6 +62,7 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
   let mockEmailRepository: jest.Mocked<Repository<Email>>;
   let mockThreadRepository: jest.Mocked<Repository<EmailThread>>;
   let mockTracker: jest.Mocked<JobPerformanceTracker>;
+  let mockCheckAiCapacity: jest.Mock;
   let mockStaleRuleRelease: jest.Mock;
   let mockSummaryProcessor: {
     tryIncrementalAnalysis: jest.Mock;
@@ -153,6 +155,10 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
       applyPriorityResult: jest.fn().mockResolvedValue(undefined),
     } as unknown as jest.Mocked<LLMPriorityResultService>;
 
+    mockCheckAiCapacity = jest
+      .fn()
+      .mockResolvedValue({ allowed: true, percentUsed: 0 });
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         LLMPriorityBatchService,
@@ -169,6 +175,10 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
         { provide: LLMSummaryProcessorService, useValue: mockSummaryProcessor },
         { provide: ProtoCategoriesService, useValue: mockProtoCategories },
         { provide: DebugService, useValue: mockDebug },
+        {
+          provide: SubscriptionsService,
+          useValue: { checkAiCapacity: mockCheckAiCapacity },
+        },
         {
           provide: StaleRuleCategoryService,
           useValue: { release: mockStaleRuleRelease },
@@ -214,6 +224,31 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
   afterEach(() => {
     delete process.env.USE_LAMBDA_PRIORITISATION;
     jest.restoreAllMocks();
+  });
+
+  describe("runBatchRefinement over the AI volume limit", () => {
+    it("runs no AI and releases the threads' Calculating lock", async () => {
+      process.env.USE_LAMBDA_PRIORITISATION = "true";
+      mockCheckAiCapacity.mockResolvedValue({
+        allowed: false,
+        percentUsed: 104,
+      });
+
+      const locked = await service.runBatchRefinement(
+        USER_ID,
+        ["email-1", "email-2"],
+        "worker-1",
+        mockTracker,
+      );
+
+      expect(locked).toEqual([]);
+      expect(mockSqsDispatch.dispatchBatch).not.toHaveBeenCalled();
+      expect(mockPriorityAnalysis.analyzePriorityBatch).not.toHaveBeenCalled();
+      expect(mockThreadRepository.update).toHaveBeenCalledWith(
+        expect.anything(),
+        { isProcessingPriority: false },
+      );
+    });
   });
 
   describe("runBatchRefinement with USE_LAMBDA_PRIORITISATION=true", () => {

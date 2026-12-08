@@ -21,6 +21,7 @@ import {
 import { PriorityCacheService } from "../priority/priority-cache.service";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { EmailsService } from "./emails.service";
 import { LLMDeterministicPriorityService } from "./llm-deterministic-priority.service";
 import { LLMPriorityBatchService } from "./llm-priority-batch.service";
@@ -107,6 +108,14 @@ describe("LLMPriorityBatchService — unlocks threads it does not write", () => 
             findMatchingRuleWithTrace: jest
               .fn()
               .mockResolvedValue({ match: null, snapshot: undefined }),
+          },
+        },
+        {
+          provide: SubscriptionsService,
+          useValue: {
+            checkAiCapacity: jest
+              .fn()
+              .mockResolvedValue({ allowed: true, percentUsed: 0 }),
           },
         },
         {

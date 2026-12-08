@@ -30,6 +30,7 @@ import { PriorityCacheService } from "../priority/priority-cache.service";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { JobPriority } from "../queue/job-priorities";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { EmailsService } from "./emails.service";
 import { LLMDeterministicPriorityService } from "./llm-deterministic-priority.service";
 import { LLMPriorityBatchService } from "./llm-priority-batch.service";
@@ -155,6 +156,14 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
           useValue: { findActiveByUser: jest.fn().mockResolvedValue([]) },
         },
         { provide: DebugService, useValue: { logBatch: jest.fn() } },
+        {
+          provide: SubscriptionsService,
+          useValue: {
+            checkAiCapacity: jest
+              .fn()
+              .mockResolvedValue({ allowed: true, percentUsed: 0 }),
+          },
+        },
         {
           provide: StaleRuleCategoryService,
           useValue: { release: jest.fn().mockResolvedValue(false) },

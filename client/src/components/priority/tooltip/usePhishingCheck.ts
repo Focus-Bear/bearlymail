@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
+import { isAiLimitError } from 'utils/aiLimitError';
 
 import {
   getPhishingVerdict,
@@ -13,6 +14,8 @@ export const PHISHING_CHECK_STATUS = {
   IDLE: 'idle',
   CHECKING: 'checking',
   FAILED: 'failed',
+  /** The plan's AI volume for this cycle is used up, so the check can't run. */
+  AI_LIMIT_REACHED: 'aiLimitReached',
 } as const;
 
 export type PhishingCheckStatus = (typeof PHISHING_CHECK_STATUS)[keyof typeof PHISHING_CHECK_STATUS];
@@ -58,6 +61,10 @@ export function usePhishingCheck(emailId: string | undefined, email: PhishingVer
       setCheckedVerdict({ phishingConfidence, phishingReason, phishingCheckedAt });
       setStatus(PHISHING_CHECK_STATUS.IDLE);
     } catch (error) {
+      if (isAiLimitError(error)) {
+        setStatus(PHISHING_CHECK_STATUS.AI_LIMIT_REACHED);
+        return;
+      }
       console.error('Phishing check failed:', error);
       setStatus(PHISHING_CHECK_STATUS.FAILED);
     }

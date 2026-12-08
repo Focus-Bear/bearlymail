@@ -80,6 +80,8 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
   let service: LLMPriorityBatchService;
   let mockBoss: jest.Mocked<PgBoss>;
   let mockCategoryRules: { findMatchingRuleWithTrace: jest.Mock };
+  let mockThreadRepository: jest.Mocked<Repository<EmailThread>>;
+  let mockPriorityResult: jest.Mocked<LLMPriorityResultService>;
   let ruleMatch: CategoryRuleMatch | null;
 
   const RULE_TRACE_SNAPSHOT = {
@@ -107,14 +109,14 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
       ),
     };
 
-    const mockPriorityResult = {
+    mockPriorityResult = {
       applyPriorityResult: jest.fn().mockResolvedValue(75),
     } as unknown as jest.Mocked<LLMPriorityResultService>;
 
     const mockEmailRepository = {
       find: jest.fn().mockResolvedValue([]),
     } as unknown as jest.Mocked<Repository<Email>>;
-    const mockThreadRepository = {
+    mockThreadRepository = {
       find: jest.fn().mockResolvedValue([]),
       update: jest.fn().mockResolvedValue({ affected: 1 }),
     } as unknown as jest.Mocked<Repository<EmailThread>>;
@@ -250,5 +252,74 @@ describe("LLMPriorityBatchService — category-rule enqueue (batch path)", () =>
     await service.applyBatchResults(WORKER_ID, USER_ID, [email], results, []);
 
     expect(categoryRuleJobCalls()).toHaveLength(0);
+  });
+
+  it("matches rules against the thread's cached GitHub facts for GitHub mail", async () => {
+    const prUrl = "https://github.com/Focus-Bear/backend/pull/482";
+    const email = {
+      ...makeEmail("email-gh"),
+      from: '"devin-ai-integration[bot]" <notifications@github.com>',
+      subject: "[Focus-Bear/backend] Add retry to sync (PR #482)",
+      body: `View it on GitHub: ${prUrl}`,
+      receivedAt: new Date("2026-09-01T10:00:00.000Z"),
+    } as unknown as Email;
+    mockThreadRepository.find.mockResolvedValueOnce([
+      {
+        id: email.emailThreadId,
+        githubMetadata: {
+          links: [
+            {
+              type: "pr",
+              owner: "Focus-Bear",
+              repo: "backend",
+              number: 482,
+              url: prUrl,
+              status: {
+                state: "open",
+                author: { login: "devin-ai-integration[bot]", type: "Bot" },
+              },
+              fetchedAt: "2026-09-01T11:00:00.000Z",
+            },
+          ],
+        },
+      } as unknown as EmailThread,
+    ]);
+    const results = new Map<string, BatchPriorityResult>([
+      [email.id, makeResult({ categoryConfidence: "HIGH" })],
+    ]);
+
+    await service.applyBatchResults(WORKER_ID, USER_ID, [email], results, []);
+
+    expect(mockThreadRepository.find).toHaveBeenCalledWith(
+      expect.objectContaining({
+        select: { id: true, githubMetadata: true },
+      }),
+    );
+    expect(mockCategoryRules.findMatchingRuleWithTrace).toHaveBeenCalledWith(
+      USER_ID,
+      expect.objectContaining({
+        github: expect.objectContaining({ authorKind: "bot", state: "open" }),
+      }),
+    );
+    expect(mockPriorityResult.applyPriorityResult).toHaveBeenCalledWith(
+      email,
+      expect.objectContaining({
+        githubFactsTrace: expect.stringContaining("state: open"),
+      }),
+      [],
+      USER_ID,
+      WORKER_ID,
+    );
+  });
+
+  it("skips the GitHub metadata lookup when the batch has no GitHub mail", async () => {
+    const email = makeEmail("email-plain");
+    const results = new Map<string, BatchPriorityResult>([
+      [email.id, makeResult({ categoryConfidence: "HIGH" })],
+    ]);
+
+    await service.applyBatchResults(WORKER_ID, USER_ID, [email], results, []);
+
+    expect(mockThreadRepository.find).not.toHaveBeenCalled();
   });
 });

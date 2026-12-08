@@ -321,6 +321,24 @@ export function buildGithubCategorySignals(
 }
 
 /**
+ * The signals with every fact the cached metadata cannot vouch for removed,
+ * for callers that match rules WITHOUT refreshing the metadata first (the
+ * batch and rule-skip paths). When the fetch predates the email, the state,
+ * board status and labels may have moved since (a tester drags the card to
+ * "QA passed" seconds after commenting), so they are cleared and a rule pinned
+ * to them falls through to the categoriser. The PR/issue author never changes,
+ * so the author kind is kept. Fresh signals are returned unchanged.
+ */
+export function withoutUnsettledGithubFacts(
+  signals: GithubCategorySignals | null,
+): GithubCategorySignals | null {
+  if (!signals?.metadataStale) {
+    return signals;
+  }
+  return { ...signals, state: null, projectStatuses: [], labels: [] };
+}
+
+/**
  * Whether the category step should refresh the thread's GitHub metadata
  * before running: the email is a GitHub PR/issue notification whose item has
  * no fetched status, or whose status was fetched before this email arrived.

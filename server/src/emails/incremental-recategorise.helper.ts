@@ -35,7 +35,7 @@ import {
   keptLlmStep,
   unchangedLlmStep,
 } from "./incremental-recategorise-trace.helper";
-import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
+import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
 
 /**
  * True when the local model applied priority but left the thread without a real
@@ -179,7 +179,7 @@ export async function recategoriseFromSummary(
   const decidedAt = new Date().toISOString();
 
   // 1. Deterministic category rules on the new email (no LLM).
-  const meta = buildRuleEmailMetadata(email);
+  const meta = buildRuleEmailMetadataFromThread(email, args.thread);
   const { match, snapshot } =
     await deps.categoryRulesService.peekMatchingRuleWithTrace(userId, meta);
   if (match?.categoryId) {

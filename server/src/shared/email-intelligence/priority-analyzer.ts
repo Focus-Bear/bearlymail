@@ -109,6 +109,8 @@ export type BatchEmailInput = {
   existingUrgencyScore?: number;
   /** Existing category name for the thread, used by the triage prompt to evaluate category shift. */
   existingCategory?: string;
+  /** Authoritative GitHub facts line handed to the category step, when any. */
+  githubFacts?: string;
 };
 
 export type IndividualAnalysisOptions = {
@@ -888,6 +890,7 @@ Summary: ${cleanedBody}${categoryHint}${urgencyHint}`;
         userId,
         preComputedSentimentScore: batchEmail.preComputedSentimentScore,
         userTimezone,
+        githubFacts: batchEmail.githubFacts,
       });
       results.set(batchEmail.emailKey, {
         ...individualResult,

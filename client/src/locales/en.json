@@ -593,17 +593,22 @@
     },
     "guidedPeek": {
       "title": "Well done — you've triaged all the high priority emails! 🎉",
-      "actionCount_one": "{{count}} email to action",
-      "actionCount_other": "{{count}} emails to action",
-      "followUpCount_one": "{{count}} email to follow up with",
-      "followUpCount_other": "{{count}} emails to follow up with",
-      "workSummary": "You've got {{action}} and {{followUp}} now.",
       "takeActionCta": "Take action 🐎",
       "peekCta": "Oh but I want to see the other new unread emails even though they're low priority!"
     },
+    "nextStep": {
+      "both": "Next step: open <actionLink>Action ({{actionCount}})</actionLink> and deal with the emails you starred, then check <followUpLink>Follow Up ({{followUpCount}})</followUpLink> for replies you're still waiting on.",
+      "actionOnly": "Next step: open <actionLink>Action ({{actionCount}})</actionLink> and deal with the emails you starred.",
+      "followUpOnly": "Next step: check <followUpLink>Follow Up ({{followUpCount}})</followUpLink> for replies you're still waiting on."
+    },
+    "filtersHiding": {
+      "title": "No emails match your filters",
+      "body": "There may be emails in this tab that your filters are hiding.",
+      "clear": "Clear filters"
+    },
     "distractionTax": {
       "title": "Sure you want the shiny new stuff?",
-      "explanation": "📬 You've already got {{count}} conversations waiting in your Action and Follow-Up lists — future-you says clear those first. Peeking at lower-priority new emails right now is basically snacking before dinner. Prove you really mean it and we'll unlock them.",
+      "explanation": "Peeking at lower-priority new emails right now is basically snacking before dinner. Prove you really mean it and we'll unlock them.",
       "chooseMethod": "Choose how to unlock",
       "method": {
         "voice": "🎙️ Say it out loud",

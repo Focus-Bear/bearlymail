@@ -81,6 +81,10 @@ export interface InboxContentProps {
   existingFollowUpCount?: number;
   /** Primary CTA on the guided peek prompt: go deal with the waiting Action work. */
   onTakeAction?: () => void;
+  /** Opens the Follow Up tab from the guided next-step sentence. */
+  onOpenFollowUp?: () => void;
+  /** Whether a filter is narrowing this tab's list (Triage-scoped priority filters excluded outside Triage). */
+  hasActiveFilters?: boolean;
   /** Called when user asks to peek at lower-priority emails (min=null, max=High floor) */
   onUnlockPriorityTier?: (minPriority: number | null, maxPriority: number | null) => void;
   /** Called when user clicks "Show all emails" to clear the priority filter */
@@ -137,6 +141,8 @@ export const InboxContent: React.FC<InboxContentProps> = props => {
     existingActionCount,
     existingFollowUpCount,
     onTakeAction,
+    onOpenFollowUp,
+    hasActiveFilters,
     onUnlockPriorityTier,
     onClearFilters,
     onBackFromSent,
@@ -243,6 +249,8 @@ export const InboxContent: React.FC<InboxContentProps> = props => {
     existingActionCount,
     existingFollowUpCount,
     onTakeAction,
+    onOpenFollowUp,
+    hasActiveFilters,
     onUnlockPriorityTier,
     onClearFilters,
     onBackFromSent,

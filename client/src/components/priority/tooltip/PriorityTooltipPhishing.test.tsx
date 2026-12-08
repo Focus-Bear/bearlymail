@@ -2,6 +2,9 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import axios from 'axios';
 
+import { HTTP_PAYMENT_REQUIRED } from 'constants/numbers';
+import { AI_VOLUME_LIMIT_REACHED_CODE } from 'constants/strings';
+
 import { PriorityTooltipPhishing } from './PriorityTooltipPhishing';
 import { resetAutoCheckedEmailIds } from './usePhishingCheck';
 
@@ -94,6 +97,18 @@ describe('PriorityTooltipPhishing — checking emails that were never checked', 
 
     expect(await screen.findByText(/priority\.tooltip\.phishing\.verdict\.phishing/)).toBeInTheDocument();
     expect(mockedPost).toHaveBeenCalledTimes(2);
+  });
+
+  it("says the check didn't run when the plan's AI volume is used up, with no retry", async () => {
+    mockedPost.mockRejectedValueOnce({
+      response: { status: HTTP_PAYMENT_REQUIRED, data: { code: AI_VOLUME_LIMIT_REACHED_CODE } },
+    });
+
+    render(<PriorityTooltipPhishing emailId="email-limit" email={UNCHECKED} />);
+
+    expect(await screen.findByText(/priority\.tooltip\.phishing\.verdict\.aiLimitReached/)).toBeInTheDocument();
+    expect(screen.getByText('priority.tooltip.phishing.explanation.aiLimitReached')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'common.retry' })).not.toBeInTheDocument();
   });
 
   it('checks each email automatically only once per session', async () => {

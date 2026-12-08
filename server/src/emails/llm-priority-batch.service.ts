@@ -18,6 +18,7 @@ import { PriorityCacheService } from "../priority/priority-cache.service";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { JobPerformanceTracker } from "../queue/job-performance-tracker";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { EmailsService } from "./emails.service";
 import { LLMDeterministicPriorityService } from "./llm-deterministic-priority.service";
 import { LLMPriorityResultService } from "./llm-priority-result.service";
@@ -58,6 +59,7 @@ export class LLMPriorityBatchService {
     private readonly priorityRulesService: PriorityRulesService,
     private readonly categoryRulesService: CategoryRulesService,
     private readonly staleRuleCategoryService: StaleRuleCategoryService,
+    private readonly subscriptionsService: SubscriptionsService,
     // Optional: confident local-model predictions skip the LLM batch. No-op
     // unless LOCAL_MODEL_LIVE_ENABLED is set; never throws.
     @Optional()
@@ -340,12 +342,36 @@ export class LLMPriorityBatchService {
     }
   }
 
+  /**
+   * The single refine-priority job's AI-capacity gate, for the batch job that
+   * the bulk fan-outs and the login backlog use. Without it, mail that arrived
+   * over the limit (AI deferred) still got AI priority and category later, but
+   * no summary or phishing check. Releases the "Calculating..." lock it skips.
+   */
+  private async isOverAiCapacity(
+    userId: string,
+    emailIds: string[],
+    workerId: string,
+  ): Promise<boolean> {
+    const capacity = await this.subscriptionsService.checkAiCapacity(userId);
+    if (capacity.allowed) return false;
+    this.logger.warn(
+      `[Worker ${workerId}] Skipping batch priority refinement for ${emailIds.length} emails: AI volume limit reached for user ${userId} (${capacity.percentUsed}% used)`,
+    );
+    await this.cleanupBatchOnError(userId, emailIds, []);
+    return true;
+  }
+
   async runBatchRefinement(
     userId: string,
     emailIds: string[],
     workerId: string,
     tracker: JobPerformanceTracker,
   ): Promise<string[]> {
+    if (await this.isOverAiCapacity(userId, emailIds, workerId)) {
+      tracker.finish();
+      return [];
+    }
     tracker.startPhase("dataFetch");
     const {
       emailsToProcess,

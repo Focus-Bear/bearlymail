@@ -5497,7 +5497,8 @@
           "safe": "Sin señales de phishing",
           "notChecked": "Aún no comprobado",
           "checking": "Comprobando…",
-          "checkFailed": "No se pudo comprobar ahora"
+          "checkFailed": "No se pudo comprobar ahora",
+          "aiLimitReached": "No se hizo"
         },
         "explanation": {
           "phishing": "BearlyMail marcó este correo como phishing.",
@@ -5505,7 +5506,8 @@
           "safe": "BearlyMail revisó este correo y no encontró señales de phishing.",
           "notChecked": "BearlyMail todavía no ha comprobado si este correo es phishing.",
           "checking": "BearlyMail está comprobando si este correo es phishing.",
-          "checkFailed": "La comprobación de phishing no se pudo hacer ahora. Vuelve a intentarlo en un momento."
+          "checkFailed": "La comprobación de phishing no se pudo hacer ahora. Vuelve a intentarlo en un momento.",
+          "aiLimitReached": "El procesamiento con IA de este ciclo se ha agotado, así que BearlyMail no ha comprobado si este correo es phishing. Ten cuidado con sus enlaces y archivos adjuntos. El correo nuevo se vuelve a comprobar cuando mejores tu plan o se renueve."
         }
       }
     },

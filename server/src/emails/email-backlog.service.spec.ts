@@ -5,6 +5,7 @@ import { Repository } from "typeorm";
 import { JOB_NAMES } from "../constants/job-names";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import { EmailBacklogService } from "./email-backlog.service";
 
 describe("EmailBacklogService", () => {
@@ -12,14 +13,19 @@ describe("EmailBacklogService", () => {
   let threadRepo: jest.Mocked<Repository<EmailThread>>;
   let emailRepo: jest.Mocked<Repository<Email>>;
   let boss: { send: jest.Mock; count: jest.Mock };
+  let checkAiCapacity: jest.Mock;
 
   beforeEach(async () => {
     boss = { send: jest.fn().mockResolvedValue("job-id"), count: jest.fn() };
+    checkAiCapacity = jest
+      .fn()
+      .mockResolvedValue({ allowed: true, percentUsed: 0 });
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         EmailBacklogService,
         { provide: "PG_BOSS", useValue: boss },
+        { provide: SubscriptionsService, useValue: { checkAiCapacity } },
         {
           provide: getRepositoryToken(EmailThread),
           useValue: {
@@ -80,8 +86,7 @@ describe("EmailBacklogService", () => {
         JOB_NAMES.REFINE_PRIORITY_BATCH,
         expect.objectContaining({
           userId: "user-1",
-          threadIds: ["thread-1", "thread-2"],
-          isBacklogProcessing: true,
+          emailIds: ["email-1", "email-2"],
         }),
         expect.objectContaining({
           singletonKey: "backlog-priority-user-1",
@@ -112,7 +117,7 @@ describe("EmailBacklogService", () => {
       );
     });
 
-    it("skips summary for threads with no emails", async () => {
+    it("skips threads with no emails", async () => {
       threadRepo.find.mockResolvedValue([{ id: "thread-1" }] as EmailThread[]);
       // batch query returns nothing for this thread
       mockQb([]);
@@ -120,13 +125,18 @@ describe("EmailBacklogService", () => {
       const result = await service.queueBacklogProcessing("user-1");
 
       expect(result).toEqual({ threadCount: 1 });
-      // Only priority batch, no summary
-      expect(boss.send).toHaveBeenCalledTimes(1);
-      expect(boss.send).toHaveBeenCalledWith(
-        JOB_NAMES.REFINE_PRIORITY_BATCH,
-        expect.any(Object),
-        expect.any(Object),
-      );
+      // No email to score or summarise, so nothing is queued.
+      expect(boss.send).not.toHaveBeenCalled();
+    });
+
+    it("queues nothing while the org is over its AI volume limit", async () => {
+      checkAiCapacity.mockResolvedValue({ allowed: false, percentUsed: 104 });
+
+      const result = await service.queueBacklogProcessing("user-1");
+
+      expect(result).toEqual({ threadCount: 0 });
+      expect(threadRepo.find).not.toHaveBeenCalled();
+      expect(boss.send).not.toHaveBeenCalled();
     });
 
     it("double-quotes camelCase identifiers in the latest-email subquery", async () => {

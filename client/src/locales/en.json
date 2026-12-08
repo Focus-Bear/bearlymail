@@ -5428,7 +5428,8 @@
           "safe": "No signs of phishing",
           "notChecked": "Not checked yet",
           "checking": "Checking now…",
-          "checkFailed": "Couldn't check right now"
+          "checkFailed": "Couldn't check right now",
+          "aiLimitReached": "Didn't run"
         },
         "explanation": {
           "phishing": "BearlyMail flagged this email as phishing.",
@@ -5436,7 +5437,8 @@
           "safe": "BearlyMail checked this email and found no signs of phishing.",
           "notChecked": "BearlyMail hasn't checked this email for phishing yet.",
           "checking": "BearlyMail is checking this email for phishing.",
-          "checkFailed": "The phishing check couldn't run just now. Try again in a moment."
+          "checkFailed": "The phishing check couldn't run just now. Try again in a moment.",
+          "aiLimitReached": "This cycle's AI processing is used up, so BearlyMail didn't check this email for phishing. Be careful with its links and attachments. New email is checked again once you upgrade or your plan renews."
         }
       }
     },

@@ -538,6 +538,23 @@ textarea {
     display: none;
   }
 
+  /* The scrollbar is hidden, so fade whichever edge still has buttons behind it
+   * (data attributes set by useHorizontalScrollHint) to show there is more. */
+  .rich-text-toolbar-buttons[data-more-right] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
+  .rich-text-toolbar-buttons[data-more-left] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
+    mask-image: linear-gradient(to right, transparent, #000 32px);
+  }
+
+  .rich-text-toolbar-buttons[data-more-left][data-more-right] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  }
+
   .rich-text-toolbar-buttons button {
     flex-shrink: 0;
     min-width: 36px;

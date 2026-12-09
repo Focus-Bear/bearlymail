@@ -41,4 +41,11 @@ describe('SearchForm', () => {
     expect(onSubmit).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'search.search' })).toBeDisabled();
   });
+
+  it('lets the input shrink so the Search button stays on screen on a phone', () => {
+    renderSearchForm({ query: 'invoice', loading: false });
+
+    expect(screen.getByPlaceholderText(SEARCH_INPUT_PLACEHOLDER).style.minWidth).toBe('0px');
+    expect(screen.getByRole('button', { name: 'search.search' }).style.flexShrink).toBe('0');
+  });
 });

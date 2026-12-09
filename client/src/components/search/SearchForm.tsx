@@ -32,6 +32,9 @@ export const SearchForm: React.FC<SearchFormProps> = ({ query, loading, onQueryC
           placeholder={t('search.placeholder')}
           style={{
             flex: 1,
+            // A text input won't shrink below its default ~20-character width without this,
+            // which pushed the Search button off the right edge on phones.
+            minWidth: 0,
             padding: theme.spacing.md,
             border: `2px solid ${theme.colors.border.medium}`,
             borderRadius: theme.borderRadius.md,
@@ -46,7 +49,7 @@ export const SearchForm: React.FC<SearchFormProps> = ({ query, loading, onQueryC
           type="submit"
           disabled={isQueryEmpty}
           style={{
-            padding: `${theme.spacing.md} ${theme.spacing.xl}`,
+            padding: `${theme.spacing.md} ${theme.spacing.lg}`,
             backgroundColor: loading || isQueryEmpty ? theme.colors.text.tertiary : theme.colors.primary.main,
             color: COLOR_NAMED_WHITE,
             border: STRING_NONE,
@@ -54,6 +57,8 @@ export const SearchForm: React.FC<SearchFormProps> = ({ query, loading, onQueryC
             cursor: isQueryEmpty ? 'not-allowed' : 'pointer',
             fontSize: theme.typography.fontSize.base,
             fontWeight: theme.typography.fontWeight.medium,
+            flexShrink: 0,
+            whiteSpace: 'nowrap',
           }}
         >
           {loading ? t('search.searching') : t('search.search')}

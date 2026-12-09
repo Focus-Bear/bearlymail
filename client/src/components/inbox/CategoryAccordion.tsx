@@ -179,6 +179,8 @@ interface CategoryHeaderLeftProps {
   emailCount: number;
   isExpanded: boolean;
   isPendingCategory: boolean;
+  /** Phone layout: tighter gaps and no minimum width, so short names share a row with the actions. */
+  isCompact: boolean;
   t: (tKey: string) => string;
 }
 
@@ -188,6 +190,18 @@ const categoryHeaderIdentityStyle: React.CSSProperties = {
   gap: theme.spacing.md,
   minWidth: `min(100%, ${INBOX_HEADER_TEXT_MIN_WIDTH_PX}px)`,
   flex: 1,
+};
+
+/**
+ * Sized from its content ('auto' basis, not flex: 1's zero basis) so the row only keeps the
+ * actions beside a name that fits; a longer name pushes them onto their own line instead
+ * of being squeezed into a narrow column.
+ */
+const categoryHeaderIdentityCompactStyle: React.CSSProperties = {
+  ...categoryHeaderIdentityStyle,
+  flex: '1 1 auto',
+  gap: theme.spacing.sm,
+  minWidth: 0,
 };
 
 const categoryHeaderActionsStyle: React.CSSProperties = {
@@ -207,6 +221,7 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
   emailCount,
   isExpanded,
   isPendingCategory,
+  isCompact,
   t,
 }) => {
   const [isCogHovered, setIsCogHovered] = useState(false);
@@ -234,7 +249,7 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
     minWidth: 0,
   };
   return (
-    <div style={categoryHeaderIdentityStyle}>
+    <div style={isCompact ? categoryHeaderIdentityCompactStyle : categoryHeaderIdentityStyle}>
       <span
         style={{
           transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)',
@@ -314,10 +329,11 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isArchiveAllHovered, setIsArchiveAllHovered] = useState(false);
-  // On mobile the name, count, Archive All and overflow menu can't all fit on
-  // one row without the category name being truncated to nothing. Stack the
-  // actions below the name. Wider windows can still have narrow split-view columns,
-  // so the header also wraps according to its available width.
+  // The name, count, Archive All and overflow menu share one row when they fit (a short
+  // name like "Other" on a phone, or any desktop width) and the actions wrap onto a
+  // second row when they don't. The name wraps rather than truncating, so it is never
+  // squeezed to nothing. On a phone the padding and gaps are tighter to keep the
+  // header from pushing the first email down the screen.
   const { isMobile } = useResponsiveBreakpoints();
   const showArchiveAll = hasArchiveAll && emailCount > 0;
   const hasActions = showArchiveAll || overflowItems.length > 0;
@@ -331,8 +347,8 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
           style={{
             flexShrink: 0,
             whiteSpace: 'nowrap',
-            // Roomier tap target on mobile now that the row is dedicated to actions.
-            padding: isMobile ? `${theme.spacing.sm} ${theme.spacing.md}` : `${theme.spacing.xs} ${theme.spacing.sm}`,
+            // Taller tap target on mobile; narrow side padding so it can share the row with a short name.
+            padding: isMobile ? theme.spacing.sm : `${theme.spacing.xs} ${theme.spacing.sm}`,
             borderRadius: theme.borderRadius.sm,
             border: STRING_NONE,
             backgroundColor: isArchiveAllHovered ? theme.colors.interactive.hover : 'transparent',
@@ -364,12 +380,13 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       style={{
         display: 'flex',
-        flexDirection: isMobile ? 'column' : 'row',
+        flexDirection: 'row',
         flexWrap: 'wrap',
-        alignItems: isMobile ? 'stretch' : 'center',
+        alignItems: 'center',
         justifyContent: 'space-between',
-        gap: theme.spacing.sm,
-        padding: `${theme.spacing.md} ${theme.spacing.lg}`,
+        rowGap: isMobile ? theme.spacing.xs : theme.spacing.sm,
+        columnGap: theme.spacing.sm,
+        padding: isMobile ? `${theme.spacing.sm} ${theme.spacing.md}` : `${theme.spacing.md} ${theme.spacing.lg}`,
         cursor: 'pointer',
         backgroundColor: isHovered ? theme.colors.interactive.hover : theme.colors.background.paper,
         transition: theme.transitions.fast,
@@ -386,6 +403,7 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
         emailCount={emailCount}
         isExpanded={isExpanded}
         isPendingCategory={isPendingCategory}
+        isCompact={isMobile}
         t={t}
       />
       {hasActions && <div style={categoryHeaderActionsStyle}>{actions}</div>}

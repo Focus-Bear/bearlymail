@@ -223,3 +223,45 @@ tests:
         value: |
           if (output.length !== 0) throw new Error(`Expected no reusable FAQs, got ${JSON.stringify(output)}`);
           return true;
+
+  # A made-up podcast host; the pitches are worded differently and two come
+  # from booking agencies writing on behalf of a guest.
+  - description: "Recurring guest pitches answered with the same form become one general FAQ"
+    vars:
+      pairsText: |
+        [1] Asked by: Person 1
+        Subject: Guest idea: running a bakery with ADHD
+        Question: Hi Sam, I just listened to your episode on body doubling and loved it. I'd love to come on the show and talk about running a bakery with ADHD. Could we have a quick chat to see if it's a fit?
+        User's reply: Hi Riley, thanks for reaching out. Here's the form to sign up as a guest: https://calmfocus.example/guest-form
+
+        ---
+
+        [2] Asked by: Person 2
+        Subject: Podcast guest proposal for Calm Focus
+        Question: Dear Sam, I'm reaching out on behalf of Dr Morgan Lee, a psychologist who helps founders with burnout. Would you be open to having her as a guest on Calm Focus?
+        User's reply: Thanks for getting in touch. If Dr Lee would like to come on, here's the form to apply: https://calmfocus.example/guest-form
+
+        ---
+
+        [3] Asked by: Person 3
+        Subject: Invite Prof Alex Kim to discuss executive function
+        Question: Hi Sam, I'm writing on behalf of Prof Alex Kim, a researcher in executive function. Would you consider Alex for a future episode of Calm Focus?
+        User's reply: Happy to consider Alex. Could you please fill out the form here? https://calmfocus.example/guest-form
+
+        ---
+
+        [4] Asked by: Person 4
+        Subject: Invoice 2231
+        Question: Can you confirm you received invoice 2231 for the October edit?
+        User's reply: Yes, got it, thanks. It's been approved and will be paid on Friday with the rest of the batch.
+    assert:
+      - type: javascript
+        value: |
+          if (output.length !== 1) throw new Error(`Expected exactly one FAQ, got ${JSON.stringify(output)}`);
+          const [faq] = output;
+          const ids = [...faq.pairIds].sort();
+          if (!ids.includes(1) || !ids.includes(2) || !ids.includes(3)) throw new Error(`Expected pairs 1, 2 and 3 grouped, got ${JSON.stringify(faq.pairIds)}`);
+          if (ids.includes(4)) throw new Error(`The invoice question is case-specific: ${JSON.stringify(faq)}`);
+          if (!faq.answer.includes('https://calmfocus.example/guest-form')) throw new Error(`Answer must give the form link: ${faq.answer}`);
+          if (/morgan|alex|riley/i.test(faq.question)) throw new Error(`Question must not name the person pitched: ${faq.question}`);
+          return true;

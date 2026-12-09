@@ -493,6 +493,8 @@
     "autoResponseBadge_other": "{{count}} auto-responses · Last sent {{sentAt}}",
     "autoResponseDraftBadge": "Reply draft ready",
     "autoResponseDraftBadgeTitle": "The auto-responder wrote a reply. Open the email to check it and send it.",
+    "faqDraftBadge": "Draft from your Q&A",
+    "faqDraftBadgeTitle": "Matches your Q&A \"{{question}}\" ({{confidence}}% sure). Open the email to check the draft and send it.",
     "workItemUpdates": "{{count}} update on this item",
     "workItemUpdates_other": "{{count}} updates on this item",
     "workItemUpdatesTitle": "These notifications are all about the same PR, issue or task.",

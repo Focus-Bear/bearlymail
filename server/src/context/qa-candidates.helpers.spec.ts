@@ -4,6 +4,12 @@ import {
   QA_ANSWER_KINDS,
 } from "../llm/qa-extraction-response";
 import {
+  buildPitchInboundMessages,
+  buildPitchSentReplies,
+  PITCH_FIXTURE_FORM_URL,
+  PITCH_FIXTURE_USER_EMAIL,
+} from "../test/helpers/podcast-pitch.fixtures";
+import {
   buildFixtureInboundMessages,
   buildFixtureSentReplies,
   QA_FIXTURE_THREADS,
@@ -13,6 +19,7 @@ import {
 import {
   buildQaCandidatePairs,
   countDistinctAskers,
+  findRecurringAnswerIndexes,
   formatQaPairsForPrompt,
   isAgentInstruction,
   isAnswerGroundedInReplies,
@@ -87,6 +94,46 @@ describe("looksLikeQuestion", () => {
     "Thanks, see you on Saturday.",
   ])("rejects %s", (text) => {
     expect(looksLikeQuestion(text)).toBe(false);
+  });
+
+  it.each([
+    "I'd love to come on the show and talk about sleep.",
+    "We would love to feature you in our newsletter.",
+    "I can record remotely. Would that fit your podcast",
+  ])("accepts the request %s", (text) => {
+    expect(looksLikeQuestion(text)).toBe(true);
+  });
+});
+
+describe("findRecurringAnswerIndexes", () => {
+  it("links replies that give the same form to different people, whatever else they say", () => {
+    const replies = [
+      `Hi Riley, here's the form to sign up as a guest: ${PITCH_FIXTURE_FORM_URL}`,
+      "Yes, we're open Saturdays 9am to 3pm and closed on Sundays.",
+      `Does Dr Lee identify as neurodivergent? If so, apply here: ${PITCH_FIXTURE_FORM_URL}.`,
+    ];
+
+    expect([...findRecurringAnswerIndexes(replies)].sort()).toEqual([0, 2]);
+  });
+
+  it("links replies that are mostly the same words", () => {
+    const replies = [
+      "We're open 8am to 6pm on weekdays and 9am to 3pm on Saturdays.",
+      "Hi! We're open 8am to 6pm on weekdays and 9am to 3pm on Saturdays.",
+      "Sorry, we don't groom cats, only dogs of every size.",
+    ];
+
+    expect([...findRecurringAnswerIndexes(replies)].sort()).toEqual([0, 1]);
+  });
+
+  it("ignores a link that is in more replies than one run can show, like a signature", () => {
+    const signature = "https://calmfocus.example/book-a-call";
+    const replies = Array.from(
+      { length: QA_EXTRACTION.MAX_PAIRS_PER_RUN + 1 },
+      (_, index) => `${uniqueWords(index)} ${signature}`,
+    );
+
+    expect(findRecurringAnswerIndexes(replies).size).toBe(0);
   });
 });
 
@@ -239,6 +286,119 @@ describe("buildQaCandidatePairs", () => {
     expect(pairs).toHaveLength(QA_EXTRACTION.MAX_PAIRS_PER_RUN);
   });
 });
+
+describe("buildQaCandidatePairs with a recurring request", () => {
+  const buildPitchPairs = (extraReplies: QaSentReplyFixture[] = []) =>
+    buildQaCandidatePairs({
+      sentReplies: [
+        ...buildPitchSentReplies(),
+        ...extraReplies.map((x) => x.reply),
+      ],
+      inboundMessages: [
+        ...buildPitchInboundMessages(),
+        ...extraReplies.map((x) => x.inbound),
+      ],
+      userAddresses: new Set([PITCH_FIXTURE_USER_EMAIL]),
+      automatedReplyThreadIds: new Set(),
+    });
+
+  it("keeps pitches worded differently, weeks apart, from different senders", () => {
+    const pairs = buildPitchPairs();
+    const pitchPairs = pairs.filter((pair) =>
+      pair.reply.includes(PITCH_FIXTURE_FORM_URL),
+    );
+
+    expect(pitchPairs).toHaveLength(4);
+    expect(countDistinctAskers(pitchPairs)).toBe(4);
+  });
+
+  it("keeps a pitch that asks nothing when the user answered it like the others", () => {
+    const subjects = buildPitchPairs().map((pair) => pair.subject);
+
+    expect(subjects).toContain("Sleep and ADHD episode");
+  });
+
+  it("still drops a one-off statement the user answered once", () => {
+    const subjects = buildPitchPairs().map((pair) => pair.subject);
+
+    expect(subjects).not.toContain("Great chatting");
+    expect(subjects).toContain("October edit");
+  });
+
+  it("shows the model the recurring answers first when there are more pairs than fit", () => {
+    const newerQuestions = Array.from(
+      { length: QA_EXTRACTION.MAX_PAIRS_PER_RUN },
+      (_, index) => buildOneOffQuestion(index),
+    );
+
+    const pairs = buildPitchPairs(newerQuestions);
+
+    expect(pairs).toHaveLength(QA_EXTRACTION.MAX_PAIRS_PER_RUN);
+    expect(
+      pairs.filter((pair) => pair.reply.includes(PITCH_FIXTURE_FORM_URL)),
+    ).toHaveLength(4);
+    expect(pairs.slice(0, 4).map((pair) => pair.id)).toEqual([1, 2, 3, 4]);
+    expect(
+      pairs
+        .slice(0, 4)
+        .every((pair) => pair.reply.includes(PITCH_FIXTURE_FORM_URL)),
+    ).toBe(true);
+  });
+});
+
+interface QaSentReplyFixture {
+  reply: {
+    threadId: string;
+    subject: string;
+    body: string;
+    receivedAt: Date;
+  };
+  inbound: {
+    threadId: string;
+    from: string;
+    subject: string;
+    body: string;
+    receivedAt: Date;
+  };
+}
+
+/** Words used by no other index, so no two generated replies look alike. */
+function uniqueWords(index: number): string {
+  return [
+    "alpha",
+    "bravo",
+    "charlie",
+    "delta",
+    "echo",
+    "foxtrot",
+    "golf",
+    "hotel",
+    "india",
+  ]
+    .map((word) => `${word}${index}`)
+    .join(" ");
+}
+
+/** A newer, unrelated question with its own distinct answer. */
+function buildOneOffQuestion(index: number): QaSentReplyFixture {
+  const threadId = `t-one-off-${index}`;
+  const askedAt = new Date(Date.UTC(2026, 10, 1, 9, index));
+  return {
+    inbound: {
+      threadId,
+      from: `listener${index}@example.net`,
+      subject: `Question ${index}`,
+      body: `Which episode covered topic number ${index}?`,
+      receivedAt: askedAt,
+    },
+    reply: {
+      threadId,
+      subject: `Re: Question ${index}`,
+      body: uniqueWords(index),
+      receivedAt: new Date(askedAt.getTime() + 60_000),
+    },
+  };
+}
 
 describe("isAnswerGroundedInReplies", () => {
   const replies = [

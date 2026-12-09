@@ -7,6 +7,7 @@ import {
   TRANSACTIONAL_SENDER_PATTERNS,
   TRANSACTIONAL_SUBJECT_PATTERNS,
 } from "../auto-responder/automated-email-patterns";
+import { tokenize } from "../auto-responder/qa-retrieval";
 import { QA_EXTRACTION } from "../constants/llm-constants";
 import { cleanEmailContent } from "../llm/email-content-cleaner";
 import {
@@ -52,9 +53,10 @@ export interface VerifiedFaq {
   askerCount: number;
 }
 
-// A direct question mark, or the ways people ask without one ("Could you send…").
+// A direct question mark, or the ways people ask without one ("Could you
+// send…", "I'd love to come on the show", "Would that fit your podcast").
 const REQUEST_PHRASE =
-  /\b(can|could|would|will) you\b|\bdo (you|we|i)\b|\bis (there|it)\b|\bhow (do|does|can|much|many|long)\b|\bwhat('s| is| are| does)\b|\bwhen (is|will|can|does)\b|\bwhere (is|can|do)\b|\bplease (let me know|advise|confirm|send)\b|\bwondering\b/i;
+  /\b(can|could|would|will) you\b|\bdo (you|we|i)\b|\bis (there|it)\b|\bhow (do|does|can|much|many|long)\b|\bwhat('s| is| are| does)\b|\bwhen (is|will|can|does)\b|\bwhere (is|can|do)\b|\bplease (let me know|advise|confirm|send)\b|\bwondering\b|\b(i'?d|i would|we'?d|we would) love to\b|\bwould (that|this|it) (fit|work|suit)\b/i;
 
 // "Re:" in English, German ("AW:") and Scandinavian ("SV:") mail clients.
 const REPLY_SUBJECT_PREFIX = /^\s*(re|aw|sv)\s*:/i;
@@ -64,6 +66,9 @@ const REPLY_SUBJECT_PREFIX = /^\s*(re|aw|sv)\s*:/i;
 const VERIFIABLE_FACT =
   /https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\d+(?:[.,:]\d+)*/g;
 const TRAILING_PUNCTUATION = /[.,;:!?]+$/;
+// Links and email addresses in a reply, compared across replies to spot the
+// same standard answer given to different people.
+const ANSWER_LINK = /https?:\/\/[^\s)<>"']+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 
 // "Any updates on this?", "Can you help with that?": the topic is a pointer
 // into the thread, so the question means nothing to the next asker. Limited
@@ -171,13 +176,162 @@ function labelAsker(
   return label;
 }
 
+/** A reply to a real message from a person, before it is picked for the model. */
+interface QaCandidate {
+  askerAddress: string;
+  subject: string;
+  question: string;
+  reply: string;
+  /** The message reads as a question or request on its own. */
+  asksSomething: boolean;
+}
+
+/**
+ * The message a reply answered, or undefined when the pair can never be an
+ * FAQ: new mail or forwards (no earlier message from someone else), threads
+ * the auto-responder replied in (its canned text would look like a perfect
+ * FAQ), machine mail and one-line replies.
+ */
+function toCandidate(
+  reply: QaSentReply,
+  inboundByThread: Map<string, QaInboundMessage[]>,
+  userAddresses: Set<string>,
+): QaCandidate | undefined {
+  const inbound = findQuestionFor(reply, inboundByThread, userAddresses);
+  if (!inbound || isMachineMail(inbound.from, inbound.subject)) return;
+
+  const question = cleanEmailContent(
+    inbound.body,
+    inbound.htmlBody,
+    QA_EXTRACTION.PAIR_PREVIEW_CHARS,
+  );
+  const replyText = cleanEmailContent(
+    reply.body,
+    reply.htmlBody,
+    QA_EXTRACTION.PAIR_PREVIEW_CHARS,
+  );
+  if (countWords(replyText) < QA_EXTRACTION.MIN_REPLY_WORDS) return;
+
+  return {
+    askerAddress: extractEmailAddress(inbound.from),
+    subject: inbound.subject,
+    question,
+    reply: replyText,
+    asksSomething: looksLikeQuestion(question),
+  };
+}
+
+function normaliseLink(link: string): string {
+  return link
+    .toLowerCase()
+    .replace(TRAILING_PUNCTUATION, "")
+    .replace(/\/$/, "");
+}
+
+/** The links and addresses in a reply: the surest sign of a standard answer. */
+function extractAnswerLinks(reply: string): Set<string> {
+  return new Set((reply.match(ANSWER_LINK) ?? []).map(normaliseLink));
+}
+
+/**
+ * Links that appear in so many replies they say nothing about the question:
+ * a signature, a calendar link pasted into every email. A link in more replies
+ * than the model sees in one run could not pick those replies out anyway, so
+ * small mailboxes never lose a genuinely recurring link to this.
+ */
+function findUbiquitousLinks(linkSets: Set<string>[]): Set<string> {
+  const replyCountByLink = new Map<string, number>();
+  for (const links of linkSets) {
+    for (const link of links) {
+      replyCountByLink.set(link, (replyCountByLink.get(link) ?? 0) + 1);
+    }
+  }
+  const limit = Math.max(
+    QA_EXTRACTION.MAX_PAIRS_PER_RUN,
+    Math.ceil(linkSets.length * QA_EXTRACTION.MAX_SHARED_LINK_SHARE),
+  );
+  return new Set(
+    [...replyCountByLink]
+      .filter(([, count]) => count > limit)
+      .map(([link]) => link),
+  );
+}
+
+function shareOfCommonTerms(first: Set<string>, second: Set<string>): number {
+  const union = new Set([...first, ...second]);
+  if (union.size === 0) return 0;
+  const common = [...first].filter((term) => second.has(term)).length;
+  return common / union.size;
+}
+
+function hasSharedLink(
+  first: Set<string>,
+  second: Set<string>,
+  ignored: Set<string>,
+): boolean {
+  return [...first].some((link) => second.has(link) && !ignored.has(link));
+}
+
+/**
+ * Indexes of candidates the user answered the same way for someone else: the
+ * replies share a link (a sign-up form, a price list) or most of their words.
+ * This is the user saying "I've answered this before", whatever words each
+ * asker used, so these pairs are shown to the model first.
+ */
+export function findRecurringAnswerIndexes(replies: string[]): Set<number> {
+  const linkSets = replies.map(extractAnswerLinks);
+  const termSets = replies.map((reply) => tokenize(reply));
+  const ubiquitousLinks = findUbiquitousLinks(linkSets);
+  const recurring = new Set<number>();
+  for (let first = 0; first < replies.length; first += 1) {
+    for (let second = first + 1; second < replies.length; second += 1) {
+      const isSameAnswer =
+        hasSharedLink(linkSets[first], linkSets[second], ubiquitousLinks) ||
+        shareOfCommonTerms(termSets[first], termSets[second]) >=
+          QA_EXTRACTION.MIN_REPLY_SIMILARITY;
+      if (!isSameAnswer) continue;
+      recurring.add(first);
+      recurring.add(second);
+    }
+  }
+  return recurring;
+}
+
+/** Recurring answers from different people, regardless of how they asked. */
+function findRecurringCandidates(candidates: QaCandidate[]): Set<QaCandidate> {
+  const recurringIndexes = findRecurringAnswerIndexes(
+    candidates.map((candidate) => candidate.reply),
+  );
+  const recurring = candidates.filter((_, index) =>
+    recurringIndexes.has(index),
+  );
+  // The same person getting the same answer twice is not a recurring question.
+  const askers = new Set(recurring.map((candidate) => candidate.askerAddress));
+  return askers.size >= QA_EXTRACTION.MIN_DISTINCT_ASKERS
+    ? new Set(recurring)
+    : new Set();
+}
+
+/**
+ * The pairs shown to the model: replies the user gave more than one person
+ * first, then other questions, newest first within each, up to the per-run
+ * cap. A message that does not read as a question ("I'd be a great guest for
+ * your show.") is kept only when the user answered it like other people's,
+ * because the matching reply shows it was a request.
+ */
+function pickCandidatesForModel(candidates: QaCandidate[]): QaCandidate[] {
+  const recurring = findRecurringCandidates(candidates);
+  const others = candidates.filter(
+    (candidate) => !recurring.has(candidate) && candidate.asksSomething,
+  );
+  return [...recurring, ...others].slice(0, QA_EXTRACTION.MAX_PAIRS_PER_RUN);
+}
+
 /**
  * Pairs each of the user's replies with the message it answered, keeping only
- * real questions from real people that the user answered with substance.
- * Dropped: replies with no earlier message from someone else (new mail,
- * forwards), threads the auto-responder replied in (its canned text would look
- * like a perfect FAQ), machine mail, messages with no question and one-line
- * replies. One pair per thread, so a long back-and-forth counts once.
+ * real questions and requests from real people that the user answered with
+ * substance (see {@link toCandidate}). One pair per thread, so a long
+ * back-and-forth counts once.
  */
 export function buildQaCandidatePairs(options: {
   sentReplies: QaSentReply[];
@@ -192,46 +346,31 @@ export function buildQaCandidatePairs(options: {
     automatedReplyThreadIds,
   } = options;
   const inboundByThread = groupByThread(inboundMessages);
-  const labelByAddress = new Map<string, string>();
   const usedThreads = new Set<string>();
-  const pairs: QaCandidatePair[] = [];
+  const candidates: QaCandidate[] = [];
 
   const newestFirst = [...sentReplies].sort(
     (first, second) => second.receivedAt.getTime() - first.receivedAt.getTime(),
   );
   for (const reply of newestFirst) {
-    if (pairs.length >= QA_EXTRACTION.MAX_PAIRS_PER_RUN) break;
+    if (candidates.length >= QA_EXTRACTION.MAX_CANDIDATE_PAIRS) break;
     if (usedThreads.has(reply.threadId)) continue;
     if (automatedReplyThreadIds.has(reply.threadId)) continue;
-
-    const inbound = findQuestionFor(reply, inboundByThread, userAddresses);
-    if (!inbound || isMachineMail(inbound.from, inbound.subject)) continue;
-
-    const question = cleanEmailContent(
-      inbound.body,
-      inbound.htmlBody,
-      QA_EXTRACTION.PAIR_PREVIEW_CHARS,
-    );
-    const replyText = cleanEmailContent(
-      reply.body,
-      reply.htmlBody,
-      QA_EXTRACTION.PAIR_PREVIEW_CHARS,
-    );
-    if (!looksLikeQuestion(question)) continue;
-    if (countWords(replyText) < QA_EXTRACTION.MIN_REPLY_WORDS) continue;
-
-    const askerAddress = extractEmailAddress(inbound.from);
+    const candidate = toCandidate(reply, inboundByThread, userAddresses);
+    if (!candidate) continue;
     usedThreads.add(reply.threadId);
-    pairs.push({
-      id: pairs.length + 1,
-      askerAddress,
-      askerLabel: labelAsker(askerAddress, labelByAddress),
-      subject: inbound.subject,
-      question,
-      reply: replyText,
-    });
+    candidates.push(candidate);
   }
-  return pairs;
+
+  const labelByAddress = new Map<string, string>();
+  return pickCandidatesForModel(candidates).map((candidate, index) => ({
+    id: index + 1,
+    askerAddress: candidate.askerAddress,
+    askerLabel: labelAsker(candidate.askerAddress, labelByAddress),
+    subject: candidate.subject,
+    question: candidate.question,
+    reply: candidate.reply,
+  }));
 }
 
 export function countDistinctAskers(pairs: QaCandidatePair[]): number {

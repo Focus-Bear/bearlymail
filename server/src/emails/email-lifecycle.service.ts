@@ -17,7 +17,6 @@ import { Contact } from "../database/entities/contact.entity";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import {
-  autoResponderJobKey,
   dedupeJobOptions,
   JOB_DEDUPE_WINDOW_SECONDS,
   workflowEvaluationJobKey,
@@ -36,6 +35,7 @@ import {
 } from "./explicit-urgency.helper";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.service";
+import { queueReplyPreparationJobs } from "./reply-preparation-jobs";
 
 /**
  * Handles email creation pipeline, batch decisions, post-save jobs, and blocked email handling.
@@ -806,33 +806,11 @@ export class EmailLifecycleService {
         ),
       );
 
-    this.boss
-      .send(
-        JOB_NAMES.AUTO_RESPONDER,
-        { userId, emailThreadId: savedEmail.emailThreadId },
-        {
-          priority: getJobPriority(JOB_NAMES.AUTO_RESPONDER),
-          retryLimit: 2,
-          retryDelay: 30,
-          expireInSeconds: SECONDS.HOUR,
-          ...dedupeJobOptions(
-            autoResponderJobKey(savedEmail.emailThreadId),
-            JOB_DEDUPE_WINDOW_SECONDS.AUTO_RESPONDER,
-          ),
-        },
-      )
-      .then((jobId) => {
-        if (jobId)
-          this.logger.debug(
-            `Queued auto-responder job ${jobId} for thread ${savedEmail.emailThreadId}`,
-          );
-      })
-      .catch((err) =>
-        this.logger.error(
-          `Failed to queue auto-responder job for email ${savedEmail.id}:`,
-          err,
-        ),
-      );
+    queueReplyPreparationJobs(this.boss, this.logger, {
+      id: savedEmail.id,
+      userId,
+      emailThreadId: savedEmail.emailThreadId,
+    });
 
     // Queue workflow evaluation (#1483) — delayed 60s to allow summary/priority to complete
     this.boss

@@ -8,7 +8,10 @@ import { Email } from 'types/email';
 import { MetadataIndicators } from './MetadataIndicators';
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string, options?: Record<string, unknown>) =>
+      options && 'question' in options ? `${key} ${JSON.stringify(options)}` : key,
+  }),
 }));
 
 vi.mock('theme/theme', () => ({
@@ -88,6 +91,22 @@ describe('MetadataIndicators – auto-responder draft badge', () => {
   it('does not show the badge otherwise', () => {
     render(<MetadataIndicators email={makeEmail({ hasAutoResponseDraft: false })} />);
     expect(screen.queryByTestId('auto-response-draft-badge')).not.toBeInTheDocument();
+  });
+
+  it('says a Q&A draft came from the user\'s Q&A, which question it matched and how sure it was', () => {
+    render(
+      <MetadataIndicators
+        email={makeEmail({
+          hasAutoResponseDraft: true,
+          autoDraftReason: { kind: 'faq', question: 'How can I be a guest on your podcast?', confidence: 0.934 },
+        })}
+      />,
+    );
+    const badge = screen.getByTestId('auto-response-draft-badge');
+    expect(badge).toHaveTextContent('inbox.faqDraftBadge');
+    expect(badge.getAttribute('title')).toBe(
+      'inbox.faqDraftBadgeTitle {"question":"How can I be a guest on your podcast?","confidence":93}',
+    );
   });
 });
 

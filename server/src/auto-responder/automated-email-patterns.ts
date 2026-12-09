@@ -20,6 +20,9 @@ export const AUTOMATED_SENDER_PATTERNS: readonly RegExp[] = [
   /^system@/i,
   /^support@.*\.(zendesk|freshdesk|intercom|helpscout)/i,
   /^.*@.*\.notifications\./i,
+  // A no-reply word anywhere in the local part: "sc-noreply@", "no_reply@",
+  // "billing.donotreply@".
+  /(^|[._+-])(no[-_]?reply|do[-_]?not[-_]?reply)([._+-][^@]*)?@/i,
 ];
 
 /** Subjects of auto-replies, bounces and receipts-of-delivery. */

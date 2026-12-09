@@ -4,6 +4,7 @@ import { Repository } from "typeorm";
 
 import { CategoryKeyAssignmentService } from "../category-keys/category-key-assignment.service";
 import { QUERY_LIMITS } from "../constants/query-limits";
+import { DismissedQa } from "../database/entities/dismissed-qa.entity";
 import {
   ContextKey,
   Source,
@@ -16,6 +17,7 @@ import {
 import { getErrorMessage } from "../types/common";
 import { parseCategoryName } from "../utils/category-name.util";
 import { ContextPiiRedactionService } from "./context-pii-redaction.service";
+import { parseQaValue } from "./qa-value.helpers";
 
 export interface CreateContextOptions {
   priority?: number;
@@ -34,6 +36,8 @@ export class ContextCrudService {
   constructor(
     @InjectRepository(UserContext)
     private contextRepository: Repository<UserContext>,
+    @InjectRepository(DismissedQa)
+    private dismissedQaRepository: Repository<DismissedQa>,
     private piiRedactionService: ContextPiiRedactionService,
     private categoryKeyAssignmentService: CategoryKeyAssignmentService,
   ) {}
@@ -207,7 +211,8 @@ export class ContextCrudService {
   }
 
   /**
-   * Reject (delete) an UNAPPROVED Q&A item.
+   * Reject (delete) an UNAPPROVED Q&A item, remembering its question so Q&A
+   * learning does not suggest it again.
    * Returns true if deleted, false if not found.
    */
   async rejectQA(contextId: string, userId: string): Promise<boolean> {
@@ -215,6 +220,13 @@ export class ContextCrudService {
       where: { contextId, userId, source: Source.UNAPPROVED },
     });
     if (!item) return false;
+    decryptUserContextEntityForApi(item);
+    const qa = parseQaValue(item.contextValue);
+    if (qa) {
+      await this.dismissedQaRepository.save(
+        this.dismissedQaRepository.create({ userId, question: qa.question }),
+      );
+    }
     await this.contextRepository.delete({ contextId, userId });
     return true;
   }

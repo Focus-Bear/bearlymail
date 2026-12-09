@@ -71,6 +71,7 @@ export const LLM_OP_CLASSIFY_EMAIL = "classify_email_type";
 
 // Auto-responder: Q&A answer generation
 export const LLM_OP_GENERATE_QA_ANSWER = "generate_qa_answer";
+export const LLM_OP_MATCH_FAQ_FOR_DRAFT = "match_faq_for_draft";
 
 // Auto-responder: opt-out detection
 export const LLM_OP_DETECT_OPT_OUT = "detect_opt_out";
@@ -222,6 +223,7 @@ export type LLMOperation =
   | typeof LLM_OP_ANALYZE_PRIORITY_BATCH
   | typeof LLM_OP_CLASSIFY_EMAIL
   | typeof LLM_OP_GENERATE_QA_ANSWER
+  | typeof LLM_OP_MATCH_FAQ_FOR_DRAFT
   | typeof LLM_OP_DETECT_OPT_OUT
   | typeof LLM_OP_CHECK_CUSTOM_EXCLUSION_RULES
   | typeof LLM_OP_REDACT_NAMES
@@ -290,6 +292,7 @@ export const LLM_OPERATION_LABELS: Record<LLMOperation, string> = {
   [LLM_OP_ANALYZE_PRIORITY_BATCH]: "Analyze Priority (Batch)",
   [LLM_OP_CLASSIFY_EMAIL]: "Classify Email Type",
   [LLM_OP_GENERATE_QA_ANSWER]: "Generate Q&A Answer",
+  [LLM_OP_MATCH_FAQ_FOR_DRAFT]: "Match Email to Q&A for Draft",
   [LLM_OP_DETECT_OPT_OUT]: "Detect Opt-Out",
   [LLM_OP_CHECK_CUSTOM_EXCLUSION_RULES]: "Check Custom Exclusion Rules",
   [LLM_OP_REDACT_NAMES]: "Redact Names",

@@ -2,6 +2,7 @@ import { forwardRef, Inject, Injectable, Logger } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 
+import type { ReplyDraftReason } from "../constants/domain-types";
 import { Email } from "../database/entities/email.entity";
 import { EncryptionHelper } from "../encryption/encryption.helper";
 import { buildDeterministicSummary } from "../llm/email-content-cleaner";
@@ -186,8 +187,21 @@ export class EmailInboxDecryptService {
       to: row.to ? EncryptionHelper.tryDecrypt(row.to) : null,
       cc: row.cc ? EncryptionHelper.tryDecrypt(row.cc) : null,
       sentByAutoResponder: row.sentByAutoResponder ?? false,
-      hasAutoResponseDraft: row.hasAutoResponseDraft === true,
+      ...this.preparedDraftFieldsOf(row),
     } as InboxEmail;
+  }
+
+  /** The "Reply draft ready" flag and, when recorded, why the draft was made. */
+  private preparedDraftFieldsOf(
+    row: RawEmailRow,
+  ): Pick<InboxEmail, "hasAutoResponseDraft" | "autoDraftReason"> {
+    return {
+      hasAutoResponseDraft: row.hasAutoResponseDraft === true,
+      autoDraftReason: this.decryptEncryptedJsonField<ReplyDraftReason>(
+        row.autoDraftReason ?? undefined,
+        `autoDraftReason for thread ${row.emailThreadId}`,
+      ),
+    };
   }
 
   decryptEmailLabels(row: RawEmailRow): string[] {

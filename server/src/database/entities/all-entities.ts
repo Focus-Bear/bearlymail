@@ -38,6 +38,7 @@ import { DealStage } from "./deal-stage.entity";
 import { DebugConfig } from "./debug-config.entity";
 import { DebugData } from "./debug-data.entity";
 import { DeletedAccount } from "./deleted-account.entity";
+import { DismissedQa } from "./dismissed-qa.entity";
 import { Email } from "./email.entity";
 import { EmailExport } from "./email-export.entity";
 import { EmailOpenEvent } from "./email-open-event.entity";
@@ -113,6 +114,7 @@ export const ALL_ENTITIES = [
   DebugConfig,
   DebugData,
   DeletedAccount,
+  DismissedQa,
   Email,
   EmailExport,
   EmailOpenEvent,

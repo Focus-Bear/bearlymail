@@ -7,8 +7,9 @@ import {
   type FaqDraftSkipReason,
 } from "./faq-draft.constants";
 
-// GitHub-style app accounts ("dependabot[bot]") and other self-declared bots.
-const BOT_SENDER_NAME = /\[bot\]|\bbot$/i;
+// A name ending in "[bot]" (GitHub-style app accounts such as
+// "dependabot[bot]") or in the word "bot" ("Release Bot").
+const BOT_SENDER_NAME = /(\[bot\]|\bbot)$/i;
 const DRAFT_BLOCKING_PHISHING_LEVELS: ReadonlySet<string> = new Set([
   "medium",
   "high",

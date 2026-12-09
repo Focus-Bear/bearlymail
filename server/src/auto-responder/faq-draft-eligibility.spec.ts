@@ -52,8 +52,12 @@ describe("findFaqDraftBlocker", () => {
     ],
     ["a notifications sender", { from: "notifications@github.example" }],
     [
-      "a self-declared bot",
+      "a GitHub-style app account",
       { from: "ci@builds.example", fromName: "release-bot[bot]" },
+    ],
+    [
+      "a name ending in Bot",
+      { from: "ci@builds.example", fromName: "Release Bot" },
     ],
     [
       "replies going to a no-reply address",

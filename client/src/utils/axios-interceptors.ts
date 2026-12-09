@@ -1,5 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { isAiLimitError } from 'utils/aiLimitError';
+import { promptForGooglePermission } from 'utils/googlePermissionRequired';
 import { SESSION_EXPIRED_REASON } from 'utils/sessionState';
 
 import { HTTP_UNAUTHORIZED } from 'constants/numbers';
@@ -9,12 +10,16 @@ import { API_ENDPOINT_USERS_ME, HTTP_METHOD_GET } from 'constants/strings';
 // without unsafe casts. When set, the response interceptor below will not
 // trigger logout() on a 401 — used by the logout POST itself to avoid
 // re-entering logout() when the cookie is already invalid.
+// `_skipGooglePermissionPrompt` marks a request retried after a Google grant,
+// so a second refusal fails normally instead of reopening the explainer.
 declare module 'axios' {
   interface AxiosRequestConfig {
     _skipInterceptor?: boolean;
+    _skipGooglePermissionPrompt?: boolean;
   }
   interface InternalAxiosRequestConfig {
     _skipInterceptor?: boolean;
+    _skipGooglePermissionPrompt?: boolean;
   }
 }
 
@@ -73,6 +78,12 @@ export const setupAxiosInterceptors = (
       // repeat notifications while visible and rate-limits re-shows.
       if (isAiLimitError(error)) {
         aiLimitNotifier?.();
+        return Promise.reject(error);
+      }
+
+      // An action the Google grant doesn't cover yet (archive, send… on a
+      // read-only Gmail grant): explain, ask Google, retry on return.
+      if (await promptForGooglePermission(error, originalRequest)) {
         return Promise.reject(error);
       }
 

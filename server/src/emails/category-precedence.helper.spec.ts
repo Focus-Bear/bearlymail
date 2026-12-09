@@ -298,3 +298,115 @@ describe("updateThreadCategoryWithPrecedence", () => {
     });
   });
 });
+
+describe("sticky work-item categories", () => {
+  const originalFlag = process.env.WORK_ITEM_STICKY_CATEGORY_ENABLED;
+  afterEach(() => {
+    if (originalFlag === undefined) {
+      delete process.env.WORK_ITEM_STICKY_CATEGORY_ENABLED;
+    } else {
+      process.env.WORK_ITEM_STICKY_CATEGORY_ENABLED = originalFlag;
+    }
+  });
+
+  const makeRepo = () => {
+    const builder = {
+      update: jest.fn(),
+      set: jest.fn(),
+      andWhere: jest.fn(),
+      execute: jest.fn().mockResolvedValue({ affected: 0 }),
+    };
+    builder.update.mockReturnValue(builder);
+    builder.set.mockReturnValue(builder);
+    builder.andWhere.mockReturnValue(builder);
+    const repository = {
+      createQueryBuilder: jest.fn().mockReturnValue(builder),
+    } as unknown as Repository<EmailThread>;
+    return { repository, builder };
+  };
+
+  const mergedEmailDecision = {
+    categoryId: "cat-merged",
+    categoryDecisionTrace: {
+      decidedAt: "2026-12-08T10:30:21.918Z",
+      source: "rule" as const,
+      analyzedEmail: {
+        emailId: "email-merged",
+        receivedAt: "2026-12-08T10:29:04.000Z",
+      },
+      finalCategory: "PR Merged Notifications",
+      finalCategoryId: "cat-merged",
+      steps: [],
+    },
+  };
+
+  const stickyGuardCall = (builder: { andWhere: jest.Mock }) =>
+    builder.andWhere.mock.calls.find(([clause]) =>
+      String(clause).includes('"workItemKey" IS NULL'),
+    );
+
+  it("keeps a work item's category against a rule matched on a later email", async () => {
+    const { repository, builder } = makeRepo();
+
+    await updateThreadCategoryWithPrecedence(repository, {
+      where: { id: "thread-pr" },
+      source: "rule",
+      set: mergedEmailDecision,
+    });
+
+    expect(stickyGuardCall(builder)?.[0]).toBe(
+      '("workItemKey" IS NULL OR "categoryId" IS NULL)',
+    );
+  });
+
+  it("lets the user move an item", async () => {
+    const { repository, builder } = makeRepo();
+
+    await updateThreadCategoryWithPrecedence(repository, {
+      where: { id: "thread-pr" },
+      source: "user",
+      set: mergedEmailDecision,
+    });
+
+    expect(stickyGuardCall(builder)).toBeUndefined();
+  });
+
+  it("leaves bulk writes that are not decided from an email alone", async () => {
+    const { repository, builder } = makeRepo();
+
+    await updateThreadCategoryWithPrecedence(repository, {
+      whereIdIn: ["thread-pr"],
+      source: "rule",
+      set: { categoryId: "cat-merged" },
+    });
+
+    expect(stickyGuardCall(builder)).toBeUndefined();
+  });
+
+  it("ranks an item's category above a rule, below the user", () => {
+    expect(categorySourceRank("work_item")).toBeGreaterThan(
+      categorySourceRank("rule"),
+    );
+    expect(categorySourceRank("work_item")).toBeLessThan(
+      categorySourceRank("user"),
+    );
+    expect(overridableCategorySources("rule")).not.toContain("work_item");
+    expect(overridableCategorySources("work_item")).toContain("rule");
+  });
+
+  it("restores per-email refiling when switched off", async () => {
+    process.env.WORK_ITEM_STICKY_CATEGORY_ENABLED = "false";
+    const { repository, builder } = makeRepo();
+
+    await updateThreadCategoryWithPrecedence(repository, {
+      where: { id: "thread-pr" },
+      source: "rule",
+      set: mergedEmailDecision,
+    });
+
+    expect(stickyGuardCall(builder)).toBeUndefined();
+    expect(categorySourceRank("work_item")).toBe(
+      categorySourceRank("priority"),
+    );
+  });
+});

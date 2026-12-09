@@ -5,6 +5,7 @@ import { updateThreadCategoryWithPrecedence } from "../emails/category-precedenc
 import {
   WORK_ITEM_ALIGNED_EXPLANATION,
   WORK_ITEM_CATEGORY_SOURCE,
+  WORK_ITEM_EVENTS,
 } from "./work-item.constants";
 import { fingerprintWorkItemKey } from "./work-item-extractor";
 import {
@@ -23,6 +24,9 @@ const updateWithPrecedenceMock =
 const USER_ID = "user-1";
 const PR_KEY = fingerprintWorkItemKey("github:acme/widgets#42");
 const ISSUE_KEY = fingerprintWorkItemKey("github:acme/widgets#7");
+const PR_TITLE_ALIAS = fingerprintWorkItemKey(
+  "github:acme/widgets:title:add a widget",
+);
 const RECEIVED_AT = new Date("2026-12-03T09:00:00Z");
 
 const PR_OPENED = {
@@ -43,11 +47,13 @@ interface GroupRow {
   categoryId: string | null;
   categorySource: string | null;
   workItemNeedsYouAt: Date | null;
+  firstReceivedAt?: Date;
   lastReceivedAt: Date;
 }
 
 function buildRepository(options: {
   existingRelated?: { workItemKey: string } | null;
+  existingAliased?: { workItemKey: string } | null;
   thread?: { id: string; userId: string; workItemKey: string | null } | null;
   group?: GroupRow[];
 }) {
@@ -61,15 +67,27 @@ function buildRepository(options: {
   };
   const findOne = jest
     .fn()
-    .mockImplementation(({ where }: { where: { id?: string } }) =>
-      Promise.resolve(
-        where.id ? (options.thread ?? null) : (options.existingRelated ?? null),
-      ),
+    .mockImplementation(
+      ({ where }: { where: { id?: string; workItemAliasKey?: string } }) => {
+        if (where.id) {
+          return Promise.resolve(options.thread ?? null);
+        }
+        return Promise.resolve(
+          where.workItemAliasKey
+            ? (options.existingAliased ?? null)
+            : (options.existingRelated ?? null),
+        );
+      },
     );
+  const emailUpdate = jest.fn().mockResolvedValue({ affected: 1 });
   const repository = {
     findOne,
     update: jest.fn().mockResolvedValue({ affected: 1 }),
     createQueryBuilder: jest.fn().mockReturnValue(builder),
+    manager: {
+      getRepository: jest.fn().mockReturnValue({ update: emailUpdate }),
+    },
+    emailUpdate,
   };
   return {
     repository: repository as unknown as Repository<EmailThread>,
@@ -79,12 +97,16 @@ function buildRepository(options: {
 
 function freshThread(
   overrides: Partial<EmailThread> = {},
-): Pick<EmailThread, "id" | "userId" | "workItemKey" | "workItemNeedsYouAt"> {
+): Pick<
+  EmailThread,
+  "id" | "userId" | "workItemKey" | "workItemNeedsYouAt" | "workItemAliasKey"
+> {
   return {
     id: "thread-pr",
     userId: USER_ID,
     workItemKey: null,
     workItemNeedsYouAt: null,
+    workItemAliasKey: null,
     ...overrides,
   };
 }
@@ -111,7 +133,7 @@ describe("assignWorkItemToThread", () => {
     expect(key).toBe(PR_KEY);
     expect(mocks.update).toHaveBeenCalledWith(
       { id: "thread-pr" },
-      { workItemKey: PR_KEY },
+      { workItemKey: PR_KEY, workItemAliasKey: PR_TITLE_ALIAS },
     );
   });
 
@@ -134,7 +156,7 @@ describe("assignWorkItemToThread", () => {
 
     const key = await assignWorkItemToThread(
       repository,
-      freshThread({ workItemKey: ISSUE_KEY }),
+      freshThread({ workItemKey: ISSUE_KEY, workItemAliasKey: PR_TITLE_ALIAS }),
       PR_OPENED,
     );
 
@@ -147,7 +169,7 @@ describe("assignWorkItemToThread", () => {
 
     await assignWorkItemToThread(
       repository,
-      freshThread({ workItemKey: PR_KEY }),
+      freshThread({ workItemKey: PR_KEY, workItemAliasKey: PR_TITLE_ALIAS }),
       REVIEW_REQUEST,
     );
 
@@ -169,6 +191,42 @@ describe("assignWorkItemToThread", () => {
 
     expect(key).toBeNull();
     expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("joins a PR's Actions run email to the PR through its title", async () => {
+    const { repository, mocks } = buildRepository({
+      existingAliased: { workItemKey: PR_KEY },
+    });
+
+    const key = await assignWorkItemToThread(repository, freshThread(), {
+      from: "Someone <notifications@github.com>",
+      subject:
+        "[acme/widgets] PR run failed: Unit Tests - Add a widget (abc1234)",
+      body: "Unit Tests workflow run",
+      receivedAt: RECEIVED_AT,
+    });
+
+    expect(key).toBe(PR_KEY);
+    expect(mocks.findOne).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { userId: USER_ID, workItemAliasKey: PR_TITLE_ALIAS },
+      }),
+    );
+  });
+
+  it("records the event each saved notification reports", async () => {
+    const { repository, mocks } = buildRepository({});
+
+    await assignWorkItemToThread(
+      repository,
+      freshThread({ workItemKey: PR_KEY, workItemAliasKey: PR_TITLE_ALIAS }),
+      { ...REVIEW_REQUEST, id: "email-9" },
+    );
+
+    expect(mocks.emailUpdate).toHaveBeenCalledWith(
+      { id: "email-9" },
+      { workItemEvent: WORK_ITEM_EVENTS.REVIEW_REQUESTED },
+    );
   });
 
   it("does nothing when the kill switch is off", async () => {

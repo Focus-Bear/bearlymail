@@ -1,12 +1,14 @@
 import { Logger } from "@nestjs/common";
 import { In, Repository } from "typeorm";
 
+import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { updateThreadCategoryWithPrecedence } from "../emails/category-precedence.helper";
 import {
   WORK_ITEM_ALIGNED_EXPLANATION,
   WORK_ITEM_CATEGORY_SOURCE,
   WORK_ITEM_GROUPING,
+  WORK_ITEM_STICKY_CATEGORY,
 } from "./work-item.constants";
 import type { WorkItemEmail, WorkItemRef } from "./work-item.types";
 import {
@@ -20,37 +22,79 @@ const logger = new Logger("WorkItemThread");
 type WorkItemThreadFields = Pick<
   EmailThread,
   "id" | "userId" | "workItemKey" | "workItemNeedsYouAt"
->;
+> &
+  Partial<Pick<EmailThread, "workItemAliasKey">>;
+
+/** The saved email being tagged; `id` lets its event be recorded. */
+type TaggedEmail = WorkItemEmail & { receivedAt: Date; id?: string };
 
 interface WorkItemGroupRow {
   id: string;
   categoryId: string | null;
   categorySource: string | null;
   workItemNeedsYouAt: Date | null;
+  firstReceivedAt: Date;
   lastReceivedAt: Date;
 }
 
 /**
- * The group a newly keyed thread joins: an already-known item it says it
- * closes (a PR's "Fixes #12" joins issue #12), else its own item.
+ * An already-known item this notification belongs to: one it says it closes
+ * or is for (a PR's "Fixes #12" joins issue #12), else one that answers to
+ * its own key as an alias (a PR run email, keyed by the PR's title, finds the
+ * PR whose notifications carry that title).
  */
+async function findKnownItemKey(
+  repository: Repository<EmailThread>,
+  userId: string,
+  ref: WorkItemRef,
+): Promise<string | null> {
+  if (ref.relatedKeys.length > 0) {
+    const related = await repository.findOne({
+      where: {
+        userId,
+        workItemKey: In(ref.relatedKeys.map(fingerprintWorkItemKey)),
+      },
+      select: { id: true, workItemKey: true },
+    });
+    if (related?.workItemKey) {
+      return related.workItemKey;
+    }
+  }
+  const aliased = await repository.findOne({
+    where: { userId, workItemAliasKey: fingerprintWorkItemKey(ref.key) },
+    select: { id: true, workItemKey: true },
+  });
+  return aliased?.workItemKey ?? null;
+}
+
+/** The group a newly keyed thread joins: a known item it belongs to, else its own. */
 async function resolveGroupKey(
   repository: Repository<EmailThread>,
   userId: string,
   ref: WorkItemRef,
 ): Promise<string> {
-  const ownKey = fingerprintWorkItemKey(ref.key);
-  if (ref.relatedKeys.length === 0) {
-    return ownKey;
+  return (
+    (await findKnownItemKey(repository, userId, ref)) ??
+    fingerprintWorkItemKey(ref.key)
+  );
+}
+
+/**
+ * Records what the notification reported, for the item's rolling summary.
+ * Goes through the thread repository's manager so callers need only the one
+ * repository; skipped when the email has not been saved yet.
+ */
+async function recordEmailEvent(
+  repository: Repository<EmailThread>,
+  email: TaggedEmail,
+  ref: WorkItemRef,
+): Promise<void> {
+  if (!email.id) {
+    return;
   }
-  const related = await repository.findOne({
-    where: {
-      userId,
-      workItemKey: In(ref.relatedKeys.map(fingerprintWorkItemKey)),
-    },
-    select: { id: true, workItemKey: true },
-  });
-  return related?.workItemKey ?? ownKey;
+  await repository.manager
+    .getRepository(Email)
+    .update({ id: email.id }, { workItemEvent: ref.event });
 }
 
 function isNewer(candidate: Date, current: Date | null): boolean {
@@ -66,7 +110,7 @@ function isNewer(candidate: Date, current: Date | null): boolean {
 export async function assignWorkItemToThread(
   repository: Repository<EmailThread>,
   thread: WorkItemThreadFields,
-  email: WorkItemEmail & { receivedAt: Date },
+  email: TaggedEmail,
 ): Promise<string | null> {
   if (!WORK_ITEM_GROUPING.enabled()) {
     return null;
@@ -75,9 +119,14 @@ export async function assignWorkItemToThread(
   if (!ref) {
     return thread.workItemKey;
   }
+  await recordEmailEvent(repository, email, ref);
   const update: Partial<EmailThread> = {};
   if (!thread.workItemKey) {
     update.workItemKey = await resolveGroupKey(repository, thread.userId, ref);
+  }
+  const aliasKey = ref.aliasKeys[0];
+  if (aliasKey && !thread.workItemAliasKey) {
+    update.workItemAliasKey = fingerprintWorkItemKey(aliasKey);
   }
   if (ref.needsYou && isNewer(email.receivedAt, thread.workItemNeedsYouAt)) {
     update.workItemNeedsYouAt = email.receivedAt;
@@ -96,7 +145,7 @@ export async function assignWorkItemToThread(
 export async function tagThreadWorkItemSafely(
   repository: Repository<EmailThread>,
   thread: WorkItemThreadFields,
-  email: WorkItemEmail & { receivedAt: Date },
+  email: TaggedEmail,
 ): Promise<void> {
   try {
     await assignWorkItemToThread(repository, thread, email);
@@ -119,6 +168,10 @@ async function loadOpenGroup(
     .addSelect("thread.categorySource", "categorySource")
     .addSelect("thread.workItemNeedsYouAt", "workItemNeedsYouAt")
     .addSelect(
+      `COALESCE((SELECT MIN(email."receivedAt") FROM "emails" email WHERE email."emailThreadId" = thread.id), thread."createdAt")`,
+      "firstReceivedAt",
+    )
+    .addSelect(
       `COALESCE((SELECT MAX(email."receivedAt") FROM "emails" email WHERE email."emailThreadId" = thread.id), thread."updatedAt")`,
       "lastReceivedAt",
     )
@@ -131,6 +184,7 @@ async function loadOpenGroup(
     workItemNeedsYouAt: row.workItemNeedsYouAt
       ? new Date(row.workItemNeedsYouAt)
       : null,
+    firstReceivedAt: new Date(row.firstReceivedAt),
     lastReceivedAt: new Date(row.lastReceivedAt),
   }));
 }
@@ -160,7 +214,9 @@ export async function alignWorkItemCategory(
     thread.userId,
     thread.workItemKey,
   );
-  const anchor = chooseWorkItemAnchor(group);
+  const anchor = chooseWorkItemAnchor(group, {
+    sticky: WORK_ITEM_STICKY_CATEGORY.enabled(),
+  });
   if (!anchor) {
     return 0;
   }

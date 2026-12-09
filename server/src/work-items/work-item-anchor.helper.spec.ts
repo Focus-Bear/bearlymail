@@ -13,6 +13,7 @@ function thread(overrides: Partial<WorkItemThreadState>): WorkItemThreadState {
     categoryId: "cat-topic",
     categorySource: "priority",
     workItemNeedsYouAt: null,
+    firstReceivedAt: EARLY,
     lastReceivedAt: EARLY,
     ...overrides,
   };
@@ -68,5 +69,48 @@ describe("chooseWorkItemAnchor", () => {
 
   it("returns null when no thread has a category", () => {
     expect(chooseWorkItemAnchor([thread({ categoryId: null })])).toBeNull();
+  });
+
+  describe("sticky", () => {
+    it("keeps the item where its first notification was filed", () => {
+      const anchor = chooseWorkItemAnchor(
+        [
+          thread({
+            id: "issue",
+            categoryId: "cat-issues",
+            firstReceivedAt: EARLY,
+            lastReceivedAt: LATE,
+          }),
+          thread({
+            id: "pr",
+            categoryId: "cat-merged",
+            firstReceivedAt: MIDDLE,
+            lastReceivedAt: MIDDLE,
+          }),
+        ],
+        { sticky: true },
+      );
+      expect(anchor?.id).toBe("issue");
+    });
+
+    it("still moves the item to where a request for the user was filed", () => {
+      const anchor = chooseWorkItemAnchor(
+        [
+          thread({
+            id: "issue",
+            categoryId: "cat-issues",
+            firstReceivedAt: EARLY,
+          }),
+          thread({
+            id: "review",
+            categoryId: "cat-review",
+            firstReceivedAt: LATE,
+            workItemNeedsYouAt: LATE,
+          }),
+        ],
+        { sticky: true },
+      );
+      expect(anchor?.id).toBe("review");
+    });
   });
 });

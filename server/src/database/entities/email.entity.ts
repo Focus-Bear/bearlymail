@@ -322,6 +322,15 @@ export class Email {
   unsubscribeOptions: UnsubscribeOptions | null;
 
   @Column({
+    type: "varchar",
+    length: 32,
+    nullable: true,
+    comment:
+      "What this tool notification reported about its work item (opened, commented, ci_failed, merged …) — see WORK_ITEM_EVENTS in server/src/work-items. Builds the item's rolling summary. Null for mail that is not a recognised tool notification.",
+  })
+  workItemEvent: string | null;
+
+  @Column({
     default: false,
     comment:
       "Flag to indicate email was delivered early (emergency) due to high priority outside batch window",

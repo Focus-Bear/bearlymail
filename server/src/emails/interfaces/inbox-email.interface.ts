@@ -3,6 +3,7 @@ import type { PriorityScoreSource } from "../../constants/priority-rule.constant
 import type { UnsubscribeMethod } from "../../constants/unsubscribe.constants";
 import { Email } from "../../database/entities/email.entity";
 import { OpenTrackingSummary } from "../../email-tracking/email-tracking.types";
+import type { WorkItemSummary } from "../../work-items/work-item.types";
 import { CategorizationSourceKind } from "../category-source.helper";
 
 /**
@@ -32,6 +33,11 @@ export interface InboxEmail extends Email {
    * are about; threads sharing it are one work item and render as one card.
    */
   workItemKey?: string | null;
+  /**
+   * The work item's rolling history across all its notifications ("opened →
+   * 3 comments → merged"); null when the thread is not a tool notification.
+   */
+  workItemSummary?: WorkItemSummary | null;
   githubMetadata: unknown;
   threadUpdatedAt: Date;
   category: string | null;

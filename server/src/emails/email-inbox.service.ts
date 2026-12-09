@@ -16,6 +16,7 @@ import {
 import { decryptUserContextEntityForApi } from "../encryption/entity-api-decrypt.util";
 import { parseCategoryName } from "../utils/category-name.util";
 import { computeEmailHmac } from "../utils/hmac-email";
+import { attachWorkItemSummaries } from "../work-items/work-item-summary.loader";
 import { EmailFollowUpService } from "./email-follow-up.service";
 import {
   buildSummaryFiltersAndParams,
@@ -367,13 +368,22 @@ export class EmailInboxService {
     const finalEmails = allFiltered.slice(qOffset, qOffset + qLimit);
     const hasMore = qOffset + finalEmails.length < total;
 
-    this.emailInboxDecryptService.assignCategoryIds(finalEmails);
+    await this.decorateInboxPage(userId, finalEmails);
 
     this.logger.log(
       `getInbox(${mode}): Returning ${finalEmails.length}/${total} threads (from ${rawEmails.length} matching, ${blockedCount} blocked)`,
     );
     perf.finish(mode);
     return { emails: finalEmails, total, hasMore };
+  }
+
+  /** Per-row extras for the page being returned: category ids, work-item summaries. */
+  private async decorateInboxPage(
+    userId: string,
+    emails: InboxEmail[],
+  ): Promise<void> {
+    this.emailInboxDecryptService.assignCategoryIds(emails);
+    await attachWorkItemSummaries(this.emailRepository, userId, emails);
   }
 
   /**

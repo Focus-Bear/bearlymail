@@ -21,6 +21,7 @@ import { EmailSubject } from 'components/inbox/EmailSubject';
 import { FollowUpDraft } from 'components/inbox/FollowUpDraft';
 import { FollowUpMetadata } from 'components/inbox/FollowUpMetadata';
 import { MetadataIndicators } from 'components/inbox/MetadataIndicators';
+import { WorkItemSummaryLine } from 'components/inbox/WorkItemSummaryLine';
 import { WorkItemUpdatesBadge } from 'components/inbox/WorkItemUpdatesBadge';
 import { ANIMATION_TYPE_ARCHIVE, ANIMATION_TYPE_PRIORITY, MODE_FOLLOW_UP } from 'constants/strings';
 import { TOUR_TARGETS } from 'constants/tour';
@@ -152,6 +153,7 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
         <EmailSubject email={email} />
         <EmailPreview email={email} />
         <MetadataIndicators email={email} />
+        <WorkItemSummaryLine summary={email.workItemSummary} />
         {workItemUpdateIds && onArchiveWorkItem && (
           <WorkItemUpdatesBadge updateIds={workItemUpdateIds} onArchiveAll={onArchiveWorkItem} />
         )}

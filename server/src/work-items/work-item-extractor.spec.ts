@@ -1,4 +1,4 @@
-import { WORK_ITEM_SOURCES } from "./work-item.constants";
+import { WORK_ITEM_EVENTS, WORK_ITEM_SOURCES } from "./work-item.constants";
 import type { WorkItemEmail } from "./work-item.types";
 import { extractWorkItem, fingerprintWorkItemKey } from "./work-item-extractor";
 
@@ -145,7 +145,9 @@ describe("extractWorkItem — other trackers", () => {
       source: WORK_ITEM_SOURCES.JIRA,
       key: "jira:acme:WID-12",
       relatedKeys: [],
+      aliasKeys: [],
       needsYou: true,
+      event: WORK_ITEM_EVENTS.ASSIGNED,
     });
   });
 
@@ -184,7 +186,9 @@ describe("extractWorkItem — other trackers", () => {
       source: WORK_ITEM_SOURCES.CLICKUP,
       key: "clickup:86abc123",
       relatedKeys: [],
+      aliasKeys: [],
       needsYou: true,
+      event: WORK_ITEM_EVENTS.MENTIONED,
     });
   });
 

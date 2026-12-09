@@ -6,7 +6,21 @@ export interface WorkItemThreadState {
   categoryId: string | null;
   categorySource: string | null;
   workItemNeedsYouAt: Date | null;
+  firstReceivedAt: Date;
   lastReceivedAt: Date;
+}
+
+function earliestBy(
+  threads: readonly WorkItemThreadState[],
+  timeOf: (thread: WorkItemThreadState) => Date,
+): WorkItemThreadState | null {
+  let earliest: WorkItemThreadState | null = null;
+  for (const thread of threads) {
+    if (!earliest || timeOf(thread).getTime() < timeOf(earliest).getTime()) {
+      earliest = thread;
+    }
+  }
+  return earliest;
 }
 
 function newestBy(
@@ -35,10 +49,13 @@ function newestBy(
  *   2. the newest notification addressed to the user (review request,
  *      assignment, mention), so a later bot comment cannot carry the item away
  *      from where the request was filed;
- *   3. the newest notification — the item follows its latest update.
+ *   3. without `sticky`, the newest notification — the item follows its latest
+ *      update; with `sticky`, the item's first notification — the item stays
+ *      where it started, so a "Merged" or CI email cannot refile it.
  */
 export function chooseWorkItemAnchor(
   threads: readonly WorkItemThreadState[],
+  options: { sticky?: boolean } = {},
 ): WorkItemThreadState | null {
   const categorised = threads.filter((thread) => thread.categoryId);
   const userChosen = categorised.filter(
@@ -47,6 +64,8 @@ export function chooseWorkItemAnchor(
   return (
     newestBy(userChosen, (thread) => thread.lastReceivedAt) ??
     newestBy(categorised, (thread) => thread.workItemNeedsYouAt) ??
-    newestBy(categorised, (thread) => thread.lastReceivedAt)
+    (options.sticky
+      ? earliestBy(categorised, (thread) => thread.firstReceivedAt)
+      : newestBy(categorised, (thread) => thread.lastReceivedAt))
   );
 }

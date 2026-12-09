@@ -1,35 +1,66 @@
 import {
+  GITHUB_ACTOR_KINDS,
   GITHUB_NOTIFICATION_EVENTS,
   GITHUB_NOTIFICATION_REASONS,
   GithubNotificationEvent,
   GithubNotificationReason,
 } from "../../constants/github-notification.constants";
 import { isGitHubNotificationEmail } from "../../github/github.service";
-import { detectGithubNotificationFacts } from "../../github/github-notification-facts.util";
 import {
+  detectGithubNotificationFacts,
+  GithubNotificationFacts,
+} from "../../github/github-notification-facts.util";
+import {
+  WORK_ITEM_EVENTS,
   WORK_ITEM_KEY_SEPARATOR,
   WORK_ITEM_SOURCES,
+  WorkItemEvent,
 } from "../work-item.constants";
 import type {
   WorkItemEmail,
   WorkItemParser,
   WorkItemRef,
 } from "../work-item.types";
-import { notificationScanText } from "./notification-text.helper";
+import {
+  eventForActor,
+  notificationScanText,
+} from "./notification-text.helper";
 
 const REPO = "[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+";
 
 /** `[owner/repo] Title (PR #12)` / `Re: [owner/repo] Title (Issue #12)`. */
 const ITEM_SUBJECT_PATTERN = new RegExp(
-  `\\[(${REPO})\\][^]*\\((?:PR|Issue) #(\\d+)\\)\\s*$`,
+  `\\[(${REPO})\\]\\s*([^]*?)\\s*\\((?:PR|Issue) #(\\d+)\\)\\s*$`,
   "i",
 );
 
-/** `[owner/repo] Run failed: CI - branch-name (abc1234)` — GitHub Actions. */
+/** `[owner/repo] Run failed: CI - branch-name (abc1234)` — a push's Actions run. */
 const CI_RUN_SUBJECT_PATTERN = new RegExp(
-  `\\[(${REPO})\\]\\s+Run\\s+[a-z ]+:\\s+.+?\\s+-\\s+(\\S+)\\s+\\([0-9a-f]{7,40}\\)\\s*$`,
+  `\\[(${REPO})\\]\\s+Run\\s+([a-z ]+):\\s+.+?\\s+-\\s+(\\S+)\\s+\\([0-9a-f]{7,40}\\)\\s*$`,
   "i",
 );
+
+/**
+ * `[owner/repo] PR run failed: Unit Tests - Fix the widget (abc1234)` — a pull
+ * request's Actions run. It names the PR's title, not its number, so it joins
+ * the PR through the title alias every PR notification carries.
+ */
+const PR_CI_RUN_SUBJECT_PATTERN = new RegExp(
+  `\\[(${REPO})\\]\\s+PR\\s+run\\s+([a-z ]+):\\s+[^-]+?\\s+-\\s+(.+?)\\s+\\([0-9a-f]{7,40}\\)\\s*$`,
+  "i",
+);
+
+/** Run statuses GitHub reports that mean the run did not pass. */
+const CI_FAILED_STATUS_PATTERN = /fail|cancel|error|timed out|startup failure/i;
+
+/**
+ * `Fix the widget (#12)` — the common convention for "this PR is for #12".
+ * Only a trailing reference counts: a number mid-title is usually prose.
+ */
+const TITLE_ITEM_REFERENCE_PATTERN = /\(#(\d+)\)\s*$/;
+
+const REPLY_PREFIX_PATTERN = /^(?:re|fwd?):\s*/i;
+const WHITESPACE_RUN_PATTERN = /\s+/g;
 
 /** The footer's "view it on GitHub" link names the item the email is about. */
 const FOOTER_ITEM_URL_PATTERN = new RegExp(
@@ -60,6 +91,29 @@ const NEEDS_YOU_REASONS: ReadonlySet<GithubNotificationReason> = new Set([
 ]);
 
 const CI_BRANCH_SEGMENT = "branch";
+const TITLE_SEGMENT = "title";
+
+const EVENT_BY_GITHUB_EVENT: Record<GithubNotificationEvent, WorkItemEvent> = {
+  [GITHUB_NOTIFICATION_EVENTS.OPENED]: WORK_ITEM_EVENTS.OPENED,
+  [GITHUB_NOTIFICATION_EVENTS.COMMENT]: WORK_ITEM_EVENTS.COMMENTED,
+  [GITHUB_NOTIFICATION_EVENTS.REVIEW_REQUESTED]:
+    WORK_ITEM_EVENTS.REVIEW_REQUESTED,
+  [GITHUB_NOTIFICATION_EVENTS.REVIEW_APPROVED]: WORK_ITEM_EVENTS.APPROVED,
+  [GITHUB_NOTIFICATION_EVENTS.CHANGES_REQUESTED]:
+    WORK_ITEM_EVENTS.CHANGES_REQUESTED,
+  [GITHUB_NOTIFICATION_EVENTS.PUSH]: WORK_ITEM_EVENTS.PUSHED,
+  [GITHUB_NOTIFICATION_EVENTS.MERGED]: WORK_ITEM_EVENTS.MERGED,
+  [GITHUB_NOTIFICATION_EVENTS.CLOSED]: WORK_ITEM_EVENTS.CLOSED,
+  [GITHUB_NOTIFICATION_EVENTS.REOPENED]: WORK_ITEM_EVENTS.REOPENED,
+  [GITHUB_NOTIFICATION_EVENTS.ASSIGNED]: WORK_ITEM_EVENTS.ASSIGNED,
+  [GITHUB_NOTIFICATION_EVENTS.MENTIONED]: WORK_ITEM_EVENTS.MENTIONED,
+  [GITHUB_NOTIFICATION_EVENTS.OTHER]: WORK_ITEM_EVENTS.OTHER,
+};
+
+const MENTION_REASONS: ReadonlySet<GithubNotificationReason> = new Set([
+  GITHUB_NOTIFICATION_REASONS.MENTION,
+  GITHUB_NOTIFICATION_REASONS.TEAM_MENTION,
+]);
 
 /** PRs and issues share one number space per repo, so one key fits both. */
 export function githubItemKey(repo: string, itemNumber: string): string {
@@ -77,16 +131,57 @@ function githubBranchKey(repo: string, branch: string): string {
   ].join(WORK_ITEM_KEY_SEPARATOR);
 }
 
-function findItem(
-  subject: string,
-  text: string,
-): { repo: string; itemNumber: string } | null {
-  const fromSubject = ITEM_SUBJECT_PATTERN.exec(subject);
+/**
+ * A PR's title as both its notifications and its run emails print it, so the
+ * two meet on one key. Case and spacing are normalised; the title is hashed
+ * before it is stored, like every key.
+ */
+function githubTitleKey(repo: string, title: string): string {
+  const normalisedTitle = title
+    .replace(WHITESPACE_RUN_PATTERN, " ")
+    .trim()
+    .toLowerCase();
+  return [
+    WORK_ITEM_SOURCES.GITHUB,
+    repo.toLowerCase(),
+    TITLE_SEGMENT,
+    normalisedTitle,
+  ].join(WORK_ITEM_KEY_SEPARATOR);
+}
+
+interface GithubItem {
+  repo: string;
+  itemNumber: string;
+  /** The title as the subject prints it; null when found from the footer. */
+  title: string | null;
+}
+
+function findItem(subject: string, text: string): GithubItem | null {
+  const fromSubject = ITEM_SUBJECT_PATTERN.exec(
+    subject.replace(REPLY_PREFIX_PATTERN, ""),
+  );
   if (fromSubject) {
-    return { repo: fromSubject[1], itemNumber: fromSubject[2] };
+    return {
+      repo: fromSubject[1],
+      title: fromSubject[2] || null,
+      itemNumber: fromSubject[3],
+    };
   }
   const fromFooter = FOOTER_ITEM_URL_PATTERN.exec(text);
-  return fromFooter ? { repo: fromFooter[1], itemNumber: fromFooter[2] } : null;
+  return fromFooter
+    ? { repo: fromFooter[1], itemNumber: fromFooter[2], title: null }
+    : null;
+}
+
+function findTitleReferenceKey(item: GithubItem, ownKey: string): string[] {
+  const itemNumber = item.title
+    ? TITLE_ITEM_REFERENCE_PATTERN.exec(item.title)?.[1]
+    : undefined;
+  if (!itemNumber) {
+    return [];
+  }
+  const key = githubItemKey(item.repo, itemNumber);
+  return key === ownKey ? [] : [key];
 }
 
 function findClosedIssueKeys(
@@ -107,13 +202,7 @@ function findClosedIssueKeys(
   return [...keys];
 }
 
-function isAddressedToUser(email: WorkItemEmail): boolean {
-  const facts = detectGithubNotificationFacts(
-    email.from,
-    email.subject,
-    email.body,
-    email.htmlBody,
-  );
+function isAddressedToUser(facts: GithubNotificationFacts | null): boolean {
   if (!facts) {
     return false;
   }
@@ -123,21 +212,53 @@ function isAddressedToUser(email: WorkItemEmail): boolean {
   );
 }
 
+function workItemEventOf(facts: GithubNotificationFacts | null): WorkItemEvent {
+  if (!facts) {
+    return WORK_ITEM_EVENTS.OTHER;
+  }
+  const isMentionComment =
+    facts.event === GITHUB_NOTIFICATION_EVENTS.COMMENT &&
+    facts.reason !== null &&
+    MENTION_REASONS.has(facts.reason);
+  const event = isMentionComment
+    ? WORK_ITEM_EVENTS.MENTIONED
+    : EVENT_BY_GITHUB_EVENT[facts.event];
+  return eventForActor(event, facts.actorKind === GITHUB_ACTOR_KINDS.BOT);
+}
+
+function ciEventOf(status: string): WorkItemEvent {
+  return CI_FAILED_STATUS_PATTERN.test(status)
+    ? WORK_ITEM_EVENTS.CI_FAILED
+    : WORK_ITEM_EVENTS.CI_PASSED;
+}
+
+function ciRunRef(key: string, status: string): WorkItemRef {
+  return {
+    source: WORK_ITEM_SOURCES.GITHUB,
+    key,
+    relatedKeys: [],
+    aliasKeys: [],
+    needsYou: false,
+    event: ciEventOf(status),
+  };
+}
+
 function parseGithubNotification(email: WorkItemEmail): WorkItemRef | null {
   if (!isGitHubNotificationEmail(email.from)) {
     return null;
   }
   const subject = email.subject ?? "";
-  const ciRun = CI_RUN_SUBJECT_PATTERN.exec(subject);
-  if (ciRun) {
-    // A run email names its branch, not its PR, so repeated runs on one
-    // branch form their own item rather than guessing which PR they belong to.
-    return {
-      source: WORK_ITEM_SOURCES.GITHUB,
-      key: githubBranchKey(ciRun[1], ciRun[2]),
-      relatedKeys: [],
-      needsYou: false,
-    };
+  const prRun = PR_CI_RUN_SUBJECT_PATTERN.exec(subject);
+  if (prRun) {
+    // Keyed by the PR's title; the thread helper finds the PR under that
+    // alias and joins its item. Until the PR is known, runs group by title.
+    return ciRunRef(githubTitleKey(prRun[1], prRun[3]), prRun[2]);
+  }
+  const branchRun = CI_RUN_SUBJECT_PATTERN.exec(subject);
+  if (branchRun) {
+    // A push run names its branch, not a PR, so repeated runs on one branch
+    // form their own item rather than guessing which PR they belong to.
+    return ciRunRef(githubBranchKey(branchRun[1], branchRun[3]), branchRun[2]);
   }
   const text = notificationScanText(email);
   const item = findItem(subject, text);
@@ -145,11 +266,24 @@ function parseGithubNotification(email: WorkItemEmail): WorkItemRef | null {
     return null;
   }
   const key = githubItemKey(item.repo, item.itemNumber);
+  const facts = detectGithubNotificationFacts(
+    email.from,
+    subject,
+    email.body,
+    email.htmlBody,
+  );
   return {
     source: WORK_ITEM_SOURCES.GITHUB,
     key,
-    relatedKeys: findClosedIssueKeys(text, item.repo, key),
-    needsYou: isAddressedToUser(email),
+    relatedKeys: [
+      ...new Set([
+        ...findClosedIssueKeys(text, item.repo, key),
+        ...findTitleReferenceKey(item, key),
+      ]),
+    ],
+    aliasKeys: item.title ? [githubTitleKey(item.repo, item.title)] : [],
+    needsYou: isAddressedToUser(facts),
+    event: workItemEventOf(facts),
   };
 }
 

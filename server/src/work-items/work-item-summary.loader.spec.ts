@@ -29,10 +29,30 @@ describe("attachWorkItemSummaries", () => {
 
   it("gives every row of an item the summary of all the item's notifications", async () => {
     const { repository, query } = emailRepositoryReturning([
-      { workItemKey: "item-a", workItemEvent: "opened" },
-      { workItemKey: "item-a", workItemEvent: "pushed" },
-      { workItemKey: "item-a", workItemEvent: "merged" },
-      { workItemKey: "item-b", workItemEvent: null },
+      {
+        workItemKey: "item-a",
+        workItemEvent: "opened",
+        isRead: true,
+        isArchived: false,
+      },
+      {
+        workItemKey: "item-a",
+        workItemEvent: "pushed",
+        isRead: true,
+        isArchived: false,
+      },
+      {
+        workItemKey: "item-a",
+        workItemEvent: "merged",
+        isRead: true,
+        isArchived: false,
+      },
+      {
+        workItemKey: "item-b",
+        workItemEvent: null,
+        isRead: true,
+        isArchived: false,
+      },
     ]);
     const rows: WorkItemSummaryTarget[] = [
       { workItemKey: "item-a" },
@@ -59,6 +79,45 @@ describe("attachWorkItemSummaries", () => {
     expect(rows[1].workItemSummary).toBe(rows[0].workItemSummary);
     expect(rows[2].workItemSummary?.quietCount).toBe(1);
     expect(rows[3].workItemSummary).toBeUndefined();
+  });
+
+  it("shows an item as unread while any of its open threads has an unread email", async () => {
+    const { repository } = emailRepositoryReturning([
+      {
+        workItemKey: "item-a",
+        workItemEvent: "opened",
+        isRead: false,
+        isArchived: false,
+      },
+      {
+        workItemKey: "item-a",
+        workItemEvent: "merged",
+        isRead: true,
+        isArchived: false,
+      },
+      {
+        workItemKey: "item-b",
+        workItemEvent: "opened",
+        isRead: false,
+        isArchived: true,
+      },
+      {
+        workItemKey: "item-b",
+        workItemEvent: "merged",
+        isRead: true,
+        isArchived: false,
+      },
+    ]);
+    const rows: WorkItemSummaryTarget[] = [
+      { workItemKey: "item-a", isRead: true },
+      { workItemKey: "item-b", isRead: true },
+    ];
+
+    await attachWorkItemSummaries(repository, "user-1", rows);
+
+    expect(rows[0].isRead).toBe(false);
+    // An unread email in an archived thread is not waiting in the inbox.
+    expect(rows[1].isRead).toBe(true);
   });
 
   it("skips the query when no row is a work item", async () => {

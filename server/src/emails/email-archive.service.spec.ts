@@ -1,5 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
+import { In } from "typeorm";
 
 import { JOB_NAMES } from "../constants/job-names";
 import { CategoryOverride } from "../database/entities/category-override.entity";
@@ -20,6 +21,7 @@ const mockEmailRepository = {
   findOne: jest.fn(),
   find: jest.fn(),
   update: jest.fn(),
+  query: jest.fn().mockResolvedValue([]),
 };
 
 const mockEmailThreadRepository = {
@@ -164,6 +166,36 @@ describe("EmailArchiveService", () => {
       expect(mockEmailThreadRepository.update).not.toHaveBeenCalledWith(
         expect.anything(),
         expect.objectContaining({ archivedByWorkflow: true }),
+      );
+    });
+  });
+
+  describe("work items", () => {
+    it("archives every open thread of the item when its inbox row is archived", async () => {
+      mockEmailRepository.query.mockResolvedValueOnce([{ id: "email-2" }]);
+      const bulkArchive = jest
+        .spyOn(service, "bulkArchiveEmails")
+        .mockResolvedValue(undefined);
+
+      await service.archiveEmail("user-1", "email-1");
+
+      expect(bulkArchive).toHaveBeenCalledWith("user-1", [
+        "email-1",
+        "email-2",
+      ]);
+      bulkArchive.mockRestore();
+    });
+
+    it("widens a bulk archive to the selected items' other threads", async () => {
+      mockEmailRepository.query.mockResolvedValueOnce([{ id: "email-2" }]);
+      mockEmailRepository.find.mockResolvedValueOnce([]);
+
+      await service.bulkArchiveEmails("user-1", ["email-1"]);
+
+      expect(mockEmailRepository.find).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { userId: "user-1", id: In(["email-1", "email-2"]) },
+        }),
       );
     });
   });

@@ -75,7 +75,6 @@ describe("extractWorkItem — GitHub", () => {
       "github:acme/widgets:branch:feature/faster-widgets",
     );
     expect(second?.key).toBe(first?.key);
-    expect(first?.needsYou).toBe(false);
   });
 
   it("links a PR to the issues it closes", () => {
@@ -96,33 +95,33 @@ describe("extractWorkItem — GitHub", () => {
     expect(ref?.relatedKeys).toEqual([]);
   });
 
-  it("flags a review request as needing the user", () => {
+  it("reads a review request", () => {
     const ref = extractWorkItem(
       github({
         body: "@octocat requested your review on: #42 Add a widget.\n\nYou are receiving this because your review was requested.",
       }),
     );
-    expect(ref?.needsYou).toBe(true);
+    expect(ref?.event).toBe(WORK_ITEM_EVENTS.REVIEW_REQUESTED);
   });
 
-  it("flags a direct mention as needing the user", () => {
+  it("reads a comment that mentions the user as a mention", () => {
     const ref = extractWorkItem(
       github({
         subject: "Re: [acme/widgets] Add a widget (PR #42)",
-        body: "@you can you check this?\n\nYou are receiving this because you were mentioned.",
+        body: "@octocat left a comment (acme/widgets#42)\n@you can you check this?\n\nYou are receiving this because you were mentioned.",
       }),
     );
-    expect(ref?.needsYou).toBe(true);
+    expect(ref?.event).toBe(WORK_ITEM_EVENTS.MENTIONED);
   });
 
-  it("does not flag a broadcast comment to subscribers", () => {
+  it("reads a broadcast comment to subscribers as a comment", () => {
     const ref = extractWorkItem(
       github({
         subject: "Re: [acme/widgets] Add a widget (PR #42)",
         body: "@octocat left a comment (acme/widgets#42)\n\nYou are receiving this because you are subscribed to this thread.",
       }),
     );
-    expect(ref?.needsYou).toBe(false);
+    expect(ref?.event).toBe(WORK_ITEM_EVENTS.COMMENTED);
   });
 
   it("ignores GitHub mail that is about no PR, issue or run", () => {
@@ -146,7 +145,6 @@ describe("extractWorkItem — other trackers", () => {
       key: "jira:acme:WID-12",
       relatedKeys: [],
       aliasKeys: [],
-      needsYou: true,
       event: WORK_ITEM_EVENTS.ASSIGNED,
     });
   });
@@ -158,7 +156,6 @@ describe("extractWorkItem — other trackers", () => {
       body: "View https://acme.atlassian.net/browse/WID-12",
     });
     expect(ref?.key).toBe("jira:acme:WID-12");
-    expect(ref?.needsYou).toBe(false);
   });
 
   it("keys Linear notifications by issue identifier", () => {
@@ -187,7 +184,6 @@ describe("extractWorkItem — other trackers", () => {
       key: "clickup:86abc123",
       relatedKeys: [],
       aliasKeys: [],
-      needsYou: true,
       event: WORK_ITEM_EVENTS.MENTIONED,
     });
   });

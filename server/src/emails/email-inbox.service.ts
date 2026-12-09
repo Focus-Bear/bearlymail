@@ -40,6 +40,7 @@ import {
   INBOX_SCOPE_ORDER_BY_SQL,
   INBOX_SCOPE_VISIBILITY_SQL,
   inboxRowLimit,
+  inboxWorkItemNewestThreadSql,
 } from "./email-inbox-scope.helpers";
 import { InboxEmail } from "./interfaces/inbox-email.interface";
 import { PerformanceTracker } from "./performance-tracker";
@@ -260,6 +261,7 @@ export class EmailInboxService {
        ) thread_labels ON true
        WHERE thread."userId" = $1 ${threadFilter} ${additionalFilters}
          ${INBOX_SCOPE_VISIBILITY_SQL}
+         ${inboxWorkItemNewestThreadSql()}
        ${INBOX_SCOPE_ORDER_BY_SQL}
        LIMIT ${inboxRowLimit(mode)}`,
       queryParams,

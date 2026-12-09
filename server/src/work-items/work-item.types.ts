@@ -25,8 +25,6 @@ export interface WorkItemRef {
    * notification also answers to `github:owner/repo:title:<title>`.
    */
   aliasKeys: string[];
-  /** The notification asks something of the user: review, assignment, mention. */
-  needsYou: boolean;
   /** What happened, in the tool-independent vocabulary. */
   event: WorkItemEvent;
 }

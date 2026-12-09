@@ -16,6 +16,7 @@ function setup() {
   const repository = {
     createQueryBuilder: jest.fn(() => builder),
     update: jest.fn(),
+    query: jest.fn().mockResolvedValue([]),
   };
   return {
     builder,
@@ -66,5 +67,30 @@ describe("EmailReadService engagement signals", () => {
     const { repository, service } = setup();
     await service.recordUserArchive("u1", []);
     expect(repository.createQueryBuilder).not.toHaveBeenCalled();
+  });
+});
+
+describe("EmailReadService work items", () => {
+  it("marks the unread emails in the item's other open threads read", async () => {
+    const { repository, service } = setup();
+    repository.query.mockResolvedValueOnce([{ id: "e2" }, { id: "e3" }]);
+
+    const ids = await service.markWorkItemSiblingsRead("u1", ["e1"]);
+
+    expect(ids).toEqual(["e2", "e3"]);
+    expect(repository.query.mock.calls[0][0]).toContain(
+      'email."isRead" = false',
+    );
+    expect(repository.update).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "u1" }),
+      { isRead: true },
+    );
+  });
+
+  it("changes nothing for ordinary mail", async () => {
+    const { repository, service } = setup();
+
+    expect(await service.markWorkItemSiblingsRead("u1", ["e1"])).toEqual([]);
+    expect(repository.update).not.toHaveBeenCalled();
   });
 });

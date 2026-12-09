@@ -8,15 +8,26 @@ import { buildWorkItemSummary, toWorkItemEvent } from "./work-item-summary";
 
 const logger = new Logger("WorkItemSummary");
 
-/** An inbox row that can carry its item's summary. */
+/**
+ * An inbox row that stands for its whole work item: it carries the item's
+ * summary, and reads as unread while any open thread of the item is unread.
+ */
 export interface WorkItemSummaryTarget {
   workItemKey?: string | null;
   workItemSummary?: WorkItemSummary | null;
+  isRead?: boolean;
 }
 
 interface WorkItemEventRow {
   workItemKey: string;
   workItemEvent: string | null;
+  isRead: boolean;
+  isArchived: boolean;
+}
+
+interface WorkItemDigest {
+  summary: WorkItemSummary;
+  hasUnreadOpenEmail: boolean;
 }
 
 /**
@@ -30,7 +41,8 @@ async function loadItemEvents(
   workItemKeys: string[],
 ): Promise<WorkItemEventRow[]> {
   return emailRepository.query(
-    `SELECT thread."workItemKey" AS "workItemKey", email."workItemEvent" AS "workItemEvent"
+    `SELECT thread."workItemKey" AS "workItemKey", email."workItemEvent" AS "workItemEvent",
+            email."isRead" AS "isRead", thread."isArchived" AS "isArchived"
        FROM emails email
        JOIN email_threads thread ON thread.id = email."emailThreadId"
       WHERE thread."userId" = $1
@@ -41,27 +53,46 @@ async function loadItemEvents(
   );
 }
 
-/** One summary per item, shared by every inbox row of that item. */
-function summariseByItem(
-  events: readonly WorkItemEventRow[],
-): Map<string, WorkItemSummary> {
+/** One digest per item, shared by every row of that item. */
+function digestByItem(
+  rows: readonly WorkItemEventRow[],
+): Map<string, WorkItemDigest> {
   const eventsByItem = new Map<string, WorkItemEvent[]>();
-  for (const row of events) {
+  const unreadItems = new Set<string>();
+  for (const row of rows) {
     const itemEvents = eventsByItem.get(row.workItemKey) ?? [];
     itemEvents.push(toWorkItemEvent(row.workItemEvent));
     eventsByItem.set(row.workItemKey, itemEvents);
+    if (!row.isRead && !row.isArchived) {
+      unreadItems.add(row.workItemKey);
+    }
   }
-  const summaries = new Map<string, WorkItemSummary>();
+  const digests = new Map<string, WorkItemDigest>();
   for (const [workItemKey, itemEvents] of eventsByItem) {
-    summaries.set(workItemKey, buildWorkItemSummary(itemEvents));
+    digests.set(workItemKey, {
+      summary: buildWorkItemSummary(itemEvents),
+      hasUnreadOpenEmail: unreadItems.has(workItemKey),
+    });
   }
-  return summaries;
+  return digests;
+}
+
+function distinctKeys(rows: readonly WorkItemSummaryTarget[]): string[] {
+  return [
+    ...new Set(
+      rows
+        .map((row) => row.workItemKey)
+        .filter((key): key is string => Boolean(key)),
+    ),
+  ];
 }
 
 /**
- * Attaches each work item's rolling summary to the inbox rows that belong to
- * it. The summary is a convenience on top of the list, so any failure is
- * logged and the rows go out without one.
+ * Completes the rows that stand for work items (the inbox shows one row per
+ * item, see `inboxWorkItemNewestThreadSql`): each gets its item's rolling
+ * summary, and is unread while any open thread of the item has an unread
+ * email. A convenience on top of the list, so any failure is logged and the
+ * rows go out as they were.
  */
 export async function attachWorkItemSummaries(
   emailRepository: Repository<Email>,
@@ -71,22 +102,22 @@ export async function attachWorkItemSummaries(
   if (!WORK_ITEM_GROUPING.enabled()) {
     return;
   }
-  const workItemKeys = [
-    ...new Set(
-      rows
-        .map((row) => row.workItemKey)
-        .filter((key): key is string => Boolean(key)),
-    ),
-  ];
+  const workItemKeys = distinctKeys(rows);
   if (workItemKeys.length === 0) {
     return;
   }
   try {
-    const events = await loadItemEvents(emailRepository, userId, workItemKeys);
-    const summaries = summariseByItem(events);
+    const digests = digestByItem(
+      await loadItemEvents(emailRepository, userId, workItemKeys),
+    );
     for (const row of rows) {
-      if (row.workItemKey) {
-        row.workItemSummary = summaries.get(row.workItemKey) ?? null;
+      if (!row.workItemKey) {
+        continue;
+      }
+      const digest = digests.get(row.workItemKey);
+      row.workItemSummary = digest?.summary ?? null;
+      if (digest?.hasUnreadOpenEmail) {
+        row.isRead = false;
       }
     }
   } catch (error) {

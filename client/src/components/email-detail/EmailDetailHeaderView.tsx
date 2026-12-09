@@ -13,6 +13,7 @@ import { theme } from 'theme/theme';
 import { Email } from 'types/email';
 import { humanizeTimestamp } from 'utils/dateUtils';
 
+import { WorkItemSummaryLine } from 'components/inbox/WorkItemSummaryLine';
 import { EMOJI_EMAIL, EMOJI_USER } from 'constants/emojis';
 
 export interface PriorityExplanation {
@@ -74,6 +75,7 @@ export const EmailDetailHeaderView: React.FC<EmailDetailHeaderViewProps> = ({
       >
         {EMOJI_EMAIL} {email.subject}
       </h1>
+      <WorkItemSummaryLine summary={email.workItemSummary} />
 
       {/* Metadata group: avatar + (sender/priority on one row, then date and
           recipients beneath) so author, date and priority read as one aligned

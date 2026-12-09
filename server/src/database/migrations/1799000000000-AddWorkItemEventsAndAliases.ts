@@ -10,8 +10,13 @@ import { MigrationInterface, QueryRunner } from "typeorm";
  *   thread's item goes by — a GitHub PR's title, which its Actions run emails
  *   carry instead of its number — so those emails can find and join the PR.
  *
- * Both start NULL: existing emails summarise as "other" and existing threads
- * pick up an alias with their next notification, so nothing is backfilled.
+ * - drops `email_threads.workItemNeedsYouAt`: an item now lives in the
+ *   category of its newest notification, so "the newest request for you" no
+ *   longer anchors it.
+ *
+ * Both new columns start NULL: existing emails summarise as "other" and
+ * existing threads pick up an alias with their next notification, so nothing
+ * is backfilled.
  */
 export class AddWorkItemEventsAndAliases1799000000000 implements MigrationInterface {
   name = "AddWorkItemEventsAndAliases1799000000000";
@@ -28,9 +33,15 @@ export class AddWorkItemEventsAndAliases1799000000000 implements MigrationInterf
        ON "email_threads" ("userId", "workItemAliasKey")
        WHERE "workItemAliasKey" IS NOT NULL`,
     );
+    await queryRunner.query(
+      `ALTER TABLE "email_threads" DROP COLUMN IF EXISTS "workItemNeedsYouAt"`,
+    );
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(
+      `ALTER TABLE "email_threads" ADD COLUMN IF NOT EXISTS "workItemNeedsYouAt" TIMESTAMP WITH TIME ZONE`,
+    );
     await queryRunner.query(
       `DROP INDEX IF EXISTS "IDX_email_threads_userId_workItemAliasKey"`,
     );

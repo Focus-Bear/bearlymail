@@ -16,6 +16,7 @@ import {
   INBOX_SCOPE_VISIBILITY_SQL,
   inboxRowLimit,
   InboxScopeFilters,
+  inboxWorkItemNewestThreadSql,
 } from "./email-inbox-scope.helpers";
 
 /**
@@ -208,6 +209,7 @@ export async function runInboxQuery(
     ${buildUserCategoryJoinSql("$1")}
     WHERE thread."userId" = $1 ${threadFilter} ${additionalFilters}
       ${INBOX_SCOPE_VISIBILITY_SQL}
+      ${inboxWorkItemNewestThreadSql()}
     ${INBOX_SCOPE_ORDER_BY_SQL}
     LIMIT ${inboxRowLimit(mode)}`,
     queryParams,

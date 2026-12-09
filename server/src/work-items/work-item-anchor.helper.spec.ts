@@ -12,36 +12,35 @@ function thread(overrides: Partial<WorkItemThreadState>): WorkItemThreadState {
     id: "thread",
     categoryId: "cat-topic",
     categorySource: "priority",
-    workItemNeedsYouAt: null,
-    firstReceivedAt: EARLY,
     lastReceivedAt: EARLY,
     ...overrides,
   };
 }
 
 describe("chooseWorkItemAnchor", () => {
-  it("follows the newest update when nothing needs the user", () => {
+  it("files the item where its newest notification was filed", () => {
     const anchor = chooseWorkItemAnchor([
-      thread({ id: "issue", categoryId: "cat-a", lastReceivedAt: EARLY }),
-      thread({ id: "pr", categoryId: "cat-b", lastReceivedAt: LATE }),
+      thread({ id: "issue", categoryId: "cat-issues", lastReceivedAt: EARLY }),
+      thread({ id: "pr", categoryId: "cat-prs", lastReceivedAt: MIDDLE }),
+      thread({ id: "ci", categoryId: "cat-ci", lastReceivedAt: LATE }),
     ]);
-    expect(anchor?.id).toBe("pr");
+    expect(anchor?.id).toBe("ci");
   });
 
-  it("stays with the newest review request over a later broadcast update", () => {
+  it("follows a rule-placed newest notification too", () => {
     const anchor = chooseWorkItemAnchor([
+      thread({ id: "issue", categoryId: "cat-issues", categorySource: "rule" }),
       thread({
-        id: "review",
-        categoryId: "cat-review",
-        workItemNeedsYouAt: MIDDLE,
-        lastReceivedAt: MIDDLE,
+        id: "merged",
+        categoryId: "cat-merged",
+        categorySource: "rule",
+        lastReceivedAt: LATE,
       }),
-      thread({ id: "ci", categoryId: "cat-bots", lastReceivedAt: LATE }),
     ]);
-    expect(anchor?.id).toBe("review");
+    expect(anchor?.id).toBe("merged");
   });
 
-  it("lets the user's manual choice win over everything", () => {
+  it("lets a category the user chose win while it stands", () => {
     const anchor = chooseWorkItemAnchor([
       thread({
         id: "manual",
@@ -49,12 +48,7 @@ describe("chooseWorkItemAnchor", () => {
         categorySource: "user",
         lastReceivedAt: EARLY,
       }),
-      thread({
-        id: "review",
-        categoryId: "cat-review",
-        workItemNeedsYouAt: LATE,
-        lastReceivedAt: LATE,
-      }),
+      thread({ id: "newer", categoryId: "cat-other", lastReceivedAt: LATE }),
     ]);
     expect(anchor?.id).toBe("manual");
   });
@@ -69,48 +63,5 @@ describe("chooseWorkItemAnchor", () => {
 
   it("returns null when no thread has a category", () => {
     expect(chooseWorkItemAnchor([thread({ categoryId: null })])).toBeNull();
-  });
-
-  describe("sticky", () => {
-    it("keeps the item where its first notification was filed", () => {
-      const anchor = chooseWorkItemAnchor(
-        [
-          thread({
-            id: "issue",
-            categoryId: "cat-issues",
-            firstReceivedAt: EARLY,
-            lastReceivedAt: LATE,
-          }),
-          thread({
-            id: "pr",
-            categoryId: "cat-merged",
-            firstReceivedAt: MIDDLE,
-            lastReceivedAt: MIDDLE,
-          }),
-        ],
-        { sticky: true },
-      );
-      expect(anchor?.id).toBe("issue");
-    });
-
-    it("still moves the item to where a request for the user was filed", () => {
-      const anchor = chooseWorkItemAnchor(
-        [
-          thread({
-            id: "issue",
-            categoryId: "cat-issues",
-            firstReceivedAt: EARLY,
-          }),
-          thread({
-            id: "review",
-            categoryId: "cat-review",
-            firstReceivedAt: LATE,
-            workItemNeedsYouAt: LATE,
-          }),
-        ],
-        { sticky: true },
-      );
-      expect(anchor?.id).toBe("review");
-    });
   });
 });

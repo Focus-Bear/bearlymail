@@ -330,14 +330,6 @@ export class EmailThread {
   workItemKey: string | null;
 
   @Column({
-    type: "timestamptz",
-    nullable: true,
-    comment:
-      "receivedAt of the newest notification in this thread addressed to the user (review requested, assigned, mentioned). Anchors the work item's category so later broadcast updates cannot move it.",
-  })
-  workItemNeedsYouAt: Date | null;
-
-  @Column({
     type: "varchar",
     length: 64,
     nullable: true,

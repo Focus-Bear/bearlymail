@@ -3,12 +3,14 @@ import { In, Repository } from "typeorm";
 
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
-import { updateThreadCategoryWithPrecedence } from "../emails/category-precedence.helper";
+import {
+  updateThreadCategoryWithPrecedence,
+  USER_CATEGORY_SOURCE,
+} from "../emails/category-precedence.helper";
 import {
   WORK_ITEM_ALIGNED_EXPLANATION,
   WORK_ITEM_CATEGORY_SOURCE,
   WORK_ITEM_GROUPING,
-  WORK_ITEM_STICKY_CATEGORY,
 } from "./work-item.constants";
 import type { WorkItemEmail, WorkItemRef } from "./work-item.types";
 import {
@@ -19,10 +21,7 @@ import { extractWorkItem, fingerprintWorkItemKey } from "./work-item-extractor";
 
 const logger = new Logger("WorkItemThread");
 
-type WorkItemThreadFields = Pick<
-  EmailThread,
-  "id" | "userId" | "workItemKey" | "workItemNeedsYouAt"
-> &
+type WorkItemThreadFields = Pick<EmailThread, "id" | "userId" | "workItemKey"> &
   Partial<Pick<EmailThread, "workItemAliasKey">>;
 
 /** The saved email being tagged; `id` lets its event be recorded. */
@@ -32,8 +31,6 @@ interface WorkItemGroupRow {
   id: string;
   categoryId: string | null;
   categorySource: string | null;
-  workItemNeedsYouAt: Date | null;
-  firstReceivedAt: Date;
   lastReceivedAt: Date;
 }
 
@@ -97,15 +94,30 @@ async function recordEmailEvent(
     .update({ id: email.id }, { workItemEvent: ref.event });
 }
 
-function isNewer(candidate: Date, current: Date | null): boolean {
-  return !current || candidate.getTime() > current.getTime();
+/**
+ * A category the user picked for an item holds until the item's next
+ * notification: the item then follows that notification's category again.
+ * Demoting the pin to `work_item` lets the refine run for the new email (and
+ * alignment after it) move the item; it does not change any category itself.
+ */
+async function releaseUserPins(
+  repository: Repository<EmailThread>,
+  userId: string,
+  workItemKey: string,
+): Promise<void> {
+  await repository.update(
+    { userId, workItemKey, categorySource: USER_CATEGORY_SOURCE },
+    { categorySource: WORK_ITEM_CATEGORY_SOURCE },
+  );
 }
 
 /**
  * Tags a thread with the work item its newest email is about. The key is set
  * once — the first notification decides which item a thread belongs to, so a
- * later comment that mentions another issue cannot move it. Returns the
- * thread's key (null when the email is not a recognised tool notification).
+ * later comment that mentions another issue cannot move it. Called once per
+ * newly received email, so it also releases a hand-set category on the item
+ * (see {@link releaseUserPins}). Returns the thread's key (null when the email
+ * is not a recognised tool notification).
  */
 export async function assignWorkItemToThread(
   repository: Repository<EmailThread>,
@@ -128,12 +140,12 @@ export async function assignWorkItemToThread(
   if (aliasKey && !thread.workItemAliasKey) {
     update.workItemAliasKey = fingerprintWorkItemKey(aliasKey);
   }
-  if (ref.needsYou && isNewer(email.receivedAt, thread.workItemNeedsYouAt)) {
-    update.workItemNeedsYouAt = email.receivedAt;
-  }
   if (Object.keys(update).length > 0) {
     await repository.update({ id: thread.id }, update);
     Object.assign(thread, update);
+  }
+  if (thread.workItemKey) {
+    await releaseUserPins(repository, thread.userId, thread.workItemKey);
   }
   return thread.workItemKey;
 }
@@ -166,11 +178,6 @@ async function loadOpenGroup(
     .select("thread.id", "id")
     .addSelect("thread.categoryId", "categoryId")
     .addSelect("thread.categorySource", "categorySource")
-    .addSelect("thread.workItemNeedsYouAt", "workItemNeedsYouAt")
-    .addSelect(
-      `COALESCE((SELECT MIN(email."receivedAt") FROM "emails" email WHERE email."emailThreadId" = thread.id), thread."createdAt")`,
-      "firstReceivedAt",
-    )
     .addSelect(
       `COALESCE((SELECT MAX(email."receivedAt") FROM "emails" email WHERE email."emailThreadId" = thread.id), thread."updatedAt")`,
       "lastReceivedAt",
@@ -181,10 +188,6 @@ async function loadOpenGroup(
     .getRawMany<WorkItemGroupRow>();
   return rows.map((row) => ({
     ...row,
-    workItemNeedsYouAt: row.workItemNeedsYouAt
-      ? new Date(row.workItemNeedsYouAt)
-      : null,
-    firstReceivedAt: new Date(row.firstReceivedAt),
     lastReceivedAt: new Date(row.lastReceivedAt),
   }));
 }
@@ -214,9 +217,7 @@ export async function alignWorkItemCategory(
     thread.userId,
     thread.workItemKey,
   );
-  const anchor = chooseWorkItemAnchor(group, {
-    sticky: WORK_ITEM_STICKY_CATEGORY.enabled(),
-  });
+  const anchor = chooseWorkItemAnchor(group);
   if (!anchor) {
     return 0;
   }

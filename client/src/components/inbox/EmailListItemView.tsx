@@ -22,7 +22,6 @@ import { FollowUpDraft } from 'components/inbox/FollowUpDraft';
 import { FollowUpMetadata } from 'components/inbox/FollowUpMetadata';
 import { MetadataIndicators } from 'components/inbox/MetadataIndicators';
 import { WorkItemSummaryLine } from 'components/inbox/WorkItemSummaryLine';
-import { WorkItemUpdatesBadge } from 'components/inbox/WorkItemUpdatesBadge';
 import { ANIMATION_TYPE_ARCHIVE, ANIMATION_TYPE_PRIORITY, MODE_FOLLOW_UP } from 'constants/strings';
 import { TOUR_TARGETS } from 'constants/tour';
 
@@ -75,8 +74,6 @@ export interface EmailListItemViewProps {
   onSendFollowUp?: (followUpId: string, draft: string) => Promise<void>;
   recipientName?: string;
   /** Ids of every loaded thread about the same PR/issue/task, when there are several. */
-  workItemUpdateIds?: string[];
-  onArchiveWorkItem?: (emailIds: string[]) => Promise<void>;
 }
 
 export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
@@ -101,8 +98,6 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
   onUpdateDraft,
   onSendFollowUp,
   recipientName,
-  workItemUpdateIds,
-  onArchiveWorkItem,
 }) => {
   const { t } = useTranslation();
 
@@ -154,9 +149,6 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
         <EmailPreview email={email} />
         <MetadataIndicators email={email} />
         <WorkItemSummaryLine summary={email.workItemSummary} />
-        {workItemUpdateIds && onArchiveWorkItem && (
-          <WorkItemUpdatesBadge updateIds={workItemUpdateIds} onArchiveAll={onArchiveWorkItem} />
-        )}
         {mode === MODE_FOLLOW_UP && <FollowUpMetadata email={email} />}
         {mode === MODE_FOLLOW_UP && followUpData && (
           <FollowUpDraft followUpData={followUpData} onUpdateDraft={onUpdateDraft} onSendFollowUp={onSendFollowUp} />

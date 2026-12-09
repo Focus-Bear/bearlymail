@@ -10,6 +10,7 @@
 import { INBOX_FILTER_VALUES } from "../constants/domain-types";
 import { INBOX_MODES, QUERY_LIMITS } from "../constants/query-limits";
 import { ContextKey } from "../database/entities/user-context.entity";
+import { WORK_ITEM_GROUPING } from "../work-items/work-item.constants";
 
 export interface InboxScopeFilters {
   accountIds?: string[];
@@ -25,6 +26,39 @@ export interface InboxScopeFilters {
  */
 export const INBOX_SCOPE_VISIBILITY_SQL = `AND (thread."isBatched" = false OR thread."batchReleaseAt" IS NULL OR thread."batchReleaseAt" <= NOW())
       AND (thread."isSnoozed" = false OR thread."snoozeUntil" IS NULL OR thread."snoozeUntil" <= NOW())`;
+
+const THREAD_ALIAS_COLUMN_PREFIX = 'thread."';
+const SIBLING_ALIAS_COLUMN_PREFIX = 'sibling."';
+
+function newestEmailAtSql(threadAlias: string): string {
+  return `(SELECT MAX(em."receivedAt") FROM emails em WHERE em."emailThreadId" = ${threadAlias}.id)`;
+}
+
+/**
+ * One row per work item (see server/src/work-items): a thread of a PR, issue
+ * or ticket is listed only while no other open, visible thread of the same
+ * item has a newer email. The item therefore shows once, as its newest
+ * thread, in that thread's category — whichever category or accordion is
+ * being loaded. Shared by the list and the summary counts so both count
+ * items, not threads. Empty when work-item grouping is switched off.
+ */
+export function inboxWorkItemNewestThreadSql(): string {
+  if (!WORK_ITEM_GROUPING.enabled()) {
+    return "";
+  }
+  const siblingVisibility = INBOX_SCOPE_VISIBILITY_SQL.split(
+    THREAD_ALIAS_COLUMN_PREFIX,
+  ).join(SIBLING_ALIAS_COLUMN_PREFIX);
+  return `AND (thread."workItemKey" IS NULL OR NOT EXISTS (
+        SELECT 1 FROM email_threads sibling
+        WHERE sibling."userId" = thread."userId"
+          AND sibling."workItemKey" = thread."workItemKey"
+          AND sibling.id <> thread.id
+          AND sibling."isArchived" = false
+          ${siblingVisibility}
+          AND (${newestEmailAtSql("sibling")}, sibling.id) > (${newestEmailAtSql("thread")}, thread.id)
+      ))`;
+}
 
 /** Deterministic order shared by both queries so the row cap cuts the same threads. */
 export const INBOX_SCOPE_ORDER_BY_SQL = `ORDER BY COALESCE(thread."priorityScore", 0) DESC, thread."updatedAt" DESC, thread."threadId" ASC`;

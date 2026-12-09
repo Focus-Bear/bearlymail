@@ -11,7 +11,6 @@ import type {
 import {
   detectEventFromPhrases,
   eventForActor,
-  isAddressedToUser,
   isAutomationSender,
   notificationScanText,
   senderAddress,
@@ -59,7 +58,6 @@ function buildRef(
     key,
     relatedKeys: [],
     aliasKeys: [],
-    needsYou: isAddressedToUser(text),
     event: eventForActor(
       detectEventFromPhrases(text),
       isAutomationSender(email.from),

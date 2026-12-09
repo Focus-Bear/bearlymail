@@ -94,24 +94,5 @@ export const WORK_ITEM_GROUPING = {
   },
 };
 
-/**
- * One category per item for its whole life. With it on, once a work-item
- * thread has a category, later automated decisions about the same item (a
- * "Merged" rule, an LLM re-run on a bot comment) leave it where it is: only the
- * user moves an item, and alignment files a new thread of the item (a PR
- * joining its issue) with the rest of the item — even over a rule. Off restores
- * the per-email behaviour where each event could refile the item. Read fresh on
- * each call so it can be toggled without a redeploy.
- */
-export const WORK_ITEM_STICKY_CATEGORY = {
-  enabled(): boolean {
-    return (
-      WORK_ITEM_GROUPING.enabled() &&
-      process.env.WORK_ITEM_STICKY_CATEGORY_ENABLED !==
-        BOOLEAN_STRING_VALUES.FALSE
-    );
-  },
-};
-
 /** Steps the rolling summary keeps; older steps are counted, not listed. */
 export const WORK_ITEM_SUMMARY_MAX_STEPS = 6;

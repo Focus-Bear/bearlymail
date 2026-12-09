@@ -77,19 +77,6 @@ const CLOSING_REFERENCE_PATTERN = new RegExp(
   "gi",
 );
 
-const NEEDS_YOU_EVENTS: ReadonlySet<GithubNotificationEvent> = new Set([
-  GITHUB_NOTIFICATION_EVENTS.REVIEW_REQUESTED,
-  GITHUB_NOTIFICATION_EVENTS.ASSIGNED,
-  GITHUB_NOTIFICATION_EVENTS.MENTIONED,
-]);
-
-const NEEDS_YOU_REASONS: ReadonlySet<GithubNotificationReason> = new Set([
-  GITHUB_NOTIFICATION_REASONS.MENTION,
-  GITHUB_NOTIFICATION_REASONS.TEAM_MENTION,
-  GITHUB_NOTIFICATION_REASONS.REVIEW_REQUESTED,
-  GITHUB_NOTIFICATION_REASONS.ASSIGN,
-]);
-
 const CI_BRANCH_SEGMENT = "branch";
 const TITLE_SEGMENT = "title";
 
@@ -202,16 +189,6 @@ function findClosedIssueKeys(
   return [...keys];
 }
 
-function isAddressedToUser(facts: GithubNotificationFacts | null): boolean {
-  if (!facts) {
-    return false;
-  }
-  return (
-    NEEDS_YOU_EVENTS.has(facts.event) ||
-    (facts.reason !== null && NEEDS_YOU_REASONS.has(facts.reason))
-  );
-}
-
 function workItemEventOf(facts: GithubNotificationFacts | null): WorkItemEvent {
   if (!facts) {
     return WORK_ITEM_EVENTS.OTHER;
@@ -238,7 +215,6 @@ function ciRunRef(key: string, status: string): WorkItemRef {
     key,
     relatedKeys: [],
     aliasKeys: [],
-    needsYou: false,
     event: ciEventOf(status),
   };
 }
@@ -282,7 +258,6 @@ function parseGithubNotification(email: WorkItemEmail): WorkItemRef | null {
       ]),
     ],
     aliasKeys: item.title ? [githubTitleKey(item.repo, item.title)] : [],
-    needsYou: isAddressedToUser(facts),
     event: workItemEventOf(facts),
   };
 }

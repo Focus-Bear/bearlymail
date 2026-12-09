@@ -2,7 +2,6 @@ import { Repository } from "typeorm";
 import { QueryDeepPartialEntity } from "typeorm/query-builder/QueryPartialEntity";
 
 import { EmailThread } from "../database/entities/email-thread.entity";
-import { WORK_ITEM_STICKY_CATEGORY } from "../work-items/work-item.constants";
 import type { CategoryDecisionTrace } from "./category-decision-trace.types";
 
 /**
@@ -47,10 +46,7 @@ export const SUMMARY_CATEGORY_SOURCE = "summary";
  * - `work_item` — a thread aligned to the rest of its work item (see
  *   work-items/). Same rank as the automated picks: alignment may replace
  *   them, and the next refine run of that thread may replace it in turn
- *   (alignment then re-runs and settles the item on one anchor again). With
- *   sticky work-item categories on, it ranks just below `user` instead: an
- *   item's category outranks a rule that keys on one event ("Merged"), so a
- *   PR joining its issue is filed with the issue (see `workItemRank`).
+ *   (alignment then re-runs and settles the item on one anchor again).
  * - `summary` — legacy value from the removed summary categoriser (#2549);
  *   any current writer may replace it.
  * - `proto` — proto-category promotion bulk reassign. Lowest: it may only fill
@@ -67,19 +63,8 @@ const CATEGORY_SOURCE_RANK: Record<string, number> = {
   proto: 1,
 };
 
-const WORK_ITEM_SOURCE = "work_item";
-/** Above `rule`, below `user` — see the `work_item` note above. */
-const STICKY_WORK_ITEM_RANK = 45;
-
-function workItemRank(): number {
-  return WORK_ITEM_STICKY_CATEGORY.enabled()
-    ? STICKY_WORK_ITEM_RANK
-    : CATEGORY_SOURCE_RANK[WORK_ITEM_SOURCE];
-}
-
 export function categorySourceRank(source: string | null | undefined): number {
   if (!source) return 0;
-  if (source === WORK_ITEM_SOURCE) return workItemRank();
   return CATEGORY_SOURCE_RANK[source] ?? 0;
 }
 
@@ -92,21 +77,9 @@ export function overridableCategorySources(
 ): string[] {
   const rank = categorySourceRank(source);
   return Object.keys(CATEGORY_SOURCE_RANK).filter(
-    (value) => categorySourceRank(value) <= rank,
+    (value) => CATEGORY_SOURCE_RANK[value] <= rank,
   );
 }
-
-/**
- * With sticky work-item categories, a work-item thread that already has a
- * category keeps it against a decision made from one of its later emails:
- * the item was filed when it started, and a "Merged", "QA passed" or bot
- * comment email is an update on it, not a reason to refile it. Threads with
- * no category yet, mail that is not a tool notification, and writes not
- * decided from an email (a user's retroactive rule, a proto promotion) are
- * unaffected.
- */
-const WORK_ITEM_KEEPS_CATEGORY_SQL =
-  '("workItemKey" IS NULL OR "categoryId" IS NULL)';
 
 /**
  * Refuses a decision computed from an email when the thread holds a NEWER
@@ -211,12 +184,6 @@ export async function updateThreadCategoryWithPrecedence(
       analyzedEmailId: analyzedEmail.emailId,
       analyzedEmailReceivedAt: analyzedEmail.receivedAt,
     });
-    if (
-      source !== USER_CATEGORY_SOURCE &&
-      WORK_ITEM_STICKY_CATEGORY.enabled()
-    ) {
-      builder.andWhere(WORK_ITEM_KEEPS_CATEGORY_SQL);
-    }
   }
 
   const result = await builder.execute();

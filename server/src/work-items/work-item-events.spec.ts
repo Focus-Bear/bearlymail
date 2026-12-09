@@ -63,13 +63,6 @@ describe("work-item events — GitHub lifecycle", () => {
     expect(ref?.relatedKeys).toEqual([ISSUE_KEY]);
   });
 
-  it("only flags the mention as needing the user", () => {
-    const needingYou = Object.entries(GITHUB_LIFECYCLE)
-      .filter(([, email]) => extractWorkItem(email)?.needsYou)
-      .map(([name]) => name);
-    expect(needingYou).toEqual(["mention"]);
-  });
-
   it("still groups push runs by branch, as passed or failed", () => {
     const ref = extractWorkItem(GITHUB_BRANCH_RUN_FAILED);
     expect(ref?.key).toBe(
@@ -128,14 +121,12 @@ describe("work-item events — ClickUp", () => {
     expect(extractWorkItem(CLICKUP_TASK[name])?.event).toBe(event);
   });
 
-  it("files every template for the task under one key, and flags the assignment", () => {
+  it("files every template for the task under one key", () => {
     const refs = Object.values(CLICKUP_TASK).map((email) =>
       extractWorkItem(email),
     );
     expect(new Set(refs.map((ref) => ref?.key))).toEqual(
       new Set(["clickup:86exa123"]),
     );
-    expect(extractWorkItem(CLICKUP_TASK.assigned)?.needsYou).toBe(true);
-    expect(extractWorkItem(CLICKUP_TASK.statusChanged)?.needsYou).toBe(false);
   });
 });

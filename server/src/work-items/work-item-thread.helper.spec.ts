@@ -46,8 +46,6 @@ interface GroupRow {
   id: string;
   categoryId: string | null;
   categorySource: string | null;
-  workItemNeedsYouAt: Date | null;
-  firstReceivedAt?: Date;
   lastReceivedAt: Date;
 }
 
@@ -97,15 +95,11 @@ function buildRepository(options: {
 
 function freshThread(
   overrides: Partial<EmailThread> = {},
-): Pick<
-  EmailThread,
-  "id" | "userId" | "workItemKey" | "workItemNeedsYouAt" | "workItemAliasKey"
-> {
+): Pick<EmailThread, "id" | "userId" | "workItemKey" | "workItemAliasKey"> {
   return {
     id: "thread-pr",
     userId: USER_ID,
     workItemKey: null,
-    workItemNeedsYouAt: null,
     workItemAliasKey: null,
     ...overrides,
   };
@@ -161,10 +155,13 @@ describe("assignWorkItemToThread", () => {
     );
 
     expect(key).toBe(ISSUE_KEY);
-    expect(mocks.update).not.toHaveBeenCalled();
+    expect(mocks.update).not.toHaveBeenCalledWith(
+      { id: "thread-pr" },
+      expect.anything(),
+    );
   });
 
-  it("records when a notification asks something of the user", async () => {
+  it("releases a hand-set category on the item when a new notification arrives", async () => {
     const { repository, mocks } = buildRepository({});
 
     await assignWorkItemToThread(
@@ -174,8 +171,8 @@ describe("assignWorkItemToThread", () => {
     );
 
     expect(mocks.update).toHaveBeenCalledWith(
-      { id: "thread-pr" },
-      { workItemNeedsYouAt: RECEIVED_AT },
+      { userId: USER_ID, workItemKey: PR_KEY, categorySource: "user" },
+      { categorySource: WORK_ITEM_CATEGORY_SOURCE },
     );
   });
 
@@ -246,36 +243,41 @@ describe("alignWorkItemCategory", () => {
     updateWithPrecedenceMock.mockResolvedValue(1);
   });
 
-  it("files every other open thread of the item under the anchor's category", async () => {
+  it("files three notifications about one issue under the newest one's category", async () => {
     const { repository } = buildRepository({
-      thread: { id: "thread-pr", userId: USER_ID, workItemKey: ISSUE_KEY },
+      thread: { id: "thread-ci", userId: USER_ID, workItemKey: ISSUE_KEY },
       group: [
         {
           id: "thread-issue",
-          categoryId: "cat-topic",
-          categorySource: "priority",
-          workItemNeedsYouAt: null,
+          categoryId: "cat-issues",
+          categorySource: "rule",
           lastReceivedAt: new Date("2026-12-01T09:00:00Z"),
         },
         {
           id: "thread-pr",
-          categoryId: "cat-review",
+          categoryId: "cat-prs",
           categorySource: "priority",
-          workItemNeedsYouAt: RECEIVED_AT,
+          lastReceivedAt: new Date("2026-12-02T09:00:00Z"),
+        },
+        {
+          id: "thread-ci",
+          categoryId: "cat-ci",
+          categorySource: "rule",
           lastReceivedAt: RECEIVED_AT,
         },
       ],
     });
+    updateWithPrecedenceMock.mockResolvedValue(2);
 
-    const moved = await alignWorkItemCategory(repository, "thread-pr");
+    const moved = await alignWorkItemCategory(repository, "thread-ci");
 
-    expect(moved).toBe(1);
+    expect(moved).toBe(2);
     expect(updateWithPrecedenceMock).toHaveBeenCalledWith(repository, {
       where: { userId: USER_ID },
-      whereIdIn: ["thread-issue"],
+      whereIdIn: ["thread-issue", "thread-pr"],
       source: WORK_ITEM_CATEGORY_SOURCE,
       set: {
-        categoryId: "cat-review",
+        categoryId: "cat-ci",
         categorySource: WORK_ITEM_CATEGORY_SOURCE,
         categoryDecisionProvider: null,
         categoryExplanation: WORK_ITEM_ALIGNED_EXPLANATION,
@@ -302,7 +304,6 @@ describe("alignWorkItemCategory", () => {
           id: "thread-pr",
           categoryId: null,
           categorySource: null,
-          workItemNeedsYouAt: null,
           lastReceivedAt: RECEIVED_AT,
         },
       ],

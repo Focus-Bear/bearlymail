@@ -27,6 +27,15 @@ describe("runInboxQuery — SQL category narrowing", () => {
   const UUID_A = "11111111-1111-1111-1111-111111111111";
   const UUID_B = "22222222-2222-2222-2222-222222222222";
 
+  it("lists each work item once, as its newest thread, even inside one category", async () => {
+    const { repo, query } = makeRepo();
+
+    await runInboxQuery(repo, USER, "triage", { categoryIds: [UUID_A] });
+
+    const [sql] = query.mock.calls[0];
+    expect(sql).toContain('thread."workItemKey" IS NULL OR NOT EXISTS');
+  });
+
   it("adds a categoryId IN filter and binds the UUIDs when only real categories are requested", async () => {
     const { repo, query } = makeRepo();
 

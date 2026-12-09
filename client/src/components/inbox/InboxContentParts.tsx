@@ -1003,9 +1003,10 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
         overflowY: 'auto',
         // No top padding on the scroller itself: sticky category headers pin to the
         // padding edge, so cards scrolling past showed in that strip above the header.
-        // The inner wrapper carries the top gap instead.
+        // The inner wrapper carries the top gap instead. On a phone the side gutter is 16px:
+        // at 4px the cards ran almost to the screen edges.
         padding: isMobile
-          ? `0 ${theme.spacing.xs} ${theme.spacing.sm}`
+          ? `0 ${theme.spacing.md} ${theme.spacing.sm}`
           : `0 ${theme.spacing.lg} ${theme.spacing.lg}`,
         transition: splitView.isResizing ? 'none' : 'flex 0.3s ease',
         borderRight: computeEmailListBorderRight(splitView, isMobile),

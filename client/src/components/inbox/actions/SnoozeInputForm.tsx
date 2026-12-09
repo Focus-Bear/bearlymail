@@ -10,6 +10,7 @@ import { COLOR_TRANSPARENT } from 'constants/colors';
 import { OPACITY_DISABLED, OPACITY_FULL } from 'constants/numbers';
 import { SNOOZE_PREVIEW_KEYS } from 'constants/snooze';
 import { KEY_ENTER, KEY_ESCAPE, STRING_NONE } from 'constants/strings';
+import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
 
 const labelStyle: React.CSSProperties = {
   fontSize: theme.typography.fontSize.xs,
@@ -41,6 +42,35 @@ const previewStyle: React.CSSProperties = {
   color: theme.colors.text.tertiary,
 };
 
+const MOBILE_TAP_HEIGHT = '40px';
+
+/**
+ * Phone sizes: the label gets its own line, the input fills the row, the buttons are
+ * thumb-sized, and the input text is 16px so iOS Safari doesn't zoom in on focus.
+ */
+const mobileLabelStyle: React.CSSProperties = {
+  ...labelStyle,
+  flexBasis: '100%',
+  fontSize: theme.typography.fontSize.sm,
+};
+
+const mobileInputStyle: React.CSSProperties = {
+  ...inputStyle,
+  flex: '1 1 120px',
+  width: 'auto',
+  minWidth: 0,
+  minHeight: MOBILE_TAP_HEIGHT,
+  padding: `${theme.spacing.xs} ${theme.spacing.sm}`,
+  fontSize: theme.typography.fontSize.base,
+};
+
+const mobileButtonSizing: React.CSSProperties = {
+  minHeight: MOBILE_TAP_HEIGHT,
+  padding: `${theme.spacing.sm} ${theme.spacing.md}`,
+  fontSize: theme.typography.fontSize.sm,
+  flexShrink: 0,
+};
+
 interface SnoozeInputFormProps {
   email: Email;
   snoozeValue: string;
@@ -57,6 +87,7 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
   onCancel,
 }) => {
   const { t, i18n } = useTranslation();
+  const { isMobile } = useResponsiveBreakpoints();
   const hasValue = snoozeValue?.trim();
   const preview = useMemo(
     () => humanizeDuration(snoozeValue, i18n.language, undefined, SNOOZE_PREVIEW_KEYS),
@@ -78,8 +109,15 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.xs }}>
-      <div style={{ display: 'flex', gap: theme.spacing.xs, alignItems: 'center' }}>
-        <span style={labelStyle} title={t('emailActions.snoozeTooltip')}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: isMobile ? theme.spacing.sm : theme.spacing.xs,
+          alignItems: 'center',
+        }}
+      >
+        <span style={isMobile ? mobileLabelStyle : labelStyle} title={t('emailActions.snoozeTooltip')}>
           {t('emailActions.snoozeUntil')}
         </span>
         <input
@@ -90,7 +128,7 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
           onChange={event => onValueChange(event.target.value)}
           onKeyDown={handleKeyDown}
           title={t('emailActions.snoozeTooltip')}
-          style={inputStyle}
+          style={isMobile ? mobileInputStyle : inputStyle}
         />
         <button
           onClick={() => {
@@ -111,6 +149,7 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
             fontSize: theme.typography.fontSize.xs,
             fontWeight: theme.typography.fontWeight.medium,
             opacity: hasValue ? OPACITY_FULL : OPACITY_DISABLED,
+            ...(isMobile ? mobileButtonSizing : {}),
           }}
         >
           {t('common.confirm')}
@@ -120,7 +159,7 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
             captureEvent(ANALYTICS_EVENTS.EMAIL_SNOOZE_CANCELLED, { email_id: email.id });
             onCancel();
           }}
-          style={cancelButtonStyle}
+          style={isMobile ? { ...cancelButtonStyle, ...mobileButtonSizing } : cancelButtonStyle}
         >
           {t('common.cancel')}
         </button>

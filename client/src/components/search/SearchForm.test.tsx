@@ -8,6 +8,11 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
+const breakpoints = vi.hoisted(() => ({ isMobile: false }));
+vi.mock('hooks/useResponsiveBreakpoints', () => ({
+  useResponsiveBreakpoints: () => ({ isMobile: breakpoints.isMobile, isTablet: false, isDesktop: !breakpoints.isMobile }),
+}));
+
 const SEARCH_INPUT_PLACEHOLDER = 'search.placeholder';
 
 function renderSearchForm(props: { query: string; loading: boolean }) {
@@ -47,5 +52,24 @@ describe('SearchForm', () => {
 
     expect(screen.getByPlaceholderText(SEARCH_INPUT_PLACEHOLDER).style.minWidth).toBe('0px');
     expect(screen.getByRole('button', { name: 'search.search' }).style.flexShrink).toBe('0');
+  });
+
+  it('stacks a full-width box and button on a phone, both 48px tall', () => {
+    breakpoints.isMobile = true;
+    renderSearchForm({ query: '', loading: false });
+
+    const input = screen.getByPlaceholderText(SEARCH_INPUT_PLACEHOLDER);
+    expect((input.parentElement as HTMLElement).style.flexDirection).toBe('column');
+    expect(input.style.minHeight).toBe('48px');
+    expect(screen.getByRole('button', { name: 'search.search' }).style.minHeight).toBe('48px');
+    breakpoints.isMobile = false;
+  });
+
+  it('shows the empty-query button as faded orange rather than dark grey', () => {
+    renderSearchForm({ query: '', loading: false });
+
+    const button = screen.getByRole('button', { name: 'search.search' });
+    expect(button.style.opacity).toBe('0.6');
+    expect(button.style.backgroundColor).not.toBe('');
   });
 });

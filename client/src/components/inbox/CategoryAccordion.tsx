@@ -224,15 +224,13 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
     overflow: 'hidden',
     textOverflow: 'ellipsis',
   };
-  // Truncate the name with an ellipsis so a long name can't push the Archive-All action off-screen
-  // (was cut off on mobile).
+  // Wrap a long name over several lines (breaking inside a long word if it must) rather than
+  // truncating it: on a phone the ellipsis left only a few words of the name visible.
   const nameStyle: React.CSSProperties = {
     fontWeight: theme.typography.fontWeight.semibold,
     fontSize: theme.typography.fontSize.base,
     color: theme.colors.text.primary,
-    whiteSpace: 'nowrap',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
+    overflowWrap: 'anywhere',
     minWidth: 0,
   };
   return (

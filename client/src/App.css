@@ -474,18 +474,14 @@ textarea {
 }
 
 /* Inbox email-card actions row (EmailActionsRow). The row is a size container.
- * On desktop Snooze/Archive are always labelled buttons and wrap below the
- * PRIORITY pills when the card is too narrow (the split view) — bare icons
- * there were too small and unclear. On mobile the row carries
- * .email-actions-row--collapsible, and when it's too narrow the button text
- * (.email-action-label) is hidden so the actions collapse to icons; the
- * buttons' title attributes keep the labels available as tooltips.
+ * Snooze/Archive are always labelled buttons and wrap below the PRIORITY pills
+ * when the card is too narrow (the split view, or a phone) — bare icons there
+ * were too small and unclear.
  *
  * Measured fits (Chrome): pills box ~385-412px, labelled actions ~200-213px,
- * so the labelled row needs ~630px; icon-only needs ~560px; the compact tier
- * (no PRIORITY heading, tighter gaps) needs ~435px, which covers split-view
- * cards (~446px row). Gaps live here (not inline styles) so the compact tier
- * can tighten them. */
+ * so the labelled row needs ~630px; the compact tier (no PRIORITY heading,
+ * tighter gaps) applies below 560px. Gaps live here (not inline styles) so the
+ * compact tier can tighten them. */
 .email-actions-container {
   container-type: inline-size;
   container-name: email-actions;
@@ -497,12 +493,6 @@ textarea {
 
 .email-actions-group {
   gap: 16px;
-}
-
-@container email-actions (max-width: 640px) {
-  .email-actions-row--collapsible .email-action-label {
-    display: none;
-  }
 }
 
 /* Compact tier: even icon-only actions don't fit beside the full pills box, so

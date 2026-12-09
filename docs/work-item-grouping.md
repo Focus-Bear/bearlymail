@@ -66,7 +66,7 @@ The row stands for the whole item:
 
 ### Kill switch
 
-`WORK_ITEM_GROUPING_ENABLED=false` stops both tagging and alignment. Default on for all users.
+`WORK_ITEM_GROUPING_ENABLED=false` stops tagging, alignment, the one-row-per-item list, the summaries and the item-wide read/archive/open, so every thread is listed and handled on its own again. Default on for all users.
 
 ## Not built yet
 

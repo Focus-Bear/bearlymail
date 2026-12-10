@@ -20,6 +20,8 @@ export const AUTOMATED_SENDER_PATTERNS: readonly RegExp[] = [
   /^system@/i,
   /^support@.*\.(zendesk|freshdesk|intercom|helpscout)/i,
   /^.*@.*\.notifications\./i,
+  // Google Meet's Gemini notetaker: meeting notes, never a person writing.
+  /^gemini-notes@google\.com$/i,
   // A no-reply word anywhere in the local part: "sc-noreply@", "no_reply@",
   // "billing.donotreply@".
   /(^|[._+-])(no[-_]?reply|do[-_]?not[-_]?reply)([._+-][^@]*)?@/i,
@@ -40,7 +42,8 @@ export const AUTOMATED_SUBJECT_PATTERNS: readonly RegExp[] = [
 /** Bulk-mail platforms and list addresses. */
 export const NEWSLETTER_SENDER_PATTERNS: readonly RegExp[] = [
   /@.*mail\.(mailchimp|constantcontact|sendgrid|mailgun|convertkit)/i,
-  /@.*\.substack\.com$/i,
+  // Newsletters send from "name@substack.com" as well as custom subdomains.
+  /@(.+\.)?substack\.com$/i,
   /newsletter@/i,
   /digest@/i,
   /updates@/i,

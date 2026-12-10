@@ -64,6 +64,18 @@ describe("findFaqDraftBlocker", () => {
       { replyTo: "noreply@mailer.example" },
     ],
     ["a receipt", { subject: "Your order confirmation #4411" }],
+    [
+      "Google Meet's Gemini meeting notes",
+      { from: "gemini-notes@google.com", fromName: "Gemini" },
+    ],
+    [
+      "a Substack newsletter sent from the main domain",
+      { from: "autisticculture@substack.com" },
+    ],
+    [
+      "a Substack newsletter sent from a custom subdomain",
+      { from: "news@founders.substack.com" },
+    ],
   ])("treats %s as automated", (_, overrides) => {
     expect(findFaqDraftBlocker(stateFor(pitchEmail(overrides)))).toBe(
       FAQ_DRAFT_SKIP_REASONS.AUTOMATED_SENDER,

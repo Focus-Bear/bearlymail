@@ -4,7 +4,7 @@ import {
   JEV_QUESTION_TYPES,
   JEV_ROLLOUT,
 } from "../../constants/jev.constants";
-import { RULE_SANITY_VERDICTS } from "../llm-rule-sanity";
+import { RULE_SANITY_VERDICTS } from "../../constants/rule-sanity.constants";
 import {
   chosen,
   formatConfidence,

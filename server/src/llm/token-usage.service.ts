@@ -4,7 +4,10 @@ import { createHash } from "crypto";
 import { MoreThanOrEqual, Repository } from "typeorm";
 
 import { CONTEXT_ANALYSIS } from "../constants/llm-constants";
-import { estimateCostUsd } from "../constants/llm-pricing.constants";
+import {
+  estimateCostUsd,
+  isModelPriced,
+} from "../constants/llm-pricing.constants";
 import { PromptExampleEntity } from "../database/entities/prompt-example.entity";
 import { TokenUsage } from "../database/entities/token-usage.entity";
 import { User } from "../database/entities/user.entity";
@@ -85,6 +88,17 @@ export interface UsageSummary {
   unpricedCallCount: number;
 }
 
+/** Estimated cost of one (provider, model) pair over a filter window. */
+export interface ModelCost {
+  provider: string;
+  model: string;
+  callCount: number;
+  promptTokens: number;
+  completionTokens: number;
+  /** Null when the model has no LLM_MODEL_PRICING entry. */
+  estimatedCostUsd: number | null;
+}
+
 export interface DailyUsage {
   date: string;
   callCount: number;
@@ -127,6 +141,9 @@ export class TokenUsageService implements OnModuleInit {
   private promptExamples: Map<string, PromptExample> = new Map();
 
   private readonly MAX_PROMPT_LENGTH = 50000;
+
+  /** "provider/model" pairs already warned about as unpriced (per process). */
+  private readonly warnedUnpricedModels = new Set<string>();
 
   constructor(
     @InjectRepository(TokenUsage)
@@ -340,6 +357,7 @@ export class TokenUsageService implements OnModuleInit {
       });
 
       const saved = await this.tokenUsageRepository.save(usage);
+      this.warnIfUnpriced(usageData.provider, usageData.model);
       this.logger.debug(
         `Logged token usage: ${usageData.operation} - ${usageData.totalTokens} tokens (${usageData.provider}/${usageData.model}), containsHtml: ${containsHtml}`,
       );
@@ -350,6 +368,21 @@ export class TokenUsageService implements OnModuleInit {
       this.logger.error("Failed to log token usage", error);
       return null as unknown as TokenUsage;
     }
+  }
+
+  /**
+   * Warns (once per process per provider/model) that a model has no price, so
+   * its calls are left out of every cost figure until LLM_MODEL_PRICING gains
+   * an entry for it.
+   */
+  private warnIfUnpriced(provider: string, model: string): void {
+    if (isModelPriced(provider, model)) return;
+    const key = `${provider}/${model}`;
+    if (this.warnedUnpricedModels.has(key)) return;
+    this.warnedUnpricedModels.add(key);
+    this.logger.warn(
+      `No price for LLM model ${key}: its calls are excluded from AI cost estimates. Add it to LLM_MODEL_PRICING.`,
+    );
   }
 
   /**
@@ -618,6 +651,25 @@ export class TokenUsageService implements OnModuleInit {
   private async getCostTotals(
     options: UsageQueryOptions,
   ): Promise<{ estimatedCostUsd: number; unpricedCallCount: number }> {
+    const modelCosts = await this.getCostByModel(options);
+    return modelCosts.reduce(
+      (totals, modelCost) => {
+        if (modelCost.estimatedCostUsd == null) {
+          totals.unpricedCallCount += modelCost.callCount;
+        } else {
+          totals.estimatedCostUsd += modelCost.estimatedCostUsd;
+        }
+        return totals;
+      },
+      { estimatedCostUsd: 0, unpricedCallCount: 0 },
+    );
+  }
+
+  /**
+   * Calls, tokens and estimated cost per (provider, model) over a filter
+   * window, most-called first. Unpriced models have a null cost.
+   */
+  async getCostByModel(options: UsageQueryOptions = {}): Promise<ModelCost[]> {
     const queryBuilder = this.tokenUsageRepository
       .createQueryBuilder("tu")
       .select("tu.provider", "provider")
@@ -657,23 +709,25 @@ export class TokenUsageService implements OnModuleInit {
       promptTokens: string;
       completionTokens: string;
     }> = await queryBuilder.getRawMany();
-    return rows.reduce(
-      (totals, row) => {
-        const cost = estimateCostUsd(
-          row.provider,
-          row.model,
-          Number(row.promptTokens) || 0,
-          Number(row.completionTokens) || 0,
-        );
-        if (cost == null) {
-          totals.unpricedCallCount += Number(row.callCount) || 0;
-        } else {
-          totals.estimatedCostUsd += cost;
-        }
-        return totals;
-      },
-      { estimatedCostUsd: 0, unpricedCallCount: 0 },
-    );
+    return rows
+      .map((row) => {
+        const promptTokens = Number(row.promptTokens) || 0;
+        const completionTokens = Number(row.completionTokens) || 0;
+        return {
+          provider: row.provider,
+          model: row.model,
+          callCount: Number(row.callCount) || 0,
+          promptTokens,
+          completionTokens,
+          estimatedCostUsd: estimateCostUsd(
+            row.provider,
+            row.model,
+            promptTokens,
+            completionTokens,
+          ),
+        };
+      })
+      .sort((left, right) => right.callCount - left.callCount);
   }
 
   /**

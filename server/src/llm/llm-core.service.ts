@@ -52,7 +52,7 @@ import {
   generateWithOpenAIReasoningModel,
   generateWithOpenAIStandardModel,
 } from "./openai-text-generation";
-import { reportProvider, trackResolvedProvider } from "./provider-report.util";
+import { reportProvider } from "./provider-report.util";
 import { TokenUsageService } from "./token-usage.service";
 import { UserAiKeyRejectedException } from "./user-ai-key-rejected.exception";
 import { UserAiKeysService } from "./user-ai-keys.service";
@@ -294,15 +294,9 @@ export class LLMCoreService {
       this.jevCredentialsFor(keys, effectiveUserId),
     );
     if (jevAttempt.output !== null) return jevAttempt.output;
-    const tracked = trackResolvedProvider(request);
-    const fallbackText = await this.generateWithoutJev(
-      tracked.request,
-      keys,
-      provider,
-      userId,
+    return jevAttempt.runFallback((fallbackRequest) =>
+      this.generateWithoutJev(fallbackRequest, keys, provider, userId),
     );
-    jevAttempt.compareWithFallback(fallbackText, tracked.resolvedProvider());
-    return fallbackText;
   }
 
   private async generateWithoutJev(

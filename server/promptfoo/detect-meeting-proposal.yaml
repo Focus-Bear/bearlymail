@@ -512,3 +512,223 @@ tests:
             throw new Error(`Expected proposedTimezone 'Australia/Perth' (Fremantle is in WA). Got: ${parsed.proposedTimezone}`);
           }
           return true;
+
+  # Everyday mail the Jev gate must clear on its own, and short real proposals it
+  # must hand to the extraction prompt (synthetic, no user data).
+
+  - description: "Everyday mail: a GitHub merge notification that names a weekday is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "notifications@github.com"
+      fromName: "Sam Lee"
+      subject: "Re: [Acme/web] Fix login redirect (PR #412)"
+      body: |
+        Merged #412 into main on Tuesday.
+
+        You are receiving this because you were mentioned.
+        Reply to this email directly or view it on GitHub.
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Everyday mail: a shipping notice with delivery dates is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "orders@shop.example.com"
+      fromName: "Example Shop"
+      subject: "Your order has shipped"
+      body: |
+        Good news! Your order #88123 shipped on Monday and should arrive by Thursday 14 May.
+
+        Track your parcel in your account.
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Everyday mail: thanks for a meeting that already happened is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "priya@partner.example.com"
+      fromName: "Priya Shah"
+      subject: "Thanks for today"
+      body: |
+        Hi Jeremy,
+
+        Thanks for the call this morning. I'll send the revised proposal by Friday.
+
+        Priya
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Everyday mail: an out-of-office with a return date is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "tom@client.example.com"
+      fromName: "Tom Nguyen"
+      subject: "Automatic reply: Invoice 2291"
+      body: |
+        I'm out of the office until Monday 18 May with limited access to email. For urgent matters please contact accounts@client.example.com.
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Everyday mail: an invoice due date is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "billing@saas.example.com"
+      fromName: "SaaS Billing"
+      subject: "Invoice INV-2291 is due Friday"
+      body: |
+        Hi,
+
+        Invoice INV-2291 for $49.00 is due on Friday 15 May. You can pay online from the billing page.
+
+        Thanks!
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Everyday mail: a newsletter listing article dates is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "newsletter@media.example.com"
+      fromName: "The Weekly Brief"
+      subject: "This week: 5 stories you missed"
+      body: |
+        Monday: markets rally on rate news.
+        Wednesday: the new phone launch.
+        Friday: our editor's picks for the weekend.
+
+        Unsubscribe | Manage preferences
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Everyday mail: 'let's find a time' with no day is NOT a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "alex@startup.example.com"
+      fromName: "Alex Kim"
+      subject: "Catch up?"
+      body: |
+        Hey Jeremy, it's been a while! Let's find a time to catch up soon. Let me know what works.
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== false) {
+            throw new Error(`Expected hasProposal=false. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Short ask: 'Does Tuesday work for you?' IS a proposal (date only)"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "maria@school.example.edu"
+      fromName: "Maria Lopez"
+      subject: "Quick chat"
+      body: |
+        Hi Jeremy, I'd love to chat about the pilot. Does Tuesday work for you?
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== true) {
+            throw new Error(`Expected hasProposal=true. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Short ask: 'call tomorrow morning?' IS a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "ben@agency.example.com"
+      fromName: "Ben Carter"
+      subject: "Call?"
+      body: |
+        Can we jump on a quick call tomorrow morning to go through the brief?
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== true) {
+            throw new Error(`Expected hasProposal=true. Got: ${text.substring(0, 300)}`);
+          }
+          return true;
+
+  - description: "Short ask: 'Coffee Friday 10am?' IS a proposal"
+    vars:
+      currentDatetime: "2026-05-11T00:00:00Z"
+      userTimezone: "Australia/Melbourne"
+      from: "lena@community.example.org"
+      fromName: "Lena Fischer"
+      subject: "Coffee"
+      body: |
+        Coffee Friday 10am at the usual place?
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : text);
+          if (parsed.hasProposal !== true) {
+            throw new Error(`Expected hasProposal=true. Got: ${text.substring(0, 300)}`);
+          }
+          return true;

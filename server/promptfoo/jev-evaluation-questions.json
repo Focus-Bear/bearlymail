@@ -1,15 +1,4 @@
 {
-  "sanity-check-category-rule": {
-    "verdict": {
-      "type": "choice",
-      "instructions": "Judge whether the draft category rule should be persisted under the supplied policy.",
-      "criteria": {
-        "accept": "Rule is sound as written",
-        "reject": "Rule is fundamentally wrong for this category",
-        "revise": "Rule needs a concrete change before acceptance"
-      }
-    }
-  },
   "assess-category-rule-value": {
     "makesSense": {
       "type": "noul",
@@ -28,16 +17,6 @@
     "isValid": {
       "type": "noul",
       "instructions": "Is this a valid human-authored writing example under the policy, rather than automated output, calendar data, junk or an unusable fragment?"
-    }
-  },
-  "detect-meeting-proposal": {
-    "hasProposal": {
-      "type": "noul",
-      "instructions": "Does the email propose a live meeting or call with a concrete date, day, time or window? A named day without a time can count. Apply the supplied policy. Never use dates in quote-attribution headers as meeting dates. A bare time without a date/day in the actual proposal or earlier thread proposal is insufficient."
-    },
-    "bookingInvited": {
-      "type": "noul",
-      "instructions": "Does the sender explicitly invite the recipient to book via a booking link? Apply the supplied policy."
     }
   },
   "check-tone-style": {

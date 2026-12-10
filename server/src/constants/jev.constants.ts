@@ -75,10 +75,30 @@ export const JEV_DECISION_KINDS = {
   // Named after its promptfoo suite (prioritise-email-prompts.yaml) so the Jev
   // evaluation harness replays this production definition.
   PRIORITY_SCORES: "prioritise-email-prompts",
+  // Named after the promptfoo suites, which replay these production definitions.
+  MEETING_PROPOSAL_GATE: "detect-meeting-proposal",
+  RULE_SANITY_ACCEPT: "sanity-check-category-rule",
 } as const;
+
+/**
+ * How a decision is switched on. Default-on decisions run whenever Jev is
+ * configured; opt-in ones keep the current model until named in
+ * `JEV_DECISIONS.OPT_IN_ENV`, so each can be rolled out on its own.
+ */
+export const JEV_ROLLOUT = {
+  DEFAULT_ON: "default_on",
+  OPT_IN: "opt_in",
+} as const;
+
+export type JevRollout = (typeof JEV_ROLLOUT)[keyof typeof JEV_ROLLOUT];
 
 export const JEV_DECISIONS = {
   ENABLED_ENV: "JEV_DECISIONS_ENABLED",
+  /** Comma-separated decision kinds whose opt-in Jev routing is switched on. */
+  OPT_IN_ENV: "JEV_DECISIONS_OPT_IN",
+  /** Comma-separated decision kinds sent straight to their LLM, skipping Jev. */
+  DISABLED_ENV: "JEV_DECISIONS_DISABLED",
+  KIND_LIST_SEPARATOR: ",",
   // Fixture replay (docs/experiments/jev-prompt-candidates.md): 0.8 kept every
   // correct Jev decision while 0.9 sent 57% of cases to a slower, less
   // accurate fallback. Calibrate per decision as production data accrues.

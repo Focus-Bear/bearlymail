@@ -121,7 +121,10 @@ const EVENT_OPENERS: ReadonlyArray<{
   },
 ];
 
-/** Footer phrases (after "You are receiving this because") → reason. */
+/**
+ * Footer phrases → reason. GitHub's newer template says "You are receiving
+ * this email because …" where the older one said "this because …".
+ */
 const REASON_FOOTERS: ReadonlyArray<{
   reason: GithubNotificationReason;
   pattern: RegExp;
@@ -129,35 +132,37 @@ const REASON_FOOTERS: ReadonlyArray<{
   {
     reason: GITHUB_NOTIFICATION_REASONS.TEAM_MENTION,
     pattern:
-      /receiving this because you (?:are|were) on a team that was mentioned/i,
+      /receiving this (?:email )?because you (?:are|were) on a team that was mentioned/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.MENTION,
-    pattern: /receiving this because you were mentioned/i,
+    pattern: /receiving this (?:email )?because you were mentioned/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.REVIEW_REQUESTED,
-    pattern: /receiving this because your review was requested/i,
+    pattern: /receiving this (?:email )?because your review was requested/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.AUTHOR,
-    pattern: /receiving this because you authored the thread/i,
+    pattern: /receiving this (?:email )?because you authored the thread/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.SUBSCRIBED,
-    pattern: /receiving this because you are subscribed to this thread/i,
+    pattern:
+      /receiving this (?:email )?because you are subscribed to this thread/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.ASSIGN,
-    pattern: /receiving this because you were assigned/i,
+    pattern: /receiving this (?:email )?because you were assigned/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.COMMENT,
-    pattern: /receiving this because you commented/i,
+    pattern: /receiving this (?:email )?because you commented/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.STATE_CHANGE,
-    pattern: /receiving this because you modified the open\/close state/i,
+    pattern:
+      /receiving this (?:email )?because you modified the open\/close state/i,
   },
 ];
 

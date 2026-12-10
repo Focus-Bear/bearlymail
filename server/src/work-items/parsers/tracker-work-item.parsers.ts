@@ -1,4 +1,5 @@
 import {
+  WORK_ITEM_EVENTS,
   WORK_ITEM_KEY_SEPARATOR,
   WORK_ITEM_SOURCES,
   WorkItemSource,
@@ -21,6 +22,12 @@ import {
 const TRACKER_ISSUE_KEY_PATTERN = /\b([A-Z][A-Z0-9_]{1,9}-\d+)\b/;
 
 const JIRA_CLOUD_DOMAIN_SUFFIX = ".atlassian.net";
+/**
+ * Jira's "made an update" email lists each changed field as
+ * `<Field> : <old><new>` (`Status : To DoIn Progress`). A description that
+ * merely mentions a status reads `Status: Blocked`, without the spaced colon.
+ */
+const JIRA_STATUS_FIELD_CHANGE_PATTERN = /\bStatus : \S/;
 /** Self-hosted Jira mails from `jira@<company domain>`. */
 const JIRA_SENDER_PREFIX = "jira@";
 const JIRA_BROWSE_URL_PATTERN =
@@ -96,12 +103,16 @@ function parseJira(email: WorkItemEmail): WorkItemRef | null {
   const site =
     browseLinks[0]?.[1] ??
     senderDomain(email.from).replace(JIRA_CLOUD_DOMAIN_SUFFIX, "");
-  return buildRef(
+  const ref = buildRef(
     WORK_ITEM_SOURCES.JIRA,
     buildKey(WORK_ITEM_SOURCES.JIRA, site, issueKey),
     email,
     text,
   );
+  return ref.event === WORK_ITEM_EVENTS.UPDATED &&
+    JIRA_STATUS_FIELD_CHANGE_PATTERN.test(text)
+    ? { ...ref, event: WORK_ITEM_EVENTS.STATUS_CHANGED }
+    : ref;
 }
 
 /**

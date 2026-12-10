@@ -35,33 +35,67 @@ interface WorkItemGroupRow {
 }
 
 /**
- * An already-known item this notification belongs to: one it says it closes
- * or is for (a PR's "Fixes #12" joins issue #12), else one that answers to
- * its own key as an alias (a PR run email, keyed by the PR's title, finds the
- * PR whose notifications carry that title).
+ * The one already-known item this notification says it belongs to — a PR's
+ * "Fixes #12" or "(#12)" joins issue #12. When it names several items the
+ * mailbox already holds (a PR fixing three reported issues), none is picked:
+ * joining one of them at random would bury the others' PR.
+ */
+async function findSingleRelatedItemKey(
+  repository: Repository<EmailThread>,
+  userId: string,
+  ref: WorkItemRef,
+): Promise<string | null> {
+  if (ref.relatedKeys.length === 0) {
+    return null;
+  }
+  const related = await repository.find({
+    where: {
+      userId,
+      workItemKey: In(ref.relatedKeys.map(fingerprintWorkItemKey)),
+    },
+    select: { id: true, workItemKey: true },
+  });
+  const knownKeys = new Set(related.map((thread) => thread.workItemKey));
+  return knownKeys.size === 1 ? [...knownKeys][0] : null;
+}
+
+/**
+ * An already-known item this notification belongs to: the single item it
+ * says it is for, else one that answers to its own key as an alias (a PR run
+ * email, keyed by the PR's title, finds the PR whose notifications carry
+ * that title).
  */
 async function findKnownItemKey(
   repository: Repository<EmailThread>,
   userId: string,
   ref: WorkItemRef,
 ): Promise<string | null> {
-  if (ref.relatedKeys.length > 0) {
-    const related = await repository.findOne({
-      where: {
-        userId,
-        workItemKey: In(ref.relatedKeys.map(fingerprintWorkItemKey)),
-      },
-      select: { id: true, workItemKey: true },
-    });
-    if (related?.workItemKey) {
-      return related.workItemKey;
-    }
+  const related = await findSingleRelatedItemKey(repository, userId, ref);
+  if (related) {
+    return related;
   }
   const aliased = await repository.findOne({
     where: { userId, workItemAliasKey: fingerprintWorkItemKey(ref.key) },
     select: { id: true, workItemKey: true },
   });
   return aliased?.workItemKey ?? null;
+}
+
+/**
+ * Notifications that arrived under this item's alias before the item itself
+ * was known — a PR's Actions runs fail before anyone comments on the PR, and
+ * the user is never emailed about opening their own PR — join it now.
+ */
+async function adoptItemsKeyedByAlias(
+  repository: Repository<EmailThread>,
+  userId: string,
+  aliasKey: string,
+  workItemKey: string,
+): Promise<void> {
+  if (aliasKey === workItemKey) {
+    return;
+  }
+  await repository.update({ userId, workItemKey: aliasKey }, { workItemKey });
 }
 
 /** The group a newly keyed thread joins: a known item it belongs to, else its own. */
@@ -143,6 +177,14 @@ export async function assignWorkItemToThread(
   if (Object.keys(update).length > 0) {
     await repository.update({ id: thread.id }, update);
     Object.assign(thread, update);
+  }
+  if (update.workItemAliasKey && thread.workItemKey) {
+    await adoptItemsKeyedByAlias(
+      repository,
+      thread.userId,
+      update.workItemAliasKey,
+      thread.workItemKey,
+    );
   }
   if (thread.workItemKey) {
     await releaseUserPins(repository, thread.userId, thread.workItemKey);

@@ -29,6 +29,16 @@ describe("work-item events — GitHub lifecycle", () => {
     expect(extractWorkItem(GITHUB_LIFECYCLE[name])?.event).toBe(event);
   });
 
+  it('reads a mention in GitHub\'s newer template, which repeats the subject and says "this email because"', () => {
+    const { subject } = GITHUB_LIFECYCLE.mention;
+    const ref = extractWorkItem({
+      ...GITHUB_LIFECYCLE.mention,
+      body: `${subject}dana-dev left a comment (example-org/example-app#512)\n@jo-owner can you look?\nYou are receiving this email because you were mentioned.`,
+    });
+    expect(ref?.key).toBe(PR_KEY);
+    expect(ref?.event).toBe(WORK_ITEM_EVENTS.MENTIONED);
+  });
+
   it("gives every PR notification the PR's key and title alias", () => {
     for (const name of [
       "prOpened",
@@ -87,6 +97,7 @@ describe("work-item events — Jira", () => {
     ["commented", WORK_ITEM_EVENTS.COMMENTED],
     ["mentioned", WORK_ITEM_EVENTS.MENTIONED],
     ["transitioned", WORK_ITEM_EVENTS.STATUS_CHANGED],
+    ["statusFieldChanged", WORK_ITEM_EVENTS.STATUS_CHANGED],
     ["automation", WORK_ITEM_EVENTS.BOT_ACTIVITY],
   ] as const)("reads %s as %s", (name, event) => {
     expect(extractWorkItem(JIRA_TICKET[name])?.event).toBe(event);
@@ -100,7 +111,8 @@ describe("work-item events — Jira", () => {
   });
 
   it("uses the opener, not words quoted from the description", () => {
-    // The edited description says "commented"; the opener says "made an update".
+    // The edited description says "commented" and "Status: Blocked"; the
+    // opener says "made an update" and no Status field changed.
     expect(extractWorkItem(JIRA_TICKET.descriptionEdited)?.event).toBe(
       WORK_ITEM_EVENTS.UPDATED,
     );

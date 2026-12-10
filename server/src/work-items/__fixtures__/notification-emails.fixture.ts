@@ -135,6 +135,7 @@ export const JIRA_TICKET = {
       "Lee Lead 1 made an update",
       "EXAMPLE PROJECT / EX-252",
       "Description : Backend check for the style guide. Reviewers commented on the audit earlier.",
+      "Status: Blocked until the audit lands.",
       `View work item ${JIRA_LINK}`,
     ].join("\n"),
   },
@@ -161,6 +162,16 @@ export const JIRA_TICKET = {
     subject: JIRA_SUBJECT,
     body: [
       "Max Maker changed the status to In Review",
+      `View work item ${JIRA_LINK}`,
+    ].join("\n"),
+  },
+  statusFieldChanged: {
+    from: `"Max Maker (Jira)" <${JIRA_SENDER}>`,
+    subject: JIRA_SUBJECT,
+    body: [
+      "Max Maker 1 made an update",
+      "EXAMPLE PROJECT / EX-252",
+      "Status : To DoIn Progress",
       `View work item ${JIRA_LINK}`,
     ].join("\n"),
   },

@@ -41,7 +41,7 @@ opening / reading / archiving that row acts on the whole item (work-item-sibling
 
 Mail no parser recognises (people, newsletters, unknown tools) gets no key and is handled exactly as before. Adding a tool is one parser in `DEFAULT_WORK_ITEM_PARSERS`.
 
-A PR joins an issue's item when it says `Fixes #12` (any GitHub closing keyword) or ends its title with `(#12)`. Every PR notification also carries an **alias** — the PR's title — stored as `email_threads.workItemAliasKey`, because GitHub's "PR run failed" emails name the PR's title, not its number. A run email looks the alias up and joins the PR.
+A PR joins an issue's item when it says `Fixes #12` (any GitHub closing keyword) or ends its title with `(#12)`, and that issue is the only one it names that the mailbox already holds — a PR that fixes several known issues stays its own item rather than joining one of them at random. Every PR notification also carries an **alias** — the PR's title — stored as `email_threads.workItemAliasKey`, because GitHub's "PR run failed" emails name the PR's title, not its number. A run email looks the alias up and joins the PR. Runs often arrive first (nobody is emailed about opening their own PR), so they group under the title until the PR's first notification arrives, which then adopts them into the PR's item.
 
 ### Events and the rolling summary
 

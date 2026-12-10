@@ -52,6 +52,7 @@ interface GroupRow {
 function buildRepository(options: {
   existingRelated?: { workItemKey: string } | null;
   existingAliased?: { workItemKey: string } | null;
+  existingRelatedItems?: { workItemKey: string }[];
   thread?: { id: string; userId: string; workItemKey: string | null } | null;
   group?: GroupRow[];
 }) {
@@ -77,8 +78,15 @@ function buildRepository(options: {
         );
       },
     );
+  const find = jest
+    .fn()
+    .mockResolvedValue(
+      options.existingRelatedItems ??
+        (options.existingRelated ? [options.existingRelated] : []),
+    );
   const emailUpdate = jest.fn().mockResolvedValue({ affected: 1 });
   const repository = {
+    find,
     findOne,
     update: jest.fn().mockResolvedValue({ affected: 1 }),
     createQueryBuilder: jest.fn().mockReturnValue(builder),
@@ -188,6 +196,46 @@ describe("assignWorkItemToThread", () => {
 
     expect(key).toBeNull();
     expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("stays its own item when the PR fixes several issues the mailbox already holds", async () => {
+    const { repository } = buildRepository({
+      existingRelatedItems: [
+        { workItemKey: ISSUE_KEY },
+        { workItemKey: fingerprintWorkItemKey("github:acme/widgets#8") },
+      ],
+    });
+
+    const key = await assignWorkItemToThread(repository, freshThread(), {
+      ...PR_OPENED,
+      body: `Fixes #7\nFixes #8\n${PR_OPENED.body}`,
+    });
+
+    expect(key).toBe(PR_KEY);
+  });
+
+  it("still joins the one issue when two threads of it are known", async () => {
+    const { repository } = buildRepository({
+      existingRelatedItems: [
+        { workItemKey: ISSUE_KEY },
+        { workItemKey: ISSUE_KEY },
+      ],
+    });
+
+    expect(
+      await assignWorkItemToThread(repository, freshThread(), PR_OPENED),
+    ).toBe(ISSUE_KEY);
+  });
+
+  it("adopts Actions runs that arrived before the PR's first notification", async () => {
+    const { repository, mocks } = buildRepository({});
+
+    await assignWorkItemToThread(repository, freshThread(), PR_OPENED);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      { userId: USER_ID, workItemKey: PR_TITLE_ALIAS },
+      { workItemKey: PR_KEY },
+    );
   });
 
   it("joins a PR's Actions run email to the PR through its title", async () => {

@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const YAML = require("yaml");
+// js-yaml is the server's declared YAML dependency (`yaml` is not installed).
+const YAML = require("js-yaml");
 require("./providers/jev-categorisation.cjs"); // Register the TypeScript loader.
 const { EVALUATION_SUITES } = require("./providers/jev-decision-plan.cjs");
 const synthetic = require("./jev-synthetic-fixtures.cjs");
@@ -26,7 +27,7 @@ if (!EVALUATION_SUITES.includes(suite))
   throw new Error(`Unsupported Jev evaluation suite: ${suite}`);
 const baseline =
   synthetic[suite] ||
-  YAML.parse(fs.readFileSync(path.join(__dirname, `${suite}.yaml`), "utf8"));
+  YAML.load(fs.readFileSync(path.join(__dirname, `${suite}.yaml`), "utf8"));
 const localTests = baseline.tests.filter((test) =>
   (test.assert || []).every((assertion) =>
     LOCAL_ASSERTIONS.has(assertion.type),

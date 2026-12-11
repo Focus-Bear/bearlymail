@@ -2,11 +2,12 @@ import {
   JEV,
   JEV_DECISION_KINDS,
   JEV_DECISIONS,
+  JEV_ROLLOUT,
 } from "../../constants/jev.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
 import type { LLMRequest } from "../llm.types";
 import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "../llm-operations";
-import { JevDecisionClient } from "./jev-decision-client";
+import { isJevDecisionEnabled, JevDecisionClient } from "./jev-decision-client";
 
 const API_KEY = "test-only";
 const REQUEST: LLMRequest = {
@@ -240,5 +241,84 @@ describe("JevDecisionClient", () => {
     expect(logger.warn).toHaveBeenCalledWith(
       expect.not.stringContaining("invoice"),
     );
+  });
+
+  describe("route telemetry", () => {
+    it("reports the outcome, latency and input-only cost of an answer", async () => {
+      respondWith({
+        ...jevResponse(0.99),
+        usage: { input_tokens: 1_000_000, output_tokens: 7 },
+      });
+      const { jev } = await client.decide(REQUEST, undefined, CREDENTIALS);
+      expect(jev.outcome).toBe("accepted");
+      expect(jev.latencyMs).toEqual(expect.any(Number));
+      // Jev bills input tokens only.
+      expect(jev.costUsd).toBeCloseTo(0.042);
+    });
+
+    it("reports an error when Jev fails, and skipped when it is not asked", async () => {
+      fetchMock.mockRejectedValue(new Error("timeout"));
+      const failed = await client.decide(REQUEST, undefined, CREDENTIALS);
+      expect(failed.jev).toEqual(
+        expect.objectContaining({ outcome: "error", costUsd: null }),
+      );
+      const skipped = await client.decide(REQUEST, undefined, null);
+      expect(skipped.jev).toEqual({
+        outcome: "skipped",
+        latencyMs: null,
+        costUsd: null,
+      });
+    });
+  });
+
+  describe("per-task switches", () => {
+    const enabled = (
+      env: Record<string, string>,
+      rollout?: (typeof JEV_ROLLOUT)[keyof typeof JEV_ROLLOUT],
+    ) =>
+      isJevDecisionEnabled(
+        (key) => env[key],
+        JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+        rollout,
+      );
+
+    it("runs a default-on task unless the global or per-task switch is off", () => {
+      expect(enabled({})).toBe(true);
+      expect(
+        enabled({ [JEV_DECISIONS.ENABLED_ENV]: ENV_BOOLEAN_STRING.FALSE }),
+      ).toBe(false);
+      expect(
+        enabled({
+          [JEV_DECISIONS.DISABLED_ENV]: `other, ${JEV_DECISION_KINDS.WORKFLOW_CONDITION}`,
+        }),
+      ).toBe(false);
+    });
+
+    it("keeps an opt-in task on its current model until it is opted in", () => {
+      expect(enabled({}, JEV_ROLLOUT.OPT_IN)).toBe(false);
+      expect(
+        enabled(
+          { [JEV_DECISIONS.OPT_IN_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION },
+          JEV_ROLLOUT.OPT_IN,
+        ),
+      ).toBe(true);
+      expect(
+        enabled(
+          {
+            [JEV_DECISIONS.OPT_IN_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+            [JEV_DECISIONS.DISABLED_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+          },
+          JEV_ROLLOUT.OPT_IN,
+        ),
+      ).toBe(false);
+    });
+
+    it("never asks Jev for a disabled task", async () => {
+      config = {
+        [JEV_DECISIONS.DISABLED_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+      };
+      expect(await decideOutput(REQUEST, undefined, CREDENTIALS)).toBeNull();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
   });
 });

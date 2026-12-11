@@ -53,7 +53,7 @@ export const PRIORITY_AND_TOOL_DECISIONS: Pick<
   PriorityAndToolKinds
 > = {
   [JEV_DECISION_KINDS.INCREMENTAL_PRIORITY]: {
-    minConfidence: JEV_DECISIONS.STANDARD_MIN_CONFIDENCE,
+    minConfidence: JEV_DECISIONS.INCREMENTAL_PRIORITY_MIN_CONFIDENCE,
     questions: () => ({
       needsFullRecalc: noulQuestion(
         "Does the new message require full priority recalculation?",

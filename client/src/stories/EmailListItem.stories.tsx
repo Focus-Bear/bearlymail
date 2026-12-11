@@ -33,6 +33,7 @@ const GITHUB_MENTION_OVERRIDES = {
   subject: 'Re: [acme/widgets] feat: add sprockets (PR #12)',
   summary: '@octouser can you check the migration before I merge?',
   priorityScore: 95,
+  receivedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
   githubMentionedAt: '2026-12-11T08:24:07.000Z',
 };
 export const GithubMention: Story = {

@@ -1218,16 +1218,19 @@ describe("LLMCoreService", () => {
           }),
         ),
       );
+    let auditSampleRate: jest.SpyInstance;
     beforeEach(() => {
-      process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV] = "0";
+      auditSampleRate = jest
+        .spyOn(JEV_ACCEPTED_AUDIT, "sampleRate")
+        .mockReturnValue(0);
     });
     afterEach(() => {
-      delete process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV];
+      auditSampleRate.mockRestore();
       jest.mocked(global.fetch).mockRestore?.();
     });
 
     it("audits a sampled accepted answer in the background without changing it", async () => {
-      process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV] = "1";
+      auditSampleRate.mockReturnValue(1);
       respondWithPriorityScores(0.95);
       mockGeminiGenerateContent.mockResolvedValue({
         text: '{"result":{"urgencyScore":90,"goalAlignmentScore":0}}',

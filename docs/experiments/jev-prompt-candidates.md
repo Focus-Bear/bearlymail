@@ -383,7 +383,7 @@ Accepted priority answers were never compared with anything, so their accuracy w
 
 Decisions that define `shadow` now audit a sample of their accepted answers, the same way categorisation does:
 
-- The sample rate is `JEV_ACCEPTED_AUDIT` (`JEV_ACCEPTED_AUDIT_SAMPLE_RATE`, default 10%; `0` turns it off for categorisation and decisions alike).
+- The sample rate is `JEV_ACCEPTED_AUDIT.sampleRate()` (10%), shared with categorisation; `0` turns it off for both.
 - Jev's answer is returned at once. The fallback runs in the background (`JevDecisionAttempt.auditAccepted`), is costed as `jev_decision_audit`, and never reports its provider to the caller.
 - Users on their own AI account are never audited, so their key is not spent on BearlyMail's measurement.
 - The result is a `[JEV-DECISION-SHADOW]` line ending in `outcome=accepted`. Earlier lines have no `outcome` and are all below threshold.

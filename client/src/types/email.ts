@@ -1,3 +1,4 @@
+import type { DRAFT_REASON_KIND_FAQ } from 'constants/drafts';
 import type { UnsubscribeMethod } from 'constants/unsubscribe';
 import type { WorkItemEvent } from 'constants/workItems';
 
@@ -211,6 +212,15 @@ export interface OpenTrackingSummary {
 /** SPF/DKIM/DMARC outcomes, e.g. { spf: 'pass', dmarc: 'fail' }. */
 export type SenderAuthResults = Partial<Record<'spf' | 'dkim' | 'dmarc', string>>;
 
+/** Why BearlyMail prepared a reply draft (server ReplyDraftReason). */
+export interface AutoDraftReason {
+  kind: typeof DRAFT_REASON_KIND_FAQ;
+  /** The approved Q&A question the email matched. */
+  question: string;
+  /** How sure the match was, 0–1. */
+  confidence: number;
+}
+
 export interface Email {
   id: string;
   threadId: string;
@@ -263,6 +273,8 @@ export interface Email {
   hasPrivateNote?: boolean;
   /** The auto-responder saved a reply draft here that the user hasn't sent, edited or discarded yet. */
   hasAutoResponseDraft?: boolean;
+  /** Why BearlyMail prepared that draft, when it recorded a reason. */
+  autoDraftReason?: AutoDraftReason | null;
   /**
    * Opaque id of the PR/issue/task this thread's tool notifications are about;
    * threads sharing it are updates on one work item.

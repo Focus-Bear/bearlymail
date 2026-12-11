@@ -59,6 +59,8 @@ export class DraftsService {
       existing.replyMode = replyMode;
       existing.recipients = recipients || null;
       existing.source = REPLY_DRAFT_SOURCES.USER;
+      // The words are the user's now, so the reason BearlyMail drafted them no longer applies.
+      existing.reason = null;
       return this.draftRepository.save(existing);
     }
 

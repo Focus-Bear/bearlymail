@@ -52,18 +52,25 @@ const visuallyHiddenStyle: React.CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
+/**
+ * Centred by left/right + auto margins rather than left: 50% + translate: with left: 50% the
+ * browser only offered the toast half the viewport, so on a phone the text wrapped one word per
+ * line and the pill radius turned it into a black blob over the list.
+ */
 const toastStyle: React.CSSProperties = {
   position: 'fixed',
-  left: '50%',
+  left: theme.spacing.md,
+  right: theme.spacing.md,
   bottom: theme.spacing.xl,
-  transform: 'translateX(-50%)',
+  width: 'fit-content',
+  maxWidth: '480px',
+  marginInline: 'auto',
   zIndex: Z_INDEX_POPUP,
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing.md,
-  maxWidth: `calc(100vw - 2 * ${theme.spacing.md})`,
   padding: `${theme.spacing.sm} ${theme.spacing.md}`,
-  borderRadius: theme.borderRadius.full,
+  borderRadius: theme.borderRadius.lg,
   backgroundColor: theme.colors.brand.richBlack,
   color: theme.colors.text.inverse,
   boxShadow: theme.shadows.xl,
@@ -79,6 +86,8 @@ const viewButtonStyle: React.CSSProperties = {
   color: theme.colors.text.inverse,
   fontWeight: theme.typography.fontWeight.semibold,
   fontSize: theme.typography.fontSize.base,
+  whiteSpace: 'nowrap',
+  flexShrink: 0,
   cursor: 'pointer',
 };
 
@@ -88,6 +97,7 @@ const dismissButtonStyle: React.CSSProperties = {
   color: theme.colors.text.inverse,
   fontSize: theme.typography.fontSize.lg,
   lineHeight: 1,
+  flexShrink: 0,
   cursor: 'pointer',
   padding: theme.spacing.xs,
 };

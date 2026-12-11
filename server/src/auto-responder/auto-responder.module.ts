@@ -26,6 +26,8 @@ import { AutoResponderQaService } from "./auto-responder-qa.service";
 import { AutoResponderSuppressionService } from "./auto-responder-suppression.service";
 import { AutoResponderTemplateService } from "./auto-responder-template.service";
 import { EmailClassifierService } from "./email-classifier.service";
+import { FaqDraftProcessor } from "./faq-draft.processor";
+import { FaqDraftService } from "./faq-draft.service";
 import { QueueStatsService } from "./queue-stats.service";
 
 @Module({
@@ -61,6 +63,8 @@ import { QueueStatsService } from "./queue-stats.service";
     AutoResponderPreviewService,
     AutoResponderArchiveAuditService,
     AutoResponderDeliveryService,
+    FaqDraftService,
+    FaqDraftProcessor,
   ],
   exports: [
     AutoResponderService,

@@ -111,6 +111,8 @@ export const JOB_NAMES = {
 
   // Auto-responder
   AUTO_RESPONDER: "auto-responder",
+  // Reply draft from an approved Q&A when a person emails a routine question
+  FAQ_DRAFT: "faq-draft",
 
   // Suggested replies
   GENERATE_SUGGESTED_REPLIES: "generate-suggested-replies",

@@ -7,6 +7,8 @@ import { Email, InboxMode, TriageSuggestion } from 'types/email';
 import { OverflowMenu, OverflowMenuItem } from 'components/common/OverflowMenu';
 import {
   EMAIL_ACTION_ICON_SIZE,
+  EMAIL_ACTION_ICON_SIZE_MOBILE,
+  emailActionButtonMobileStyle,
   emailActionButtonStyle,
   setEmailActionHover,
 } from 'components/inbox/actions/emailActionButton.styles';
@@ -24,8 +26,6 @@ import { UnsubscribeFlow, useUnsubscribeFlow } from 'hooks/useUnsubscribeFlow';
 
 const EVENT_TYPE_CLICK = 'click';
 const ACTIONS_ROW_CLASS = 'email-actions-row';
-/** Lets App.css hide the action labels on narrow cards; desktop keeps them. */
-export const ACTIONS_ROW_COLLAPSIBLE_CLASS = 'email-actions-row--collapsible';
 
 /**
  * Archive action — a labelled button using the same FiArchive icon as the split view (and the
@@ -37,14 +37,15 @@ const ArchiveButton: React.FC<{
   keyboardHint: { showHint: (emailId: string, action: string) => void; hideHint: () => void };
   t: (tKey: string, opts?: Record<string, unknown>) => string;
   pulse: boolean;
+  isMobile: boolean;
   onArchive: (emailId: string, event: React.MouseEvent) => Promise<void>;
-}> = ({ email, keyboardHint, t, pulse, onArchive }) => (
+}> = ({ email, keyboardHint, t, pulse, isMobile, onArchive }) => (
   <button
     type="button"
     data-tour={TOUR_TARGETS.EMAIL_ARCHIVE}
     className={pulse ? 'animate-recommended-pulse' : undefined}
     title={t('inbox.archive')}
-    style={emailActionButtonStyle}
+    style={isMobile ? emailActionButtonMobileStyle : emailActionButtonStyle}
     onMouseEnter={event => setEmailActionHover(event.currentTarget, true)}
     onMouseLeave={event => setEmailActionHover(event.currentTarget, false)}
     onClick={event => {
@@ -56,7 +57,7 @@ const ArchiveButton: React.FC<{
       }
     }}
   >
-    <FiArchive size={EMAIL_ACTION_ICON_SIZE} aria-hidden />
+    <FiArchive size={isMobile ? EMAIL_ACTION_ICON_SIZE_MOBILE : EMAIL_ACTION_ICON_SIZE} aria-hidden />
     <span className="email-action-label">{t('inbox.archive')}</span>
   </button>
 );
@@ -80,6 +81,9 @@ const actionsGroupStyle: React.CSSProperties = {
   // not on the whole box, whose caption line makes it taller.
   height: '36px',
 };
+
+/** On a phone the actions always sit on their own line, so they can grow to the bigger tap targets. */
+const actionsGroupMobileStyle: React.CSSProperties = { ...actionsGroupStyle, height: 'auto' };
 
 interface EmailActionsRowProps {
   email: Email;
@@ -173,15 +177,14 @@ export const EmailActionsRow: React.FC<EmailActionsRowProps> = ({
         }}
       >
         {/* PRIORITY controls and their effect caption sit in their own box; Snooze/Archive/⋮ sit
-            at the right edge of the row. The wrapper above is a CSS container. On desktop the
-            actions are always labelled buttons — when the card is too narrow (the split view)
-            they wrap onto their own line rather than shrinking to unlabelled icons. On mobile the
-            row is "collapsible": a container query hides the .email-action-label text so the
-            actions fit as icons (titles keep the labels as tooltips). */}
+            at the right edge of the row. The wrapper above is a CSS container. Snooze and Archive
+            are always labelled buttons: when the card is too narrow (the split view, or a phone)
+            they wrap onto their own line rather than shrinking to unlabelled icons, which people
+            found too small and unclear. */}
         {/* Gaps live in the .email-actions-row / .email-actions-group CSS (App.css) rather than
             inline styles so the container query can tighten them on narrow cards. */}
         <div
-          className={isMobile ? `${ACTIONS_ROW_CLASS} ${ACTIONS_ROW_COLLAPSIBLE_CLASS}` : ACTIONS_ROW_CLASS}
+          className={ACTIONS_ROW_CLASS}
           data-testid={ACTIONS_ROW_CLASS}
           style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start' }}
         >
@@ -194,13 +197,16 @@ export const EmailActionsRow: React.FC<EmailActionsRowProps> = ({
             />
           </div>
 
-          <div className="email-actions-group" style={actionsGroupStyle}>
-            {!isSnoozeInputVisible && <SnoozeButton email={email} onShowSnooze={snoozeInput.showSnooze} />}
+          <div className="email-actions-group" style={isMobile ? actionsGroupMobileStyle : actionsGroupStyle}>
+            {!isSnoozeInputVisible && (
+              <SnoozeButton email={email} onShowSnooze={snoozeInput.showSnooze} isMobile={isMobile} />
+            )}
             <ArchiveButton
               email={email}
               keyboardHint={keyboardHint}
               t={t}
               pulse={activeSuggestion?.suggestedArchive === true}
+              isMobile={isMobile}
               onArchive={onArchive}
             />
             {/* The tour's "Block a sender" step points here — Block sender lives in this menu. */}

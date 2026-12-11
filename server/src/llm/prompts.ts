@@ -63,6 +63,7 @@ export const REPLY_PROMPT_IDS = {
   GENERATE_MEETING_REPLY: "generate_meeting_reply",
   GENERATE_FOLLOW_UP: "generate_follow_up",
   GENERATE_QA_ANSWER: "generate_qa_answer",
+  MATCH_FAQ_FOR_DRAFT: "match_faq_for_draft",
 } as const;
 
 /**
@@ -203,6 +204,10 @@ const PROMPT_FILE_MAP: Array<{
     key: CLASSIFICATION_PROMPT_IDS.CLASSIFY_EMAIL_TYPE,
   },
   { file: "generate-qa-answer.md", key: REPLY_PROMPT_IDS.GENERATE_QA_ANSWER },
+  {
+    file: "match-faq-for-draft.md",
+    key: REPLY_PROMPT_IDS.MATCH_FAQ_FOR_DRAFT,
+  },
   { file: "detect-opt-out.md", key: UTILITY_PROMPT_IDS.DETECT_OPT_OUT },
   { file: "redact-names.md", key: UTILITY_PROMPT_IDS.REDACT_NAMES },
   {

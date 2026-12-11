@@ -12,6 +12,7 @@ import { CategoryFamily } from "../database/entities/category-family.entity";
 import { CategoryRule } from "../database/entities/category-rule.entity";
 import { CategoryRuleTombstone } from "../database/entities/category-rule-tombstone.entity";
 import { ContextAnalysis } from "../database/entities/context-analysis.entity";
+import { DismissedQa } from "../database/entities/dismissed-qa.entity";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { User } from "../database/entities/user.entity";
@@ -69,6 +70,7 @@ import { WritingStyleLearningService } from "./writing-style-learning.service";
       CategoryArchiveStat,
       WorkflowRule,
       User,
+      DismissedQa,
     ]),
     LLMModule,
     UsersModule,

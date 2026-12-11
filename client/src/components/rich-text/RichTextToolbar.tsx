@@ -8,6 +8,7 @@ import { useLinkInputState } from 'components/rich-text/useLinkInputState';
 import { COLOR_NAMED_WHITE, COLOR_TRANSPARENT } from 'constants/colors';
 import { ICON_CLEAR_FORMATTING } from 'constants/emojis';
 import { KEY_ENTER, KEY_ESCAPE, STRING_NONE } from 'constants/strings';
+import { useHorizontalScrollHint } from 'hooks/useHorizontalScrollHint';
 
 import { ToolbarButton, ToolbarDivider } from './ToolbarButtonGroup';
 import { useToolbarHandlers } from './useToolbarHandlers';
@@ -282,6 +283,7 @@ export const RichTextToolbar: React.FC<RichTextToolbarProps> = ({
     useLinkInputState({ editor, linkDialogOpen, onLinkDialogChange });
 
   const handlers = useToolbarHandlers(editor);
+  const [buttonsRowRef, scrollHint] = useHorizontalScrollHint();
 
   useEffect(() => {
     // noop here — tooltip/portal behavior moved into EmojiPickerPortal
@@ -301,8 +303,15 @@ export const RichTextToolbar: React.FC<RichTextToolbarProps> = ({
         position: 'relative',
       }}
     >
-      {/* On a phone this row scrolls sideways instead of wrapping onto three lines (App.css). */}
-      <div className="rich-text-toolbar-buttons" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px' }}>
+      {/* On a phone this row scrolls sideways instead of wrapping onto three lines, and App.css fades
+          whichever edge still has buttons hidden behind it so people know they can swipe. */}
+      <div
+        ref={buttonsRowRef}
+        className="rich-text-toolbar-buttons"
+        data-more-left={scrollHint.canScrollLeft || undefined}
+        data-more-right={scrollHint.canScrollRight || undefined}
+        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px' }}
+      >
       <ToolbarFormattingSection editor={editor} handlers={handlers} disabled={disabled} />
       <ToolbarAlignSection editor={editor} handlers={handlers} disabled={disabled} />
       <ToolbarButton

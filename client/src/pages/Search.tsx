@@ -14,6 +14,7 @@ import { ANALYTICS_EVENTS } from 'constants/analytics-events';
 import { COLOR_NAMED_WHITE } from 'constants/colors';
 import { PRIORITY_HIGH_THRESHOLD, PRIORITY_MEDIUM_THRESHOLD, PRIORITY_VERY_HIGH_THRESHOLD } from 'constants/numbers';
 import { STRING_NONE } from 'constants/strings';
+import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
 import { useSearch } from 'hooks/useSearch';
 
 interface SearchEmail extends Email {
@@ -260,6 +261,7 @@ const ScoreBreakdownModal: React.FC<ScoreBreakdownModalProps> = ({ scoreInfo, on
 const Search: React.FC = () => {
   const { t } = useTranslation();
   const search = useSearch();
+  const { isMobile } = useResponsiveBreakpoints();
   const [selectedScoreBreakdown, setSelectedScoreBreakdown] = useState<{
     email: SearchEmail;
     breakdown: NonNullable<SearchEmail['scoreBreakdown']>;
@@ -279,7 +281,7 @@ const Search: React.FC = () => {
 
       <div
         style={{
-          padding: theme.spacing.xl,
+          padding: isMobile ? theme.spacing.md : theme.spacing.xl,
           maxWidth: '1200px',
           margin: '0 auto',
           width: '100%',

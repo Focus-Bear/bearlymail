@@ -25,6 +25,19 @@ export const emailActionButtonStyle: React.CSSProperties = {
   transition: theme.transitions.default,
 };
 
+export const EMAIL_ACTION_ICON_SIZE_MOBILE = 18;
+
+/**
+ * The phone version: same labelled button with a bigger tap target and text, because the
+ * desktop size was too small to hit reliably with a thumb.
+ */
+export const emailActionButtonMobileStyle: React.CSSProperties = {
+  ...emailActionButtonStyle,
+  minHeight: '40px',
+  padding: `${theme.spacing.sm} ${theme.spacing.md}`,
+  fontSize: theme.typography.fontSize.base,
+};
+
 export function setEmailActionHover(button: HTMLButtonElement, isHovered: boolean): void {
   button.style.backgroundColor = isHovered ? theme.colors.background.hover : theme.colors.background.paper;
 }

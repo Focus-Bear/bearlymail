@@ -4,6 +4,8 @@ Below are numbered pairs. Each pair is a message someone sent the user ("Questio
 
 Group pairs that ask the SAME specific question, then write one FAQ entry per group.
 
+A recurring REQUEST counts as a question too. People often ask without a question mark, and each in their own words: "I'd love to come on your podcast", "I'm writing on behalf of Dr Lee, would you consider her for an episode?", "Can we partner on a webinar?". When the user gives different people the same standard answer to the same kind of request (the same form, link, price, policy or next step), group them and write the question as the general request, without the person it is about: "How can I be a guest on your podcast?", not "Would you have Dr Lee on your podcast?". The person being pitched or introduced does not make the request a one-off; what matters is that the user's answer is the same for everyone.
+
 A group is an FAQ only if ALL of these are true:
 1. At least two DIFFERENT people asked it (different "Asked by" labels). One person asking twice is not an FAQ.
 2. The question makes sense on its own to someone who has never seen the thread. It names its topic ("Are you open on Saturdays?"), never "this", "that" or "it". Nudges and follow-ups are never FAQs: "Any updates on this?", "Can you follow up on this?", "Did you get my email?", "How should we proceed?".

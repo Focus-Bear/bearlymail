@@ -493,6 +493,8 @@
     "autoResponseBadge_other": "{{count}} auto-responses · Last sent {{sentAt}}",
     "autoResponseDraftBadge": "Reply draft ready",
     "autoResponseDraftBadgeTitle": "The auto-responder wrote a reply. Open the email to check it and send it.",
+    "faqDraftBadge": "Draft from your Q&A",
+    "faqDraftBadgeTitle": "Matches your Q&A \"{{question}}\" ({{confidence}}% sure). Open the email to check the draft and send it.",
     "workItemSummaryTitle": "What has happened on this PR, issue or task so far, oldest first.",
     "workItemStepRepeated": "{{label}} ×{{count}}",
     "workItemEarlierSteps": "…",

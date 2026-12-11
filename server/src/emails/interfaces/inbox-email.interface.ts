@@ -1,4 +1,5 @@
 import type { AiDecisionProvider } from "../../constants/ai-decision-provider.constants";
+import type { ReplyDraftReason } from "../../constants/domain-types";
 import type { PriorityScoreSource } from "../../constants/priority-rule.constants";
 import type { UnsubscribeMethod } from "../../constants/unsubscribe.constants";
 import { Email } from "../../database/entities/email.entity";
@@ -22,6 +23,8 @@ export interface InboxEmail extends Email {
   isProcessingPriority: boolean;
   /** The auto-responder saved a reply draft here that the user hasn't sent, edited or discarded yet. */
   hasAutoResponseDraft?: boolean;
+  /** Why that draft was prepared, when BearlyMail recorded a reason. */
+  autoDraftReason?: ReplyDraftReason | null;
   /**
    * True when the user chose "I still need to take action" on their last reply,
    * pinning the thread to Action mode even though they sent the last message.

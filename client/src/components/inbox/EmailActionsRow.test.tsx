@@ -8,7 +8,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import axios from 'axios';
 import { Email } from 'types/email';
 
-import { ACTIONS_ROW_COLLAPSIBLE_CLASS, EmailActionsRow } from 'components/inbox/EmailActionsRow';
+import { EmailActionsRow } from 'components/inbox/EmailActionsRow';
 import { MODE_TRIAGE } from 'constants/strings';
 import { TOUR_TARGETS, tourTargetSelector } from 'constants/tour';
 import { UNSUBSCRIBE_METHODS, UNSUBSCRIBE_OUTCOMES, UnsubscribeMethod } from 'constants/unsubscribe';
@@ -79,16 +79,20 @@ describe('EmailActionsRow Snooze / Archive buttons', () => {
   it('keeps the labels on desktop so the split view shows full buttons, not bare icons', () => {
     renderRow();
 
-    expect(screen.getByTestId('email-actions-row')).not.toHaveClass(ACTIONS_ROW_COLLAPSIBLE_CLASS);
-    expect(screen.getByRole('button', { name: 'emailDetail.snooze' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'inbox.archive' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'emailDetail.snooze' })).toHaveTextContent('emailDetail.snooze');
+    expect(screen.getByRole('button', { name: 'inbox.archive' })).toHaveTextContent('inbox.archive');
   });
 
-  it('lets the labels collapse to icons on mobile', () => {
+  it('keeps the labels on mobile and gives the buttons a thumb-sized tap target', () => {
     breakpoints.isMobile = true;
     renderRow();
 
-    expect(screen.getByTestId('email-actions-row')).toHaveClass(ACTIONS_ROW_COLLAPSIBLE_CLASS);
+    const snooze = screen.getByRole('button', { name: 'emailDetail.snooze' });
+    const archive = screen.getByRole('button', { name: 'inbox.archive' });
+    expect(snooze).toHaveTextContent('emailDetail.snooze');
+    expect(archive).toHaveTextContent('inbox.archive');
+    expect(snooze.style.minHeight).toBe('40px');
+    expect(archive.style.minHeight).toBe('40px');
   });
 });
 

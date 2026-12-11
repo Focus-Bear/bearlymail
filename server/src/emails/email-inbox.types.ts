@@ -107,6 +107,7 @@ export interface RawEmailRow {
   isProcessingPriority: boolean;
   keepInAction: boolean;
   workItemKey?: string | null;
+  githubMentionedAt?: Date | null;
   isProcessingSummary: boolean;
   receivedAt: Date;
   starCount: number;

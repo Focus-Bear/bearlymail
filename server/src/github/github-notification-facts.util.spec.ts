@@ -166,6 +166,19 @@ describe("detectGithubNotificationReason", () => {
     ).toBe(reason);
   });
 
+  it("reads the HTML part's 'this email because' wording too", () => {
+    expect(
+      detectGithubNotificationReason(
+        "Looks good. You are receiving this email because you were mentioned.",
+      ),
+    ).toBe("mention");
+    expect(
+      detectGithubNotificationReason(
+        "Merged. You are receiving this email because you authored the thread.",
+      ),
+    ).toBe("author");
+  });
+
   it("returns null when there is no footer", () => {
     expect(detectGithubNotificationReason("Merged #430 into main.")).toBeNull();
   });

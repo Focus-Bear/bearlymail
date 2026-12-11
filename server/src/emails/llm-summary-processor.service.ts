@@ -10,6 +10,7 @@ import { Contact } from "../database/entities/contact.entity";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { UserEncryptionService } from "../encryption/user-encryption.service";
+import { detectGithubUserMention } from "../github/github-user-mention.util";
 import { CategoryShortlistService } from "../llm/category-shortlist.service";
 import { buildDeterministicSummary } from "../llm/email-content-cleaner";
 import { IncrementalAnalysisService } from "../llm/incremental-analysis.service";
@@ -855,6 +856,11 @@ export class LLMSummaryProcessorService {
     tracker: JobPerformanceTracker;
   }): Promise<{ handled: boolean }> {
     if (!thread || forceRecalculate || !canUseIncrementalAnalysis(thread)) {
+      return { handled: false };
+    }
+    // The incremental path keeps the old score, so a new GitHub mention of the
+    // user would never reach the urgent floor the full path applies.
+    if (detectGithubUserMention(email, null)) {
       return { handled: false };
     }
 

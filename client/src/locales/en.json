@@ -498,6 +498,8 @@
     "workItemUpdates": "{{count}} update on this item",
     "workItemUpdates_other": "{{count}} updates on this item",
     "workItemUpdatesTitle": "These notifications are all about the same PR, issue or task.",
+    "githubMentionBadge": "Mentioned on GitHub",
+    "githubMentionBadgeTitle": "Someone mentioned your GitHub account in a comment here, so it stays Urgent until you archive it. Your own comments and AI agents' (Claude, Gemini, GitHub Actions) don't count.",
     "workItemArchiveAll": "Archive all {{count}}",
     "workItemArchiveAllLabel": "Archive all {{count}} updates on this item",
     "note": "Note",

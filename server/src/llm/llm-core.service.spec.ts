@@ -7,6 +7,7 @@ import {
   JEV,
   JEV_ACCEPTED_AUDIT,
   JEV_DECISION_KINDS,
+  JEV_DECISIONS,
   JEV_PRIORITY_LEVELS,
 } from "../constants/jev.constants";
 import {
@@ -16,6 +17,7 @@ import {
 import { LLMProvider, LLMRequest } from "./llm.types";
 import type { CategoriseFromSummaryParams } from "./llm-categorise-summary";
 import { LLMCoreService } from "./llm-core.service";
+import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "./llm-operations";
 import { TokenUsageService } from "./token-usage.service";
 import { UserAiKeyRejectedException } from "./user-ai-key-rejected.exception";
 import { UserAiKeysService } from "./user-ai-keys.service";
@@ -1082,6 +1084,101 @@ describe("LLMCoreService", () => {
 
       expect(onProviderResolved).toHaveBeenCalledTimes(1);
       expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.GEMINI);
+    });
+
+    describe("[JEV-ROUTE] line", () => {
+      const routeLines = (logSpy: jest.SpyInstance) =>
+        logSpy.mock.calls
+          .map(([line]) => String(line))
+          .filter((line) => line.startsWith("[JEV-ROUTE]"));
+
+      it("names Jev, its latency and cost when Jev answers", async () => {
+        respondFromJev(0.99);
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+        });
+
+        await service.generateText(
+          { ...decisionRequest, operation: LLM_OP_EVALUATE_WORKFLOW_CONDITION },
+          LLMProvider.GEMINI,
+        );
+
+        expect(routeLines(logSpy)).toEqual([
+          expect.stringMatching(
+            /^\[JEV-ROUTE\] decision=evaluate-workflow-condition operation=evaluate_workflow_condition answered_by=jev jev=accepted jev_ms=\d+ jev_cost_usd=0\.000000 fallback_ms=none$/,
+          ),
+        ]);
+        logSpy.mockRestore();
+      });
+
+      it("names the fallback provider and times it when Jev is unsure", async () => {
+        respondFromJev(0.55);
+        mockGeminiGenerateContent.mockResolvedValue({
+          text: '{"matches":false}',
+          usageMetadata: undefined,
+        });
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+        });
+
+        await service.generateText(decisionRequest, LLMProvider.GEMINI);
+
+        expect(routeLines(logSpy)).toEqual([
+          expect.stringMatching(
+            /answered_by=gemini jev=below_threshold jev_ms=\d+ jev_cost_usd=\d\.\d{6} fallback_ms=\d+$/,
+          ),
+        ]);
+        logSpy.mockRestore();
+      });
+
+      it("skips Jev for a task listed in JEV_DECISIONS_DISABLED and still logs the route", async () => {
+        const fetchSpy = jest.spyOn(global, "fetch");
+        mockGeminiGenerateContent.mockResolvedValue({
+          text: '{"matches":false}',
+          usageMetadata: undefined,
+        });
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+          [JEV_DECISIONS.DISABLED_ENV]: ` ${JEV_DECISION_KINDS.WORKFLOW_CONDITION} ,other-kind`,
+        });
+
+        const out = await service.generateText(
+          decisionRequest,
+          LLMProvider.GEMINI,
+        );
+
+        expect(out).toBe('{"matches":false}');
+        expect(fetchSpy).not.toHaveBeenCalled();
+        expect(routeLines(logSpy)).toEqual([
+          expect.stringMatching(
+            /answered_by=gemini jev=skipped jev_ms=none jev_cost_usd=none fallback_ms=\d+$/,
+          ),
+        ]);
+        logSpy.mockRestore();
+      });
+
+      it("logs no route line for requests without a Jev decision", async () => {
+        mockGeminiGenerateContent.mockResolvedValue({
+          text: "plain",
+          usageMetadata: undefined,
+        });
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+        });
+
+        await service.generateText({ prompt: "hi" }, LLMProvider.GEMINI);
+
+        expect(routeLines(logSpy)).toEqual([]);
+        logSpy.mockRestore();
+      });
     });
   });
 

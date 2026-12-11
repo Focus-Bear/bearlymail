@@ -53,6 +53,13 @@ const CATEGORY_ID = {
   description: "BearlyMail category id (`categoryId` from list_categories).",
 } as const;
 
+const SUGGESTED_CATEGORY_ID = {
+  type: "string",
+  format: "uuid",
+  description:
+    "BearlyMail suggested category id (`suggestedCategoryId` from list_suggested_categories).",
+} as const;
+
 const RULE_ID = {
   type: "string",
   format: "uuid",
@@ -301,6 +308,65 @@ const CATEGORY_TOOL_SPECS: readonly McpToolSpec[] = [
   },
 ];
 
+const SUGGESTED_CATEGORY_TOOL_SPECS: readonly McpToolSpec[] = [
+  {
+    name: MCP_TOOL_NAMES.LIST_SUGGESTED_CATEGORIES,
+    title: "List suggested email categories",
+    description: `List the categories BearlyMail has suggested but not yet added to the user's category list. Mail filed under a suggestion still shows in "Other" until the suggestion is promoted, which happens on its own once \`emailCount\` reaches \`promotionThreshold\`. \`creationReasoning\` says which existing categories were considered and why none fit. ${
+      USER_DATA_NOTE
+    }`,
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "List suggested email categories",
+      ...READ_ONLY_ANNOTATIONS,
+    },
+    allowedScopes: READ_SCOPES,
+  },
+  {
+    name: MCP_TOOL_NAMES.PROMOTE_SUGGESTED_CATEGORY,
+    title: "Promote suggested email category",
+    description: `Turn a suggested category into a real one now, as "Convert to category" does in the app, and move its mail out of "Other" into it. If it duplicates a category the user already has, its mail is folded into that category instead (\`foldedIntoExistingCategory\` is then true). It can't be undone; to reverse it, delete or merge the resulting category. ${
+      CHANGE_NOTE
+    }`,
+    inputSchema: {
+      type: "object",
+      properties: { suggestedCategoryId: SUGGESTED_CATEGORY_ID },
+      required: ["suggestedCategoryId"],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Promote suggested email category",
+      ...DESTRUCTIVE_ANNOTATIONS,
+    },
+    allowedScopes: SETTINGS_WRITE_SCOPES,
+  },
+  {
+    name: MCP_TOOL_NAMES.DELETE_SUGGESTED_CATEGORY,
+    title: "Delete suggested email category",
+    description: `DESTRUCTIVE: permanently delete a suggested category. Its mail stays in "Other" with no suggestion attached. It can't be undone, and BearlyMail may suggest a similar category again for future mail. Run with dryRun first and get the user's OK. ${
+      CHANGE_NOTE
+    }`,
+    inputSchema: {
+      type: "object",
+      properties: {
+        suggestedCategoryId: SUGGESTED_CATEGORY_ID,
+        ...DRY_RUN_PROPERTY,
+      },
+      required: ["suggestedCategoryId"],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Delete suggested email category",
+      ...DESTRUCTIVE_ANNOTATIONS,
+    },
+    allowedScopes: SETTINGS_WRITE_SCOPES,
+  },
+];
+
 const RULE_TOOL_SPECS: readonly McpToolSpec[] = [
   {
     name: MCP_TOOL_NAMES.LIST_RULES,
@@ -426,5 +492,6 @@ const RULE_TOOL_SPECS: readonly McpToolSpec[] = [
 /** Read with mail:read; every write needs the separate settings:write scope. */
 export const MCP_SETTINGS_TOOL_SPECS: readonly McpToolSpec[] = [
   ...CATEGORY_TOOL_SPECS,
+  ...SUGGESTED_CATEGORY_TOOL_SPECS,
   ...RULE_TOOL_SPECS,
 ];

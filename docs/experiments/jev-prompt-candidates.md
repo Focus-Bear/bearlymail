@@ -340,6 +340,43 @@ filter @message like "[JEV-ANSWER-METRICS]"
 
 A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Filter on `outcome=below_threshold` for this; the `outcome=accepted` rows come from the audit below. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.
 
+## Cost-driven rollout: per-task switches (2026-12-11)
+
+**Why.** Jev costs $0.042 per million input tokens and nothing for output. Gemini 3.1 Flash-Lite costs $0.25 / $1.50, and gemini-3.6-flash $0.75 / $3.75. A Jev-first cascade therefore saves money only in front of a Gemini call, and only when Jev answers more than about 1 call in 6 at Flash-Lite prices (about 1 in 20 at 3.6-flash prices). In front of Nova Micro ($0.035 / $0.14), Jev is no cheaper per input token: the priority, incremental-priority, contact-type and phishing-clearance gates buy latency and accuracy, not savings.
+
+**Per-task switches.** Each decision has a `rollout`. Default-on decisions run whenever `TYPESAFE_AI_API_KEY` is set, as before. Opt-in decisions keep their current model until their kind is listed in `JEV_DECISIONS_OPT_IN`. Any kind listed in `JEV_DECISIONS_DISABLED` skips Jev. Both are comma-separated. `JEV_DECISIONS_ENABLED=false` still turns everything off.
+
+**`[JEV-ROUTE]` line.** Every request that carries a decision logs one content-free line, whether or not Jev was asked:
+
+```
+[JEV-ROUTE] decision=detect-meeting-proposal operation=detect_meeting_proposal answered_by=jev jev=accepted jev_ms=241 jev_cost_usd=0.000160 fallback_ms=none
+```
+
+`jev` is `accepted`, `below_threshold`, `needs_generation`, `error` or `skipped` (not asked). `answered_by` is `jev`, the fallback provider, or `none` when the fallback threw. The fallback's cost is on its own token_usage row (same operation, its own model), so the Token Usage dashboard shows each task's spend split by engine. The query is in `jev-decisions/jev-route-log.ts`.
+
+**New opt-in decisions.**
+
+| Kind | Call site | Jev answers alone | Still goes to the existing model |
+| --- | --- | --- | --- |
+| `detect-meeting-proposal` | `LLMReplyService.detectMeetingProposal` (Gemini Flash-Lite, 12K-char prompt) | the latest email confidently proposes no meeting | a likely or uncertain proposal: the prompt extracts time, timezone and booking flag |
+| `sanity-check-category-rule` | `CategoryRuleSanityService.checkRule`, thinking pass only (gemini-3.6-flash with thinking) | the rule is confidently sound as written | reject (must name the better category), revise (must write the revision), or uncertain |
+
+Fixture results (2026-12-11, `jev-1.13.0`, gate at 0.8). The meeting-proposal suite gained 10 synthetic everyday-mail cases: 7 that are not proposals, and 3 short real ones that must reach the prompt.
+
+| Suite | Cases | Jev answered alone | Correct when Jev answered | Gemini alone | Median latency Jev / Gemini | Input tokens Jev / Gemini |
+| --- | --- | --- | --- | --- | --- | --- |
+| detect-meeting-proposal | 25 | 10 (all non-proposals) | 10/10 | 25/25 | 239 / 694 ms | 3,801 / 3,373 |
+| sanity-check-category-rule | 10 | 2 (both sound rules) | 2/2 | 10/10 | 253 / 785 ms | 2,493 / 2,027 |
+
+Gemini here is Flash-Lite at temperature 0. Production sanity checks use gemini-3.6-flash with thinking, which costs more per call than this run.
+
+**Candidates not moved**, and why:
+
+- `suggest_proto_category`: runs on Gemini for every email that ends up Other. It also writes the name and description of a new category, so a Jev gate could only answer "stays Other" or "existing category X". It needs a production replay before it is trusted.
+- `assess_category_rule_value`, `derive_rule_exclusions`, `extract_action_items`, `suggest_actions` and the summaries run on Nova Micro, so Jev saves nothing there.
+- `match_summarization_rule`, `suggest_triage_action` and `ask_ai_email` have no live callers.
+- `confirm_phishing` stays on independent Gemini by design.
+
 ## Accepted priority answers audit (2026-12-12)
 
 Accepted priority answers were never compared with anything, so their accuracy was unknown. In the week to 2026-12-11, 250 of the 261 accepted `prioritise-email-prompts` answers were the newsletter shortcut, and lowering the `incremental-priority-check` threshold to 0.60 (PR #617) moves its whole 0.60–0.80 band out of the shadow log.
@@ -347,7 +384,7 @@ Accepted priority answers were never compared with anything, so their accuracy w
 Decisions that define `shadow` now audit a sample of their accepted answers, the same way categorisation does:
 
 - The sample rate is `JEV_ACCEPTED_AUDIT` (`JEV_ACCEPTED_AUDIT_SAMPLE_RATE`, default 10%; `0` turns it off for categorisation and decisions alike).
-- Jev's answer is returned at once. The fallback runs in the background (`jev-decisions/jev-first-generation.ts`), is costed as `jev_decision_audit`, and never reports its provider to the caller.
+- Jev's answer is returned at once. The fallback runs in the background (`JevDecisionAttempt.auditAccepted`), is costed as `jev_decision_audit`, and never reports its provider to the caller.
 - Users on their own AI account are never audited, so their key is not spent on BearlyMail's measurement.
 - The result is a `[JEV-DECISION-SHADOW]` line ending in `outcome=accepted`. Earlier lines have no `outcome` and are all below threshold.
 

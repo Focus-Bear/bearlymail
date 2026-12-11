@@ -119,8 +119,7 @@ export class EmailInboxDecryptService {
       isRead: row.isRead,
       summary: this.deriveInboxSummary(row),
       isProcessingPriority: row.isProcessingPriority,
-      keepInAction: row.keepInAction ?? false,
-      workItemKey: row.workItemKey ?? null,
+      ...this.threadFlagsOf(row),
       isProcessingSummary: row.isProcessingSummary,
       receivedAt: row.receivedAt,
       labels: labels || [],
@@ -189,6 +188,17 @@ export class EmailInboxDecryptService {
       sentByAutoResponder: row.sentByAutoResponder ?? false,
       ...this.preparedDraftFieldsOf(row),
     } as InboxEmail;
+  }
+
+  /** Thread-level flags that steer where and how the row is shown. */
+  private threadFlagsOf(
+    row: RawEmailRow,
+  ): Pick<InboxEmail, "keepInAction" | "workItemKey" | "githubMentionedAt"> {
+    return {
+      keepInAction: row.keepInAction ?? false,
+      workItemKey: row.workItemKey ?? null,
+      githubMentionedAt: row.githubMentionedAt ?? null,
+    };
   }
 
   /** The "Reply draft ready" flag and, when recorded, why the draft was made. */

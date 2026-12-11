@@ -5,6 +5,8 @@
 import { initReactI18next } from 'react-i18next';
 import i18n from 'i18next';
 
+import en from 'locales/en.json';
+
 // ---------- ActionItemsSection ----------
 export const actionItemsI18n = i18n.createInstance();
 actionItemsI18n.use(initReactI18next).init({
@@ -220,6 +222,8 @@ emailListItemI18n.use(initReactI18next).init({
         'inbox.autoResponseDraftBadge': 'Reply draft ready',
         'inbox.autoResponseDraftBadgeTitle':
           'The auto-responder wrote a reply. Open the email to check it and send it.',
+        'inbox.githubMentionBadge': en.inbox.githubMentionBadge,
+        'inbox.githubMentionBadgeTitle': en.inbox.githubMentionBadgeTitle,
       },
     },
   },

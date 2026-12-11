@@ -1,6 +1,7 @@
 import { ConfigService } from "@nestjs/config";
 import { Test, TestingModule } from "@nestjs/testing";
 
+import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { STRONG_GEMINI_MODEL } from "../constants/llm-constants";
 import {
   CATEGORY_RULE_SANITY_CHECK_ENABLED_ENV_VAR,
@@ -122,6 +123,12 @@ describe("CategoryRuleSanityService", () => {
     expect(generateText).toHaveBeenCalledTimes(2);
     expect(generateText.mock.calls[0][0].thinking).toBe(true);
     expect(generateText.mock.calls[1][0].thinking).toBe(false);
+    // Jev may sign off the first pass only; the retry goes straight to Gemini.
+    expect(generateText.mock.calls[0][0].jevDecision).toEqual({
+      kind: JEV_DECISION_KINDS.RULE_SANITY_ACCEPT,
+      input: {},
+    });
+    expect(generateText.mock.calls[1][0].jevDecision).toBeUndefined();
   });
 
   it("returns null when both passes fail to produce a verdict", async () => {

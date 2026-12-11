@@ -10,7 +10,10 @@ import { JOB_NAMES } from "../constants/job-names";
 import { MILLISECONDS } from "../constants/time-constants";
 import { ErrorTrackingService } from "../error-tracking/error-tracking.service";
 import { registerWorker } from "../queue/register-worker";
-import { AiCostSnapshotService } from "./ai-cost-snapshot.service";
+import {
+  AiCostSnapshotService,
+  captureAiCostSnapshot,
+} from "./ai-cost-snapshot.service";
 import {
   BUSINESS_METRICS_SNAPSHOT_CRON,
   utcDateOf,
@@ -30,7 +33,7 @@ export function previousUtcDayStart(now: Date): Date {
 /**
  * Daily cron that sends company-level metrics to PostHog under system
  * distinct IDs, so they stay out of per-user analytics: subscriber counts by
- * tier and MRR, and the day's AI cost.
+ * tier and MRR, and the day's AI cost (total and per model).
  */
 @Injectable()
 export class BusinessMetricsProcessor implements OnModuleInit {
@@ -101,11 +104,7 @@ export class BusinessMetricsProcessor implements OnModuleInit {
   }
 
   private async sendAiCostSnapshot(dayStart: Date): Promise<void> {
-    const properties = await this.aiCostSnapshot.buildSnapshot(dayStart);
-    this.errorTracking.captureSystemEvent(
-      BUSINESS_ANALYTICS_EVENTS.AI_COST_SNAPSHOT,
-      SYSTEM_DISTINCT_IDS.AI_COSTS,
-      properties,
-    );
+    const snapshot = await this.aiCostSnapshot.buildSnapshot(dayStart);
+    captureAiCostSnapshot(this.errorTracking, snapshot);
   }
 }

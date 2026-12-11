@@ -36,7 +36,6 @@ import { buildGeminiGenerationConfig } from "./gemini-request.helper";
 import type { JevAcceptedPick, JevDeclinedPick } from "./jev-category-client";
 import { JevCategoryClient } from "./jev-category-client";
 import { JevDecisionClient } from "./jev-decisions/jev-decision-client";
-import { generateJevFirst } from "./jev-decisions/jev-first-generation";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import type {
   CategoriseFromSummaryParams,
@@ -294,14 +293,13 @@ export class LLMCoreService {
       effectiveUserId,
       this.jevCredentialsFor(keys, effectiveUserId),
     );
-    return generateJevFirst(
-      this.logger,
-      jevAttempt,
-      request,
-      (fallbackRequest) =>
-        this.generateWithoutJev(fallbackRequest, keys, provider, userId),
-      { isAuditAllowed: !usesOwnAiAccount(keys) },
-    );
+    const generateFallback = (fallbackRequest: LLMRequest) =>
+      this.generateWithoutJev(fallbackRequest, keys, provider, userId);
+    if (jevAttempt.output === null)
+      return jevAttempt.runFallback(generateFallback);
+    // Never spend a user's own AI key on BearlyMail's accuracy measurement.
+    if (!usesOwnAiAccount(keys)) jevAttempt.auditAccepted(generateFallback);
+    return jevAttempt.output;
   }
 
   private async generateWithoutJev(

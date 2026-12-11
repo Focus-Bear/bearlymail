@@ -202,6 +202,8 @@ export class EmailArchiveService {
       {
         isArchived: true,
         lastUserOperationAt: now,
+        // Archiving is the user dealing with the mention; a new one re-flags it.
+        githubMentionedAt: null,
         syncStatus: "unsynced",
         syncStatusUpdatedAt: now,
       },

@@ -33,6 +33,7 @@ import {
   overVolumeReasonPrefix,
   raiseOverLimitExplicitUrgency,
 } from "./explicit-urgency.helper";
+import { applyGithubMentionWithoutAi } from "./github-mention-priority.helper";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PriorityBatchSchedulerService } from "./priority-batch-scheduler.service";
 import { queueReplyPreparationJobs } from "./reply-preparation-jobs";
@@ -297,6 +298,8 @@ export class EmailLifecycleService {
       );
       if (urgentPhrase) {
         this.logger.log(`Over-limit urgent email raised thread ${thread.id}`);
+      } else if (applyGithubMentionWithoutAi(thread, email)) {
+        this.logger.log(`Over-limit GitHub mention raised thread ${thread.id}`);
       }
       return { deferAiButBatch: true, urgentPhrase };
     }

@@ -5,6 +5,7 @@ import { theme } from 'theme/theme';
 import { AutoDraftReason, Email } from 'types/email';
 
 import { shouldShowPhishingAlert } from 'components/email-detail/emailPhishingWarning.helpers';
+import { GithubMentionBadge } from 'components/inbox/GithubMentionBadge';
 import { DRAFT_REASON_KIND_FAQ, PERCENT_SCALE } from 'constants/drafts';
 import { EMOJI_CHECK, EMOJI_NOTE, EMOJI_PHISHING } from 'constants/emojis';
 
@@ -66,8 +67,10 @@ export const MetadataIndicators: React.FC<MetadataIndicatorsProps> = ({ email })
   const { t } = useTranslation();
   const hasAutoResponseMetadata = email.autoResponseCount !== undefined && email.autoResponseCount > 0;
   const showPhishingBadge = shouldShowPhishingAlert(email.phishingConfidence);
+  const isGithubMention = Boolean(email.githubMentionedAt);
 
   const hasIndicators =
+    isGithubMention ||
     (email.actionItemsCount !== undefined && email.actionItemsCount > 0) ||
     email.hasPrivateNote ||
     hasAutoResponseMetadata ||
@@ -89,6 +92,7 @@ export const MetadataIndicators: React.FC<MetadataIndicatorsProps> = ({ email })
         alignItems: 'center',
       }}
     >
+      {isGithubMention && <GithubMentionBadge />}
       {showPhishingBadge && (
         <span
           data-testid="phishing-badge"

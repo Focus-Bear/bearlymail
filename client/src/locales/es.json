@@ -3616,6 +3616,8 @@
     "workItemUpdates": "{{count}} actualización de este elemento",
     "workItemUpdates_other": "{{count}} actualizaciones de este elemento",
     "workItemUpdatesTitle": "Todas estas notificaciones tratan del mismo PR, incidencia o tarea.",
+    "githubMentionBadge": "Te mencionaron en GitHub",
+    "githubMentionBadgeTitle": "Alguien mencionó tu cuenta de GitHub en un comentario aquí, así que sigue como Urgente hasta que lo archives. No cuentan tus propios comentarios ni los de agentes de IA (Claude, Gemini, GitHub Actions).",
     "workItemArchiveAll": "Archivar las {{count}}",
     "workItemArchiveAllLabel": "Archivar las {{count}} actualizaciones de este elemento",
     "actionTab": "Acción",

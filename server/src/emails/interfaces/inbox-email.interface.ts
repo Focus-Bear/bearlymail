@@ -35,6 +35,11 @@ export interface InboxEmail extends Email {
    * are about; threads sharing it are one work item and render as one card.
    */
   workItemKey?: string | null;
+  /**
+   * When a GitHub notification in the thread mentioned the user's own GitHub
+   * account (not their own or an AI agent's comment); null once archived.
+   */
+  githubMentionedAt?: Date | null;
   githubMetadata: unknown;
   threadUpdatedAt: Date;
   category: string | null;

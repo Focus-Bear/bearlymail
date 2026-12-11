@@ -262,6 +262,11 @@ export interface Email {
    * threads sharing it are updates on one work item.
    */
   workItemKey?: string | null;
+  /**
+   * When a GitHub comment in the thread mentioned the user's GitHub account
+   * (not their own or an AI agent's comment); null once the thread is archived.
+   */
+  githubMentionedAt?: string | null;
   // Emergency delivery flag - true if email was delivered early due to high priority
   wasDeliveredEarly?: boolean;
   // Batching info for debug

@@ -13,13 +13,22 @@ import {
   ContextKey,
   UserContext,
 } from "../database/entities/user-context.entity";
+import {
+  FOOTERS,
+  githubCommentEmail,
+  REASON_CC,
+  USER_LOGIN,
+} from "../github/__fixtures__/github-mention-emails.fixture";
 import { GitHubCategoryOverrideService } from "../github/github-category-override.service";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { UsersService } from "../users/users.service";
 import { BackgroundSummaryQueueService } from "./background-summary-queue.service";
 import { buildHonestCategoryExplanation } from "./category-explanation.helper";
+import { GITHUB_MENTION_PRIORITY_SCORE } from "./github-mention-priority.helper";
 import { LLMPriorityResultService } from "./llm-priority-result.service";
 import { calculateScoreContributions } from "./score-contributions.helper";
+
+const GITHUB_MENTION_RECEIVED_AT = new Date("2026-12-11T08:24:07Z");
 
 /**
  * Chainable mock for the update query builder used by
@@ -63,8 +72,12 @@ describe("LLMPriorityResultService - maybeApplyEmergencyDelivery", () => {
     queueBackgroundSummary: jest.Mock;
     maybeQueueBackgroundSummary: jest.Mock;
   };
+  let usersService: { findOne: jest.Mock };
 
   beforeEach(async () => {
+    usersService = {
+      findOne: jest.fn().mockResolvedValue({ githubUsername: null }),
+    };
     emailThreadRepository = {
       update: jest.fn().mockResolvedValue({ affected: 1, raw: [] }),
       findOne: jest.fn(),
@@ -114,9 +127,7 @@ describe("LLMPriorityResultService - maybeApplyEmergencyDelivery", () => {
         },
         {
           provide: UsersService,
-          useValue: {
-            findOne: jest.fn().mockResolvedValue({ githubUsername: null }),
-          },
+          useValue: usersService,
         },
         {
           provide: BackgroundSummaryQueueService,
@@ -216,6 +227,108 @@ describe("LLMPriorityResultService - maybeApplyEmergencyDelivery", () => {
           priorityDecisionProvider: null,
         }),
       );
+    });
+  });
+
+  describe("GitHub mention of the user", () => {
+    const LOW_PRIORITY_LLM_RESULT = {
+      urgencyScore: 20,
+      urgencyExplanation: "Routine PR chatter",
+      goalAlignmentScore: 0,
+      goalAlignmentExplanation: "",
+    };
+
+    const applyTo = (email: Partial<Email>) =>
+      service.applyPriorityResult(
+        {
+          id: "email-1",
+          emailThreadId: "thread-1",
+          receivedAt: GITHUB_MENTION_RECEIVED_AT,
+          ...email,
+        } as Email,
+        LOW_PRIORITY_LLM_RESULT,
+        [],
+        "user-1",
+        "w1",
+      );
+
+    const threadUpdate = () =>
+      emailThreadRepository.update.mock.calls.find(
+        ([, values]) => "priorityScore" in (values as object),
+      )?.[1] as Partial<EmailThread> | undefined;
+
+    beforeEach(() => {
+      emailThreadRepository.findOne.mockResolvedValue({
+        id: "thread-1",
+        starCount: 0,
+        isBatched: true,
+        githubMentionedAt: null,
+      } as EmailThread);
+    });
+
+    it("overrides a low model score with Urgent and flags the thread", async () => {
+      const finalScore = await applyTo(
+        githubCommentEmail({
+          comment: "Can you take a look?",
+          cc: REASON_CC.MENTION,
+          footer: FOOTERS.MENTION_HTML,
+        }),
+      );
+
+      expect(finalScore).toBe(GITHUB_MENTION_PRIORITY_SCORE);
+      expect(threadUpdate()).toEqual(
+        expect.objectContaining({
+          priorityScore: GITHUB_MENTION_PRIORITY_SCORE,
+          githubMentionedAt: GITHUB_MENTION_RECEIVED_AT,
+        }),
+      );
+    });
+
+    it("uses the connected GitHub login for an @mention in the comment", async () => {
+      usersService.findOne.mockResolvedValue({ githubUsername: USER_LOGIN });
+
+      const finalScore = await applyTo(
+        githubCommentEmail({
+          comment: `@${USER_LOGIN} thoughts on the schema?`,
+          cc: REASON_CC.AUTHOR,
+          footer: FOOTERS.AUTHOR,
+        }),
+      );
+
+      expect(finalScore).toBe(GITHUB_MENTION_PRIORITY_SCORE);
+    });
+
+    it("keeps Urgent for later emails while the thread is still flagged", async () => {
+      emailThreadRepository.findOne.mockResolvedValue({
+        id: "thread-1",
+        starCount: 0,
+        isBatched: true,
+        githubMentionedAt: GITHUB_MENTION_RECEIVED_AT,
+      } as EmailThread);
+
+      const finalScore = await applyTo(
+        githubCommentEmail({ comment: "Pushed a fix." }),
+      );
+
+      expect(finalScore).toBe(GITHUB_MENTION_PRIORITY_SCORE);
+      expect(threadUpdate()).not.toHaveProperty("githubMentionedAt");
+    });
+
+    it("leaves Claude's own comment at the model's score", async () => {
+      usersService.findOne.mockResolvedValue({ githubUsername: USER_LOGIN });
+
+      const finalScore = await applyTo(
+        githubCommentEmail({
+          author: "claude[bot]",
+          fromName: "claude[bot]",
+          comment: `**Claude finished @${USER_LOGIN}'s task** in 1m`,
+          cc: REASON_CC.MENTION,
+          footer: FOOTERS.MENTION_HTML,
+        }),
+      );
+
+      expect(finalScore).toBeLessThan(PRIORITY_SCORES.MEDIUM_THRESHOLD);
+      expect(threadUpdate()).not.toHaveProperty("githubMentionedAt");
     });
   });
 

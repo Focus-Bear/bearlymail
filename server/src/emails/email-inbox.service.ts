@@ -109,10 +109,7 @@ export class EmailInboxService {
     }[];
   }> {
     const threadFilter = buildThreadFilter(mode);
-    const { additionalFilters, queryParams } = buildSummaryFiltersAndParams(
-      userId,
-      filters,
-    );
+    const summaryFilters = buildSummaryFiltersAndParams(userId, filters);
     const needsUserSentLastFilter =
       mode === INBOX_MODES.ACTION || mode === INBOX_MODES.FOLLOW_UP;
 
@@ -120,8 +117,7 @@ export class EmailInboxService {
       userId,
       mode,
       threadFilter,
-      additionalFilters,
-      queryParams,
+      ...summaryFilters,
     });
 
     const userEmailLower =
@@ -219,6 +215,7 @@ export class EmailInboxService {
     mode: string;
     threadFilter: string;
     additionalFilters: string;
+    siblingFilters: string;
     queryParams: (string | number)[];
   }): Promise<
     {
@@ -235,7 +232,7 @@ export class EmailInboxService {
       snoozeUntil?: Date | null;
     }[]
   > {
-    const { mode, threadFilter, additionalFilters, queryParams } = opts;
+    const { mode, threadFilter, additionalFilters, siblingFilters } = opts;
     return this.emailThreadRepository.query(
       `SELECT thread."categoryId", uc."contextValue" AS "categoryName",
               latest_email."latestFrom",
@@ -261,10 +258,10 @@ export class EmailInboxService {
        ) thread_labels ON true
        WHERE thread."userId" = $1 ${threadFilter} ${additionalFilters}
          ${INBOX_SCOPE_VISIBILITY_SQL}
-         ${inboxWorkItemNewestThreadSql()}
+         ${inboxWorkItemNewestThreadSql(siblingFilters)}
        ${INBOX_SCOPE_ORDER_BY_SQL}
        LIMIT ${inboxRowLimit(mode)}`,
-      queryParams,
+      opts.queryParams,
     ) as Promise<
       {
         categoryName: string | null;

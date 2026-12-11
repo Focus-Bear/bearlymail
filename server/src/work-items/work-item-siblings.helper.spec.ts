@@ -2,6 +2,7 @@ import type { Repository } from "typeorm";
 
 import type { Email } from "../database/entities/email.entity";
 import {
+  findWorkItemArchiveEmailIds,
   findWorkItemProviderThreadIds,
   findWorkItemSiblingEmailIds,
 } from "./work-item-siblings.helper";
@@ -59,6 +60,39 @@ describe("work-item siblings", () => {
       process.env.WORK_ITEM_GROUPING_ENABLED = "false";
       expect(
         await findWorkItemSiblingEmailIds(repository, "user-1", ["email-1"]),
+      ).toEqual([]);
+      expect(query).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("findWorkItemArchiveEmailIds", () => {
+    it("keeps a Triage row and an Action row of one item apart", async () => {
+      const { repository, query } = repositoryReturning([{ id: "email-2" }]);
+
+      expect(
+        await findWorkItemArchiveEmailIds(repository, "user-1", ["email-1"]),
+      ).toEqual(["email-2"]);
+
+      const [sql, params] = query.mock.calls[0];
+      expect(params).toEqual(["user-1", ["email-1"]]);
+      expect(sql).toContain('thread."isArchived" = false');
+      // A Triage row archives unstarred threads only.
+      expect(sql).toMatch(/ELSE thread\."starCount" = 0\s+END/);
+      // An Action row archives starred threads, and unstarred ones it hid.
+      expect(sql).toMatch(
+        /WHEN given_thread\."starCount" > 0\s+THEN thread\."starCount" > 0\s+OR \(/,
+      );
+    });
+
+    it("does not query for an empty selection or with grouping off", async () => {
+      const { repository, query } = repositoryReturning([]);
+
+      expect(
+        await findWorkItemArchiveEmailIds(repository, "user-1", []),
+      ).toEqual([]);
+      process.env.WORK_ITEM_GROUPING_ENABLED = "false";
+      expect(
+        await findWorkItemArchiveEmailIds(repository, "user-1", ["email-1"]),
       ).toEqual([]);
       expect(query).not.toHaveBeenCalled();
     });

@@ -157,6 +157,40 @@ describe("inboxWorkItemNewestThreadSql", () => {
     );
   });
 
+  it("never lets an unstarred thread hide a starred one, so an item in Action stays there", () => {
+    const sql = inboxWorkItemNewestThreadSql();
+
+    expect(sql).toContain(
+      '(thread."starCount" = 0 AND sibling."starCount" > 0)',
+    );
+    expect(sql).toContain(
+      'OR ((thread."starCount" > 0) = (sibling."starCount" > 0))',
+    );
+  });
+
+  it("only lets a thread that passes the current filters hide another in its tab", () => {
+    const params: (string | number)[] = ["user-1"];
+    const { additionalFilters, siblingFilters, paramIndex } =
+      appendInboxScopeFilters(
+        { accountIds: ["acc-1"], minPriority: 30, assigneeId: "user-2" },
+        2,
+        params,
+        "e",
+      );
+
+    // Same conditions on the same params, so nothing extra is bound.
+    expect(siblingFilters).toBe(
+      additionalFilters
+        .replace(/thread\./g, "sibling.")
+        .replace(/\be\./g, "sibling_email."),
+    );
+    expect(params).toEqual(["user-1", "acc-1", "acc-1", "acc-1", 30, "user-2"]);
+    expect(paramIndex).toBe(7);
+    expect(inboxWorkItemNewestThreadSql(siblingFilters)).toContain(
+      `(thread."starCount" > 0) = (sibling."starCount" > 0)${siblingFilters})`,
+    );
+  });
+
   it("adds nothing when work-item grouping is switched off", () => {
     process.env.WORK_ITEM_GROUPING_ENABLED = "false";
     expect(inboxWorkItemNewestThreadSql()).toBe("");

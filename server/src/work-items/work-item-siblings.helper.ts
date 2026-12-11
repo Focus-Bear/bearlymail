@@ -9,6 +9,11 @@ import { WORK_ITEM_GROUPING } from "./work-item.constants";
  * open) from the row's own thread to the whole item.
  */
 
+/** When a thread's newest email arrived. */
+export function newestEmailAtSql(threadAlias: string): string {
+  return `(SELECT MAX(em."receivedAt") FROM emails em WHERE em."emailThreadId" = ${threadAlias}.id)`;
+}
+
 /** The work items the given emails' threads belong to. */
 const ITEMS_OF_EMAILS_SQL = `SELECT DISTINCT given_thread."workItemKey"
        FROM emails given
@@ -42,6 +47,47 @@ export async function findWorkItemSiblingEmailIds(
         AND thread."workItemKey" IN (${ITEMS_OF_EMAILS_SQL})
         AND email.id <> ALL($2)
         ${unreadFilter}`,
+    [userId, emailIds],
+  );
+  return rows.map((row) => row.id);
+}
+
+/**
+ * Emails in the other open threads that the given emails' inbox rows stand
+ * for, so archiving a row archives those too. An item can have a row in Action
+ * and another in Triage (see inboxWorkItemNewestThreadSql), and archiving one
+ * leaves the other: a Triage row never takes starred threads with it, and an
+ * Action row leaves unstarred threads that are newer than it.
+ */
+export async function findWorkItemArchiveEmailIds(
+  emailRepository: Repository<Email>,
+  userId: string,
+  emailIds: string[],
+): Promise<string[]> {
+  if (!WORK_ITEM_GROUPING.enabled() || emailIds.length === 0) {
+    return [];
+  }
+  const rows: { id: string }[] = await emailRepository.query(
+    `SELECT email.id
+       FROM emails email
+       JOIN email_threads thread ON thread.id = email."emailThreadId"
+      WHERE thread."userId" = $1
+        AND email."userId" = $1
+        AND thread."isArchived" = false
+        AND email.id <> ALL($2)
+        AND EXISTS (
+          SELECT 1
+            FROM emails given
+            JOIN email_threads given_thread ON given_thread.id = given."emailThreadId"
+           WHERE given."userId" = $1
+             AND given.id = ANY($2)
+             AND given_thread."workItemKey" = thread."workItemKey"
+             AND CASE WHEN given_thread."starCount" > 0
+                   THEN thread."starCount" > 0
+                     OR (${newestEmailAtSql("thread")}, thread.id) <= (${newestEmailAtSql("given_thread")}, given_thread.id)
+                   ELSE thread."starCount" = 0
+                 END
+        )`,
     [userId, emailIds],
   );
   return rows.map((row) => row.id);

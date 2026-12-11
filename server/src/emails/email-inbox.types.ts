@@ -230,13 +230,17 @@ export function threadHasBlockedLabel(
 export function buildSummaryFiltersAndParams(
   userId: string,
   filters?: InboxScopeFilters,
-): { additionalFilters: string; queryParams: (string | number)[] } {
+): {
+  additionalFilters: string;
+  siblingFilters: string;
+  queryParams: (string | number)[];
+} {
   const queryParams: (string | number)[] = [userId];
-  const { additionalFilters } = appendInboxScopeFilters(
+  const { additionalFilters, siblingFilters } = appendInboxScopeFilters(
     filters,
     2,
     queryParams,
     "latest_email",
   );
-  return { additionalFilters, queryParams };
+  return { additionalFilters, siblingFilters, queryParams };
 }

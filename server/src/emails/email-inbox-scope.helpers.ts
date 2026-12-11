@@ -11,6 +11,7 @@ import { INBOX_FILTER_VALUES } from "../constants/domain-types";
 import { INBOX_MODES, QUERY_LIMITS } from "../constants/query-limits";
 import { ContextKey } from "../database/entities/user-context.entity";
 import { WORK_ITEM_GROUPING } from "../work-items/work-item.constants";
+import { newestEmailAtSql } from "../work-items/work-item-siblings.helper";
 
 export interface InboxScopeFilters {
   accountIds?: string[];
@@ -30,9 +31,8 @@ export const INBOX_SCOPE_VISIBILITY_SQL = `AND (thread."isBatched" = false OR th
 const THREAD_ALIAS_COLUMN_PREFIX = 'thread."';
 const SIBLING_ALIAS_COLUMN_PREFIX = 'sibling."';
 
-function newestEmailAtSql(threadAlias: string): string {
-  return `(SELECT MAX(em."receivedAt") FROM emails em WHERE em."emailThreadId" = ${threadAlias}.id)`;
-}
+/** Lateral holding the newest email of a sibling thread, for the account filter. */
+const SIBLING_EMAIL_ALIAS = "sibling_email";
 
 /**
  * One row per work item (see server/src/work-items): a thread of a PR, issue
@@ -41,8 +41,17 @@ function newestEmailAtSql(threadAlias: string): string {
  * thread, in that thread's category — whichever category or accordion is
  * being loaded. Shared by the list and the summary counts so both count
  * items, not threads. Empty when work-item grouping is switched off.
+ *
+ * Two kinds of newer thread do not hide an older one, because the item would
+ * then be missing from the list the user is looking at:
+ * - an unstarred one never hides a starred one, so an item the user put in
+ *   Action stays there when a newer notification lands in Triage;
+ * - one the current filters leave out (`siblingFilters`, from
+ *   appendInboxScopeFilters) hides nothing in its own tab, so a low-priority
+ *   update cannot take an important one out of a filtered list. A starred one
+ *   still hides older unstarred ones: the item is in Action.
  */
-export function inboxWorkItemNewestThreadSql(): string {
+export function inboxWorkItemNewestThreadSql(siblingFilters = ""): string {
   if (!WORK_ITEM_GROUPING.enabled()) {
     return "";
   }
@@ -51,11 +60,21 @@ export function inboxWorkItemNewestThreadSql(): string {
   ).join(SIBLING_ALIAS_COLUMN_PREFIX);
   return `AND (thread."workItemKey" IS NULL OR NOT EXISTS (
         SELECT 1 FROM email_threads sibling
+        CROSS JOIN LATERAL (
+          SELECT em."googleAccountId", em."office365AccountId", em."zohoAccountId"
+          FROM emails em
+          WHERE em."emailThreadId" = sibling.id AND em."userId" = sibling."userId"
+          ORDER BY em."receivedAt" DESC, em.id DESC LIMIT 1
+        ) ${SIBLING_EMAIL_ALIAS}
         WHERE sibling."userId" = thread."userId"
           AND sibling."workItemKey" = thread."workItemKey"
           AND sibling.id <> thread.id
           AND sibling."isArchived" = false
           ${siblingVisibility}
+          AND (
+            (thread."starCount" = 0 AND sibling."starCount" > 0)
+            OR ((thread."starCount" > 0) = (sibling."starCount" > 0)${siblingFilters})
+          )
           AND (${newestEmailAtSql("sibling")}, sibling.id) > (${newestEmailAtSql("thread")}, thread.id)
       ))`;
 }
@@ -83,26 +102,41 @@ export function inboxRowLimit(mode: string): number {
     : QUERY_LIMITS.INBOX_TOTAL;
 }
 
+/** The SQL aliases a scope condition is written against. */
+interface InboxScopeAliases {
+  thread: string;
+  /** The thread's representative (latest) email. */
+  email: string;
+}
+
+type InboxScopeCondition = (aliases: InboxScopeAliases) => string;
+
 /**
  * Appends the account / priority / assignee WHERE fragments and binds their
  * params, starting at `paramIndex`. `latestEmailAlias` names the lateral that
  * holds the thread's representative (latest) email in the calling query, so the
  * account filter always tests the same row in both queries.
+ *
+ * `siblingFilters` is the same filters, bound to the same params, for the other
+ * threads of a work item (see inboxWorkItemNewestThreadSql).
  */
 export function appendInboxScopeFilters(
   filters: InboxScopeFilters | undefined,
   paramIndex: number,
   queryParams: (string | number)[],
   latestEmailAlias: string,
-): { additionalFilters: string; paramIndex: number } {
-  let additionalFilters = "";
+): { additionalFilters: string; siblingFilters: string; paramIndex: number } {
+  const conditions: InboxScopeCondition[] = [];
   let idx = paramIndex;
 
   if (filters?.accountIds && filters.accountIds.length > 0) {
     const phGoogle = filters.accountIds.map(() => `$${idx++}`).join(", ");
     const phOffice = filters.accountIds.map(() => `$${idx++}`).join(", ");
     const phZoho = filters.accountIds.map(() => `$${idx++}`).join(", ");
-    additionalFilters += ` AND (${latestEmailAlias}."googleAccountId" IN (${phGoogle}) OR ${latestEmailAlias}."office365AccountId" IN (${phOffice}) OR ${latestEmailAlias}."zohoAccountId" IN (${phZoho}))`;
+    conditions.push(
+      ({ email }) =>
+        `(${email}."googleAccountId" IN (${phGoogle}) OR ${email}."office365AccountId" IN (${phOffice}) OR ${email}."zohoAccountId" IN (${phZoho}))`,
+    );
     queryParams.push(
       ...filters.accountIds,
       ...filters.accountIds,
@@ -110,21 +144,34 @@ export function appendInboxScopeFilters(
     );
   }
   if (filters?.minPriority !== undefined) {
-    additionalFilters += ` AND COALESCE(thread."priorityScore", 0) >= $${idx++}`;
+    const param = `$${idx++}`;
+    conditions.push(
+      ({ thread }) => `COALESCE(${thread}."priorityScore", 0) >= ${param}`,
+    );
     queryParams.push(filters.minPriority);
   }
   if (filters?.maxPriority !== undefined) {
-    additionalFilters += ` AND COALESCE(thread."priorityScore", 0) < $${idx++}`;
+    const param = `$${idx++}`;
+    conditions.push(
+      ({ thread }) => `COALESCE(${thread}."priorityScore", 0) < ${param}`,
+    );
     queryParams.push(filters.maxPriority);
   }
   if (filters?.assigneeId === INBOX_FILTER_VALUES.UNASSIGNED) {
-    additionalFilters += ` AND thread."assigneeId" IS NULL`;
+    conditions.push(({ thread }) => `${thread}."assigneeId" IS NULL`);
   } else if (filters?.assigneeId) {
-    additionalFilters += ` AND thread."assigneeId" = $${idx++}`;
+    const param = `$${idx++}`;
+    conditions.push(({ thread }) => `${thread}."assigneeId" = ${param}`);
     queryParams.push(filters.assigneeId);
   }
 
-  return { additionalFilters, paramIndex: idx };
+  const toSql = (aliases: InboxScopeAliases) =>
+    conditions.map((condition) => ` AND ${condition(aliases)}`).join("");
+  return {
+    additionalFilters: toSql({ thread: "thread", email: latestEmailAlias }),
+    siblingFilters: toSql({ thread: "sibling", email: SIBLING_EMAIL_ALIAS }),
+    paramIndex: idx,
+  };
 }
 
 /** The fields the action-mode rule needs, available on both summary rows and list emails. */

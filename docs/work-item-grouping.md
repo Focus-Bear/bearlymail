@@ -53,13 +53,20 @@ Only an HMAC of the key is stored (`computeFingerprintHmac`): repo and project n
 
 ### One row per item, in its newest category
 
-The inbox lists each work item **once**. `inboxWorkItemNewestThreadSql` (in the shared inbox scope, so the list and the category counts agree) hides a work-item thread while another open, visible thread of the same item has a newer email. The item therefore shows as its newest thread, in that thread's category, whichever category or accordion is loaded. A newer sibling that is still batched or snoozed does not hide the item. Keyboard navigation, selection and paging need no changes: the list is still flat, it just holds items.
+The inbox lists each work item **once**. `inboxWorkItemNewestThreadSql` (in the shared inbox scope, so the list and the category counts agree) hides a work-item thread while another open, visible thread of the same item has a newer email. The item therefore shows as its newest thread, in that thread's category, whichever category or accordion is loaded. A newer sibling that is still batched or snoozed does not hide the item.
+
+Two more kinds of newer thread leave an older one listed, so an item never goes missing from the list being looked at:
+
+- **An unstarred thread never hides a starred one.** An item in Action stays there when a newer notification arrives, and that notification gets its own Triage row. The other way round, starring a row keeps the item's older unstarred threads out of Triage.
+- **A thread the current filters leave out hides nothing in its own tab.** With Triage filtered to High and above, the item shows as its newest High thread even if a low-priority update came later.
+
+Keyboard navigation, selection and paging need no changes: the list is still flat, it just holds items.
 
 The row stands for the whole item:
 
 - **Open** (`GET /emails/:id/thread`) returns every email of every thread of the item, newest first, and `GET /emails/:id` returns `workItemSummary` for the header line.
 - **Mark read** (`PUT /emails/:id/read`, bulk read) also marks the unread emails in the item's other open threads read and syncs them to the provider.
-- **Archive** (single and bulk) archives every open thread of the item.
+- **Archive** (single and bulk) archives the threads the row stands for. When an item has a row in both tabs, archiving one leaves the other: a Triage row never takes starred threads with it, and an Action row leaves newer unstarred ones.
 - The row is unread while any open thread of the item has an unread email.
 
 **Category: the item follows its newest email.** Rules, the local model and the LLM still decide each email's category. `chooseWorkItemAnchor` picks the thread with the newest email, and alignment files the other open threads under its category (through the precedence guard, so a rule-placed sibling keeps its own until its next email; the list never shows it anyway). A category the user picks by hand wins until the item's next notification arrives: tagging that notification demotes `user` to `work_item` on the item's threads, so the new email's decision applies. An item is never dragged into "Other" or into a still-pending decision.

@@ -121,7 +121,7 @@ function appendInboxAdditionalFilters(
   filters: InboxQueryFilters | undefined,
   paramIndex: number,
   queryParams: (string | number)[],
-): { additionalFilters: string; paramIndex: number } {
+): { additionalFilters: string; siblingFilters: string; paramIndex: number } {
   // Shared scope first (same order as the summary) so bound params line up.
   const scoped = appendInboxScopeFilters(filters, paramIndex, queryParams, "e");
   let { additionalFilters } = scoped;
@@ -136,7 +136,13 @@ function appendInboxAdditionalFilters(
     additionalFilters += ` AND thread."isProcessingPriority" = true`;
   }
 
-  return { additionalFilters, paramIndex: idx };
+  // The category narrowing is left out of siblingFilters on purpose: an item is
+  // listed only in its newest thread's category, whichever one is being loaded.
+  return {
+    additionalFilters,
+    siblingFilters: scoped.siblingFilters,
+    paramIndex: idx,
+  };
 }
 
 /**
@@ -154,8 +160,11 @@ export async function runInboxQuery(
 ): Promise<RawEmailRow[]> {
   const threadFilter = buildThreadFilter(mode);
   const queryParams: (string | number)[] = [userId];
-  const { additionalFilters, paramIndex: nextIdx } =
-    appendInboxAdditionalFilters(filters, 2, queryParams);
+  const {
+    additionalFilters,
+    siblingFilters,
+    paramIndex: nextIdx,
+  } = appendInboxAdditionalFilters(filters, 2, queryParams);
   let paramIndex = nextIdx;
 
   let correspondentFilter: string;
@@ -230,7 +239,7 @@ export async function runInboxQuery(
     ${buildUserCategoryJoinSql("$1")}
     WHERE thread."userId" = $1 ${threadFilter} ${additionalFilters}
       ${INBOX_SCOPE_VISIBILITY_SQL}
-      ${inboxWorkItemNewestThreadSql()}
+      ${inboxWorkItemNewestThreadSql(siblingFilters)}
     ${INBOX_SCOPE_ORDER_BY_SQL}
     LIMIT ${inboxRowLimit(mode)}`,
     queryParams,

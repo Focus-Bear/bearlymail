@@ -171,19 +171,20 @@ describe("EmailArchiveService", () => {
   });
 
   describe("work items", () => {
-    it("archives every open thread of the item when its inbox row is archived", async () => {
+    it("archives the item's other threads when its inbox row is archived", async () => {
       mockEmailRepository.query.mockResolvedValueOnce([{ id: "email-2" }]);
-      const bulkArchive = jest
-        .spyOn(service, "bulkArchiveEmails")
-        .mockResolvedValue(undefined);
+      mockEmailRepository.find.mockResolvedValueOnce([]);
 
       await service.archiveEmail("user-1", "email-1");
 
-      expect(bulkArchive).toHaveBeenCalledWith("user-1", [
-        "email-1",
-        "email-2",
-      ]);
-      bulkArchive.mockRestore();
+      expect(mockEmailRepository.find).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { userId: "user-1", id: In(["email-1", "email-2"]) },
+        }),
+      );
+      // Widened once, from the row alone: widening again from the other threads
+      // could reach ones the row does not stand for (Action's starred threads).
+      expect(mockEmailRepository.query).toHaveBeenCalledTimes(1);
     });
 
     it("widens a bulk archive to the selected items' other threads", async () => {

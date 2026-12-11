@@ -47,6 +47,20 @@ describe("runInboxQuery — SQL category narrowing", () => {
     expect(params).toEqual([USER, UUID_A]);
   });
 
+  it("applies the priority filter, but not the category, to a work item's other threads", async () => {
+    const { repo, query } = makeRepo();
+
+    await runInboxQuery(repo, USER, "triage", {
+      minPriority: 30,
+      categoryIds: [UUID_A],
+    });
+
+    const [sql, params] = query.mock.calls[0];
+    expect(sql).toContain('COALESCE(sibling."priorityScore", 0) >= $2');
+    expect(sql).not.toContain('sibling."categoryId"');
+    expect(params).toEqual([USER, 30, UUID_A]);
+  });
+
   it("binds multiple UUIDs with one placeholder each", async () => {
     const { repo, query } = makeRepo();
 

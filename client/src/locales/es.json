@@ -3611,6 +3611,8 @@
     "autoResponseBadge_other": "{{count}} respuestas automáticas · Último envío {{sentAt}}",
     "autoResponseDraftBadge": "Borrador de respuesta listo",
     "autoResponseDraftBadgeTitle": "La respuesta automática redactó una respuesta. Abre el correo para revisarla y enviarla.",
+    "faqDraftBadge": "Borrador desde tus preguntas frecuentes",
+    "faqDraftBadgeTitle": "Coincide con tu pregunta frecuente \"{{question}}\" ({{confidence}} % de seguridad). Abre el correo para revisar el borrador y enviarlo.",
     "workItemUpdates": "{{count}} actualización de este elemento",
     "workItemUpdates_other": "{{count}} actualizaciones de este elemento",
     "workItemUpdatesTitle": "Todas estas notificaciones tratan del mismo PR, incidencia o tarea.",

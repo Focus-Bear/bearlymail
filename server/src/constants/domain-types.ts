@@ -66,10 +66,25 @@ export const REPLY_DRAFT_SOURCES = {
   AUTO_RESPONDER: "auto_responder",
   /** Prepared by an AI assistant through the MCP draft tools. */
   ASSISTANT: "assistant",
+  /** Prepared from one of the user's approved Q&A answers (FaqDraftService). */
+  FAQ: "faq",
 } as const;
 
 export type ReplyDraftSource =
   (typeof REPLY_DRAFT_SOURCES)[keyof typeof REPLY_DRAFT_SOURCES];
+
+/**
+ * Why BearlyMail prepared a reply draft, stored with it and shown with the
+ * "Reply draft ready" badge. Structured, so the client words it in the user's
+ * language.
+ */
+export interface ReplyDraftReason {
+  kind: typeof REPLY_DRAFT_SOURCES.FAQ;
+  /** The approved Q&A question the email was matched to. */
+  question: string;
+  /** How sure the match was, 0–1. */
+  confidence: number;
+}
 
 export const DATA_IMPORT_MERGE_MODES = {
   REPLACE: "replace",

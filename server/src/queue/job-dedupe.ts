@@ -24,6 +24,8 @@ export const JOB_DEDUPE_WINDOW_SECONDS = {
   WORKFLOW_EVALUATION: SECONDS.MINUTE,
   /** One auto-response per thread anyway; collapse a burst's enqueues. */
   AUTO_RESPONDER: SECONDS.HOUR,
+  /** One draft per thread anyway; collapse a burst's enqueues. */
+  FAQ_DRAFT: SECONDS.HOUR,
 } as const;
 
 export function workflowEvaluationJobKey(emailThreadId: string): string {
@@ -32,6 +34,10 @@ export function workflowEvaluationJobKey(emailThreadId: string): string {
 
 export function autoResponderJobKey(emailThreadId: string): string {
   return `auto-responder-${emailThreadId}`;
+}
+
+export function faqDraftJobKey(emailThreadId: string): string {
+  return `faq-draft-${emailThreadId}`;
 }
 
 /** One inbox sync per user at a time, whichever path enqueues it. */

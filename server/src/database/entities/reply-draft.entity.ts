@@ -11,6 +11,7 @@ import {
 
 import {
   REPLY_DRAFT_SOURCES,
+  ReplyDraftReason,
   ReplyDraftSource,
 } from "../../constants/domain-types";
 import {
@@ -100,9 +101,20 @@ export class ReplyDraft {
     type: "varchar",
     length: 20,
     default: REPLY_DRAFT_SOURCES.USER,
-    comment: "Who last wrote the draft: user, auto_responder or assistant",
+    comment: "Who last wrote the draft: user, auto_responder, assistant or faq",
   })
   source: ReplyDraftSource;
+
+  /**
+   * Why BearlyMail prepared this draft, for the user to see before sending.
+   * Null for drafts the user or an assistant wrote.
+   */
+  @Column({
+    type: "text",
+    nullable: true,
+    transformer: makeEncryptedJsonTransformer("reply_drafts.reason"),
+  })
+  reason: ReplyDraftReason | null;
 
   @CreateDateColumn()
   createdAt: Date;

@@ -80,16 +80,18 @@ describe("LearnQaProcessor", () => {
     ).not.toHaveBeenCalled();
   });
 
-  it("does not extract when there are no recent sent emails", async () => {
+  it("still learns from stored replies when the provider has no recent sends", async () => {
     usersService.findOne.mockResolvedValue({ email: "me@example.com" });
     emailProviderManager.getPrimaryProvider.mockResolvedValue({});
     contextEmailDataService.fetchSentThreadsFromProvider.mockResolvedValue([]);
 
     await learnForUser("user1");
 
-    expect(
-      qaExtractionService.extractQAndAFromSentEmails,
-    ).not.toHaveBeenCalled();
+    expect(qaExtractionService.extractQAndAFromSentEmails).toHaveBeenCalledWith(
+      "user1",
+      [],
+      "me@example.com",
+    );
   });
 
   it("swallows extraction errors (best-effort learning must not throw)", async () => {

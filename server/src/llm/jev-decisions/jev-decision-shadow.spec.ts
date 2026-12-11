@@ -162,8 +162,8 @@ describe("jev decision shadow logging", () => {
         decision: JEV_DECISION_KINDS.INCREMENTAL_PRIORITY,
         shadow: INCREMENTAL.shadow as JevDecisionShadow,
         outcome: JEV_OUTCOMES.BELOW_THRESHOLD,
-        confidence: 0.6,
-        threshold: JEV_DECISIONS.STANDARD_MIN_CONFIDENCE,
+        confidence: 0.5,
+        threshold: JEV_DECISIONS.INCREMENTAL_PRIORITY_MIN_CONFIDENCE,
         answers: INCREMENTAL_ANSWERS,
         usedKeys: outcome.usedKeys,
         jevOutput: outcome.output,
@@ -174,7 +174,7 @@ describe("jev decision shadow logging", () => {
         "bedrock",
       );
       expect(logger.log).toHaveBeenLastCalledWith(
-        "[JEV-DECISION-SHADOW] decision=incremental-priority-check confidence=0.60 min_key=urgencyChange fallback_provider=bedrock agreed=false recalc_agreed=false jev_recalc=false fallback_recalc=true delta_agreed=true jev_delta=9 fallback_delta=0 needsFullRecalc.conf=0.80 needsFullRecalc.p_yes=0.10 urgencyChange.conf=0.60 urgencyChange.points=9 urgencyChange.sd=7.35 urgencyChange.adj=1.00 outcome=below_threshold",
+        "[JEV-DECISION-SHADOW] decision=incremental-priority-check confidence=0.50 min_key=urgencyChange fallback_provider=bedrock agreed=false recalc_agreed=false jev_recalc=false fallback_recalc=true delta_agreed=true jev_delta=9 fallback_delta=0 needsFullRecalc.conf=0.80 needsFullRecalc.p_yes=0.10 urgencyChange.conf=0.60 urgencyChange.points=9 urgencyChange.sd=7.35 urgencyChange.adj=1.00 outcome=below_threshold",
       );
     });
   });

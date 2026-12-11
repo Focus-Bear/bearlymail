@@ -104,6 +104,11 @@ export const JEV_DECISIONS = {
   // correct Jev decision while 0.9 sent 57% of cases to a slower, less
   // accurate fallback. Calibrate per decision as production data accrues.
   STANDARD_MIN_CONFIDENCE: 0.8,
+  // Production [JEV-DECISION-SHADOW] logs (4-11 Dec 2026): Nova agreed with
+  // 177 of 182 Jev answers at 0.60-0.80, and each of the 5 misses was Jev
+  // asking for a recalculation Nova would have skipped, which costs one model
+  // call rather than a stale score. Below 0.60 agreement falls to 90% and lower.
+  INCREMENTAL_PRIORITY_MIN_CONFIDENCE: 0.6,
   // A wrong clearance hides a phishing warning, so clearing needs more certainty.
   PHISHING_CLEARANCE_MIN_CONFIDENCE: 0.9,
   MAX_QUESTIONS: 100,

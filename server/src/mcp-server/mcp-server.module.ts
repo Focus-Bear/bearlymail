@@ -11,6 +11,7 @@ import { EmailTrackingModule } from "../email-tracking/email-tracking.module";
 import { EmailsModule } from "../emails/emails.module";
 import { FollowUpsModule } from "../follow-ups/follow-ups.module";
 import { PersonalAccessTokensModule } from "../personal-access-tokens/personal-access-tokens.module";
+import { ProtoCategoriesModule } from "../proto-categories/proto-categories.module";
 import { UsersModule } from "../users/users.module";
 import { McpAuthFailureGuard } from "./mcp-auth-failure.guard";
 import { McpCategoryMergeService } from "./mcp-category-merge.service";
@@ -24,6 +25,7 @@ import { McpServerController } from "./mcp-server.controller";
 import { McpServerProtocolService } from "./mcp-server-protocol.service";
 import { McpServerToolsService } from "./mcp-server-tools.service";
 import { McpSettingsWriteLimiter } from "./mcp-settings-write-limiter.service";
+import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools.service";
 
 /**
  * BearlyMail as an MCP server, so Claude can read, draft and send the user's
@@ -42,6 +44,7 @@ import { McpSettingsWriteLimiter } from "./mcp-settings-write-limiter.service";
     AskAiModule,
     CategoryRulesModule,
     ContextModule,
+    ProtoCategoriesModule,
     UsersModule,
   ],
   controllers: [McpServerController],
@@ -56,6 +59,7 @@ import { McpSettingsWriteLimiter } from "./mcp-settings-write-limiter.service";
     McpDraftToolsService,
     McpCategoryToolsService,
     McpCategoryMergeService,
+    McpSuggestedCategoryToolsService,
     McpRuleToolsService,
   ],
 })

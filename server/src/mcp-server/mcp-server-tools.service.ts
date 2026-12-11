@@ -27,6 +27,7 @@ import {
   toolsForScopes,
 } from "./mcp-server-tool-definitions";
 import { McpSettingsWriteLimiter } from "./mcp-settings-write-limiter.service";
+import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools.service";
 import { McpToolInputError, ToolArgs } from "./mcp-tool-args";
 
 type ToolHandler = (
@@ -63,6 +64,7 @@ export class McpServerToolsService {
     ruleTools: McpRuleToolsService,
     draftTools: McpDraftToolsService,
     categoryMerge: McpCategoryMergeService,
+    suggestedCategoryTools: McpSuggestedCategoryToolsService,
     private readonly settingsWriteLimiter: McpSettingsWriteLimiter,
   ) {
     this.handlers = {
@@ -98,6 +100,12 @@ export class McpServerToolsService {
         categoryTools.deleteCategory(context, args),
       [MCP_TOOL_NAMES.MERGE_CATEGORIES]: (context, args) =>
         categoryMerge.mergeCategories(context, args),
+      [MCP_TOOL_NAMES.LIST_SUGGESTED_CATEGORIES]: (context) =>
+        suggestedCategoryTools.listSuggestedCategories(context),
+      [MCP_TOOL_NAMES.PROMOTE_SUGGESTED_CATEGORY]: (context, args) =>
+        suggestedCategoryTools.promoteSuggestedCategory(context, args),
+      [MCP_TOOL_NAMES.DELETE_SUGGESTED_CATEGORY]: (context, args) =>
+        suggestedCategoryTools.deleteSuggestedCategory(context, args),
       [MCP_TOOL_NAMES.LIST_RULES]: (context, args) =>
         ruleTools.listRules(context, args),
       [MCP_TOOL_NAMES.GET_RULE]: (context, args) =>

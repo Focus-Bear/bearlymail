@@ -101,10 +101,13 @@ export const MCP_SETTINGS = {
     RULE_UPDATED: "MCP_RULE_UPDATED",
     RULES_ENABLED_CHANGED: "MCP_RULES_ENABLED_CHANGED",
     RULES_DELETED: "MCP_RULES_DELETED",
+    SUGGESTED_CATEGORY_PROMOTED: "MCP_SUGGESTED_CATEGORY_PROMOTED",
+    SUGGESTED_CATEGORY_DELETED: "MCP_SUGGESTED_CATEGORY_DELETED",
   },
   AUDIT_TARGET_TYPES: {
     CATEGORY: "email_category",
     RULE: "category_rule",
+    SUGGESTED_CATEGORY: "proto_category",
   },
 } as const;
 
@@ -131,6 +134,9 @@ export const MCP_TOOL_NAMES = {
   UPDATE_CATEGORY: "update_category",
   DELETE_CATEGORY: "delete_category",
   MERGE_CATEGORIES: "merge_categories",
+  LIST_SUGGESTED_CATEGORIES: "list_suggested_categories",
+  PROMOTE_SUGGESTED_CATEGORY: "promote_suggested_category",
+  DELETE_SUGGESTED_CATEGORY: "delete_suggested_category",
   LIST_RULES: "list_rules",
   GET_RULE: "get_rule",
   CREATE_RULE: "create_rule",

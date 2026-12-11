@@ -1,4 +1,7 @@
-import { JEV_DECISION_KINDS, JEV_ROLLOUT } from "../../constants/jev.constants";
+import {
+  JEV_DECISION_KINDS,
+  JEV_DISABLED_DECISION_KINDS,
+} from "../../constants/jev.constants";
 import type { JevAnswer } from "../jev-system-one";
 import {
   parseRuleSanityResponse,
@@ -19,8 +22,12 @@ describe("extraction gates", () => {
     const definition =
       JEV_DECISION_REGISTRY[JEV_DECISION_KINDS.MEETING_PROPOSAL_GATE];
 
-    it("is opt-in, so the extraction prompt keeps answering until it is switched on", () => {
-      expect(definition.rollout).toBe(JEV_ROLLOUT.OPT_IN);
+    it("asks Jev first, like every decision", () => {
+      expect(
+        JEV_DISABLED_DECISION_KINDS.has(
+          JEV_DECISION_KINDS.MEETING_PROPOSAL_GATE,
+        ),
+      ).toBe(false);
     });
 
     it("answers 'no proposal' in the prompt's full JSON contract", () => {
@@ -53,8 +60,10 @@ describe("extraction gates", () => {
     const definition =
       JEV_DECISION_REGISTRY[JEV_DECISION_KINDS.RULE_SANITY_ACCEPT];
 
-    it("is opt-in", () => {
-      expect(definition.rollout).toBe(JEV_ROLLOUT.OPT_IN);
+    it("asks Jev first, like every decision", () => {
+      expect(
+        JEV_DISABLED_DECISION_KINDS.has(JEV_DECISION_KINDS.RULE_SANITY_ACCEPT),
+      ).toBe(false);
     });
 
     it("signs off a sound rule in a shape the existing parser accepts", () => {

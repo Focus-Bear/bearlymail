@@ -20,7 +20,7 @@ export const JEV_ROUTE_OUTCOMES = {
   ...JEV_OUTCOMES,
   /** Jev errored or timed out; the current model answered. */
   ERROR: "error",
-  /** Jev was not asked: not configured, switched off, or an opt-in decision not opted in. */
+  /** Jev was not asked: not configured, or switched off globally or for this kind. */
   SKIPPED: "skipped",
 } as const;
 

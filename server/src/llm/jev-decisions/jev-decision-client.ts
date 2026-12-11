@@ -2,8 +2,7 @@ import { JEV_DECISION_PROVIDER } from "../../constants/ai-decision-provider.cons
 import {
   JEV,
   JEV_DECISIONS,
-  JEV_ROLLOUT,
-  type JevRollout,
+  JEV_DISABLED_DECISION_KINDS,
 } from "../../constants/jev.constants";
 import { estimateCostUsd } from "../../constants/llm-pricing.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
@@ -117,32 +116,18 @@ export function isJevDecisionsAvailable(getConfig: ConfigReader): boolean {
   );
 }
 
-function decisionKindsIn(rawList: string | undefined): Set<string> {
-  return new Set(
-    (rawList ?? "")
-      .split(JEV_DECISIONS.KIND_LIST_SEPARATOR)
-      .map((kind) => kind.trim())
-      .filter(Boolean),
-  );
-}
-
 /**
- * Per-task switch on top of the global kill switch: a kind listed in
- * `JEV_DECISIONS_DISABLED` never asks Jev, and an opt-in kind asks Jev only
- * when listed in `JEV_DECISIONS_OPT_IN`. Unset, every task keeps the routing
- * it shipped with.
+ * Every decision asks Jev unless the global `JEV_DECISIONS_ENABLED` kill
+ * switch is off or its kind is in `JEV_DISABLED_DECISION_KINDS`.
  */
 export function isJevDecisionEnabled(
   getConfig: ConfigReader,
   kind: JevDecisionRequest["kind"],
-  rollout: JevRollout = JEV_ROLLOUT.DEFAULT_ON,
+  disabledKinds: ReadonlySet<string> = JEV_DISABLED_DECISION_KINDS,
 ): boolean {
   if (getConfig(JEV_DECISIONS.ENABLED_ENV) === ENV_BOOLEAN_STRING.FALSE)
     return false;
-  if (decisionKindsIn(getConfig(JEV_DECISIONS.DISABLED_ENV)).has(kind))
-    return false;
-  if (rollout === JEV_ROLLOUT.DEFAULT_ON) return true;
-  return decisionKindsIn(getConfig(JEV_DECISIONS.OPT_IN_ENV)).has(kind);
+  return !disabledKinds.has(kind);
 }
 
 function jevCostUsd(response: JevResponse): number | null {
@@ -216,11 +201,7 @@ export class JevDecisionClient {
     credentials: JevCredentials | null,
   ): Promise<JevAttemptResult> {
     const definition = this.definitionFor(decision);
-    const isEnabled = isJevDecisionEnabled(
-      this.getConfig,
-      decision.kind,
-      definition.rollout,
-    );
+    const isEnabled = isJevDecisionEnabled(this.getConfig, decision.kind);
     if (!credentials || !isEnabled) return NO_JEV_ANSWER;
     const startedAt = Date.now();
     try {

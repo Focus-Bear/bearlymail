@@ -2,7 +2,7 @@ import {
   JEV,
   JEV_DECISION_KINDS,
   JEV_DECISIONS,
-  JEV_ROLLOUT,
+  JEV_DISABLED_DECISION_KINDS,
 } from "../../constants/jev.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
 import type { LLMRequest } from "../llm.types";
@@ -274,49 +274,33 @@ describe("JevDecisionClient", () => {
   describe("per-task switches", () => {
     const enabled = (
       env: Record<string, string>,
-      rollout?: (typeof JEV_ROLLOUT)[keyof typeof JEV_ROLLOUT],
+      disabledKinds?: ReadonlySet<string>,
     ) =>
       isJevDecisionEnabled(
         (key) => env[key],
         JEV_DECISION_KINDS.WORKFLOW_CONDITION,
-        rollout,
+        disabledKinds,
       );
 
-    it("runs a default-on task unless the global or per-task switch is off", () => {
+    it("runs every task unless the global kill switch is off", () => {
       expect(enabled({})).toBe(true);
       expect(
         enabled({ [JEV_DECISIONS.ENABLED_ENV]: ENV_BOOLEAN_STRING.FALSE }),
       ).toBe(false);
+    });
+
+    it("skips a task listed in the disabled kinds", () => {
       expect(
-        enabled({
-          [JEV_DECISIONS.DISABLED_ENV]: `other, ${JEV_DECISION_KINDS.WORKFLOW_CONDITION}`,
-        }),
+        enabled({}, new Set(["other", JEV_DECISION_KINDS.WORKFLOW_CONDITION])),
       ).toBe(false);
     });
 
-    it("keeps an opt-in task on its current model until it is opted in", () => {
-      expect(enabled({}, JEV_ROLLOUT.OPT_IN)).toBe(false);
-      expect(
-        enabled(
-          { [JEV_DECISIONS.OPT_IN_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION },
-          JEV_ROLLOUT.OPT_IN,
-        ),
-      ).toBe(true);
-      expect(
-        enabled(
-          {
-            [JEV_DECISIONS.OPT_IN_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
-            [JEV_DECISIONS.DISABLED_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
-          },
-          JEV_ROLLOUT.OPT_IN,
-        ),
-      ).toBe(false);
+    it("ships with every decision kind on", () => {
+      expect(JEV_DISABLED_DECISION_KINDS.size).toBe(0);
     });
 
-    it("never asks Jev for a disabled task", async () => {
-      config = {
-        [JEV_DECISIONS.DISABLED_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
-      };
+    it("never asks Jev when the kill switch is off", async () => {
+      config = { [JEV_DECISIONS.ENABLED_ENV]: ENV_BOOLEAN_STRING.FALSE };
       expect(await decideOutput(REQUEST, undefined, CREDENTIALS)).toBeNull();
       expect(fetchMock).not.toHaveBeenCalled();
     });

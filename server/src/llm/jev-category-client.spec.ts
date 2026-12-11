@@ -193,7 +193,7 @@ describe("JevCategoryClient", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  describe("two-stage (JEV_TWO_STAGE_CATEGORISATION=true)", () => {
+  describe("two-stage (enabled)", () => {
     const FAMILY_PARAMS = {
       ...PARAMS,
       categories: [
@@ -215,10 +215,12 @@ describe("JevCategoryClient", () => {
       },
       usage: { input_tokens: 50, output_tokens: 5 },
     });
+    const isTwoStageEnabled = true;
     const twoStage = new JevCategoryClient(
-      (key) => (key === JEV_TWO_STAGE.ENABLED_ENV ? "true" : undefined),
+      () => undefined,
       logger,
       usage,
+      isTwoStageEnabled,
     );
 
     it("asks for the family, then the category, logging usage for both calls", async () => {

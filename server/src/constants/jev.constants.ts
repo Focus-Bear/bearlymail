@@ -24,10 +24,6 @@ export const JEV = {
   MIN_ACCEPTED_CONFIDENCE: 0.85,
 } as const;
 
-/** Default fraction of accepted Jev categorisations re-checked by the LLM fallback. */
-const DEFAULT_ACCEPTED_AUDIT_SAMPLE_RATE = 0.1;
-const ACCEPTED_AUDIT_SAMPLE_RATE_ENV = "JEV_ACCEPTED_AUDIT_SAMPLE_RATE";
-
 /**
  * Accepted Jev categorisations never reach the LLM, so nothing measures how
  * often they are wrong, and users correct too few categories to stand in. A
@@ -35,23 +31,20 @@ const ACCEPTED_AUDIT_SAMPLE_RATE_ENV = "JEV_ACCEPTED_AUDIT_SAMPLE_RATE";
  * `[JEV-SHADOW]` record; Jev's answer is used either way.
  */
 export const JEV_ACCEPTED_AUDIT = {
-  SAMPLE_RATE_ENV: ACCEPTED_AUDIT_SAMPLE_RATE_ENV,
-  /** Reads the env override fresh each call (0 turns the audit off); unset or invalid values use the default. */
+  /** Fraction of accepted answers re-checked; 0 turns the audit off. */
+  SAMPLE_RATE: 0.1,
   sampleRate(): number {
-    const raw = process.env[ACCEPTED_AUDIT_SAMPLE_RATE_ENV]?.trim();
-    const parsed = raw ? Number(raw) : Number.NaN;
-    return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1
-      ? parsed
-      : DEFAULT_ACCEPTED_AUDIT_SAMPLE_RATE;
+    return JEV_ACCEPTED_AUDIT.SAMPLE_RATE;
   },
 } as const;
 
 /**
  * Two-stage categorisation: Jev picks the category family first (a few options),
- * then the category within that family. Off unless the env var is "true".
+ * then the category within that family. Off: the 2026-11-30 production replay
+ * accepted fewer cases at the same agreement (docs/experiments/jev-prompt-candidates.md).
  */
 export const JEV_TWO_STAGE = {
-  ENABLED_ENV: "JEV_TWO_STAGE_CATEGORISATION",
+  IS_ENABLED: false,
   FAMILY_QUESTION_ID: "family",
   // Same bar as single-stage until production logs calibrate each stage.
   FAMILY_MIN_ACCEPTED_CONFIDENCE: 0.85,
@@ -81,24 +74,15 @@ export const JEV_DECISION_KINDS = {
 } as const;
 
 /**
- * How a decision is switched on. Default-on decisions run whenever Jev is
- * configured; opt-in ones keep the current model until named in
- * `JEV_DECISIONS.OPT_IN_ENV`, so each can be rolled out on its own.
+ * Decision kinds sent straight to their LLM, skipping Jev. Every other kind
+ * asks Jev first whenever it is configured. A code change rather than an env
+ * var: a ~30 minute deploy is fast enough to switch one task off; the
+ * `JEV_DECISIONS_ENABLED=false` env kill switch stays for emergencies.
  */
-export const JEV_ROLLOUT = {
-  DEFAULT_ON: "default_on",
-  OPT_IN: "opt_in",
-} as const;
-
-export type JevRollout = (typeof JEV_ROLLOUT)[keyof typeof JEV_ROLLOUT];
+export const JEV_DISABLED_DECISION_KINDS: ReadonlySet<string> = new Set([]);
 
 export const JEV_DECISIONS = {
   ENABLED_ENV: "JEV_DECISIONS_ENABLED",
-  /** Comma-separated decision kinds whose opt-in Jev routing is switched on. */
-  OPT_IN_ENV: "JEV_DECISIONS_OPT_IN",
-  /** Comma-separated decision kinds sent straight to their LLM, skipping Jev. */
-  DISABLED_ENV: "JEV_DECISIONS_DISABLED",
-  KIND_LIST_SEPARATOR: ",",
   // Fixture replay (docs/experiments/jev-prompt-candidates.md): 0.8 kept every
   // correct Jev decision while 0.9 sent 57% of cases to a slower, less
   // accurate fallback. Calibrate per decision as production data accrues.

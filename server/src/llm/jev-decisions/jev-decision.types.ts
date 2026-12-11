@@ -1,7 +1,4 @@
-import type {
-  JEV_DECISION_KINDS,
-  JevRollout,
-} from "../../constants/jev.constants";
+import type { JEV_DECISION_KINDS } from "../../constants/jev.constants";
 import type { JevAnswer, JevQuestion } from "../jev-system-one";
 
 export interface JevDecisionOutcome {
@@ -20,8 +17,6 @@ export interface JevDecisionDefinition<Input> {
   compose(input: Input, answers: Record<string, JevAnswer>): JevDecisionOutcome;
   /** Opt-in calibration logging; never changes what is accepted. */
   shadow?: JevDecisionShadow;
-  /** Unset means default-on; opt-in decisions wait for `JEV_DECISIONS_OPT_IN`. */
-  rollout?: JevRollout;
 }
 
 /** Content-free comparison values (numbers and flags only), in log order. */

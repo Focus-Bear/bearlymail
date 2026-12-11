@@ -24,6 +24,7 @@ import {
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
 import { detectExplicitUrgency } from "./explicit-urgency.helper";
+import { hasGithubMentionSignal } from "./github-mention-priority.helper";
 import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
@@ -106,8 +107,9 @@ export class LLMDeterministicPriorityService {
       return false;
     }
     // A learned rule keys on sender/subject shape, not on what this message
-    // says, so an explicitly urgent email always goes to the LLM (#560).
-    if (detectExplicitUrgency(email)) {
+    // says, so an explicitly urgent email — or a GitHub mention of the user,
+    // which the LLM path holds at Urgent — always goes to the LLM (#560).
+    if (detectExplicitUrgency(email) || hasGithubMentionSignal(email, thread)) {
       return false;
     }
     try {

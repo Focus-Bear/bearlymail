@@ -121,7 +121,10 @@ const EVENT_OPENERS: ReadonlyArray<{
   },
 ];
 
-/** Footer phrases (after "You are receiving this because") → reason. */
+/**
+ * Footer phrases → reason. The plain-text part says "You are receiving this
+ * because …"; the HTML part says "You are receiving this email because …".
+ */
 const REASON_FOOTERS: ReadonlyArray<{
   reason: GithubNotificationReason;
   pattern: RegExp;
@@ -129,35 +132,37 @@ const REASON_FOOTERS: ReadonlyArray<{
   {
     reason: GITHUB_NOTIFICATION_REASONS.TEAM_MENTION,
     pattern:
-      /receiving this because you (?:are|were) on a team that was mentioned/i,
+      /receiving this (?:email )?because you (?:are|were) on a team that was mentioned/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.MENTION,
-    pattern: /receiving this because you were mentioned/i,
+    pattern: /receiving this (?:email )?because you were mentioned/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.REVIEW_REQUESTED,
-    pattern: /receiving this because your review was requested/i,
+    pattern: /receiving this (?:email )?because your review was requested/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.AUTHOR,
-    pattern: /receiving this because you authored the thread/i,
+    pattern: /receiving this (?:email )?because you authored the thread/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.SUBSCRIBED,
-    pattern: /receiving this because you are subscribed to this thread/i,
+    pattern:
+      /receiving this (?:email )?because you are subscribed to this thread/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.ASSIGN,
-    pattern: /receiving this because you were assigned/i,
+    pattern: /receiving this (?:email )?because you were assigned/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.COMMENT,
-    pattern: /receiving this because you commented/i,
+    pattern: /receiving this (?:email )?because you commented/i,
   },
   {
     reason: GITHUB_NOTIFICATION_REASONS.STATE_CHANGE,
-    pattern: /receiving this because you modified the open\/close state/i,
+    pattern:
+      /receiving this (?:email )?because you modified the open\/close state/i,
   },
 ];
 
@@ -166,11 +171,15 @@ const REASON_FOOTERS: ReadonlyArray<{
  * part with tags stripped, whitespace-collapsed. The HTML part matters because
  * the issue-comment template only says "left a comment" in its HTML.
  */
-function scanText(body?: string | null, htmlBody?: string | null): string {
+export function buildGithubNotificationScanText(
+  body?: string | null,
+  htmlBody?: string | null,
+  maxChars: number = MAX_SCAN_CHARS,
+): string {
   const html = (htmlBody ?? "")
-    .slice(0, MAX_SCAN_CHARS)
+    .slice(0, maxChars)
     .replace(HTML_TAG_PATTERN, " ");
-  return `${(body ?? "").slice(0, MAX_SCAN_CHARS)} ${html}`
+  return `${(body ?? "").slice(0, maxChars)} ${html}`
     .replace(WHITESPACE_PATTERN, " ")
     .trim();
 }
@@ -265,7 +274,7 @@ export function detectGithubNotificationFacts(
   if (!item) {
     return null;
   }
-  const text = scanText(body, htmlBody);
+  const text = buildGithubNotificationScanText(body, htmlBody);
   const actorLogin = detectActorLogin(from, text);
   return {
     item,

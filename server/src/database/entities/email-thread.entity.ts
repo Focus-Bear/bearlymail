@@ -410,6 +410,17 @@ export class EmailThread {
   })
   lastRecategorisedAt: Date | null;
 
+  @Column({
+    type: "timestamp",
+    nullable: true,
+    comment:
+      "When a GitHub notification in this thread last mentioned the user's own GitHub " +
+      "account (not their own or an AI agent's comment). While set, priority is held in " +
+      "the urgent band and the inbox row shows a GitHub-mention badge; cleared when the " +
+      "user archives the thread.",
+  })
+  githubMentionedAt: Date | null;
+
   @ManyToOne(() => User, { onDelete: "CASCADE" })
   @JoinColumn({ name: "userId" })
   user: User;

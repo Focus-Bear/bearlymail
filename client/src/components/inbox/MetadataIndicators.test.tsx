@@ -19,12 +19,13 @@ vi.mock('theme/theme', () => ({
     colors: {
       accent: { info: '#E9902C' },
       primary: { main: '#E9902C', subtle: '#FCF8F0' },
-      text: { secondary: '#888' },
+      text: { secondary: '#888', inverse: '#FFFFFF' },
+      brand: { richBlack: '#0B0B0B' },
       background: { subtle: '#f5f5f5' },
       error: { main: '#EF4444', light: '#FEE2E2' },
     },
     spacing: { xs: '4px', sm: '8px' },
-    typography: { fontSize: { xs: '12px' } },
+    typography: { fontSize: { xs: '12px' }, fontWeight: { semibold: 600 } },
     borderRadius: { sm: '4px' },
   },
 }));
@@ -132,5 +133,22 @@ describe('MetadataIndicators – shows other indicators alongside phishing badge
     );
     expect(screen.getByTestId('phishing-badge')).toBeInTheDocument();
     expect(screen.getByText(/inbox\.note/)).toBeInTheDocument();
+  });
+});
+
+describe('MetadataIndicators – GitHub mention badge', () => {
+  it('flags a thread where a GitHub comment mentioned the user, with a tooltip', () => {
+    render(<MetadataIndicators email={makeEmail({ githubMentionedAt: '2026-12-11T08:24:07.000Z' })} />);
+
+    const badge = screen.getByTestId('github-mention-badge');
+    expect(badge).toHaveTextContent('inbox.githubMentionBadge');
+    expect(badge).toHaveAttribute('title', 'inbox.githubMentionBadgeTitle');
+  });
+
+  it('shows nothing for a thread without a mention', () => {
+    const { container } = render(<MetadataIndicators email={makeEmail({ githubMentionedAt: null })} />);
+
+    expect(screen.queryByTestId('github-mention-badge')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 });

@@ -329,6 +329,20 @@ export class EmailThread {
   })
   workItemKey: string | null;
 
+  /**
+   * No longer used; kept only so the database and this entity match until a
+   * later release drops the column. Left out of every query, so dropping it
+   * cannot break the servers still running when that migration runs.
+   */
+  @Column({
+    type: "timestamptz",
+    nullable: true,
+    select: false,
+    insert: false,
+    update: false,
+  })
+  workItemNeedsYouAt?: Date | null;
+
   @Column({
     type: "varchar",
     length: 64,

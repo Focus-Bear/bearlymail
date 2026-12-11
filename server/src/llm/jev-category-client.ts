@@ -62,6 +62,8 @@ export class JevCategoryClient {
     private readonly getConfig: (key: string) => string | undefined,
     private readonly logger: Pick<LoggerPort, "warn" | "log">,
     private readonly tokenUsage: TokenUsageSink,
+    /** Overridden only by the two-stage replay harness and its tests. */
+    private readonly isTwoStageEnabled: boolean = JEV_TWO_STAGE.IS_ENABLED,
   ) {}
 
   /**
@@ -85,7 +87,7 @@ export class JevCategoryClient {
       const model = this.getConfig(JEV.MODEL_ENV) || JEV.DEFAULT_MODEL;
       const askJev: AskJev = (request, questionId) =>
         this.askJev(request, questionId, credentials.apiKey, params.userId);
-      if (this.isTwoStageEnabled() && isTwoStageWorthwhile(params.categories)) {
+      if (this.isTwoStageEnabled && isTwoStageWorthwhile(params.categories)) {
         const outcome = await categoriseInTwoStages({
           params,
           model,
@@ -145,12 +147,6 @@ export class JevCategoryClient {
       categoryConfidence: "HIGH",
       reasoning: `Jev selected "${categoryName}" (choice confidence ${Math.round(answer.confidence * PERCENTAGES.ONE_HUNDRED)}%).`,
     };
-  }
-
-  private isTwoStageEnabled(): boolean {
-    return (
-      this.getConfig(JEV_TWO_STAGE.ENABLED_ENV) === ENV_BOOLEAN_STRING.TRUE
-    );
   }
 
   /** One Jev Choice call, with its token usage logged under categorisation. */

@@ -104,7 +104,7 @@ Name matching is a *fallback*. Anything that can carry the UUID should carry the
 `categorise_summary` asks Jev first and uses its answer when confidence is at least `JEV.MIN_ACCEPTED_CONFIDENCE` (0.85). Each comparison with the Gemini fallback writes one content-free `[JEV-SHADOW]` line (`server/src/llm/jev-confidence-log.ts`), ending in `outcome=`:
 
 - `outcome=below_threshold`: Jev was not trusted and Gemini decided. Agreement per confidence band tells you whether the threshold can be lowered. Lines written before the `outcome` field existed are all of this kind.
-- `outcome=accepted`: Jev's answer was used, and a sample of those answers (`JEV_ACCEPTED_AUDIT_SAMPLE_RATE`, default 10%) re-ran the same fallback in the background. `agreed=true` divided by all accepted lines estimates the accuracy of the categories BearlyMail actually applies; `family_agreed` shows whether misses stay within the right family. Gemini is a second opinion, not ground truth, so read this as an agreement rate. The audit calls are billed under `categorise_summary_jev_audit` on the token-usage dashboard.
+- `outcome=accepted`: Jev's answer was used, and a sample of those answers (`JEV_ACCEPTED_AUDIT.SAMPLE_RATE` in `jev.constants.ts`, 10%) re-ran the same fallback in the background. `agreed=true` divided by all accepted lines estimates the accuracy of the categories BearlyMail actually applies; `family_agreed` shows whether misses stay within the right family. Gemini is a second opinion, not ground truth, so read this as an agreement rate. The audit calls are billed under `categorise_summary_jev_audit` on the token-usage dashboard.
 
 The Logs Insights query is in the `JEV_SHADOW_LOG_TAG` comment. It filters to `outcome = "accepted"`; swap in `below_threshold` (or drop the filter and group by confidence) for threshold calibration.
 
@@ -116,7 +116,6 @@ The Logs Insights query is in the `JEV_SHADOW_LOG_TAG` comment. It filters to `o
 | `PRIORITY_RULE_SHADOW_SAMPLE_RATE` | 0.1 | Fraction of rule-matched emails that still run the LLM for comparison |
 | `LOCAL_MODEL_SHADOW_ENABLED` | off | Log local-vs-LLM agreement without writing categories |
 | `LOCAL_MODEL_LIVE_ENABLED` | off | Stage 2 local-model promotion (a confident priority applies even without a confident category). Ignored while Jev decisions are available |
-| `JEV_ACCEPTED_AUDIT_SAMPLE_RATE` | 0.1 | Fraction of accepted Jev categorisations re-checked by Gemini in the background, logged as `[JEV-SHADOW] ... outcome=accepted`; `0` turns the audit off |
 | `JEV_DECISIONS_ENABLED` | on (needs `TYPESAFE_AI_API_KEY`) | Jev-first priority scores and other typed decisions; `false` hands priority back to the local model / LLM |
 | `WORK_ITEM_GROUPING_ENABLED` | on | Tag tool notifications with their work item and align the item's category; `false` is a kill switch |
 | `LOCAL_MODEL_HOLDOUT_SAMPLE_RATE` | 0 | % of confident local decisions diverted to the LLM for applied-accuracy eval |

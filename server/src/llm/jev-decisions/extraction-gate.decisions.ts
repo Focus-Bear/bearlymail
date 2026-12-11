@@ -2,7 +2,6 @@ import {
   JEV_DECISION_KINDS,
   JEV_DECISIONS,
   JEV_QUESTION_TYPES,
-  JEV_ROLLOUT,
 } from "../../constants/jev.constants";
 import { RULE_SANITY_VERDICTS } from "../../constants/rule-sanity.constants";
 import {
@@ -45,7 +44,6 @@ export const EXTRACTION_GATE_DECISIONS: Pick<
   // still extracts the time, timezone and booking flag; Jev never does.
   [JEV_DECISION_KINDS.MEETING_PROPOSAL_GATE]: {
     minConfidence: JEV_DECISIONS.STANDARD_MIN_CONFIDENCE,
-    rollout: JEV_ROLLOUT.OPT_IN,
     questions: () => ({
       hasProposal: noulQuestion(
         "Does the latest email propose, accept or confirm a live meeting or call with a concrete date, day, time or window (a named day without a time counts; a confirmation can inherit the day from the earlier thread)? A vague 'sometime next week', a bare time with no day anywhere, and dates in quote-attribution headers do not count.",
@@ -67,7 +65,6 @@ export const EXTRACTION_GATE_DECISIONS: Pick<
   // corrected rule, so Jev only signs off rules that are sound as written.
   [JEV_DECISION_KINDS.RULE_SANITY_ACCEPT]: {
     minConfidence: JEV_DECISIONS.STANDARD_MIN_CONFIDENCE,
-    rollout: JEV_ROLLOUT.OPT_IN,
     questions: () => ({
       verdict: {
         type: JEV_QUESTION_TYPES.CHOICE,

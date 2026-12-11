@@ -9,6 +9,7 @@ import {
   JEV_DECISIONS,
   JEV_PRIORITY_LEVELS,
 } from "../constants/jev.constants";
+import { ENV_BOOLEAN_STRING } from "../constants/service-constants";
 import {
   USER_AI_KEY_REJECTED_CODE,
   USER_AI_PROVIDERS,
@@ -1134,7 +1135,7 @@ describe("LLMCoreService", () => {
         logSpy.mockRestore();
       });
 
-      it("skips Jev for a task listed in JEV_DECISIONS_DISABLED and still logs the route", async () => {
+      it("skips Jev when the kill switch is off and still logs the route", async () => {
         const fetchSpy = jest.spyOn(global, "fetch");
         mockGeminiGenerateContent.mockResolvedValue({
           text: '{"matches":false}',
@@ -1144,7 +1145,7 @@ describe("LLMCoreService", () => {
         const { service } = makeService({
           ...allKeysConfig,
           [JEV.API_KEY_ENV]: "jev-key",
-          [JEV_DECISIONS.DISABLED_ENV]: ` ${JEV_DECISION_KINDS.WORKFLOW_CONDITION} ,other-kind`,
+          [JEV_DECISIONS.ENABLED_ENV]: ENV_BOOLEAN_STRING.FALSE,
         });
 
         const out = await service.generateText(

@@ -493,6 +493,104 @@ describe("TokenUsageService - getUsageSummary and examples", () => {
     expect(summary.totalEstimatedCostUsd).toBeCloseTo(0.25, 6);
     expect(summary.unpricedCallCount).toBe(30);
   });
+
+  it("costs each model separately, most-called first, null when unpriced", async () => {
+    mockSummaryQueries({}, [
+      {
+        provider: "bedrock",
+        model: "apac.amazon.nova-micro-v1:0",
+        callCount: "5",
+        promptTokens: "1000000",
+        completionTokens: "1000000",
+      },
+      {
+        provider: "gemini",
+        model: "gemini-99-ultra",
+        callCount: "8",
+        promptTokens: "10",
+        completionTokens: "0",
+      },
+    ]);
+
+    const modelCosts = await service.getCostByModel();
+
+    expect(modelCosts).toEqual([
+      {
+        provider: "gemini",
+        model: "gemini-99-ultra",
+        callCount: 8,
+        promptTokens: 10,
+        completionTokens: 0,
+        estimatedCostUsd: null,
+      },
+      {
+        provider: "bedrock",
+        model: "apac.amazon.nova-micro-v1:0",
+        callCount: 5,
+        promptTokens: 1_000_000,
+        completionTokens: 1_000_000,
+        estimatedCostUsd: expect.closeTo(0.185, 6),
+      },
+    ]);
+  });
+});
+
+describe("TokenUsageService - unpriced model warning", () => {
+  let service: TokenUsageService;
+  let warn: jest.SpyInstance;
+
+  beforeEach(async () => {
+    const tokenUsageRepo = mockTokenUsageRepository();
+    tokenUsageRepo.create.mockImplementation((row) => row);
+    tokenUsageRepo.save.mockImplementation(async (row) => row);
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        TokenUsageService,
+        {
+          provide: getRepositoryToken(TokenUsage),
+          useValue: tokenUsageRepo,
+        },
+        {
+          provide: getRepositoryToken(PromptExampleEntity),
+          useValue: mockPromptExampleRepository(),
+        },
+        { provide: getRepositoryToken(User), useValue: mockUserRepository() },
+        { provide: DebugService, useValue: mockDebugService() },
+      ],
+    }).compile();
+
+    service = module.get<TokenUsageService>(TokenUsageService);
+    warn = jest
+      .spyOn(service["logger"], "warn")
+      .mockImplementation(() => undefined);
+  });
+
+  const usageOn = (provider: string, model: string) => ({
+    operation: "summarize_email",
+    provider,
+    model,
+    promptTokens: 10,
+    completionTokens: 5,
+    totalTokens: 15,
+  });
+
+  it("warns once per unknown model, naming it", async () => {
+    await service.logUsage(usageOn("gemini", "gemini-99-ultra"));
+    await service.logUsage(usageOn("gemini", "gemini-99-ultra"));
+    await service.logUsage(usageOn("openai", "gpt-99"));
+
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn.mock.calls[0][0]).toContain("gemini/gemini-99-ultra");
+    expect(warn.mock.calls[1][0]).toContain("openai/gpt-99");
+  });
+
+  it("does not warn for a priced model, however it is spelled", async () => {
+    await service.logUsage(usageOn("bedrock", "apac.amazon.nova-micro-v1:0"));
+    await service.logUsage(usageOn("gemini", "models/gemini-3.6-flash"));
+
+    expect(warn).not.toHaveBeenCalled();
+  });
 });
 
 describe("TokenUsageService - logUsage HTML detection", () => {

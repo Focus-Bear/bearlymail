@@ -17,7 +17,10 @@ function buildProcessor(subscriberError?: Error) {
       : jest.fn().mockResolvedValue({ active_subscribers_total: 4 }),
   };
   const aiCostSnapshot = {
-    buildSnapshot: jest.fn().mockResolvedValue({ ai_cost_usd: 9 }),
+    buildSnapshot: jest.fn().mockResolvedValue({
+      daily: { ai_cost_usd: 9 },
+      perModel: [{ model: "apac.amazon.nova-micro-v1:0", priced: true }],
+    }),
   };
   const captureSystemEvent = jest.fn();
   const processor = new BusinessMetricsProcessor(
@@ -56,9 +59,16 @@ describe("BusinessMetricsProcessor", () => {
       { active_subscribers_total: 4 },
     );
     expect(captureSystemEvent).toHaveBeenCalledWith(
+      "ai_model_cost_snapshot",
+      "system:ai_costs",
+      { model: "apac.amazon.nova-micro-v1:0", priced: true },
+      undefined,
+    );
+    expect(captureSystemEvent).toHaveBeenCalledWith(
       "ai_cost_snapshot",
       "system:ai_costs",
       { ai_cost_usd: 9 },
+      undefined,
     );
   });
 
@@ -70,11 +80,13 @@ describe("BusinessMetricsProcessor", () => {
     await expect(processor.sendSnapshots(NOW)).rejects.toThrow(
       "subscriber_snapshot",
     );
-    expect(captureSystemEvent).toHaveBeenCalledTimes(1);
+    // The day's total plus the one model's row.
+    expect(captureSystemEvent).toHaveBeenCalledTimes(2);
     expect(captureSystemEvent).toHaveBeenCalledWith(
       "ai_cost_snapshot",
       "system:ai_costs",
       { ai_cost_usd: 9 },
+      undefined,
     );
   });
 });

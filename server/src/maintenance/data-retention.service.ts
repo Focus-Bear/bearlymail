@@ -15,6 +15,9 @@ interface RetentionPolicy {
 
 const MS_PER_DAY = 86_400_000;
 
+/** Days of token_usage kept; also bounds how far AI costs can be backfilled. */
+export const TOKEN_USAGE_RETENTION_DAYS = 30;
+
 /**
  * Retention policies for high-volume / ephemeral tables. token_usage keeps 30
  * days (analytics history); debug_data and the audit logs keep 14 days. The
@@ -22,7 +25,11 @@ const MS_PER_DAY = 86_400_000;
  * DebugCleanupService (so no feature can retain beyond 14 days).
  */
 const RETENTION_POLICIES: readonly RetentionPolicy[] = [
-  { table: "token_usage", column: "createdAt", days: 30 },
+  {
+    table: "token_usage",
+    column: "createdAt",
+    days: TOKEN_USAGE_RETENTION_DAYS,
+  },
   { table: "debug_data", column: "createdAt", days: 14 },
   { table: "auto_response_logs", column: "sentAt", days: 14 },
   { table: "sync_history_logs", column: "syncedAt", days: 14 },

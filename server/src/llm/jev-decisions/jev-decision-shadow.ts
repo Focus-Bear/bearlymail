@@ -3,6 +3,7 @@ import {
   formatNumber,
   JEV_OUTCOMES,
   type JevOutcome,
+  type JevShadowOutcome,
 } from "../jev-confidence-log";
 import type { JevAnswer } from "../jev-system-one";
 import {
@@ -45,12 +46,21 @@ import type {
 export const JEV_ANSWER_METRICS_LOG_TAG = "[JEV-ANSWER-METRICS]";
 
 /**
- * Prefix of the one-line, content-free record written when Jev was below
- * threshold and the LLM fallback then answered: Jev's composed values next to
- * the fallback's, decision-specific `agreed` flags (`agreed` = the outcome
- * would have been materially the same), then the same per-answer metrics as
- * `[JEV-ANSWER-METRICS]`. Agreement per band of any metric is the accuracy
- * estimate for accepting that band. Agreement by ±1-level mass of urgency:
+ * Prefix of the one-line, content-free record written when the LLM fallback
+ * answered a decision Jev had also answered: Jev's composed values next to the
+ * fallback's, decision-specific `agreed` flags (`agreed` = the outcome would
+ * have been materially the same), the same per-answer metrics as
+ * `[JEV-ANSWER-METRICS]`, then `outcome`. `outcome=below_threshold`: Jev was
+ * not trusted and the fallback decided; agreement per band of any metric is
+ * the accuracy estimate for accepting that band. `outcome=accepted`: Jev's
+ * answer was used and a sample (JEV_ACCEPTED_AUDIT) re-ran the fallback in the
+ * background; agreement is the accuracy of the answers BearlyMail applies.
+ * Lines from before `outcome` existed are all below_threshold. Accuracy of
+ * accepted answers:
+ *   filter @message like "[JEV-DECISION-SHADOW]" and @message like "outcome=accepted"
+ *   | parse @message /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) .* agreed=(?<agreed>true|false)/
+ *   | stats count(*) as answers, avg(if(agreed = "true", 1, 0)) as agreement by decision
+ * Agreement by ±1-level mass of urgency:
  *   filter @message like "[JEV-DECISION-SHADOW]"
  *   | parse @message /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) min_key=(?<minKey>[A-Za-z]+) fallback_provider=(?<fallbackProvider>[a-z_-]+) agreed=(?<agreed>true|false)/
  *   | parse @message /urgencyScore\.adj=(?<urgencyAdj>[0-9.]+)/
@@ -80,6 +90,7 @@ export interface JevAnswerMetricsRecord {
 
 export interface JevDecisionShadowRecord {
   decision: string;
+  outcome: JevShadowOutcome;
   confidence: number | null;
   answers: JevAnswerMetrics[];
   /** Engine that produced the fallback answer (Nova and Gemini agree differently). */
@@ -140,6 +151,8 @@ export function formatJevDecisionShadowRecord(
       ([field, value]) => `${field}=${formatShadowValue(value)}`,
     ),
     ...record.answers.flatMap(formatAnswer),
+    // Last, so the documented parse patterns written before it still match.
+    `outcome=${record.outcome}`,
   ].join(" ");
 }
 
@@ -183,6 +196,8 @@ export interface JevShadowInput {
   answers: Record<string, JevAnswer>;
   usedKeys: string[];
   jevOutput: unknown;
+  /** An accepted answer picked for the JEV_ACCEPTED_AUDIT sample. */
+  isAuditSampled: boolean;
 }
 
 type ShadowLogger = Pick<LoggerPort, "log" | "warn">;
@@ -208,10 +223,16 @@ function measureUsedAnswers(input: JevShadowInput): JevAnswerMetrics[] {
   );
 }
 
+/** Jev's side of a comparison, fixed when Jev answered. */
+interface JevShadowSide {
+  outcome: JevShadowOutcome;
+  answers: JevAnswerMetrics[];
+}
+
 function compareWithFallback(
   logger: ShadowLogger,
   input: JevShadowInput,
-  answers: JevAnswerMetrics[],
+  { outcome, answers }: JevShadowSide,
   fallbackText: string,
   fallbackProvider: string | null,
 ): void {
@@ -223,6 +244,7 @@ function compareWithFallback(
   logger.log(
     formatJevDecisionShadowRecord({
       decision: input.decision,
+      outcome,
       confidence: input.confidence,
       answers,
       fallbackProvider,
@@ -231,9 +253,19 @@ function compareWithFallback(
   );
 }
 
+/** Which shadow outcome a fallback answer is compared as; null = no comparison. */
+function comparedOutcome(input: JevShadowInput): JevShadowOutcome | null {
+  if (input.outcome === JEV_OUTCOMES.BELOW_THRESHOLD)
+    return JEV_OUTCOMES.BELOW_THRESHOLD;
+  if (input.outcome === JEV_OUTCOMES.ACCEPTED && input.isAuditSampled)
+    return JEV_OUTCOMES.ACCEPTED;
+  return null;
+}
+
 /**
- * Logs `[JEV-ANSWER-METRICS]` now and, when Jev was below threshold, returns
- * the comparer that logs `[JEV-DECISION-SHADOW]` once the fallback answers.
+ * Logs `[JEV-ANSWER-METRICS]` now and, when Jev was below threshold or its
+ * accepted answer is audited, returns the comparer that logs
+ * `[JEV-DECISION-SHADOW]` once the fallback answers.
  */
 export function startJevDecisionShadow(
   logger: ShadowLogger,
@@ -250,14 +282,14 @@ export function startJevDecisionShadow(
         answers,
       }),
     );
-    if (input.outcome !== JEV_OUTCOMES.BELOW_THRESHOLD)
-      return NO_FALLBACK_COMPARISON;
+    const outcome = comparedOutcome(input);
+    if (!outcome) return NO_FALLBACK_COMPARISON;
     return (fallbackText, fallbackProvider) =>
       runSafely(logger, input.decision, undefined, () =>
         compareWithFallback(
           logger,
           input,
-          answers,
+          { outcome, answers },
           fallbackText,
           fallbackProvider,
         ),

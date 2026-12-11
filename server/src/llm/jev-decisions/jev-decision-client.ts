@@ -1,6 +1,7 @@
 import { JEV_DECISION_PROVIDER } from "../../constants/ai-decision-provider.constants";
 import {
   JEV,
+  JEV_ACCEPTED_AUDIT,
   JEV_DECISIONS,
   JEV_ROLLOUT,
   type JevRollout,
@@ -19,7 +20,7 @@ import {
 import type { JevQuestion, JevResponse } from "../jev-system-one";
 import { requestJev } from "../jev-system-one";
 import type { LLMRequest } from "../llm.types";
-import { LLM_OP_UNKNOWN } from "../llm-operations";
+import { LLM_OP_JEV_DECISION_AUDIT, LLM_OP_UNKNOWN } from "../llm-operations";
 import { reportProvider, trackResolvedProvider } from "../provider-report.util";
 import { isAuthFailure, type JevCredentials } from "../user-ai-routing";
 import { jevAnswerConfidence } from "./jev-answer.helpers";
@@ -84,12 +85,25 @@ export interface JevDecisionAttempt {
    * Runs the LLM fallback with `generate`, shadow-compares its answer and
    * writes the request's `[JEV-ROUTE]` line (also when the fallback throws).
    */
-  runFallback(
-    generate: (request: LLMRequest) => Promise<string>,
-  ): Promise<string>;
+  runFallback(generate: JevFallbackGenerator): Promise<string>;
+  /**
+   * For an accepted answer picked for the JEV_ACCEPTED_AUDIT sample, runs the
+   * fallback with `generate` in the background and shadow-logs whether it
+   * agreed; otherwise does nothing. Never waits, throws, or reports a provider.
+   */
+  auditAccepted(generate: JevFallbackGenerator): void;
 }
 
-type JevAttemptResult = Omit<JevDecisionAttempt, "runFallback">;
+/** Generates the LLM fallback's answer for a request, without Jev. */
+export type JevFallbackGenerator = (request: LLMRequest) => Promise<string>;
+
+type JevAttemptResult = Omit<
+  JevDecisionAttempt,
+  "runFallback" | "auditAccepted"
+> & {
+  /** An accepted answer picked for the JEV_ACCEPTED_AUDIT sample. */
+  isAuditSampled: boolean;
+};
 
 interface JevVerdict {
   outcome: JevOutcome;
@@ -104,7 +118,10 @@ const NO_JEV_ANSWER: JevAttemptResult = {
   output: null,
   compareWithFallback: NO_FALLBACK_COMPARISON,
   jev: JEV_NOT_ASKED,
+  isAuditSampled: false,
 };
+
+const NO_AUDIT = () => undefined;
 
 /**
  * True when typed Jev decisions can run: the TypeSafe key is configured and
@@ -165,6 +182,7 @@ export class JevDecisionClient {
     private readonly getConfig: ConfigReader,
     private readonly logger: Pick<LoggerPort, "warn" | "log">,
     private readonly tokenUsage: TokenUsageSink,
+    private readonly random: () => number = Math.random,
   ) {}
 
   /**
@@ -178,20 +196,54 @@ export class JevDecisionClient {
   ): Promise<JevDecisionAttempt> {
     const decision = request.jevDecision;
     if (!decision)
-      return { ...NO_JEV_ANSWER, runFallback: (generate) => generate(request) };
+      return {
+        ...NO_JEV_ANSWER,
+        runFallback: (generate) => generate(request),
+        auditAccepted: NO_AUDIT,
+      };
     const attempt = await this.attempt(request, decision, userId, credentials);
     if (attempt.output !== null)
       this.logRoute(request, attempt.jev, JEV_DECISION_PROVIDER, null);
     return {
       ...attempt,
       runFallback: (generate) => this.runFallback(request, attempt, generate),
+      auditAccepted: attempt.isAuditSampled
+        ? (generate) => this.auditAccepted(request, attempt, generate)
+        : NO_AUDIT,
     };
+  }
+
+  /**
+   * Content-free on failure: provider errors may hold email data. The audit
+   * is costed under its own operation and is not a routing decision, so it
+   * writes no `[JEV-ROUTE]` line.
+   */
+  private auditAccepted(
+    request: LLMRequest,
+    attempt: JevAttemptResult,
+    generate: JevFallbackGenerator,
+  ): void {
+    const tracked = trackResolvedProvider({
+      ...request,
+      operation: LLM_OP_JEV_DECISION_AUDIT,
+      jevDecision: undefined,
+      onProviderResolved: undefined,
+    });
+    generate(tracked.request)
+      .then((text) =>
+        attempt.compareWithFallback(text, tracked.resolvedProvider()),
+      )
+      .catch(() => {
+        this.logger.warn(
+          "Jev accepted-decision audit failed; Jev's answer stands",
+        );
+      });
   }
 
   private async runFallback(
     request: LLMRequest,
     attempt: JevAttemptResult,
-    generate: (request: LLMRequest) => Promise<string>,
+    generate: JevFallbackGenerator,
   ): Promise<string> {
     const tracked = trackResolvedProvider(request);
     const startedAt = Date.now();
@@ -283,7 +335,7 @@ export class JevDecisionClient {
       confidence: verdict.confidence,
       threshold: definition.minConfidence,
     });
-    const compareWithFallback = this.startShadow(
+    const { compareWithFallback, isAuditSampled } = this.startShadow(
       decision.kind,
       definition,
       verdict,
@@ -304,6 +356,7 @@ export class JevDecisionClient {
       output: reportProvider(request, JEV_DECISION_PROVIDER, output),
       compareWithFallback,
       jev,
+      isAuditSampled,
     };
   }
 
@@ -314,9 +367,16 @@ export class JevDecisionClient {
     verdict: JevVerdict,
     response: JevResponse,
     outcome: JevDecisionOutcome,
-  ): JevFallbackComparer {
-    if (!definition.shadow) return NO_FALLBACK_COMPARISON;
-    return startJevDecisionShadow(this.logger, {
+  ): Pick<JevAttemptResult, "compareWithFallback" | "isAuditSampled"> {
+    if (!definition.shadow)
+      return {
+        compareWithFallback: NO_FALLBACK_COMPARISON,
+        isAuditSampled: false,
+      };
+    const isAuditSampled =
+      verdict.outcome === JEV_OUTCOMES.ACCEPTED &&
+      this.random() < JEV_ACCEPTED_AUDIT.sampleRate();
+    const compareWithFallback = startJevDecisionShadow(this.logger, {
       decision: kind,
       shadow: definition.shadow,
       outcome: verdict.outcome,
@@ -325,7 +385,14 @@ export class JevDecisionClient {
       answers: response.answers,
       usedKeys: outcome.usedKeys,
       jevOutput: outcome.output,
+      isAuditSampled,
     });
+    return {
+      compareWithFallback,
+      // A failed metrics step returns no comparer; an audit could log nothing.
+      isAuditSampled:
+        isAuditSampled && compareWithFallback !== NO_FALLBACK_COMPARISON,
+    };
   }
 
   // The registry is keyed by kind, so the definition always matches its input.

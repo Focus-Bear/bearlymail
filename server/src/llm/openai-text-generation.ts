@@ -113,7 +113,7 @@ export async function generateWithOpenAIStandardModel(
   } = {
     model,
     messages,
-    temperature: request.temperature || RATIOS.SEVENTY_PERCENT,
+    temperature: request.temperature ?? RATIOS.SEVENTY_PERCENT,
     max_completion_tokens: request.maxTokens || QUERY_LIMITS.LLM_CONTEXT_WINDOW,
     ...(request.jsonMode && {
       response_format: { type: "json_object" as const },

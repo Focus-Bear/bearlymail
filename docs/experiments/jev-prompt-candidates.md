@@ -22,7 +22,7 @@ Call sites attach a typed `jevDecision` to their existing `LLMRequest`. `LLMCore
 | Phishing | `LlmSummarizationService.checkPhishingOnly` (primary check only) | confidently legitimate (threshold 0.9) | phishing or unsure → Nova → Gemini confirmation writes the banner reason |
 | Priority scores | `PriorityAnalysisService.analyzePriority` (`prioritise-email.md`) | confident newsletter verdict, urgency and (when the user has goals) goal alignment; explanations say they are Jev verdicts | any uncertain answer → the prioritise-email prompt. Jev also replaces the local model here (see `local-models/README.md`) |
 
-Thresholds are 0.8 on Jev's documented confidence scale, except phishing clearance at 0.9. Not routed:
+Thresholds are 0.8 on Jev's documented confidence scale, except phishing clearance at 0.9 and the incremental priority check at 0.6 (see "Incremental priority threshold" below). Not routed:
 
 - opt-out detection: no production caller
 - batch triage: one fixture
@@ -337,5 +337,19 @@ filter @message like "[JEV-ANSWER-METRICS]"
 | filter not ispresent(goalAdj) or goalAdj >= 0.9
 | stats count(*) as answers by outcome
 ```
+
+### Incremental priority threshold
+
+`incremental-priority-check` accepts Jev at 0.6 (`JEV_DECISIONS.INCREMENTAL_PRIORITY_MIN_CONFIDENCE`), not the standard 0.8. `[JEV-DECISION-SHADOW]` lines from 4 to 11 December 2026 (380 below-threshold answers, logging began 5 December, fallback Nova):
+
+| Jev confidence | Answers | Nova agreed | Jev wanted a recalculation Nova didn't | Jev skipped one Nova wanted |
+| -------------- | ------- | ----------- | -------------------------------------- | --------------------------- |
+| 0.70–0.80      | 112     | 112 (100%)  | 0                                      | 0                           |
+| 0.60–0.70      | 70      | 65 (93%)    | 5                                      | 0                           |
+| 0.50–0.60      | 40      | 36 (90%)    | 4                                      | 0                           |
+| 0.40–0.50      | 34      | 25 (74%)    | 9                                      | 0                           |
+| below 0.40     | 124     | 68 (55%)    | 53                                     | 1 (confidence 0.06)         |
+
+An unneeded recalculation costs one model call; a wrongly skipped one leaves a stale score, and the only one seen was at confidence 0.06. Where both sides skipped at 0.6 or above (174 answers), the urgency deltas were never more than 7 points apart. Nova is not ground truth, and accepted answers are still not re-checked, so re-run the band query below after the change to confirm the 0.6–0.8 band keeps behaving once it stops being logged as below-threshold.
 
 A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Agreement only covers answers that were below threshold. Accepted answers are never compared, so they are not covered. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.

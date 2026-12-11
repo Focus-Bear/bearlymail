@@ -296,7 +296,7 @@ Nothing recorded whether the fallback agreed with Jev's below-threshold answers,
   - `.adj`: probability within ±1 level of the top level.
 
   Use this line to count how many answers a looser rule would accept.
-- **`[JEV-DECISION-SHADOW]`**, only when Jev was below threshold and the fallback answered. Fields:
+- **`[JEV-DECISION-SHADOW]`**, when Jev was below threshold and the fallback answered, or when an accepted answer was picked for the audit sample (see below). Fields:
   - `fallback_provider`: Nova and Gemini may agree differently;
   - `agreed`: accepting Jev would have given a materially equal outcome;
   - each side's values (`jev_*`, `fallback_*`), with per-field `*_agreed` flags;
@@ -338,4 +338,26 @@ filter @message like "[JEV-ANSWER-METRICS]"
 | stats count(*) as answers by outcome
 ```
 
-A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Agreement only covers answers that were below threshold. Accepted answers are never compared, so they are not covered. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.
+A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Filter on `outcome=below_threshold` for this; the `outcome=accepted` rows come from the audit below. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.
+
+## Accepted priority answers audit (2026-12-12)
+
+Accepted priority answers were never compared with anything, so their accuracy was unknown. In the week to 2026-12-11, 250 of the 261 accepted `prioritise-email-prompts` answers were the newsletter shortcut, and lowering the `incremental-priority-check` threshold to 0.60 (PR #617) moves its whole 0.60–0.80 band out of the shadow log.
+
+Decisions that define `shadow` now audit a sample of their accepted answers, the same way categorisation does:
+
+- The sample rate is `JEV_ACCEPTED_AUDIT` (`JEV_ACCEPTED_AUDIT_SAMPLE_RATE`, default 10%; `0` turns it off for categorisation and decisions alike).
+- Jev's answer is returned at once. The fallback runs in the background (`jev-decisions/jev-first-generation.ts`), is costed as `jev_decision_audit`, and never reports its provider to the caller.
+- Users on their own AI account are never audited, so their key is not spent on BearlyMail's measurement.
+- The result is a `[JEV-DECISION-SHADOW]` line ending in `outcome=accepted`. Earlier lines have no `outcome` and are all below threshold.
+
+Accuracy of accepted answers, per decision:
+
+```
+filter @message like "[JEV-DECISION-SHADOW]" and @message like "outcome=accepted"
+| parse @message /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) .* agreed=(?<agreed>true|false)/
+| parse @message /newsletter\.p_yes=(?<newsletterP>[0-9.]+)/
+| stats count(*) as answers, avg(if(agreed = "true", 1, 0)) as agreement by decision, newsletterP >= 0.5 as newsletterShortcut
+```
+
+In the prioritisation Lambda the background call may be frozen when the handler returns, so some audits finish on a later invocation or are lost; the sample there is smaller than the rate implies.

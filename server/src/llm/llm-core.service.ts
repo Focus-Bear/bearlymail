@@ -36,6 +36,7 @@ import { buildGeminiGenerationConfig } from "./gemini-request.helper";
 import type { JevAcceptedPick, JevDeclinedPick } from "./jev-category-client";
 import { JevCategoryClient } from "./jev-category-client";
 import { JevDecisionClient } from "./jev-decisions/jev-decision-client";
+import { generateJevFirst } from "./jev-decisions/jev-first-generation";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import type {
   CategoriseFromSummaryParams,
@@ -52,7 +53,7 @@ import {
   generateWithOpenAIReasoningModel,
   generateWithOpenAIStandardModel,
 } from "./openai-text-generation";
-import { reportProvider, trackResolvedProvider } from "./provider-report.util";
+import { reportProvider } from "./provider-report.util";
 import { TokenUsageService } from "./token-usage.service";
 import { UserAiKeyRejectedException } from "./user-ai-key-rejected.exception";
 import { UserAiKeysService } from "./user-ai-keys.service";
@@ -293,16 +294,14 @@ export class LLMCoreService {
       effectiveUserId,
       this.jevCredentialsFor(keys, effectiveUserId),
     );
-    if (jevAttempt.output !== null) return jevAttempt.output;
-    const tracked = trackResolvedProvider(request);
-    const fallbackText = await this.generateWithoutJev(
-      tracked.request,
-      keys,
-      provider,
-      userId,
+    return generateJevFirst(
+      this.logger,
+      jevAttempt,
+      request,
+      (fallbackRequest) =>
+        this.generateWithoutJev(fallbackRequest, keys, provider, userId),
+      { isAuditAllowed: !usesOwnAiAccount(keys) },
     );
-    jevAttempt.compareWithFallback(fallbackText, tracked.resolvedProvider());
-    return fallbackText;
   }
 
   private async generateWithoutJev(

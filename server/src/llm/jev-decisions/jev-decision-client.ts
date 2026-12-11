@@ -1,5 +1,9 @@
 import { JEV_DECISION_PROVIDER } from "../../constants/ai-decision-provider.constants";
-import { JEV, JEV_DECISIONS } from "../../constants/jev.constants";
+import {
+  JEV,
+  JEV_ACCEPTED_AUDIT,
+  JEV_DECISIONS,
+} from "../../constants/jev.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
 import type {
   LoggerPort,
@@ -63,8 +67,13 @@ type ConfigReader = (key: string) => string | undefined;
 export interface JevDecisionAttempt {
   /** Jev's answer in the caller's JSON contract; null means run the LLM fallback. */
   output: string | null;
-  /** Call with the fallback's text so a below-threshold answer is shadow-logged against it. */
+  /** Call with the fallback's text so Jev's answer is shadow-logged against it. */
   compareWithFallback: JevFallbackComparer;
+  /**
+   * An accepted answer picked for the JEV_ACCEPTED_AUDIT sample: the caller
+   * should still run the fallback in the background and compare it.
+   */
+  isAuditSampled: boolean;
 }
 
 interface JevVerdict {
@@ -72,10 +81,17 @@ interface JevVerdict {
   confidence: number | null;
 }
 
-const NO_JEV_ANSWER: JevDecisionAttempt = {
-  output: null,
+interface JevShadowStart {
+  compareWithFallback: JevFallbackComparer;
+  isAuditSampled: boolean;
+}
+
+const NO_SHADOW: JevShadowStart = {
   compareWithFallback: NO_FALLBACK_COMPARISON,
+  isAuditSampled: false,
 };
+
+const NO_JEV_ANSWER: JevDecisionAttempt = { output: null, ...NO_SHADOW };
 
 /**
  * True when typed Jev decisions can run: the TypeSafe key is configured and
@@ -99,6 +115,7 @@ export class JevDecisionClient {
     private readonly getConfig: ConfigReader,
     private readonly logger: Pick<LoggerPort, "warn" | "log">,
     private readonly tokenUsage: TokenUsageSink,
+    private readonly random: () => number = Math.random,
   ) {}
 
   /**
@@ -129,7 +146,7 @@ export class JevDecisionClient {
         confidence: verdict.confidence,
         threshold: definition.minConfidence,
       });
-      const compareWithFallback = this.startShadow(
+      const shadow = this.startShadow(
         decision.kind,
         definition,
         verdict,
@@ -137,12 +154,12 @@ export class JevDecisionClient {
         outcome,
       );
       if (verdict.outcome !== JEV_OUTCOMES.ACCEPTED) {
-        return { output: null, compareWithFallback };
+        return { output: null, ...shadow };
       }
       const output = JSON.stringify(outcome.output);
       return {
         output: reportProvider(request, JEV_DECISION_PROVIDER, output),
-        compareWithFallback,
+        ...shadow,
       };
     } catch (error) {
       if (isAuthFailure(error)) credentials.onRejected?.();
@@ -161,9 +178,12 @@ export class JevDecisionClient {
     verdict: JevVerdict,
     response: JevResponse,
     outcome: JevDecisionOutcome,
-  ): JevFallbackComparer {
-    if (!definition.shadow) return NO_FALLBACK_COMPARISON;
-    return startJevDecisionShadow(this.logger, {
+  ): JevShadowStart {
+    if (!definition.shadow) return NO_SHADOW;
+    const isAuditSampled =
+      verdict.outcome === JEV_OUTCOMES.ACCEPTED &&
+      this.random() < JEV_ACCEPTED_AUDIT.sampleRate();
+    const compareWithFallback = startJevDecisionShadow(this.logger, {
       decision: kind,
       shadow: definition.shadow,
       outcome: verdict.outcome,
@@ -172,7 +192,13 @@ export class JevDecisionClient {
       answers: response.answers,
       usedKeys: outcome.usedKeys,
       jevOutput: outcome.output,
+      isAuditSampled,
     });
+    return {
+      compareWithFallback,
+      isAuditSampled:
+        isAuditSampled && compareWithFallback !== NO_FALLBACK_COMPARISON,
+    };
   }
 
   private isEnabled(): boolean {

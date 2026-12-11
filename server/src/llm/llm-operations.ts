@@ -143,6 +143,10 @@ export const LLM_OP_CATEGORISE_SUMMARY = "categorise_summary";
 export const LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT =
   "categorise_summary_jev_audit";
 export const LLM_OP_SUGGEST_PROTO_CATEGORY = "suggest_proto_category";
+// Sampled background re-check of an accepted Jev decision (priority scores,
+// incremental priority) by the LLM fallback; its own dashboard row, like the
+// categorisation audit.
+export const LLM_OP_JEV_DECISION_AUDIT = "jev_decision_audit";
 
 // Derive not-contains exclusions for an auto-rule from real false positives
 export const LLM_OP_DERIVE_RULE_EXCLUSIONS = "derive_rule_exclusions";
@@ -246,6 +250,7 @@ export type LLMOperation =
   | typeof LLM_OP_SUGGEST_PROTO_CATEGORY
   | typeof LLM_OP_CATEGORISE_SUMMARY
   | typeof LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT
+  | typeof LLM_OP_JEV_DECISION_AUDIT
   | typeof LLM_OP_DERIVE_RULE_EXCLUSIONS
   | typeof LLM_OP_ASSESS_CATEGORY_RULE_VALUE
   | typeof LLM_OP_BATCH_PRIORITY_TRIAGE
@@ -316,6 +321,7 @@ export const LLM_OPERATION_LABELS: Record<LLMOperation, string> = {
   [LLM_OP_CATEGORISE_SUMMARY]: "Categorise From Summary",
   [LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT]:
     "Categorise From Summary (Jev accuracy audit)",
+  [LLM_OP_JEV_DECISION_AUDIT]: "Jev Decision (accuracy audit)",
   [LLM_OP_DERIVE_RULE_EXCLUSIONS]: "Derive Rule Exclusions",
   [LLM_OP_ASSESS_CATEGORY_RULE_VALUE]: "Assess Category Rule Value",
   [LLM_OP_BATCH_PRIORITY_TRIAGE]: "Batch Priority Triage",

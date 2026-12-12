@@ -166,17 +166,18 @@ describe("detectGithubNotificationReason", () => {
     ).toBe(reason);
   });
 
-  it('reads GitHub\'s newer footer wording ("this email because")', () => {
-    expect(
-      detectGithubNotificationReason(
-        "Merged #430 into main.\nYou are receiving this email because you were mentioned.",
-      ),
-    ).toBe("mention");
-    expect(
-      detectGithubNotificationReason(
-        "Re: [owner/repo] Title (PR #430)Merged #430 into main.\nYou are receiving this email because you authored the thread.",
-      ),
-    ).toBe("author");
+  it.each([
+    "Looks good. You are receiving this email because you were mentioned.",
+    "Merged #430 into main.\nYou are receiving this email because you were mentioned.",
+  ])("reads the HTML part's 'this email because' wording too: %s", (body) => {
+    expect(detectGithubNotificationReason(body)).toBe("mention");
+  });
+
+  it.each([
+    "Merged. You are receiving this email because you authored the thread.",
+    "Re: [owner/repo] Title (PR #430)Merged #430 into main.\nYou are receiving this email because you authored the thread.",
+  ])("reads 'this email because you authored the thread': %s", (body) => {
+    expect(detectGithubNotificationReason(body)).toBe("author");
   });
 
   it("returns null when there is no footer", () => {

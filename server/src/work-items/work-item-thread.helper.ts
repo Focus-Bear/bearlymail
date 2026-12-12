@@ -1,5 +1,5 @@
 import { Logger } from "@nestjs/common";
-import { In, Repository } from "typeorm";
+import { In, IsNull, Not, Repository } from "typeorm";
 
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
@@ -22,7 +22,7 @@ import { extractWorkItem, fingerprintWorkItemKey } from "./work-item-extractor";
 const logger = new Logger("WorkItemThread");
 
 type WorkItemThreadFields = Pick<EmailThread, "id" | "userId" | "workItemKey"> &
-  Partial<Pick<EmailThread, "workItemAliasKey">>;
+  Partial<Pick<EmailThread, "workItemAliasKey" | "githubMentionedAt">>;
 
 /** The saved email being tagged; `id` lets its event be recorded. */
 type TaggedEmail = WorkItemEmail & { receivedAt: Date; id?: string };
@@ -146,11 +146,47 @@ async function releaseUserPins(
 }
 
 /**
+ * The inbox lists an item as its newest thread, so a GitHub mention the user
+ * has not dealt with yet (archiving clears it) moves to the thread that now
+ * stands for the item. Its next priority run then keeps the Urgent floor and
+ * the row keeps the mention badge, instead of a later CI run or bot comment on
+ * the same PR burying the mention.
+ */
+async function carryOpenGithubMention(
+  repository: Repository<EmailThread>,
+  thread: WorkItemThreadFields,
+  workItemKey: string,
+): Promise<void> {
+  if (thread.githubMentionedAt) {
+    return;
+  }
+  const mentioned = await repository.findOne({
+    where: {
+      userId: thread.userId,
+      workItemKey,
+      isArchived: false,
+      githubMentionedAt: Not(IsNull()),
+    },
+    order: { githubMentionedAt: "DESC" },
+    select: { id: true, githubMentionedAt: true },
+  });
+  if (!mentioned?.githubMentionedAt || mentioned.id === thread.id) {
+    return;
+  }
+  await repository.update(
+    { id: thread.id },
+    { githubMentionedAt: mentioned.githubMentionedAt },
+  );
+  thread.githubMentionedAt = mentioned.githubMentionedAt;
+}
+
+/**
  * Tags a thread with the work item its newest email is about. The key is set
  * once — the first notification decides which item a thread belongs to, so a
  * later comment that mentions another issue cannot move it. Called once per
  * newly received email, so it also releases a hand-set category on the item
- * (see {@link releaseUserPins}). Returns the thread's key (null when the email
+ * (see {@link releaseUserPins}) and carries an open GitHub mention onto the
+ * thread (see {@link carryOpenGithubMention}). Returns the thread's key (null when the email
  * is not a recognised tool notification).
  */
 export async function assignWorkItemToThread(
@@ -188,6 +224,7 @@ export async function assignWorkItemToThread(
   }
   if (thread.workItemKey) {
     await releaseUserPins(repository, thread.userId, thread.workItemKey);
+    await carryOpenGithubMention(repository, thread, thread.workItemKey);
   }
   return thread.workItemKey;
 }

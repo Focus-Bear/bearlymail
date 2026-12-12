@@ -55,6 +55,7 @@ function buildRepository(options: {
   existingRelatedItems?: { workItemKey: string }[];
   thread?: { id: string; userId: string; workItemKey: string | null } | null;
   group?: GroupRow[];
+  mentionedSibling?: { id: string; githubMentionedAt: Date } | null;
 }) {
   const getRawMany = jest.fn().mockResolvedValue(options.group ?? []);
   const builder = {
@@ -64,20 +65,29 @@ function buildRepository(options: {
     andWhere: jest.fn().mockReturnThis(),
     getRawMany,
   };
-  const findOne = jest
-    .fn()
-    .mockImplementation(
-      ({ where }: { where: { id?: string; workItemAliasKey?: string } }) => {
-        if (where.id) {
-          return Promise.resolve(options.thread ?? null);
-        }
-        return Promise.resolve(
-          where.workItemAliasKey
-            ? (options.existingAliased ?? null)
-            : (options.existingRelated ?? null),
-        );
-      },
-    );
+  const findOne = jest.fn().mockImplementation(
+    ({
+      where,
+    }: {
+      where: {
+        id?: string;
+        workItemAliasKey?: string;
+        githubMentionedAt?: unknown;
+      };
+    }) => {
+      if (where.githubMentionedAt) {
+        return Promise.resolve(options.mentionedSibling ?? null);
+      }
+      if (where.id) {
+        return Promise.resolve(options.thread ?? null);
+      }
+      return Promise.resolve(
+        where.workItemAliasKey
+          ? (options.existingAliased ?? null)
+          : (options.existingRelated ?? null),
+      );
+    },
+  );
   const find = jest
     .fn()
     .mockResolvedValue(
@@ -103,12 +113,16 @@ function buildRepository(options: {
 
 function freshThread(
   overrides: Partial<EmailThread> = {},
-): Pick<EmailThread, "id" | "userId" | "workItemKey" | "workItemAliasKey"> {
+): Pick<
+  EmailThread,
+  "id" | "userId" | "workItemKey" | "workItemAliasKey" | "githubMentionedAt"
+> {
   return {
     id: "thread-pr",
     userId: USER_ID,
     workItemKey: null,
     workItemAliasKey: null,
+    githubMentionedAt: null,
     ...overrides,
   };
 }
@@ -282,6 +296,78 @@ describe("assignWorkItemToThread", () => {
       await assignWorkItemToThread(repository, freshThread(), PR_OPENED),
     ).toBeNull();
     expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("carries an open GitHub mention on the item onto the thread that now stands for it", async () => {
+    const mentionedAt = new Date("2026-12-02T09:00:00Z");
+    const { repository, mocks } = buildRepository({
+      mentionedSibling: {
+        id: "thread-comment",
+        githubMentionedAt: mentionedAt,
+      },
+    });
+    const thread = freshThread({
+      id: "thread-ci",
+      workItemKey: PR_KEY,
+      workItemAliasKey: PR_TITLE_ALIAS,
+    });
+
+    await assignWorkItemToThread(repository, thread, REVIEW_REQUEST);
+
+    expect(mocks.findOne).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          userId: USER_ID,
+          workItemKey: PR_KEY,
+          isArchived: false,
+        }),
+      }),
+    );
+    expect(mocks.update).toHaveBeenCalledWith(
+      { id: "thread-ci" },
+      { githubMentionedAt: mentionedAt },
+    );
+    expect(thread.githubMentionedAt).toEqual(mentionedAt);
+  });
+
+  it("keeps a thread's own GitHub mention and skips the lookup", async () => {
+    const ownMention = new Date("2026-12-03T08:00:00Z");
+    const { repository, mocks } = buildRepository({
+      mentionedSibling: {
+        id: "thread-comment",
+        githubMentionedAt: new Date("2026-12-02T09:00:00Z"),
+      },
+    });
+
+    await assignWorkItemToThread(
+      repository,
+      freshThread({
+        workItemKey: PR_KEY,
+        workItemAliasKey: PR_TITLE_ALIAS,
+        githubMentionedAt: ownMention,
+      }),
+      REVIEW_REQUEST,
+    );
+
+    expect(mocks.update).not.toHaveBeenCalledWith(
+      { id: "thread-pr" },
+      expect.objectContaining({ githubMentionedAt: expect.anything() }),
+    );
+  });
+
+  it("leaves the thread alone when no open thread of the item is mentioned", async () => {
+    const { repository, mocks } = buildRepository({ mentionedSibling: null });
+
+    await assignWorkItemToThread(
+      repository,
+      freshThread({ workItemKey: PR_KEY, workItemAliasKey: PR_TITLE_ALIAS }),
+      REVIEW_REQUEST,
+    );
+
+    expect(mocks.update).not.toHaveBeenCalledWith(
+      { id: "thread-pr" },
+      expect.objectContaining({ githubMentionedAt: expect.anything() }),
+    );
   });
 });
 

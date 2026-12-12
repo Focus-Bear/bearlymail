@@ -122,8 +122,8 @@ const EVENT_OPENERS: ReadonlyArray<{
 ];
 
 /**
- * Footer phrases → reason. GitHub's newer template says "You are receiving
- * this email because …" where the older one said "this because …".
+ * Footer phrases → reason. The plain-text part says "You are receiving this
+ * because …"; the HTML part says "You are receiving this email because …".
  */
 const REASON_FOOTERS: ReadonlyArray<{
   reason: GithubNotificationReason;
@@ -171,11 +171,15 @@ const REASON_FOOTERS: ReadonlyArray<{
  * part with tags stripped, whitespace-collapsed. The HTML part matters because
  * the issue-comment template only says "left a comment" in its HTML.
  */
-function scanText(body?: string | null, htmlBody?: string | null): string {
+export function buildGithubNotificationScanText(
+  body?: string | null,
+  htmlBody?: string | null,
+  maxChars: number = MAX_SCAN_CHARS,
+): string {
   const html = (htmlBody ?? "")
-    .slice(0, MAX_SCAN_CHARS)
+    .slice(0, maxChars)
     .replace(HTML_TAG_PATTERN, " ");
-  return `${(body ?? "").slice(0, MAX_SCAN_CHARS)} ${html}`
+  return `${(body ?? "").slice(0, maxChars)} ${html}`
     .replace(WHITESPACE_PATTERN, " ")
     .trim();
 }
@@ -270,7 +274,7 @@ export function detectGithubNotificationFacts(
   if (!item) {
     return null;
   }
-  const text = scanText(body, htmlBody);
+  const text = buildGithubNotificationScanText(body, htmlBody);
   const actorLogin = detectActorLogin(from, text);
   return {
     item,

@@ -10,12 +10,14 @@ const logger = new Logger("WorkItemSummary");
 
 /**
  * An inbox row that stands for its whole work item: it carries the item's
- * summary, and reads as unread while any open thread of the item is unread.
+ * summary, reads as unread while any open thread of the item is unread, and
+ * is flagged as a GitHub mention while any open thread of the item is.
  */
 export interface WorkItemSummaryTarget {
   workItemKey?: string | null;
   workItemSummary?: WorkItemSummary | null;
   isRead?: boolean;
+  githubMentionedAt?: Date | null;
 }
 
 interface WorkItemEventRow {
@@ -23,11 +25,14 @@ interface WorkItemEventRow {
   workItemEvent: string | null;
   isRead: boolean;
   isArchived: boolean;
+  githubMentionedAt: Date | null;
 }
 
 interface WorkItemDigest {
   summary: WorkItemSummary;
   hasUnreadOpenEmail: boolean;
+  /** Newest mention on an open thread of the item; archiving clears it. */
+  githubMentionedAt: Date | null;
 }
 
 /**
@@ -42,7 +47,8 @@ async function loadItemEvents(
 ): Promise<WorkItemEventRow[]> {
   return emailRepository.query(
     `SELECT thread."workItemKey" AS "workItemKey", email."workItemEvent" AS "workItemEvent",
-            email."isRead" AS "isRead", thread."isArchived" AS "isArchived"
+            email."isRead" AS "isRead", thread."isArchived" AS "isArchived",
+            thread."githubMentionedAt" AS "githubMentionedAt"
        FROM emails email
        JOIN email_threads thread ON thread.id = email."emailThreadId"
       WHERE thread."userId" = $1
@@ -53,18 +59,35 @@ async function loadItemEvents(
   );
 }
 
+function newerDate(current: Date | undefined, candidate: Date): Date {
+  return current && current >= candidate ? current : candidate;
+}
+
 /** One digest per item, shared by every row of that item. */
 function digestByItem(
   rows: readonly WorkItemEventRow[],
 ): Map<string, WorkItemDigest> {
   const eventsByItem = new Map<string, WorkItemEvent[]>();
   const unreadItems = new Set<string>();
+  const mentionByItem = new Map<string, Date>();
   for (const row of rows) {
     const itemEvents = eventsByItem.get(row.workItemKey) ?? [];
     itemEvents.push(toWorkItemEvent(row.workItemEvent));
     eventsByItem.set(row.workItemKey, itemEvents);
-    if (!row.isRead && !row.isArchived) {
+    if (row.isArchived) {
+      continue;
+    }
+    if (!row.isRead) {
       unreadItems.add(row.workItemKey);
+    }
+    if (row.githubMentionedAt) {
+      mentionByItem.set(
+        row.workItemKey,
+        newerDate(
+          mentionByItem.get(row.workItemKey),
+          new Date(row.githubMentionedAt),
+        ),
+      );
     }
   }
   const digests = new Map<string, WorkItemDigest>();
@@ -72,6 +95,7 @@ function digestByItem(
     digests.set(workItemKey, {
       summary: buildWorkItemSummary(itemEvents),
       hasUnreadOpenEmail: unreadItems.has(workItemKey),
+      githubMentionedAt: mentionByItem.get(workItemKey) ?? null,
     });
   }
   return digests;
@@ -90,8 +114,8 @@ function distinctKeys(rows: readonly WorkItemSummaryTarget[]): string[] {
 /**
  * Completes the rows that stand for work items (the inbox shows one row per
  * item, see `inboxWorkItemNewestThreadSql`): each gets its item's rolling
- * summary, and is unread while any open thread of the item has an unread
- * email. A convenience on top of the list, so any failure is logged and the
+ * summary, is unread while any open thread of the item has an unread email,
+ * and carries the item's GitHub mention while any open thread has one. A convenience on top of the list, so any failure is logged and the
  * rows go out as they were.
  */
 export async function attachWorkItemSummaries(
@@ -118,6 +142,11 @@ export async function attachWorkItemSummaries(
       row.workItemSummary = digest?.summary ?? null;
       if (digest?.hasUnreadOpenEmail) {
         row.isRead = false;
+      }
+      // The row may be a newer thread than the one the mention arrived on
+      // (a CI run after the comment); the item is still waiting on the user.
+      if (!row.githubMentionedAt && digest?.githubMentionedAt) {
+        row.githubMentionedAt = digest.githubMentionedAt;
       }
     }
   } catch (error) {

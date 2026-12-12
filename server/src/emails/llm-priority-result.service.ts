@@ -13,6 +13,7 @@ import {
   ContextKey,
   UserContext,
 } from "../database/entities/user-context.entity";
+import { detectGithubUserMention } from "../github/github-user-mention.util";
 import { ProtoCategoriesService } from "../proto-categories/proto-categories.service";
 import { UsersService } from "../users/users.service";
 import {
@@ -35,6 +36,8 @@ import {
 } from "./category-resolution-log.helper";
 import { applyDirectProtoMatch } from "./direct-proto-match.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
+import { failingCiOnOwnPrItem } from "./failing-ci-own-pr.helper";
+import { withGithubMentionFloor } from "./github-mention-priority.helper";
 import type {
   PriorityBreakdownItem,
   PriorityDimensions,
@@ -100,11 +103,6 @@ const PRIORITY_RESULT_CONSTANTS = {
   SUBSTRING_PREVIEW_LENGTH: 8,
 } as const;
 
-const CHECKS_STATE_FAILING = "failing";
-const GITHUB_AUTHOR_TYPE_BOT = "Bot";
-const FAILING_CHECKS_PREVIEW_COUNT = 2;
-const FAILING_CI_PRIORITY_BUMP = 20;
-
 /**
  * Domain service for applying and computing LLM priority results.
  * Handles priority breakdown, dimensions, category resolution, and proto-categories.
@@ -144,16 +142,20 @@ export class LLMPriorityResultService {
     // category override below can match against requested-reviewer lists.
     const user = await this.usersService.findOne(userId);
     const githubUsername = user?.githubUsername ?? null;
+    const githubMention = detectGithubUserMention(email, githubUsername);
 
     const scored = raiseUrgencyForOutageReport(email, llmResult);
-    const { breakdown, dimensions, finalScore } =
+    const { breakdown, dimensions, finalScore } = withGithubMentionFloor(
       this.calculatePriorityBreakdown(
         email,
         scored,
         contexts,
         thread,
         githubUsername,
-      );
+      ),
+      githubMention ??
+        (thread?.githubMentionedAt ? { actorLogin: null } : null),
+    );
 
     const priorityExplanation = {
       score: finalScore,
@@ -179,6 +181,7 @@ export class LLMPriorityResultService {
         workerId,
         finalScore,
         priorityExplanation,
+        githubMentionedAt: githubMention ? email.receivedAt : null,
       });
       // LLM path: the downstream pipeline (category/sentiment/action items) and
       // the prioritisation prompt depend on the summary, so always summarise —
@@ -202,6 +205,8 @@ export class LLMPriorityResultService {
     workerId: string;
     finalScore: number;
     priorityExplanation: PriorityExplanationPayload;
+    /** Set when THIS email mentions the user; null leaves the thread's flag as it is. */
+    githubMentionedAt: Date | null;
   }): Promise<void> {
     const {
       email,
@@ -212,6 +217,7 @@ export class LLMPriorityResultService {
       workerId,
       finalScore,
       priorityExplanation,
+      githubMentionedAt,
     } = args;
 
     const emailThreadId = email.emailThreadId as string;
@@ -246,6 +252,7 @@ export class LLMPriorityResultService {
         isProcessingPriority: false,
         aiProcessingDeferred: false,
         shortlistedCategoryNames: llmResult.shortlistedCategoryNames ?? null,
+        ...(githubMentionedAt ? { githubMentionedAt } : {}),
       },
     );
 
@@ -443,17 +450,8 @@ export class LLMPriorityResultService {
       });
     }
 
-    const failingCiOnOwnPr = this.detectFailingCiOnOwnPr(
-      thread,
-      githubUsername,
-    );
-    if (failingCiOnOwnPr) {
-      breakdown.push({
-        factor: "💥 CI failing on your PR",
-        value: FAILING_CI_PRIORITY_BUMP,
-        description: failingCiOnOwnPr,
-      });
-    }
+    const failingCiItem = failingCiOnOwnPrItem(thread, githubUsername);
+    if (failingCiItem) breakdown.push(failingCiItem);
 
     const floorItem = criticalUrgencyFloorItem(urgencyScore, breakdown);
     if (floorItem) breakdown.push(floorItem);
@@ -472,44 +470,6 @@ export class LLMPriorityResultService {
     );
 
     return { breakdown, dimensions, finalScore };
-  }
-
-  /**
-   * Detect failing CI on a PR authored by the connected user. Returns a
-   * human-readable description for the priority breakdown, or null when the
-   * condition doesn't apply (thread isn't a PR, CI isn't failing, the user
-   * isn't the author, etc.).
-   *
-   * Bot-authored PRs are deliberately excluded — failing CI on Renovate is
-   * noise, not a signal to escalate priority.
-   */
-  private detectFailingCiOnOwnPr(
-    thread: EmailThread | null,
-    githubUsername: string | null,
-  ): string | null {
-    if (!thread?.githubMetadata?.links?.length || !githubUsername) {
-      return null;
-    }
-    const lowerLogin = githubUsername.toLowerCase();
-    for (const link of thread.githubMetadata.links) {
-      const { status } = link;
-      if (!status || status.checks?.state !== CHECKS_STATE_FAILING) {
-        continue;
-      }
-      const { author } = status;
-      if (!author || author.type === GITHUB_AUTHOR_TYPE_BOT) {
-        continue;
-      }
-      if (author.login.toLowerCase() !== lowerLogin) {
-        continue;
-      }
-
-      const failing = status.checks.failingChecks ?? [];
-      const preview =
-        failing.slice(0, FAILING_CHECKS_PREVIEW_COUNT).join(", ") || "CI";
-      return `${preview} failing on ${link.owner}/${link.repo}#${link.number}`;
-    }
-    return null;
   }
 
   buildPriorityDimensions(

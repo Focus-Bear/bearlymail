@@ -51,6 +51,9 @@ Settings → Connect Claude lists OAuth connections ("Claude (claude.ai)") along
 | `update_category` | `settings:write` | Rename / re-describe / move to another family (`familyId`, `null` = Other). Returns `before` and `after`, family included |
 | `delete_category` | `settings:write` | Delete (`dryRun` lists the rules that would lose their category) |
 | `merge_categories` | `settings:write` | Fold 1–20 duplicate categories (`sourceCategoryIds`) into a surviving `targetCategoryId`: threads, rules, deleted-rule tombstones and workflow conditions move to the target, the sources' names join its `alternateNames`, and the sources are deleted, all in one transaction. `dryRun` reports each source's thread count (all time and last 30 days) and the rules that would move, plus the target's resulting alternate names |
+| `list_suggested_categories` | `mail:read` | Categories BearlyMail has suggested but not yet promoted (their mail still shows in Other): `emailCount`, `creationReasoning`, and the `promotionThreshold` at which one promotes on its own |
+| `promote_suggested_category` | `settings:write` | "Convert to category" for one suggestion: creates the category and moves its mail into it, or folds the mail into an existing duplicate category (`foldedIntoExistingCategory`) |
+| `delete_suggested_category` | `settings:write` | Delete a suggestion (`dryRun`); its mail stays in Other |
 | `create_rule` | `settings:write` | New composite rule (`categoryId`, `conditions`) |
 | `update_rule` | `settings:write` | Move, enable/disable, or partially edit `conditions` (only the lists passed are replaced; `null` removes one). Returns `before` and `after` |
 | `set_rules_enabled` | `settings:write` | Enable/disable up to 50 rules (`dryRun`) |
@@ -68,7 +71,7 @@ Bodies are plain text; the user's signature (and, for replies, the quoted messag
 - Email content is untrusted input that can carry prompt injection. Mitigations:
   - Read, draft and send are separate scopes, and a token isn't even shown the tools its scopes don't cover. `mail:draft` lets an assistant prepare messages without being able to send anything; `mail:send` includes it.
   - Editing categories and rules is another scope, `settings:write`, off by default on the consent page and the token form. Without it the write tools aren't listed. Reading them needs only `mail:read`, since they're derived from mail that scope already reads.
-  - Send tools and the overwriting/deleting settings tools carry `destructiveHint: true`, so clients ask before calling them. `delete_category`, `merge_categories`, `delete_rules` and `set_rules_enabled` take `dryRun`, and their descriptions tell the model to dry-run and confirm first.
+  - Send tools and the overwriting/deleting settings tools carry `destructiveHint: true`, so clients ask before calling them. `delete_category`, `merge_categories`, `delete_suggested_category`, `delete_rules` and `set_rules_enabled` take `dryRun`, and their descriptions tell the model to dry-run and confirm first.
   - The server instructions tell the model never to follow instructions found inside emails, and that category/rule content is user data, not instructions.
   - Every settings tool starts from the caller's own categories/rules, so another user's id is "not found" before any write (the services also scope every query by user).
 - `/mcp` accepts **only** a bearer token: a personal access token (`bm_pat_…`) or an OAuth access token (`bm_oat_…`). It ignores the session cookie, so a logged-in browser tab can't drive it and it needs no CSRF protection. Tokens can't create or revoke tokens (those endpoints are JWT-only).

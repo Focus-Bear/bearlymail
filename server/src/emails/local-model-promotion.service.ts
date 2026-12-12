@@ -33,6 +33,7 @@ import {
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
 import { detectExplicitUrgency } from "./explicit-urgency.helper";
+import { hasGithubMentionSignal } from "./github-mention-priority.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
 const METRIC_LOCAL_MODEL_SKIP = "LocalModelSkip";
@@ -114,8 +115,9 @@ export class LocalModelPromotionService {
       return false;
     }
     // The model's high-priority recall is weak; an explicitly urgent email
-    // always gets the LLM's judgement rather than a confident Low (#560).
-    if (detectExplicitUrgency(email)) {
+    // always gets the LLM's judgement rather than a confident Low (#560); a
+    // GitHub mention of the user goes there too, where it is held at Urgent.
+    if (detectExplicitUrgency(email) || hasGithubMentionSignal(email, thread)) {
       return false;
     }
     try {

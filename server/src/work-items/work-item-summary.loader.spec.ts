@@ -120,6 +120,61 @@ describe("attachWorkItemSummaries", () => {
     expect(rows[1].isRead).toBe(true);
   });
 
+  it("flags the row as a GitHub mention while any open thread of its item is mentioned", async () => {
+    const olderMention = new Date("2026-12-01T09:00:00Z");
+    const newerMention = new Date("2026-12-02T09:00:00Z");
+    const ownMention = new Date("2026-12-03T09:00:00Z");
+    const { repository } = emailRepositoryReturning([
+      {
+        workItemKey: "item-a",
+        workItemEvent: "mentioned",
+        isRead: true,
+        isArchived: false,
+        githubMentionedAt: olderMention,
+      },
+      {
+        workItemKey: "item-a",
+        workItemEvent: "mentioned",
+        isRead: true,
+        isArchived: false,
+        githubMentionedAt: newerMention,
+      },
+      {
+        workItemKey: "item-a",
+        workItemEvent: "ci_failed",
+        isRead: true,
+        isArchived: false,
+        githubMentionedAt: null,
+      },
+      {
+        workItemKey: "item-b",
+        workItemEvent: "mentioned",
+        isRead: true,
+        isArchived: true,
+        githubMentionedAt: olderMention,
+      },
+      {
+        workItemKey: "item-b",
+        workItemEvent: "merged",
+        isRead: true,
+        isArchived: false,
+        githubMentionedAt: null,
+      },
+    ]);
+    const rows: WorkItemSummaryTarget[] = [
+      { workItemKey: "item-a", githubMentionedAt: null },
+      { workItemKey: "item-a", githubMentionedAt: ownMention },
+      { workItemKey: "item-b", githubMentionedAt: null },
+    ];
+
+    await attachWorkItemSummaries(repository, "user-1", rows);
+
+    expect(rows[0].githubMentionedAt).toEqual(newerMention);
+    expect(rows[1].githubMentionedAt).toBe(ownMention);
+    // A mention on an archived thread was dealt with.
+    expect(rows[2].githubMentionedAt).toBeNull();
+  });
+
   it("skips the query when no row is a work item", async () => {
     const { repository, query } = emailRepositoryReturning([]);
     await attachWorkItemSummaries(repository, "user-1", [

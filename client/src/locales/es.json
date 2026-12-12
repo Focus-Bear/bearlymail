@@ -3638,6 +3638,8 @@
       "bot_activity": "Actividad de bots",
       "other": "Actualización"
     },
+    "githubMentionBadge": "Te mencionaron en GitHub",
+    "githubMentionBadgeTitle": "Alguien mencionó tu cuenta de GitHub en un comentario aquí, así que sigue como Urgente hasta que lo archives. No cuentan tus propios comentarios ni los de agentes de IA (Claude, Gemini, GitHub Actions).",
     "actionTab": "Acción",
     "toggleDebug": "Alternar panel de depuración",
     "moreInboxActions": "Más acciones de la bandeja de entrada",

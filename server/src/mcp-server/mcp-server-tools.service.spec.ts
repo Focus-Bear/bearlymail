@@ -12,6 +12,7 @@ import { McpRuleToolsService } from "./mcp-rule-tools.service";
 import { McpSendToolsService } from "./mcp-send-tools.service";
 import { JsonRpcError, McpCallContext } from "./mcp-server.types";
 import { McpServerToolsService } from "./mcp-server-tools.service";
+import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools.service";
 import { McpToolInputError } from "./mcp-tool-args";
 
 function contextWith(scopes: PatScope[]): McpCallContext {
@@ -29,6 +30,7 @@ describe("McpServerToolsService", () => {
   let categoryTools: jest.Mocked<McpCategoryToolsService>;
   let ruleTools: jest.Mocked<McpRuleToolsService>;
   let categoryMerge: jest.Mocked<McpCategoryMergeService>;
+  let suggestedCategoryTools: jest.Mocked<McpSuggestedCategoryToolsService>;
   let settingsWriteLimiter: { assertWithinLimit: jest.Mock };
   let service: McpServerToolsService;
 
@@ -61,6 +63,11 @@ describe("McpServerToolsService", () => {
     categoryMerge = {
       mergeCategories: jest.fn().mockResolvedValue({ dryRun: true }),
     } as unknown as jest.Mocked<McpCategoryMergeService>;
+    suggestedCategoryTools = {
+      listSuggestedCategories: jest.fn().mockResolvedValue({ count: 0 }),
+      promoteSuggestedCategory: jest.fn(),
+      deleteSuggestedCategory: jest.fn(),
+    } as unknown as jest.Mocked<McpSuggestedCategoryToolsService>;
     settingsWriteLimiter = { assertWithinLimit: jest.fn() };
     service = new McpServerToolsService(
       readTools,
@@ -69,6 +76,7 @@ describe("McpServerToolsService", () => {
       ruleTools,
       draftTools,
       categoryMerge,
+      suggestedCategoryTools,
       settingsWriteLimiter as never,
     );
   });
@@ -120,6 +128,8 @@ describe("McpServerToolsService", () => {
       MCP_TOOL_NAMES.UPDATE_CATEGORY,
       MCP_TOOL_NAMES.DELETE_CATEGORY,
       MCP_TOOL_NAMES.MERGE_CATEGORIES,
+      MCP_TOOL_NAMES.PROMOTE_SUGGESTED_CATEGORY,
+      MCP_TOOL_NAMES.DELETE_SUGGESTED_CATEGORY,
       MCP_TOOL_NAMES.CREATE_RULE,
       MCP_TOOL_NAMES.UPDATE_RULE,
       MCP_TOOL_NAMES.SET_RULES_ENABLED,
@@ -128,6 +138,7 @@ describe("McpServerToolsService", () => {
     const READ_TOOLS = [
       MCP_TOOL_NAMES.LIST_CATEGORIES,
       MCP_TOOL_NAMES.GET_CATEGORY,
+      MCP_TOOL_NAMES.LIST_SUGGESTED_CATEGORIES,
       MCP_TOOL_NAMES.LIST_RULES,
       MCP_TOOL_NAMES.GET_RULE,
     ];
@@ -196,6 +207,8 @@ describe("McpServerToolsService", () => {
       [
         MCP_TOOL_NAMES.DELETE_CATEGORY,
         MCP_TOOL_NAMES.MERGE_CATEGORIES,
+        MCP_TOOL_NAMES.PROMOTE_SUGGESTED_CATEGORY,
+        MCP_TOOL_NAMES.DELETE_SUGGESTED_CATEGORY,
         MCP_TOOL_NAMES.DELETE_RULES,
         MCP_TOOL_NAMES.UPDATE_RULE,
         MCP_TOOL_NAMES.SET_RULES_ENABLED,
@@ -217,6 +230,7 @@ describe("McpServerToolsService", () => {
       [
         MCP_TOOL_NAMES.DELETE_CATEGORY,
         MCP_TOOL_NAMES.MERGE_CATEGORIES,
+        MCP_TOOL_NAMES.DELETE_SUGGESTED_CATEGORY,
         MCP_TOOL_NAMES.DELETE_RULES,
         MCP_TOOL_NAMES.SET_RULES_ENABLED,
       ].forEach((name) => {

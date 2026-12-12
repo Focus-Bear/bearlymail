@@ -105,6 +105,18 @@ describe("JEV_DECISION_REGISTRY", () => {
     expect(() => definition.questions({ categories })).toThrow();
   });
 
+  it("accepts the incremental priority check at its own, production-calibrated threshold", () => {
+    const { minConfidence } =
+      JEV_DECISION_REGISTRY[JEV_DECISION_KINDS.INCREMENTAL_PRIORITY];
+    expect(minConfidence).toBe(
+      JEV_DECISIONS.INCREMENTAL_PRIORITY_MIN_CONFIDENCE,
+    );
+    expect(minConfidence).toBeLessThan(JEV_DECISIONS.STANDARD_MIN_CONFIDENCE);
+    expect(
+      JEV_DECISION_REGISTRY[JEV_DECISION_KINDS.PRIORITY_SCORES].minConfidence,
+    ).toBe(JEV_DECISIONS.STANDARD_MIN_CONFIDENCE);
+  });
+
   it("only gates the urgency delta when the full recalculation is skipped", () => {
     const definition =
       JEV_DECISION_REGISTRY[JEV_DECISION_KINDS.INCREMENTAL_PRIORITY];

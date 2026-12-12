@@ -10,6 +10,8 @@ export const BUSINESS_ANALYTICS_EVENTS = {
   SUBSCRIPTION_CANCELLED: "subscription_cancelled",
   SUBSCRIBER_SNAPSHOT: "subscriber_snapshot",
   AI_COST_SNAPSHOT: "ai_cost_snapshot",
+  // One per provider/model per day, so an unpriced model shows up by name.
+  AI_MODEL_COST_SNAPSHOT: "ai_model_cost_snapshot",
 } as const;
 
 /**

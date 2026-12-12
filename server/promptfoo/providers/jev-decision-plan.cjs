@@ -88,22 +88,6 @@ function createPlan(suite, vars, policy) {
       );
     }
   }
-  if (suite === "sanity-check-category-rule") {
-    questions.betterCategory = {
-      type: JEV_QUESTION_TYPES.CHOICE,
-      instructions:
-        "Assuming the verdict is reject, is one of the OTHER categories a better fit for the emails matched by this rule? Select its exact name, or none if rejection is for another reason.",
-      criteria: { 0: "No better category" },
-    };
-    for (const line of String(vars.otherCategories || "")
-      .split("\n")
-      .filter((line) => line.trim())) {
-      const match = line.match(/^\s*- (.+?) — (.+)$/);
-      if (!match) throw new Error("Invalid alternate category fixture format");
-      candidates.push(match[1]);
-      questions.betterCategory.criteria[candidates.length] = line.trim();
-    }
-  }
   if (suite === "dispute-tone-check") {
     for (const [index, rule] of (vars.rules || []).entries()) {
       questions[`rule_${index}`] = booleanQuestion(

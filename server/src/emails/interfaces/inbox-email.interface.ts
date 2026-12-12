@@ -41,6 +41,11 @@ export interface InboxEmail extends Email {
    * 3 comments → merged"); null when the thread is not a tool notification.
    */
   workItemSummary?: WorkItemSummary | null;
+  /**
+   * When a GitHub notification in the thread mentioned the user's own GitHub
+   * account (not their own or an AI agent's comment); null once archived.
+   */
+  githubMentionedAt?: Date | null;
   githubMetadata: unknown;
   threadUpdatedAt: Date;
   category: string | null;

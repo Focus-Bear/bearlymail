@@ -43,21 +43,6 @@ function compose(plan, answers) {
         })),
       };
       break;
-    case "sanity-check-category-rule": {
-      const verdict = pick("verdict");
-      output = {
-        verdict,
-        confidence: confidence(read("verdict")),
-        reason: verdictText(verdict),
-        betterCategoryName:
-          verdict === "reject"
-            ? plan.candidates[Number(pick("betterCategory")) - 1] || null
-            : null,
-        suggestedRevision: null,
-      };
-      generationRequired = verdict === "revise";
-      break;
-    }
     case "assess-category-rule-value":
       output = {
         makesSense: bool("makesSense"),
@@ -76,20 +61,6 @@ function compose(plan, answers) {
       generationRequired = valid;
       break;
     }
-    case "detect-meeting-proposal":
-      output = {
-        hasProposal: bool("hasProposal"),
-        bookingInvited: bool("bookingInvited"),
-        proposedLocalTime: null,
-        proposedLocalTimeEnd: null,
-        proposedLocalDate: null,
-        proposedTimezone: null,
-        proposedTimeText: null,
-        topic: null,
-        durationMinutes: null,
-      };
-      generationRequired = output.hasProposal || output.bookingInvited;
-      break;
     case "check-tone-style":
       output = {
         isOk: !bool("toneChanges"),

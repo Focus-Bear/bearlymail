@@ -282,6 +282,11 @@ export interface Email {
   workItemKey?: string | null;
   /** The work item's rolling history across all its notifications. */
   workItemSummary?: WorkItemSummary | null;
+  /**
+   * When a GitHub comment in the thread mentioned the user's GitHub account
+   * (not their own or an AI agent's comment); null once the thread is archived.
+   */
+  githubMentionedAt?: string | null;
   // Emergency delivery flag - true if email was delivered early due to high priority
   wasDeliveredEarly?: boolean;
   // Batching info for debug

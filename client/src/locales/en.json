@@ -520,6 +520,8 @@
       "bot_activity": "Bot activity",
       "other": "Update"
     },
+    "githubMentionBadge": "Mentioned on GitHub",
+    "githubMentionBadgeTitle": "Someone mentioned your GitHub account in a comment here, so it stays Urgent until you archive it. Your own comments and AI agents' (Claude, Gemini, GitHub Actions) don't count.",
     "note": "Note",
     "phishingFlag": "Phishing",
     "unknownDate": "unknown date",

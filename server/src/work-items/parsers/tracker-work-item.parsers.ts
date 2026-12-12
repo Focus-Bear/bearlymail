@@ -1,4 +1,5 @@
 import {
+  WORK_ITEM_EVENTS,
   WORK_ITEM_KEY_SEPARATOR,
   WORK_ITEM_SOURCES,
   WorkItemSource,
@@ -9,7 +10,9 @@ import type {
   WorkItemRef,
 } from "../work-item.types";
 import {
-  isAddressedToUser,
+  detectEventFromPhrases,
+  eventForActor,
+  isAutomationSender,
   notificationScanText,
   senderAddress,
   senderDomain,
@@ -19,10 +22,16 @@ import {
 const TRACKER_ISSUE_KEY_PATTERN = /\b([A-Z][A-Z0-9_]{1,9}-\d+)\b/;
 
 const JIRA_CLOUD_DOMAIN_SUFFIX = ".atlassian.net";
+/**
+ * Jira's "made an update" email lists each changed field as
+ * `<Field> : <old><new>` (`Status : To DoIn Progress`). A description that
+ * merely mentions a status reads `Status: Blocked`, without the spaced colon.
+ */
+const JIRA_STATUS_FIELD_CHANGE_PATTERN = /\bStatus : \S/;
 /** Self-hosted Jira mails from `jira@<company domain>`. */
 const JIRA_SENDER_PREFIX = "jira@";
 const JIRA_BROWSE_URL_PATTERN =
-  /https:\/\/([a-z0-9-]+)\.atlassian\.net\/browse\/([A-Z][A-Z0-9_]{1,9}-\d+)/;
+  /https:\/\/([a-z0-9-]+)\.atlassian\.net\/browse\/([A-Z][A-Z0-9_]{1,9}-\d+)/g;
 
 const LINEAR_SENDER_DOMAIN = "linear.app";
 const LINEAR_ISSUE_URL_PATTERN =
@@ -40,12 +49,27 @@ function buildKey(source: WorkItemSource, ...segments: string[]): string {
   return [source, ...segments].join(WORK_ITEM_KEY_SEPARATOR);
 }
 
+/**
+ * Trackers carry no machine-readable event, so it comes from the email's
+ * opening phrase (shared table), and anything an automation rule did is bot
+ * activity.
+ */
 function buildRef(
   source: WorkItemSource,
   key: string,
+  email: WorkItemEmail,
   text: string,
 ): WorkItemRef {
-  return { source, key, relatedKeys: [], needsYou: isAddressedToUser(text) };
+  return {
+    source,
+    key,
+    relatedKeys: [],
+    aliasKeys: [],
+    event: eventForActor(
+      detectEventFromPhrases(text),
+      isAutomationSender(email.from),
+    ),
+  };
 }
 
 function isJiraSender(from: string): boolean {
@@ -66,20 +90,29 @@ function parseJira(email: WorkItemEmail): WorkItemRef | null {
     return null;
   }
   const text = notificationScanText(email);
-  const fromUrl = JIRA_BROWSE_URL_PATTERN.exec(text);
+  const browseLinks = [...text.matchAll(JIRA_BROWSE_URL_PATTERN)];
+  const linkedIssueKeys = new Set(browseLinks.map((link) => link[2]));
+  // A digest ("your weekly update") links many issues and is about none of
+  // them, so a link only names the item when it is the only issue linked.
   const issueKey =
-    TRACKER_ISSUE_KEY_PATTERN.exec(email.subject ?? "")?.[1] ?? fromUrl?.[2];
+    TRACKER_ISSUE_KEY_PATTERN.exec(email.subject ?? "")?.[1] ??
+    (linkedIssueKeys.size === 1 ? browseLinks[0][2] : undefined);
   if (!issueKey) {
     return null;
   }
   const site =
-    fromUrl?.[1] ??
+    browseLinks[0]?.[1] ??
     senderDomain(email.from).replace(JIRA_CLOUD_DOMAIN_SUFFIX, "");
-  return buildRef(
+  const ref = buildRef(
     WORK_ITEM_SOURCES.JIRA,
     buildKey(WORK_ITEM_SOURCES.JIRA, site, issueKey),
+    email,
     text,
   );
+  return ref.event === WORK_ITEM_EVENTS.UPDATED &&
+    JIRA_STATUS_FIELD_CHANGE_PATTERN.test(text)
+    ? { ...ref, event: WORK_ITEM_EVENTS.STATUS_CHANGED }
+    : ref;
 }
 
 /**
@@ -101,6 +134,7 @@ function parseLinear(email: WorkItemEmail): WorkItemRef | null {
   return buildRef(
     WORK_ITEM_SOURCES.LINEAR,
     buildKey(WORK_ITEM_SOURCES.LINEAR, issueKey.toUpperCase()),
+    email,
     text,
   );
 }
@@ -119,6 +153,7 @@ function parseClickUp(email: WorkItemEmail): WorkItemRef | null {
   return buildRef(
     WORK_ITEM_SOURCES.CLICKUP,
     buildKey(WORK_ITEM_SOURCES.CLICKUP, taskId),
+    email,
     text,
   );
 }

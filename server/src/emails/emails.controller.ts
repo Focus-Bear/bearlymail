@@ -671,9 +671,11 @@ export class EmailsController {
   @Get(":id/thread")
   async getThread(@Request() req, @Param("id") id: string) {
     const email = await this.getEmailOrThrow(req.user.userId, id);
-    const threadEmails = await this.emailsService.getThreadEmails(
+    // A PR/issue/ticket's inbox row stands for all its threads; opening it
+    // shows every notification about the item.
+    const threadEmails = await this.emailsService.getWorkItemEmails(
       req.user.userId,
-      email.threadId,
+      email,
       { order: "DESC" },
     );
     const annotatedEmails =
@@ -715,6 +717,13 @@ export class EmailsController {
         starCount: thread?.starCount ?? 0,
         isProcessingPriority: thread?.isProcessingPriority ?? false,
       };
+      const workItemSummary = await this.emailsService.getWorkItemSummary(
+        req.user.userId,
+        thread?.workItemKey ?? null,
+      );
+      if (workItemSummary) {
+        response.workItemSummary = workItemSummary;
+      }
       if (thread && thread.githubMetadata && thread.githubMetadata.links) {
         const seenUrls = new Set<string>();
         const uniqueLinks = thread.githubMetadata.links.filter((link) => {
@@ -811,7 +820,14 @@ export class EmailsController {
   @Put(":id/read")
   async markAsRead(@Request() req, @Param("id") id: string) {
     const email = await this.emailsService.markAsRead(req.user.userId, id);
-    this.readStatusSyncService.queueProviderSync(req.user.userId, [id]);
+    const siblingIds = await this.emailsService.markWorkItemSiblingsRead(
+      req.user.userId,
+      [id],
+    );
+    this.readStatusSyncService.queueProviderSync(req.user.userId, [
+      id,
+      ...siblingIds,
+    ]);
     return prepareEmailForClient(email);
   }
 
@@ -825,10 +841,14 @@ export class EmailsController {
   @Post("bulk/read")
   async bulkMarkAsRead(@Request() req, @Body() body: { emailIds: string[] }) {
     await this.emailsService.bulkMarkAsRead(req.user.userId, body.emailIds);
-    this.readStatusSyncService.queueProviderSync(
+    const siblingIds = await this.emailsService.markWorkItemSiblingsRead(
       req.user.userId,
       body.emailIds,
     );
+    this.readStatusSyncService.queueProviderSync(req.user.userId, [
+      ...body.emailIds,
+      ...siblingIds,
+    ]);
     return { message: "Emails marked as read" };
   }
 

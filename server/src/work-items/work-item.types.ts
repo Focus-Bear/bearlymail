@@ -1,4 +1,4 @@
-import type { WorkItemSource } from "./work-item.constants";
+import type { WorkItemEvent, WorkItemSource } from "./work-item.constants";
 
 /** The stored fields of an email that work-item parsers read. */
 export interface WorkItemEmail {
@@ -19,12 +19,38 @@ export interface WorkItemRef {
    * issue is already known.
    */
   relatedKeys: string[];
-  /** The notification asks something of the user: review, assignment, mention. */
-  needsYou: boolean;
+  /**
+   * Other names the same item is known by in notifications that cannot carry
+   * its key. A GitHub PR's run emails name its title, not its number, so a PR
+   * notification also answers to `github:owner/repo:title:<title>`.
+   */
+  aliasKeys: string[];
+  /** What happened, in the tool-independent vocabulary. */
+  event: WorkItemEvent;
 }
 
 /** One tool's notification format. Returns null for mail it does not own. */
 export interface WorkItemParser {
   source: WorkItemSource;
   parse(email: WorkItemEmail): WorkItemRef | null;
+}
+
+/** One step of an item's history: an event and how many times in a row. */
+export interface WorkItemSummaryStep {
+  event: WorkItemEvent;
+  count: number;
+}
+
+/**
+ * An item's rolling history across all its notifications, oldest first:
+ * "opened → 3 comments → CI failed ×2 → merged", with low-signal events
+ * (pushes, field edits, green CI, bots) folded into `quietCount`.
+ */
+export interface WorkItemSummary {
+  steps: WorkItemSummaryStep[];
+  /** Steps dropped from the front so `steps` stays short. */
+  omittedSteps: number;
+  quietCount: number;
+  /** Every notification of the item, quiet ones included. */
+  total: number;
 }

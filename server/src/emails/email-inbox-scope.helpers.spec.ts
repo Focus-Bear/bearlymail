@@ -4,6 +4,7 @@ import {
   appendInboxScopeFilters,
   buildUserCategoryJoinSql,
   inboxRowLimit,
+  inboxWorkItemNewestThreadSql,
   isUserSentLast,
   shouldKeepInActionMode,
 } from "./email-inbox-scope.helpers";
@@ -129,5 +130,69 @@ describe("action-mode rule", () => {
     expect(
       shouldKeepInActionMode({ from: USER, keepInAction: true }, USER),
     ).toBe(true);
+  });
+});
+
+describe("inboxWorkItemNewestThreadSql", () => {
+  const originalFlag = process.env.WORK_ITEM_GROUPING_ENABLED;
+  afterEach(() => {
+    if (originalFlag === undefined) {
+      delete process.env.WORK_ITEM_GROUPING_ENABLED;
+    } else {
+      process.env.WORK_ITEM_GROUPING_ENABLED = originalFlag;
+    }
+  });
+
+  it("keeps ordinary mail and lists a work item only as its newest open, visible thread", () => {
+    const sql = inboxWorkItemNewestThreadSql();
+
+    expect(sql).toContain('thread."workItemKey" IS NULL OR NOT EXISTS');
+    expect(sql).toContain('sibling."workItemKey" = thread."workItemKey"');
+    expect(sql).toContain('sibling."isArchived" = false');
+    // A newer sibling that is still batched or snoozed does not hide the item.
+    expect(sql).toContain('sibling."batchReleaseAt" <= NOW()');
+    expect(sql).toContain('sibling."snoozeUntil" <= NOW()');
+    expect(sql).toMatch(
+      /\(\(SELECT MAX\(em\."receivedAt"\)[^)]*sibling\.id\), sibling\.id\) > \(/,
+    );
+  });
+
+  it("never lets an unstarred thread hide a starred one, so an item in Action stays there", () => {
+    const sql = inboxWorkItemNewestThreadSql();
+
+    expect(sql).toContain(
+      '(thread."starCount" = 0 AND sibling."starCount" > 0)',
+    );
+    expect(sql).toContain(
+      'OR ((thread."starCount" > 0) = (sibling."starCount" > 0))',
+    );
+  });
+
+  it("only lets a thread that passes the current filters hide another in its tab", () => {
+    const params: (string | number)[] = ["user-1"];
+    const { additionalFilters, siblingFilters, paramIndex } =
+      appendInboxScopeFilters(
+        { accountIds: ["acc-1"], minPriority: 30, assigneeId: "user-2" },
+        2,
+        params,
+        "e",
+      );
+
+    // Same conditions on the same params, so nothing extra is bound.
+    expect(siblingFilters).toBe(
+      additionalFilters
+        .replace(/thread\./g, "sibling.")
+        .replace(/\be\./g, "sibling_email."),
+    );
+    expect(params).toEqual(["user-1", "acc-1", "acc-1", "acc-1", 30, "user-2"]);
+    expect(paramIndex).toBe(7);
+    expect(inboxWorkItemNewestThreadSql(siblingFilters)).toContain(
+      `(thread."starCount" > 0) = (sibling."starCount" > 0)${siblingFilters})`,
+    );
+  });
+
+  it("adds nothing when work-item grouping is switched off", () => {
+    process.env.WORK_ITEM_GROUPING_ENABLED = "false";
+    expect(inboxWorkItemNewestThreadSql()).toBe("");
   });
 });

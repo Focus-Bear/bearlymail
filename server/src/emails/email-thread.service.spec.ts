@@ -20,6 +20,7 @@ describe("EmailThreadService", () => {
   const mockEmailRepository = {
     createQueryBuilder: jest.fn(),
     find: jest.fn(),
+    query: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -42,6 +43,49 @@ describe("EmailThreadService", () => {
 
   afterEach(() => {
     jest.clearAllMocks();
+  });
+
+  describe("getWorkItemEmails", () => {
+    it("shows every email of the item, across its threads, newest first", async () => {
+      mockEmailRepository.query.mockResolvedValueOnce([
+        { threadId: "issue-thread" },
+        { threadId: "pr-thread" },
+      ]);
+      mockEmailRepository.find.mockImplementation(
+        ({ where }: { where: { threadId: string } }) =>
+          Promise.resolve(
+            where.threadId === "issue-thread"
+              ? [
+                  {
+                    id: "issue-opened",
+                    receivedAt: new Date("2026-12-01T09:00:00Z"),
+                  },
+                ]
+              : [
+                  {
+                    id: "pr-opened",
+                    receivedAt: new Date("2026-12-02T09:00:00Z"),
+                  },
+                  {
+                    id: "pr-merged",
+                    receivedAt: new Date("2026-12-03T09:00:00Z"),
+                  },
+                ],
+          ),
+      );
+
+      const emails = await service.getWorkItemEmails(
+        "user-123",
+        { id: "pr-merged", threadId: "pr-thread" },
+        { order: "DESC" },
+      );
+
+      expect(emails.map((email) => email.id)).toEqual([
+        "pr-merged",
+        "pr-opened",
+        "issue-opened",
+      ]);
+    });
   });
 
   describe("getThreadEmails", () => {

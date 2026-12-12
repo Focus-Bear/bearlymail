@@ -39,6 +39,12 @@ import { User } from "./user.entity";
 @Index("IDX_email_threads_userId_workItemKey", ["userId", "workItemKey"], {
   where: '"workItemKey" IS NOT NULL',
 })
+// For finding a work item by another name (a PR's title, from its run emails)
+@Index(
+  "IDX_email_threads_userId_workItemAliasKey",
+  ["userId", "workItemAliasKey"],
+  { where: '"workItemAliasKey" IS NOT NULL' },
+)
 // For batch-status queries
 @Index(["userId", "isBatched", "batchReleaseAt"])
 @Index(["userId", "syncStatus", "syncStatusUpdatedAt"])
@@ -323,13 +329,28 @@ export class EmailThread {
   })
   workItemKey: string | null;
 
+  /**
+   * No longer used; kept only so the database and this entity match until a
+   * later release drops the column. Left out of every query, so dropping it
+   * cannot break the servers still running when that migration runs.
+   */
   @Column({
     type: "timestamptz",
     nullable: true,
-    comment:
-      "receivedAt of the newest notification in this thread addressed to the user (review requested, assigned, mentioned). Anchors the work item's category so later broadcast updates cannot move it.",
+    select: false,
+    insert: false,
+    update: false,
   })
-  workItemNeedsYouAt: Date | null;
+  workItemNeedsYouAt?: Date | null;
+
+  @Column({
+    type: "varchar",
+    length: 64,
+    nullable: true,
+    comment:
+      "HMAC fingerprint of another name this thread's work item goes by in notifications that cannot carry its key — a GitHub PR's title, which its Actions run emails print instead of its number. Lets those emails join the item. Null when the item has no such name.",
+  })
+  workItemAliasKey: string | null;
 
   @Column({
     type: "varchar",

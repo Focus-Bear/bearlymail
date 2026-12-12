@@ -1,7 +1,8 @@
 /**
- * The category header stacks the action buttons (Archive All + overflow ⋮) onto
- * a line BELOW the category name on mobile, so the name is no longer truncated
- * by the buttons. Desktop keeps the single-row layout.
+ * The category header is one wrapping row: the action buttons (Archive All + overflow ⋮)
+ * sit beside the name when they fit and wrap below it when they don't. The name wraps
+ * instead of truncating. On mobile the padding is tighter and the name block has no
+ * minimum width, so a short name shares its row with the actions.
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
@@ -49,15 +50,34 @@ function getHeaderRow(): HTMLElement {
 }
 
 describe('CategoryAccordion — mobile header layout', () => {
-  it('stacks name and actions vertically on mobile', () => {
+  it('uses a compact wrapping row on mobile so the actions only drop below a name that needs the room', () => {
     mockBreakpoints.mockReturnValue({ isMobile: true, isTablet: false, isDesktop: false });
     renderAccordion();
-    expect(getHeaderRow().style.flexDirection).toBe('column');
+    const header = getHeaderRow();
+    expect(header.style.flexDirection).toBe('row');
+    expect(header.style.flexWrap).toBe('wrap');
+    expect(header.style.padding).toBe('0.5rem 1rem');
+    const identity = header.firstElementChild as HTMLElement;
+    expect(identity.style.minWidth).toBe('0px');
+    // A zero flex-basis would keep the actions on the row and squeeze a long name into a sliver.
+    expect(identity.style.flex).toBe('1 1 auto');
   });
 
-  it('keeps a single horizontal row on desktop', () => {
+  it('keeps the roomier wrapping row on desktop', () => {
     mockBreakpoints.mockReturnValue({ isMobile: false, isTablet: false, isDesktop: true });
     renderAccordion();
-    expect(getHeaderRow().style.flexDirection).toBe('row');
+    const header = getHeaderRow();
+    expect(header.style.flexDirection).toBe('row');
+    expect(header.style.flexWrap).toBe('wrap');
+    expect(header.style.padding).toBe('1rem 1.5rem');
+  });
+
+  it('wraps a long category name instead of cutting it off', () => {
+    mockBreakpoints.mockReturnValue({ isMobile: true, isTablet: false, isDesktop: false });
+    renderAccordion();
+    const name = screen.getByText('A very long category name that would be truncated');
+    expect(name.style.whiteSpace).toBe('');
+    expect(name.style.textOverflow).toBe('');
+    expect(name.style.overflowWrap).toBe('anywhere');
   });
 });

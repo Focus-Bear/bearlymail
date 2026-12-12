@@ -1,4 +1,10 @@
-import { forwardRef, Inject, Injectable, Logger } from "@nestjs/common";
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import type { PgBoss } from "pg-boss";
 import { In, Repository } from "typeorm";
@@ -19,6 +25,7 @@ import { decryptUserContextEntityForApi } from "../encryption/entity-api-decrypt
 import { getJobPriority } from "../queue/job-priorities";
 import { allocateUniqueCategoryKey } from "../utils/category-key.util";
 import { parseCategoryName } from "../utils/category-name.util";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { RULE_CATEGORY_SOURCE } from "./category-precedence.helper";
 import { EmailCrudService } from "./email-crud.service";
 import { EmailProviderManager } from "./email-provider-manager.service";
@@ -62,7 +69,7 @@ export class EmailArchiveService {
       this.logger.warn(
         `[Archive] Email not found: userId=${userId}, emailId=${emailId}`,
       );
-      throw new Error(ERROR_MESSAGES.EMAIL_NOT_FOUND);
+      throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
     }
     if (!email.threadId) {
       this.logger.warn(
@@ -195,6 +202,8 @@ export class EmailArchiveService {
       {
         isArchived: true,
         lastUserOperationAt: now,
+        // Archiving is the user dealing with the mention; a new one re-flags it.
+        githubMentionedAt: null,
         syncStatus: "unsynced",
         syncStatusUpdatedAt: now,
       },
@@ -347,7 +356,7 @@ export class EmailArchiveService {
       where: { id: emailId, userId },
     });
     if (!email || !email.emailThreadId)
-      throw new Error("Email or thread not found");
+      throw new NotFoundException("Email or thread not found");
 
     const thread = await this.emailThreadRepository.findOne({
       where: { id: email.emailThreadId, userId },
@@ -422,6 +431,13 @@ export class EmailArchiveService {
         // a category the user set by hand — including an explicit "Other".
         categorySource: "user" as const,
       },
+    );
+
+    // The user filed one notification of a PR/issue/task: file the rest of
+    // that item with it.
+    await alignWorkItemCategoryAfterWrite(
+      this.emailThreadRepository,
+      thread.id,
     );
 
     this.logger.log(

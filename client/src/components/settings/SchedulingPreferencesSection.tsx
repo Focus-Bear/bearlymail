@@ -5,7 +5,6 @@ import { TFunction } from 'i18next';
 import { theme } from 'theme/theme';
 
 import { API_URL } from 'config/api';
-import { COLOR_NAMED_WHITE } from 'constants/colors';
 import { EMOJI_CALENDAR } from 'constants/emojis';
 import {
   DAYS_IN_MONTH_30,
@@ -15,9 +14,11 @@ import {
   SCHEDULING_GAP_45_MIN,
   SHORT_TIMEOUT_MS,
 } from 'constants/numbers';
-import { STRING_NONE, STRING_UTC } from 'constants/strings';
+import { STRING_UTC } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 
+import { AdvancedSettings } from './AdvancedSettings';
+import { BookingLinkSetting } from './BookingLinkSetting';
 import SchedulePreset from './SchedulePreset';
 import { formatHour } from './SchedulingPreferencesHelpers';
 import TimezoneSelect from './TimezoneSelect';
@@ -32,6 +33,7 @@ interface SchedulingPreferences {
   deepWorkHoursPerDay: number;
   slotDurationMinutes: number;
   timezone: string;
+  bookingPageEnabled: boolean;
 }
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
@@ -142,72 +144,38 @@ const SchedulingForm: React.FC<SchedulingFormProps> = ({
         ))}
       </select>
     </div>
-    <div id="scheduling-slot-duration">
-      <div style={labelStyle}>{t('settings.schedulingPreferences.slotDuration')}</div>
-      <select
-        value={prefs.slotDurationMinutes}
-        onChange={event => savePrefs({ slotDurationMinutes: Number(event.target.value) })}
-        style={selectStyle}
-      >
-        {SLOT_DURATION_OPTIONS.map(slotMinute => (
-          <option key={slotMinute} value={slotMinute}>
-            {t('settings.schedulingPreferences.slotDurationMinutes', { count: slotMinute })}
-          </option>
-        ))}
-      </select>
-    </div>
-    <div id="scheduling-timezone">
-      <div style={labelStyle}>{t('settings.schedulingPreferences.timezone')}</div>
-      <TimezoneSelect value={prefs.timezone} onChange={timezone => savePrefs({ timezone })} />
-    </div>
     {userId && (
-      <div id="scheduling-booking-link">
-        <div style={labelStyle}>{t('settings.schedulingPreferences.bookingLink')}</div>
-        <p
-          style={{
-            fontSize: theme.typography.fontSize.lg,
-            color: theme.colors.text.tertiary,
-            marginBottom: theme.spacing.sm,
-            marginTop: 0,
-          }}
-        >
-          {t('settings.schedulingPreferences.bookingLinkDescription')}
-        </p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: theme.spacing.sm, flexWrap: 'wrap' }}>
-          <div
-            style={{
-              flex: 1,
-              minWidth: '200px',
-              padding: `${theme.spacing.xs} ${theme.spacing.sm}`,
-              borderRadius: theme.borderRadius.sm,
-              border: `1px solid ${theme.colors.border.medium}`,
-              fontSize: theme.typography.fontSize.lg,
-              backgroundColor: theme.colors.background.default,
-              color: theme.colors.text.secondary,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >{`${window.location.origin}/book/${userId}`}</div>
-          <button
-            onClick={onCopyLink}
-            style={{
-              padding: `${theme.spacing.xs} ${theme.spacing.md}`,
-              borderRadius: theme.borderRadius.sm,
-              border: STRING_NONE,
-              backgroundColor: linkCopied ? theme.colors.accent.success : theme.colors.primary.main,
-              color: COLOR_NAMED_WHITE,
-              fontSize: theme.typography.fontSize.lg,
-              fontWeight: theme.typography.fontWeight.medium,
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-            }}
+      <BookingLinkSetting
+        userId={userId}
+        isEnabled={prefs.bookingPageEnabled !== false}
+        onToggle={bookingPageEnabled => savePrefs({ bookingPageEnabled })}
+        linkCopied={linkCopied}
+        onCopyLink={onCopyLink}
+        labelStyle={labelStyle}
+      />
+    )}
+    <AdvancedSettings summary={t('settings.advanced.scheduling')}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.lg }}>
+        <div id="scheduling-slot-duration">
+          <div style={labelStyle}>{t('settings.schedulingPreferences.slotDuration')}</div>
+          <select
+            value={prefs.slotDurationMinutes}
+            onChange={event => savePrefs({ slotDurationMinutes: Number(event.target.value) })}
+            style={selectStyle}
           >
-            {linkCopied ? t('settings.schedulingPreferences.linkCopied') : t('settings.schedulingPreferences.copyLink')}
-          </button>
+            {SLOT_DURATION_OPTIONS.map(slotMinute => (
+              <option key={slotMinute} value={slotMinute}>
+                {t('settings.schedulingPreferences.slotDurationMinutes', { count: slotMinute })}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div id="scheduling-timezone">
+          <div style={labelStyle}>{t('settings.schedulingPreferences.timezone')}</div>
+          <TimezoneSelect value={prefs.timezone} onChange={timezone => savePrefs({ timezone })} />
         </div>
       </div>
-    )}
+    </AdvancedSettings>
   </div>
 );
 
@@ -224,6 +192,7 @@ export const SchedulingPreferencesSection: React.FC = () => {
     deepWorkHoursPerDay: 2,
     slotDurationMinutes: 30,
     timezone: browserTimezone,
+    bookingPageEnabled: true,
   });
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);

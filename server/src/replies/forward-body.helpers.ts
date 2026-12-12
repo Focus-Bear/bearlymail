@@ -1,4 +1,20 @@
 import { Email } from "../database/entities/email.entity";
+import {
+  receivedEmailText,
+  toPlainTextBody,
+} from "../utils/plain-text-body.util";
+
+/** The blank line between the note, the forward header and the original. */
+const PLAIN_PARAGRAPH_BREAK = "\n\n";
+const HTML_PARAGRAPH_BREAK = "<br><br>";
+
+/**
+ * The user's note followed by the separator, or nothing when there is no note,
+ * so a forward sent without one starts at the "Forwarded message" header
+ * instead of with blank lines.
+ */
+const leadingNote = (note: string, separator: string): string =>
+  note.trim() ? `${note}${separator}` : "";
 
 /** Escape the HTML-significant characters so text renders literally. */
 const escapeHtml = (value: string): string =>
@@ -10,7 +26,7 @@ const escapeHtml = (value: string): string =>
  * email's metadata and content.
  */
 export function buildForwardBody(
-  userText: string,
+  userText: string | null,
   originalEmail: Email,
 ): string {
   const fromDisplay = originalEmail.fromName
@@ -25,10 +41,15 @@ export function buildForwardBody(
     `To: ${originalEmail.to ?? ""}`,
   ].join("\n");
 
-  // Prefer HTML body if available so rich content survives forwarding
-  const originalBody = originalEmail.htmlBody || originalEmail.body || "";
+  // This is the text part, so no tags (#514); the rich content is carried by
+  // buildForwardHtmlBody.
+  const originalBody = receivedEmailText(originalEmail);
 
-  return `${userText}\n\n${header}\n\n${originalBody}`;
+  const note = leadingNote(
+    toPlainTextBody(userText ?? ""),
+    PLAIN_PARAGRAPH_BREAK,
+  );
+  return `${note}${header}${PLAIN_PARAGRAPH_BREAK}${originalBody}`;
 }
 
 /**
@@ -38,7 +59,7 @@ export function buildForwardBody(
  * when the message is rendered as HTML — plain \n collapses in HTML clients.
  */
 export function buildForwardHtmlBody(
-  userHtml: string,
+  userHtml: string | null,
   originalEmail: Email,
 ): string {
   const fromDisplay = originalEmail.fromName
@@ -58,5 +79,6 @@ export function buildForwardHtmlBody(
   const originalBody =
     originalEmail.htmlBody || escapeHtml(originalEmail.body || "");
 
-  return `${userHtml}<br><br>${header}<br><br>${originalBody}`;
+  const note = leadingNote(userHtml ?? "", HTML_PARAGRAPH_BREAK);
+  return `${note}${header}${HTML_PARAGRAPH_BREAK}${originalBody}`;
 }

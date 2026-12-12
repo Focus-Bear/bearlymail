@@ -2,28 +2,50 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiEdit3 } from 'react-icons/fi';
 import { theme } from 'theme/theme';
-import { Email } from 'types/email';
+import { AutoDraftReason, Email } from 'types/email';
 
 import { shouldShowPhishingAlert } from 'components/email-detail/emailPhishingWarning.helpers';
-import { EMOJI_CHECK, EMOJI_NOTE } from 'constants/emojis';
+import { GithubMentionBadge } from 'components/inbox/GithubMentionBadge';
+import { DRAFT_REASON_KIND_FAQ, PERCENT_SCALE } from 'constants/drafts';
+import { EMOJI_CHECK, EMOJI_NOTE, EMOJI_PHISHING } from 'constants/emojis';
 
 const EMOJI_ROBOT = '🤖';
-const EMOJI_PHISHING = '🛑';
 
 interface MetadataIndicatorsProps {
   email: Email;
 }
 
-/**
- * "Reply draft ready": the auto-responder saved a reply on this thread that the
- * user hasn't sent, edited or discarded yet (draft delivery mode).
- */
-const AutoResponseDraftBadge: React.FC = () => {
+interface DraftBadgeText {
+  label: string;
+  title: string;
+}
+
+/** What the badge says, and why the draft was made when BearlyMail recorded a reason. */
+function useDraftBadgeText(reason: AutoDraftReason | null | undefined): DraftBadgeText {
   const { t } = useTranslation();
+  if (reason?.kind !== DRAFT_REASON_KIND_FAQ) {
+    return { label: t('inbox.autoResponseDraftBadge'), title: t('inbox.autoResponseDraftBadgeTitle') };
+  }
+  return {
+    label: t('inbox.faqDraftBadge'),
+    title: t('inbox.faqDraftBadgeTitle', {
+      question: reason.question,
+      confidence: Math.round(reason.confidence * PERCENT_SCALE),
+    }),
+  };
+}
+
+/**
+ * "Reply draft ready": the auto-responder, an AI assistant or a Q&A match saved
+ * a reply on this thread that the user hasn't sent, edited or discarded yet.
+ * A Q&A draft says which saved question it answers and how sure the match was.
+ */
+const AutoResponseDraftBadge: React.FC<{ reason?: AutoDraftReason | null }> = ({ reason }) => {
+  const { label, title } = useDraftBadgeText(reason);
   return (
     <span
       data-testid="auto-response-draft-badge"
-      title={t('inbox.autoResponseDraftBadgeTitle')}
+      title={title}
       style={{
         fontSize: theme.typography.fontSize.xs,
         color: theme.colors.primary.main,
@@ -36,7 +58,7 @@ const AutoResponseDraftBadge: React.FC = () => {
       }}
     >
       <FiEdit3 size={12} aria-hidden />
-      {t('inbox.autoResponseDraftBadge')}
+      {label}
     </span>
   );
 };
@@ -45,8 +67,10 @@ export const MetadataIndicators: React.FC<MetadataIndicatorsProps> = ({ email })
   const { t } = useTranslation();
   const hasAutoResponseMetadata = email.autoResponseCount !== undefined && email.autoResponseCount > 0;
   const showPhishingBadge = shouldShowPhishingAlert(email.phishingConfidence);
+  const isGithubMention = Boolean(email.githubMentionedAt);
 
   const hasIndicators =
+    isGithubMention ||
     (email.actionItemsCount !== undefined && email.actionItemsCount > 0) ||
     email.hasPrivateNote ||
     hasAutoResponseMetadata ||
@@ -68,6 +92,7 @@ export const MetadataIndicators: React.FC<MetadataIndicatorsProps> = ({ email })
         alignItems: 'center',
       }}
     >
+      {isGithubMention && <GithubMentionBadge />}
       {showPhishingBadge && (
         <span
           data-testid="phishing-badge"
@@ -85,7 +110,7 @@ export const MetadataIndicators: React.FC<MetadataIndicatorsProps> = ({ email })
           {EMOJI_PHISHING} {t('inbox.phishingFlag')}
         </span>
       )}
-      {email.hasAutoResponseDraft && <AutoResponseDraftBadge />}
+      {email.hasAutoResponseDraft && <AutoResponseDraftBadge reason={email.autoDraftReason} />}
       {hasAutoResponseMetadata && (
         <span
           style={{

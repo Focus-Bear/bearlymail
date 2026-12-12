@@ -20,15 +20,27 @@ import { DebugView } from 'components/inbox/DebugView';
 import { EmailListItem } from 'components/inbox/EmailListItem';
 import { EmailListStates } from 'components/inbox/EmailListStates';
 import { FollowUpActions } from 'components/inbox/FollowUpActions';
-import { hasPendingCategorisation, OtherProtoGroup } from 'components/inbox/inboxCategoryHelpers';
+import {
+  hasPendingCategorisation,
+  isClientDerivedCategory,
+  OtherProtoGroup,
+} from 'components/inbox/inboxCategoryHelpers';
 import { familyGroupingAppliesTo, orderCategoriesByFamily } from 'components/inbox/inboxFamilyGrouping';
 import { InboxFamilyHeader } from 'components/inbox/InboxFamilyHeader';
 import { ProtoCategorySubAccordion } from 'components/inbox/ProtoCategorySubAccordion';
 import { AnalysingPriorityCategory } from 'components/inbox/states/AnalysingPriorityCategory';
 import { ScheduledEmailsManager } from 'components/scheduled-emails/ScheduledEmailsManager';
+import { SentEmailsPanel } from 'components/sent-emails/SentEmailsPanel';
 import { API_URL } from 'config/api';
 import { INBOX_FETCH_LIMIT } from 'constants/numbers';
-import { CATEGORY_OTHER, MODE_FOLLOW_UP, MODE_SCHEDULED, MODE_TRIAGE, PARAM_CATEGORY_IDS } from 'constants/strings';
+import {
+  CATEGORY_OTHER,
+  MODE_FOLLOW_UP,
+  MODE_SCHEDULED,
+  MODE_SENT,
+  MODE_TRIAGE,
+  PARAM_CATEGORY_IDS,
+} from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 import { OTHER_FAMILY, useCategoryFamilyMap } from 'hooks/useCategoryFamilies';
 import { useCategoryPagination } from 'hooks/useCategoryPagination';
@@ -448,7 +460,8 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
       <CategoryAccordion
         key={categoryKey}
         category={categoryName}
-        categoryId={categoryItem.id}
+        // A client-derived section has no server category behind it to configure.
+        categoryId={isClientDerivedCategory(categoryItem) ? null : categoryItem.id}
         categoryKey={categoryKey}
         family={family}
         emails={categoryEmails}
@@ -642,7 +655,7 @@ next.add(family);
       {orderedCategories.map((categoryItem, catIdx) => {
         const categoryKey = getCategoryKey(categoryItem.id, categoryItem.name);
         const isExpanded = expandedCategories.has(categoryKey);
-        const isLoaded = (loadedCategoryNames ?? []).includes(categoryKey);
+        const isLoaded = isClientDerivedCategory(categoryItem) || (loadedCategoryNames ?? []).includes(categoryKey);
         const group = emailCategoryMap.get(categoryKey);
         const categoryEmails = group?.emails ?? [];
 
@@ -806,12 +819,18 @@ export interface InboxEmailListPanelProps {
   existingFollowUpCount?: number;
   /** Primary CTA on the guided peek prompt: go deal with the waiting Action work. */
   onTakeAction?: () => void;
+  /** Opens the Follow Up tab from the guided next-step sentence. */
+  onOpenFollowUp?: () => void;
+  /** Whether a filter is narrowing this tab's list (Triage-scoped priority filters excluded outside Triage). */
+  hasActiveFilters?: boolean;
   /** Called when user asks to peek at lower-priority emails (min=null, max=High floor) */
   onUnlockPriorityTier?: (minPriority: number | null, maxPriority: number | null) => void;
   /** Called when user clicks "Show all emails" to clear the priority filter */
   onClearFilters?: () => void;
   /** Count of threads not yet prioritised (priorityScore IS NULL) — used for the virtual "Analysing priority..." category */
   unprioritisedCount?: number;
+  /** Leaves the Sent view for the inbox tab the user came from. */
+  onBackFromSent?: () => void;
 }
 
 export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => {
@@ -867,9 +886,12 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
     existingActionCount,
     existingFollowUpCount,
     onTakeAction,
+    onOpenFollowUp,
+    hasActiveFilters,
     onUnlockPriorityTier,
     onClearFilters,
     unprioritisedCount,
+    onBackFromSent,
   } = props;
 
   const { isDebugModeEnabled } = useDebugMode();
@@ -946,8 +968,8 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
     renderItem,
   };
 
-  // Scheduled mode: render ScheduledEmailsManager inside the inbox shell
-  if (mode === MODE_SCHEDULED) {
+  // Scheduled and Sent load their own lists; render them inside the inbox shell
+  if (mode === MODE_SCHEDULED || mode === MODE_SENT) {
     return (
       <div
         ref={emailListRef}
@@ -962,7 +984,11 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
         }}
       >
         <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-          <ScheduledEmailsManager />
+          {mode === MODE_SENT ? (
+            <SentEmailsPanel onOpenEmail={onEmailSelect} onBack={onBackFromSent} />
+          ) : (
+            <ScheduledEmailsManager />
+          )}
         </div>
       </div>
     );
@@ -975,9 +1001,13 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
       style={{
         flex: panelFlex,
         overflowY: 'auto',
+        // No top padding on the scroller itself: sticky category headers pin to the
+        // padding edge, so cards scrolling past showed in that strip above the header.
+        // The inner wrapper carries the top gap instead. On a phone the side gutter is 16px:
+        // at 4px the cards ran almost to the screen edges.
         padding: isMobile
-          ? `${theme.spacing.sm} ${theme.spacing.xs}`
-          : `${theme.spacing.md} ${theme.spacing.lg} ${theme.spacing.lg}`,
+          ? `0 ${theme.spacing.md} ${theme.spacing.sm}`
+          : `0 ${theme.spacing.lg} ${theme.spacing.lg}`,
         transition: splitView.isResizing ? 'none' : 'flex 0.3s ease',
         borderRight: computeEmailListBorderRight(splitView, isMobile),
         minWidth: 0,
@@ -987,6 +1017,7 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
         style={{
           maxWidth: splitView.selectedEmailId ? '100%' : '1000px',
           margin: '0 auto',
+          paddingTop: isMobile ? theme.spacing.sm : theme.spacing.md,
           display: 'flex',
           flexDirection: 'column',
           gap: isMobile ? theme.spacing.xs : theme.spacing.md,
@@ -1023,6 +1054,8 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
           existingActionCount={existingActionCount}
           existingFollowUpCount={existingFollowUpCount}
           onTakeAction={onTakeAction}
+          onOpenFollowUp={onOpenFollowUp}
+          hasActiveFilters={hasActiveFilters}
           onUnlockPriorityTier={onUnlockPriorityTier}
           onClearFilters={onClearFilters}
         />

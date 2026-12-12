@@ -3,12 +3,20 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { isUUID } from "class-validator";
 import { In, MoreThan, Repository } from "typeorm";
 
+import { GooglePermissionRequiredException } from "../auth/exceptions/google-permission-required.exception";
+import { assertGooglePermission } from "../auth/google-permission.guard";
+import {
+  GMAIL_WRITE_ACTION,
+  GOOGLE_PERMISSION_GROUP,
+} from "../constants/google-oauth-scopes";
 import { MCP_SERVER } from "../constants/mcp-server.constants";
 import { HOURS_PER_DAY } from "../constants/time-constants";
 import { AuditLog } from "../database/entities/audit-log.entity";
 import { EmailSendQueueService } from "../email-send-queue/email-send-queue.service";
 import { EmailProviderManager } from "../emails/email-provider-manager.service";
 import { EmailsService } from "../emails/emails.service";
+import { UsersService } from "../users/users.service";
+import { toSendableHtmlBody } from "./mcp-send-body.helpers";
 import { McpCallContext } from "./mcp-server.types";
 import {
   McpToolInputError,
@@ -21,6 +29,8 @@ import {
 
 const UUID_MAX_LENGTH = 36;
 const MCP_SEND_AUDIT_ACTIONS = Object.values(MCP_SERVER.AUDIT_ACTIONS);
+const GMAIL_SEND_PERMISSION_MISSING =
+  "BearlyMail doesn't have permission to send from this Gmail account yet. Ask the user to send one email from BearlyMail and allow sending when Google asks, then try again.";
 
 interface QueuedSend {
   sendId: string;
@@ -61,6 +71,26 @@ function queuedResult(queued: QueuedSend, options: SendOptions) {
 }
 
 /**
+ * Addresses a send went to, from its audit metadata. A reply with no explicit
+ * recipients still goes to the original sender, so every send counts as one.
+ */
+function recipientCountOf(metadata: unknown): number {
+  const count = (metadata as { recipientCount?: unknown } | null)
+    ?.recipientCount;
+  return typeof count === "number" && count > 0 ? count : 1;
+}
+
+/** Refuses a message addressed to more people than one message may reach. */
+function assertRecipientTotal(...lists: Array<string[] | undefined>): void {
+  const total = lists.reduce((sum, list) => sum + (list?.length ?? 0), 0);
+  if (total > MCP_SERVER.MAX_RECIPIENTS_PER_MESSAGE) {
+    throw new McpToolInputError(
+      `A message can have at most ${MCP_SERVER.MAX_RECIPIENTS_PER_MESSAGE} addresses across to, cc and bcc`,
+    );
+  }
+}
+
+/**
  * The MCP tools that send mail. Both go through the same background send
  * queue as the web app, so signatures, open tracking, follow-up reminders and
  * failure retries behave identically. Every send is audited, and the audit
@@ -76,6 +106,7 @@ export class McpSendToolsService {
     private readonly emailSendQueueService: EmailSendQueueService,
     @InjectRepository(AuditLog)
     private readonly auditLogRepository: Repository<AuditLog>,
+    private readonly usersService: UsersService,
   ) {}
 
   async sendReply(context: McpCallContext, args: ToolArgs) {
@@ -84,16 +115,20 @@ export class McpSendToolsService {
     if (!isUUID(emailId)) {
       throw new McpToolInputError("`emailId` must be a BearlyMail email id");
     }
-    const body = requiredString(args, "body", MCP_SERVER.MAX_SEND_BODY_LENGTH);
+    const body = toSendableHtmlBody(
+      requiredString(args, "body", MCP_SERVER.MAX_SEND_BODY_LENGTH),
+    );
     const to = optionalEmailList(args, "to");
     const cc = optionalEmailList(args, "cc");
     const bcc = optionalEmailList(args, "bcc");
+    assertRecipientTotal(to, cc, bcc);
     const options = parseSendOptions(args);
 
     const email = await this.emailsService.getEmailById(userId, emailId);
     if (!email) {
       throw new McpToolInputError(`No email found with id ${emailId}`);
     }
+    await this.assertCanSendFromGmail(userId);
 
     const queued = await this.sendWithinLimit(
       context,
@@ -131,7 +166,10 @@ export class McpSendToolsService {
       "subject",
       MCP_SERVER.MAX_SUBJECT_LENGTH,
     );
-    const body = requiredString(args, "body", MCP_SERVER.MAX_SEND_BODY_LENGTH);
+    const body = toSendableHtmlBody(
+      requiredString(args, "body", MCP_SERVER.MAX_SEND_BODY_LENGTH),
+    );
+    assertRecipientTotal(to, cc, bcc);
     const options = parseSendOptions(args);
 
     const provider = await this.emailProviderManager.getPrimaryProvider(userId);
@@ -140,6 +178,7 @@ export class McpSendToolsService {
         "The user has no email account connected to BearlyMail",
       );
     }
+    await this.assertCanSendFromGmail(userId);
 
     const toRecipients = (addresses: string[] | undefined) =>
       addresses?.map((email) => ({ email }));
@@ -162,6 +201,27 @@ export class McpSendToolsService {
   }
 
   /**
+   * A read-only Gmail grant can't send. The web app asks Google for the
+   * permission before queueing; over MCP there's no browser to ask, so refuse
+   * up front rather than report "Queued" for a send the queue will reject.
+   */
+  private async assertCanSendFromGmail(userId: string): Promise<void> {
+    try {
+      await assertGooglePermission(
+        this.usersService,
+        userId,
+        GOOGLE_PERMISSION_GROUP.GMAIL_SEND,
+        GMAIL_WRITE_ACTION.SEND,
+      );
+    } catch (error: unknown) {
+      if (error instanceof GooglePermissionRequiredException) {
+        throw new McpToolInputError(GMAIL_SEND_PERMISSION_MISSING);
+      }
+      throw error;
+    }
+  }
+
+  /**
    * Holds a per-user lock while it counts, queues and audits, so the count
    * always includes every send before it. The lock is released with the
    * transaction, and works across web tasks because it lives in Postgres.
@@ -178,7 +238,8 @@ export class McpSendToolsService {
         `${MCP_SERVER.SEND_LOCK_PREFIX}${userId}`,
       ]);
       const auditLogs = manager.getRepository(AuditLog);
-      const sentInWindow = await auditLogs.count({
+      const sends = await auditLogs.find({
+        select: { id: true, metadata: true },
         where: {
           userId,
           action: In(MCP_SEND_AUDIT_ACTIONS),
@@ -187,9 +248,21 @@ export class McpSendToolsService {
           ),
         },
       });
-      if (sentInWindow >= MCP_SERVER.SEND_LIMIT_PER_HOUR) {
+      if (sends.length >= MCP_SERVER.SEND_LIMIT_PER_HOUR) {
         throw new McpToolInputError(
           `Send limit reached: at most ${MCP_SERVER.SEND_LIMIT_PER_HOUR} messages per hour can be sent through this connection. Try again later.`,
+        );
+      }
+      const recipientsInWindow = sends.reduce(
+        (total, send) => total + recipientCountOf(send.metadata),
+        0,
+      );
+      if (
+        recipientsInWindow + recipientCountOf(metadata) >
+        MCP_SERVER.SEND_RECIPIENTS_PER_HOUR
+      ) {
+        throw new McpToolInputError(
+          `Recipient limit reached: at most ${MCP_SERVER.SEND_RECIPIENTS_PER_HOUR} addresses per hour can be mailed through this connection. Try again later.`,
         );
       }
 

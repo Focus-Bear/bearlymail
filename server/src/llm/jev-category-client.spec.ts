@@ -1,4 +1,4 @@
-import { JEV } from "../constants/jev.constants";
+import { JEV, JEV_TWO_STAGE } from "../constants/jev.constants";
 import { JevCategoryClient } from "./jev-category-client";
 import { LLM_OP_CATEGORISE_SUMMARY } from "./llm-operations";
 
@@ -9,6 +9,10 @@ const PARAMS = {
   categories: [{ name: "QA passed", description: "Verified fixes" }],
 };
 const API_KEY = "test-only";
+const CONFIDENCE_LOG_DECIMALS = 2;
+const LOGGED_THRESHOLD = JEV.MIN_ACCEPTED_CONFIDENCE.toFixed(
+  CONFIDENCE_LOG_DECIMALS,
+);
 const response = (choice = "1", confidence = 1) => ({
   model: JEV.DEFAULT_MODEL,
   answers: {
@@ -53,7 +57,7 @@ describe("JevCategoryClient", () => {
     );
     // Content-free: decision, confidence and shape only, never names or email text.
     expect(logger.log).toHaveBeenCalledWith(
-      "[JEV-CONFIDENCE] decision=categorise_summary outcome=accepted confidence=1.00 threshold=0.90 options=2 chose_none=false margin=1.00 family_confidence=1.00",
+      `[JEV-CONFIDENCE] decision=categorise_summary outcome=accepted confidence=1.00 threshold=${LOGGED_THRESHOLD} options=2 chose_none=false margin=1.00 family_confidence=1.00`,
     );
     expect(fetchMock).toHaveBeenCalledWith(
       JEV.API_URL,
@@ -80,7 +84,7 @@ describe("JevCategoryClient", () => {
       expect(usage.logUsage).toHaveBeenCalledTimes(1);
       expect(logger.log).toHaveBeenCalledWith(
         expect.stringContaining(
-          `outcome=below_threshold confidence=${confidence.toFixed(2)} threshold=0.90`,
+          `outcome=below_threshold confidence=${confidence.toFixed(2)} threshold=${LOGGED_THRESHOLD}`,
         ),
       );
     },
@@ -99,11 +103,26 @@ describe("JevCategoryClient", () => {
     });
   });
 
-  it("does not report a pick it was trusted with", async () => {
+  it("reports a pick it was trusted with as accepted, not declined", async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify(response())));
     const onDeclined = jest.fn();
-    await client.categorise(PARAMS, CREDENTIALS, onDeclined);
+    const onAccepted = jest.fn();
+    await client.categorise(PARAMS, CREDENTIALS, onDeclined, onAccepted);
     expect(onDeclined).not.toHaveBeenCalled();
+    expect(onAccepted).toHaveBeenCalledWith({
+      categoryName: "QA passed",
+      confidence: 1,
+      family: { family: "GitHub / Issues", confidence: 1 },
+    });
+  });
+
+  it("does not report a below-threshold pick as accepted", async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify(response("1", 0.84))),
+    );
+    const onAccepted = jest.fn();
+    await client.categorise(PARAMS, CREDENTIALS, undefined, onAccepted);
+    expect(onAccepted).not.toHaveBeenCalled();
   });
 
   it("accepts the threshold boundary", async () => {
@@ -172,5 +191,84 @@ describe("JevCategoryClient", () => {
       ),
     ).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  describe("two-stage (JEV_TWO_STAGE_CATEGORISATION=true)", () => {
+    const FAMILY_PARAMS = {
+      ...PARAMS,
+      categories: [
+        { name: "Github QA failed issues", description: "QA rejected" },
+        { name: "Github QA passed issues", description: "QA verified" },
+        { name: "Newsletters" },
+      ],
+    };
+    const answerTo = (questionId: string, choice: string) => ({
+      model: JEV.DEFAULT_MODEL,
+      answers: {
+        [questionId]: {
+          type: "choice",
+          choice,
+          confidence: 0.95,
+          // Both stages here offer three options: "0" (Other), "1" and "2".
+          probabilities: { "0": 0, "1": 0, "2": 0, [choice]: 0.95 },
+        },
+      },
+      usage: { input_tokens: 50, output_tokens: 5 },
+    });
+    const twoStage = new JevCategoryClient(
+      (key) => (key === JEV_TWO_STAGE.ENABLED_ENV ? "true" : undefined),
+      logger,
+      usage,
+    );
+
+    it("asks for the family, then the category, logging usage for both calls", async () => {
+      fetchMock
+        .mockResolvedValueOnce(
+          new Response(
+            JSON.stringify(answerTo(JEV_TWO_STAGE.FAMILY_QUESTION_ID, "1")),
+          ),
+        )
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify(answerTo(JEV.QUESTION_ID, "2"))),
+        );
+      const onAccepted = jest.fn();
+      const result = await twoStage.categorise(
+        FAMILY_PARAMS,
+        CREDENTIALS,
+        undefined,
+        onAccepted,
+      );
+      expect(onAccepted).toHaveBeenCalledWith(
+        expect.objectContaining({
+          categoryName: "Github QA passed issues",
+          decision: JEV_TWO_STAGE.DECISION,
+        }),
+      );
+      expect(result).toEqual(
+        expect.objectContaining({
+          categoryNumber: 2,
+          categoryName: "Github QA passed issues",
+        }),
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(usage.logUsage).toHaveBeenCalledTimes(2);
+    });
+
+    it("stays single-stage when grouping would not shrink the choice", async () => {
+      fetchMock.mockResolvedValue(new Response(JSON.stringify(response())));
+      await twoStage.categorise(PARAMS, CREDENTIALS);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(logger.log).toHaveBeenCalledWith(
+        expect.stringContaining("decision=categorise_summary outcome="),
+      );
+    });
+
+    it("stays single-stage when the flag is off", async () => {
+      fetchMock.mockResolvedValue(
+        new Response(JSON.stringify(answerTo(JEV.QUESTION_ID, "2"))),
+      );
+      await client.categorise(FAMILY_PARAMS, CREDENTIALS);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
   });
 });

@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
+import { NextStepWorkLinks } from 'components/inbox/states/NextStepWorkLinks';
+
 interface ProgressiveUnlockPromptProps {
   /** Action conversations waiting at the start of this Triage session. */
   actionCount: number;
@@ -9,6 +11,8 @@ interface ProgressiveUnlockPromptProps {
   followUpCount: number;
   /** Primary (healthy default): go deal with the waiting Action work. */
   onTakeAction: () => void;
+  /** Opens the Follow Up tab from the next-step sentence. */
+  onOpenFollowUp?: () => void;
   /** Secondary (de-emphasised): peek at the lower-priority new emails. */
   onPeek: () => void;
 }
@@ -24,15 +28,10 @@ export const ProgressiveUnlockPrompt: React.FC<ProgressiveUnlockPromptProps> = (
   actionCount,
   followUpCount,
   onTakeAction,
+  onOpenFollowUp,
   onPeek,
 }) => {
   const { t } = useTranslation();
-
-  const hasWork = actionCount > 0 || followUpCount > 0;
-  const workSummary = t('inbox.guidedPeek.workSummary', {
-    action: t('inbox.guidedPeek.actionCount', { count: actionCount }),
-    followUp: t('inbox.guidedPeek.followUpCount', { count: followUpCount }),
-  });
 
   return (
     <div
@@ -55,9 +54,13 @@ export const ProgressiveUnlockPrompt: React.FC<ProgressiveUnlockPromptProps> = (
       >
         {t('inbox.guidedPeek.title')}
       </h3>
-      {hasWork && (
-        <p style={{ color: theme.colors.text.secondary, marginBottom: theme.spacing.lg }}>{workSummary}</p>
-      )}
+      <NextStepWorkLinks
+        actionCount={actionCount}
+        followUpCount={followUpCount}
+        onOpenAction={onTakeAction}
+        onOpenFollowUp={onOpenFollowUp}
+        style={{ color: theme.colors.text.secondary, marginBottom: theme.spacing.lg }}
+      />
       <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.md, alignItems: 'center' }}>
         <button
           onClick={onTakeAction}

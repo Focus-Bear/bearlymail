@@ -63,6 +63,7 @@ export const REPLY_PROMPT_IDS = {
   GENERATE_MEETING_REPLY: "generate_meeting_reply",
   GENERATE_FOLLOW_UP: "generate_follow_up",
   GENERATE_QA_ANSWER: "generate_qa_answer",
+  MATCH_FAQ_FOR_DRAFT: "match_faq_for_draft",
 } as const;
 
 /**
@@ -110,6 +111,8 @@ export const UTILITY_PROMPT_IDS = {
   SUGGEST_CATEGORY_RULES: "suggest_category_rules",
   CATEGORISE_SUMMARY: "categorise_summary",
   CATEGORISE_SUMMARY_JEV: "categorise_summary_jev",
+  CATEGORISE_SUMMARY_JEV_GITHUB: "categorise_summary_jev_github",
+  CATEGORISE_SUMMARY_JEV_FAMILY: "categorise_summary_jev_family",
   SUGGEST_PROTO_CATEGORY: "suggest_proto_category",
   IDENTIFY_CUSTOM_LABELS: "identify_custom_labels",
   DERIVE_RULE_EXCLUSIONS: "derive_rule_exclusions",
@@ -201,6 +204,10 @@ const PROMPT_FILE_MAP: Array<{
     key: CLASSIFICATION_PROMPT_IDS.CLASSIFY_EMAIL_TYPE,
   },
   { file: "generate-qa-answer.md", key: REPLY_PROMPT_IDS.GENERATE_QA_ANSWER },
+  {
+    file: "match-faq-for-draft.md",
+    key: REPLY_PROMPT_IDS.MATCH_FAQ_FOR_DRAFT,
+  },
   { file: "detect-opt-out.md", key: UTILITY_PROMPT_IDS.DETECT_OPT_OUT },
   { file: "redact-names.md", key: UTILITY_PROMPT_IDS.REDACT_NAMES },
   {
@@ -252,6 +259,14 @@ const PROMPT_FILE_MAP: Array<{
   {
     file: "categorise-summary-jev.md",
     key: UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV,
+  },
+  {
+    file: "categorise-summary-jev-github.md",
+    key: UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV_GITHUB,
+  },
+  {
+    file: "categorise-summary-jev-family.md",
+    key: UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV_FAMILY,
   },
   {
     file: "suggest-proto-category.md",

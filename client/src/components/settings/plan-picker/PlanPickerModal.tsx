@@ -6,6 +6,7 @@ import { theme } from 'theme/theme';
 
 import { UPGRADE_MAILTO_HREF } from 'components/settings/plan-picker/planPicker.constants';
 import { PlanTierCard } from 'components/settings/plan-picker/PlanTierCard';
+import { useBillingPortal } from 'components/settings/plan-picker/useBillingPortal';
 import {
   PHASE_REDIRECTING,
   usePlanPurchase,
@@ -121,12 +122,15 @@ export const PlanPickerModal: React.FC<PlanPickerModalProps> = ({
   const { t } = useTranslation();
   const { data: tiers, isLoading, isError } = usePlanTiers(isOpen);
   const { phase, purchasingTierId, startPurchase } = usePlanPurchase();
+  const { isOpening: isOpeningBillingPortal, openBillingPortal } = useBillingPortal();
 
   if (!isOpen) {
     return null;
   }
 
   const inAppCheckout = canPurchase;
+  // A second Checkout would start a second subscription alongside the first.
+  const changesGoThroughPortal = inAppCheckout && volumeUsage?.hasStripeSubscription === true;
   const currentTierId = volumeUsage?.planStatus === PLAN_STATUS_ACTIVE ? volumeUsage.tier : undefined;
 
   const renderAction = (tier: PlanTier): React.ReactNode => {
@@ -144,6 +148,20 @@ export const PlanPickerModal: React.FC<PlanPickerModalProps> = ({
       return (
         <button style={{ ...actionButtonStyle, opacity: DISABLED_OPACITY, cursor: 'default' }} disabled>
           {t('team.settings.planPicker.currentPlan')}
+        </button>
+      );
+    }
+    if (changesGoThroughPortal) {
+      return (
+        <button
+          style={{ ...actionButtonStyle, opacity: isOpeningBillingPortal ? DISABLED_OPACITY : 1 }}
+          disabled={isOpeningBillingPortal}
+          onClick={openBillingPortal}
+          data-testid={`plan-manage-billing-${tier.id}`}
+        >
+          {isOpeningBillingPortal
+            ? t('team.settings.planPicker.openingBillingPortal')
+            : t('team.settings.planPicker.manageBilling')}
         </button>
       );
     }
@@ -187,6 +205,7 @@ export const PlanPickerModal: React.FC<PlanPickerModalProps> = ({
           </div>
         )}
         {showMemberNote && <p style={noteStyle}>{t('team.settings.planPicker.memberNote')}</p>}
+        {changesGoThroughPortal && <p style={noteStyle}>{t('team.settings.planPicker.changeInBillingNote')}</p>}
         {!showMemberNote && !inAppCheckout && <p style={noteStyle}>{t('team.settings.planPicker.contactNote')}</p>}
       </div>
     </div>

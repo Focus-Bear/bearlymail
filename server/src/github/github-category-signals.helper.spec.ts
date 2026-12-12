@@ -7,7 +7,9 @@ import {
   needsGithubMetadataRefresh,
   selectMetadataLinkForEmail,
   ThreadGithubMetadata,
+  withoutUnsettledGithubFacts,
 } from "./github-category-signals.helper";
+import { parseGithubFactsFields } from "./github-facts-fields";
 
 const GITHUB_SENDER = "qa-tester <notifications@github.com>";
 const EMAIL_RECEIVED_AT = new Date("2026-09-01T10:00:00.000Z");
@@ -255,6 +257,20 @@ describe("formatGithubFactsForPrompt", () => {
 
     expect(formatGithubFactsForPrompt(signals!)).toContain("no fetched status");
   });
+
+  it("round-trips through parseGithubFactsFields", () => {
+    const signals = buildGithubCategorySignals(commentEmail(), issueMetadata());
+
+    expect(
+      parseGithubFactsFields(formatGithubFactsForPrompt(signals!)),
+    ).toEqual(
+      expect.objectContaining({
+        githubItem: "issue #812 Focus-Bear/Mac-App",
+        githubState: "open",
+        githubProjectStatus: "QA passed (Mac App roadmap)",
+      }),
+    );
+  });
 });
 
 describe("trace formatting", () => {
@@ -282,5 +298,36 @@ describe("trace formatting", () => {
         null,
       ),
     ).toBeNull();
+  });
+});
+
+describe("withoutUnsettledGithubFacts", () => {
+  it("returns fresh signals unchanged", () => {
+    const signals = buildGithubCategorySignals(commentEmail(), issueMetadata());
+
+    expect(withoutUnsettledGithubFacts(signals)).toBe(signals);
+  });
+
+  it("drops the volatile facts of a fetch that predates the email but keeps the author kind", () => {
+    const signals = buildGithubCategorySignals(
+      commentEmail(),
+      issueMetadata({}, FETCHED_BEFORE_EMAIL),
+    );
+
+    const settled = withoutUnsettledGithubFacts(signals);
+
+    expect(settled).toEqual(
+      expect.objectContaining({
+        state: null,
+        projectStatuses: [],
+        labels: [],
+        authorKind: "human",
+        metadataStale: true,
+      }),
+    );
+  });
+
+  it("passes null through", () => {
+    expect(withoutUnsettledGithubFacts(null)).toBeNull();
   });
 });

@@ -1,0 +1,61 @@
+/**
+ * On a phone the snooze form puts its label on its own line, lets the input fill the row,
+ * makes Confirm / Cancel thumb-sized and uses 16px input text (smaller makes iOS Safari
+ * zoom in on focus). Desktop keeps the compact inline form.
+ */
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { Email } from 'types/email';
+
+import { SnoozeInputForm } from 'components/inbox/actions/SnoozeInputForm';
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
+}));
+
+vi.mock('utils/posthog', () => ({ captureEvent: vi.fn() }));
+
+const breakpoints = vi.hoisted(() => ({ isMobile: false }));
+vi.mock('hooks/useResponsiveBreakpoints', () => ({
+  useResponsiveBreakpoints: () => ({ isMobile: breakpoints.isMobile, isTablet: false, isDesktop: !breakpoints.isMobile }),
+}));
+
+const email = { id: 'email-1' } as Email;
+
+function renderForm(snoozeValue = '') {
+  render(
+    <SnoozeInputForm
+      email={email}
+      snoozeValue={snoozeValue}
+      onValueChange={vi.fn()}
+      onConfirm={vi.fn()}
+      onCancel={vi.fn()}
+    />
+  );
+}
+
+describe('SnoozeInputForm layout', () => {
+  afterEach(() => {
+    breakpoints.isMobile = false;
+  });
+
+  it('gives Confirm and Cancel a thumb-sized height and a 16px input on mobile', () => {
+    breakpoints.isMobile = true;
+    renderForm('4h');
+
+    expect(screen.getByRole('button', { name: 'common.confirm' }).style.minHeight).toBe('40px');
+    expect(screen.getByRole('button', { name: 'common.cancel' }).style.minHeight).toBe('40px');
+    const input = screen.getByPlaceholderText('emailActions.snoozePlaceholder');
+    expect(input.style.fontSize).toBe('1rem');
+    expect(input.style.minWidth).toBe('0px');
+    expect(screen.getByText('emailActions.snoozeUntil').style.flexBasis).toBe('100%');
+  });
+
+  it('keeps the compact inline form on desktop', () => {
+    renderForm('4h');
+
+    expect(screen.getByRole('button', { name: 'common.confirm' }).style.minHeight).toBe('');
+    expect(screen.getByPlaceholderText('emailActions.snoozePlaceholder').style.width).toBe('120px');
+    expect(screen.getByText('emailActions.snoozeUntil').style.flexBasis).toBe('');
+  });
+});

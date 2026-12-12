@@ -2,11 +2,12 @@ import {
   JEV,
   JEV_DECISION_KINDS,
   JEV_DECISIONS,
+  JEV_ROLLOUT,
 } from "../../constants/jev.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
 import type { LLMRequest } from "../llm.types";
 import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "../llm-operations";
-import { JevDecisionClient } from "./jev-decision-client";
+import { isJevDecisionEnabled, JevDecisionClient } from "./jev-decision-client";
 
 const API_KEY = "test-only";
 const REQUEST: LLMRequest = {
@@ -26,6 +27,9 @@ describe("JevDecisionClient", () => {
   const logger = { warn: jest.fn(), log: jest.fn() };
   let config: Record<string, string | undefined>;
   const client = new JevDecisionClient((key) => config[key], logger, usage);
+  const decideOutput = async (
+    ...args: Parameters<JevDecisionClient["decide"]>
+  ) => (await client.decide(...args)).output;
   let fetchMock: jest.SpyInstance;
   const respondWith = (body: unknown) =>
     fetchMock.mockResolvedValue(new Response(JSON.stringify(body)));
@@ -41,7 +45,7 @@ describe("JevDecisionClient", () => {
 
   it("returns the caller's JSON contract when Jev is confident", async () => {
     respondWith(jevResponse(0.99));
-    expect(await client.decide(REQUEST, "user-1", CREDENTIALS)).toBe(
+    expect(await decideOutput(REQUEST, "user-1", CREDENTIALS)).toBe(
       '{"matches":true}',
     );
     expect(usage.logUsage).toHaveBeenCalledWith(
@@ -72,7 +76,7 @@ describe("JevDecisionClient", () => {
 
   it("falls back when an answer is below the confidence threshold", async () => {
     respondWith(jevResponse(0.6));
-    expect(await client.decide(REQUEST, undefined, CREDENTIALS)).toBeNull();
+    expect(await decideOutput(REQUEST, undefined, CREDENTIALS)).toBeNull();
     expect(logger.log).toHaveBeenCalledWith(
       "[JEV-CONFIDENCE] decision=evaluate-workflow-condition outcome=below_threshold confidence=0.20 threshold=0.80",
     );
@@ -92,7 +96,7 @@ describe("JevDecisionClient", () => {
       usage: { input_tokens: 1, output_tokens: 1 },
     });
     expect(
-      await client.decide(
+      await decideOutput(
         {
           ...REQUEST,
           jevDecision: {
@@ -129,7 +133,7 @@ describe("JevDecisionClient", () => {
     "makes no request when %s",
     async (_case, request, overrides, credentials) => {
       config = { ...config, ...overrides };
-      expect(await client.decide(request, undefined, credentials)).toBeNull();
+      expect(await decideOutput(request, undefined, credentials)).toBeNull();
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
@@ -138,7 +142,7 @@ describe("JevDecisionClient", () => {
     fetchMock.mockResolvedValue(new Response("", { status: 403 }));
     const onRejected = jest.fn();
     expect(
-      await client.decide(REQUEST, "user-1", {
+      await decideOutput(REQUEST, "user-1", {
         apiKey: "user-jev-key",
         onRejected,
       }),
@@ -146,11 +150,175 @@ describe("JevDecisionClient", () => {
     expect(onRejected).toHaveBeenCalledTimes(1);
   });
 
+  describe("priority shadow", () => {
+    const PRIORITY_REQUEST: LLMRequest = {
+      prompt: "Score this email.",
+      jevDecision: {
+        kind: JEV_DECISION_KINDS.PRIORITY_SCORES,
+        input: { assignedCategoryName: "Investors", hasGoals: false },
+      },
+    };
+    const respondWithUrgency = (confidence: number) =>
+      respondWith({
+        model: JEV.DEFAULT_MODEL,
+        answers: {
+          newsletter: { type: "noul", noul: 0.01 },
+          urgencyScore: {
+            type: "score",
+            score: 3,
+            confidence,
+            probabilities: {
+              "0": 0,
+              "1": 0,
+              "2": 1 - confidence,
+              "3": confidence,
+              "4": 0,
+            },
+          },
+        },
+        usage: { input_tokens: 1, output_tokens: 1 },
+      });
+    const shadowLines = () =>
+      logger.log.mock.calls
+        .map(([line]) => line as string)
+        .filter((line) => line.startsWith("[JEV-DECISION-SHADOW]"));
+
+    it("logs answer metrics beside the confidence line, accepted or not", async () => {
+      respondWithUrgency(0.95);
+      await client.decide(PRIORITY_REQUEST, undefined, CREDENTIALS);
+      expect(logger.log).toHaveBeenCalledWith(
+        expect.stringMatching(
+          /^\[JEV-ANSWER-METRICS\] decision=prioritise-email-prompts outcome=accepted .* urgencyScore\.points=75 /,
+        ),
+      );
+    });
+
+    it("returns the accepted output unchanged and never compares it", async () => {
+      respondWithUrgency(0.95);
+      const attempt = await client.decide(
+        PRIORITY_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(JSON.parse(attempt.output ?? "").result.urgencyScore).toBe(75);
+      attempt.compareWithFallback(
+        '{"result":{"urgencyScore":0,"goalAlignmentScore":0}}',
+        "gemini",
+      );
+      expect(shadowLines()).toEqual([]);
+    });
+
+    it("compares a below-threshold answer with the fallback's", async () => {
+      respondWithUrgency(0.6);
+      const attempt = await client.decide(
+        PRIORITY_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(attempt.output).toBeNull();
+      attempt.compareWithFallback(
+        '{"result":{"urgencyScore":80,"goalAlignmentScore":0}}',
+        "gemini",
+      );
+      expect(shadowLines()).toEqual([
+        expect.stringContaining(
+          "fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=75 fallback_urgency=80",
+        ),
+      ]);
+    });
+
+    it("does not shadow decisions that have not opted in", async () => {
+      respondWith(jevResponse(0.6));
+      const attempt = await client.decide(REQUEST, undefined, CREDENTIALS);
+      attempt.compareWithFallback('{"matches":true}', "gemini");
+      expect(logger.log).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it("falls back with a content-free warning when Jev fails", async () => {
     fetchMock.mockRejectedValue(new Error("Please pay invoice 104"));
-    expect(await client.decide(REQUEST, undefined, CREDENTIALS)).toBeNull();
+    expect(await decideOutput(REQUEST, undefined, CREDENTIALS)).toBeNull();
     expect(logger.warn).toHaveBeenCalledWith(
       expect.not.stringContaining("invoice"),
     );
+  });
+
+  describe("route telemetry", () => {
+    it("reports the outcome, latency and input-only cost of an answer", async () => {
+      respondWith({
+        ...jevResponse(0.99),
+        usage: { input_tokens: 1_000_000, output_tokens: 7 },
+      });
+      const { jev } = await client.decide(REQUEST, undefined, CREDENTIALS);
+      expect(jev.outcome).toBe("accepted");
+      expect(jev.latencyMs).toEqual(expect.any(Number));
+      // Jev bills input tokens only.
+      expect(jev.costUsd).toBeCloseTo(0.042);
+    });
+
+    it("reports an error when Jev fails, and skipped when it is not asked", async () => {
+      fetchMock.mockRejectedValue(new Error("timeout"));
+      const failed = await client.decide(REQUEST, undefined, CREDENTIALS);
+      expect(failed.jev).toEqual(
+        expect.objectContaining({ outcome: "error", costUsd: null }),
+      );
+      const skipped = await client.decide(REQUEST, undefined, null);
+      expect(skipped.jev).toEqual({
+        outcome: "skipped",
+        latencyMs: null,
+        costUsd: null,
+      });
+    });
+  });
+
+  describe("per-task switches", () => {
+    const enabled = (
+      env: Record<string, string>,
+      rollout?: (typeof JEV_ROLLOUT)[keyof typeof JEV_ROLLOUT],
+    ) =>
+      isJevDecisionEnabled(
+        (key) => env[key],
+        JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+        rollout,
+      );
+
+    it("runs a default-on task unless the global or per-task switch is off", () => {
+      expect(enabled({})).toBe(true);
+      expect(
+        enabled({ [JEV_DECISIONS.ENABLED_ENV]: ENV_BOOLEAN_STRING.FALSE }),
+      ).toBe(false);
+      expect(
+        enabled({
+          [JEV_DECISIONS.DISABLED_ENV]: `other, ${JEV_DECISION_KINDS.WORKFLOW_CONDITION}`,
+        }),
+      ).toBe(false);
+    });
+
+    it("keeps an opt-in task on its current model until it is opted in", () => {
+      expect(enabled({}, JEV_ROLLOUT.OPT_IN)).toBe(false);
+      expect(
+        enabled(
+          { [JEV_DECISIONS.OPT_IN_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION },
+          JEV_ROLLOUT.OPT_IN,
+        ),
+      ).toBe(true);
+      expect(
+        enabled(
+          {
+            [JEV_DECISIONS.OPT_IN_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+            [JEV_DECISIONS.DISABLED_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+          },
+          JEV_ROLLOUT.OPT_IN,
+        ),
+      ).toBe(false);
+    });
+
+    it("never asks Jev for a disabled task", async () => {
+      config = {
+        [JEV_DECISIONS.DISABLED_ENV]: JEV_DECISION_KINDS.WORKFLOW_CONDITION,
+      };
+      expect(await decideOutput(REQUEST, undefined, CREDENTIALS)).toBeNull();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
   });
 });

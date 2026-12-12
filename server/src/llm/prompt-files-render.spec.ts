@@ -192,12 +192,15 @@ describe("loaded prompts render with the variables the services pass", () => {
     hasDomainMismatch: true,
     senderDomain: "commbank-secure-verify.xyz",
     linkedDomains: ["commbank-secure-verify.xyz", "bit.ly"],
+    linkWrappers: ["Cisco Secure Email", "Google redirect"],
     suspiciousKeywords: ["account suspended/locked", "urgency language"],
     rawScore: 8,
     senderDisplayName: "CommBank",
     senderAuthSummary: "spf=pass, dkim=pass, dmarc=pass",
     linkTextMismatches: ["text shows commbank.com.au, link opens bit.ly"],
     accountThreats: ["account or sending paused/suspended"],
+    securityLures: ["if this was not you", "quotes your account details"],
+    offBrandLinkDomains: ["bit.ly"],
     redFlags: [
       PHISHING_RED_FLAGS.BRAND_IMPERSONATION,
       PHISHING_RED_FLAGS.LINK_TEXT_MISMATCH,
@@ -216,6 +219,9 @@ describe("loaded prompts render with the variables the services pass", () => {
     expect(rendered).toContain(
       "Domains linked in body: commbank-secure-verify.xyz, bit.ly",
     );
+    expect(rendered).toContain(
+      "Mail-security gateways or redirectors the links pass through (the domains above are their destinations): Cisco Secure Email, Google redirect",
+    );
     expect(rendered).toContain("Domain mismatch detected: true");
     expect(rendered).toContain(
       "Suspicious keywords found: account suspended/locked, urgency language",
@@ -226,6 +232,12 @@ describe("loaded prompts render with the variables the services pass", () => {
     );
     expect(rendered).toContain(
       "Links whose visible text shows a different domain: text shows commbank.com.au, link opens bit.ly",
+    );
+    expect(rendered).toContain(
+      "Account-security pretexts found: if this was not you, quotes your account details",
+    );
+    expect(rendered).toContain(
+      "Linked domains unrelated to the brand the sender name claims: bit.ly",
     );
     expect(rendered).toContain(
       `Red flags from deterministic checks: ${PHISHING_RED_FLAGS.BRAND_IMPERSONATION}, ${PHISHING_RED_FLAGS.LINK_TEXT_MISMATCH}`,

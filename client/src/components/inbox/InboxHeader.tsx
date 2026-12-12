@@ -4,11 +4,12 @@ import { FiFilter } from 'react-icons/fi';
 import { theme } from 'theme/theme';
 import { InboxMode } from 'types/email';
 
-import { InboxHeaderActions, InboxHeaderTabs } from 'components/inbox/header';
+import { InboxHeaderActions, InboxHeaderTabs, InboxOverflowMenu } from 'components/inbox/header';
 import { COLOR_NAMED_WHITE, COLOR_TRANSPARENT } from 'constants/colors';
 import { BREAKPOINT_INBOX_HEADER_SINGLE_ROW } from 'constants/numbers';
 import { STRING_NONE } from 'constants/strings';
 import { ActionMoveFeedback } from 'hooks/useActionMoveFeedback';
+import { isFilterableMode } from 'hooks/useInboxFilters';
 import { useIsViewportNarrowerThan } from 'hooks/useIsViewportNarrowerThan';
 import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
 
@@ -119,6 +120,8 @@ interface InboxHeaderProps {
   actionTabRef: RefObject<HTMLButtonElement | null>;
   followUpTabRef: RefObject<HTMLButtonElement | null>;
   tabCounts?: TabCounts | null;
+  /** Threads the active tab's list shows while a priority filter hides some ("3 of 499"). */
+  activeTabVisibleCount?: number | null;
   onToggleMobileMenu?: () => void;
   // Filter props
   isFilterBarVisible: boolean;
@@ -130,6 +133,7 @@ interface InboxHeaderProps {
   isAdmin?: boolean;
   debugViewOpen?: boolean;
   onToggleDebug?: () => void;
+  onViewSentEmails?: () => void;
   onViewBlockedEmails?: () => void;
   onViewAutoRespondedEmails?: () => void;
   /** Signals that a prioritised email just moved to the Action tab. */
@@ -144,6 +148,7 @@ export const InboxHeader: React.FC<InboxHeaderProps> = ({
   actionTabRef,
   followUpTabRef,
   tabCounts,
+  activeTabVisibleCount,
   onToggleMobileMenu,
   isFilterBarVisible,
   hasActiveFilters,
@@ -153,6 +158,7 @@ export const InboxHeader: React.FC<InboxHeaderProps> = ({
   isAdmin,
   debugViewOpen,
   onToggleDebug,
+  onViewSentEmails,
   onViewBlockedEmails,
   onViewAutoRespondedEmails,
   actionMoveFeedback,
@@ -161,6 +167,7 @@ export const InboxHeader: React.FC<InboxHeaderProps> = ({
   const { isMobile, isTablet } = useResponsiveBreakpoints();
   const isNarrow = isMobile || isTablet;
   const isStacked = useIsViewportNarrowerThan(BREAKPOINT_INBOX_HEADER_SINGLE_ROW);
+  const isFilterable = isFilterableMode(mode);
 
   const tabs = (
     <InboxHeaderTabs
@@ -171,6 +178,7 @@ export const InboxHeader: React.FC<InboxHeaderProps> = ({
       actionTabRef={actionTabRef}
       followUpTabRef={followUpTabRef}
       tabCounts={tabCounts}
+      activeTabVisibleCount={activeTabVisibleCount}
       actionTabEmphasis={actionMoveFeedback?.tabEmphasis}
       onActionTabEmphasisEnd={actionMoveFeedback?.onTabEmphasisEnd}
       actionMovedCount={actionMoveFeedback?.movedCount}
@@ -213,14 +221,22 @@ export const InboxHeader: React.FC<InboxHeaderProps> = ({
 
           {!isStacked && tabs}
 
-          <FilterToggleButton
-            isFilterBarVisible={isFilterBarVisible}
-            hasActiveFilters={hasActiveFilters}
-            activeFilterCount={activeFilterCount}
-            onToggle={onToggleFilterBar}
+          {isFilterable && (
+            <FilterToggleButton
+              isFilterBarVisible={isFilterBarVisible}
+              hasActiveFilters={hasActiveFilters}
+              activeFilterCount={activeFilterCount}
+              onToggle={onToggleFilterBar}
+            />
+          )}
+
+          <InboxOverflowMenu
+            onViewSentEmails={onViewSentEmails}
+            onViewBlockedEmails={onViewBlockedEmails}
+            onViewAutoRespondedEmails={onViewAutoRespondedEmails}
           />
 
-          {hasActiveFilters && (
+          {isFilterable && hasActiveFilters && (
             <ClearFiltersButton
               onClear={onClearFilters}
               label={isMobile ? t('inbox.filters.clearAll') : t('inbox.filters.clear')}
@@ -233,8 +249,6 @@ export const InboxHeader: React.FC<InboxHeaderProps> = ({
           isAdmin={isAdmin}
           debugViewOpen={debugViewOpen}
           onToggleDebug={onToggleDebug}
-          onViewBlockedEmails={onViewBlockedEmails}
-          onViewAutoRespondedEmails={onViewAutoRespondedEmails}
         />
       </div>
       {isStacked && tabs}

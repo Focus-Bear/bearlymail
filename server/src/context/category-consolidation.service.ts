@@ -1,15 +1,18 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { In, Repository } from "typeorm";
+import { EntityManager, In, Repository } from "typeorm";
 
+import { CategoryArchiveStat } from "../database/entities/category-archive-stat.entity";
 import { CategoryFamily } from "../database/entities/category-family.entity";
 import { CategoryRule } from "../database/entities/category-rule.entity";
+import { CategoryRuleTombstone } from "../database/entities/category-rule-tombstone.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import {
   ContextKey,
   Source,
   UserContext,
 } from "../database/entities/user-context.entity";
+import { WorkflowRule } from "../database/entities/workflow-rule.entity";
 import { decryptUserContextEntityForApi } from "../encryption/entity-api-decrypt.util";
 import { LLMService } from "../llm/llm.service";
 import {
@@ -18,6 +21,12 @@ import {
 } from "../utils/category-name.util";
 import { CategoryFamilyService } from "./category-family.service";
 import { OTHER_FAMILY } from "./category-family.taxonomy";
+import {
+  CategoryMergeCounts,
+  CategoryMergeTarget,
+  mergeAlternateNames,
+  repointCategoryList,
+} from "./category-merge.helper";
 
 /** Categories with fewer than this many threads are folded into a sibling. */
 const RARELY_USED_MAX_THREADS = 5;
@@ -58,13 +67,21 @@ export interface PruneResult {
   prunedCategories: PrunedCategory[];
 }
 
-interface CategoryRecord {
-  contextId: string;
-  name: string;
+interface CategoryRecord extends CategoryMergeTarget {
   description: string;
   familyId: string | null;
   isUserAdded: boolean;
   threadCount: number;
+}
+
+/** The tables one category merge writes, from the injected repos or a transaction. */
+interface CategoryMergeRepositories {
+  contexts: Repository<UserContext>;
+  threads: Repository<EmailThread>;
+  rules: Repository<CategoryRule>;
+  tombstones: Repository<CategoryRuleTombstone>;
+  workflowRules: Repository<WorkflowRule>;
+  archiveStats: Repository<CategoryArchiveStat>;
 }
 
 /**
@@ -99,8 +116,14 @@ export class CategoryConsolidationService {
     private readonly emailThreadRepository: Repository<EmailThread>,
     @InjectRepository(CategoryRule)
     private readonly categoryRuleRepository: Repository<CategoryRule>,
+    @InjectRepository(CategoryRuleTombstone)
+    private readonly categoryRuleTombstoneRepository: Repository<CategoryRuleTombstone>,
     @InjectRepository(CategoryFamily)
     private readonly familyRepository: Repository<CategoryFamily>,
+    @InjectRepository(WorkflowRule)
+    private readonly workflowRuleRepository: Repository<WorkflowRule>,
+    @InjectRepository(CategoryArchiveStat)
+    private readonly archiveStatRepository: Repository<CategoryArchiveStat>,
     private readonly llmService: LLMService,
     private readonly categoryFamilyService: CategoryFamilyService,
   ) {}
@@ -406,7 +429,11 @@ export class CategoryConsolidationService {
         )[0];
       if (!target) continue;
 
-      const moved = await this.mergeCategoryInto(userId, live, target);
+      const { threadsMoved: moved } = await this.mergeCategoryInto(
+        userId,
+        live,
+        target,
+      );
       target.threadCount += live.threadCount;
       survivors.delete(candidate.contextId);
       pruned.push({ name: candidate.name, reason: "rarely-used" });
@@ -438,11 +465,12 @@ export class CategoryConsolidationService {
 
     let threadsReassigned = 0;
     for (const loser of losers) {
-      threadsReassigned += await this.mergeCategoryInto(
+      const { threadsMoved } = await this.mergeCategoryInto(
         userId,
         loser,
         survivor,
       );
+      threadsReassigned += threadsMoved;
     }
     survivor.threadCount += losers.reduce(
       (sum, loser) => sum + loser.threadCount,
@@ -469,27 +497,132 @@ export class CategoryConsolidationService {
   }
 
   /**
-   * Re-points a loser category's threads and rules to the survivor, then deletes
-   * the loser context. Returns the number of threads reassigned.
+   * Folds `loser` into `survivor`: re-points its threads, rules, deleted-rule
+   * tombstones and workflow conditions, drops its auto-archive counter, adds
+   * its names to the survivor's alternate names, then deletes the loser.
+   *
+   * Pass `manager` to run every write inside the caller's transaction (the MCP
+   * merge_categories tool merges several categories atomically); without it
+   * each write runs on its own, as consolidation always has.
    */
-  private async mergeCategoryInto(
+  async mergeCategoryInto(
     userId: string,
-    loser: CategoryRecord,
-    survivor: CategoryRecord,
-  ): Promise<number> {
-    const threadUpdate = await this.emailThreadRepository.update(
+    loser: CategoryMergeTarget,
+    survivor: CategoryMergeTarget,
+    manager?: EntityManager,
+  ): Promise<CategoryMergeCounts> {
+    const repos = this.mergeRepositories(manager);
+    const threadUpdate = await repos.threads.update(
       { userId, categoryId: loser.contextId },
       { categoryId: survivor.contextId },
     );
-
-    await this.categoryRuleRepository.update(
+    const ruleUpdate = await repos.rules.update(
       { userId, categoryId: loser.contextId },
       { categoryId: survivor.contextId, categoryName: survivor.name },
     );
+    // Deleted-rule memory follows the rules; deleting the loser would otherwise
+    // cascade it away and let the generator recreate them under the survivor.
+    const tombstoneUpdate = await repos.tombstones.update(
+      { userId, categoryId: loser.contextId },
+      { categoryId: survivor.contextId },
+    );
+    const workflowRulesRepointed = await this.repointWorkflowRules(
+      repos.workflowRules,
+      userId,
+      loser.contextId,
+      survivor.contextId,
+    );
+    // The counter tracks blind archive-alls of the loser's own batches; it has
+    // no FK, so it would linger forever. The survivor keeps its own counter.
+    await repos.archiveStats.delete({ userId, categoryId: loser.contextId });
+    await this.absorbAlternateNames(repos.contexts, userId, loser, survivor);
+    await repos.contexts.delete({ userId, contextId: loser.contextId });
 
-    await this.contextRepository.delete(loser.contextId);
+    return {
+      threadsMoved: threadUpdate.affected ?? 0,
+      rulesMoved: ruleUpdate.affected ?? 0,
+      tombstonesMoved: tombstoneUpdate.affected ?? 0,
+      workflowRulesRepointed,
+    };
+  }
 
-    return threadUpdate.affected ?? 0;
+  private mergeRepositories(
+    manager?: EntityManager,
+  ): CategoryMergeRepositories {
+    if (manager) {
+      return {
+        contexts: manager.getRepository(UserContext),
+        threads: manager.getRepository(EmailThread),
+        rules: manager.getRepository(CategoryRule),
+        tombstones: manager.getRepository(CategoryRuleTombstone),
+        workflowRules: manager.getRepository(WorkflowRule),
+        archiveStats: manager.getRepository(CategoryArchiveStat),
+      };
+    }
+    return {
+      contexts: this.contextRepository,
+      threads: this.emailThreadRepository,
+      rules: this.categoryRuleRepository,
+      tombstones: this.categoryRuleTombstoneRepository,
+      workflowRules: this.workflowRuleRepository,
+      archiveStats: this.archiveStatRepository,
+    };
+  }
+
+  /** Workflow conditions match on category id, so they follow the merge. */
+  private async repointWorkflowRules(
+    workflowRules: Repository<WorkflowRule>,
+    userId: string,
+    loserId: string,
+    survivorId: string,
+  ): Promise<number> {
+    const rules = await workflowRules.find({ where: { userId } });
+    const affected = rules.filter((rule) =>
+      rule.condition.categories?.includes(loserId),
+    );
+    for (const rule of affected) {
+      await workflowRules.update(
+        { id: rule.id, userId },
+        {
+          condition: {
+            ...rule.condition,
+            categories: repointCategoryList(
+              rule.condition.categories ?? [],
+              loserId,
+              survivorId,
+            ),
+          },
+        },
+      );
+    }
+    return affected.length;
+  }
+
+  private async absorbAlternateNames(
+    contexts: Repository<UserContext>,
+    userId: string,
+    loser: CategoryMergeTarget,
+    survivor: CategoryMergeTarget,
+  ): Promise<void> {
+    const rows = await contexts.find({
+      where: { userId, contextId: In([loser.contextId, survivor.contextId]) },
+      select: { contextId: true, alternateNames: true },
+    });
+    const alternateNamesOf = (contextId: string) =>
+      rows.find((row) => row.contextId === contextId)?.alternateNames ?? [];
+    const current = alternateNamesOf(survivor.contextId);
+    const merged = mergeAlternateNames(
+      { name: survivor.name, alternateNames: current },
+      [{ name: loser.name, alternateNames: alternateNamesOf(loser.contextId) }],
+    );
+    const isUnchanged =
+      merged.length === current.length &&
+      merged.every((name, index) => name === current[index]);
+    if (isUnchanged) return;
+    await contexts.update(
+      { userId, contextId: survivor.contextId },
+      { alternateNames: merged },
+    );
   }
 
   /**

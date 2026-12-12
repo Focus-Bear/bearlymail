@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { InboxMode } from 'types/email';
 
-import { MODE_ACTION, MODE_BLOCKED, MODE_FOLLOW_UP, MODE_TRIAGE } from 'constants/strings';
+import { MODE_ACTION, MODE_BLOCKED, MODE_FOLLOW_UP, MODE_SENT, MODE_TRIAGE } from 'constants/strings';
 
-const VALID_MODES: InboxMode[] = [MODE_TRIAGE, MODE_ACTION, MODE_FOLLOW_UP, MODE_BLOCKED];
+const VALID_MODES: InboxMode[] = [MODE_TRIAGE, MODE_ACTION, MODE_FOLLOW_UP, MODE_BLOCKED, MODE_SENT];
 
 function isValidMode(value: string | undefined): value is InboxMode {
   return value !== undefined && VALID_MODES.includes(value as InboxMode);

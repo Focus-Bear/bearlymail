@@ -15,9 +15,20 @@ import type {
   JevDecisionRegistry,
   McpToolCandidate,
 } from "./jev-decision.types";
+import { compareIncrementalPriority } from "./priority-shadow-compare";
 
 // Maps the five urgency-change levels onto the prompt's -30..+30 delta.
 const URGENCY_DELTA = { STEP: 15, MIN: -30 } as const;
+const URGENCY_CHANGE_CRITERIA = [
+  "Major decrease: resolved urgent issue (-30)",
+  "Moderate decrease (-15)",
+  "No material urgency change (0)",
+  "Moderate increase (+15)",
+  "Major increase: new emergency (+30)",
+];
+const URGENCY_DELTA_LEVELS = URGENCY_CHANGE_CRITERIA.map(
+  (_criterion, level) => URGENCY_DELTA.MIN + URGENCY_DELTA.STEP * level,
+);
 const STRING_SCHEMA_TYPE = "string";
 
 /** Every (tool, string argument) pair that could carry a sender's email. */
@@ -42,7 +53,7 @@ export const PRIORITY_AND_TOOL_DECISIONS: Pick<
   PriorityAndToolKinds
 > = {
   [JEV_DECISION_KINDS.INCREMENTAL_PRIORITY]: {
-    minConfidence: JEV_DECISIONS.STANDARD_MIN_CONFIDENCE,
+    minConfidence: JEV_DECISIONS.INCREMENTAL_PRIORITY_MIN_CONFIDENCE,
     questions: () => ({
       needsFullRecalc: noulQuestion(
         "Does the new message require full priority recalculation?",
@@ -54,13 +65,7 @@ export const PRIORITY_AND_TOOL_DECISIONS: Pick<
         type: JEV_QUESTION_TYPES.SCORE,
         instructions:
           "How much has urgency changed relative to the prior thread?",
-        criteria: [
-          "Major decrease: resolved urgent issue (-30)",
-          "Moderate decrease (-15)",
-          "No material urgency change (0)",
-          "Moderate increase (+15)",
-          "Major increase: new emergency (+30)",
-        ],
+        criteria: URGENCY_CHANGE_CRITERIA,
       },
     }),
     compose: (_input, answers) => {
@@ -86,6 +91,10 @@ export const PRIORITY_AND_TOOL_DECISIONS: Pick<
         generationRequired: false,
         usedKeys: tracked.usedKeys(),
       };
+    },
+    shadow: {
+      scoreLevels: { urgencyChange: URGENCY_DELTA_LEVELS },
+      compare: compareIncrementalPriority,
     },
   },
   [JEV_DECISION_KINDS.MCP_SENDER_TOOL]: {

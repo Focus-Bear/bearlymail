@@ -9,10 +9,12 @@ import { UserContext, ContextKey, Source } from '../src/database/entities/user-c
 import { SummarizationRule } from '../src/database/entities/summarization-rule.entity';
 import { BlockedSender } from '../src/database/entities/blocked-sender.entity';
 import { Contact } from '../src/database/entities/contact.entity';
+import { encryptionKeyProvider } from '../src/encryption/encryption-key-provider';
 import { EncryptionHelper } from '../src/encryption/encryption.helper';
 
 // Load environment variables from .env file
 config({ path: path.join(__dirname, '../.env') });
+encryptionKeyProvider.initialize();
 
 const dbHost = process.env.DB_HOST || 'localhost';
 const isLocal = dbHost === 'localhost' || dbHost === '127.0.0.1';
@@ -765,6 +767,8 @@ export async function seedQaUser(existingDataSource?: DataSource): Promise<void>
       console.log('QA user already exists — updating settings...');
       const hashedPassword = await bcrypt.hash(QA_PASSWORD, 10);
       qaUser.password = hashedPassword;
+      // Also repairs users this script created double-encrypted (see below).
+      qaUser.email = QA_EMAIL;
       qaUser.isApproved = true;
       qaUser.emailVerifiedAt = new Date();
       qaUser.hasSeenTour = true;
@@ -775,14 +779,10 @@ export async function seedQaUser(existingDataSource?: DataSource): Promise<void>
     } else {
       console.log('Creating QA user...');
       const hashedPassword = await bcrypt.hash(QA_PASSWORD, 10);
-      const encryptedEmail = EncryptionHelper.encrypt(QA_EMAIL);
-
-      if (!encryptedEmail) {
-        throw new Error('Failed to encrypt email. Check ENCRYPTION_KEY environment variable.');
-      }
-
       const newUser = userRepository.create({
-        email: encryptedEmail,
+        // The User entity's column transformer encrypts on save, so pass the
+        // plaintext address: encrypting here too stored it double-encrypted.
+        email: QA_EMAIL,
         emailHash,
         password: hashedPassword,
         name: QA_NAME,

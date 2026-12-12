@@ -37,6 +37,7 @@ import type { PgBoss } from "pg-boss";
 
 import { AuditService } from "../audit/audit.service";
 import { EmailProviderRequiredGuard } from "../auth/email-provider-required.guard";
+import { RequireGmailManagePermission } from "../auth/google-permission.guard";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { BatchScheduleService } from "../batch-schedule/batch-schedule.service";
 import { isUuid } from "../common/uuid.utils";
@@ -46,6 +47,7 @@ import {
 } from "../constants/domain-types";
 import { EML_DOWNLOAD } from "../constants/eml-download.constants";
 import { ERROR_MESSAGES } from "../constants/error-messages";
+import { GMAIL_WRITE_ACTION } from "../constants/google-oauth-scopes";
 import { HTTP_HEADERS } from "../constants/http-headers";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
@@ -59,15 +61,22 @@ import { decryptEmailEntityForApi } from "../encryption/entity-api-decrypt.util"
 import { fetchUserEmailsJobKey } from "../queue/job-dedupe";
 import { getJobPriority } from "../queue/job-priorities";
 import { EmailProcessingConsentGuard } from "../users/email-processing-consent.guard";
-import { sanitizeLogInput } from "../utils/sanitize-log";
 import { EmailAdminService } from "./email-admin.service";
+import { prepareEmailForClient } from "./email-client-view";
 import {
   BatchStatusPerformanceTracker,
   EMAIL_CONTROLLER_DEFAULTS,
+  parseOptionalFloatParam,
   resolveInboxBatchLimit,
+  splitCsvParam,
 } from "./email-controller.helpers";
 import { EmailEmlDownloadService } from "./email-eml-download.service";
 import { EmailExportJobService } from "./email-export-job.service";
+import {
+  assertEmailId,
+  assertValidStarCount,
+  parseStatsDays,
+} from "./email-request-validation";
 import {
   CategoryOverrideBody,
   ExportEmailBody,
@@ -125,20 +134,10 @@ export class EmailsController {
       offset: offsetParam,
       assigneeId,
     } = query;
-    const accountIds = accounts
-      ? accounts.split(",").filter(Boolean)
-      : undefined;
-    const categoryIdList = categoryIds
-      ? categoryIds.split(",").filter(Boolean)
-      : undefined;
-    const minPriorityValue =
-      minPriority !== undefined && minPriority !== ""
-        ? parseFloat(minPriority)
-        : undefined;
-    const maxPriorityValue =
-      maxPriority !== undefined && maxPriority !== ""
-        ? parseFloat(maxPriority)
-        : undefined;
+    const accountIds = splitCsvParam(accounts);
+    const categoryIdList = splitCsvParam(categoryIds);
+    const minPriorityValue = parseOptionalFloatParam(minPriority);
+    const maxPriorityValue = parseOptionalFloatParam(maxPriority);
 
     const pageSize = limitParam
       ? Math.max(1, parseInt(limitParam, 10))
@@ -581,7 +580,7 @@ export class EmailsController {
   @Get("stats")
   async getEmailStats(@Request() req, @Query("days") daysParam?: string) {
     const days = Math.min(
-      daysParam ? parseInt(daysParam, 10) : EMAIL_CONTROLLER_DEFAULTS.DAYS,
+      daysParam ? parseStatsDays(daysParam) : EMAIL_CONTROLLER_DEFAULTS.DAYS,
       EMAIL_CONTROLLER_DEFAULTS.MAX_DAYS,
     );
     const { userId } = req.user;
@@ -656,6 +655,7 @@ export class EmailsController {
 
   @Get(":id/priority-explanation")
   async getPriorityExplanation(@Request() req, @Param("id") id: string) {
+    assertEmailId(id);
     return this.emailsService.getPriorityExplanation(req.user.userId, id);
   }
 
@@ -681,20 +681,9 @@ export class EmailsController {
         req.user.userId,
         threadEmails,
       );
-    // Defence-in-depth: normalise attachments to null if not an array (see #1589)
-    return annotatedEmails.map((threadEmail) => {
-      if (
-        threadEmail.attachments !== null &&
-        threadEmail.attachments !== undefined &&
-        !Array.isArray(threadEmail.attachments)
-      ) {
-        console.warn(
-          `[getThread] email ${threadEmail.id} has non-array attachments (type=${typeof threadEmail.attachments}). Normalising to null.`,
-        );
-        return { ...threadEmail, attachments: null };
-      }
-      return threadEmail;
-    });
+    return annotatedEmails.map((threadEmail) =>
+      prepareEmailForClient({ ...threadEmail }),
+    );
   }
 
   @Get(":id")
@@ -704,21 +693,7 @@ export class EmailsController {
     // Showing the user their own sent message must never count as an open.
     email.body = stripTrackingPixels(email.body);
     email.htmlBody = stripTrackingPixels(email.htmlBody);
-
-    // Defence-in-depth: ensure attachments is always null or an Array.
-    // encryptedJsonTransformer returns `unknown` at runtime; if bad data is stored
-    // (e.g. a plain object instead of an array), normalise to null here so clients
-    // never receive a non-array value that would cause `?.some is not a function`.
-    if (
-      email.attachments !== null &&
-      email.attachments !== undefined &&
-      !Array.isArray(email.attachments)
-    ) {
-      console.warn(
-        `[getEmail] email ${sanitizeLogInput(id)} has non-array attachments (type=${typeof email.attachments}). Normalising to null.`,
-      );
-      (email as unknown as Record<string, unknown>).attachments = null;
-    }
+    prepareEmailForClient(email);
 
     if (email.emailThreadId) {
       const thread = await this.emailAdminService.getEmailThreadById(
@@ -837,14 +812,14 @@ export class EmailsController {
   async markAsRead(@Request() req, @Param("id") id: string) {
     const email = await this.emailsService.markAsRead(req.user.userId, id);
     this.readStatusSyncService.queueProviderSync(req.user.userId, [id]);
-    return email;
+    return prepareEmailForClient(email);
   }
 
   @Put(":id/unread")
   async markAsUnread(@Request() req, @Param("id") id: string) {
     const email = await this.emailsService.markAsUnread(req.user.userId, id);
     this.readStatusSyncService.queueProviderSync(req.user.userId, [id]);
-    return email;
+    return prepareEmailForClient(email);
   }
 
   @Post("bulk/read")
@@ -868,6 +843,7 @@ export class EmailsController {
   }
 
   @Post("bulk/archive")
+  @RequireGmailManagePermission(GMAIL_WRITE_ACTION.ARCHIVE)
   async bulkArchive(@Request() req, @Body() body: { emailIds: string[] }) {
     this.logger.log(
       `[Archive] Bulk archive request received for ${body.emailIds.length} emails, userId: ${req.user.userId}`,
@@ -891,7 +867,9 @@ export class EmailsController {
   }
 
   @Put(":id/archive")
+  @RequireGmailManagePermission(GMAIL_WRITE_ACTION.ARCHIVE)
   async archiveEmail(@Request() req, @Param("id") id: string) {
+    assertEmailId(id);
     this.logger.log(
       `[Archive] Archive request received for emailId: ${id}, userId: ${req.user.userId}`,
     );
@@ -911,26 +889,42 @@ export class EmailsController {
   }
 
   @Delete(":id")
+  @RequireGmailManagePermission(GMAIL_WRITE_ACTION.DELETE)
   async deleteEmail(@Request() req, @Param("id") id: string) {
+    assertEmailId(id);
     await this.emailsService.deleteEmail(req.user.userId, id);
     return { message: "Email deleted" };
   }
 
   @Put(":id/star")
+  @RequireGmailManagePermission(GMAIL_WRITE_ACTION.STAR)
   async toggleStar(@Request() req, @Param("id") id: string) {
-    return this.emailsService.toggleStar(req.user.userId, id);
+    assertEmailId(id);
+    return prepareEmailForClient(
+      await this.emailsService.toggleStar(req.user.userId, id),
+    );
   }
 
   @Put(":id/star-count")
+  @RequireGmailManagePermission(GMAIL_WRITE_ACTION.STAR)
   async setStarCount(
     @Request() req,
     @Param("id") id: string,
     @Body() body: { starCount: number },
   ) {
-    return this.emailsService.setStarCount(req.user.userId, id, body.starCount);
+    assertEmailId(id);
+    assertValidStarCount(body?.starCount);
+    return prepareEmailForClient(
+      await this.emailsService.setStarCount(
+        req.user.userId,
+        id,
+        body.starCount,
+      ),
+    );
   }
 
   @Post(":id/block-sender")
+  @RequireGmailManagePermission(GMAIL_WRITE_ACTION.BLOCK_SENDER)
   async blockSender(
     @Request() req,
     @Param("id") id: string,

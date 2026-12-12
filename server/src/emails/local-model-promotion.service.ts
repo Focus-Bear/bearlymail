@@ -24,6 +24,7 @@ import { LocalModelSupervisionService } from "../local-model/local-model-supervi
 import { bandMidpointScore } from "../local-model/priority-band";
 import { getJobPriority } from "../queue/job-priorities";
 import { parseCategoryName } from "../utils/category-name.util";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { BackgroundSummaryQueueService } from "./background-summary-queue.service";
 import {
   analyzedEmailFromEmail,
@@ -31,6 +32,8 @@ import {
 } from "./category-decision-trace.helper";
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
+import { detectExplicitUrgency } from "./explicit-urgency.helper";
+import { hasGithubMentionSignal } from "./github-mention-priority.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
 const METRIC_LOCAL_MODEL_SKIP = "LocalModelSkip";
@@ -109,6 +112,12 @@ export class LocalModelPromotionService {
       !email.emailThreadId ||
       !thread
     ) {
+      return false;
+    }
+    // The model's high-priority recall is weak; an explicitly urgent email
+    // always gets the LLM's judgement rather than a confident Low (#560); a
+    // GitHub mention of the user goes there too, where it is held at Urgent.
+    if (detectExplicitUrgency(email) || hasGithubMentionSignal(email, thread)) {
       return false;
     }
     try {
@@ -365,6 +374,10 @@ export class LocalModelPromotionService {
           categoryDecisionTrace: decisionTrace,
         },
       },
+    );
+    await alignWorkItemCategoryAfterWrite(
+      this.emailThreadRepository,
+      emailThreadId,
     );
     if (applied === 0) {
       this.logger.log(

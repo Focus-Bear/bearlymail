@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { getAxiosResponseErrorMessage } from './axios-error-message';
+import { getAxiosResponseErrorMessage, isBookingPageTurnedOff } from './axios-error-message';
 
 describe('getAxiosResponseErrorMessage', () => {
   afterEach(() => {
@@ -21,5 +21,15 @@ describe('getAxiosResponseErrorMessage', () => {
     vi.spyOn(axios, 'isAxiosError').mockReturnValue(true);
     const err = { response: { data: { message: ['a', 'b'] } } };
     expect(getAxiosResponseErrorMessage(err)).toBe('a, b');
+  });
+
+  it('spots a booking page the host turned off', () => {
+    vi.spyOn(axios, 'isAxiosError').mockReturnValue(true);
+    expect(isBookingPageTurnedOff({ response: { data: { error: 'BOOKING_PAGE_DISABLED' } } })).toBe(true);
+    expect(isBookingPageTurnedOff({ response: { data: { error: 'Not Found' } } })).toBe(false);
+  });
+
+  it('does not treat other errors as a turned-off page', () => {
+    expect(isBookingPageTurnedOff(new Error('x'))).toBe(false);
   });
 });

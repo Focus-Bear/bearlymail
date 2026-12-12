@@ -105,7 +105,8 @@ export interface CategoryDecisionAnalyzedEmail {
 export interface CategoryDecisionTrace {
   decidedAt: string;
   /** Which pipeline wrote the final answer. Mirrors `EmailThread.categorySource`. */
-  source: "user" | "rule" | "local" | "priority" | "summary" | null;
+  source:
+    "user" | "rule" | "local" | "priority" | "work_item" | "summary" | null;
   /** The concrete process that categorised the thread (for the debug UI). */
   writtenBy?: CategoryDecisionWriter;
   /** What triggered this categorisation run. */

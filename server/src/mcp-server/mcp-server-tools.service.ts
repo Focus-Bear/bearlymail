@@ -5,8 +5,15 @@ import {
   MCP_TOOL_NAMES,
   McpToolName,
 } from "../constants/mcp-server.constants";
-import { PatScope } from "../constants/personal-access-tokens.constants";
+import {
+  PAT_SCOPES,
+  PatScope,
+} from "../constants/personal-access-tokens.constants";
+import { McpCategoryMergeService } from "./mcp-category-merge.service";
+import { McpCategoryToolsService } from "./mcp-category-tools.service";
+import { McpDraftToolsService } from "./mcp-draft-tools.service";
 import { McpReadToolsService } from "./mcp-read-tools.service";
+import { McpRuleToolsService } from "./mcp-rule-tools.service";
 import { McpSendToolsService } from "./mcp-send-tools.service";
 import {
   JsonRpcError,
@@ -15,9 +22,12 @@ import {
 } from "./mcp-server.types";
 import {
   findToolSpec,
+  isToolAllowed,
   McpToolDefinition,
   toolsForScopes,
 } from "./mcp-server-tool-definitions";
+import { McpSettingsWriteLimiter } from "./mcp-settings-write-limiter.service";
+import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools.service";
 import { McpToolInputError, ToolArgs } from "./mcp-tool-args";
 
 type ToolHandler = (
@@ -47,7 +57,16 @@ export class McpServerToolsService {
   private readonly logger = new Logger(McpServerToolsService.name);
   private readonly handlers: Record<McpToolName, ToolHandler>;
 
-  constructor(readTools: McpReadToolsService, sendTools: McpSendToolsService) {
+  constructor(
+    readTools: McpReadToolsService,
+    sendTools: McpSendToolsService,
+    categoryTools: McpCategoryToolsService,
+    ruleTools: McpRuleToolsService,
+    draftTools: McpDraftToolsService,
+    categoryMerge: McpCategoryMergeService,
+    suggestedCategoryTools: McpSuggestedCategoryToolsService,
+    private readonly settingsWriteLimiter: McpSettingsWriteLimiter,
+  ) {
     this.handlers = {
       [MCP_TOOL_NAMES.LIST_IMPORTANT_EMAILS]: (context, args) =>
         readTools.listImportantEmails(context.principal.userId, args),
@@ -61,6 +80,44 @@ export class McpServerToolsService {
         sendTools.sendReply(context, args),
       [MCP_TOOL_NAMES.SEND_EMAIL]: (context, args) =>
         sendTools.sendEmail(context, args),
+      [MCP_TOOL_NAMES.CREATE_DRAFT]: (context, args) =>
+        draftTools.createDraft(context.principal.userId, args),
+      [MCP_TOOL_NAMES.UPDATE_DRAFT]: (context, args) =>
+        draftTools.updateDraft(context.principal.userId, args),
+      [MCP_TOOL_NAMES.LIST_DRAFTS]: (context, args) =>
+        draftTools.listDrafts(context.principal.userId, args),
+      [MCP_TOOL_NAMES.DELETE_DRAFT]: (context, args) =>
+        draftTools.deleteDraft(context.principal.userId, args),
+      [MCP_TOOL_NAMES.LIST_CATEGORIES]: (context) =>
+        categoryTools.listCategories(context),
+      [MCP_TOOL_NAMES.GET_CATEGORY]: (context, args) =>
+        categoryTools.getCategory(context, args),
+      [MCP_TOOL_NAMES.CREATE_CATEGORY]: (context, args) =>
+        categoryTools.createCategory(context, args),
+      [MCP_TOOL_NAMES.UPDATE_CATEGORY]: (context, args) =>
+        categoryTools.updateCategory(context, args),
+      [MCP_TOOL_NAMES.DELETE_CATEGORY]: (context, args) =>
+        categoryTools.deleteCategory(context, args),
+      [MCP_TOOL_NAMES.MERGE_CATEGORIES]: (context, args) =>
+        categoryMerge.mergeCategories(context, args),
+      [MCP_TOOL_NAMES.LIST_SUGGESTED_CATEGORIES]: (context) =>
+        suggestedCategoryTools.listSuggestedCategories(context),
+      [MCP_TOOL_NAMES.PROMOTE_SUGGESTED_CATEGORY]: (context, args) =>
+        suggestedCategoryTools.promoteSuggestedCategory(context, args),
+      [MCP_TOOL_NAMES.DELETE_SUGGESTED_CATEGORY]: (context, args) =>
+        suggestedCategoryTools.deleteSuggestedCategory(context, args),
+      [MCP_TOOL_NAMES.LIST_RULES]: (context, args) =>
+        ruleTools.listRules(context, args),
+      [MCP_TOOL_NAMES.GET_RULE]: (context, args) =>
+        ruleTools.getRule(context, args),
+      [MCP_TOOL_NAMES.CREATE_RULE]: (context, args) =>
+        ruleTools.createRule(context, args),
+      [MCP_TOOL_NAMES.UPDATE_RULE]: (context, args) =>
+        ruleTools.updateRule(context, args),
+      [MCP_TOOL_NAMES.SET_RULES_ENABLED]: (context, args) =>
+        ruleTools.setRulesEnabled(context, args),
+      [MCP_TOOL_NAMES.DELETE_RULES]: (context, args) =>
+        ruleTools.deleteRules(context, args),
     };
   }
 
@@ -80,12 +137,17 @@ export class McpServerToolsService {
         `Unknown tool: ${name}`,
       );
     }
-    if (!context.principal.scopes.includes(spec.requiredScope)) {
+    if (!isToolAllowed(spec, context.principal.scopes)) {
       return errorResult(
-        `This BearlyMail access token doesn't have the "${spec.requiredScope}" permission. The user can create a token with it in BearlyMail Settings.`,
+        `This BearlyMail connection doesn't have the "${spec.allowedScopes.join('" or "')}" permission. The user can reconnect BearlyMail in Claude and tick it on the consent page, or create a token with it in BearlyMail Settings → Connect Claude.`,
       );
     }
     try {
+      if (spec.allowedScopes.includes(PAT_SCOPES.SETTINGS_WRITE)) {
+        await this.settingsWriteLimiter.assertWithinLimit(
+          context.principal.userId,
+        );
+      }
       return textResult(await this.handlers[spec.name](context, args));
     } catch (error: unknown) {
       if (error instanceof McpToolInputError) {

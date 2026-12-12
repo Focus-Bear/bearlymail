@@ -10,13 +10,44 @@ export interface BookingErrorStateProps {
   showHostDiagnostic?: boolean;
   /** Error text from the server (only used when showHostDiagnostic) */
   hostDiagnosticText?: string;
+  /** The host turned their booking page off in Settings. */
+  isTurnedOff?: boolean;
+}
+
+const diagnosticStyle: React.CSSProperties = {
+  textAlign: 'left',
+  whiteSpace: 'pre-wrap',
+  wordBreak: 'break-word',
+  fontFamily: 'monospace',
+  fontSize: theme.typography.fontSize.sm,
+  color: theme.colors.text.primary,
+  backgroundColor: theme.colors.background.subtle,
+  padding: theme.spacing.md,
+  borderRadius: theme.borderRadius.md,
+  margin: 0,
+};
+
+/** The headline and message for a booking page that can't show times. */
+function errorCopy(isTurnedOff: boolean, showHostDiagnostic: boolean) {
+  if (isTurnedOff) {
+    return {
+      headlineKey: 'booking.turnedOff.headline',
+      detailKey: showHostDiagnostic ? 'booking.turnedOff.hostDetail' : 'booking.turnedOff.guestDetail',
+    };
+  }
+  return {
+    headlineKey: showHostDiagnostic ? 'booking.error.hostHeadline' : 'booking.error.headline',
+    detailKey: 'booking.error.detail',
+  };
 }
 
 export const BookingErrorState: React.FC<BookingErrorStateProps> = ({
   showHostDiagnostic = false,
   hostDiagnosticText,
+  isTurnedOff = false,
 }) => {
   const { t } = useTranslation();
+  const { headlineKey, detailKey } = errorCopy(isTurnedOff, showHostDiagnostic);
 
   return (
     <div
@@ -68,9 +99,9 @@ export const BookingErrorState: React.FC<BookingErrorStateProps> = ({
               marginBottom: theme.spacing.md,
             }}
           >
-            {showHostDiagnostic ? t('booking.error.hostHeadline') : t('booking.error.headline')}
+            {t(headlineKey)}
           </h2>
-          {showHostDiagnostic ? (
+          {showHostDiagnostic && !isTurnedOff ? (
             <>
               <p
                 style={{
@@ -81,20 +112,7 @@ export const BookingErrorState: React.FC<BookingErrorStateProps> = ({
               >
                 {t('booking.error.hostHint')}
               </p>
-              <pre
-                style={{
-                  textAlign: 'left',
-                  whiteSpace: 'pre-wrap',
-                  wordBreak: 'break-word',
-                  fontFamily: 'monospace',
-                  fontSize: theme.typography.fontSize.sm,
-                  color: theme.colors.text.primary,
-                  backgroundColor: theme.colors.background.subtle,
-                  padding: theme.spacing.md,
-                  borderRadius: theme.borderRadius.md,
-                  margin: 0,
-                }}
-              >
+              <pre style={diagnosticStyle}>
                 {hostDiagnosticText?.trim() ? hostDiagnosticText : t('booking.error.ownerFallback')}
               </pre>
             </>
@@ -105,7 +123,7 @@ export const BookingErrorState: React.FC<BookingErrorStateProps> = ({
                 lineHeight: 1.6,
               }}
             >
-              {t('booking.error.detail')}
+              {t(detailKey)}
             </p>
           )}
         </div>

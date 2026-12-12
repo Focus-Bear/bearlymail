@@ -194,6 +194,24 @@ describe("LLMDeterministicPriorityService - applyDeterministicPriority", () => {
       expect(priorityRules.recordHit).toHaveBeenCalledWith("p1");
     });
 
+    it("never lets a learned rule decide an explicitly urgent email (#560)", async () => {
+      priorityRules.peekMatchingRule.mockResolvedValue(priorityMatch);
+      categoryRules.peekMatchingRuleWithTrace.mockResolvedValue({
+        match: categoryMatch,
+        snapshot: categorySnapshot,
+      });
+      const urgentEmail = {
+        ...email,
+        subject: "URGENT-SERVER IS DOWN",
+        body: "The server is down, need help URGENTLY",
+      } as Email;
+      expect(await service.tryHandle("user-1", urgentEmail, thread, "w1")).toBe(
+        false,
+      );
+      expect(priorityRules.peekMatchingRule).not.toHaveBeenCalled();
+      expect(emailThreadRepository.update).not.toHaveBeenCalled();
+    });
+
     it("does not skip when there is no priority rule", async () => {
       priorityRules.peekMatchingRule.mockResolvedValue(null);
       expect(await run()).toBe(false);

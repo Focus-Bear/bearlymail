@@ -15,6 +15,7 @@ import { EmailThread } from "../database/entities/email-thread.entity";
 import { PriorityRule } from "../database/entities/priority-rule.entity";
 import { PriorityRulesService } from "../priority-rules/priority-rules.service";
 import { shouldSkipWithRule } from "../priority-rules/priority-rules-skip.helper";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { BackgroundSummaryQueueService } from "./background-summary-queue.service";
 import {
   analyzedEmailFromEmail,
@@ -22,7 +23,9 @@ import {
 } from "./category-decision-trace.helper";
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
 import { applyEmergencyDelivery } from "./emergency-delivery.helper";
-import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
+import { detectExplicitUrgency } from "./explicit-urgency.helper";
+import { hasGithubMentionSignal } from "./github-mention-priority.helper";
+import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
 
 const THREAD_ID_PREVIEW_LENGTH = 8;
 const METRIC_PRIORITY_RULE_SKIP = "PriorityRuleSkip";
@@ -103,8 +106,14 @@ export class LLMDeterministicPriorityService {
     if (!PRIORITY_RULE_SKIP.enabled() || !email.emailThreadId || !thread) {
       return false;
     }
+    // A learned rule keys on sender/subject shape, not on what this message
+    // says, so an explicitly urgent email — or a GitHub mention of the user,
+    // which the LLM path holds at Urgent — always goes to the LLM (#560).
+    if (detectExplicitUrgency(email) || hasGithubMentionSignal(email, thread)) {
+      return false;
+    }
     try {
-      const emailMetadata = buildRuleEmailMetadata(email);
+      const emailMetadata = buildRuleEmailMetadataFromThread(email, thread);
       const priorityMatch = await this.priorityRulesService.peekMatchingRule(
         userId,
         emailMetadata,
@@ -143,6 +152,10 @@ export class LLMDeterministicPriorityService {
         userId,
         workerId,
       });
+      await alignWorkItemCategoryAfterWrite(
+        this.emailThreadRepository,
+        email.emailThreadId as string,
+      );
       await this.priorityRulesService.recordHit(priorityMatch.ruleId);
       await this.cloudWatchService.putMetric(METRIC_PRIORITY_RULE_SKIP, 1);
       this.logger.log(

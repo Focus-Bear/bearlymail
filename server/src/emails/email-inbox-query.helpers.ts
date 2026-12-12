@@ -18,20 +18,41 @@ import {
   InboxScopeFilters,
 } from "./email-inbox-scope.helpers";
 
+const PREPARED_DRAFT_SOURCES_SQL = [
+  REPLY_DRAFT_SOURCES.AUTO_RESPONDER,
+  REPLY_DRAFT_SOURCES.ASSISTANT,
+  REPLY_DRAFT_SOURCES.FAQ,
+]
+  .map((source) => `'${source}'`)
+  .join(", ");
+
 /**
- * True when the auto-responder saved a reply draft on the thread that the user
- * hasn't touched yet. The draft must be newer than the thread's latest email,
- * so the flag clears once the user replies (even from another mail app) or a
- * new message arrives. Sending, discarding or editing the draft clears it too.
- * Uses the unique (userId, emailThreadId) index on reply_drafts.
+ * True when the auto-responder, an AI assistant or a Q&A match saved a reply
+ * draft on the thread that the user hasn't touched yet. The draft must be
+ * newer than the thread's latest email, so the flag clears once the user
+ * replies (even from another mail app) or a new message arrives. Sending,
+ * discarding or editing the draft clears it too. Uses the unique
+ * (userId, emailThreadId) index on reply_drafts.
  */
 const HAS_AUTO_RESPONSE_DRAFT_SQL = `EXISTS (
         SELECT 1 FROM reply_drafts rd
         WHERE rd."userId" = thread."userId"
           AND rd."emailThreadId" = thread."threadId"
-          AND rd.source = '${REPLY_DRAFT_SOURCES.AUTO_RESPONDER}'
+          AND rd.source IN (${PREPARED_DRAFT_SOURCES_SQL})
           AND rd."createdAt" >= e."receivedAt"
       ) AS "hasAutoResponseDraft"`;
+
+/**
+ * Why BearlyMail prepared that draft (encrypted JSON, see ReplyDraftReason), or
+ * NULL. Only Q&A drafts carry one today. Same conditions as the flag above.
+ */
+const AUTO_DRAFT_REASON_SQL = `(
+        SELECT rd.reason FROM reply_drafts rd
+        WHERE rd."userId" = thread."userId"
+          AND rd."emailThreadId" = thread."threadId"
+          AND rd.source IN (${PREPARED_DRAFT_SOURCES_SQL})
+          AND rd."createdAt" >= e."receivedAt"
+      ) AS "autoDraftReason"`;
 
 type InboxQueryFilters = InboxScopeFilters & {
   /**
@@ -149,7 +170,7 @@ export async function runInboxQuery(
     `SELECT
           thread."starCount", thread."isArchived", thread."urgencyScore",
           thread."priorityExplanation", thread."priorityScore", thread."isProcessingPriority",
-          thread."keepInAction",
+          thread."keepInAction", thread."workItemKey", thread."githubMentionedAt",
           thread."githubMetadata", thread."categoryExplanation",
           thread."protoCategoryId", thread."categoryId", thread."categorySource",
           thread."categoryDecisionProvider", thread."prioritySource", thread."priorityDecisionProvider",
@@ -162,11 +183,15 @@ export async function runInboxQuery(
       e."googleAccountId", e."office365AccountId", e."zohoAccountId",
       e."from", e."fromName", e."senderJobTitle", e.subject,
       e."isSnoozed", e."snoozeUntil", e."isRead", e.summary, e."isProcessingSummary",
+      e."summarySource",
       e.body, e."htmlBody",
-      e."phishingConfidence", e."phishingReason",
+      e."phishingConfidence", e."phishingReason", e."phishingCheckedAt",
+      e."senderAuthResults",
+      e."unsubscribeOptions",
       e."receivedAt", e.labels, e."to", e."cc", e."senderContactId",
       e."sentByAutoResponder",
       ${HAS_AUTO_RESPONSE_DRAFT_SQL},
+      ${AUTO_DRAFT_REASON_SQL},
       correspondent."from" as "correspondentEmail",
       correspondent."fromName" as "correspondentName",
       thread_labels."allThreadLabels"
@@ -176,8 +201,11 @@ export async function runInboxQuery(
         em."from", em."fromName", em."senderJobTitle", em.subject,
         em."googleAccountId", em."office365AccountId", em."zohoAccountId",
         em."isSnoozed", em."snoozeUntil", em."isRead", em.summary, em."isProcessingSummary",
+        em."summarySource",
         ${INBOX_PREVIEW_BODY_COLUMNS_SQL},
-        em."phishingConfidence", em."phishingReason",
+        em."phishingConfidence", em."phishingReason", em."phishingCheckedAt",
+        em."senderAuthResults",
+        em."unsubscribeOptions",
         em."receivedAt", em.labels, em."to", em."cc", em."senderContactId",
         em."sentByAutoResponder"
       FROM emails em

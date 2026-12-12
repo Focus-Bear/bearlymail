@@ -3,16 +3,10 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 
 import { REPLY_DRAFT_SOURCES } from "../constants/domain-types";
-import { SearchIndexHelper } from "../contacts/search-index.helper";
+import { isKnownSender } from "../contacts/known-sender.helper";
 import { Contact } from "../database/entities/contact.entity";
 import { Email } from "../database/entities/email.entity";
 import { ReplyDraft } from "../database/entities/reply-draft.entity";
-import { EncryptionHelper } from "../encryption/encryption.helper";
-import { extractEmailAddress } from "../utils/email-address.utils";
-import {
-  buildRecipientHmacPattern,
-  computeEmailHmac,
-} from "../utils/hmac-email";
 import {
   AutoResponderConfig,
   AutoResponderDeliveryMode,
@@ -57,43 +51,21 @@ export class AutoResponderDeliveryService {
     return known ? AutoResponseDelivery.SEND : AutoResponseDelivery.DRAFT;
   }
 
-  /**
-   * A sender is known when they are in the user's contacts, or the user has
-   * personally emailed them before (auto-responses don't count).
-   */
+  /** See {@link isKnownSender}: in the user's contacts, or emailed by them before. */
   async isKnownSender(
     userId: string,
     userEmail: string,
     senderAddress: string,
   ): Promise<boolean> {
-    const address = extractEmailAddress(senderAddress);
-    if (!address) return false;
-
-    const contact = await this.contactRepository.findOne({
-      where: { userId, emailHash: SearchIndexHelper.hashExact(address) },
-      select: {
-        id: true,
+    return isKnownSender(
+      {
+        contactRepository: this.contactRepository,
+        emailRepository: this.emailRepository,
       },
-    });
-    if (contact) return true;
-
-    const userHmac = computeEmailHmac(
-      extractEmailAddress(EncryptionHelper.tryDecrypt(userEmail)),
+      userId,
+      userEmail,
+      senderAddress,
     );
-    if (!userHmac) return false;
-
-    const previousSend = await this.emailRepository
-      .createQueryBuilder("email")
-      .select("email.id")
-      .where("email.userId = :userId", { userId })
-      .andWhere("email.senderEmailHmac = :userHmac", { userHmac })
-      .andWhere("email.recipientEmailsHmac LIKE :recipientPattern", {
-        recipientPattern: buildRecipientHmacPattern(address),
-      })
-      .andWhere("email.sentByAutoResponder = false")
-      .limit(1)
-      .getOne();
-    return !!previousSend;
   }
 
   /**

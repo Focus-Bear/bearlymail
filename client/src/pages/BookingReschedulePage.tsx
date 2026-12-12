@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { theme } from 'theme/theme';
+import { isBookingPageTurnedOff } from 'utils/axios-error-message';
 
 import { BookingLoadingState } from 'components/booking/BookingLoadingState';
 import { SlotSelection } from 'components/booking/SlotSelection';
@@ -144,6 +145,13 @@ const BookingReschedulePage: React.FC = () => {
     typeof BOOKING_IDLE | typeof BOOKING_SUBMITTING | typeof BOOKING_SUCCESS | typeof BOOKING_ERROR
   >(BOOKING_IDLE);
   const [error, setError] = useState('');
+  const [isTurnedOff, setIsTurnedOff] = useState(false);
+
+  /** The host turned off their booking page: times can't be picked, so hide them. */
+  const showTurnedOff = useCallback(() => {
+    setIsTurnedOff(true);
+    setError(t('booking.reschedule.turnedOff'));
+  }, [t]);
 
   const fetchBookingAndSlots = useCallback(async () => {
     try {
@@ -164,12 +172,16 @@ const BookingReschedulePage: React.FC = () => {
       setSlots(slotsResponse.data.slots);
       setTimezone(slotsResponse.data.timezone);
       setHasMore(slotsResponse.data.hasMore ?? false);
-    } catch {
-      setError(t('booking.reschedule.failedToLoad'));
+    } catch (fetchError) {
+      if (isBookingPageTurnedOff(fetchError)) {
+        showTurnedOff();
+      } else {
+        setError(t('booking.reschedule.failedToLoad'));
+      }
     } finally {
       setLoading(false);
     }
-  }, [token, t]);
+  }, [token, t, showTurnedOff]);
 
   const handleLoadMore = useCallback(async () => {
     if (!userId || loadingMore || !hasMore) {
@@ -207,9 +219,13 @@ const BookingReschedulePage: React.FC = () => {
         newStartTime: selectedSlot.start,
       });
       setStatus(BOOKING_SUCCESS);
-    } catch {
+    } catch (rescheduleError) {
       setStatus(BOOKING_ERROR);
-      setError(t('booking.reschedule.failedToReschedule'));
+      if (isBookingPageTurnedOff(rescheduleError)) {
+        showTurnedOff();
+      } else {
+        setError(t('booking.reschedule.failedToReschedule'));
+      }
     }
   };
 
@@ -260,7 +276,7 @@ const BookingReschedulePage: React.FC = () => {
             </div>
           )}
 
-          {booking && booking.status !== BOOKING_STATUS_CANCELLED && (
+          {booking && booking.status !== BOOKING_STATUS_CANCELLED && !isTurnedOff && (
             <>
               <CurrentBookingInfo booking={booking} t={t} />
               <SlotSelection

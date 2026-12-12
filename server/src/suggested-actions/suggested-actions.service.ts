@@ -1,4 +1,4 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { IsNull, Not, Repository } from "typeorm";
 
@@ -154,7 +154,10 @@ export class SuggestedActionsService {
         userId,
         emailThreadId: threadId,
         emailId: email.id,
-        description: `${action.type}: ${action.reason}`,
+        // The type is stored in actionType; prefixing it here leaked the raw
+        // label ("scheduling_request: …") into the task list. The column is
+        // NOT NULL, so fall back to the type if the model gave no reason.
+        description: action.reason || action.type,
         actionType: action.type,
         confidenceScore: action.confidence,
         reason: action.reason,
@@ -186,7 +189,7 @@ export class SuggestedActionsService {
     try {
       const email = await this.emailsService.getEmailById(userId, emailId);
       if (!email) {
-        throw new Error(ERROR_MESSAGES.EMAIL_NOT_FOUND);
+        throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
       }
       const threadId = email.emailThreadId;
       if (!threadId) {

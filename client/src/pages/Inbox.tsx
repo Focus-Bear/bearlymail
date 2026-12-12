@@ -29,7 +29,15 @@ import { LoadingState, PrioritisationInterstitial } from 'components/inbox/state
 import { SuggestArchiveWorkflowModal } from 'components/inbox/SuggestArchiveWorkflowModal';
 import { selectTriageContentRegion, TriageContentRegion } from 'components/inbox/triageContentRegion';
 import { API_URL } from 'config/api';
-import { ERROR_CODE_GMAIL_REQUIRED, MODE_TRIAGE } from 'constants/strings';
+import {
+  ERROR_CODE_GMAIL_REQUIRED,
+  MODE_ACTION,
+  MODE_AUTORESPONDED,
+  MODE_BLOCKED,
+  MODE_FOLLOW_UP,
+  MODE_SENT,
+  MODE_TRIAGE,
+} from 'constants/strings';
 import { useInboxActions, useInboxData, useInboxFiltersCtx, useInboxUI } from 'contexts/InboxContext';
 import { InboxProvider } from 'contexts/InboxProvider';
 import { useDebugMode } from 'hooks/useDebugMode';
@@ -37,11 +45,14 @@ import { useDistractionFriction } from 'hooks/useDistractionFriction';
 import { useFirstImportRefresh } from 'hooks/useFirstImportRefresh';
 import {
   HIGH_PRIORITY_THRESHOLD,
+  isFilterableMode,
   isPriorityFilterActiveForMode,
+  manualPriorityFilterSourceFor,
   PRIORITY_FILTER_SOURCE,
   PriorityFilterSource,
   VERY_HIGH_PRIORITY_THRESHOLD,
 } from 'hooks/useInboxFilters';
+import { useLastInboxTab } from 'hooks/useLastInboxTab';
 import { GATE_FILTER_SWITCHED_KEY, usePrioritisationGate } from 'hooks/usePrioritisationGate';
 import { PriorityCounts, usePriorityCounts } from 'hooks/usePriorityCounts';
 import { useSidebarState } from 'hooks/useSidebarState';
@@ -65,6 +76,7 @@ const InboxView: React.FC = () => {
     isGeneratingDrafts,
     followUpsError,
     tabCounts,
+    activeTabVisibleCount,
     workAdditionCount,
     nextDelivery,
     lastUrgentCheck,
@@ -131,6 +143,7 @@ const InboxView: React.FC = () => {
       clearFilters,
     },
   } = useInboxFiltersCtx();
+  const lastInboxTab = useLastInboxTab(mode);
 
   const {
     isCollapsed: isSidebarCollapsed,
@@ -146,11 +159,11 @@ const InboxView: React.FC = () => {
   const { counts: priorityCounts, fetchCounts: fetchPriorityCounts } = usePriorityCounts(mode);
   // "Distraction tax": when the user has unfinished work, gate lower-priority
   // Triage emails behind a deliberate unlock exercise (session-scoped).
-  const distraction = useDistractionFriction({ mode, tabCounts, workAdditionCount });
-  // Conversations already waiting in Action + Follow-Up when this Triage session
-  // began (snapshot, NOT live counts), shown in the friction copy. Emails moved to
-  // Action/Follow-Up mid-session must not inflate this and re-trigger the gate.
-  const existingWorkCount = distraction.existingActionCount + distraction.existingFollowUpCount;
+  const belowHighTriageCount =
+    mode === MODE_TRIAGE && priorityCounts
+      ? priorityCounts.medium + priorityCounts.low + priorityCounts.veryLow
+      : null;
+  const distraction = useDistractionFriction({ mode, tabCounts, workAdditionCount, belowHighTriageCount });
   const requestDistractionUnlock = distraction.requestUnlock;
 
   const applyPriorityRange = (minPriority: number | null, maxPriority: number | null, source: PriorityFilterSource) => {
@@ -171,7 +184,8 @@ const InboxView: React.FC = () => {
     if (distraction.requestUnlock(minPriority, maxPriority)) {
       return;
     }
-    applyPriorityRange(minPriority, maxPriority, PRIORITY_FILTER_SOURCE.MANUAL);
+    // Picked on Triage it stays on Triage; picked on Action / Follow Up it applies to every tab.
+    applyPriorityRange(minPriority, maxPriority, manualPriorityFilterSourceFor(mode));
   };
   const handleClearAllFilters = () => {
     if (distraction.requestUnlock(null, null)) {
@@ -193,9 +207,8 @@ const InboxView: React.FC = () => {
     dismissGate,
   } = usePrioritisationGate();
 
-  // A guided (auto-applied) priority filter is not actually applied outside Triage, so it must
-  // not inflate the active-filter count on Action / Follow-Up. isPriorityFilterActiveForMode
-  // returns false for a guided filter in a non-Triage mode.
+  // A Triage-scoped priority filter (guided, or picked on Triage) is not applied outside Triage,
+  // so it must not inflate the active-filter count on Action / Follow-Up.
   const activeFilterCount =
     (filters.accountIds.length > 0 ? 1 : 0) +
     (filters.categories.length > 0 ? 1 : 0) +
@@ -443,6 +456,7 @@ const InboxView: React.FC = () => {
           actionTabRef={actionTabRef}
           followUpTabRef={followUpTabRef}
           tabCounts={tabCounts}
+          activeTabVisibleCount={activeTabVisibleCount}
           actionMoveFeedback={actionMoveFeedback}
           onToggleMobileMenu={openMobileMenu}
           isFilterBarVisible={isFilterBarVisible}
@@ -453,13 +467,15 @@ const InboxView: React.FC = () => {
           isAdmin={user?.isAdmin}
           debugViewOpen={debugPanel.debugViewOpen}
           onToggleDebug={() => debugPanel.setDebugViewOpen(!debugPanel.debugViewOpen)}
-          onViewBlockedEmails={() => setMode('blocked')}
-          onViewAutoRespondedEmails={() => setMode('autoresponded')}
+          onViewSentEmails={() => setMode(MODE_SENT)}
+          onViewBlockedEmails={() => setMode(MODE_BLOCKED)}
+          onViewAutoRespondedEmails={() => setMode(MODE_AUTORESPONDED)}
         />
         <ActionMoveFeedbackLayer feedback={actionMoveFeedback} />
         <InboxFilters
           onFilterChange={fetchEmails}
-          isFilterBarVisible={isFilterBarVisible}
+          // Scheduled and sent emails are not threads; the panel would show another tab's counts.
+          isFilterBarVisible={isFilterBarVisible && isFilterableMode(mode)}
           filters={filters}
           connectedAccounts={connectedAccounts}
           availableCategories={availableCategories}
@@ -549,7 +565,10 @@ const InboxView: React.FC = () => {
           // Distraction-tax unlock exercise (reached via the peek CTA), rendered
           // inline in place of the list so the tabs/filters above stay switchable.
           <DistractionFrictionModal
-            existingWorkCount={existingWorkCount}
+            existingActionCount={distraction.existingActionCount}
+            existingFollowUpCount={distraction.existingFollowUpCount}
+            onOpenAction={() => setMode(MODE_ACTION)}
+            onOpenFollowUp={() => setMode(MODE_FOLLOW_UP)}
             onUnlock={() => {
               const target = distraction.completeUnlock();
               // The peek always defers a target (min=null, max=High floor); fall
@@ -648,7 +667,10 @@ const InboxView: React.FC = () => {
               priorityCounts={priorityCounts}
               existingActionCount={distraction.existingActionCount}
               existingFollowUpCount={distraction.existingFollowUpCount}
-              onTakeAction={() => setMode('action')}
+              onTakeAction={() => setMode(MODE_ACTION)}
+              onOpenFollowUp={() => setMode(MODE_FOLLOW_UP)}
+              hasActiveFilters={hasEffectiveActiveFilters}
+              onBackFromSent={() => setMode(lastInboxTab)}
               onUnlockPriorityTier={(minPriority: number | null, maxPriority: number | null) => {
                 // Gated peek below High → open the friction modal instead of unlocking.
                 if (distraction.requestUnlock(minPriority, maxPriority)) {

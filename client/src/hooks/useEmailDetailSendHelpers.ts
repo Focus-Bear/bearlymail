@@ -44,6 +44,21 @@ export interface SendReplyPayload {
   trackOpens?: boolean;
 }
 
+interface ToneCheckDecision {
+  draft: string;
+  /** The text came from a tone-check revision or a deliberate "send anyway". */
+  isDraftOverride: boolean;
+  isDisputeAccepted: boolean;
+}
+
+/**
+ * Text the user already chose to send as-is skips the tone check, and so does
+ * a forward with no note: there is none of the user's text to check.
+ */
+export function shouldCheckTone({ draft, isDraftOverride, isDisputeAccepted }: ToneCheckDecision): boolean {
+  return Boolean(draft) && !isDraftOverride && !isDisputeAccepted;
+}
+
 /** The follow-up instant the custom duration resolves to in the user's timezone, if any. */
 function resolveExpectedReplyAt(payload: SendReplyPayload): string | undefined {
   return payload.expectedReplyDuration ? resolveDurationInstant(payload.expectedReplyDuration, i18n.language) : undefined;

@@ -4,6 +4,7 @@ import { theme } from 'theme/theme';
 
 import { TapTaxUnlock } from 'components/inbox/distraction/TapTaxUnlock';
 import { VoiceConfessionUnlock } from 'components/inbox/distraction/VoiceConfessionUnlock';
+import { NextStepWorkLinks } from 'components/inbox/states/NextStepWorkLinks';
 import {
   UNLOCK_METHOD,
   UNLOCK_METHODS,
@@ -11,8 +12,14 @@ import {
 } from 'constants/distractionFriction';
 
 interface DistractionFrictionModalProps {
-  /** Number of conversations already waiting in Action + Follow-Up. */
-  existingWorkCount: number;
+  /** Conversations already waiting in Action when this Triage session began. */
+  existingActionCount: number;
+  /** Conversations already waiting in Follow Up when this Triage session began. */
+  existingFollowUpCount: number;
+  /** Switches to the Action tab. */
+  onOpenAction: () => void;
+  /** Switches to the Follow Up tab. */
+  onOpenFollowUp: () => void;
   /** Called when the user completes either unlock exercise. */
   onUnlock: () => void;
   /** Called when the user backs out without unlocking. */
@@ -29,7 +36,10 @@ interface DistractionFrictionModalProps {
  * to Action/Follow-Up at any point — and the gated list never peeks through.
  */
 export const DistractionFrictionModal: React.FC<DistractionFrictionModalProps> = ({
-  existingWorkCount,
+  existingActionCount,
+  existingFollowUpCount,
+  onOpenAction,
+  onOpenFollowUp,
   onUnlock,
   onDismiss,
 }) => {
@@ -76,6 +86,19 @@ export const DistractionFrictionModal: React.FC<DistractionFrictionModalProps> =
         >
           {t('inbox.distractionTax.title')}
         </h3>
+        <NextStepWorkLinks
+          actionCount={existingActionCount}
+          followUpCount={existingFollowUpCount}
+          onOpenAction={onOpenAction}
+          onOpenFollowUp={onOpenFollowUp}
+          style={{
+            margin: 0,
+            marginBottom: theme.spacing.sm,
+            textAlign: 'center',
+            fontSize: theme.typography.fontSize.base,
+            color: theme.colors.text.primary,
+          }}
+        />
         <p
           style={{
             margin: 0,
@@ -85,7 +108,7 @@ export const DistractionFrictionModal: React.FC<DistractionFrictionModalProps> =
             color: theme.colors.text.secondary,
           }}
         >
-          {t('inbox.distractionTax.explanation', { count: existingWorkCount })}
+          {t('inbox.distractionTax.explanation')}
         </p>
 
         <div

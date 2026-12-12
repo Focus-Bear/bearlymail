@@ -526,7 +526,7 @@ describe("RepliesService", () => {
 
       const dateStr = email.receivedAt.toUTCString();
       const expectedPlainBody = `Reply body\n\nOn ${dateStr}, ${email.from} wrote:\n> Test body\n\n-- \nSent from BearlyMail (anti inbox overwhelm system)`;
-      const expectedHtmlBody = `Reply body<br><blockquote style="margin:0 0 0 0.8ex;border-left:1px solid #cccccc;padding-left:1ex"><div>On ${dateStr}, ${email.from} wrote:</div>Test body</blockquote><br><br><div style="color:#888888;border-top:1px solid #dddddd;padding-top:8px;margin-top:8px">Sent from BearlyMail (anti inbox overwhelm system)</div>`;
+      const expectedHtmlBody = `Reply body<br><blockquote style="margin:0 0 0 0.8ex;border-left:1px solid #cccccc;padding-left:1ex"><div>On ${dateStr}, ${email.from} wrote:</div>Test body</blockquote><br><br><div style="color:#888888;font-size:12px;border-top:1px solid #dddddd;padding-top:8px;margin-top:8px">Sent from BearlyMail (anti inbox overwhelm system)</div>`;
 
       expect(mockProvider.sendReply).toHaveBeenCalledWith(userId, {
         threadId: email.threadId,
@@ -580,7 +580,7 @@ describe("RepliesService", () => {
       const call = mockProvider.sendReply.mock.calls[0][1];
       // HTML signature is wrapped in the distinct bordered block.
       expect(call.options.htmlBody as string).toContain(
-        '<div style="color:#888888;border-top:1px solid #dddddd;padding-top:8px;margin-top:8px">Regards,<br>Ekaterine</div>',
+        '<div style="color:#888888;font-size:12px;border-top:1px solid #dddddd;padding-top:8px;margin-top:8px">Regards,<br>Ekaterine</div>',
       );
       expect(call.options.htmlBody as string).not.toContain(
         "Regards,\nEkaterine",
@@ -619,6 +619,51 @@ describe("RepliesService", () => {
       );
       // Plain fallback is still sent for non-HTML clients.
       expect(call.body as string).toContain("-- \nRegards,\nEkaterine");
+    });
+
+    it("forwards with no note: the original and its attachment go out, no blank lead-in", async () => {
+      const FORWARD_HEADER = "---------- Forwarded message ---------";
+      const attachment = {
+        attachmentId: "att-1",
+        filename: "Resume.pdf",
+        mimeType: "application/pdf",
+        size: 4,
+      };
+      emailsService.getEmailById.mockResolvedValue({
+        ...email,
+        messageId: "orig-msg",
+        htmlBody: "<div>Test body</div>",
+        attachments: [attachment],
+      });
+      const attachmentBuffer = Buffer.from("%PDF");
+      const mockProvider = {
+        sendEmail: jest.fn().mockResolvedValue({ messageId: "sent-msg-1" }),
+        getAttachment: jest.fn().mockResolvedValue({
+          filename: attachment.filename,
+          mimeType: attachment.mimeType,
+          attachmentBuffer,
+        }),
+      };
+      emailProviderManager.getPrimaryProvider.mockResolvedValue(mockProvider);
+
+      await service.sendReply(userId, emailId, "", {
+        isForward: true,
+        recipients: "someone@example.com",
+        forwardAttachmentIds: [attachment.attachmentId],
+      });
+
+      const call = mockProvider.sendEmail.mock.calls[0][1];
+      expect(call.body.startsWith(FORWARD_HEADER)).toBe(true);
+      expect(call.body).toContain("Test body");
+      expect(call.htmlBody.startsWith(FORWARD_HEADER)).toBe(true);
+      expect(call.htmlBody).toContain("<div>Test body</div>");
+      expect(call.attachments).toEqual([
+        {
+          filename: attachment.filename,
+          mimeType: attachment.mimeType,
+          content: attachmentBuffer,
+        },
+      ]);
     });
 
     it("should not add Re: prefix if already present", async () => {

@@ -1,5 +1,11 @@
 import { JEV_DECISION_PROVIDER } from "../../constants/ai-decision-provider.constants";
-import { JEV, JEV_DECISIONS } from "../../constants/jev.constants";
+import {
+  JEV,
+  JEV_DECISIONS,
+  JEV_ROLLOUT,
+  type JevRollout,
+} from "../../constants/jev.constants";
+import { estimateCostUsd } from "../../constants/llm-pricing.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
 import type {
   LoggerPort,
@@ -14,7 +20,7 @@ import type { JevQuestion, JevResponse } from "../jev-system-one";
 import { requestJev } from "../jev-system-one";
 import type { LLMRequest } from "../llm.types";
 import { LLM_OP_UNKNOWN } from "../llm-operations";
-import { reportProvider } from "../provider-report.util";
+import { reportProvider, trackResolvedProvider } from "../provider-report.util";
 import { isAuthFailure, type JevCredentials } from "../user-ai-routing";
 import { jevAnswerConfidence } from "./jev-answer.helpers";
 import { JEV_DECISION_REGISTRY } from "./jev-decision.registry";
@@ -23,6 +29,18 @@ import type {
   JevDecisionOutcome,
   JevDecisionRequest,
 } from "./jev-decision.types";
+import {
+  type JevFallbackComparer,
+  NO_FALLBACK_COMPARISON,
+  startJevDecisionShadow,
+} from "./jev-decision-shadow";
+import {
+  JEV_NOT_ASKED,
+  JEV_ROUTE_NO_ANSWER,
+  JEV_ROUTE_OUTCOMES,
+  type JevAttemptTelemetry,
+  logJevRoute,
+} from "./jev-route-log";
 
 /**
  * The policy and input go in state once; repeating them in every question
@@ -55,6 +73,39 @@ export function withPolicyReference(
 
 type ConfigReader = (key: string) => string | undefined;
 
+export interface JevDecisionAttempt {
+  /** Jev's answer in the caller's JSON contract; null means run the LLM fallback. */
+  output: string | null;
+  /** Call with the fallback's text so a below-threshold answer is shadow-logged against it. */
+  compareWithFallback: JevFallbackComparer;
+  /** Whether Jev was asked, how it went, and its latency and cost. */
+  jev: JevAttemptTelemetry;
+  /**
+   * Runs the LLM fallback with `generate`, shadow-compares its answer and
+   * writes the request's `[JEV-ROUTE]` line (also when the fallback throws).
+   */
+  runFallback(
+    generate: (request: LLMRequest) => Promise<string>,
+  ): Promise<string>;
+}
+
+type JevAttemptResult = Omit<JevDecisionAttempt, "runFallback">;
+
+interface JevVerdict {
+  outcome: JevOutcome;
+  confidence: number | null;
+}
+
+type AnyJevDecisionDefinition = JevDecisionDefinition<
+  JevDecisionRequest["input"]
+>;
+
+const NO_JEV_ANSWER: JevAttemptResult = {
+  output: null,
+  compareWithFallback: NO_FALLBACK_COMPARISON,
+  jev: JEV_NOT_ASKED,
+};
+
 /**
  * True when typed Jev decisions can run: the TypeSafe key is configured and
  * the `JEV_DECISIONS_ENABLED` kill switch is not off.
@@ -66,10 +117,48 @@ export function isJevDecisionsAvailable(getConfig: ConfigReader): boolean {
   );
 }
 
+function decisionKindsIn(rawList: string | undefined): Set<string> {
+  return new Set(
+    (rawList ?? "")
+      .split(JEV_DECISIONS.KIND_LIST_SEPARATOR)
+      .map((kind) => kind.trim())
+      .filter(Boolean),
+  );
+}
+
 /**
- * Tries Jev before an LLM request that carries a `jevDecision`. Returns the
- * JSON text the caller already parses when Jev is confident and no generated
- * text is needed; otherwise null, and the original LLM call runs unchanged.
+ * Per-task switch on top of the global kill switch: a kind listed in
+ * `JEV_DECISIONS_DISABLED` never asks Jev, and an opt-in kind asks Jev only
+ * when listed in `JEV_DECISIONS_OPT_IN`. Unset, every task keeps the routing
+ * it shipped with.
+ */
+export function isJevDecisionEnabled(
+  getConfig: ConfigReader,
+  kind: JevDecisionRequest["kind"],
+  rollout: JevRollout = JEV_ROLLOUT.DEFAULT_ON,
+): boolean {
+  if (getConfig(JEV_DECISIONS.ENABLED_ENV) === ENV_BOOLEAN_STRING.FALSE)
+    return false;
+  if (decisionKindsIn(getConfig(JEV_DECISIONS.DISABLED_ENV)).has(kind))
+    return false;
+  if (rollout === JEV_ROLLOUT.DEFAULT_ON) return true;
+  return decisionKindsIn(getConfig(JEV_DECISIONS.OPT_IN_ENV)).has(kind);
+}
+
+function jevCostUsd(response: JevResponse): number | null {
+  return estimateCostUsd(
+    JEV.PROVIDER,
+    response.model,
+    response.usage.input_tokens,
+    response.usage.output_tokens,
+  );
+}
+
+/**
+ * Tries Jev before an LLM request that carries a `jevDecision`. Its output is
+ * the JSON text the caller already parses when Jev is confident and no
+ * generated text is needed; otherwise null, and the original LLM call runs
+ * unchanged.
  */
 export class JevDecisionClient {
   constructor(
@@ -86,54 +175,164 @@ export class JevDecisionClient {
     request: LLMRequest,
     userId: string | undefined,
     credentials: JevCredentials | null,
-  ): Promise<string | null> {
+  ): Promise<JevDecisionAttempt> {
     const decision = request.jevDecision;
-    if (!decision || !credentials || !this.isEnabled()) return null;
-    const { apiKey } = credentials;
+    if (!decision)
+      return { ...NO_JEV_ANSWER, runFallback: (generate) => generate(request) };
+    const attempt = await this.attempt(request, decision, userId, credentials);
+    if (attempt.output !== null)
+      this.logRoute(request, attempt.jev, JEV_DECISION_PROVIDER, null);
+    return {
+      ...attempt,
+      runFallback: (generate) => this.runFallback(request, attempt, generate),
+    };
+  }
+
+  private async runFallback(
+    request: LLMRequest,
+    attempt: JevAttemptResult,
+    generate: (request: LLMRequest) => Promise<string>,
+  ): Promise<string> {
+    const tracked = trackResolvedProvider(request);
+    const startedAt = Date.now();
     try {
-      const definition = this.definitionFor(decision);
-      const response = await this.ask(
+      const text = await generate(tracked.request);
+      attempt.compareWithFallback(text, tracked.resolvedProvider());
+      return text;
+    } finally {
+      this.logRoute(
         request,
-        definition.questions(decision.input),
-        apiKey,
-        userId,
+        attempt.jev,
+        tracked.resolvedProvider() ?? JEV_ROUTE_NO_ANSWER,
+        Date.now() - startedAt,
       );
-      const outcome = definition.compose(decision.input, response.answers);
-      const verdict = this.judge(outcome, response, definition.minConfidence);
-      logJevConfidence(this.logger, {
-        decision: decision.kind,
-        outcome: verdict.outcome,
-        confidence: verdict.confidence,
-        threshold: definition.minConfidence,
+    }
+  }
+
+  private async attempt(
+    request: LLMRequest,
+    decision: JevDecisionRequest,
+    userId: string | undefined,
+    credentials: JevCredentials | null,
+  ): Promise<JevAttemptResult> {
+    const definition = this.definitionFor(decision);
+    const isEnabled = isJevDecisionEnabled(
+      this.getConfig,
+      decision.kind,
+      definition.rollout,
+    );
+    if (!credentials || !isEnabled) return NO_JEV_ANSWER;
+    const startedAt = Date.now();
+    try {
+      return await this.answer(request, decision, definition, {
+        apiKey: credentials.apiKey,
+        userId,
+        startedAt,
       });
-      if (verdict.outcome !== JEV_OUTCOMES.ACCEPTED) {
-        return null;
-      }
-      const output = JSON.stringify(outcome.output);
-      return reportProvider(request, JEV_DECISION_PROVIDER, output);
     } catch (error) {
       if (isAuthFailure(error)) credentials.onRejected?.();
       // Vendor errors may contain email data; keep fallback logs content-free.
       this.logger.warn(
         `Jev ${decision.kind} decision unavailable; using the LLM fallback`,
       );
-      return null;
+      return {
+        ...NO_JEV_ANSWER,
+        jev: {
+          outcome: JEV_ROUTE_OUTCOMES.ERROR,
+          latencyMs: Date.now() - startedAt,
+          costUsd: null,
+        },
+      };
     }
   }
 
-  private isEnabled(): boolean {
-    return (
-      this.getConfig(JEV_DECISIONS.ENABLED_ENV) !== ENV_BOOLEAN_STRING.FALSE
+  /** One content-free `[JEV-ROUTE]` line per request that carries a decision. */
+  private logRoute(
+    request: LLMRequest,
+    jev: JevAttemptTelemetry,
+    answeredBy: string,
+    fallbackMs: number | null,
+  ): void {
+    if (!request.jevDecision) return;
+    logJevRoute(this.logger, {
+      decision: request.jevDecision.kind,
+      operation: request.operation || LLM_OP_UNKNOWN,
+      answeredBy,
+      jev,
+      fallbackMs,
+    });
+  }
+
+  private async answer(
+    request: LLMRequest,
+    decision: JevDecisionRequest,
+    definition: AnyJevDecisionDefinition,
+    call: { apiKey: string; userId: string | undefined; startedAt: number },
+  ): Promise<JevAttemptResult> {
+    const response = await this.ask(
+      request,
+      definition.questions(decision.input),
+      call.apiKey,
+      call.userId,
     );
+    const outcome = definition.compose(decision.input, response.answers);
+    const verdict = this.judge(outcome, response, definition.minConfidence);
+    logJevConfidence(this.logger, {
+      decision: decision.kind,
+      outcome: verdict.outcome,
+      confidence: verdict.confidence,
+      threshold: definition.minConfidence,
+    });
+    const compareWithFallback = this.startShadow(
+      decision.kind,
+      definition,
+      verdict,
+      response,
+      outcome,
+    );
+    const jev: JevAttemptTelemetry = {
+      outcome: verdict.outcome,
+      latencyMs: Date.now() - call.startedAt,
+      costUsd: jevCostUsd(response),
+    };
+    if (verdict.outcome !== JEV_OUTCOMES.ACCEPTED) {
+      return { ...NO_JEV_ANSWER, compareWithFallback, jev };
+    }
+    const output = JSON.stringify(outcome.output);
+    return {
+      ...NO_JEV_ANSWER,
+      output: reportProvider(request, JEV_DECISION_PROVIDER, output),
+      compareWithFallback,
+      jev,
+    };
+  }
+
+  /** Calibration logging for decisions that opt in; never affects acceptance. */
+  private startShadow(
+    kind: JevDecisionRequest["kind"],
+    definition: AnyJevDecisionDefinition,
+    verdict: JevVerdict,
+    response: JevResponse,
+    outcome: JevDecisionOutcome,
+  ): JevFallbackComparer {
+    if (!definition.shadow) return NO_FALLBACK_COMPARISON;
+    return startJevDecisionShadow(this.logger, {
+      decision: kind,
+      shadow: definition.shadow,
+      outcome: verdict.outcome,
+      confidence: verdict.confidence,
+      threshold: definition.minConfidence,
+      answers: response.answers,
+      usedKeys: outcome.usedKeys,
+      jevOutput: outcome.output,
+    });
   }
 
   // The registry is keyed by kind, so the definition always matches its input.
   private definitionFor(
     decision: JevDecisionRequest,
-  ): JevDecisionDefinition<JevDecisionRequest["input"]> {
-    return JEV_DECISION_REGISTRY[decision.kind] as JevDecisionDefinition<
-      JevDecisionRequest["input"]
-    >;
+  ): AnyJevDecisionDefinition {
+    return JEV_DECISION_REGISTRY[decision.kind] as AnyJevDecisionDefinition;
   }
 
   private async ask(
@@ -169,7 +368,7 @@ export class JevDecisionClient {
     outcome: JevDecisionOutcome,
     response: JevResponse,
     minConfidence: number,
-  ): { outcome: JevOutcome; confidence: number | null } {
+  ): JevVerdict {
     const confidences = outcome.usedKeys.map((key) =>
       jevAnswerConfidence(response.answers[key]),
     );

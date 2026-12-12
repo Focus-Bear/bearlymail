@@ -47,6 +47,10 @@ export class SchedulingPreference {
   @Column({ default: "UTC" })
   timezone: string;
 
+  /** Off = the public booking page refuses slots, new bookings and rescheduling. */
+  @Column({ default: true })
+  bookingPageEnabled: boolean;
+
   @CreateDateColumn()
   createdAt: Date;
 

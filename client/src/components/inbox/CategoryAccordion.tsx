@@ -32,6 +32,7 @@ import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
 import {
   getCategoryIcon,
   getCategoryTranslationKey,
+  hasCategorySettings,
   isDefaultCategory,
   makeArchiveKeyDownHandler,
 } from './categoryAccordion.helpers';
@@ -163,7 +164,6 @@ interface CategoryAccordionHeaderProps {
   family?: string;
   emailCount: number;
   isExpanded: boolean;
-  isOtherCategory: boolean;
   isPendingCategory: boolean;
   hasArchiveAll: boolean;
   /** Overflow (⋮) menu items for this category; the menu is hidden when empty. */
@@ -178,8 +178,9 @@ interface CategoryHeaderLeftProps {
   family?: string;
   emailCount: number;
   isExpanded: boolean;
-  isOtherCategory: boolean;
   isPendingCategory: boolean;
+  /** Phone layout: tighter gaps and no minimum width, so short names share a row with the actions. */
+  isCompact: boolean;
   t: (tKey: string) => string;
 }
 
@@ -189,6 +190,18 @@ const categoryHeaderIdentityStyle: React.CSSProperties = {
   gap: theme.spacing.md,
   minWidth: `min(100%, ${INBOX_HEADER_TEXT_MIN_WIDTH_PX}px)`,
   flex: 1,
+};
+
+/**
+ * Sized from its content ('auto' basis, not flex: 1's zero basis) so the row only keeps the
+ * actions beside a name that fits; a longer name pushes them onto their own line instead
+ * of being squeezed into a narrow column.
+ */
+const categoryHeaderIdentityCompactStyle: React.CSSProperties = {
+  ...categoryHeaderIdentityStyle,
+  flex: '1 1 auto',
+  gap: theme.spacing.sm,
+  minWidth: 0,
 };
 
 const categoryHeaderActionsStyle: React.CSSProperties = {
@@ -207,8 +220,8 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
   family,
   emailCount,
   isExpanded,
-  isOtherCategory,
   isPendingCategory,
+  isCompact,
   t,
 }) => {
   const [isCogHovered, setIsCogHovered] = useState(false);
@@ -226,19 +239,17 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
     overflow: 'hidden',
     textOverflow: 'ellipsis',
   };
-  // Truncate the name with an ellipsis so a long name can't push the Archive-All action off-screen
-  // (was cut off on mobile).
+  // Wrap a long name over several lines (breaking inside a long word if it must) rather than
+  // truncating it: on a phone the ellipsis left only a few words of the name visible.
   const nameStyle: React.CSSProperties = {
     fontWeight: theme.typography.fontWeight.semibold,
     fontSize: theme.typography.fontSize.base,
     color: theme.colors.text.primary,
-    whiteSpace: 'nowrap',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
+    overflowWrap: 'anywhere',
     minWidth: 0,
   };
   return (
-    <div style={categoryHeaderIdentityStyle}>
+    <div style={isCompact ? categoryHeaderIdentityCompactStyle : categoryHeaderIdentityStyle}>
       <span
         style={{
           transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)',
@@ -272,7 +283,7 @@ const CategoryHeaderLeft: React.FC<CategoryHeaderLeftProps> = ({
       {/* The "Other" bucket isn't a real category, so it has no settings page to open —
           it offers the Recategorise action below instead of the cog. The cog is an anchor
           so middle-click/cmd-click work; it always opens settings in a new tab. */}
-      {!isOtherCategory && !isPendingCategory && (
+      {hasCategorySettings(category) && (
         <a
           href={categorySettingsUrl(category)}
           target="_blank"
@@ -309,7 +320,6 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
   family,
   emailCount,
   isExpanded,
-  isOtherCategory,
   isPendingCategory,
   hasArchiveAll,
   overflowItems,
@@ -319,10 +329,11 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isArchiveAllHovered, setIsArchiveAllHovered] = useState(false);
-  // On mobile the name, count, Archive All and overflow menu can't all fit on
-  // one row without the category name being truncated to nothing. Stack the
-  // actions below the name. Wider windows can still have narrow split-view columns,
-  // so the header also wraps according to its available width.
+  // The name, count, Archive All and overflow menu share one row when they fit (a short
+  // name like "Other" on a phone, or any desktop width) and the actions wrap onto a
+  // second row when they don't. The name wraps rather than truncating, so it is never
+  // squeezed to nothing. On a phone the padding and gaps are tighter to keep the
+  // header from pushing the first email down the screen.
   const { isMobile } = useResponsiveBreakpoints();
   const showArchiveAll = hasArchiveAll && emailCount > 0;
   const hasActions = showArchiveAll || overflowItems.length > 0;
@@ -336,8 +347,8 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
           style={{
             flexShrink: 0,
             whiteSpace: 'nowrap',
-            // Roomier tap target on mobile now that the row is dedicated to actions.
-            padding: isMobile ? `${theme.spacing.sm} ${theme.spacing.md}` : `${theme.spacing.xs} ${theme.spacing.sm}`,
+            // Taller tap target on mobile; narrow side padding so it can share the row with a short name.
+            padding: isMobile ? theme.spacing.sm : `${theme.spacing.xs} ${theme.spacing.sm}`,
             borderRadius: theme.borderRadius.sm,
             border: STRING_NONE,
             backgroundColor: isArchiveAllHovered ? theme.colors.interactive.hover : 'transparent',
@@ -369,12 +380,13 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       style={{
         display: 'flex',
-        flexDirection: isMobile ? 'column' : 'row',
+        flexDirection: 'row',
         flexWrap: 'wrap',
-        alignItems: isMobile ? 'stretch' : 'center',
+        alignItems: 'center',
         justifyContent: 'space-between',
-        gap: theme.spacing.sm,
-        padding: `${theme.spacing.md} ${theme.spacing.lg}`,
+        rowGap: isMobile ? theme.spacing.xs : theme.spacing.sm,
+        columnGap: theme.spacing.sm,
+        padding: isMobile ? `${theme.spacing.sm} ${theme.spacing.md}` : `${theme.spacing.md} ${theme.spacing.lg}`,
         cursor: 'pointer',
         backgroundColor: isHovered ? theme.colors.interactive.hover : theme.colors.background.paper,
         transition: theme.transitions.fast,
@@ -390,15 +402,11 @@ const CategoryAccordionHeader: React.FC<CategoryAccordionHeaderProps> = ({
         family={family}
         emailCount={emailCount}
         isExpanded={isExpanded}
-        isOtherCategory={isOtherCategory}
         isPendingCategory={isPendingCategory}
+        isCompact={isMobile}
         t={t}
       />
-      {hasActions && (
-        <div style={categoryHeaderActionsStyle}>
-          {actions}
-        </div>
-      )}
+      {hasActions && <div style={categoryHeaderActionsStyle}>{actions}</div>}
     </div>
   );
 };
@@ -419,10 +427,10 @@ const CategoryAccordionContent: React.FC<CategoryAccordionContentProps> = ({
 }) => (
   <div
     style={{
-      padding: theme.spacing.md,
+      padding: `${theme.spacing.xs} 0`,
       display: 'flex',
       flexDirection: 'column',
-      gap: theme.spacing.md,
+      gap: theme.spacing.sm,
       minWidth: 0,
       // Subtle amber left-border pulse when fetch is approaching budget (UX signal only, no alarm).
       borderLeft: isNearBudget && isLoadingContent ? `3px solid ${theme.colors.accent.warning}` : 'none',
@@ -550,7 +558,7 @@ export const CategoryAccordion: React.FC<CategoryAccordionProps> = ({
       },
     });
   }
-  if (!isOtherCategory && !isPendingCategory && categoryId) {
+  if (hasCategorySettings(category) && categoryId) {
     overflowItems.push({
       key: 'auto-archive',
       label: t('inbox.category.autoArchiveMenuItem'),
@@ -593,7 +601,6 @@ export const CategoryAccordion: React.FC<CategoryAccordionProps> = ({
       style={{
         marginBottom: theme.spacing.md,
         borderRadius: theme.borderRadius.lg,
-        border: `1px solid ${theme.colors.border.light}`,
         backgroundColor: theme.colors.background.paper,
       }}
     >
@@ -602,7 +609,6 @@ export const CategoryAccordion: React.FC<CategoryAccordionProps> = ({
         family={family}
         emailCount={emailCount}
         isExpanded={isExpanded}
-        isOtherCategory={isOtherCategory}
         isPendingCategory={isPendingCategory}
         hasArchiveAll={Boolean(onArchiveAll)}
         overflowItems={overflowItems}
@@ -667,14 +673,14 @@ export interface CategoryGroup {
 export const getEmailGroupKey = (email: Email): string => {
   const isPhishing =
     email.phishingConfidence === PHISHING_CONFIDENCE_MEDIUM || email.phishingConfidence === PHISHING_CONFIDENCE_HIGH;
-  // If the server has assigned a specific category (not "Other"), respect it even when
-  // the phishing classifier fires. Fundraising or investor emails can trigger medium/high
-  // phishing confidence while still having a valid server-assigned category — in those
-  // cases we should NOT override the category. Only route to the phishing bucket when
-  // the email has no server-assigned category (or is already in "Other" / still pending).
+  // A medium verdict respects a server-assigned category: fundraising or investor emails
+  // can trigger it while still having a valid category. A high verdict always wins —
+  // the categoriser files a brand-impersonation "security notice" under Security &
+  // Compliance, where it reads as a legitimate account alert.
   const hasServerCategory =
     Boolean(email.category_id) && email.category_id !== CATEGORY_OTHER && email.category_id !== CATEGORY_KEY_PENDING;
-  if (isPhishing && !hasServerCategory) {
+  const isHighConfidencePhishing = email.phishingConfidence === PHISHING_CONFIDENCE_HIGH;
+  if (isHighConfidencePhishing || (isPhishing && !hasServerCategory)) {
     return CATEGORY_DANGEROUS_PHISHING;
   }
   // Still being categorised: the server reports category "Other" for these, so this

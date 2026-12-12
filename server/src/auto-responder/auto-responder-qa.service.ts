@@ -3,6 +3,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { In, Repository } from "typeorm";
 
 import { RATIOS } from "../constants/percentages";
+import { parseStoredQa } from "../context/qa-value.helpers";
 import {
   ContextKey,
   Source,
@@ -112,21 +113,9 @@ export class AutoResponderQaService {
   }
 
   private parseQAPairs(qaContexts: UserContext[]): QAPair[] {
-    const qaPairs: QAPair[] = [];
-    for (const ctx of qaContexts) {
-      try {
-        const parsed = JSON.parse(ctx.contextValue);
-        if (parsed.question && parsed.answer) {
-          qaPairs.push(parsed);
-        }
-      } catch {
-        const match = ctx.contextValue.match(/Q:\s*(.*?)\s*A:\s*(.*)/is);
-        if (match) {
-          qaPairs.push({ question: match[1].trim(), answer: match[2].trim() });
-        }
-      }
-    }
-    return qaPairs;
+    return qaContexts
+      .map((ctx) => parseStoredQa(ctx.contextValue))
+      .filter((pair): pair is QAPair => pair !== null);
   }
 
   /**

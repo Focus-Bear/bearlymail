@@ -252,7 +252,7 @@ export async function respondToInvitation(
 
   const email = await service.emailsService.getEmailById(userId, emailId);
   if (!email) {
-    throw new Error(ERROR_MESSAGES.EMAIL_NOT_FOUND);
+    throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
   }
 
   if (!service.isCalendarInvitation(email)) {
@@ -322,9 +322,10 @@ export async function respondToInvitation(
  * Priority order:
  * 1. User profile's calendarBookingUrl (e.g. a Calendly link)
  * 2. CALENDAR_BOOKING_URL environment variable
- * 3. Built-in BearlyMail booking page (/book/{userId})
+ * 3. Built-in BearlyMail booking page (/book/{userId}), unless the user
+ *    turned it off, in which case "" (the reply asks for times instead)
  */
-async function resolveSchedulingLinkUrl(
+export async function resolveSchedulingLinkUrl(
   service: CalendarService,
   userId: string,
 ): Promise<string> {
@@ -336,6 +337,11 @@ async function resolveSchedulingLinkUrl(
   const envUrl = (process.env.CALENDAR_BOOKING_URL || null)?.trim();
   if (envUrl) {
     return envUrl;
+  }
+  const prefs =
+    await service.schedulingPreferencesService.getPreferences(userId);
+  if (prefs.bookingPageEnabled === false) {
+    return "";
   }
   const frontendUrl = process.env.FRONTEND_URL || "http://localhost:3000";
   return `${frontendUrl.replace(/\/$/, "")}/book/${userId}`;
@@ -350,7 +356,7 @@ export async function generateMeetingReply(
   const email = await service.emailsService.getEmailById(userId, emailId);
 
   if (!email) {
-    throw new Error(ERROR_MESSAGES.EMAIL_NOT_FOUND);
+    throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
   }
 
   const schedulingLinkUrl = await resolveSchedulingLinkUrl(service, userId);
@@ -394,10 +400,12 @@ export async function generateMeetingReply(
       "LLM meeting reply generation failed, using fallback",
       error instanceof Error ? error : new Error(String(error)),
     );
+    const howToPick = schedulingLinkUrl
+      ? `You can book a slot that works for you here:\n${schedulingLinkUrl}`
+      : "What times work best for you?";
     return `Hi there,
 
-Happy to find a time! You can book a slot that works for you here:
-${schedulingLinkUrl}
+Happy to find a time! ${howToPick}
 
 Looking forward to it!
 
@@ -717,7 +725,7 @@ async function resolveMeetingProposal(
 ): Promise<MeetingProposalResult> {
   const email = await service.emailsService.getEmailById(userId, emailId);
   if (!email) {
-    throw new Error("Email not found");
+    throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
   }
 
   const proposal = await detectProposalForEmail(

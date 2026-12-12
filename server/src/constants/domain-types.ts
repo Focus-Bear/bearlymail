@@ -39,6 +39,15 @@ export const ACTION_ITEM_TYPES = {
 export type ActionItemType =
   (typeof ACTION_ITEM_TYPES)[keyof typeof ACTION_ITEM_TYPES];
 
+/** Who wrote an action item's text. Editing an AI suggestion makes it the user's. */
+export const ACTION_ITEM_SOURCES = {
+  USER: "user",
+  LLM: "llm",
+} as const;
+
+export type ActionItemSource =
+  (typeof ACTION_ITEM_SOURCES)[keyof typeof ACTION_ITEM_SOURCES];
+
 /** Which detector found a meeting proposal — surfaced in the scheduling card's admin debug panel. */
 export const PROPOSAL_DETECTION_SOURCES = {
   LLM: "llm",
@@ -55,10 +64,27 @@ export type ProposalDetectionSource =
 export const REPLY_DRAFT_SOURCES = {
   USER: "user",
   AUTO_RESPONDER: "auto_responder",
+  /** Prepared by an AI assistant through the MCP draft tools. */
+  ASSISTANT: "assistant",
+  /** Prepared from one of the user's approved Q&A answers (FaqDraftService). */
+  FAQ: "faq",
 } as const;
 
 export type ReplyDraftSource =
   (typeof REPLY_DRAFT_SOURCES)[keyof typeof REPLY_DRAFT_SOURCES];
+
+/**
+ * Why BearlyMail prepared a reply draft, stored with it and shown with the
+ * "Reply draft ready" badge. Structured, so the client words it in the user's
+ * language.
+ */
+export interface ReplyDraftReason {
+  kind: typeof REPLY_DRAFT_SOURCES.FAQ;
+  /** The approved Q&A question the email was matched to. */
+  question: string;
+  /** How sure the match was, 0–1. */
+  confidence: number;
+}
 
 export const DATA_IMPORT_MERGE_MODES = {
   REPLACE: "replace",

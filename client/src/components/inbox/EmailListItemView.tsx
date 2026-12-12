@@ -21,6 +21,7 @@ import { EmailSubject } from 'components/inbox/EmailSubject';
 import { FollowUpDraft } from 'components/inbox/FollowUpDraft';
 import { FollowUpMetadata } from 'components/inbox/FollowUpMetadata';
 import { MetadataIndicators } from 'components/inbox/MetadataIndicators';
+import { WorkItemUpdatesBadge } from 'components/inbox/WorkItemUpdatesBadge';
 import { ANIMATION_TYPE_ARCHIVE, ANIMATION_TYPE_PRIORITY, MODE_FOLLOW_UP } from 'constants/strings';
 import { TOUR_TARGETS } from 'constants/tour';
 
@@ -32,8 +33,6 @@ export interface EmailListItemViewProps {
   suggestion: TriageSuggestion | null;
   /** Derived from Redux selectAnimatingOut — null when not animating */
   animatingOutType: typeof ANIMATION_TYPE_ARCHIVE | typeof ANIMATION_TYPE_PRIORITY | null;
-  /** Star count from the animating-out transition (used for the destination label) */
-  animatingOutStarCount?: number;
   priorityTooltip: {
     hoveredPriorityEmailId: string | null;
     priorityExplanation: PriorityExplanation | null;
@@ -74,6 +73,9 @@ export interface EmailListItemViewProps {
   onUpdateDraft?: (followUpId: string, draft: string) => Promise<void>;
   onSendFollowUp?: (followUpId: string, draft: string) => Promise<void>;
   recipientName?: string;
+  /** Ids of every loaded thread about the same PR/issue/task, when there are several. */
+  workItemUpdateIds?: string[];
+  onArchiveWorkItem?: (emailIds: string[]) => Promise<void>;
 }
 
 export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
@@ -83,7 +85,6 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
   isSelected,
   suggestion,
   animatingOutType,
-  animatingOutStarCount,
   priorityTooltip,
   keyboardHint,
   snoozeInput,
@@ -99,6 +100,8 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
   onUpdateDraft,
   onSendFollowUp,
   recipientName,
+  workItemUpdateIds,
+  onArchiveWorkItem,
 }) => {
   const { t } = useTranslation();
 
@@ -134,7 +137,8 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
         <>
           <div className="priority-emoji-float" aria-hidden="true" />
           <div className="priority-destination-label" aria-hidden="true">
-            {animatingOutStarCount === 2 ? t('inbox.triage.movingToFollowUp') : t('inbox.triage.movingToAction')}
+            {/* Prioritising always lands in Action; Follow Up depends on who sent the last message, not the level. */}
+            {t('inbox.triage.movingToAction')}
           </div>
         </>
       )}
@@ -148,6 +152,9 @@ export const EmailListItemView: React.FC<EmailListItemViewProps> = ({
         <EmailSubject email={email} />
         <EmailPreview email={email} />
         <MetadataIndicators email={email} />
+        {workItemUpdateIds && onArchiveWorkItem && (
+          <WorkItemUpdatesBadge updateIds={workItemUpdateIds} onArchiveAll={onArchiveWorkItem} />
+        )}
         {mode === MODE_FOLLOW_UP && <FollowUpMetadata email={email} />}
         {mode === MODE_FOLLOW_UP && followUpData && (
           <FollowUpDraft followUpData={followUpData} onUpdateDraft={onUpdateDraft} onSendFollowUp={onSendFollowUp} />

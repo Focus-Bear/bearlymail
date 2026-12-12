@@ -53,6 +53,8 @@ interface EmailListItemProps {
   onUpdateDraft?: (followUpId: string, draft: string) => Promise<void>;
   onSendFollowUp?: (followUpId: string, draft: string) => Promise<void>;
   recipientName?: string;
+  workItemUpdateIds?: string[];
+  onArchiveWorkItem?: (emailIds: string[]) => Promise<void>;
 }
 
 /**
@@ -76,7 +78,6 @@ export const EmailListItem: React.FC<EmailListItemProps> = props => {
     <EmailListItemView
       {...props}
       animatingOutType={animatingOutType}
-      animatingOutStarCount={animatingOutItem?.starCount}
     />
   );
 };

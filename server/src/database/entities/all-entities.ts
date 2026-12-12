@@ -22,6 +22,7 @@ import { CategoryConsolidationRun } from "./category-consolidation-run.entity";
 import { CategoryFamily } from "./category-family.entity";
 import { CategoryOverride } from "./category-override.entity";
 import { CategoryRule } from "./category-rule.entity";
+import { CategoryRuleTombstone } from "./category-rule-tombstone.entity";
 import { Contact } from "./contact.entity";
 import { ContactCustomField } from "./contact-custom-field.entity";
 import { ContactCustomFieldValue } from "./contact-custom-field-value.entity";
@@ -37,6 +38,7 @@ import { DealStage } from "./deal-stage.entity";
 import { DebugConfig } from "./debug-config.entity";
 import { DebugData } from "./debug-data.entity";
 import { DeletedAccount } from "./deleted-account.entity";
+import { DismissedQa } from "./dismissed-qa.entity";
 import { Email } from "./email.entity";
 import { EmailExport } from "./email-export.entity";
 import { EmailOpenEvent } from "./email-open-event.entity";
@@ -97,6 +99,7 @@ export const ALL_ENTITIES = [
   CategoryFamily,
   CategoryOverride,
   CategoryRule,
+  CategoryRuleTombstone,
   Contact,
   ContactCustomField,
   ContactCustomFieldValue,
@@ -111,6 +114,7 @@ export const ALL_ENTITIES = [
   DebugConfig,
   DebugData,
   DeletedAccount,
+  DismissedQa,
   Email,
   EmailExport,
   EmailOpenEvent,

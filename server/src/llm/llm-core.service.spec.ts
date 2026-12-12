@@ -6,6 +6,7 @@ import { JEV_DECISION_PROVIDER } from "../constants/ai-decision-provider.constan
 import {
   JEV,
   JEV_DECISION_KINDS,
+  JEV_DECISIONS,
   JEV_PRIORITY_LEVELS,
 } from "../constants/jev.constants";
 import {
@@ -15,6 +16,7 @@ import {
 import { LLMProvider, LLMRequest } from "./llm.types";
 import type { CategoriseFromSummaryParams } from "./llm-categorise-summary";
 import { LLMCoreService } from "./llm-core.service";
+import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "./llm-operations";
 import { TokenUsageService } from "./token-usage.service";
 import { UserAiKeyRejectedException } from "./user-ai-key-rejected.exception";
 import { UserAiKeysService } from "./user-ai-keys.service";
@@ -1082,6 +1084,101 @@ describe("LLMCoreService", () => {
       expect(onProviderResolved).toHaveBeenCalledTimes(1);
       expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.GEMINI);
     });
+
+    describe("[JEV-ROUTE] line", () => {
+      const routeLines = (logSpy: jest.SpyInstance) =>
+        logSpy.mock.calls
+          .map(([line]) => String(line))
+          .filter((line) => line.startsWith("[JEV-ROUTE]"));
+
+      it("names Jev, its latency and cost when Jev answers", async () => {
+        respondFromJev(0.99);
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+        });
+
+        await service.generateText(
+          { ...decisionRequest, operation: LLM_OP_EVALUATE_WORKFLOW_CONDITION },
+          LLMProvider.GEMINI,
+        );
+
+        expect(routeLines(logSpy)).toEqual([
+          expect.stringMatching(
+            /^\[JEV-ROUTE\] decision=evaluate-workflow-condition operation=evaluate_workflow_condition answered_by=jev jev=accepted jev_ms=\d+ jev_cost_usd=0\.000000 fallback_ms=none$/,
+          ),
+        ]);
+        logSpy.mockRestore();
+      });
+
+      it("names the fallback provider and times it when Jev is unsure", async () => {
+        respondFromJev(0.55);
+        mockGeminiGenerateContent.mockResolvedValue({
+          text: '{"matches":false}',
+          usageMetadata: undefined,
+        });
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+        });
+
+        await service.generateText(decisionRequest, LLMProvider.GEMINI);
+
+        expect(routeLines(logSpy)).toEqual([
+          expect.stringMatching(
+            /answered_by=gemini jev=below_threshold jev_ms=\d+ jev_cost_usd=\d\.\d{6} fallback_ms=\d+$/,
+          ),
+        ]);
+        logSpy.mockRestore();
+      });
+
+      it("skips Jev for a task listed in JEV_DECISIONS_DISABLED and still logs the route", async () => {
+        const fetchSpy = jest.spyOn(global, "fetch");
+        mockGeminiGenerateContent.mockResolvedValue({
+          text: '{"matches":false}',
+          usageMetadata: undefined,
+        });
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+          [JEV_DECISIONS.DISABLED_ENV]: ` ${JEV_DECISION_KINDS.WORKFLOW_CONDITION} ,other-kind`,
+        });
+
+        const out = await service.generateText(
+          decisionRequest,
+          LLMProvider.GEMINI,
+        );
+
+        expect(out).toBe('{"matches":false}');
+        expect(fetchSpy).not.toHaveBeenCalled();
+        expect(routeLines(logSpy)).toEqual([
+          expect.stringMatching(
+            /answered_by=gemini jev=skipped jev_ms=none jev_cost_usd=none fallback_ms=\d+$/,
+          ),
+        ]);
+        logSpy.mockRestore();
+      });
+
+      it("logs no route line for requests without a Jev decision", async () => {
+        mockGeminiGenerateContent.mockResolvedValue({
+          text: "plain",
+          usageMetadata: undefined,
+        });
+        const logSpy = jest.spyOn(Logger.prototype, "log");
+        const { service } = makeService({
+          ...allKeysConfig,
+          [JEV.API_KEY_ENV]: "jev-key",
+        });
+
+        await service.generateText({ prompt: "hi" }, LLMProvider.GEMINI);
+
+        expect(routeLines(logSpy)).toEqual([]);
+        logSpy.mockRestore();
+      });
+    });
   });
 
   describe("Jev priority scores with provider reporting", () => {
@@ -1160,6 +1257,50 @@ describe("LLMCoreService", () => {
 
       expect(onProviderResolved).toHaveBeenCalledTimes(1);
       expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.GEMINI);
+    });
+
+    it("returns the prompt's answer unchanged and shadow-logs it against Jev's", async () => {
+      respondWithPriorityScores(0.4);
+      const geminiText =
+        '{"result":{"urgencyScore":40,"goalAlignmentScore":0}}';
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: geminiText,
+        usageMetadata: undefined,
+      });
+      const logSpy = jest.spyOn(Logger.prototype, "log");
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      const out = await service.generateText(
+        priorityRequest(jest.fn()),
+        LLMProvider.GEMINI,
+      );
+
+      expect(out).toBe(geminiText);
+      expect(logSpy).toHaveBeenCalledWith(
+        expect.stringMatching(
+          /^\[JEV-DECISION-SHADOW\] decision=prioritise-email-prompts confidence=0\.40 min_key=urgencyScore fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=50 fallback_urgency=40 /,
+        ),
+      );
+      logSpy.mockRestore();
+    });
+
+    it("still returns the prompt's answer when it cannot be compared", async () => {
+      respondWithPriorityScores(0.4);
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: "not json",
+        usageMetadata: undefined,
+      });
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      await expect(
+        service.generateText(priorityRequest(jest.fn()), LLMProvider.GEMINI),
+      ).resolves.toBe("not json");
     });
   });
 
@@ -1553,6 +1694,56 @@ describe("LLMCoreService", () => {
         expect(jevAuthorization(fetchMock).Authorization).toBe(
           `Bearer ${USER_JEV_KEY}`,
         );
+      });
+
+      const confidentJevAnswer = () =>
+        new Response(
+          JSON.stringify({
+            model: JEV.DEFAULT_MODEL,
+            answers: {
+              category: {
+                type: "choice",
+                choice: "1",
+                confidence: 1,
+                probabilities: { "0": 0, "1": 1 },
+              },
+            },
+            usage: { input_tokens: 10, output_tokens: 1 },
+          }),
+        );
+
+      it("accepted-answer audit: does not report the accepted pick for a user on their own AI account, so no audit bills their key", async () => {
+        jest.spyOn(global, "fetch").mockResolvedValue(confidentJevAnswer());
+        const onAccepted = jest.fn();
+        const { service } = makeService(configWithJev, {
+          openai: USER_OPENAI_KEY,
+          typesafe: USER_JEV_KEY,
+        });
+
+        const result = await service.categoriseWithJev(
+          categoriseParams,
+          undefined,
+          onAccepted,
+        );
+
+        expect(result?.categoryName).toBe("QA passed");
+        expect(onAccepted).not.toHaveBeenCalled();
+      });
+
+      it("accepted-answer audit: reports the accepted pick when only Jev runs on the user's key", async () => {
+        jest.spyOn(global, "fetch").mockResolvedValue(confidentJevAnswer());
+        const onAccepted = jest.fn();
+        const { service } = makeService(configWithJev, {
+          typesafe: USER_JEV_KEY,
+        });
+
+        await service.categoriseWithJev(
+          categoriseParams,
+          undefined,
+          onAccepted,
+        );
+
+        expect(onAccepted).toHaveBeenCalledTimes(1);
       });
     });
 

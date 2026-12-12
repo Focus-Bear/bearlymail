@@ -1,4 +1,9 @@
-import { Injectable, Logger } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { randomBytes } from "crypto";
 import { calendar_v3, google } from "googleapis";
@@ -8,12 +13,13 @@ import {
   createUserGoogleOAuthClient,
   type GoogleOAuth2Client,
 } from "../auth/google-oauth-client";
+import { MAX_BOOKING_HORIZON_DAYS } from "../constants/booking-constants";
 import {
   BOOKING_STATUS,
   CALENDAR_ENTRY_POINT_TYPES,
 } from "../constants/domain-statuses";
 import { ERROR_MESSAGES } from "../constants/error-messages";
-import { MILLISECONDS } from "../constants/time-constants";
+import { MILLISECONDS, MINUTES } from "../constants/time-constants";
 import { CalendarBooking } from "../database/entities/calendar-booking.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { EmailsService } from "../emails/emails.service";
@@ -26,12 +32,18 @@ import {
 import { UsersService } from "../users/users.service";
 import { logError } from "../utils/logger";
 import { BookingNotificationService } from "./booking-notification.service";
+import { BookingPageDisabledException } from "./booking-page-disabled.exception";
 import {
   BookSlotOptions,
   CalendarAgendaService,
   CreateEventOptions,
 } from "./calendar-agenda.service";
-import { BusyPeriod, calculateFreeSlots } from "./calendar-free-slots.helper";
+import {
+  BusyPeriod,
+  calculateFreeSlots,
+  excludeIntervalFromBusy,
+  isBookableSlot,
+} from "./calendar-free-slots.helper";
 import { CalendarIcsService } from "./calendar-ics.service";
 import {
   checkMeetingProposal,
@@ -59,6 +71,19 @@ export interface TimeSlotsWithTimezone {
   slots: TimeSlot[];
   timezone: string;
   hasMore: boolean;
+}
+
+/** A booking's current slot, or undefined when its stored times aren't usable. */
+function currentBookingSlot(booking: {
+  startTime?: string | null;
+  endTime?: string | null;
+}): { start: Date; end: Date } | undefined {
+  const start = new Date(booking.startTime ?? "");
+  const end = new Date(booking.endTime ?? "");
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+    return undefined;
+  }
+  return { start, end };
 }
 
 @Injectable()
@@ -223,6 +248,9 @@ export class CalendarService {
     const resolvedUserId = await this.resolvePublicBookingHostUserId(userId);
     const prefs =
       await this.schedulingPreferencesService.getPreferences(resolvedUserId);
+    if (prefs.bookingPageEnabled === false) {
+      throw new BookingPageDisabledException();
+    }
     // Pass limit+1 to detect hasMore without fetching unlimited slots
     const slots = await this.getAvailableTimeSlots(
       resolvedUserId,
@@ -240,6 +268,78 @@ export class CalendarService {
       timezone: prefs.timezone || "UTC",
       hasMore,
     };
+  }
+
+  /**
+   * Checks a start time a visitor asked for on the public booking page and
+   * returns it with the host's slot length. The request body is not trusted
+   * for either: the time must be a future slot the host is actually free
+   * for, and the length always comes from the host's preferences.
+   *
+   * @param ownSlot - when moving a booking, its current slot, which is on the
+   *   host's calendar but must not count as a clash with the new time.
+   * @throws BookingPageDisabledException when the host turned the page off,
+   *   which stops both new bookings and rescheduling.
+   */
+  async resolveBookableSlot(
+    userId: string,
+    startTime: string,
+    durationOverrideMinutes?: number,
+    ownSlot?: { start: Date; end: Date },
+  ): Promise<{ start: Date; durationMinutes: number }> {
+    const start = new Date(startTime);
+    const now = Date.now();
+    if (
+      typeof startTime !== "string" ||
+      Number.isNaN(start.getTime()) ||
+      start.getTime() <= now ||
+      start.getTime() > now + MAX_BOOKING_HORIZON_DAYS * MILLISECONDS.DAY
+    ) {
+      throw new BadRequestException("That time is not available");
+    }
+
+    const user = await this.usersService.findOne(userId);
+    if (!user) {
+      throw new Error("User not found");
+    }
+    if (!hasGoogleCalendarAccess(user)) {
+      throw new Error(ERROR_MESSAGES.GOOGLE_CALENDAR_NOT_CONNECTED);
+    }
+    const prefs =
+      await this.schedulingPreferencesService.getPreferences(userId);
+    if (prefs.bookingPageEnabled === false) {
+      throw new BookingPageDisabledException();
+    }
+    const durationMinutes =
+      durationOverrideMinutes || prefs.slotDurationMinutes || MINUTES.THIRTY;
+    const gapMs =
+      (prefs.meetingGapMinutes ?? MINUTES.THIRTY) * MILLISECONDS.MINUTE;
+
+    const calendar = google.calendar({
+      version: "v3",
+      auth: this.createOAuth2Client(user),
+    });
+    const response = await calendar.freebusy.query({
+      requestBody: {
+        timeMin: new Date(start.getTime() - gapMs).toISOString(),
+        timeMax: new Date(
+          start.getTime() + durationMinutes * MILLISECONDS.MINUTE + gapMs,
+        ).toISOString(),
+        items: [{ id: "primary" }],
+      },
+    });
+    const calendarBusy = (response.data.calendars?.primary?.busy || []).filter(
+      (period): period is BusyPeriod =>
+        period.start !== undefined && period.end !== undefined,
+    ) as BusyPeriod[];
+    const busy = ownSlot
+      ? excludeIntervalFromBusy(calendarBusy, ownSlot)
+      : calendarBusy;
+
+    if (!isBookableSlot(start, durationMinutes, busy, prefs)) {
+      throw new BadRequestException("That time is not available");
+    }
+    return { start, durationMinutes };
   }
 
   async createEvent(options: {
@@ -413,7 +513,12 @@ Manage this booking:
       auth: oauth2Client,
     });
 
-    const newStart = new Date(newStartTime);
+    const { start: newStart } = await this.resolveBookableSlot(
+      booking.userId,
+      newStartTime,
+      booking.durationMinutes,
+      currentBookingSlot(booking),
+    );
     const newEnd = new Date(
       newStart.getTime() + booking.durationMinutes * MILLISECONDS.MINUTE,
     );
@@ -698,7 +803,7 @@ Manage this booking:
       options;
     const email = await this.emailsService.getEmailById(userId, emailId);
     if (!email) {
-      throw new Error("Email not found");
+      throw new NotFoundException(ERROR_MESSAGES.EMAIL_NOT_FOUND);
     }
 
     // Invite everyone the caller selected (sender + To + CC by default). Fall back

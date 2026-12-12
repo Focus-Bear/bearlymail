@@ -5,6 +5,8 @@
 import { initReactI18next } from 'react-i18next';
 import i18n from 'i18next';
 
+import en from 'locales/en.json';
+
 // ---------- ActionItemsSection ----------
 export const actionItemsI18n = i18n.createInstance();
 actionItemsI18n.use(initReactI18next).init({
@@ -148,13 +150,15 @@ inboxFiltersI18n.use(initReactI18next).init({
       translation: {
         'inbox.filters.account': 'Account',
         'inbox.filters.allAccounts': 'All accounts',
-        'inbox.filters.noAccounts': 'No accounts',
         'inbox.filters.category': 'Category',
-        'inbox.filters.categoryGroup': 'Category filter',
-        'inbox.filters.allCategories': 'All',
-        'inbox.filters.noCategories': 'No categories',
-        'inbox.filters.priority': 'Priority Filter',
-        'inbox.filters.priorityAll': 'All priorities',
+        'inbox.filters.all': 'All',
+        'inbox.filters.noCategories': 'No categories yet',
+        'inbox.filters.searchCategories': 'Search categories',
+        'inbox.filters.noMatchingCategories': 'No matching categories',
+        'inbox.filters.priorityLabel': 'Priority',
+        'inbox.filters.priorityAndAbove': '{{bucket}} and above',
+        'inbox.filters.priorityAndAboveShort': '{{bucket}}+',
+        'inbox.filters.priorityBetween': '{{lowest}} to {{highest}}',
         'inbox.filters.prioritySelectedCount_one': '{{count}} email',
         'inbox.filters.prioritySelectedCount_other': '{{count}} emails',
         'inbox.filters.buckets.veryHigh': 'Very High',
@@ -163,9 +167,7 @@ inboxFiltersI18n.use(initReactI18next).init({
         'inbox.filters.buckets.low': 'Low',
         'inbox.filters.buckets.veryLow': 'Very Low',
         'inbox.filters.collapse': 'Hide filters',
-        'inbox.filters.resetPriority': 'Reset',
-        'inbox.filters.moreCategories': 'more',
-        'inbox.filters.showMoreCategories': 'Show {{count}} more categories',
+        'inbox.filters.showAll': 'Show all',
         'inbox.filters.nCategoriesSelected': '{{count}} selected',
         'common.checkmark': '✓',
       },
@@ -182,8 +184,13 @@ emailListItemI18n.use(initReactI18next).init({
   resources: {
     en: {
       translation: {
-        'inbox.triage.movingToFollowUp': 'Moving to Follow Up',
         'inbox.triage.movingToAction': 'Moving to Action',
+        // Priority badge labels (utils/priorityUtils)
+        'priority.veryHigh': 'Very High',
+        'priority.high': 'High Priority',
+        'priority.medium': 'Medium',
+        'priority.low': 'Low',
+        'priority.veryLow': 'Very Low',
         'emailDetail.archive': 'Archive',
         'emailDetail.snooze': 'Snooze',
         'inbox.email.unread': 'Unread',
@@ -207,7 +214,7 @@ emailListItemI18n.use(initReactI18next).init({
         'inbox.followUpDetails.with': 'With',
         'inbox.followUpDetails.daysSinceResponse': 'Days since their last response',
         'inbox.followUpDetails.day': 'day',
-        'inbox.followUpDetails.day_plural': 'days',
+        'inbox.followUpDetails.day_other': 'days',
         'inbox.followUpDetails.status': 'Status',
         'inbox.followUpDetails.noReplyReceived': 'No reply received',
         'inbox.followUpDetails.youSentLast': 'You sent the last',
@@ -215,6 +222,8 @@ emailListItemI18n.use(initReactI18next).init({
         'inbox.autoResponseDraftBadge': 'Reply draft ready',
         'inbox.autoResponseDraftBadgeTitle':
           'The auto-responder wrote a reply. Open the email to check it and send it.',
+        'inbox.githubMentionBadge': en.inbox.githubMentionBadge,
+        'inbox.githubMentionBadgeTitle': en.inbox.githubMentionBadgeTitle,
       },
     },
   },

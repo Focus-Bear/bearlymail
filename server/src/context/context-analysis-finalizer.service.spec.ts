@@ -323,7 +323,12 @@ describe("ContextAnalysisFinalizerService", () => {
             hasCompletedOnboarding: options.hasCompletedOnboarding,
           })),
         } as never,
-        { query: jest.fn(async () => [{ emailId: "email-a" }]) } as never,
+        {
+          query: jest.fn(async () => [
+            { emailId: "email-a", threadId: "thread-a" },
+          ]),
+          update: jest.fn(async () => ({ affected: 1 })),
+        } as never,
         {
           checkAiCapacity: jest.fn(async () => ({
             allowed: true,

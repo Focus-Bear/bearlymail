@@ -47,6 +47,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -98,6 +101,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -143,6 +149,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -189,6 +198,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -234,6 +246,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -280,6 +295,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -332,6 +350,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -379,6 +400,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -427,6 +451,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -467,6 +494,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -512,6 +542,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript
@@ -560,6 +593,9 @@ tests:
         senderAuthSummary: ""
         linkTextMismatches: []
         accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
         redFlags: []
     assert:
       - type: javascript

@@ -23,6 +23,10 @@ export interface VolumeUsage {
   includesEmailTracking?: boolean;
   /** Whether the plan includes the CRM (Growth and up, or a trial). */
   includesCrm?: boolean;
+  /** The org has a Stripe customer, so the billing portal can open. */
+  hasBillingAccount?: boolean;
+  /** A Stripe subscription is billing the org; plan changes go through the billing portal. */
+  hasStripeSubscription?: boolean;
 }
 
 async function fetchSeatUsage(): Promise<SeatUsage> {

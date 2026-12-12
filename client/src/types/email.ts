@@ -1,3 +1,6 @@
+import type { DRAFT_REASON_KIND_FAQ } from 'constants/drafts';
+import type { UnsubscribeMethod } from 'constants/unsubscribe';
+
 // ---------------------------------------------------------------------------
 // Summary debug (admin-only): which emails were fed to the summariser
 // ---------------------------------------------------------------------------
@@ -152,7 +155,7 @@ export interface GitHubLink {
  * `categorizationSource` bucket (see server `category-source.helper.ts`); the
  * popover maps each kind to a translated "Categorised by" label.
  */
-export type CategorizationSource = 'user' | 'rule' | 'local' | 'proto' | 'ai';
+export type CategorizationSource = 'user' | 'rule' | 'local' | 'proto' | 'work_item' | 'ai';
 
 /**
  * Which AI engine made a decision: an LLM vendor or TypeSafe AI's Jev. Mirrors
@@ -186,6 +189,18 @@ export interface OpenTrackingSummary {
   automaticOpenCount: number;
   lastAutomaticOpenAt: string | null;
   recentOpens?: RecentOpen[];
+}
+
+/** SPF/DKIM/DMARC outcomes, e.g. { spf: 'pass', dmarc: 'fail' }. */
+export type SenderAuthResults = Partial<Record<'spf' | 'dkim' | 'dmarc', string>>;
+
+/** Why BearlyMail prepared a reply draft (server ReplyDraftReason). */
+export interface AutoDraftReason {
+  kind: typeof DRAFT_REASON_KIND_FAQ;
+  /** The approved Q&A question the email matched. */
+  question: string;
+  /** How sure the match was, 0–1. */
+  confidence: number;
 }
 
 export interface Email {
@@ -240,6 +255,18 @@ export interface Email {
   hasPrivateNote?: boolean;
   /** The auto-responder saved a reply draft here that the user hasn't sent, edited or discarded yet. */
   hasAutoResponseDraft?: boolean;
+  /** Why BearlyMail prepared that draft, when it recorded a reason. */
+  autoDraftReason?: AutoDraftReason | null;
+  /**
+   * Opaque id of the PR/issue/task this thread's tool notifications are about;
+   * threads sharing it are updates on one work item.
+   */
+  workItemKey?: string | null;
+  /**
+   * When a GitHub comment in the thread mentioned the user's GitHub account
+   * (not their own or an AI agent's comment); null once the thread is archived.
+   */
+  githubMentionedAt?: string | null;
   // Emergency delivery flag - true if email was delivered early due to high priority
   wasDeliveredEarly?: boolean;
   // Batching info for debug
@@ -262,6 +289,12 @@ export interface Email {
   // Phishing detection signal (populated after summarisation)
   phishingConfidence?: 'low' | 'medium' | 'high' | null;
   phishingReason?: string | null;
+  /** When a full analysis last gave a phishing verdict; null/absent means never checked. */
+  phishingCheckedAt?: string | null;
+  /** SPF/DKIM/DMARC results from the receiving server; null when the provider exposes none. */
+  senderAuthResults?: SenderAuthResults | null;
+  /** How BearlyMail can unsubscribe the user (from List-Unsubscribe, or a body link); null/absent when it can't. */
+  unsubscribeMethod?: UnsubscribeMethod | null;
   // Email category for grouping (e.g., Newsletters, Sales, Customer Support)
   category?: string | null;
   // UUID of the UserContext entry for this category — stable identifier returned by the server.
@@ -321,7 +354,22 @@ export interface PriorityExplanation {
   breakdown: Array<{ factor: string; value: number; description: string }>;
 }
 
-export type InboxMode = 'triage' | 'action' | 'follow-up' | 'blocked' | 'autoresponded' | 'scheduled';
+export type InboxMode = 'triage' | 'action' | 'follow-up' | 'blocked' | 'autoresponded' | 'scheduled' | 'sent';
+
+/** One message the user sent, as listed by the Sent view (GET /emails/sent). */
+export interface SentEmail {
+  id: string;
+  threadId: string;
+  to: string;
+  subject: string;
+  snippet: string;
+  sentAt: string;
+}
+
+export interface SentEmailsPage {
+  emails: SentEmail[];
+  hasMore: boolean;
+}
 
 /**
  * Get the priority score for an email.

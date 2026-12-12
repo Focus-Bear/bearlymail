@@ -7,6 +7,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 
 import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { PHISHING_RED_FLAGS } from "../constants/phishing.constants";
+import { wrapWithCiscoSecureEmail } from "../summarization/__fixtures__/phishing-emails.fixture";
 import {
   EMPTY_PHISHING_SIGNALS,
   PhishingSignals,
@@ -181,7 +182,8 @@ describe("LLMSummarizationService.confirmPhishingVerdict", () => {
 describe("LLMSummarizationService — deterministic pre-check verdicts", () => {
   const DETERMINISTIC = {
     confidence: "high" as const,
-    reason: "The sender name claims to be Twilio SendGrid but the email comes from pylott.io.",
+    reason:
+      "The sender name claims to be Twilio SendGrid but the email comes from pylott.io.",
   };
   const RED_FLAG_SIGNALS: PhishingSignals = {
     ...EMPTY_PHISHING_SIGNALS,
@@ -224,7 +226,10 @@ describe("LLMSummarizationService — deterministic pre-check verdicts", () => {
       verdict,
       emailBody: "body",
       emailSubject: "subject",
-      phishingSignals: { ...RED_FLAG_SIGNALS, deterministicVerdict: DETERMINISTIC },
+      phishingSignals: {
+        ...RED_FLAG_SIGNALS,
+        deterministicVerdict: DETERMINISTIC,
+      },
       primaryProvider: LLMProvider.BEDROCK,
     });
     expect(result).toEqual(verdict);
@@ -242,6 +247,32 @@ describe("LLMSummarizationService — deterministic pre-check verdicts", () => {
     generateText.mockResolvedValue(JSON.stringify({ phishing: null }));
     await service.checkPhishingOnly("body", "subject", EMPTY_PHISHING_SIGNALS);
     const [request] = generateText.mock.calls[0];
-    expect(request.jevDecision?.kind).toBe(JEV_DECISION_KINDS.PHISHING_CLEARANCE);
+    expect(request.jevDecision?.kind).toBe(
+      JEV_DECISION_KINDS.PHISHING_CLEARANCE,
+    );
+  });
+
+  it("tells a clean answer (null) apart from a failed check (undefined)", async () => {
+    generateText.mockResolvedValueOnce(JSON.stringify({ phishing: null }));
+    await expect(
+      service.checkPhishingOnly("body", "subject", EMPTY_PHISHING_SIGNALS),
+    ).resolves.toBeNull();
+
+    generateText.mockRejectedValueOnce(new Error("rate limited"));
+    await expect(
+      service.checkPhishingOnly("body", "subject", EMPTY_PHISHING_SIGNALS),
+    ).resolves.toBeUndefined();
+  });
+
+  it("shows the model where gateway-wrapped links go, not the gateway", async () => {
+    generateText.mockResolvedValue(JSON.stringify({ phishing: null }));
+    const destination = "https://meet.google.com/aaa-bbbb-ccc";
+    const body = `Join the meeting: ${wrapWithCiscoSecureEmail(destination)}`;
+
+    await service.checkPhishingOnly(body, "subject", EMPTY_PHISHING_SIGNALS);
+
+    const [request] = generateText.mock.calls[0];
+    expect(request.prompt).toContain(destination);
+    expect(request.prompt).not.toContain("secure-web.cisco.com");
   });
 });

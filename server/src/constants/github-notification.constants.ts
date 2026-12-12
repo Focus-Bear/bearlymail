@@ -111,3 +111,59 @@ export const GITHUB_AUTHOR_TYPES = {
  * the badge afterwards.
  */
 export const GITHUB_METADATA_INLINE_FETCH_TIMEOUT_MS = 8000;
+
+/**
+ * GitHub copies every notification to `<reason>@noreply.github.com` (display
+ * name "Mention", "Author", …) — the Cc header carries the same value as
+ * `X-GitHub-Reason`, which BearlyMail does not store.
+ */
+export const GITHUB_MENTION_REASON_ADDRESS = "mention@noreply.github.com";
+
+/** Domain of GitHub's reason/repo Cc addresses, which are never the user. */
+export const GITHUB_NOREPLY_DOMAIN = "noreply.github.com";
+
+/** Which part of a notification said the user's GitHub account was mentioned. */
+export const GITHUB_MENTION_SIGNALS = {
+  /** Cc'd to `mention@noreply.github.com` (mirrors `X-GitHub-Reason: mention`). */
+  REASON_HEADER: "reason_header",
+  /** "You are receiving this because you were mentioned." */
+  REASON_FOOTER: "reason_footer",
+  /** `@<login>` in the comment text. */
+  BODY_MENTION: "body_mention",
+} as const;
+
+export type GithubMentionSignal =
+  (typeof GITHUB_MENTION_SIGNALS)[keyof typeof GITHUB_MENTION_SIGNALS];
+
+/**
+ * AI agents and review bots whose comments never count as a mention of the
+ * user: they @-mention whoever asked them to run ("Claude finished @jeznag's
+ * task"), so their pings are the user's own work coming back. `[bot]` App
+ * accounts are excluded anyway; the bare logins are listed for mailboxes where
+ * the suffix is missing.
+ */
+export const AI_AGENT_GITHUB_LOGINS: readonly string[] = [
+  "claude",
+  "claude[bot]",
+  "github-actions",
+  "github-actions[bot]",
+  "gemini-code-assist",
+  "gemini-code-assist[bot]",
+  "copilot-pull-request-reviewer",
+  "copilot-pull-request-reviewer[bot]",
+  "coderabbitai",
+  "coderabbitai[bot]",
+];
+
+/**
+ * Text that marks a comment as written by Claude, whoever's account posted it
+ * (Claude Code posts as the user it runs for): the "🤖 Generated with [Claude
+ * Code]" footer, a "Co-Authored-By: Claude" trailer, a Claude Code session link
+ * and the Claude GitHub Action's progress line.
+ */
+export const AI_AGENT_AUTHORED_BODY_PATTERNS: readonly RegExp[] = [
+  /generated with \[?claude code\b/i,
+  /co-authored-by:\s*claude\b/i,
+  /claude\.(?:com|ai)\/(?:claude-)?code\b/i,
+  /\bclaude (?:finished|is working on) @?[A-Za-z0-9-]+['’]s task\b/i,
+];

@@ -1,7 +1,9 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 
+import { QA_EXTRACTION } from "../constants/llm-constants";
 import { AutoResponseLog } from "../database/entities/auto-response-log.entity";
+import { DismissedQa } from "../database/entities/dismissed-qa.entity";
 import { Email } from "../database/entities/email.entity";
 import {
   ContextKey,
@@ -9,8 +11,17 @@ import {
   UserContext,
 } from "../database/entities/user-context.entity";
 import { LLMService } from "../llm/llm.service";
-import type { ExtractedQaCluster } from "../llm/qa-extraction-response";
+import {
+  type ExtractedQaCluster,
+  QA_ANSWER_KINDS,
+} from "../llm/qa-extraction-response";
 import { mockPartial } from "../test/helpers/mock-utils";
+import {
+  buildPitchInboundMessages,
+  buildPitchSentReplies,
+  PITCH_FIXTURE_FAQ,
+  PITCH_FIXTURE_USER_EMAIL,
+} from "../test/helpers/podcast-pitch.fixtures";
 import {
   buildFixtureInboundMessages,
   buildFixtureSentReplies,
@@ -33,6 +44,17 @@ const mockContextRepository = {
 
 const mockEmailRepository = { find: jest.fn() };
 const mockAutoResponseLogRepository = { find: jest.fn() };
+const mockDismissedQaRepository = { find: jest.fn() };
+
+/** Stored sent mail is read by sender HMAC; everything else is a thread lookup. */
+function serveEmails(options: { stored: Email[]; inbound: Email[] }): void {
+  mockEmailRepository.find.mockImplementation(
+    (query: { where: Record<string, unknown> }) =>
+      Promise.resolve(
+        "senderEmailHmac" in query.where ? options.stored : options.inbound,
+      ),
+  );
+}
 
 const mockLlmService = { extractQAndA: jest.fn() };
 
@@ -85,6 +107,7 @@ function weekendCluster(idOf: (subject: string) => number): ExtractedQaCluster {
     question: WEEKEND_QUESTION,
     answer: WEEKEND_ANSWER,
     pairIds: [idOf("Saturday grooming?"), idOf("Weekend hours")],
+    answerKind: QA_ANSWER_KINDS.REUSABLE,
     confidence: 0.93,
   };
 }
@@ -95,7 +118,8 @@ describe("ContextQaExtractionService", () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     mockContextRepository.find.mockResolvedValue([]);
-    mockEmailRepository.find.mockResolvedValue(fixtureInboundEmails());
+    serveEmails({ stored: [], inbound: fixtureInboundEmails() });
+    mockDismissedQaRepository.find.mockResolvedValue([]);
     mockAutoResponseLogRepository.find.mockResolvedValue([
       { emailThreadId: `db-${QA_FIXTURE_THREADS.HOURS_GRACE_AUTO_REPLIED}` },
     ]);
@@ -112,6 +136,10 @@ describe("ContextQaExtractionService", () => {
         {
           provide: getRepositoryToken(AutoResponseLog),
           useValue: mockAutoResponseLogRepository,
+        },
+        {
+          provide: getRepositoryToken(DismissedQa),
+          useValue: mockDismissedQaRepository,
         },
         { provide: LLMService, useValue: mockLlmService },
         {
@@ -165,12 +193,14 @@ describe("ContextQaExtractionService", () => {
         question: "Is there parking nearby?",
         answer: "Yes, there's free two-hour parking out front on Elm Street.",
         pairIds: [idOf("Parking"), idOf("Parking again")],
+        answerKind: QA_ANSWER_KINDS.REUSABLE,
         confidence: 0.95,
       },
       {
         question: "How much is a full groom for a large dog?",
         answer: "A full groom for a large dog is $95.",
         pairIds: [idOf("Price for a big dog")],
+        answerKind: QA_ANSWER_KINDS.REUSABLE,
         confidence: 0.9,
       },
       {
@@ -184,17 +214,48 @@ describe("ContextQaExtractionService", () => {
     expect(mockContextRepository.create).not.toHaveBeenCalled();
   });
 
+  it("does not save a nudge, a one-off case or a note about what to reply, even when two people asked", async () => {
+    respondWith((idOf) => {
+      const askedByTwo = [idOf("Saturday grooming?"), idOf("Weekend hours")];
+      return [
+        {
+          question: "Any updates on this?",
+          answer: "I'm still waiting on the supplier and will be in touch.",
+          pairIds: askedByTwo,
+          answerKind: QA_ANSWER_KINDS.REUSABLE,
+          confidence: 0.9,
+        },
+        {
+          question: "What is the status of my booking?",
+          answer: "Your booking is confirmed.",
+          pairIds: askedByTwo,
+          answerKind: QA_ANSWER_KINDS.CASE_SPECIFIC,
+          confidence: 0.9,
+        },
+        {
+          ...weekendCluster(idOf),
+          answer: "Instruct the user to book a Saturday slot online.",
+        },
+      ];
+    });
+
+    await run();
+
+    expect(mockContextRepository.create).not.toHaveBeenCalled();
+  });
+
   it("skips the model entirely when fewer than two people asked anything", async () => {
     const onlyDanAndANewsletter = new Set<string>([
       QA_FIXTURE_THREADS.PARKING_DAN_1,
       QA_FIXTURE_THREADS.PARKING_DAN_2,
       QA_FIXTURE_THREADS.NEWSLETTER,
     ]);
-    mockEmailRepository.find.mockResolvedValue(
-      fixtureInboundEmails().filter((email) =>
+    serveEmails({
+      stored: [],
+      inbound: fixtureInboundEmails().filter((email) =>
         onlyDanAndANewsletter.has(email.threadId),
       ),
-    );
+    });
 
     await run();
 
@@ -208,7 +269,8 @@ describe("ContextQaExtractionService", () => {
       QA_FIXTURE_USER_EMAIL,
     );
 
-    expect(mockEmailRepository.find).not.toHaveBeenCalled();
+    // Only the stored sent mail was looked up, and it was empty too.
+    expect(mockEmailRepository.find).toHaveBeenCalledTimes(1);
     expect(mockLlmService.extractQAndA).not.toHaveBeenCalled();
   });
 
@@ -234,5 +296,85 @@ describe("ContextQaExtractionService", () => {
     expect(mockContextRepository.save).toHaveBeenCalledWith(
       expect.objectContaining({ contextId: "existing-qa-id" }),
     );
+  });
+
+  describe("a request people make every week or two", () => {
+    const storedPitchReplies = () =>
+      buildPitchSentReplies().map((reply, index) =>
+        mockPartial<Email>({
+          ...reply,
+          messageId: `stored-${index}`,
+          userId: USER_ID,
+          htmlBody: "",
+          labels: ["SENT"],
+        }),
+      );
+    const pitchInbound = () =>
+      buildPitchInboundMessages().map((message) =>
+        mockPartial<Email>({ ...message, userId: USER_ID, htmlBody: "" }),
+      );
+    const pitchCluster = (pairsText: string): ExtractedQaCluster => {
+      const pitchIds = [...pairsText.matchAll(PAIR_HEADER_PATTERN)]
+        .filter((match) => /guest|episode|invite/i.test(match[2]))
+        .map((match) => Number(match[1]));
+      return {
+        question: PITCH_FIXTURE_FAQ.question,
+        answer: PITCH_FIXTURE_FAQ.answer,
+        pairIds: pitchIds,
+        answerKind: QA_ANSWER_KINDS.REUSABLE,
+        confidence: 0.92,
+      };
+    };
+    const runWithNoRecentSends = () =>
+      service.extractQAndAFromSentEmails(USER_ID, [], PITCH_FIXTURE_USER_EMAIL);
+
+    beforeEach(() => {
+      serveEmails({ stored: storedPitchReplies(), inbound: pitchInbound() });
+      mockLlmService.extractQAndA.mockImplementation((pairsText: string) =>
+        Promise.resolve([pitchCluster(pairsText)]),
+      );
+    });
+
+    it("reads months of stored replies, so pitches weeks apart reach the model together", async () => {
+      await runWithNoRecentSends();
+
+      const storedQuery = mockEmailRepository.find.mock.calls[0][0] as {
+        where: Record<string, unknown>;
+        take: number;
+      };
+      expect(storedQuery.where.sentByAutoResponder).toBe(false);
+      expect(storedQuery.take).toBe(QA_EXTRACTION.MAX_STORED_REPLIES);
+      const pairsText = mockLlmService.extractQAndA.mock.calls[0][0] as string;
+      expect(pairsText).toContain("on behalf of Dr Morgan Lee");
+      expect(pairsText).toContain("on behalf of Prof Alex Kim");
+      expect(pairsText).toContain("running a bakery with ADHD");
+      expect(pairsText).not.toContain("Great chatting");
+    });
+
+    it("saves the pitch answer as a suggestion in the user's own words", async () => {
+      await runWithNoRecentSends();
+
+      expect(mockContextRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          contextKey: ContextKey.Q_AND_A,
+          contextValue: `Q: ${PITCH_FIXTURE_FAQ.question} | A: ${PITCH_FIXTURE_FAQ.answer}`,
+          source: Source.UNAPPROVED,
+        }),
+      );
+    });
+
+    it("never suggests a question the user dismissed, however often it is asked", async () => {
+      mockDismissedQaRepository.find.mockResolvedValue([
+        { question: PITCH_FIXTURE_FAQ.question },
+      ]);
+      mockPiiRedactionService.areContextValuesSimilar.mockImplementation(
+        (first: string, second: string) => first === second,
+      );
+
+      await runWithNoRecentSends();
+
+      expect(mockContextRepository.create).not.toHaveBeenCalled();
+      mockPiiRedactionService.areContextValuesSimilar.mockReturnValue(false);
+    });
   });
 });

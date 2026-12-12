@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
-import { PROTO_CATEGORY_PROMOTION_THRESHOLD, ProtoCategory } from 'hooks/useProtoCategories';
+import { getPromotionThreshold, ProtoCategory } from 'hooks/useProtoCategories';
 
 import { ProtoCategoryRow } from './ProtoCategoryRow';
 
@@ -71,7 +71,7 @@ export const ProtoCategoryList: React.FC<ProtoCategoryListProps> = ({
         const isDeleting = deletingId === category.id;
         const isSavingName = savingNameId === category.id;
         const isBusy = isPromoting || isDeleting;
-        const progress = Math.min(category.emailCount, PROTO_CATEGORY_PROMOTION_THRESHOLD);
+        const progress = Math.min(category.emailCount, getPromotionThreshold(category));
         const draftName = draftNames[category.id] ?? category.name;
         const hasNameChanged = draftName.trim() !== category.name;
 

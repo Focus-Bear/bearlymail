@@ -65,7 +65,8 @@ export interface CategoryDebugData {
   thread: {
     category: string | null;
     categoryExplanation: string | null;
-    categorySource: "user" | "rule" | "local" | "priority" | "summary" | null;
+    categorySource:
+      "user" | "rule" | "local" | "priority" | "work_item" | "summary" | null;
     /** Category names that were shortlisted and passed to the smart model during the last priority analysis. Null means shortlisting was not applicable or not yet run. */
     shortlistedCategoryNames: string[] | null;
     /** What the deterministic-rule step saw when this thread's category was last set by priority analysis. Null for older threads or categories set by summarization. */

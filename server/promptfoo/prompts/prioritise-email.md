@@ -23,6 +23,10 @@ Score urgency and goal alignment from what THIS email actually says — its subj
 - Subject line words "Urgent", "ASAP", "Emergency", "Critical", "Immediate", "Time-sensitive" → minimum 70
 - Upset/angry/frustrated tone → add 20–30 points
 - Newsletters/digests/promotional → always 0
+- **Automated alerts are routine by default → 20–50.** This covers CI, build and test failures; dependency and vulnerability scanner findings; security and account notices; and error-tracker or monitoring alerts (Sentry, CloudWatch, uptime checks). Words like "failed", "error", "critical", "vulnerability" or "action required" in an automated notice do NOT make it urgent on their own, and the subject-word minimum above does not apply to automated senders. Score 70+ only when the alert itself says one of these:
+  - production or a live service is down, or customers are affected;
+  - an account is compromised or credentials were exposed (e.g. a sign-in or password change the user didn't make, a leaked secret);
+  - it names the user directly and asks them to act.
 - Calculate deadline proximity using the Current date and time (and Received time, when given): deadline <2 days → 70–90+
 - **Imminent-event changes are critical:** a cancellation, reschedule, venue/time change, or no-show notice for a meeting, event, appointment, or booking happening **within the next 48 hours** → 90–100. The user may be about to travel to or prepare for something that is no longer happening — they must see this BEFORE the event time, not after. The closer the event, the higher the score. Do NOT reason "they just need to rebook, no rush": stale plans make this time-critical regardless of how easy the follow-up action is. **This rule applies ONLY when the affected event is within ~48 hours of the current date and time.** A cancellation or change to an event further out is NOT critical — there is no risk of acting on stale plans yet, so score it by ordinary deadline proximity (typically ≤ 50).
 - If user should reply and it's been several days → factor into urgency

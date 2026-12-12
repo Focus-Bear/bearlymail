@@ -95,6 +95,22 @@ describe('useCategoryPagination', () => {
     expect(paramsOf(0).get('limit')).toBe(String(INBOX_FETCH_LIMIT));
   });
 
+  it('follows every page when more rows are unloaded than one request returns (#516)', async () => {
+    const total = CATEGORY_PAGE_SIZE + INBOX_FETCH_LIMIT + 3;
+    const { result } = setup(CATEGORY_PAGE_SIZE, total);
+    mockedAxios.get
+      .mockResolvedValueOnce({ data: { emails: rows(CATEGORY_PAGE_SIZE, INBOX_FETCH_LIMIT), total, hasMore: true } })
+      .mockResolvedValueOnce({ data: { emails: rows(CATEGORY_PAGE_SIZE + INBOX_FETCH_LIMIT, 3), total, hasMore: false } });
+
+    let ids: string[] = [];
+    await act(async () => {
+      ids = await result.current.fetchUnloadedIds();
+    });
+
+    expect(ids).toHaveLength(INBOX_FETCH_LIMIT + 3);
+    expect(paramsOf(1).get('offset')).toBe(String(CATEGORY_PAGE_SIZE + INBOX_FETCH_LIMIT));
+  });
+
   it('makes no request for unloaded IDs when everything is loaded', async () => {
     const { result } = setup(2, 2);
     await act(async () => {

@@ -41,6 +41,30 @@ async function fetchCategoryPage(
   return response.data;
 }
 
+/**
+ * IDs of every row in a category from `offset` on, following the server's pages until
+ * `hasMore` is false. One request is capped at INBOX_FETCH_LIMIT rows, so a large
+ * category needs several.
+ */
+export async function fetchAllCategoryIds(
+  mode: InboxMode,
+  filters: InboxFilter | undefined,
+  categoryKey: string,
+  offset: number
+): Promise<string[]> {
+  const ids: string[] = [];
+  for (;;) {
+    const response = await fetchCategoryPage(mode, filters, categoryKey, {
+      offset: offset + ids.length,
+      limit: INBOX_FETCH_LIMIT,
+    });
+    ids.push(...response.emails.map(email => email.id));
+    if (!response.hasMore || response.emails.length === 0) {
+      return ids;
+    }
+  }
+}
+
 /** Number of rows a category has beyond those loaded, per its last server page. */
 export function countUnloadedRows(page: CategoryPage | undefined, loadedCount: number): number {
   if (!page?.hasMore) {
@@ -91,11 +115,7 @@ export function useCategoryPagination({ mode, categoryKey, loadedCount }: UseCat
     if (!hasMore) {
       return [];
     }
-    const response = await fetchCategoryPage(mode, filters, categoryKey, {
-      offset: loadedCount,
-      limit: INBOX_FETCH_LIMIT,
-    });
-    return response.emails.map(email => email.id);
+    return fetchAllCategoryIds(mode, filters, categoryKey, loadedCount);
   }, [hasMore, mode, filters, categoryKey, loadedCount]);
 
   return {

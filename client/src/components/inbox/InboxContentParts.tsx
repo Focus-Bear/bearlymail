@@ -5,7 +5,6 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import axios from 'axios';
 import { theme } from 'theme/theme';
 import { Email, getEmailPriorityScore, InboxMode, TriageSuggestion } from 'types/email';
 import { devLog, devWarn } from 'utils/dev-logger';
@@ -31,19 +30,16 @@ import { ProtoCategorySubAccordion } from 'components/inbox/ProtoCategorySubAcco
 import { AnalysingPriorityCategory } from 'components/inbox/states/AnalysingPriorityCategory';
 import { ScheduledEmailsManager } from 'components/scheduled-emails/ScheduledEmailsManager';
 import { SentEmailsPanel } from 'components/sent-emails/SentEmailsPanel';
-import { API_URL } from 'config/api';
-import { INBOX_FETCH_LIMIT } from 'constants/numbers';
 import {
   CATEGORY_OTHER,
   MODE_FOLLOW_UP,
   MODE_SCHEDULED,
   MODE_SENT,
   MODE_TRIAGE,
-  PARAM_CATEGORY_IDS,
 } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 import { OTHER_FAMILY, useCategoryFamilyMap } from 'hooks/useCategoryFamilies';
-import { useCategoryPagination } from 'hooks/useCategoryPagination';
+import { fetchAllCategoryIds, useCategoryPagination } from 'hooks/useCategoryPagination';
 import { useDebugMode } from 'hooks/useDebugMode';
 import { useDebugViewOpen } from 'hooks/useDebugViewOpen';
 import { getCategoryKey } from 'hooks/useEmailFetching';
@@ -423,24 +419,14 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
       return;
     }
     try {
-      const params = new URLSearchParams();
-      params.append('mode', mode);
       // categoryItem.id must be a UUID — missing UUID is a server-side data bug.
-      params.append(PARAM_CATEGORY_IDS, categoryItem.id ?? catName);
-      params.append('limit', INBOX_FETCH_LIMIT.toString());
-      params.append('offset', '0');
-      const response = await axios.get(`${API_URL}/emails/inbox?${params.toString()}`);
-      const fetchedEmails = response.data?.emails || [];
-      const fetchedIds = fetchedEmails.map((email: { id?: string }) => email.id).filter(Boolean);
+      const fetchedIds = await fetchAllCategoryIds(mode, undefined, categoryItem.id ?? catName, 0);
       if (fetchedIds.length > 0) {
         await onBulkArchive(fetchedIds);
         // Mark the category as loaded and decrement the summary count so the ghost accordion
         // disappears. Without these dispatches the hide guard in InboxCategoryList
         // (`isLoaded && categoryEmails.length === 0 && categoryItem.count === 0`) is never
         // satisfied because neither condition is met for a collapsed-then-archived category.
-        // TODO: this only covers the first page (INBOX_FETCH_LIMIT). If a category has more
-        // emails than the fetch limit, the count will be under-decremented. Pagination is a
-        // pre-existing limitation of the fallback fetch and is out of scope for this fix.
         dispatch(markCategoryLoaded(categoryKey));
         dispatch(
           decrementCategorySummaryCount({

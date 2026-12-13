@@ -345,7 +345,7 @@ describe("PriorityAnalysisService", () => {
       expect(result.urgencyScore).toBe(75);
     });
 
-    it("should pass jsonMode: true to LLM to enforce JSON responses", async () => {
+    it("sends Jev's unsure priority cases to Gemini with JSON mode", async () => {
       routeLlm(mockLLMCoreService.generateText as jest.Mock);
 
       await service.analyzePriority({
@@ -354,11 +354,8 @@ describe("PriorityAnalysisService", () => {
       });
 
       expect(mockLLMCoreService.generateText).toHaveBeenCalledWith(
-        expect.objectContaining({
-          jsonMode: true,
-          model: "amazon.nova-micro-v1:0",
-        }),
-        LLMProvider.BEDROCK,
+        expect.objectContaining({ jsonMode: true, model: undefined }),
+        LLMProvider.GEMINI,
         undefined,
       );
     });
@@ -375,22 +372,22 @@ describe("PriorityAnalysisService", () => {
         expect.objectContaining({
           maxTokens: QUERY_LIMITS.LLM_MAX_TOKENS_MEDIUM,
         }),
-        LLMProvider.BEDROCK,
+        LLMProvider.GEMINI,
         undefined,
       );
     });
 
-    it("honours an explicit provider instead of forcing Bedrock", async () => {
+    it("honours an explicit provider instead of the Gemini default", async () => {
       routeLlm(mockLLMCoreService.generateText as jest.Mock);
 
       await service.analyzePriority({
         email: mockEmail,
-        provider: LLMProvider.GEMINI,
+        provider: LLMProvider.BEDROCK,
       });
 
       expect(mockLLMCoreService.generateText).toHaveBeenCalledWith(
-        expect.objectContaining({ model: undefined }),
-        LLMProvider.GEMINI,
+        expect.objectContaining({ model: "amazon.nova-micro-v1:0" }),
+        LLMProvider.BEDROCK,
         undefined,
       );
     });

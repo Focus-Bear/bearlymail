@@ -79,6 +79,5 @@
       "type": "noul",
       "instructions": "Is the sender asking to stop automated replies or expressing frustration with them? Urgency, escalation requests and questions about the system alone are not opt-outs."
     }
-  },
-  "batch-priority-triage": {}
+  }
 }

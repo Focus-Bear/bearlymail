@@ -78,6 +78,8 @@ export const JEV_DECISION_KINDS = {
   // Named after the promptfoo suites, which replay these production definitions.
   MEETING_PROPOSAL_GATE: "detect-meeting-proposal",
   RULE_SANITY_ACCEPT: "sanity-check-category-rule",
+  // Named after its Jev evaluation fixture suite, which replays this definition.
+  BATCH_PRIORITY_TRIAGE: "batch-priority-triage",
 } as const;
 
 /**

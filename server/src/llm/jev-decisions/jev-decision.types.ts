@@ -81,6 +81,8 @@ export interface JevDecisionInputs {
   };
   [JEV_DECISION_KINDS.MEETING_PROPOSAL_GATE]: NoInput;
   [JEV_DECISION_KINDS.RULE_SANITY_ACCEPT]: NoInput;
+  /** The batch's email keys, in the order the prompt lists them. */
+  [JEV_DECISION_KINDS.BATCH_PRIORITY_TRIAGE]: { emailKeys: string[] };
 }
 
 export type JevDecisionKind = keyof JevDecisionInputs;

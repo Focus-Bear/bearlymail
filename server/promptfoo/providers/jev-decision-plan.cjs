@@ -58,6 +58,9 @@ const PRODUCTION_INPUTS = {
   "merge-duplicate-categories": (vars) => ({
     categories: categoryLines(vars.categories),
   }),
+  "batch-priority-triage": (vars) => ({
+    emailKeys: vars.threads.map((thread) => thread.key),
+  }),
 };
 const isProductionDecision = (suite) =>
   Object.hasOwn(JEV_DECISION_REGISTRY, suite);
@@ -80,14 +83,6 @@ function createPlan(suite, vars, policy) {
     throw new Error("Unsupported evaluation suite");
   const questions = structuredClone(definitions[suite]);
   const candidates = [];
-  if (suite === "batch-priority-triage") {
-    for (const [index, thread] of vars.threads.entries()) {
-      candidates.push(thread.key);
-      questions[`thread_${index}`] = booleanQuestion(
-        `Does this thread need full priority/category reanalysis under the supplied policy? Thread: ${JSON.stringify(thread)}`,
-      );
-    }
-  }
   if (suite === "dispute-tone-check") {
     for (const [index, rule] of (vars.rules || []).entries()) {
       questions[`rule_${index}`] = booleanQuestion(

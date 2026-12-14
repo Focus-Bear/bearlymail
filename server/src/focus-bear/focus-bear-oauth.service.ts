@@ -3,7 +3,7 @@ import {
   Logger,
   ServiceUnavailableException,
 } from "@nestjs/common";
-import { createHash, randomBytes, timingSafeEqual } from "crypto";
+import { randomBytes } from "crypto";
 import type { CookieOptions, Request, Response } from "express";
 
 import {
@@ -15,8 +15,10 @@ import { AUTH_ACTION_TYPES, NODE_ENV_VALUES } from "../constants/domain-types";
 import {
   FOCUS_BEAR_CONNECT_RESULTS,
   FOCUS_BEAR_OAUTH,
+  FOCUS_BEAR_PKCE,
   FocusBearConnectResult,
 } from "../constants/focus-bear.constants";
+import { isValidPkceVerifier, pkceS256Challenge } from "../mcp-oauth/pkce";
 import { FocusBearCredentialsService } from "./focus-bear-credentials.service";
 import { FocusBearOAuthClient } from "./focus-bear-oauth.client";
 
@@ -34,18 +36,6 @@ export interface FocusBearCallbackQuery {
 
 const asString = (value: unknown): string | undefined =>
   typeof value === "string" && value.length > 0 ? value : undefined;
-
-const toCodeChallenge = (codeVerifier: string): string =>
-  createHash("sha256").update(codeVerifier).digest("base64url");
-
-const isSameString = (expected: string, provided: string): boolean => {
-  const expectedBuffer = Buffer.from(expected);
-  const providedBuffer = Buffer.from(provided);
-  return (
-    expectedBuffer.length === providedBuffer.length &&
-    timingSafeEqual(expectedBuffer, providedBuffer)
-  );
-};
 
 /**
  * "Connect Focus Bear": authorization code + PKCE against Focus Bear's Auth0.
@@ -71,11 +61,11 @@ export class FocusBearOAuthService {
       throw new ServiceUnavailableException(NOT_CONFIGURED_MESSAGE);
     }
     const codeVerifier = randomBytes(
-      FOCUS_BEAR_OAUTH.CODE_VERIFIER_BYTES,
+      FOCUS_BEAR_PKCE.CODE_VERIFIER_BYTES,
     ).toString("base64url");
-    const codeChallenge = toCodeChallenge(codeVerifier);
+    const codeChallenge = pkceS256Challenge(codeVerifier);
     res.cookie(
-      FOCUS_BEAR_OAUTH.VERIFIER_COOKIE,
+      FOCUS_BEAR_PKCE.VERIFIER_COOKIE,
       codeVerifier,
       this.verifierCookieOptions(),
     );
@@ -91,11 +81,8 @@ export class FocusBearOAuthService {
     req: Pick<Request, "headers">,
     res: Response,
   ): Promise<FocusBearConnectResult> {
-    const codeVerifier = readCookie(req, FOCUS_BEAR_OAUTH.VERIFIER_COOKIE);
-    res.clearCookie(
-      FOCUS_BEAR_OAUTH.VERIFIER_COOKIE,
-      this.clearCookieOptions(),
-    );
+    const codeVerifier = readCookie(req, FOCUS_BEAR_PKCE.VERIFIER_COOKIE);
+    res.clearCookie(FOCUS_BEAR_PKCE.VERIFIER_COOKIE, this.clearCookieOptions());
     const error = asString(query.error);
     if (error === FOCUS_BEAR_OAUTH.ACCESS_DENIED_ERROR) {
       return FOCUS_BEAR_CONNECT_RESULTS.CANCELLED;
@@ -120,12 +107,17 @@ export class FocusBearOAuthService {
     }
   }
 
-  /** The user who started this flow, when the state is genuine and this browser started it. */
+  /**
+   * The user who started this flow, when the state is genuine and this browser
+   * started it. Nothing the callback URL carries decides that on its own: the
+   * state must carry this server's HMAC, and the verifier cookie that this
+   * server set must hash to the challenge sealed inside it.
+   */
   private userIdForCallback(
     state: string | undefined,
     codeVerifier: string | null,
   ): string | null {
-    const parsed = state ? parseSignedOAuthState(state) : null;
+    const parsed = parseSignedOAuthState(state);
     if (
       !parsed ||
       parsed.action !== AUTH_ACTION_TYPES.CONNECT_FOCUS_BEAR ||
@@ -134,7 +126,7 @@ export class FocusBearOAuthService {
     ) {
       return null;
     }
-    return isSameString(parsed.nonce, toCodeChallenge(codeVerifier))
+    return isValidPkceVerifier(codeVerifier, parsed.nonce)
       ? parsed.userId
       : null;
   }
@@ -142,7 +134,7 @@ export class FocusBearOAuthService {
   private verifierCookieOptions(): CookieOptions {
     return {
       ...this.clearCookieOptions(),
-      maxAge: FOCUS_BEAR_OAUTH.VERIFIER_COOKIE_MAX_AGE_MS,
+      maxAge: FOCUS_BEAR_PKCE.VERIFIER_COOKIE_MAX_AGE_MS,
     };
   }
 

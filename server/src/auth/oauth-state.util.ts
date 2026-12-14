@@ -199,10 +199,15 @@ const optionalString = (value: unknown): string | undefined =>
 
 /**
  * Verifies and decodes a signed connect-state. Returns null on any tampering,
- * signature mismatch, expiry, or malformed input — callers must treat null as
- * "reject this callback".
+ * signature mismatch, expiry, or malformed or missing input — callers must
+ * treat null as "reject this callback". Taking the raw query value keeps every
+ * caller's check in one place, instead of each first branching on whether the
+ * callback carried a state at all.
  */
-export function parseSignedOAuthState(state: string): ParsedOAuthState | null {
+export function parseSignedOAuthState(
+  state: string | null | undefined,
+): ParsedOAuthState | null {
+  if (typeof state !== "string") return null;
   try {
     // Exactly two parts — reject `body.sig.extra` so trailing data can't be
     // smuggled past a valid signature.

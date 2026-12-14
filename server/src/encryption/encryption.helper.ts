@@ -16,6 +16,16 @@ const MAX_CONSECUTIVE_DECRYPT_FAILURES = 3;
 const DECRYPT_FAILURE_EVENT_THROTTLE_MS = 60_000;
 
 /**
+ * Stands in for an undecryptable stored value in logs and telemetry. Encrypted
+ * columns hold API and refresh tokens, so no part of the value is logged, not
+ * even a prefix; its length still separates a truncated row from a wrong-key
+ * one. Find the row with the `field` label and call site logged beside it.
+ */
+export function redactCiphertextForLog(value: string): string {
+  return `<redacted, ${value.length} chars>`;
+}
+
+/**
  * Static encryption helper for use in TypeORM column transformers.
  * Delegates key management to encryptionKeyProvider — throws if accessed before
  * encryptionKeyProvider.initialize() has been called in main.ts.
@@ -302,12 +312,7 @@ class EncryptionHelper {
             primaryError instanceof Error
               ? primaryError.message
               : String(primaryError),
-          ciphertextPrefix: encryptedText
-            ? encryptedText.slice(
-                0,
-                ENCRYPTION_CONSTANTS.CIPHERTEXT_DEBUG_PREFIX_LENGTH,
-              )
-            : "(null)",
+          ciphertext: redactCiphertextForLog(encryptedText),
           consecutiveFailures: failures,
           keyFingerprint: encryptionKeyProvider.getFingerprint(),
           field: field ?? "(unlabelled)",
@@ -335,17 +340,16 @@ class EncryptionHelper {
         primaryError instanceof Error
           ? primaryError.message
           : String(primaryError);
-      // Include the ciphertext prefix (locates the row via a SQL LIKE scan),
-      // the column label + reading call site (name the code path that lost the
-      // key context), and whether a per-user key was in ALS (separates a
-      // context-loss read from a wrong-key/corrupt row) — without these the
-      // DecryptFailures alarm is untriageable from logs alone. The alarm's
-      // metric filter matches on the literal "tryDecrypt: decryption failed"
-      // prefix; keep that string intact.
+      // Include the column label + reading call site (name the code path that
+      // lost the key context), whether a per-user key was in ALS (separates a
+      // context-loss read from a wrong-key/corrupt row) and the value's length,
+      // never its content — without these the DecryptFailures alarm is
+      // untriageable from logs alone. The alarm's metric filter matches on the
+      // literal "tryDecrypt: decryption failed" prefix; keep that string intact.
       const detail =
         `tryDecrypt: decryption failed (run of ${failures}) — ` +
         `returning null (never raw ciphertext): ${message} ` +
-        `[ciphertext=${encryptedText.slice(0, ENCRYPTION_CONSTANTS.CIPHERTEXT_DEBUG_PREFIX_LENGTH)}… ` +
+        `[ciphertext=${redactCiphertextForLog(encryptedText)} ` +
         `field=${field ?? "(unlabelled)"} ` +
         `userKey=${getCurrentUserKey() !== undefined ? "present" : "absent"} ` +
         `readAt=${EncryptionHelper.describeCallSite()}]`;
@@ -473,7 +477,7 @@ class EncryptionHelper {
       // stringifying just the message).
       console.warn(
         `tryDecryptWithGlobalKey: decryption failed — returning raw ciphertext ` +
-          `[ciphertext=${encryptedText.slice(0, ENCRYPTION_CONSTANTS.CIPHERTEXT_DEBUG_PREFIX_LENGTH)}… ` +
+          `[ciphertext=${redactCiphertextForLog(encryptedText)} ` +
           `field=${field ?? "(unlabelled)"}]`,
         error,
       );

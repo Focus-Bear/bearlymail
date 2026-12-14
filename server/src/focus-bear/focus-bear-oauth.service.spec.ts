@@ -9,6 +9,7 @@ import {
 import {
   FOCUS_BEAR_CONNECT_RESULTS,
   FOCUS_BEAR_OAUTH,
+  FOCUS_BEAR_PKCE,
 } from "../constants/focus-bear.constants";
 import { FocusBearOAuthError } from "./focus-bear.types";
 import { FocusBearCredentialsService } from "./focus-bear-credentials.service";
@@ -18,6 +19,9 @@ import { FocusBearOAuthService } from "./focus-bear-oauth.service";
 const USER_ID = "11111111-1111-4111-8111-111111111111";
 const OTHER_USER_ID = "22222222-2222-4222-8222-222222222222";
 const TOKENS = { access_token: "access-1", refresh_token: "refresh-1" };
+const SPEC_SECRET = "focus-bear-oauth-spec-secret";
+/** RFC 7636 §4.1: a verifier is 43–128 unreserved characters. */
+const VALID_VERIFIER_LENGTH = 43;
 
 const challengeOf = (verifier: string): string =>
   createHash("sha256").update(verifier).digest("base64url");
@@ -29,13 +33,13 @@ const fakeResponse = () => ({
 
 const requestWithVerifier = (verifier: string | null) => ({
   headers: verifier
-    ? { cookie: `other=1; ${FOCUS_BEAR_OAUTH.VERIFIER_COOKIE}=${verifier}` }
+    ? { cookie: `other=1; ${FOCUS_BEAR_PKCE.VERIFIER_COOKIE}=${verifier}` }
     : {},
 });
 
 describe("FocusBearOAuthService", () => {
   const originalSecret = process.env.JWT_SECRET;
-  let oauthClient: {
+  let authClient: {
     isConfigured: jest.Mock;
     authorizationUrl: jest.Mock;
     exchangeCode: jest.Mock;
@@ -44,7 +48,7 @@ describe("FocusBearOAuthService", () => {
   let service: FocusBearOAuthService;
 
   beforeAll(() => {
-    process.env.JWT_SECRET = "focus-bear-oauth-spec-secret";
+    process.env.JWT_SECRET = SPEC_SECRET;
   });
 
   afterAll(() => {
@@ -52,7 +56,7 @@ describe("FocusBearOAuthService", () => {
   });
 
   beforeEach(() => {
-    oauthClient = {
+    authClient = {
       isConfigured: jest.fn().mockReturnValue(true),
       authorizationUrl: jest.fn(
         (state: string, challenge: string) =>
@@ -62,7 +66,7 @@ describe("FocusBearOAuthService", () => {
     };
     credentials = { saveOAuthTokens: jest.fn().mockResolvedValue(undefined) };
     service = new FocusBearOAuthService(
-      oauthClient as unknown as FocusBearOAuthClient,
+      authClient as unknown as FocusBearOAuthClient,
       credentials as unknown as FocusBearCredentialsService,
     );
   });
@@ -72,7 +76,7 @@ describe("FocusBearOAuthService", () => {
     const res = fakeResponse();
     service.beginConnect(USER_ID, res as unknown as Response);
     const [cookieName, verifier, options] = res.cookie.mock.calls[0];
-    const [state, challenge] = oauthClient.authorizationUrl.mock.calls[0];
+    const [state, challenge] = authClient.authorizationUrl.mock.calls[0];
     return { cookieName, verifier, options, state, challenge };
   };
 
@@ -91,16 +95,16 @@ describe("FocusBearOAuthService", () => {
     it("keeps the PKCE verifier in an HttpOnly cookie and sends only its challenge", () => {
       const { cookieName, verifier, options, challenge } = startFlow();
 
-      expect(cookieName).toBe(FOCUS_BEAR_OAUTH.VERIFIER_COOKIE);
+      expect(cookieName).toBe(FOCUS_BEAR_PKCE.VERIFIER_COOKIE);
       expect(options).toMatchObject({ httpOnly: true, sameSite: "lax" });
       expect(challenge).toBe(challengeOf(verifier));
-      expect(oauthClient.authorizationUrl.mock.calls[0][0]).not.toContain(
+      expect(authClient.authorizationUrl.mock.calls[0][0]).not.toContain(
         verifier,
       );
     });
 
     it("refuses to start when this server has no Focus Bear app configured", () => {
-      oauthClient.isConfigured.mockReturnValue(false);
+      authClient.isConfigured.mockReturnValue(false);
 
       expect(() =>
         service.beginConnect(USER_ID, fakeResponse() as unknown as Response),
@@ -116,10 +120,10 @@ describe("FocusBearOAuthService", () => {
       await expect(
         complete({ code: "code-1", state }, verifier, res),
       ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.CONNECTED);
-      expect(oauthClient.exchangeCode).toHaveBeenCalledWith("code-1", verifier);
+      expect(authClient.exchangeCode).toHaveBeenCalledWith("code-1", verifier);
       expect(credentials.saveOAuthTokens).toHaveBeenCalledWith(USER_ID, TOKENS);
       expect(res.clearCookie).toHaveBeenCalledWith(
-        FOCUS_BEAR_OAUTH.VERIFIER_COOKIE,
+        FOCUS_BEAR_PKCE.VERIFIER_COOKIE,
         expect.objectContaining({ httpOnly: true }),
       );
     });
@@ -131,9 +135,9 @@ describe("FocusBearOAuthService", () => {
         FOCUS_BEAR_CONNECT_RESULTS.EXPIRED,
       );
       await expect(
-        complete({ code: "code-1", state }, "someone-elses-verifier"),
+        complete({ code: "code-1", state }, "b".repeat(VALID_VERIFIER_LENGTH)),
       ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.EXPIRED);
-      expect(oauthClient.exchangeCode).not.toHaveBeenCalled();
+      expect(authClient.exchangeCode).not.toHaveBeenCalled();
     });
 
     it("rejects a state whose user was swapped", async () => {
@@ -163,12 +167,49 @@ describe("FocusBearOAuthService", () => {
     });
 
     it("accepts a state only with the verifier its challenge was made from", async () => {
-      const verifier = "a-verifier-value";
+      const verifier = "a".repeat(VALID_VERIFIER_LENGTH);
       const state = createFocusBearConnectState(USER_ID, challengeOf(verifier));
 
       await expect(complete({ code: "code-1", state }, verifier)).resolves.toBe(
         FOCUS_BEAR_CONNECT_RESULTS.CONNECTED,
       );
+    });
+
+    it("rejects a callback that carries no state", async () => {
+      const { verifier } = startFlow();
+
+      await expect(complete({ code: "code-1" }, verifier)).resolves.toBe(
+        FOCUS_BEAR_CONNECT_RESULTS.EXPIRED,
+      );
+      await expect(
+        complete({ code: "code-1", state: ["a", "b"] }, verifier),
+      ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.EXPIRED);
+      expect(authClient.exchangeCode).not.toHaveBeenCalled();
+    });
+
+    it("rejects a state signed with another server's secret", async () => {
+      const verifier = "v".repeat(VALID_VERIFIER_LENGTH);
+      process.env.JWT_SECRET = "some-other-servers-secret";
+      const foreignState = createFocusBearConnectState(
+        USER_ID,
+        challengeOf(verifier),
+      );
+      process.env.JWT_SECRET = SPEC_SECRET;
+
+      await expect(
+        complete({ code: "code-1", state: foreignState }, verifier),
+      ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.EXPIRED);
+      expect(credentials.saveOAuthTokens).not.toHaveBeenCalled();
+    });
+
+    it("rejects a verifier cookie that isn't a well-formed RFC 7636 verifier", async () => {
+      const verifier = "short";
+      const state = createFocusBearConnectState(USER_ID, challengeOf(verifier));
+
+      await expect(complete({ code: "code-1", state }, verifier)).resolves.toBe(
+        FOCUS_BEAR_CONNECT_RESULTS.EXPIRED,
+      );
+      expect(authClient.exchangeCode).not.toHaveBeenCalled();
     });
 
     it("reports a cancelled sign-in as cancelled", async () => {
@@ -180,7 +221,7 @@ describe("FocusBearOAuthService", () => {
           verifier,
         ),
       ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.CANCELLED);
-      expect(oauthClient.exchangeCode).not.toHaveBeenCalled();
+      expect(authClient.exchangeCode).not.toHaveBeenCalled();
     });
 
     it("fails without a code, and when a code arrives more than once", async () => {
@@ -192,12 +233,12 @@ describe("FocusBearOAuthService", () => {
       await expect(
         complete({ code: ["code-1", "code-2"], state }, verifier),
       ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.FAILED);
-      expect(oauthClient.exchangeCode).not.toHaveBeenCalled();
+      expect(authClient.exchangeCode).not.toHaveBeenCalled();
     });
 
     it("fails, saving nothing, when Focus Bear refuses the code", async () => {
       const { verifier, state } = startFlow();
-      oauthClient.exchangeCode.mockRejectedValue(
+      authClient.exchangeCode.mockRejectedValue(
         new FocusBearOAuthError("invalid_grant", "responded 403"),
       );
 

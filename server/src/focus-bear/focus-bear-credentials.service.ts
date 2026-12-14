@@ -24,7 +24,8 @@ type FocusBearCredentialColumns = Pick<
   | "focusBearAccessTokenRenewAt"
 >;
 
-const CLEARED_OAUTH_COLUMNS: Omit<
+/** The Connect Focus Bear sign-in columns, emptied together whenever that connection ends. */
+const CLEARED_SIGN_IN_COLUMNS: Omit<
   FocusBearCredentialColumns,
   "focusBearApiToken"
 > = {
@@ -117,7 +118,7 @@ export class FocusBearCredentialsService {
     );
     await this.usersService.update(userId, {
       focusBearApiToken: null,
-      ...CLEARED_OAUTH_COLUMNS,
+      ...CLEARED_SIGN_IN_COLUMNS,
     });
     if (refreshToken) {
       await this.oauthClient.revoke(refreshToken).catch((error: unknown) => {
@@ -189,7 +190,7 @@ export class FocusBearCredentialsService {
         this.logger.warn(
           `Focus Bear refused the refresh token for user ${userId}; the user must connect again`,
         );
-        await this.usersService.update(userId, CLEARED_OAUTH_COLUMNS);
+        await this.usersService.update(userId, CLEARED_SIGN_IN_COLUMNS);
         return null;
       }
       throw error;

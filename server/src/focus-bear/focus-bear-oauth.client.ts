@@ -1,6 +1,9 @@
 import { Injectable } from "@nestjs/common";
 
-import { FOCUS_BEAR_OAUTH } from "../constants/focus-bear.constants";
+import {
+  FOCUS_BEAR_OAUTH,
+  FOCUS_BEAR_PKCE,
+} from "../constants/focus-bear.constants";
 import { HTTP_HEADERS } from "../constants/http-headers";
 import {
   FocusBearOAuthError,
@@ -34,7 +37,7 @@ export class FocusBearOAuthClient {
       scope: config.scope,
       state,
       code_challenge: codeChallenge,
-      code_challenge_method: FOCUS_BEAR_OAUTH.CODE_CHALLENGE_METHOD,
+      code_challenge_method: FOCUS_BEAR_PKCE.CODE_CHALLENGE_METHOD,
     }).toString();
     return url.toString();
   }

@@ -483,8 +483,11 @@ export class UsersService {
     // Save will trigger @UpdateDateColumn() to update updatedAt automatically
     const savedUser = await this.userRepository.save(user);
     const afterUpdatedAt = savedUser.updatedAt?.toISOString() || "null";
-    const logMsg = `[UsersService.update] User ${id} updated. updatedAt: ${beforeUpdatedAt} -> ${afterUpdatedAt}`;
-    writeDebugLog(logMsg);
+    // Console, not the debug.log file: `id` can come from a request (e.g. a
+    // verified OAuth state), and request data has no business in local files.
+    this.logger.debug(
+      `User ${id} updated. updatedAt: ${beforeUpdatedAt} -> ${afterUpdatedAt}`,
+    );
     return savedUser;
   }
 

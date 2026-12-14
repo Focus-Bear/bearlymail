@@ -3,6 +3,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 
+import { writeDebugLog } from "../auth/auth-logger";
 import { GMAIL_ACCESS_ISSUE } from "../constants/domain-statuses";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
@@ -444,6 +445,23 @@ describe("UsersService", () => {
 
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
+    });
+
+    it("traces the update to the console, never to the debug.log file", async () => {
+      repository.findOne.mockResolvedValue({ ...mockUser });
+      repository.save.mockImplementation(saveReturnsUser);
+      const loggerInstance = (service as unknown as { logger: Logger }).logger;
+      const debugSpy = jest
+        .spyOn(loggerInstance, "debug")
+        .mockImplementation(() => undefined);
+
+      await service.update("user-1", { name: "Updated Name" });
+
+      expect(debugSpy).toHaveBeenCalledWith(
+        expect.stringContaining("User user-1 updated"),
+      );
+      expect(writeDebugLog).not.toHaveBeenCalled();
+      debugSpy.mockRestore();
     });
   });
 

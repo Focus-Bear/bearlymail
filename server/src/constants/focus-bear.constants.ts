@@ -61,7 +61,6 @@ export const FOCUS_BEAR_OAUTH = {
   /** `offline_access` is what makes Auth0 issue a refresh token. */
   DEFAULT_SCOPE: "openid offline_access",
   RESPONSE_TYPE: "code",
-  CODE_CHALLENGE_METHOD: "S256",
   GRANT_TYPES: {
     AUTHORIZATION_CODE: "authorization_code",
     REFRESH_TOKEN: "refresh_token",
@@ -70,11 +69,6 @@ export const FOCUS_BEAR_OAUTH = {
   INVALID_GRANT_ERROR: "invalid_grant",
   /** What Auth0 sends back when the user cancels or declines consent. */
   ACCESS_DENIED_ERROR: "access_denied",
-  CODE_VERIFIER_BYTES: 32,
-  /** HttpOnly cookie holding the PKCE verifier for the browser that started the flow. */
-  VERIFIER_COOKIE: "bm_focus_bear_oauth",
-  /** Sign-in and consent take minutes at most; the cookie bounds how long a started flow stays usable. */
-  VERIFIER_COOKIE_MAX_AGE_MS: 10 * MILLISECONDS.MINUTE,
   /**
    * Renewing at least daily keeps the refresh token in use: Auth0 kills one that
    * sits idle, and Focus Bear access tokens last far longer than that idle window.
@@ -83,6 +77,17 @@ export const FOCUS_BEAR_OAUTH = {
   /** Renew this long before the access token's own expiry. */
   EXPIRY_SKEW_MS: MILLISECONDS.MINUTE,
   REQUEST_TIMEOUT_MS: 10 * MILLISECONDS.SECOND,
+} as const;
+
+/** PKCE (RFC 7636) for "Connect Focus Bear": the verifier stays in the browser that started the flow. */
+export const FOCUS_BEAR_PKCE = {
+  CODE_CHALLENGE_METHOD: "S256",
+  /** 32 random bytes base64url-encode to 43 characters, the RFC 7636 §4.1 minimum. */
+  CODE_VERIFIER_BYTES: 32,
+  /** HttpOnly cookie holding the PKCE verifier for the browser that started the flow. */
+  VERIFIER_COOKIE: "bm_focus_bear_oauth",
+  /** Sign-in and consent take minutes at most; the cookie bounds how long a started flow stays usable. */
+  VERIFIER_COOKIE_MAX_AGE_MS: 10 * MILLISECONDS.MINUTE,
 } as const;
 
 /** `?focusBear=` on the Settings page after the callback, read by the Focus Bear card. */

@@ -500,11 +500,8 @@ describe("categoriseWithEscalation", () => {
 
     beforeEach(() => {
       (logger.log as jest.Mock).mockClear();
-      delete process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV];
     });
-    afterAll(() => {
-      delete process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV];
-    });
+    afterEach(() => jest.restoreAllMocks());
 
     it("re-runs the fallback for a sampled answer and logs agreement as accepted", async () => {
       const generateText = jest.fn().mockResolvedValue(response(2, "HIGH"));
@@ -579,8 +576,8 @@ describe("categoriseWithEscalation", () => {
       );
     });
 
-    it("can be turned off with the env override", async () => {
-      process.env[JEV_ACCEPTED_AUDIT.SAMPLE_RATE_ENV] = "0";
+    it("does nothing when the sample rate is 0", async () => {
+      jest.spyOn(JEV_ACCEPTED_AUDIT, "sampleRate").mockReturnValue(0);
       const generateText = jest.fn();
       await categoriseWithEscalation(
         { generateText, categoriseWithJev: acceptedJev },

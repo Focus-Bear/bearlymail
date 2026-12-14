@@ -238,7 +238,7 @@ Only the combination moved Jev.
 The scratch harness and its export are kept out of the repo, because the export is user email data.
 
 
-## Two-stage categorisation (2026-11-28, behind `JEV_TWO_STAGE_CATEGORISATION`)
+## Two-stage categorisation (2026-11-28, behind `JEV_TWO_STAGE.IS_ENABLED`)
 
 Production logs from the week to 2026-11-27 showed single-stage Jev accepting 32% of `categorise_summary` calls (302 of 940). 97% of those calls came from one account with 102 categories, where Jev's probability spreads across near-duplicate siblings. Two-stage asks for the taxonomy family first (`categorise-summary-jev-family.md`), then for the category inside it.
 
@@ -276,7 +276,7 @@ The fixtures are easy, so they cannot show the gain production needs.
 - **The family-narrowed Gemini fallback is unsafe.** When stage 2 declined, the reference category was in the family on only 83% of rows. Narrowing would remove the right answer from Gemini's list on the remaining 17%.
 - **Jev input is 6.5K tokens per case** for two-stage, against 7.0K for single-stage.
 
-**Result: two-stage accepts fewer cases at the same agreement, so `JEV_TWO_STAGE_CATEGORISATION` stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.
+**Result: two-stage accepts fewer cases at the same agreement, so two-stage stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.
 
 ## Priority shadow logging (2026-12-05)
 
@@ -358,7 +358,7 @@ A rule is worth adopting when its extra accepts (the `below_threshold` rows it n
 
 **Why.** Jev costs $0.042 per million input tokens and nothing for output. Gemini 3.1 Flash-Lite costs $0.25 / $1.50, and gemini-3.6-flash $0.75 / $3.75. A Jev-first cascade therefore saves money only in front of a Gemini call, and only when Jev answers more than about 1 call in 6 at Flash-Lite prices (about 1 in 20 at 3.6-flash prices). In front of Nova Micro ($0.035 / $0.14), Jev is no cheaper per input token: the priority, incremental-priority, contact-type and phishing-clearance gates buy latency and accuracy, not savings.
 
-**Per-task switches.** Each decision has a `rollout`. Default-on decisions run whenever `TYPESAFE_AI_API_KEY` is set, as before. Opt-in decisions keep their current model until their kind is listed in `JEV_DECISIONS_OPT_IN`. Any kind listed in `JEV_DECISIONS_DISABLED` skips Jev. Both are comma-separated. `JEV_DECISIONS_ENABLED=false` still turns everything off.
+**Per-task switches.** Every decision asks Jev first whenever `TYPESAFE_AI_API_KEY` is set. A kind added to `JEV_DISABLED_DECISION_KINDS` (`server/src/constants/jev.constants.ts`) goes straight to its LLM. `JEV_DECISIONS_ENABLED=false` still turns everything off. (2026-12-12: the opt-in rollout and the `JEV_DECISIONS_OPT_IN` / `JEV_DECISIONS_DISABLED` env vars were removed. Tunables live in code because a ~30 minute deploy is fast enough; only emergency kill switches stay env vars. Both opt-in decisions are now on.)
 
 **`[JEV-ROUTE]` line.** Every request that carries a decision logs one content-free line, whether or not Jev was asked:
 
@@ -368,7 +368,7 @@ A rule is worth adopting when its extra accepts (the `below_threshold` rows it n
 
 `jev` is `accepted`, `below_threshold`, `needs_generation`, `error` or `skipped` (not asked). `answered_by` is `jev`, the fallback provider, or `none` when the fallback threw. The fallback's cost is on its own token_usage row (same operation, its own model), so the Token Usage dashboard shows each task's spend split by engine. The query is in `jev-decisions/jev-route-log.ts`.
 
-**New opt-in decisions.**
+**New decisions (opt-in until 2026-12-12, now on).**
 
 | Kind | Call site | Jev answers alone | Still goes to the existing model |
 | --- | --- | --- | --- |

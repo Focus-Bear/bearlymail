@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { fireEvent, render } from '@testing-library/react';
+import type { Email } from 'types/email';
 
-import { KEY_ESCAPE } from 'constants/strings';
+import { KEY_ARROW_DOWN, KEY_ENTER, KEY_ESCAPE } from 'constants/strings';
 
 import { useInboxKeyboardNavigation } from './useInboxKeyboardNavigation';
 
@@ -56,5 +57,52 @@ describe('useInboxKeyboardNavigation — Escape in the split view', () => {
     fireEvent.keyDown(getByTestId('email-body'), { key: KEY_ESCAPE });
 
     expect(closeEmail).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * The inbox lists one row per work item (the server folds a PR, its issue and
+ * its CI runs into the newest thread), so arrow keys step item by item and
+ * Enter opens the item.
+ */
+const ListHarness: React.FC<{ emails: Email[]; onEmailSelect: (emailId: string) => void }> = ({
+  emails,
+  onEmailSelect,
+}) => {
+  const emailListRef = useRef<HTMLDivElement>(null);
+  const emailDetailRef = useRef<HTMLDivElement>(null);
+  const [selectedEmailIndex, setSelectedEmailIndex] = useState(0);
+  useInboxKeyboardNavigation({
+    emails,
+    selectedEmailIndex,
+    setSelectedEmailIndex,
+    splitView: { isMobile: false, selectedEmailId: null, closeEmail: vi.fn() } as never,
+    onEmailSelect,
+    emailListRef,
+    emailDetailRef,
+  });
+  return <div ref={emailListRef} data-testid="email-list" tabIndex={0} data-selected={selectedEmailIndex} />;
+};
+
+describe('useInboxKeyboardNavigation — work items', () => {
+  const rows = [
+    { id: 'pr-item', workItemKey: 'item-1' },
+    { id: 'newsletter', workItemKey: null },
+    { id: 'jira-item', workItemKey: 'item-2' },
+  ] as Email[];
+
+  it('moves one work item at a time and opens the item under the cursor', () => {
+    const onEmailSelect = vi.fn();
+    const { getByTestId } = render(<ListHarness emails={rows} onEmailSelect={onEmailSelect} />);
+    const list = getByTestId('email-list');
+    list.focus();
+
+    fireEvent.keyDown(list, { key: KEY_ARROW_DOWN });
+    fireEvent.keyDown(list, { key: KEY_ARROW_DOWN });
+    fireEvent.keyDown(list, { key: KEY_ARROW_DOWN });
+    expect(list).toHaveAttribute('data-selected', '2');
+
+    fireEvent.keyDown(list, { key: KEY_ENTER });
+    expect(onEmailSelect).toHaveBeenCalledWith('jira-item', expect.anything());
   });
 });

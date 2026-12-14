@@ -238,7 +238,7 @@ Only the combination moved Jev.
 The scratch harness and its export are kept out of the repo, because the export is user email data.
 
 
-## Two-stage categorisation (2026-11-28, behind `JEV_TWO_STAGE_CATEGORISATION`)
+## Two-stage categorisation (2026-11-28, behind `JEV_TWO_STAGE.IS_ENABLED`)
 
 Production logs from the week to 2026-11-27 showed single-stage Jev accepting 32% of `categorise_summary` calls (302 of 940). 97% of those calls came from one account with 102 categories, where Jev's probability spreads across near-duplicate siblings. Two-stage asks for the taxonomy family first (`categorise-summary-jev-family.md`), then for the category inside it.
 
@@ -276,7 +276,7 @@ The fixtures are easy, so they cannot show the gain production needs.
 - **The family-narrowed Gemini fallback is unsafe.** When stage 2 declined, the reference category was in the family on only 83% of rows. Narrowing would remove the right answer from Gemini's list on the remaining 17%.
 - **Jev input is 6.5K tokens per case** for two-stage, against 7.0K for single-stage.
 
-**Result: two-stage accepts fewer cases at the same agreement, so `JEV_TWO_STAGE_CATEGORISATION` stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.
+**Result: two-stage accepts fewer cases at the same agreement, so two-stage stays off.** Jev acceptance is limited by near-duplicate categories rather than the number of options: the family question is just as uncertain as the category question. Consolidating the taxonomy is the more promising lever.
 
 ## Priority shadow logging (2026-12-05)
 
@@ -296,7 +296,7 @@ Nothing recorded whether the fallback agreed with Jev's below-threshold answers,
   - `.adj`: probability within ±1 level of the top level.
 
   Use this line to count how many answers a looser rule would accept.
-- **`[JEV-DECISION-SHADOW]`**, only when Jev was below threshold and the fallback answered. Fields:
+- **`[JEV-DECISION-SHADOW]`**, when Jev was below threshold and the fallback answered, or when an accepted answer was picked for the audit sample (see below). Fields:
   - `fallback_provider`: Nova and Gemini may agree differently;
   - `agreed`: accepting Jev would have given a materially equal outcome;
   - each side's values (`jev_*`, `fallback_*`), with per-field `*_agreed` flags;
@@ -352,13 +352,13 @@ filter @message like "[JEV-ANSWER-METRICS]"
 
 An unneeded recalculation costs one model call; a wrongly skipped one leaves a stale score, and the only one seen was at confidence 0.06. Where both sides skipped at 0.6 or above (174 answers), the urgency deltas were never more than 7 points apart. Nova is not ground truth, and accepted answers are still not re-checked, so re-run the band query below after the change to confirm the 0.6–0.8 band keeps behaving once it stops being logged as below-threshold.
 
-A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Agreement only covers answers that were below threshold. Accepted answers are never compared, so they are not covered. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.
+A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Filter on `outcome=below_threshold` for this; the `outcome=accepted` rows come from the audit below. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.
 
 ## Cost-driven rollout: per-task switches (2026-12-11)
 
 **Why.** Jev costs $0.042 per million input tokens and nothing for output. Gemini 3.1 Flash-Lite costs $0.25 / $1.50, and gemini-3.6-flash $0.75 / $3.75. A Jev-first cascade therefore saves money only in front of a Gemini call, and only when Jev answers more than about 1 call in 6 at Flash-Lite prices (about 1 in 20 at 3.6-flash prices). In front of Nova Micro ($0.035 / $0.14), Jev is no cheaper per input token: the priority, incremental-priority, contact-type and phishing-clearance gates buy latency and accuracy, not savings.
 
-**Per-task switches.** Each decision has a `rollout`. Default-on decisions run whenever `TYPESAFE_AI_API_KEY` is set, as before. Opt-in decisions keep their current model until their kind is listed in `JEV_DECISIONS_OPT_IN`. Any kind listed in `JEV_DECISIONS_DISABLED` skips Jev. Both are comma-separated. `JEV_DECISIONS_ENABLED=false` still turns everything off.
+**Per-task switches.** Every decision asks Jev first whenever `TYPESAFE_AI_API_KEY` is set. A kind added to `JEV_DISABLED_DECISION_KINDS` (`server/src/constants/jev.constants.ts`) goes straight to its LLM. `JEV_DECISIONS_ENABLED=false` still turns everything off. (2026-12-12: the opt-in rollout and the `JEV_DECISIONS_OPT_IN` / `JEV_DECISIONS_DISABLED` env vars were removed. Tunables live in code because a ~30 minute deploy is fast enough; only emergency kill switches stay env vars. Both opt-in decisions are now on.)
 
 **`[JEV-ROUTE]` line.** Every request that carries a decision logs one content-free line, whether or not Jev was asked:
 
@@ -368,7 +368,7 @@ A rule is worth adopting when its extra accepts (the `below_threshold` rows it n
 
 `jev` is `accepted`, `below_threshold`, `needs_generation`, `error` or `skipped` (not asked). `answered_by` is `jev`, the fallback provider, or `none` when the fallback threw. The fallback's cost is on its own token_usage row (same operation, its own model), so the Token Usage dashboard shows each task's spend split by engine. The query is in `jev-decisions/jev-route-log.ts`.
 
-**New opt-in decisions.**
+**New decisions (opt-in until 2026-12-12, now on).**
 
 | Kind | Call site | Jev answers alone | Still goes to the existing model |
 | --- | --- | --- | --- |
@@ -390,3 +390,25 @@ Gemini here is Flash-Lite at temperature 0. Production sanity checks use gemini-
 - `assess_category_rule_value`, `derive_rule_exclusions`, `extract_action_items`, `suggest_actions` and the summaries run on Nova Micro, so Jev saves nothing there.
 - `match_summarization_rule`, `suggest_triage_action` and `ask_ai_email` have no live callers.
 - `confirm_phishing` stays on independent Gemini by design.
+
+## Accepted priority answers audit (2026-12-12)
+
+Accepted priority answers were never compared with anything, so their accuracy was unknown. In the week to 2026-12-11, 250 of the 261 accepted `prioritise-email-prompts` answers were the newsletter shortcut, and lowering the `incremental-priority-check` threshold to 0.60 (PR #617) moves its whole 0.60–0.80 band out of the shadow log.
+
+Decisions that define `shadow` now audit a sample of their accepted answers, the same way categorisation does:
+
+- The sample rate is `JEV_ACCEPTED_AUDIT.sampleRate()` (10%), shared with categorisation; `0` turns it off for both.
+- Jev's answer is returned at once. The fallback runs in the background (`JevDecisionAttempt.auditAccepted`), is costed as `jev_decision_audit`, and never reports its provider to the caller.
+- Users on their own AI account are never audited, so their key is not spent on BearlyMail's measurement.
+- The result is a `[JEV-DECISION-SHADOW]` line ending in `outcome=accepted`. Earlier lines have no `outcome` and are all below threshold.
+
+Accuracy of accepted answers, per decision:
+
+```
+filter @message like "[JEV-DECISION-SHADOW]" and @message like "outcome=accepted"
+| parse @message /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) .* agreed=(?<agreed>true|false)/
+| parse @message /newsletter\.p_yes=(?<newsletterP>[0-9.]+)/
+| stats count(*) as answers, avg(if(agreed = "true", 1, 0)) as agreement by decision, newsletterP >= 0.5 as newsletterShortcut
+```
+
+In the prioritisation Lambda the background call may be frozen when the handler returns, so some audits finish on a later invocation or are lost; the sample there is smaller than the rate implies.

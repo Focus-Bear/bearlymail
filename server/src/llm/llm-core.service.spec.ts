@@ -5,10 +5,12 @@ import { EventEmitter } from "events";
 import { JEV_DECISION_PROVIDER } from "../constants/ai-decision-provider.constants";
 import {
   JEV,
+  JEV_ACCEPTED_AUDIT,
   JEV_DECISION_KINDS,
   JEV_DECISIONS,
   JEV_PRIORITY_LEVELS,
 } from "../constants/jev.constants";
+import { ENV_BOOLEAN_STRING } from "../constants/service-constants";
 import {
   USER_AI_KEY_REJECTED_CODE,
   USER_AI_PROVIDERS,
@@ -1134,7 +1136,7 @@ describe("LLMCoreService", () => {
         logSpy.mockRestore();
       });
 
-      it("skips Jev for a task listed in JEV_DECISIONS_DISABLED and still logs the route", async () => {
+      it("skips Jev when the kill switch is off and still logs the route", async () => {
         const fetchSpy = jest.spyOn(global, "fetch");
         mockGeminiGenerateContent.mockResolvedValue({
           text: '{"matches":false}',
@@ -1144,7 +1146,7 @@ describe("LLMCoreService", () => {
         const { service } = makeService({
           ...allKeysConfig,
           [JEV.API_KEY_ENV]: "jev-key",
-          [JEV_DECISIONS.DISABLED_ENV]: ` ${JEV_DECISION_KINDS.WORKFLOW_CONDITION} ,other-kind`,
+          [JEV_DECISIONS.ENABLED_ENV]: ENV_BOOLEAN_STRING.FALSE,
         });
 
         const out = await service.generateText(
@@ -1217,7 +1219,49 @@ describe("LLMCoreService", () => {
           }),
         ),
       );
-    afterEach(() => jest.mocked(global.fetch).mockRestore?.());
+    let auditSampleRate: jest.SpyInstance;
+    beforeEach(() => {
+      auditSampleRate = jest
+        .spyOn(JEV_ACCEPTED_AUDIT, "sampleRate")
+        .mockReturnValue(0);
+    });
+    afterEach(() => {
+      auditSampleRate.mockRestore();
+      jest.mocked(global.fetch).mockRestore?.();
+    });
+
+    it("audits a sampled accepted answer in the background without changing it", async () => {
+      auditSampleRate.mockReturnValue(1);
+      respondWithPriorityScores(0.95);
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: '{"result":{"urgencyScore":90,"goalAlignmentScore":0}}',
+        usageMetadata: undefined,
+      });
+      const logSpy = jest.spyOn(Logger.prototype, "log");
+      const onProviderResolved = jest.fn();
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      const out = await service.generateText(
+        priorityRequest(onProviderResolved),
+        LLMProvider.GEMINI,
+      );
+      await new Promise(process.nextTick);
+      await new Promise(setImmediate);
+
+      expect(JSON.parse(out).result.urgencyScore).toBe(50);
+      expect(onProviderResolved).toHaveBeenCalledTimes(1);
+      expect(onProviderResolved).toHaveBeenCalledWith(JEV_DECISION_PROVIDER);
+      expect(mockGeminiGenerateContent).toHaveBeenCalledTimes(1);
+      expect(logSpy).toHaveBeenCalledWith(
+        expect.stringMatching(
+          /^\[JEV-DECISION-SHADOW\] decision=prioritise-email-prompts .* fallback_provider=gemini agreed=false urgency_agreed=false jev_urgency=50 fallback_urgency=90 .* outcome=accepted$/,
+        ),
+      );
+      logSpy.mockRestore();
+    });
 
     it("records TypeSafe AI (Jev) when Jev scores the priority", async () => {
       respondWithPriorityScores(0.95);

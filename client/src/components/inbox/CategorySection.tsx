@@ -13,7 +13,6 @@ import {
 } from 'components/inbox/inbox.types';
 import { OtherProtoGroup } from 'components/inbox/inboxCategoryHelpers';
 import { ProtoCategorySubAccordion } from 'components/inbox/ProtoCategorySubAccordion';
-import { buildWorkItemUpdateIds } from 'components/inbox/workItemUpdates.helpers';
 import { CATEGORY_OTHER, MODE_FOLLOW_UP, MODE_TRIAGE } from 'constants/strings';
 import { getCategoryKey } from 'hooks/useEmailFetching';
 import { FollowUpData } from 'hooks/useFollowUps';
@@ -114,10 +113,6 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
     }
   }
 
-  // Alignment files every update on one PR/issue/task in the same category, so
-  // this category's list holds all of an item's loaded updates.
-  const workItemUpdateIds = buildWorkItemUpdateIds(categoryEmails);
-
   const renderEmailItem = (email: Email, emailIndex: number) => {
     const suggestion = mode === MODE_TRIAGE ? triageSuggestions.get(email.id) || null : null;
     const isSelected = selectedEmailIds.has(email.id) || selectedEmailIndex === emailIndex;
@@ -154,8 +149,6 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
           handleSendFollowUp(followUpId, draft, email.otherPersonName ?? undefined)
         }
         recipientName={email.otherPersonName ?? undefined}
-        workItemUpdateIds={workItemUpdateIds.get(email.id)}
-        onArchiveWorkItem={onBulkArchive}
       />
     );
   };

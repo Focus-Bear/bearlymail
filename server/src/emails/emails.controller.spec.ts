@@ -46,6 +46,9 @@ describe("EmailsController", () => {
     searchEmails: jest.fn(),
     getPriorityExplanation: jest.fn(),
     getThreadEmails: jest.fn(),
+    getWorkItemEmails: jest.fn(),
+    getWorkItemSummary: jest.fn().mockResolvedValue(null),
+    markWorkItemSiblingsRead: jest.fn().mockResolvedValue([]),
     getPriorityCounts: jest.fn(),
     // Default: no connected providers → search uses the legacy path. Individual
     // instant-search tests override this with a Gmail-only provider list.
@@ -985,6 +988,63 @@ describe("EmailsController", () => {
     });
   });
 
+  describe("work items", () => {
+    const userId = "user-123";
+    const emailId = "04547756-9d11-42b4-beae-227d52377fcd";
+
+    const readSyncJob = (syncedEmailId: string) => [
+      JOB_NAMES.READ_STATUS_PROVIDER_SYNC,
+      { userId, emailId: syncedEmailId },
+      expect.any(Object),
+    ];
+
+    it("opening an item's row marks its other threads read and syncs them too", async () => {
+      mockEmailsService.markAsRead.mockResolvedValue({ id: emailId });
+      mockEmailsService.markWorkItemSiblingsRead.mockResolvedValueOnce([
+        "sibling-1",
+        "sibling-2",
+      ]);
+
+      await controller.markAsRead({ user: { userId } }, emailId);
+
+      expect(mockEmailsService.markWorkItemSiblingsRead).toHaveBeenCalledWith(
+        userId,
+        [emailId],
+      );
+      expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob(emailId));
+      expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob("sibling-1"));
+      expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob("sibling-2"));
+    });
+
+    it("returns the item's summary with the opened email", async () => {
+      const summary = {
+        steps: [{ event: "merged", count: 1 }],
+        omittedSteps: 0,
+        quietCount: 2,
+        total: 3,
+      };
+      mockEmailsService.getEmailById.mockResolvedValue({
+        id: emailId,
+        emailThreadId: "thread-1",
+        subject: "Test",
+      });
+      mockEmailAdminService.getEmailThreadById.mockResolvedValue({
+        workItemKey: "item-key",
+      });
+      mockEmailsService.getWorkItemSummary.mockResolvedValueOnce(summary);
+
+      const result = await controller.getEmail({ user: { userId } }, emailId);
+
+      expect(mockEmailsService.getWorkItemSummary).toHaveBeenCalledWith(
+        userId,
+        "item-key",
+      );
+      expect(result).toEqual(
+        expect.objectContaining({ workItemSummary: summary }),
+      );
+    });
+  });
+
   describe("getThread", () => {
     it("should return thread emails", async () => {
       const userId = "user-123";
@@ -995,7 +1055,7 @@ describe("EmailsController", () => {
       const mockThreadEmails = [{ id: "1" }, { id: "2" }];
 
       mockEmailsService.getEmailById.mockResolvedValue(mockEmail);
-      mockEmailsService.getThreadEmails.mockResolvedValue(mockThreadEmails);
+      mockEmailsService.getWorkItemEmails.mockResolvedValue(mockThreadEmails);
 
       const result = await controller.getThread(mockRequest, emailId);
 
@@ -1006,9 +1066,9 @@ describe("EmailsController", () => {
           unsubscribeMethod: null,
         })),
       );
-      expect(emailsService.getThreadEmails).toHaveBeenCalledWith(
+      expect(emailsService.getWorkItemEmails).toHaveBeenCalledWith(
         userId,
-        threadId,
+        mockEmail,
         { order: "DESC" },
       );
     });
@@ -1019,7 +1079,7 @@ describe("EmailsController", () => {
         id: emailId,
         threadId: "thread-1",
       });
-      mockEmailsService.getThreadEmails.mockResolvedValue([
+      mockEmailsService.getWorkItemEmails.mockResolvedValue([
         {
           id: "1",
           unsubscribeOptions: {

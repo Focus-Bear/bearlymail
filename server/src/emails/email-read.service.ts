@@ -3,6 +3,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { In, Repository } from "typeorm";
 
 import { Email } from "../database/entities/email.entity";
+import { findWorkItemSiblingEmailIds } from "../work-items/work-item-siblings.helper";
 
 @Injectable()
 export class EmailReadService {
@@ -75,6 +76,25 @@ export class EmailReadService {
       { id: In(emailIds), userId },
       { isRead: true },
     );
+  }
+
+  /**
+   * Opening (or marking read) the inbox row of a PR/issue/ticket reads the
+   * whole item: marks the unread emails in its other open threads read too.
+   * Returns their ids so the caller can sync them to the provider.
+   */
+  async markWorkItemSiblingsRead(
+    userId: string,
+    emailIds: string[],
+  ): Promise<string[]> {
+    const siblingIds = await findWorkItemSiblingEmailIds(
+      this.emailRepository,
+      userId,
+      emailIds,
+      { unreadOnly: true },
+    );
+    await this.bulkMarkAsRead(userId, siblingIds);
+    return siblingIds;
   }
 
   /**

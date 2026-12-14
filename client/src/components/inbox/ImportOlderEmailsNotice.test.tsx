@@ -28,6 +28,11 @@ vi.mock('queries/useOrgUsage', () => ({
   useVolumeUsage: () => ({ data: mockUsage }),
 }));
 
+let mockAccounts: Array<{ provider: string }> | undefined = [{ provider: 'gmail' }];
+vi.mock('queries/useConnectedAccountsQuery', () => ({
+  useConnectedAccountsQuery: () => ({ data: mockAccounts }),
+}));
+
 const renderNotice = (props: Partial<React.ComponentProps<typeof ImportOlderEmailsNotice>> = {}) =>
   render(
     <MemoryRouter>
@@ -38,11 +43,18 @@ const renderNotice = (props: Partial<React.ComponentProps<typeof ImportOlderEmai
 describe('ImportOlderEmailsNotice', () => {
   beforeEach(() => {
     mockUsage = USAGE;
+    mockAccounts = [{ provider: 'gmail' }];
     vi.mocked(axios.post).mockReset();
   });
 
   it('stays hidden while Triage still has mail', () => {
     renderNotice({ isTriageCleared: false });
+    expect(screen.queryByTestId(IMPORT_OLDER_NOTICE_TEST_ID)).toBeNull();
+  });
+
+  it('stays hidden without a Gmail account, since only Gmail can import older mail', () => {
+    mockAccounts = [{ provider: 'office365' }, { provider: 'imap' }];
+    renderNotice();
     expect(screen.queryByTestId(IMPORT_OLDER_NOTICE_TEST_ID)).toBeNull();
   });
 

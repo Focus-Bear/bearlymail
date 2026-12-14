@@ -8,6 +8,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { useConnectedAccountsQuery } from 'queries/useConnectedAccountsQuery';
 import { useVolumeUsage, VolumeUsage } from 'queries/useOrgUsage';
 import { theme } from 'theme/theme';
 
@@ -18,6 +19,7 @@ import {
   API_ENDPOINT_IMPORT_OLDER_EMAILS,
   IMPORT_OLDER_STATUS,
   ImportOlderStatus,
+  PROVIDER_GMAIL,
   SETTINGS_PLANS_ROUTE,
 } from 'constants/strings';
 
@@ -69,8 +71,11 @@ export const ImportOlderEmailsNotice: React.FC<ImportOlderEmailsNoticeProps> = (
   const { data: volumeUsage } = useVolumeUsage();
   const [requestState, setRequestState] = useState<RequestState>(REQUEST_STATE.IDLE);
   const [result, setResult] = useState<ImportOlderEmailsResponse | null>(null);
+  const { data: accounts } = useConnectedAccountsQuery();
+  // The server can only import older mail from Gmail; other providers would just answer "unsupported".
+  const hasGmail = accounts?.some(account => account.provider === PROVIDER_GMAIL) ?? false;
 
-  if (!syncWindowLimited || !isTriageCleared) {
+  if (!syncWindowLimited || !isTriageCleared || !hasGmail) {
     return null;
   }
 

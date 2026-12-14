@@ -1,5 +1,23 @@
 import type { DRAFT_REASON_KIND_FAQ } from 'constants/drafts';
 import type { UnsubscribeMethod } from 'constants/unsubscribe';
+import type { WorkItemEvent } from 'constants/workItems';
+
+/** One step of a work item's history: an event and how many times in a row. */
+export interface WorkItemSummaryStep {
+  event: WorkItemEvent;
+  count: number;
+}
+
+/**
+ * A work item's history, oldest first ("opened → 3 comments → merged"), with
+ * low-signal events (pushes, field edits, green CI, bots) only counted.
+ */
+export interface WorkItemSummary {
+  steps: WorkItemSummaryStep[];
+  omittedSteps: number;
+  quietCount: number;
+  total: number;
+}
 
 // ---------------------------------------------------------------------------
 // Summary debug (admin-only): which emails were fed to the summariser
@@ -262,6 +280,8 @@ export interface Email {
    * threads sharing it are updates on one work item.
    */
   workItemKey?: string | null;
+  /** The work item's rolling history across all its notifications. */
+  workItemSummary?: WorkItemSummary | null;
   /**
    * When a GitHub comment in the thread mentioned the user's GitHub account
    * (not their own or an AI agent's comment); null once the thread is archived.

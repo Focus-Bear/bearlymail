@@ -25,6 +25,7 @@ import { decryptUserContextEntityForApi } from "../encryption/entity-api-decrypt
 import { getJobPriority } from "../queue/job-priorities";
 import { allocateUniqueCategoryKey } from "../utils/category-key.util";
 import { parseCategoryName } from "../utils/category-name.util";
+import { findWorkItemArchiveEmailIds } from "../work-items/work-item-siblings.helper";
 import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import { RULE_CATEGORY_SOURCE } from "./category-precedence.helper";
 import { EmailCrudService } from "./email-crud.service";
@@ -64,6 +65,15 @@ export class EmailArchiveService {
     this.logger.log(
       `[Archive] archiveEmail called: userId=${userId}, emailId=${emailId}`,
     );
+    // The inbox row of a PR/issue/ticket stands for its other threads too.
+    const siblingIds = await findWorkItemArchiveEmailIds(
+      this.emailRepository,
+      userId,
+      [emailId],
+    );
+    if (siblingIds.length > 0) {
+      return this.archiveThreadsOfEmails(userId, [emailId, ...siblingIds]);
+    }
     const email = await this.emailCrudService.getEmailById(userId, emailId);
     if (!email) {
       this.logger.warn(
@@ -142,8 +152,27 @@ export class EmailArchiveService {
   /**
    * Bulk archive emails — updates DB first, then queues provider sync per thread.
    */
-  async bulkArchiveEmails(userId: string, emailIds: string[]): Promise<void> {
-    if (emailIds.length === 0) return;
+  async bulkArchiveEmails(
+    userId: string,
+    selectedEmailIds: string[],
+  ): Promise<void> {
+    if (selectedEmailIds.length === 0) return;
+    const siblingIds = await findWorkItemArchiveEmailIds(
+      this.emailRepository,
+      userId,
+      selectedEmailIds,
+    );
+    await this.archiveThreadsOfEmails(userId, [
+      ...selectedEmailIds,
+      ...siblingIds,
+    ]);
+  }
+
+  /** Archives exactly the given emails' threads, without widening to their work items. */
+  private async archiveThreadsOfEmails(
+    userId: string,
+    emailIds: string[],
+  ): Promise<void> {
     this.logger.log(
       `[Archive] bulkArchiveEmails called: userId=${userId}, emailCount=${emailIds.length}`,
     );

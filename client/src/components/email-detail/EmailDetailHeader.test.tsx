@@ -86,6 +86,30 @@ describe('EmailDetailHeader', () => {
     vi.useRealTimers();
   });
 
+  describe('work item', () => {
+    it("shows the item's history when the opened email is a tool notification", () => {
+      const notification: Email = {
+        ...mockEmail,
+        workItemSummary: {
+          steps: [
+            { event: 'opened', count: 1 },
+            { event: 'merged', count: 1 },
+          ],
+          omittedSteps: 0,
+          quietCount: 1,
+          total: 3,
+        },
+      };
+      render(<EmailDetailHeader {...defaultProps} email={notification} />);
+      expect(screen.getByTestId('work-item-summary')).toHaveTextContent('inbox.workItemEvents.merged');
+    });
+
+    it('shows no history line for ordinary mail', () => {
+      render(<EmailDetailHeader {...defaultProps} />);
+      expect(screen.queryByTestId('work-item-summary')).not.toBeInTheDocument();
+    });
+  });
+
   describe('sender email display', () => {
     it('should display the sender email address', () => {
       render(<EmailDetailHeader {...defaultProps} />);

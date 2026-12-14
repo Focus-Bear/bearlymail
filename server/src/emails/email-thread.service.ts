@@ -8,6 +8,12 @@ import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { decryptEmailEntityForApi } from "../encryption/entity-api-decrypt.util";
 import { isDatabaseError, isError } from "../types/common";
+import type { WorkItemSummary } from "../work-items/work-item.types";
+import { findWorkItemProviderThreadIds } from "../work-items/work-item-siblings.helper";
+import {
+  attachWorkItemSummaries,
+  WorkItemSummaryTarget,
+} from "../work-items/work-item-summary.loader";
 import { hasDraftLabel } from "./labels.util";
 
 const PER_THREAD_BUDGET_MS = 200;
@@ -53,6 +59,46 @@ export class EmailThreadService {
     // Rows synced before drafts were skipped are still in the table; hiding them
     // here keeps them out of the thread view, follow-up status and reply context.
     return emails.filter((email) => !hasDraftLabel(email.labels));
+  }
+
+  /**
+   * Every sent/received email of the work item the email belongs to, across
+   * all its threads (newest first by default) — what opening the item's inbox
+   * row shows. Just the email's own thread for ordinary mail.
+   */
+  async getWorkItemEmails(
+    userId: string,
+    email: { id: string; threadId: string },
+    options?: { order?: "ASC" | "DESC" },
+  ): Promise<Email[]> {
+    const threadIds = await findWorkItemProviderThreadIds(
+      this.emailRepository,
+      userId,
+      email,
+    );
+    const perThread = await Promise.all(
+      threadIds.map((threadId) =>
+        this.getThreadEmails(userId, threadId, options),
+      ),
+    );
+    const direction = options?.order === "DESC" ? -1 : 1;
+    const receivedTime = (email: Email) => new Date(email.receivedAt).getTime();
+    return perThread
+      .flat()
+      .sort(
+        (first, second) =>
+          direction * (receivedTime(first) - receivedTime(second)),
+      );
+  }
+
+  /** The rolling summary of a thread's work item, for the opened email. */
+  async getWorkItemSummary(
+    userId: string,
+    workItemKey: string | null,
+  ): Promise<WorkItemSummary | null> {
+    const target: WorkItemSummaryTarget = { workItemKey };
+    await attachWorkItemSummaries(this.emailRepository, userId, [target]);
+    return target.workItemSummary ?? null;
   }
 
   /**

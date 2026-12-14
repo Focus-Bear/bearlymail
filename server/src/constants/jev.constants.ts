@@ -25,10 +25,11 @@ export const JEV = {
 } as const;
 
 /**
- * Accepted Jev categorisations never reach the LLM, so nothing measures how
- * often they are wrong, and users correct too few categories to stand in. A
+ * Accepted Jev answers never reach the LLM, so nothing measures how often they
+ * are wrong, and users correct too few categories or priorities to stand in. A
  * sample still runs the fallback in the background, logged as an accepted
- * `[JEV-SHADOW]` record; Jev's answer is used either way.
+ * `[JEV-SHADOW]` record (categorisation) or `[JEV-DECISION-SHADOW]` record
+ * (decisions that define `shadow`); Jev's answer is used either way.
  */
 export const JEV_ACCEPTED_AUDIT = {
   /** Fraction of accepted answers re-checked; 0 turns the audit off. */

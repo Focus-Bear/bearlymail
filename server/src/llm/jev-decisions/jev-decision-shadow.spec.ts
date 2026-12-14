@@ -45,7 +45,7 @@ const INCREMENTAL_ANSWERS: Record<string, JevAnswer> = {
 const METRICS_LINE =
   "[JEV-ANSWER-METRICS] decision=prioritise-email-prompts outcome=below_threshold confidence=0.70 threshold=0.80 min_key=newsletter newsletter.conf=0.70 newsletter.p_yes=0.15 urgencyScore.conf=0.73 urgencyScore.points=93 urgencyScore.sd=11.10 urgencyScore.adj=1.00";
 const SHADOW_LINE =
-  "[JEV-DECISION-SHADOW] decision=prioritise-email-prompts confidence=0.70 min_key=newsletter fallback_provider=gemini agreed=false urgency_agreed=false jev_urgency=93 fallback_urgency=60 goal_agreed=true jev_goal=0 fallback_goal=5 newsletter.conf=0.70 newsletter.p_yes=0.15 urgencyScore.conf=0.73 urgencyScore.points=93 urgencyScore.sd=11.10 urgencyScore.adj=1.00";
+  "[JEV-DECISION-SHADOW] decision=prioritise-email-prompts confidence=0.70 min_key=newsletter fallback_provider=gemini agreed=false urgency_agreed=false jev_urgency=93 fallback_urgency=60 goal_agreed=true jev_goal=0 fallback_goal=5 newsletter.conf=0.70 newsletter.p_yes=0.15 urgencyScore.conf=0.73 urgencyScore.points=93 urgencyScore.sd=11.10 urgencyScore.adj=1.00 outcome=below_threshold";
 
 function priorityShadowInput(
   overrides: Partial<JevShadowInput> = {},
@@ -60,6 +60,7 @@ function priorityShadowInput(
     answers: PRIORITY_ANSWERS,
     usedKeys: outcome.usedKeys,
     jevOutput: outcome.output,
+    isAuditSampled: false,
     ...overrides,
   };
 }
@@ -83,7 +84,27 @@ describe("jev decision shadow logging", () => {
       expect(logger.log).toHaveBeenLastCalledWith(SHADOW_LINE);
     });
 
-    it("does not compare an accepted answer", () => {
+    it("compares a sampled accepted answer, marked outcome=accepted", () => {
+      const compare = startJevDecisionShadow(
+        logger,
+        priorityShadowInput({
+          outcome: JEV_OUTCOMES.ACCEPTED,
+          confidence: 0.9,
+          isAuditSampled: true,
+        }),
+      );
+      compare(
+        '{"result":{"urgencyScore":90,"goalAlignmentScore":0}}',
+        "bedrock",
+      );
+      expect(logger.log).toHaveBeenLastCalledWith(
+        expect.stringMatching(
+          /^\[JEV-DECISION-SHADOW\] decision=prioritise-email-prompts confidence=0\.90 min_key=newsletter fallback_provider=bedrock agreed=true .* outcome=accepted$/,
+        ),
+      );
+    });
+
+    it("does not compare an accepted answer outside the audit sample", () => {
       const compare = startJevDecisionShadow(
         logger,
         priorityShadowInput({ outcome: JEV_OUTCOMES.ACCEPTED }),
@@ -146,13 +167,14 @@ describe("jev decision shadow logging", () => {
         answers: INCREMENTAL_ANSWERS,
         usedKeys: outcome.usedKeys,
         jevOutput: outcome.output,
+        isAuditSampled: false,
       });
       compare(
         '{"result":{"needsFullRecalc":true,"reason":"x","suggestedUrgencyDelta":0,"categoryMightChange":false}}',
         "bedrock",
       );
       expect(logger.log).toHaveBeenLastCalledWith(
-        "[JEV-DECISION-SHADOW] decision=incremental-priority-check confidence=0.50 min_key=urgencyChange fallback_provider=bedrock agreed=false recalc_agreed=false jev_recalc=false fallback_recalc=true delta_agreed=true jev_delta=9 fallback_delta=0 needsFullRecalc.conf=0.80 needsFullRecalc.p_yes=0.10 urgencyChange.conf=0.60 urgencyChange.points=9 urgencyChange.sd=7.35 urgencyChange.adj=1.00",
+        "[JEV-DECISION-SHADOW] decision=incremental-priority-check confidence=0.50 min_key=urgencyChange fallback_provider=bedrock agreed=false recalc_agreed=false jev_recalc=false fallback_recalc=true delta_agreed=true jev_delta=9 fallback_delta=0 needsFullRecalc.conf=0.80 needsFullRecalc.p_yes=0.10 urgencyChange.conf=0.60 urgencyChange.points=9 urgencyChange.sd=7.35 urgencyChange.adj=1.00 outcome=below_threshold",
       );
     });
   });
@@ -167,6 +189,7 @@ describe("jev decision shadow logging", () => {
       /decision=(?<decision>[a-z_-]+) confidence=(?<confidence>[0-9.]+) .* agreed=(?<agreed>true|false)/;
     const NEWSLETTER_P = /newsletter\.p_yes=(?<newsletterP>[0-9.]+)/;
     const URGENCY_ADJ = /urgencyScore\.adj=(?<urgencyAdj>[0-9.]+)/;
+    const SHADOW_OUTCOME = /outcome=(?<outcome>accepted|below_threshold)/;
 
     it("keeps the metrics line parseable with the documented patterns", () => {
       const message = `${METRICS_LINE}${ANSI_RESET}`;
@@ -191,6 +214,9 @@ describe("jev decision shadow logging", () => {
         agreed: "false",
       });
       expect(message.match(SHADOW_BANDED)?.groups?.agreed).toBe("false");
+      expect(message.match(SHADOW_OUTCOME)?.groups?.outcome).toBe(
+        "below_threshold",
+      );
     });
 
     it("writes 'none' when no answer was used or the provider is unknown", () => {
@@ -208,13 +234,14 @@ describe("jev decision shadow logging", () => {
       expect(
         formatJevDecisionShadowRecord({
           decision: "d",
+          outcome: JEV_OUTCOMES.BELOW_THRESHOLD,
           confidence: 0.5,
           answers: [],
           fallbackProvider: null,
           comparison: { agreed: true, fields: { ratio: 0.333 } },
         }),
       ).toBe(
-        "[JEV-DECISION-SHADOW] decision=d confidence=0.50 min_key=none fallback_provider=none agreed=true ratio=0.33",
+        "[JEV-DECISION-SHADOW] decision=d confidence=0.50 min_key=none fallback_provider=none agreed=true ratio=0.33 outcome=below_threshold",
       );
     });
   });

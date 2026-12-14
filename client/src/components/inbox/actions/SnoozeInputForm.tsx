@@ -88,12 +88,14 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
 }) => {
   const { t, i18n } = useTranslation();
   const { isMobile } = useResponsiveBreakpoints();
-  const hasValue = snoozeValue?.trim();
   const preview = useMemo(
     () => humanizeDuration(snoozeValue, i18n.language, undefined, SNOOZE_PREVIEW_KEYS),
     [snoozeValue, i18n.language]
   );
   const humanizedPreview = preview ? t(preview.i18nKey, preview.values) : null;
+  // Only a time we can read may be confirmed: the server would quietly fall back to 1 hour.
+  const hasValue = !!preview;
+  const isUnrecognised = !preview && !!snoozeValue?.trim();
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === KEY_ENTER) {
@@ -167,6 +169,11 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
       {humanizedPreview && (
         <span data-testid="snooze-humanized-preview" style={previewStyle}>
           {humanizedPreview}
+        </span>
+      )}
+      {isUnrecognised && (
+        <span data-testid="snooze-unrecognised" role="status" style={previewStyle}>
+          {t('emailActions.snoozeNotUnderstood')}
         </span>
       )}
     </div>

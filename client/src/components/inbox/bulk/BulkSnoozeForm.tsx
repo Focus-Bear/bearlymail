@@ -39,13 +39,14 @@ interface BulkSnoozeFormProps {
 export const BulkSnoozeForm: React.FC<BulkSnoozeFormProps> = ({ onConfirm, onCancel }) => {
   const { t, i18n } = useTranslation();
   const [duration, setDuration] = useState('');
-  const hasDuration = duration.trim().length > 0;
-
   const preview = useMemo(
     () => humanizeDuration(duration, i18n.language, undefined, SNOOZE_PREVIEW_KEYS),
     [duration, i18n.language]
   );
   const humanizedPreview = preview ? t(preview.i18nKey, preview.values) : null;
+  // Only a time we can read may be confirmed: the server would quietly fall back to 1 hour.
+  const hasDuration = !!preview;
+  const isUnrecognised = !preview && duration.trim().length > 0;
 
   const confirmSnooze = () => {
     if (hasDuration) {
@@ -82,6 +83,11 @@ export const BulkSnoozeForm: React.FC<BulkSnoozeFormProps> = ({ onConfirm, onCan
       {humanizedPreview && (
         <span data-testid="bulk-snooze-preview" style={previewStyle}>
           {humanizedPreview}
+        </span>
+      )}
+      {isUnrecognised && (
+        <span data-testid="bulk-snooze-unrecognised" role="status" style={previewStyle}>
+          {t('emailActions.snoozeNotUnderstood')}
         </span>
       )}
       <BulkActionButton

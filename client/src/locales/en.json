@@ -250,7 +250,8 @@
     "snoozePreviewToday": "Reappears today at {{time}}",
     "snoozePreviewTomorrow": "Reappears tomorrow at {{time}}",
     "snoozePreviewDate": "Reappears {{date}} at {{time}}",
-    "toggleStar": "Toggle star"
+    "toggleStar": "Toggle star",
+    "snoozeNotUnderstood": "Not sure when that is. Try '4h', '5pm', 'Wed 3pm' or 'tomorrow'."
   },
   "inbox": {
     "title": "Inbox",

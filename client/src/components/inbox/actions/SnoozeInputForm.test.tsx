@@ -59,3 +59,19 @@ describe('SnoozeInputForm layout', () => {
     expect(screen.getByText('emailActions.snoozeUntil').style.flexBasis).toBe('');
   });
 });
+
+describe('SnoozeInputForm confirm gate (#539)', () => {
+  it('enables Confirm once the time is understood', () => {
+    renderForm('4h');
+
+    expect(screen.getByRole('button', { name: 'common.confirm' })).toBeEnabled();
+    expect(screen.queryByTestId('snooze-unrecognised')).toBeNull();
+  });
+
+  it('keeps Confirm disabled and says so when the time is not understood', () => {
+    renderForm('whenever works');
+
+    expect(screen.getByRole('button', { name: 'common.confirm' })).toBeDisabled();
+    expect(screen.getByTestId('snooze-unrecognised')).toHaveTextContent('emailActions.snoozeNotUnderstood');
+  });
+});

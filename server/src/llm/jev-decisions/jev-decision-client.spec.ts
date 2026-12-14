@@ -5,8 +5,11 @@ import {
   JEV_ROLLOUT,
 } from "../../constants/jev.constants";
 import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
-import type { LLMRequest } from "../llm.types";
-import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "../llm-operations";
+import { LLMProvider, type LLMRequest } from "../llm.types";
+import {
+  LLM_OP_EVALUATE_WORKFLOW_CONDITION,
+  LLM_OP_JEV_DECISION_AUDIT,
+} from "../llm-operations";
 import { isJevDecisionEnabled, JevDecisionClient } from "./jev-decision-client";
 
 const API_KEY = "test-only";
@@ -26,7 +29,14 @@ describe("JevDecisionClient", () => {
   const usage = { logUsage: jest.fn().mockResolvedValue(undefined) };
   const logger = { warn: jest.fn(), log: jest.fn() };
   let config: Record<string, string | undefined>;
-  const client = new JevDecisionClient((key) => config[key], logger, usage);
+  const NEVER_SAMPLED = () => 1;
+  const ALWAYS_SAMPLED = () => 0;
+  const client = new JevDecisionClient(
+    (key) => config[key],
+    logger,
+    usage,
+    NEVER_SAMPLED,
+  );
   const decideOutput = async (
     ...args: Parameters<JevDecisionClient["decide"]>
   ) => (await client.decide(...args)).output;
@@ -193,7 +203,68 @@ describe("JevDecisionClient", () => {
       );
     });
 
-    it("returns the accepted output unchanged and never compares it", async () => {
+    it("audits a sampled accepted answer against the fallback's", async () => {
+      respondWithUrgency(0.95);
+      const sampledClient = new JevDecisionClient(
+        (key) => config[key],
+        logger,
+        usage,
+        ALWAYS_SAMPLED,
+      );
+      const attempt = await sampledClient.decide(
+        PRIORITY_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(JSON.parse(attempt.output ?? "").result.urgencyScore).toBe(75);
+      const generate = jest.fn((request: LLMRequest) => {
+        request.onProviderResolved?.(LLMProvider.BEDROCK);
+        return Promise.resolve(
+          '{"result":{"urgencyScore":20,"goalAlignmentScore":0}}',
+        );
+      });
+      attempt.auditAccepted(generate);
+      await new Promise(setImmediate);
+      expect(generate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          operation: LLM_OP_JEV_DECISION_AUDIT,
+          jevDecision: undefined,
+        }),
+      );
+      expect(shadowLines()).toEqual([
+        expect.stringMatching(
+          /fallback_provider=bedrock agreed=false urgency_agreed=false jev_urgency=75 fallback_urgency=20 .* outcome=accepted$/,
+        ),
+      ]);
+    });
+
+    it("never audits a below-threshold answer or a decision without shadow", async () => {
+      const sampledClient = new JevDecisionClient(
+        (key) => config[key],
+        logger,
+        usage,
+        ALWAYS_SAMPLED,
+      );
+      respondWithUrgency(0.6);
+      const declined = await sampledClient.decide(
+        PRIORITY_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      respondWith(jevResponse(0.99));
+      const unshadowed = await sampledClient.decide(
+        REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      const generate = jest.fn().mockResolvedValue("{}");
+      declined.auditAccepted(generate);
+      unshadowed.auditAccepted(generate);
+      expect(unshadowed.output).not.toBeNull();
+      expect(generate).not.toHaveBeenCalled();
+    });
+
+    it("returns the accepted output unchanged and never compares it outside the sample", async () => {
       respondWithUrgency(0.95);
       const attempt = await client.decide(
         PRIORITY_REQUEST,

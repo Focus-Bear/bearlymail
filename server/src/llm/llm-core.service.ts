@@ -293,10 +293,13 @@ export class LLMCoreService {
       effectiveUserId,
       this.jevCredentialsFor(keys, effectiveUserId),
     );
-    if (jevAttempt.output !== null) return jevAttempt.output;
-    return jevAttempt.runFallback((fallbackRequest) =>
-      this.generateWithoutJev(fallbackRequest, keys, provider, userId),
-    );
+    const generateFallback = (fallbackRequest: LLMRequest) =>
+      this.generateWithoutJev(fallbackRequest, keys, provider, userId);
+    if (jevAttempt.output === null)
+      return jevAttempt.runFallback(generateFallback);
+    // Never spend a user's own AI key on BearlyMail's accuracy measurement.
+    if (!usesOwnAiAccount(keys)) jevAttempt.auditAccepted(generateFallback);
+    return jevAttempt.output;
   }
 
   private async generateWithoutJev(

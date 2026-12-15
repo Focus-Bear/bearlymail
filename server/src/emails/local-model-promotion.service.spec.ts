@@ -3,6 +3,7 @@ import { ENV_BOOLEAN_STRING } from "../constants/service-constants";
 import {
   githubCommentEmail,
   REASON_CC,
+  USER_LOGIN,
 } from "../github/__fixtures__/github-mention-emails.fixture";
 import { LocalModelPrediction } from "../local-model/local-model.types";
 import { LocalModelPromotionService } from "./local-model-promotion.service";
@@ -186,7 +187,7 @@ describe("LocalModelPromotionService.tryHandle", () => {
     const mentionEmail = {
       ...(EMAIL as object),
       ...githubCommentEmail({
-        comment: "Can you take a look?",
+        comment: `@${USER_LOGIN} can you take a look?`,
         cc: REASON_CC.MENTION,
       }),
     } as never;
@@ -195,6 +196,24 @@ describe("LocalModelPromotionService.tryHandle", () => {
     );
     expect(predict).not.toHaveBeenCalled();
     expect(threadUpdate).not.toHaveBeenCalled();
+  });
+
+  it("scores a comment carrying only GitHub's accumulated mention reason", async () => {
+    const { service, predict } = makeService({
+      prediction: { ...CONFIDENT, priorityBand: "low" },
+      categoryId: "cat-1",
+    });
+    const accumulatedReasonEmail = {
+      ...(EMAIL as object),
+      ...githubCommentEmail({
+        comment: "QA FAILED on Android, see the recording.",
+        cc: REASON_CC.MENTION,
+      }),
+    } as never;
+    expect(
+      await service.tryHandle("u1", accumulatedReasonEmail, THREAD, "w1"),
+    ).toBe(true);
+    expect(predict).toHaveBeenCalled();
   });
 
   it("returns false when there is no prediction (cold start / error)", async () => {

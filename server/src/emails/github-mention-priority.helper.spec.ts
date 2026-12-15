@@ -31,6 +31,17 @@ function mentionEmail(overrides: Partial<Email> = {}): Email {
   } as Email;
 }
 
+/** A comment naming nobody, on a thread where someone mentioned the user earlier. */
+const accumulatedReasonEmail = (): Email =>
+  ({
+    ...githubCommentEmail({
+      comment: "QA FAILED on Android, see the recording.",
+      cc: REASON_CC.MENTION,
+      footer: FOOTERS.MENTION_HTML,
+    }),
+    receivedAt: RECEIVED_AT,
+  }) as Email;
+
 const plainGithubEmail = (): Email =>
   ({
     ...githubCommentEmail({ comment: "Pushed a fix." }),
@@ -104,13 +115,23 @@ describe("hasGithubMentionSignal", () => {
       hasGithubMentionSignal(plainGithubEmail(), { githubMentionedAt: null }),
     ).toBe(false);
   });
+
+  it("is false when only GitHub's accumulated mention reason says so", () => {
+    expect(
+      hasGithubMentionSignal(accumulatedReasonEmail(), {
+        githubMentionedAt: null,
+      }),
+    ).toBe(false);
+  });
 });
 
 describe("applyGithubMentionWithoutAi (over the plan's AI limit)", () => {
   it("lifts the thread to Urgent and flags it", () => {
     const thread = { priorityScore: 0 } as EmailThread;
 
-    expect(applyGithubMentionWithoutAi(thread, mentionEmail())).toBe(true);
+    expect(
+      applyGithubMentionWithoutAi(thread, mentionEmail(), USER_LOGIN),
+    ).toBe(true);
 
     expect(thread.priorityScore).toBe(GITHUB_MENTION_PRIORITY_SCORE);
     expect(thread.prioritySource).toBe("rule");
@@ -123,7 +144,7 @@ describe("applyGithubMentionWithoutAi (over the plan's AI limit)", () => {
   it("never lowers a higher score", () => {
     const thread = { priorityScore: 99 } as EmailThread;
 
-    applyGithubMentionWithoutAi(thread, mentionEmail());
+    applyGithubMentionWithoutAi(thread, mentionEmail(), USER_LOGIN);
 
     expect(thread.priorityScore).toBe(99);
     expect(thread.githubMentionedAt).toEqual(RECEIVED_AT);
@@ -132,7 +153,19 @@ describe("applyGithubMentionWithoutAi (over the plan's AI limit)", () => {
   it("leaves the thread alone when nothing mentions the user", () => {
     const thread = { priorityScore: 10 } as EmailThread;
 
-    expect(applyGithubMentionWithoutAi(thread, plainGithubEmail())).toBe(false);
+    expect(
+      applyGithubMentionWithoutAi(thread, plainGithubEmail(), USER_LOGIN),
+    ).toBe(false);
+    expect(thread.priorityScore).toBe(10);
+    expect(thread.githubMentionedAt).toBeUndefined();
+  });
+
+  it("does not raise a thread on GitHub's accumulated mention reason alone", () => {
+    const thread = { priorityScore: 10 } as EmailThread;
+
+    expect(
+      applyGithubMentionWithoutAi(thread, accumulatedReasonEmail(), USER_LOGIN),
+    ).toBe(false);
     expect(thread.priorityScore).toBe(10);
     expect(thread.githubMentionedAt).toBeUndefined();
   });

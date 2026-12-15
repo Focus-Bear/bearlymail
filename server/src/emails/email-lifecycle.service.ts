@@ -16,6 +16,7 @@ import { BatchSchedule } from "../database/entities/batch-schedule.entity";
 import { Contact } from "../database/entities/contact.entity";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
+import { mayMentionGithubUser } from "../github/github-user-mention.util";
 import {
   dedupeJobOptions,
   JOB_DEDUPE_WINDOW_SECONDS,
@@ -298,12 +299,32 @@ export class EmailLifecycleService {
       );
       if (urgentPhrase) {
         this.logger.log(`Over-limit urgent email raised thread ${thread.id}`);
-      } else if (applyGithubMentionWithoutAi(thread, email)) {
+      } else if (
+        await this.applyGithubMentionWithoutAi(userId, thread, email)
+      ) {
         this.logger.log(`Over-limit GitHub mention raised thread ${thread.id}`);
       }
       return { deferAiButBatch: true, urgentPhrase };
     }
     return {};
+  }
+
+  /**
+   * The over-limit mention floor, checked against the user's connected GitHub
+   * login. The user is only loaded when the comment `@`-mentions someone.
+   */
+  private async applyGithubMentionWithoutAi(
+    userId: string,
+    thread: EmailThread,
+    email: Email,
+  ): Promise<boolean> {
+    if (!mayMentionGithubUser(email)) return false;
+    const user = await this.usersService.findOne(userId);
+    return applyGithubMentionWithoutAi(
+      thread,
+      email,
+      user?.githubUsername ?? null,
+    );
   }
 
   /** In the user's contacts, or emailed by them before (see isKnownSender). */

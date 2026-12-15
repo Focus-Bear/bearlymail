@@ -11,6 +11,7 @@ import { PriorityAnalyzer } from "../shared/email-intelligence/priority-analyzer
 import { CategoryShortlistService } from "./category-shortlist.service";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import { LLMCoreService } from "./llm-core.service";
+import { LLM_OP_BATCH_PRIORITY_TRIAGE } from "./llm-operations";
 import { PriorityAnalysisService } from "./priority-analysis.service";
 import * as prompts from "./prompts";
 
@@ -624,13 +625,20 @@ describe("PriorityAnalysisService", () => {
       expect(mockLLMCoreService.generateText).not.toHaveBeenCalled();
     });
 
-    it("should pass jsonMode: true to LLM for the triage call", async () => {
+    it("asks Jev to triage each email, with JSON mode for the fallback", async () => {
       routeLlm(mockLLMCoreService.generateText as jest.Mock);
 
       await service.analyzePriorityBatch(batchEmails, USER_WITH_CATEGORIES);
 
       expect(mockLLMCoreService.generateText).toHaveBeenCalledWith(
-        expect.objectContaining({ jsonMode: true }),
+        expect.objectContaining({
+          jsonMode: true,
+          operation: LLM_OP_BATCH_PRIORITY_TRIAGE,
+          jevDecision: {
+            kind: JEV_DECISION_KINDS.BATCH_PRIORITY_TRIAGE,
+            input: { emailKeys: expect.any(Array) },
+          },
+        }),
         LLMProvider.BEDROCK,
         undefined,
       );

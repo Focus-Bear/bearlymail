@@ -1,6 +1,7 @@
 /**
  * Batch categorise + prioritise, framework-free. Phase 1 triages emails that
- * already have scores on a cheap model; phase 2 runs, per email, the category
+ * already have scores (Jev per email; a cheap model only if Jev is
+ * unavailable); phase 2 runs, per email, the category
  * step (Jev first, Gemini on uncertainty) and then the priority prompt (Jev
  * first, Gemini on uncertainty). The NestJS worker (PriorityAnalysisService) and
  * the prioritisation Lambda both run this class, each supplying the ports.
@@ -747,7 +748,8 @@ Summary: ${cleanedBody}${categoryHint}${urgencyHint}`;
   }
 
   /**
-   * Phase 1 — Triage: run the cheap triage model against emails that already have scores.
+   * Phase 1 — Triage: ask Jev (or, if Jev is unavailable, the cheap triage model) which
+   * emails that already have scores need re-analysis.
    * Marks triage-preserved emails in `results` and returns the set of emails needing full
    * reanalysis (new emails always included; existing emails only if triage flags them).
    * Falls back to returning all emails if the triage call or parse fails.
@@ -768,7 +770,7 @@ Summary: ${cleanedBody}${categoryHint}${urgencyHint}`;
     try {
       const { prompt: triagePrompt, systemPrompt: triageSystemPrompt } =
         this.buildBatchTriagePrompt(emailsNeedingTriage, userId);
-      // Triage runs on the cheap/fast Nova Micro (Bedrock) path in the cloud,
+      // Without Jev, triage runs on the cheap/fast Nova Micro (Bedrock) path in the cloud,
       // but a local (claude-cli) install has no Bedrock access — use the
       // configured default there instead of forcing Bedrock.
       const useClaudeCli =
@@ -796,6 +798,13 @@ Summary: ${cleanedBody}${categoryHint}${urgencyHint}`;
           operation: LLM_OP_BATCH_PRIORITY_TRIAGE,
           jsonMode: true,
           model: triageModel,
+          // Jev answers per email; this prompt runs only if Jev is unavailable.
+          jevDecision: {
+            kind: JEV_DECISION_KINDS.BATCH_PRIORITY_TRIAGE,
+            input: {
+              emailKeys: emailsNeedingTriage.map((email) => email.emailKey),
+            },
+          },
         },
         triageProvider,
         userId,
@@ -906,7 +915,8 @@ Summary: ${cleanedBody}${categoryHint}${urgencyHint}`;
   /**
    * Analyze priority for a batch of emails using a two-phase approach:
    *
-   * Phase 1 — Triage (cheap model): run `batch-priority-triage.md` to flag which emails
+   * Phase 1 — Triage (Jev per email, `batch-priority-triage.md` on a cheap model if Jev
+   *   is unavailable): flag which emails
    *   need a fresh category/priority analysis (`needsReanalysis: true`).
    *
    * Phase 2 — Individual analysis: for each flagged email, run the full two-step pipeline:

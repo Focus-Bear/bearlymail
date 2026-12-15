@@ -42,6 +42,7 @@ export class CategoryWorkflowsController {
     return this.categoryWorkflowsService.archiveAllInCategory(
       req.user.userId,
       body.emailIds,
+      body.isContinuation,
     );
   }
 

@@ -23,6 +23,7 @@ import {
   buildThreadFilter,
   INBOX_PENDING_CATEGORY_KEY,
   INBOX_PENDING_CATEGORY_NAME,
+  InboxPage,
   isOtherCategoryKey,
   isSentinelCategoryKey,
   lookupCategoryIdByName,
@@ -289,7 +290,7 @@ export class EmailInboxService {
     };
     pagination?: { offset?: number; limit?: number };
     fixStuckCalculatingThreads?: (userId: string) => Promise<unknown>;
-  }): Promise<{ emails: Email[]; total: number; hasMore: boolean }> {
+  }): Promise<InboxPage> {
     const {
       userId,
       mode = "triage",
@@ -321,7 +322,7 @@ export class EmailInboxService {
 
     if (rawEmails.length === 0) {
       perf.finish(mode);
-      return { emails: [], total: 0, hasMore: false };
+      return { emails: [], total: 0, hasMore: false, isTruncated: false };
     }
     this.logger.debug(`Found ${rawEmails.length} threads for mode=${mode}`);
 
@@ -373,7 +374,12 @@ export class EmailInboxService {
       `getInbox(${mode}): Returning ${finalEmails.length}/${total} threads (from ${rawEmails.length} matching, ${blockedCount} blocked)`,
     );
     perf.finish(mode);
-    return { emails: finalEmails, total, hasMore };
+    return {
+      emails: finalEmails,
+      total,
+      hasMore,
+      isTruncated: rawEmails.length >= inboxRowLimit(mode),
+    };
   }
 
   /** Per-row extras for the page being returned: category ids, work-item summaries. */

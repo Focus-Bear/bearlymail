@@ -4,6 +4,7 @@
  */
 
 import { INBOX_MODES } from "../constants/query-limits";
+import type { Email } from "../database/entities/email.entity";
 import { EncryptionHelper } from "../encryption/encryption.helper";
 import type { SenderAuthResults } from "../utils/authentication-results.util";
 import {
@@ -219,6 +220,15 @@ export function threadHasBlockedLabel(
       return false;
     }
   });
+}
+
+/** One page of the inbox list. */
+export interface InboxPage {
+  emails: Email[];
+  total: number;
+  hasMore: boolean;
+  /** The query hit its per-mode row limit, so more threads may exist than `total`. */
+  isTruncated: boolean;
 }
 
 /**

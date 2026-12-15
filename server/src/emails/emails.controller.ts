@@ -166,6 +166,7 @@ export class EmailsController {
       emails: result.emails,
       total: result.total,
       hasMore: result.hasMore,
+      isTruncated: result.isTruncated,
       page: pageNum,
       limit: pageSize,
     };

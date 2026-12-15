@@ -251,7 +251,8 @@
     "snoozePreviewTomorrow": "Reappears tomorrow at {{time}}",
     "snoozePreviewDate": "Reappears {{date}} at {{time}}",
     "toggleStar": "Toggle star",
-    "snoozeNotUnderstood": "Not sure when that is. Try '4h', '5pm', 'Wed 3pm' or 'tomorrow'."
+    "snoozeNotUnderstood": "Not sure when that is. Try '4h', '5pm', 'Wed 3pm' or 'tomorrow'.",
+    "snoozeInPast": "That time has already passed. Pick a later one."
   },
   "inbox": {
     "title": "Inbox",

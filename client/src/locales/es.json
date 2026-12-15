@@ -1239,7 +1239,8 @@
     "snoozePreviewTomorrow": "Reaparece mañana a las {{time}}",
     "snoozePreviewDate": "Reaparece el {{date}} a las {{time}}",
     "toggleStar": "Alternar estrella",
-    "snoozeNotUnderstood": "No sé cuándo es eso. Prueba '4h', '5pm', 'mié 3pm' o 'mañana'."
+    "snoozeNotUnderstood": "No sé cuándo es eso. Prueba '4h', '5pm', 'mié 3pm' o 'mañana'.",
+    "snoozeInPast": "Esa hora ya pasó. Elige una más tarde."
   },
   "emailDetail": {
     "attachments": "Archivos adjuntos ({{count}})",

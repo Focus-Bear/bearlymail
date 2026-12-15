@@ -1,13 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
-import { humanizeDuration } from 'utils/parseDuration';
 
 import { BulkActionButton } from 'components/inbox/bulk/BulkActionButton';
 import { COLOR_NAMED_WHITE } from 'constants/colors';
 import { OPACITY_DISABLED, OPACITY_FULL } from 'constants/numbers';
-import { SNOOZE_PREVIEW_KEYS } from 'constants/snooze';
 import { KEY_ENTER, KEY_ESCAPE, STRING_NONE } from 'constants/strings';
+import { useSnoozePreview } from 'hooks/useSnoozePreview';
 
 const inputStyle: React.CSSProperties = {
   padding: theme.spacing.xs,
@@ -25,6 +24,9 @@ const previewStyle: React.CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
+/** The hints are full sentences, so they may wrap on a phone. */
+const hintStyle: React.CSSProperties = { ...previewStyle, whiteSpace: 'normal' };
+
 interface BulkSnoozeFormProps {
   onConfirm: (duration: string) => void;
   onCancel: () => void;
@@ -37,19 +39,12 @@ interface BulkSnoozeFormProps {
  * "Reappears …" preview so both forms read a duration the same way.
  */
 export const BulkSnoozeForm: React.FC<BulkSnoozeFormProps> = ({ onConfirm, onCancel }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [duration, setDuration] = useState('');
-  const preview = useMemo(
-    () => humanizeDuration(duration, i18n.language, undefined, SNOOZE_PREVIEW_KEYS),
-    [duration, i18n.language]
-  );
-  const humanizedPreview = preview ? t(preview.i18nKey, preview.values) : null;
-  // Only a time we can read may be confirmed: the server would quietly fall back to 1 hour.
-  const hasDuration = !!preview;
-  const isUnrecognised = !preview && duration.trim().length > 0;
+  const { previewText, hintText, canConfirm } = useSnoozePreview(duration);
 
   const confirmSnooze = () => {
-    if (hasDuration) {
+    if (canConfirm) {
       onConfirm(duration.trim());
     }
   };
@@ -65,7 +60,7 @@ export const BulkSnoozeForm: React.FC<BulkSnoozeFormProps> = ({ onConfirm, onCan
   };
 
   return (
-    <div style={{ display: 'flex', gap: theme.spacing.sm, alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: theme.spacing.sm, alignItems: 'center' }}>
       <span style={{ fontSize: theme.typography.fontSize.sm, whiteSpace: 'nowrap' }}>
         {t('emailActions.snoozeUntil')}
       </span>
@@ -80,20 +75,20 @@ export const BulkSnoozeForm: React.FC<BulkSnoozeFormProps> = ({ onConfirm, onCan
         title={t('emailActions.snoozeTooltip')}
         style={inputStyle}
       />
-      {humanizedPreview && (
+      {previewText && (
         <span data-testid="bulk-snooze-preview" style={previewStyle}>
-          {humanizedPreview}
+          {previewText}
         </span>
       )}
-      {isUnrecognised && (
-        <span data-testid="bulk-snooze-unrecognised" role="status" style={previewStyle}>
-          {t('emailActions.snoozeNotUnderstood')}
+      {hintText && (
+        <span data-testid="bulk-snooze-hint" role="status" style={hintStyle}>
+          {hintText}
         </span>
       )}
       <BulkActionButton
         onClick={confirmSnooze}
-        disabled={!hasDuration}
-        style={{ opacity: hasDuration ? OPACITY_FULL : OPACITY_DISABLED }}
+        disabled={!canConfirm}
+        style={{ opacity: canConfirm ? OPACITY_FULL : OPACITY_DISABLED }}
       >
         {t('common.confirm')}
       </BulkActionButton>

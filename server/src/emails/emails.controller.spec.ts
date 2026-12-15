@@ -1148,6 +1148,7 @@ describe("EmailsController", () => {
       const mockSchedule = {
         id: "schedule-1",
         userId,
+        isEnabled: true,
         createdAt: new Date(),
         updatedAt: new Date(),
       } as BatchSchedule;
@@ -1164,10 +1165,26 @@ describe("EmailsController", () => {
       expect(mockBatchScheduleService.getSchedule).toHaveBeenCalledWith(userId);
     });
 
+    it("returns no next delivery when Always on is selected", async () => {
+      const mockRequest = { user: { userId: "user-123" } };
+      mockBatchScheduleService.getSchedule.mockResolvedValue({
+        id: "schedule-1",
+        userId: "user-123",
+        isEnabled: false,
+      } as BatchSchedule);
+
+      const result = await controller.getBatchStatus(mockRequest);
+
+      expect(result).toEqual({ nextDelivery: null });
+      expect(
+        mockBatchScheduleService.getNextScheduledDeliveryTime,
+      ).not.toHaveBeenCalled();
+    });
+
     it("should use default schedule when no schedule exists", async () => {
       const userId = "user-123";
       const mockRequest = { user: { userId } };
-      const defaultSchedule = { enabled: true };
+      const defaultSchedule = { isEnabled: true };
       const nextTime = new Date();
 
       mockBatchScheduleService.getSchedule.mockResolvedValue(null);

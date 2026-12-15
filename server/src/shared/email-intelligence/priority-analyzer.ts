@@ -2,7 +2,7 @@
  * Batch categorise + prioritise, framework-free. Phase 1 triages emails that
  * already have scores on a cheap model; phase 2 runs, per email, the category
  * step (Jev first, Gemini on uncertainty) and then the priority prompt (Jev
- * first, Nova on uncertainty). The NestJS worker (PriorityAnalysisService) and
+ * first, Gemini on uncertainty). The NestJS worker (PriorityAnalysisService) and
  * the prioritisation Lambda both run this class, each supplying the ports.
  */
 import type { AiDecisionProvider } from "../../constants/ai-decision-provider.constants";
@@ -534,7 +534,6 @@ export class PriorityAnalyzer {
     const priorityRoute = resolvePriorityProvider(
       provider,
       this.deps.llm.getDefaultProvider(),
-      this.deps.getConfig,
     );
 
     let priorityDecisionProvider: AiDecisionProvider | null = null;

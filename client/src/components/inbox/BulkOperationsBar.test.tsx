@@ -1,6 +1,6 @@
 /**
  * The bulk bar's snooze flow: the Snooze button swaps the action buttons for a
- * duration input, and only a non-blank duration reaches onBulkSnooze.
+ * duration input, and only a readable time still ahead reaches onBulkSnooze.
  */
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -73,6 +73,18 @@ describe('BulkOperationsBar', () => {
     fireEvent.click(screen.getByText('common.confirm'));
 
     expect(onBulkSnooze).not.toHaveBeenCalled();
+  });
+
+  it('does not snooze on a time that has already passed', () => {
+    const { onBulkSnooze } = renderBar();
+
+    const input = openSnoozeForm();
+    fireEvent.change(input, { target: { value: 'yesterday' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    fireEvent.click(screen.getByText('common.confirm'));
+
+    expect(onBulkSnooze).not.toHaveBeenCalled();
+    expect(screen.getByTestId('bulk-snooze-hint')).toHaveTextContent('emailActions.snoozeInPast');
   });
 
   it('returns to the action buttons on Escape without snoozing', () => {

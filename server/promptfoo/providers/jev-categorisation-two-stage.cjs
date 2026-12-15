@@ -1,6 +1,5 @@
 const { toCategoryParams } = require("./jev-categorisation.cjs");
 const { JevCategoryClient } = require("../../src/llm/jev-category-client");
-const { JEV_TWO_STAGE } = require("../../src/constants/jev.constants");
 
 // Production's two-stage Jev path (family, then category) with the flag on.
 // Reports only what Jev itself accepts; a declined case is an error here, as
@@ -13,10 +12,12 @@ module.exports = class JevTwoStageProvider {
   async callApi(_prompt, context) {
     const usage = [];
     const logger = { log() {}, warn() {} };
+    const isTwoStageEnabled = true;
     const client = new JevCategoryClient(
-      (key) => (key === JEV_TWO_STAGE.ENABLED_ENV ? "true" : process.env[key]),
+      (key) => process.env[key],
       logger,
       { logUsage: async (record) => usage.push(record) },
+      isTwoStageEnabled,
     );
     const apiKey = process.env.TYPESAFE_AI_API_KEY;
     if (!apiKey) return { error: "TYPESAFE_AI_API_KEY is required" };

@@ -39,7 +39,7 @@ import {
 } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 import { OTHER_FAMILY, useCategoryFamilyMap } from 'hooks/useCategoryFamilies';
-import { fetchAllCategoryIds, useCategoryPagination } from 'hooks/useCategoryPagination';
+import { CategoryIds, useCategoryPagination } from 'hooks/useCategoryPagination';
 import { useDebugMode } from 'hooks/useDebugMode';
 import { useDebugViewOpen } from 'hooks/useDebugViewOpen';
 import { getCategoryKey } from 'hooks/useEmailFetching';
@@ -384,6 +384,22 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
     ? categoryEmails.filter(email => !protoGroupedEmailIds.has(email.id))
     : [];
 
+  /** Bulk archive only adjusts counts for rows it holds; this accounts for the others. */
+  const decrementCategoryCount = (count: number) => {
+    dispatch(decrementCategorySummaryCount({ categoryKey: categoryItem.id ?? CATEGORY_KEY_UNCATEGORIZED, count }));
+  };
+
+  const archiveRowsServerLeftOut = async (archivedIds: string[]) => {
+    try {
+      const count = await pagination.archiveTruncatedRows(archivedIds);
+      if (count > 0) {
+        decrementCategoryCount(count);
+      }
+    } catch (err) {
+      console.warn('[InboxContent] Archive All could not archive every row of a large category:', err);
+    }
+  };
+
   /**
    * Archive All must cover the whole category, not just the page on screen: when more
    * rows exist server-side, fetch their IDs and archive them in the same request.
@@ -392,25 +408,23 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
     if (!onBulkArchive) {
       return;
     }
-    let unloadedIds: string[] = [];
+    let unloaded: CategoryIds = { ids: [], isTruncated: false };
     try {
-      unloadedIds = await pagination.fetchUnloadedIds();
+      unloaded = await pagination.fetchUnloadedIds();
     } catch (err) {
       console.warn('[InboxContent] Could not fetch the unloaded rows for Archive All; archiving loaded rows only:', err);
     }
-    await onBulkArchive([...loadedIds, ...unloadedIds]);
-    if (unloadedIds.length > 0) {
-      // Bulk archive only adjusts counts for rows it holds; account for the unloaded ones.
-      dispatch(
-        decrementCategorySummaryCount({
-          categoryKey: categoryItem.id ?? CATEGORY_KEY_UNCATEGORIZED,
-          count: unloadedIds.length,
-        })
-      );
+    const archivedIds = [...loadedIds, ...unloaded.ids];
+    await onBulkArchive(archivedIds);
+    if (unloaded.ids.length > 0) {
+      decrementCategoryCount(unloaded.ids.length);
+    }
+    if (unloaded.isTruncated) {
+      await archiveRowsServerLeftOut(archivedIds);
     }
   };
 
-  const handleArchiveAll = async (catName: string, ids: string[]) => {
+  const handleArchiveAll = async (_catName: string, ids: string[]) => {
     if (!onBulkArchive) {
       return;
     }
@@ -419,8 +433,7 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
       return;
     }
     try {
-      // categoryItem.id must be a UUID — missing UUID is a server-side data bug.
-      const fetchedIds = await fetchAllCategoryIds(mode, undefined, categoryItem.id ?? catName, 0);
+      const { ids: fetchedIds, isTruncated } = await pagination.fetchAllIds();
       if (fetchedIds.length > 0) {
         await onBulkArchive(fetchedIds);
         // Mark the category as loaded and decrement the summary count so the ghost accordion
@@ -428,12 +441,10 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
         // (`isLoaded && categoryEmails.length === 0 && categoryItem.count === 0`) is never
         // satisfied because neither condition is met for a collapsed-then-archived category.
         dispatch(markCategoryLoaded(categoryKey));
-        dispatch(
-          decrementCategorySummaryCount({
-            categoryKey: categoryItem.id ?? CATEGORY_KEY_UNCATEGORIZED,
-            count: fetchedIds.length,
-          })
-        );
+        decrementCategoryCount(fetchedIds.length);
+        if (isTruncated) {
+          await archiveRowsServerLeftOut(fetchedIds);
+        }
       }
     } catch (err) {
       console.error('[InboxContent] Failed to load category emails for archive:', err);

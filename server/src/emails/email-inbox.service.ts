@@ -16,12 +16,14 @@ import {
 import { decryptUserContextEntityForApi } from "../encryption/entity-api-decrypt.util";
 import { parseCategoryName } from "../utils/category-name.util";
 import { computeEmailHmac } from "../utils/hmac-email";
+import { attachWorkItemSummaries } from "../work-items/work-item-summary.loader";
 import { EmailFollowUpService } from "./email-follow-up.service";
 import {
   buildSummaryFiltersAndParams,
   buildThreadFilter,
   INBOX_PENDING_CATEGORY_KEY,
   INBOX_PENDING_CATEGORY_NAME,
+  InboxPage,
   isOtherCategoryKey,
   isSentinelCategoryKey,
   lookupCategoryIdByName,
@@ -39,6 +41,7 @@ import {
   INBOX_SCOPE_ORDER_BY_SQL,
   INBOX_SCOPE_VISIBILITY_SQL,
   inboxRowLimit,
+  inboxWorkItemNewestThreadSql,
 } from "./email-inbox-scope.helpers";
 import { InboxEmail } from "./interfaces/inbox-email.interface";
 import { PerformanceTracker } from "./performance-tracker";
@@ -107,10 +110,7 @@ export class EmailInboxService {
     }[];
   }> {
     const threadFilter = buildThreadFilter(mode);
-    const { additionalFilters, queryParams } = buildSummaryFiltersAndParams(
-      userId,
-      filters,
-    );
+    const summaryFilters = buildSummaryFiltersAndParams(userId, filters);
     const needsUserSentLastFilter =
       mode === INBOX_MODES.ACTION || mode === INBOX_MODES.FOLLOW_UP;
 
@@ -118,8 +118,7 @@ export class EmailInboxService {
       userId,
       mode,
       threadFilter,
-      additionalFilters,
-      queryParams,
+      ...summaryFilters,
     });
 
     const userEmailLower =
@@ -217,6 +216,7 @@ export class EmailInboxService {
     mode: string;
     threadFilter: string;
     additionalFilters: string;
+    siblingFilters: string;
     queryParams: (string | number)[];
   }): Promise<
     {
@@ -233,7 +233,7 @@ export class EmailInboxService {
       snoozeUntil?: Date | null;
     }[]
   > {
-    const { mode, threadFilter, additionalFilters, queryParams } = opts;
+    const { mode, threadFilter, additionalFilters, siblingFilters } = opts;
     return this.emailThreadRepository.query(
       `SELECT thread."categoryId", uc."contextValue" AS "categoryName",
               latest_email."latestFrom",
@@ -259,9 +259,10 @@ export class EmailInboxService {
        ) thread_labels ON true
        WHERE thread."userId" = $1 ${threadFilter} ${additionalFilters}
          ${INBOX_SCOPE_VISIBILITY_SQL}
+         ${inboxWorkItemNewestThreadSql(siblingFilters)}
        ${INBOX_SCOPE_ORDER_BY_SQL}
        LIMIT ${inboxRowLimit(mode)}`,
-      queryParams,
+      opts.queryParams,
     ) as Promise<
       {
         categoryName: string | null;
@@ -289,7 +290,7 @@ export class EmailInboxService {
     };
     pagination?: { offset?: number; limit?: number };
     fixStuckCalculatingThreads?: (userId: string) => Promise<unknown>;
-  }): Promise<{ emails: Email[]; total: number; hasMore: boolean }> {
+  }): Promise<InboxPage> {
     const {
       userId,
       mode = "triage",
@@ -321,7 +322,7 @@ export class EmailInboxService {
 
     if (rawEmails.length === 0) {
       perf.finish(mode);
-      return { emails: [], total: 0, hasMore: false };
+      return { emails: [], total: 0, hasMore: false, isTruncated: false };
     }
     this.logger.debug(`Found ${rawEmails.length} threads for mode=${mode}`);
 
@@ -367,13 +368,27 @@ export class EmailInboxService {
     const finalEmails = allFiltered.slice(qOffset, qOffset + qLimit);
     const hasMore = qOffset + finalEmails.length < total;
 
-    this.emailInboxDecryptService.assignCategoryIds(finalEmails);
+    await this.decorateInboxPage(userId, finalEmails);
 
     this.logger.log(
       `getInbox(${mode}): Returning ${finalEmails.length}/${total} threads (from ${rawEmails.length} matching, ${blockedCount} blocked)`,
     );
     perf.finish(mode);
-    return { emails: finalEmails, total, hasMore };
+    return {
+      emails: finalEmails,
+      total,
+      hasMore,
+      isTruncated: rawEmails.length >= inboxRowLimit(mode),
+    };
+  }
+
+  /** Per-row extras for the page being returned: category ids, work-item summaries. */
+  private async decorateInboxPage(
+    userId: string,
+    emails: InboxEmail[],
+  ): Promise<void> {
+    this.emailInboxDecryptService.assignCategoryIds(emails);
+    await attachWorkItemSummaries(this.emailRepository, userId, emails);
   }
 
   /**

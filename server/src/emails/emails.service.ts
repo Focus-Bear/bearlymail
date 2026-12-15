@@ -14,6 +14,7 @@ import { DAYS } from "../constants/time-constants";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { decryptEmailEntityForApi } from "../encryption/entity-api-decrypt.util";
+import type { WorkItemSummary } from "../work-items/work-item.types";
 import { EmailServiceDeps } from "./email-service-dependencies.provider";
 
 type EmailAttachmentMeta = NonNullable<Email["attachments"]>[number];
@@ -30,6 +31,7 @@ function normaliseEmailAttachmentsList(raw: unknown): EmailAttachmentMeta[] {
   }
   return [];
 }
+import type { InboxPage } from "./email-inbox.types";
 import { CreateEmailOptions } from "./email-lifecycle.service";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PerformanceTracker } from "./performance-tracker";
@@ -208,7 +210,7 @@ export class EmailsService {
       assigneeId?: string;
     },
     pagination?: { offset?: number; limit?: number },
-  ): Promise<{ emails: Email[]; total: number; hasMore: boolean }> {
+  ): Promise<InboxPage> {
     return this.emailServiceDeps.emailInboxService.getInbox({
       userId,
       includeBatched: _includeBatched,
@@ -371,6 +373,28 @@ export class EmailsService {
       userId,
       threadId,
       options,
+    );
+  }
+
+  async getWorkItemEmails(
+    userId: string,
+    email: { id: string; threadId: string },
+    options?: { order?: "ASC" | "DESC" },
+  ): Promise<Email[]> {
+    return this.emailServiceDeps.emailThreadService.getWorkItemEmails(
+      userId,
+      email,
+      options,
+    );
+  }
+
+  async getWorkItemSummary(
+    userId: string,
+    workItemKey: string | null,
+  ): Promise<WorkItemSummary | null> {
+    return this.emailServiceDeps.emailThreadService.getWorkItemSummary(
+      userId,
+      workItemKey,
     );
   }
 
@@ -631,6 +655,16 @@ export class EmailsService {
 
   async bulkMarkAsRead(userId: string, emailIds: string[]): Promise<void> {
     return this.emailServiceDeps.emailReadService.bulkMarkAsRead(
+      userId,
+      emailIds,
+    );
+  }
+
+  async markWorkItemSiblingsRead(
+    userId: string,
+    emailIds: string[],
+  ): Promise<string[]> {
+    return this.emailServiceDeps.emailReadService.markWorkItemSiblingsRead(
       userId,
       emailIds,
     );

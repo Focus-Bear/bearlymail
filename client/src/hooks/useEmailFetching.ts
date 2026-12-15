@@ -96,6 +96,8 @@ export interface CategoryInboxResponse {
   emails: Email[];
   total?: number;
   hasMore?: boolean;
+  /** True when the server's per-mode row limit cut the list short: `total` is then a minimum. */
+  isTruncated?: boolean;
 }
 
 /** One category's rows as returned by GET /emails/inbox-batch. */

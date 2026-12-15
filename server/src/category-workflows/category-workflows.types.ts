@@ -1,4 +1,10 @@
-import { IsArray, IsIn, IsString } from "class-validator";
+import {
+  IsArray,
+  IsBoolean,
+  IsIn,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 /** Prompt shown to the user when they keep blind-archiving a category. */
 export interface CategoryArchiveSuggestion {
@@ -16,6 +22,14 @@ export class ArchiveAllInCategoryDto {
   @IsArray()
   @IsString({ each: true })
   emailIds: string[];
+
+  /**
+   * Later rounds of one "archive all" on a category too large to list at once.
+   * They must not count as extra blind archive-alls.
+   */
+  @IsOptional()
+  @IsBoolean()
+  isContinuation?: boolean;
 }
 
 export class SuggestionResponseDto {

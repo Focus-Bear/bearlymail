@@ -12,7 +12,14 @@ import type {
 } from "../shared/email-intelligence/category.types";
 import type { LoggerPort } from "../shared/email-intelligence/ports";
 import {
+  OTHER_REVIEW_OUTCOMES,
+  reviewOtherVerdict,
+} from "./jev-category-enrichment";
+import {
+  type CategoriseFromSummaryParams,
+  type CategoriseFromSummaryResult,
   categoriseWithEscalation,
+  CATEGORY_FALLBACK_PROVIDER,
   type CategoryModelClient,
   OTHER_CATEGORY_NAME,
 } from "./llm-categorise-summary";
@@ -139,6 +146,60 @@ function otherWithoutVerdict(
   };
 }
 
+/** Names that are only suggestions: a proto sharing a real category's name counts as real. */
+function protoOnlyNames(
+  userContext: UserContextInput | undefined,
+): Set<string> {
+  const realNames = new Set(
+    (userContext?.emailCategories ?? []).map((category) => category.name),
+  );
+  return new Set(
+    (userContext?.protoCategories ?? [])
+      .map((category) => category.name)
+      .filter((name) => !realNames.has(name)),
+  );
+}
+
+/**
+ * A proto category is a suggestion, not one of the user's categories, so a
+ * thread filed under one still shows in "Other" until the proto is promoted.
+ * When the categoriser picks a proto, take the same second look an "Other"
+ * verdict gets, against the real categories only, and prefer a real category
+ * that covers the email. The proto pick stands when none does.
+ */
+async function preferRealCategoryOverProto(
+  deps: PriorityCategoryStepDeps,
+  params: CategoriseFromSummaryParams,
+  chosen: CategoriseFromSummaryResult,
+  protoNames: Set<string>,
+): Promise<CategoriseFromSummaryResult> {
+  if (!protoNames.has(chosen.categoryName)) return chosen;
+  const realCandidates = params.categories.filter(
+    (category) => !protoNames.has(category.name),
+  );
+  if (realCandidates.length === 0) return chosen;
+  const review = await reviewOtherVerdict(deps.llmCoreService, deps.logger, {
+    ...params,
+    categories: realCandidates,
+  });
+  if (review?.outcome !== OTHER_REVIEW_OUTCOMES.EXISTING_CATEGORY) {
+    return chosen;
+  }
+  deps.logger.log(
+    `[categorise-summary] proto pick "${chosen.categoryName}" replaced by real category "${review.categoryName}"`,
+  );
+  return {
+    categoryNumber:
+      params.categories.findIndex(
+        (category) => category.name === review.categoryName,
+      ) + 1,
+    categoryName: review.categoryName,
+    categoryConfidence: "MEDIUM",
+    reasoning: review.reasoning,
+    decisionProvider: CATEGORY_FALLBACK_PROVIDER,
+  };
+}
+
 /**
  * Chooses the email's category with Jev (Gemini on uncertainty/failure) BEFORE priority scoring runs.
  * Category selection never happens inside the priority prompt: a weak model
@@ -172,20 +233,29 @@ export async function chooseEmailCategory(
     );
   }
 
-  const chosen = await categoriseWithEscalation(
+  const params: CategoriseFromSummaryParams = {
+    subject: email.subject,
+    senderName: email.fromName || email.from,
+    senderEmail: email.from,
+    summary: cleanedBody,
+    categories: candidates,
+    escalationModel: deps.escalationModel,
+    githubFacts,
+    userId,
+  };
+  const verdict = await categoriseWithEscalation(
     deps.llmCoreService,
     deps.logger,
-    {
-      subject: email.subject,
-      senderName: email.fromName || email.from,
-      senderEmail: email.from,
-      summary: cleanedBody,
-      categories: candidates,
-      escalationModel: deps.escalationModel,
-      githubFacts,
-      userId,
-    },
+    params,
   );
+  const chosen =
+    verdict &&
+    (await preferRealCategoryOverProto(
+      deps,
+      params,
+      verdict,
+      protoOnlyNames(userContext),
+    ));
 
   if (!chosen) {
     return {

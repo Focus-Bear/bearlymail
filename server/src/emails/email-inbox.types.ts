@@ -4,6 +4,7 @@
  */
 
 import { INBOX_MODES } from "../constants/query-limits";
+import type { Email } from "../database/entities/email.entity";
 import { EncryptionHelper } from "../encryption/encryption.helper";
 import type { SenderAuthResults } from "../utils/authentication-results.util";
 import {
@@ -221,6 +222,15 @@ export function threadHasBlockedLabel(
   });
 }
 
+/** One page of the inbox list. */
+export interface InboxPage {
+  emails: Email[];
+  total: number;
+  hasMore: boolean;
+  /** The query hit its per-mode row limit, so more threads may exist than `total`. */
+  isTruncated: boolean;
+}
+
 /**
  * Builds the SQL WHERE fragments and query parameters for inbox summary queries.
  * Delegates to the scope shared with runInboxQuery (issue #2062) so the summary
@@ -231,13 +241,17 @@ export function threadHasBlockedLabel(
 export function buildSummaryFiltersAndParams(
   userId: string,
   filters?: InboxScopeFilters,
-): { additionalFilters: string; queryParams: (string | number)[] } {
+): {
+  additionalFilters: string;
+  siblingFilters: string;
+  queryParams: (string | number)[];
+} {
   const queryParams: (string | number)[] = [userId];
-  const { additionalFilters } = appendInboxScopeFilters(
+  const { additionalFilters, siblingFilters } = appendInboxScopeFilters(
     filters,
     2,
     queryParams,
     "latest_email",
   );
-  return { additionalFilters, queryParams };
+  return { additionalFilters, siblingFilters, queryParams };
 }

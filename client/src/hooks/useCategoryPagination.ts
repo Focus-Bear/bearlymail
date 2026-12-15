@@ -8,7 +8,8 @@ import { CATEGORY_PAGE_SIZE, INBOX_FETCH_LIMIT } from 'constants/numbers';
 import { InboxFiltersContext, InboxFiltersValue } from 'contexts/InboxContext';
 import { buildCategoryParamsImpl, CategoryInboxResponse, CategoryPageRequest, toCategoryPage } from 'hooks/useEmailFetching';
 import { InboxFilter } from 'hooks/useInboxFilters';
-import { appendCategoryEmails, CategoryPage, setCategoryPagination } from 'store/slices/inboxDataSlice';
+import { appendCategoryEmails, CategoryPage, removeEmail, setCategoryPagination } from 'store/slices/inboxDataSlice';
+import { addOptimisticArchive } from 'store/slices/inboxUISlice';
 import { AppDispatch, RootState } from 'store/store';
 
 interface UseCategoryPaginationParams {
@@ -27,7 +28,17 @@ export interface CategoryPagination {
   /** Load the next CATEGORY_PAGE_SIZE rows. Concurrent calls collapse into one request. */
   loadMore: () => Promise<void>;
   /** IDs of the rows not loaded yet, for actions that must cover the whole category (Archive All). */
-  fetchUnloadedIds: () => Promise<string[]>;
+  fetchUnloadedIds: () => Promise<CategoryIds>;
+  /** IDs of every row, for Archive All on a category that was never expanded. */
+  fetchAllIds: () => Promise<CategoryIds>;
+  /** Archives the rows the server left out of a truncated list. Resolves to how many it archived. */
+  archiveTruncatedRows: (archivedIds: string[]) => Promise<number>;
+}
+
+export interface CategoryIds {
+  ids: string[];
+  /** True when the server cut its list short, so the category may hold rows that `ids` misses. */
+  isTruncated: boolean;
 }
 
 async function fetchCategoryPage(
@@ -46,12 +57,12 @@ async function fetchCategoryPage(
  * `hasMore` is false. One request is capped at INBOX_FETCH_LIMIT rows, so a large
  * category needs several.
  */
-export async function fetchAllCategoryIds(
+async function fetchAllCategoryIds(
   mode: InboxMode,
   filters: InboxFilter | undefined,
   categoryKey: string,
   offset: number
-): Promise<string[]> {
+): Promise<CategoryIds> {
   const ids: string[] = [];
   for (;;) {
     const response = await fetchCategoryPage(mode, filters, categoryKey, {
@@ -60,7 +71,7 @@ export async function fetchAllCategoryIds(
     });
     ids.push(...response.emails.map(email => email.id));
     if (!response.hasMore || response.emails.length === 0) {
-      return ids;
+      return { ids, isTruncated: response.isTruncated ?? false };
     }
   }
 }
@@ -111,12 +122,48 @@ export function useCategoryPagination({ mode, categoryKey, loadedCount }: UseCat
 
   const hasMore = page?.hasMore ?? false;
 
-  const fetchUnloadedIds = useCallback(async (): Promise<string[]> => {
+  const fetchUnloadedIds = useCallback(async (): Promise<CategoryIds> => {
     if (!hasMore) {
-      return [];
+      // Everything listed is on screen, but a list this long may itself have been cut short.
+      return { ids: [], isTruncated: loadedCount >= INBOX_FETCH_LIMIT };
     }
     return fetchAllCategoryIds(mode, filters, categoryKey, loadedCount);
   }, [hasMore, mode, filters, categoryKey, loadedCount]);
+
+  const fetchAllIds = useCallback(
+    () => fetchAllCategoryIds(mode, filters, categoryKey, 0),
+    [mode, filters, categoryKey]
+  );
+
+  /**
+   * The server lists at most a fixed number of threads per mode (500 in Triage), so rows past
+   * that only appear once the ones before them are archived. Rows already handled are skipped,
+   * which also ends the loop if an archive did not go through.
+   */
+  const archiveTruncatedRows = useCallback(
+    async (archivedIds: string[]): Promise<number> => {
+      const handledIds = new Set(archivedIds);
+      let archivedCount = 0;
+      for (;;) {
+        const { ids, isTruncated } = await fetchAllIds();
+        const newIds = ids.filter(id => !handledIds.has(id));
+        if (newIds.length === 0) {
+          return archivedCount;
+        }
+        await axios.post(`${API_URL}/category-workflows/archive-all`, { emailIds: newIds, isContinuation: true });
+        newIds.forEach(id => {
+          handledIds.add(id);
+          dispatch(removeEmail(id));
+          dispatch(addOptimisticArchive(id));
+        });
+        archivedCount += newIds.length;
+        if (!isTruncated) {
+          return archivedCount;
+        }
+      }
+    },
+    [fetchAllIds, dispatch]
+  );
 
   return {
     hasMore,
@@ -124,5 +171,7 @@ export function useCategoryPagination({ mode, categoryKey, loadedCount }: UseCat
     isLoadingMore,
     loadMore,
     fetchUnloadedIds,
+    fetchAllIds,
+    archiveTruncatedRows,
   };
 }

@@ -100,6 +100,18 @@ describe("CategoryWorkflowsService", () => {
     expect(result.suggestion).toBeNull();
   });
 
+  it("archives a later round of the same archive-all without counting it again", async () => {
+    const result = await service.archiveAllInCategory(
+      "user-1",
+      ["e1", "e2"],
+      true,
+    );
+
+    expect(archiveService.bulkArchiveEmails).toHaveBeenCalledTimes(1);
+    expect(statRepo.save).not.toHaveBeenCalled();
+    expect(result).toEqual({ archived: 2, suggestion: null });
+  });
+
   it("suggests an auto-archive workflow on the threshold-th blind archive-all", async () => {
     statRepo.findOne.mockResolvedValue({
       userId: "user-1",

@@ -4,6 +4,7 @@
  * per request — not once for the SQL scope and again for the post-query filter.
  */
 import { PERFORMANCE_BUDGETS } from "../constants/performance-budgets";
+import { QUERY_LIMITS } from "../constants/query-limits";
 import { EmailInboxService } from "./email-inbox.service";
 
 const USER = "user-1";
@@ -54,7 +55,12 @@ function buildService() {
     emailInboxDecryptService as never,
     cloudWatchService as never,
   );
-  return { service, userContextRepository, cloudWatchService };
+  return {
+    service,
+    emailRepository,
+    userContextRepository,
+    cloudWatchService,
+  };
 }
 
 describe("EmailInboxService.getInbox — category-scoped fetch", () => {
@@ -69,6 +75,26 @@ describe("EmailInboxService.getInbox — category-scoped fetch", () => {
 
     expect(userContextRepository.find).toHaveBeenCalledTimes(1);
     expect(result.emails.map((email) => email.id)).toEqual(["email-1"]);
+  });
+
+  it("says when the row limit cut the list short, even with no further page", async () => {
+    const { service, emailRepository } = buildService();
+    const rowsOf = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({ id: `email-${index}` }));
+    const load = async (rowCount: number) => {
+      emailRepository.query.mockResolvedValueOnce(rowsOf(rowCount));
+      return service.getInbox({
+        userId: USER,
+        mode: "triage",
+        filters: { categoryIds: [CATEGORY_ID] },
+      });
+    };
+
+    const full = await load(QUERY_LIMITS.INBOX_TOTAL);
+    expect(full).toMatchObject({ hasMore: false, isTruncated: true });
+
+    const partial = await load(QUERY_LIMITS.INBOX_TOTAL - 1);
+    expect(partial).toMatchObject({ hasMore: false, isTruncated: false });
   });
 
   it("reports under the category operation with the category budget", async () => {

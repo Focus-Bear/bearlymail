@@ -18,6 +18,8 @@ const pagination: CategoryPagination = {
   isLoadingMore: false,
   loadMore: vi.fn(),
   fetchUnloadedIds: vi.fn(),
+  fetchAllIds: vi.fn(),
+  archiveTruncatedRows: vi.fn(),
 };
 
 vi.mock('hooks/useCategoryPagination', () => ({ useCategoryPagination: () => pagination }));
@@ -65,14 +67,14 @@ vi.mock('contexts/AuthContext', () => ({ useAuth: () => ({ user: { isAdmin: fals
 
 const loadedEmails = [{ id: 'loaded-1' }, { id: 'loaded-2' }] as unknown as Email[];
 
-const renderItem = (onBulkArchive = vi.fn().mockResolvedValue(undefined)) => {
+const renderItem = (onBulkArchive = vi.fn().mockResolvedValue(undefined), emails = loadedEmails) => {
   render(
     <InboxCategoryItem
       categoryItem={{ id: 'cat-1', name: 'Newsletters', count: 72 }}
       categoryKey="cat-1"
       isExpanded
       isLoaded
-      group={{ emails: loadedEmails, category: 'cat-1', maxPriority: 0 } as CategoryGroup}
+      group={{ emails, category: 'cat-1', maxPriority: 0 } as CategoryGroup}
       globalIndex={0}
       otherProtoGroups={[]}
       protoCategories={[]}
@@ -115,7 +117,7 @@ describe('InboxCategoryItem – paged categories', () => {
   });
 
   it('Archive All archives the unloaded rows too', async () => {
-    vi.mocked(pagination.fetchUnloadedIds).mockResolvedValue(['unloaded-1']);
+    vi.mocked(pagination.fetchUnloadedIds).mockResolvedValue({ ids: ['unloaded-1'], isTruncated: false });
     const onBulkArchive = renderItem();
 
     fireEvent.click(screen.getByTestId('archive-all'));
@@ -124,6 +126,33 @@ describe('InboxCategoryItem – paged categories', () => {
     expect(mockDispatch).toHaveBeenCalledWith(
       expect.objectContaining({ payload: { categoryKey: 'cat-1', count: 1 } })
     );
+    expect(pagination.archiveTruncatedRows).not.toHaveBeenCalled();
+  });
+
+  it('Archive All goes on to the rows the server left out of a very large category (#516)', async () => {
+    vi.mocked(pagination.fetchUnloadedIds).mockResolvedValue({ ids: ['unloaded-1'], isTruncated: true });
+    vi.mocked(pagination.archiveTruncatedRows).mockResolvedValue(120);
+    renderItem();
+
+    fireEvent.click(screen.getByTestId('archive-all'));
+
+    await waitFor(() =>
+      expect(mockDispatch).toHaveBeenCalledWith(
+        expect.objectContaining({ payload: { categoryKey: 'cat-1', count: 120 } })
+      )
+    );
+    expect(pagination.archiveTruncatedRows).toHaveBeenCalledWith(['loaded-1', 'loaded-2', 'unloaded-1']);
+  });
+
+  it('Archive All covers a very large category that was never loaded (#516)', async () => {
+    vi.mocked(pagination.fetchAllIds).mockResolvedValue({ ids: ['row-1', 'row-2'], isTruncated: true });
+    vi.mocked(pagination.archiveTruncatedRows).mockResolvedValue(0);
+    const onBulkArchive = renderItem(undefined, []);
+
+    fireEvent.click(screen.getByTestId('archive-all'));
+
+    await waitFor(() => expect(pagination.archiveTruncatedRows).toHaveBeenCalledWith(['row-1', 'row-2']));
+    expect(onBulkArchive).toHaveBeenCalledWith(['row-1', 'row-2']);
   });
 
   it('Archive All still archives the loaded rows if fetching the rest fails', async () => {

@@ -75,4 +75,123 @@ describe("chooseEmailCategory", () => {
     );
     expect(chosen.categoryFields.category).toBe("🔐 Login & Access");
   });
+
+  describe("when the categoriser picks a suggested (proto) category", () => {
+    const realCategories = [
+      { name: "🔐 Login & Access", description: "Can't sign in" },
+      { name: "💳 Billing & Refunds", description: "Charges and refunds" },
+    ];
+    const protoCategories = [
+      { name: "🧑‍💻 Account Help", description: "Account questions" },
+    ];
+    const userContext = { emailCategories: realCategories, protoCategories };
+    const protoPick = {
+      categoryNumber: 3,
+      categoryName: "🧑‍💻 Account Help",
+      categoryConfidence: "HIGH",
+      reasoning: "Jev selected the suggestion.",
+    };
+
+    function buildClient(secondLook: object) {
+      return {
+        generateText: jest
+          .fn()
+          .mockResolvedValue(JSON.stringify({ result: secondLook })),
+        categoriseWithJev: jest.fn().mockResolvedValue(protoPick),
+      };
+    }
+
+    it("files the email under a real category that covers it", async () => {
+      const client = buildClient({
+        existingCategoryNumber: 1,
+        protoCategorySuggestion: null,
+        reasoning: "A sign-in problem fits Login & Access.",
+      });
+
+      const chosen = await chooseEmailCategory(buildDeps(client), {
+        email: EMAIL,
+        userContext,
+        cleanedBody: BODY,
+      });
+
+      expect(chosen.categoryFields.category).toBe("🔐 Login & Access");
+      expect(chosen.categoryFields.categoryNumber).toBe(1);
+      expect(chosen.assignedCategory).toEqual(realCategories[0]);
+    });
+
+    it("shows the second look only the real categories", async () => {
+      const client = buildClient({
+        existingCategoryNumber: 0,
+        protoCategorySuggestion: null,
+      });
+
+      await chooseEmailCategory(buildDeps(client), {
+        email: EMAIL,
+        userContext,
+        cleanedBody: BODY,
+      });
+
+      const { prompt } = client.generateText.mock.calls[0][0];
+      expect(prompt).toContain("🔐 Login & Access");
+      expect(prompt).not.toContain("🧑‍💻 Account Help");
+    });
+
+    it("keeps the suggested category when no real category covers the email", async () => {
+      const client = buildClient({
+        existingCategoryNumber: 0,
+        protoCategorySuggestion: {
+          name: "🧑‍💻 Account Questions",
+          description: "Account questions",
+          reasoning: "Neither Login & Access nor Billing & Refunds fits.",
+        },
+      });
+
+      const chosen = await chooseEmailCategory(buildDeps(client), {
+        email: EMAIL,
+        userContext,
+        cleanedBody: BODY,
+      });
+
+      expect(chosen.categoryFields.category).toBe("🧑‍💻 Account Help");
+      expect(chosen.categoryFields.protoCategorySuggestion).toBeUndefined();
+    });
+
+    it("keeps the suggested category when the second look is unavailable", async () => {
+      const client = {
+        generateText: jest.fn().mockRejectedValue(new Error("provider down")),
+        categoriseWithJev: jest.fn().mockResolvedValue(protoPick),
+      };
+
+      const chosen = await chooseEmailCategory(buildDeps(client), {
+        email: EMAIL,
+        userContext,
+        cleanedBody: BODY,
+      });
+
+      expect(chosen.categoryFields.category).toBe("🧑‍💻 Account Help");
+    });
+  });
+
+  it("takes no second look when the categoriser picks a real category", async () => {
+    const client = {
+      generateText: jest.fn(),
+      categoriseWithJev: jest.fn().mockResolvedValue({
+        categoryNumber: 1,
+        categoryName: "🔐 Login & Access",
+        categoryConfidence: "HIGH",
+        reasoning: "Jev selected Login & Access.",
+      }),
+    };
+
+    await chooseEmailCategory(buildDeps(client), {
+      email: EMAIL,
+      userContext: {
+        emailCategories: [{ name: "🔐 Login & Access" }],
+        protoCategories: [{ name: "🧑‍💻 Account Help" }],
+      },
+      cleanedBody: BODY,
+    });
+
+    expect(client.generateText).not.toHaveBeenCalled();
+  });
 });

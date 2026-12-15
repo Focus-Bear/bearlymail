@@ -2,7 +2,10 @@ import { PRIORITY_BAND_REPRESENTATIVE_SCORE } from "../constants/priority-band";
 import { SENTIMENT_TYPES } from "../constants/priority-constants";
 import type { Email } from "../database/entities/email.entity";
 import type { EmailThread } from "../database/entities/email-thread.entity";
-import { detectGithubUserMention } from "../github/github-user-mention.util";
+import {
+  detectGithubUserMention,
+  mayMentionGithubUser,
+} from "../github/github-user-mention.util";
 import type { PriorityBreakdownItem } from "./priority-explanation.types";
 
 /** A teammate mentioning the user on GitHub is never rated below Urgent. */
@@ -23,18 +26,17 @@ function describeMention(actorLogin: string | null | undefined): string {
 }
 
 /**
- * True when this email or its thread carries a GitHub mention of the user. The
- * cheap no-LLM paths (learned rules, local model, incremental re-check) key on
- * the sender or keep the old score, so such emails go to the full priority
- * path, which applies the urgent floor.
+ * True when this email may mention the user on GitHub (its own comment text
+ * `@`-mentions someone) or its thread is already flagged. The cheap no-LLM
+ * paths (learned rules, local model, incremental re-check) key on the sender
+ * or keep the old score, so such emails go to the full priority path, which
+ * checks the mention against the connected login and applies the urgent floor.
  */
 export function hasGithubMentionSignal(
   email: MentionEmail,
   thread: Pick<EmailThread, "githubMentionedAt"> | null,
 ): boolean {
-  return (
-    !!thread?.githubMentionedAt || detectGithubUserMention(email, null) !== null
-  );
+  return !!thread?.githubMentionedAt || mayMentionGithubUser(email);
 }
 
 /** Who mentioned the user, when the comment opener names them. */
@@ -83,8 +85,9 @@ export function withGithubMentionFloor<
 export function applyGithubMentionWithoutAi(
   thread: EmailThread,
   email: MentionEmail,
+  connectedLogin: string | null,
 ): boolean {
-  const mention = detectGithubUserMention(email, null);
+  const mention = detectGithubUserMention(email, connectedLogin);
   if (!mention) return false;
   thread.githubMentionedAt = email.receivedAt;
   if ((thread.priorityScore ?? 0) >= GITHUB_MENTION_PRIORITY_SCORE) return true;

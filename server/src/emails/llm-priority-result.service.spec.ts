@@ -269,7 +269,7 @@ describe("LLMPriorityResultService - maybeApplyEmergencyDelivery", () => {
     it("overrides a low model score with Urgent and flags the thread", async () => {
       const finalScore = await applyTo(
         githubCommentEmail({
-          comment: "Can you take a look?",
+          comment: `@${USER_LOGIN} can you take a look?`,
           cc: REASON_CC.MENTION,
           footer: FOOTERS.MENTION_HTML,
         }),
@@ -282,6 +282,21 @@ describe("LLMPriorityResultService - maybeApplyEmergencyDelivery", () => {
           githubMentionedAt: GITHUB_MENTION_RECEIVED_AT,
         }),
       );
+    });
+
+    it("keeps the model's score when only GitHub's accumulated mention reason is present", async () => {
+      usersService.findOne.mockResolvedValue({ githubUsername: USER_LOGIN });
+
+      const finalScore = await applyTo(
+        githubCommentEmail({
+          comment: "QA FAILED on Android, see the recording.",
+          cc: REASON_CC.MENTION,
+          footer: FOOTERS.MENTION_HTML,
+        }),
+      );
+
+      expect(finalScore).toBeLessThan(PRIORITY_SCORES.MEDIUM_THRESHOLD);
+      expect(threadUpdate()).not.toHaveProperty("githubMentionedAt");
     });
 
     it("uses the connected GitHub login for an @mention in the comment", async () => {

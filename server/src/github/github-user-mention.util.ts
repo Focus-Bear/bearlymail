@@ -3,11 +3,15 @@
  * (the one connected to BearlyMail) — a teammate asking them something
  * directly, which outranks everything else GitHub sends.
  *
- * A mention is recognised from any of:
- *   - the Cc reason address `mention@noreply.github.com` (GitHub's copy of
- *     the `X-GitHub-Reason: mention` header);
- *   - the "You are receiving this (email) because you were mentioned" footer;
- *   - `@<login>` in the comment text.
+ * A mention is recognised only from `@<login>` in THIS message's own comment
+ * text — not in quoted reply text (`> …` lines, `<blockquote>`).
+ *
+ * GitHub's reason metadata (the `X-GitHub-Reason` header, the
+ * `mention@noreply.github.com` Cc that mirrors it, and the "you were
+ * mentioned" footer) does NOT count: GitHub accumulates reasons per thread, so
+ * once anyone mentions the user on an issue, every later comment on it carries
+ * "mention" — a QA report that names nobody arrived as "Mentioned on GitHub"
+ * and was delivered early as Urgent.
  *
  * It is NOT a mention when the comment is the user's own work coming back:
  * written by the user's account, by a bot or AI agent (claude[bot],
@@ -18,16 +22,11 @@
 import {
   AI_AGENT_AUTHORED_BODY_PATTERNS,
   AI_AGENT_GITHUB_LOGINS,
-  GITHUB_MENTION_REASON_ADDRESS,
-  GITHUB_MENTION_SIGNALS,
   GITHUB_NOREPLY_DOMAIN,
-  GITHUB_NOTIFICATION_REASONS,
-  GithubMentionSignal,
 } from "../constants/github-notification.constants";
 import { isGitHubNotificationEmail } from "./github.service";
 import {
   buildGithubNotificationScanText,
-  detectGithubNotificationReason,
   isGithubBotLogin,
 } from "./github-notification-facts.util";
 
@@ -44,7 +43,6 @@ export interface GithubUserMention {
   mentionedLogin: string | null;
   /** Who wrote the comment, when the opener names them. */
   actorLogin: string | null;
-  signals: GithubMentionSignal[];
 }
 
 /**
@@ -53,10 +51,18 @@ export interface GithubUserMention {
  */
 const MENTION_SCAN_CHARS = 200_000;
 const GITHUB_LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/;
-const MENTION_REASON_CC_PATTERN = new RegExp(
-  `(?:^|[<\\s,"])${escapeRegExp(GITHUB_MENTION_REASON_ADDRESS)}`,
-  "i",
-);
+/** A `> quoted` line of the plain-text part (markdown or email-reply quote). */
+const QUOTED_LINE_PATTERN = /^[ \t]*>.*$/gm;
+/** An innermost `<blockquote>` of the HTML part; removed until none remain. */
+const INNERMOST_BLOCKQUOTE_PATTERN =
+  /<blockquote\b[^>]*>(?:(?!<blockquote\b)[\s\S])*?<\/blockquote>/gi;
+/** `<script>` / `<style>` blocks, whose JSON-LD (`"@context"`) is not comment text. */
+const HTML_NON_TEXT_BLOCK_PATTERN =
+  /<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi;
+const HTML_TAG_PATTERN = /<[^>]+>/g;
+/** Any `@handle` — what a comment must contain before it can mention the user. */
+const ANY_HANDLE_MENTION_PATTERN =
+  /(?:^|[^A-Za-z0-9_.-])@[A-Za-z0-9][A-Za-z0-9-]*(?![A-Za-z0-9-])/;
 const CC_ENTRY_SEPARATOR = /,(?=(?:[^"]*"[^"]*")*[^"]*$)/;
 const CC_ENTRY_PATTERN = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/;
 /**
@@ -96,24 +102,32 @@ function bodyMentionsLogin(text: string, login: string): boolean {
   ).test(text);
 }
 
-function detectMentionSignals(
-  email: GithubMentionEmailInput,
-  text: string,
-  login: string | null,
-): GithubMentionSignal[] {
-  const signals: GithubMentionSignal[] = [];
-  if (MENTION_REASON_CC_PATTERN.test(email.cc ?? "")) {
-    signals.push(GITHUB_MENTION_SIGNALS.REASON_HEADER);
-  }
-  if (
-    detectGithubNotificationReason(text) === GITHUB_NOTIFICATION_REASONS.MENTION
-  ) {
-    signals.push(GITHUB_MENTION_SIGNALS.REASON_FOOTER);
-  }
-  if (login && bodyMentionsLogin(text, login)) {
-    signals.push(GITHUB_MENTION_SIGNALS.BODY_MENTION);
-  }
-  return signals;
+function stripBlockquotes(html: string): string {
+  let previous: string;
+  let current = html;
+  do {
+    previous = current;
+    current = current.replace(INNERMOST_BLOCKQUOTE_PATTERN, " ");
+  } while (current !== previous);
+  return current;
+}
+
+/**
+ * The text this message itself adds: the plain-text and HTML parts with quoted
+ * reply text removed, since quoting an old `@login` does not notify anyone.
+ */
+export function buildOwnCommentText(
+  email: Pick<GithubMentionEmailInput, "body" | "htmlBody">,
+): string {
+  const plain = (email.body ?? "")
+    .slice(0, MENTION_SCAN_CHARS)
+    .replace(QUOTED_LINE_PATTERN, " ");
+  const html = stripBlockquotes(
+    (email.htmlBody ?? "")
+      .slice(0, MENTION_SCAN_CHARS)
+      .replace(HTML_NON_TEXT_BLOCK_PATTERN, " "),
+  ).replace(HTML_TAG_PATTERN, " ");
+  return `${plain} ${html}`;
 }
 
 function isAiAgentLogin(login: string): boolean {
@@ -147,11 +161,12 @@ export function isSelfOrAgentAuthored(
 
 /**
  * The mention of the user's GitHub account this notification carries, or null
- * when it is not a GitHub notification, nothing mentions the user, or the
- * comment is the user's own / an AI agent's.
+ * when it is not a GitHub notification, its own comment text does not
+ * `@`-mention the user, or the comment is the user's own / an AI agent's.
  *
  * `connectedLogin` is the GitHub account connected to BearlyMail; without it
- * the Cc recipient login stands in, so the reason signals still work.
+ * the Cc recipient stands in when GitHub addressed it by login. With neither
+ * there is no login to look for, so nothing counts as a mention.
  */
 export function detectGithubUserMention(
   email: GithubMentionEmailInput,
@@ -160,17 +175,19 @@ export function detectGithubUserMention(
   if (!isGitHubNotificationEmail(email.from)) {
     return null;
   }
+  const recipientLogin = parseGithubRecipientLogin(email.cc);
+  const mentionedLogin = connectedLogin?.trim() || recipientLogin;
+  if (
+    !mentionedLogin ||
+    !bodyMentionsLogin(buildOwnCommentText(email), mentionedLogin)
+  ) {
+    return null;
+  }
   const text = buildGithubNotificationScanText(
     email.body,
     email.htmlBody,
     MENTION_SCAN_CHARS,
   );
-  const recipientLogin = parseGithubRecipientLogin(email.cc);
-  const mentionedLogin = connectedLogin?.trim() || recipientLogin;
-  const signals = detectMentionSignals(email, text, mentionedLogin);
-  if (signals.length === 0) {
-    return null;
-  }
   const actorLogin = text.match(COMMENT_AUTHOR_PATTERN)?.[1] ?? null;
   if (
     isSelfOrAgentAuthored([actorLogin, email.fromName], text, [
@@ -180,5 +197,18 @@ export function detectGithubUserMention(
   ) {
     return null;
   }
-  return { mentionedLogin, actorLogin, signals };
+  return { mentionedLogin, actorLogin };
+}
+
+/**
+ * True when a GitHub notification's own comment text `@`-mentions anyone, so
+ * it might mention the user. For the routing gates that run before the user's
+ * connected login is loaded: a match only sends the email to the full priority
+ * path, where {@link detectGithubUserMention} decides with the login.
+ */
+export function mayMentionGithubUser(email: GithubMentionEmailInput): boolean {
+  return (
+    isGitHubNotificationEmail(email.from) &&
+    ANY_HANDLE_MENTION_PATTERN.test(buildOwnCommentText(email))
+  );
 }

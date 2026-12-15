@@ -1,4 +1,3 @@
-import { GITHUB_MENTION_SIGNALS } from "../constants/github-notification.constants";
 import {
   CLAUDE_CODE_FOOTER,
   FOOTERS,
@@ -9,6 +8,7 @@ import {
 } from "./__fixtures__/github-mention-emails.fixture";
 import {
   detectGithubUserMention,
+  mayMentionGithubUser,
   parseGithubRecipientLogin,
 } from "./github-user-mention.util";
 
@@ -29,31 +29,6 @@ describe("parseGithubRecipientLogin", () => {
 });
 
 describe("detectGithubUserMention — mention variants", () => {
-  it("detects the mention reason Cc (the X-GitHub-Reason: mention header)", () => {
-    const mention = detectGithubUserMention(
-      githubCommentEmail({
-        comment: "Can you look at this?",
-        cc: REASON_CC.MENTION,
-      }),
-      USER_LOGIN,
-    );
-
-    expect(mention?.signals).toContain(GITHUB_MENTION_SIGNALS.REASON_HEADER);
-    expect(mention?.actorLogin).toBe(TEAMMATE_LOGIN);
-  });
-
-  it.each([
-    ["HTML-part wording", FOOTERS.MENTION_HTML],
-    ["plain-text wording", FOOTERS.MENTION_PLAIN],
-  ])("detects the 'you were mentioned' footer (%s)", (_label, footer) => {
-    const mention = detectGithubUserMention(
-      githubCommentEmail({ comment: "Thoughts?", footer }),
-      USER_LOGIN,
-    );
-
-    expect(mention?.signals).toEqual([GITHUB_MENTION_SIGNALS.REASON_FOOTER]);
-  });
-
   it("detects @login in the comment even when GitHub gave another reason", () => {
     const mention = detectGithubUserMention(
       githubCommentEmail({
@@ -64,9 +39,38 @@ describe("detectGithubUserMention — mention variants", () => {
       USER_LOGIN,
     );
 
-    expect(mention?.signals).toEqual([GITHUB_MENTION_SIGNALS.BODY_MENTION]);
-    expect(mention?.mentionedLogin).toBe(USER_LOGIN);
+    expect(mention).toEqual({
+      mentionedLogin: USER_LOGIN,
+      actorLogin: TEAMMATE_LOGIN,
+    });
   });
+
+  it("does not count the mention reason Cc (X-GitHub-Reason: mention) alone", () => {
+    expect(
+      detectGithubUserMention(
+        githubCommentEmail({
+          comment: "Can you look at this?",
+          cc: REASON_CC.MENTION,
+        }),
+        USER_LOGIN,
+      ),
+    ).toBeNull();
+  });
+
+  it.each([
+    ["HTML-part wording", FOOTERS.MENTION_HTML],
+    ["plain-text wording", FOOTERS.MENTION_PLAIN],
+  ])(
+    "does not count the 'you were mentioned' footer alone (%s)",
+    (_l, footer) => {
+      expect(
+        detectGithubUserMention(
+          githubCommentEmail({ comment: "Thoughts?", footer }),
+          USER_LOGIN,
+        ),
+      ).toBeNull();
+    },
+  );
 
   it("matches the login case-insensitively and falls back to the Cc recipient", () => {
     const mention = detectGithubUserMention(
@@ -74,7 +78,53 @@ describe("detectGithubUserMention — mention variants", () => {
       null,
     );
 
-    expect(mention?.signals).toEqual([GITHUB_MENTION_SIGNALS.BODY_MENTION]);
+    expect(mention?.mentionedLogin).toBe(USER_LOGIN);
+  });
+
+  it("finds nothing without a login to look for", () => {
+    expect(
+      detectGithubUserMention(
+        githubCommentEmail({
+          comment: `@${USER_LOGIN} please check`,
+          cc: '"Octo User" <user@example.com>, Mention <mention@noreply.github.com>',
+          footer: FOOTERS.MENTION_HTML,
+        }),
+        null,
+      ),
+    ).toBeNull();
+  });
+
+  it("ignores @login inside quoted reply text in the plain-text part", () => {
+    const comment = [
+      `> @${USER_LOGIN} said this was fixed in 1.27`,
+      "> and asked for a retest.",
+      "",
+      "Retested, still failing on Android.",
+    ].join("\n");
+
+    expect(
+      detectGithubUserMention(githubCommentEmail({ comment }), USER_LOGIN),
+    ).toBeNull();
+  });
+
+  it("ignores @login inside a quoted <blockquote> in the HTML part", () => {
+    const email = {
+      ...githubCommentEmail({ comment: "Retested, still failing." }),
+      body: null,
+      htmlBody: `<p><strong>${TEAMMATE_LOGIN}</strong> left a comment</p><blockquote><p>Thanks <a class="user-mention" href="https://github.com/${USER_LOGIN}">@${USER_LOGIN}</a> <blockquote>nested</blockquote> for the fix</p></blockquote><p>Retested, still failing.</p>`,
+    };
+
+    expect(detectGithubUserMention(email, USER_LOGIN)).toBeNull();
+  });
+
+  it("counts an HTML user-mention link outside any quote", () => {
+    const email = {
+      ...githubCommentEmail({ comment: "" }),
+      body: null,
+      htmlBody: `<p><strong>${TEAMMATE_LOGIN}</strong> left a comment</p><blockquote>old text</blockquote><p><a class="user-mention" href="https://github.com/${USER_LOGIN}">@${USER_LOGIN}</a> can you retest?</p>`,
+    };
+
+    expect(detectGithubUserMention(email, USER_LOGIN)).not.toBeNull();
   });
 
   it("ignores a longer login, an email address and someone else's handle", () => {
@@ -117,6 +167,36 @@ describe("detectGithubUserMention — mention variants", () => {
   });
 });
 
+describe("mayMentionGithubUser (routing gate)", () => {
+  it("is true when the comment @-mentions anyone", () => {
+    expect(
+      mayMentionGithubUser(
+        githubCommentEmail({ comment: "@someone-else please check" }),
+      ),
+    ).toBe(true);
+  });
+
+  it("is false for a comment that @-mentions nobody, whatever the reason Cc says", () => {
+    expect(
+      mayMentionGithubUser(
+        githubCommentEmail({
+          comment: "QA FAILED on Android.",
+          cc: REASON_CC.MENTION,
+          footer: FOOTERS.MENTION_HTML,
+        }),
+      ),
+    ).toBe(false);
+  });
+
+  it("is false for an @handle that only appears in quoted text", () => {
+    expect(
+      mayMentionGithubUser(
+        githubCommentEmail({ comment: `> @${USER_LOGIN} wrote this\nok` }),
+      ),
+    ).toBe(false);
+  });
+});
+
 describe("detectGithubUserMention — the user's own and AI agents' comments", () => {
   const mentioning = { cc: REASON_CC.MENTION, footer: FOOTERS.MENTION_HTML };
 
@@ -139,7 +219,7 @@ describe("detectGithubUserMention — the user's own and AI agents' comments", (
         githubCommentEmail({
           ...mentioning,
           author: USER_LOGIN,
-          comment: "Done.",
+          comment: `Done, reminder for @${USER_LOGIN} to release.`,
         }),
         null,
       ),
@@ -152,7 +232,7 @@ describe("detectGithubUserMention — the user's own and AI agents' comments", (
         githubCommentEmail({
           ...mentioning,
           fromName: USER_LOGIN,
-          comment: "ok",
+          comment: `ok @${USER_LOGIN}`,
         }),
         USER_LOGIN,
       ),

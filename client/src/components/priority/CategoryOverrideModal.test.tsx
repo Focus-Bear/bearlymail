@@ -48,7 +48,7 @@ describe('CategoryOverrideModal – optimistic move on submit', () => {
     fireEvent.focus(screen.getByRole('combobox'));
     fireEvent.mouseDown(screen.getByText('Personal'));
     // Submit.
-    fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+    fireEvent.click(screen.getByRole('button', { name: 'common.submit' }));
   };
 
   it('moves the email into the new category instead of removing it', async () => {

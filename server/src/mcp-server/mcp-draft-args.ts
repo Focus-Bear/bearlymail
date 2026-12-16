@@ -53,6 +53,22 @@ function decodedLength(base64: string): number {
   return Buffer.from(base64, "base64").length;
 }
 
+/** A file uploaded beforehand to a create_attachment_upload slot. */
+export interface UploadedAttachmentRef {
+  uploadId: string;
+}
+
+/** One `attachments` item: the file itself, or a reference to an upload. */
+export type DraftAttachmentArg = QueuedAttachment | UploadedAttachmentRef;
+
+export function isUploadedAttachmentRef(
+  attachment: DraftAttachmentArg,
+): attachment is UploadedAttachmentRef {
+  return "uploadId" in attachment;
+}
+
+const INLINE_ATTACHMENT_KEYS = ["filename", "mimeType", "contentBase64"];
+
 function parseBase64(value: unknown, index: number): string {
   const content = typeof value === "string" ? value.replace(/\s+/g, "") : "";
   if (
@@ -67,7 +83,8 @@ function parseBase64(value: unknown, index: number): string {
   return content;
 }
 
-function parseFilename(value: unknown, index: number): string {
+/** `label` names the argument in the error, e.g. `attachments[0].filename`. */
+export function parseAttachmentFilename(value: unknown, label: string): string {
   const filename = typeof value === "string" ? value.trim() : "";
   if (
     !filename ||
@@ -75,40 +92,68 @@ function parseFilename(value: unknown, index: number): string {
     UNSAFE_FILENAME_PATTERN.test(filename)
   ) {
     throw new McpToolInputError(
-      `\`attachments[${index}].filename\` must be a file name (no folders) of at most ${MCP_DRAFTS.MAX_FILENAME_LENGTH} characters`,
+      `\`${label}\` must be a file name (no folders) of at most ${MCP_DRAFTS.MAX_FILENAME_LENGTH} characters`,
     );
   }
   return filename;
 }
 
-function parseMimeType(value: unknown, index: number): string {
+export function parseAttachmentMimeType(value: unknown, label: string): string {
   const mimeType = typeof value === "string" ? value.trim() : "";
   if (
     mimeType.length > MCP_DRAFTS.MAX_MIME_TYPE_LENGTH ||
     !MIME_TYPE_PATTERN.test(mimeType)
   ) {
     throw new McpToolInputError(
-      `\`attachments[${index}].mimeType\` must be a MIME type such as application/pdf`,
+      `\`${label}\` must be a MIME type such as application/pdf`,
     );
   }
   return mimeType;
 }
 
-function parseAttachment(item: unknown, index: number): QueuedAttachment {
+function parseUploadedAttachmentRef(
+  fields: Record<string, unknown>,
+  index: number,
+): UploadedAttachmentRef {
+  if (INLINE_ATTACHMENT_KEYS.some((key) => fields[key] !== undefined)) {
+    throw new McpToolInputError(
+      `\`attachments[${index}]\` takes either attachmentId or filename, mimeType and contentBase64, not both`,
+    );
+  }
+  if (typeof fields.attachmentId !== "string" || !isUUID(fields.attachmentId)) {
+    throw new McpToolInputError(
+      `\`attachments[${index}].attachmentId\` must be an id returned by create_attachment_upload`,
+    );
+  }
+  return { uploadId: fields.attachmentId };
+}
+
+function parseAttachment(item: unknown, index: number): DraftAttachmentArg {
   if (typeof item !== "object" || item === null || Array.isArray(item)) {
     throw new McpToolInputError(
-      `\`attachments[${index}]\` must be an object with filename, mimeType and contentBase64`,
+      `\`attachments[${index}]\` must be an object with attachmentId, or with filename, mimeType and contentBase64`,
     );
   }
   const fields = item as Record<string, unknown>;
+  if (fields.attachmentId !== undefined) {
+    return parseUploadedAttachmentRef(fields, index);
+  }
   return {
-    filename: parseFilename(fields.filename, index),
-    mimeType: parseMimeType(fields.mimeType, index),
+    filename: parseAttachmentFilename(
+      fields.filename,
+      `attachments[${index}].filename`,
+    ),
+    mimeType: parseAttachmentMimeType(
+      fields.mimeType,
+      `attachments[${index}].mimeType`,
+    ),
     content: parseBase64(fields.contentBase64, index),
   };
 }
 
-function assertWithinSizeLimit(attachments: QueuedAttachment[]): void {
+export function assertAttachmentsWithinSizeLimit(
+  attachments: QueuedAttachment[],
+): void {
   const totalBytes = attachments.reduce(
     (sum, attachment) => sum + decodedLength(attachment.content),
     0,
@@ -121,13 +166,15 @@ function assertWithinSizeLimit(attachments: QueuedAttachment[]): void {
 }
 
 /**
- * Draft attachments as the send queue stores them (base64 content). Returns
- * undefined when absent, and an empty list when the caller passed `[]` (which
- * update_draft treats as "remove all attachments").
+ * The `attachments` argument: files given inline (base64, as the send queue
+ * stores them) and references to uploaded files, in the caller's order.
+ * Returns undefined when absent, and an empty list when the caller passed `[]`
+ * (which update_draft treats as "remove all attachments"). Uploaded files are
+ * not loaded here, so the caller checks the size limit again once they are.
  */
 export function parseDraftAttachments(
   args: ToolArgs,
-): QueuedAttachment[] | undefined {
+): DraftAttachmentArg[] | undefined {
   if (!isPresent(args, "attachments")) return undefined;
   const value = args.attachments;
   if (!Array.isArray(value)) {
@@ -139,6 +186,11 @@ export function parseDraftAttachments(
     );
   }
   const attachments = value.map(parseAttachment);
-  assertWithinSizeLimit(attachments);
+  assertAttachmentsWithinSizeLimit(
+    attachments.filter(
+      (attachment): attachment is QueuedAttachment =>
+        !isUploadedAttachmentRef(attachment),
+    ),
+  );
   return attachments;
 }

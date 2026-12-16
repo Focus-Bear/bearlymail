@@ -4,6 +4,7 @@ import {
   PAT_SCOPES,
   PatScope,
 } from "../constants/personal-access-tokens.constants";
+import { McpAttachmentUploadsService } from "./mcp-attachment-uploads.service";
 import { McpCategoryMergeService } from "./mcp-category-merge.service";
 import { McpCategoryToolsService } from "./mcp-category-tools.service";
 import { McpDraftToolsService } from "./mcp-draft-tools.service";
@@ -31,6 +32,7 @@ describe("McpServerToolsService", () => {
   let ruleTools: jest.Mocked<McpRuleToolsService>;
   let categoryMerge: jest.Mocked<McpCategoryMergeService>;
   let suggestedCategoryTools: jest.Mocked<McpSuggestedCategoryToolsService>;
+  let attachmentUploads: jest.Mocked<McpAttachmentUploadsService>;
   let settingsWriteLimiter: { assertWithinLimit: jest.Mock };
   let service: McpServerToolsService;
 
@@ -68,6 +70,9 @@ describe("McpServerToolsService", () => {
       promoteSuggestedCategory: jest.fn(),
       deleteSuggestedCategory: jest.fn(),
     } as unknown as jest.Mocked<McpSuggestedCategoryToolsService>;
+    attachmentUploads = {
+      createUpload: jest.fn().mockResolvedValue({ attachmentId: "upload-1" }),
+    } as unknown as jest.Mocked<McpAttachmentUploadsService>;
     settingsWriteLimiter = { assertWithinLimit: jest.fn() };
     service = new McpServerToolsService(
       readTools,
@@ -77,6 +82,7 @@ describe("McpServerToolsService", () => {
       draftTools,
       categoryMerge,
       suggestedCategoryTools,
+      attachmentUploads,
       settingsWriteLimiter as never,
     );
   });
@@ -281,10 +287,30 @@ describe("McpServerToolsService", () => {
         MCP_TOOL_NAMES.UPDATE_DRAFT,
         MCP_TOOL_NAMES.LIST_DRAFTS,
         MCP_TOOL_NAMES.DELETE_DRAFT,
+        MCP_TOOL_NAMES.CREATE_ATTACHMENT_UPLOAD,
       ]),
     );
     expect(names).not.toContain(MCP_TOOL_NAMES.SEND_REPLY);
     expect(names).not.toContain(MCP_TOOL_NAMES.SEND_EMAIL);
+  });
+
+  it("reserves an attachment upload for a token that can draft, but not a read-only one", async () => {
+    const args = { filename: "guide.pdf", mimeType: "application/pdf" };
+    const result = await service.callTool(
+      contextWith([PAT_SCOPES.MAIL_READ, PAT_SCOPES.MAIL_DRAFT]),
+      MCP_TOOL_NAMES.CREATE_ATTACHMENT_UPLOAD,
+      args,
+    );
+    expect(result.isError).toBeUndefined();
+    expect(attachmentUploads.createUpload).toHaveBeenCalledWith("user-1", args);
+
+    const refused = await service.callTool(
+      contextWith([PAT_SCOPES.MAIL_READ]),
+      MCP_TOOL_NAMES.CREATE_ATTACHMENT_UPLOAD,
+      args,
+    );
+    expect(refused.isError).toBe(true);
+    expect(attachmentUploads.createUpload).toHaveBeenCalledTimes(1);
   });
 
   it("lets a token that can send also draft, so existing connections keep working", async () => {

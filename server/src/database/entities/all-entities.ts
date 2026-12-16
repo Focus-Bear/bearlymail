@@ -51,6 +51,7 @@ import { GitHubRepoMapping } from "./github-repo-mapping.entity";
 import { GoogleAccount } from "./google-account.entity";
 import { ImapAccount } from "./imap-account.entity";
 import { LocalModelSupervision } from "./local-model-supervision.entity";
+import { McpAttachmentUpload } from "./mcp-attachment-upload.entity";
 import { MCPSenderContextCache } from "./mcp-sender-context-cache.entity";
 import { MCPServerConfig } from "./mcp-server-config.entity";
 import { OAuthAuthorizationCode } from "./oauth-authorization-code.entity";
@@ -125,6 +126,7 @@ export const ALL_ENTITIES = [
   FollowUp,
   GitHubRepoMapping,
   GoogleAccount,
+  McpAttachmentUpload,
   ImapAccount,
   LocalModelSupervision,
   MCPSenderContextCache,

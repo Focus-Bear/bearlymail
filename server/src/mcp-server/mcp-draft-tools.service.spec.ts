@@ -3,6 +3,7 @@ import { MCP_DRAFTS } from "../constants/mcp-server.constants";
 import { ReplyDraft } from "../database/entities/reply-draft.entity";
 import { DraftsService } from "../drafts/drafts.service";
 import { EmailsService } from "../emails/emails.service";
+import { McpAttachmentUploadsService } from "./mcp-attachment-uploads.service";
 import { McpDraftToolsService } from "./mcp-draft-tools.service";
 import { McpToolInputError } from "./mcp-tool-args";
 
@@ -11,6 +12,7 @@ const EMAIL_ID = "22222222-2222-4222-8222-222222222222";
 const DRAFT_ID = "33333333-3333-4333-8333-333333333333";
 const LATEST_EMAIL_ID = "44444444-4444-4444-8444-444444444444";
 const THREAD_ID = "provider-thread-1";
+const UPLOAD_ID = "55555555-5555-4555-8555-555555555555";
 const FRONTEND = "https://app.example.com";
 const PDF_BASE64 = Buffer.from("%PDF-1.4 quote").toString("base64");
 
@@ -18,6 +20,12 @@ const QUOTE_PDF = {
   filename: "quote.pdf",
   mimeType: "application/pdf",
   contentBase64: PDF_BASE64,
+};
+
+const UPLOADED_PDF = {
+  filename: "guide.pdf",
+  mimeType: "application/pdf",
+  content: PDF_BASE64,
 };
 
 function assistantDraft(overrides: Partial<ReplyDraft> = {}): ReplyDraft {
@@ -54,6 +62,9 @@ describe("McpDraftToolsService", () => {
     >
   >;
   let emailsService: { getEmailById: jest.Mock; getThreadEmails: jest.Mock };
+  let attachmentUploads: jest.Mocked<
+    Pick<McpAttachmentUploadsService, "resolveAttachments" | "discardUsed">
+  >;
   let service: McpDraftToolsService;
 
   beforeAll(() => {
@@ -93,10 +104,74 @@ describe("McpDraftToolsService", () => {
       }),
       getThreadEmails: jest.fn().mockResolvedValue([{ id: LATEST_EMAIL_ID }]),
     };
+    attachmentUploads = {
+      // Inline files pass through; a reference becomes the uploaded file.
+      resolveAttachments: jest.fn(async (_userId, attachments) =>
+        attachments.map((attachment) =>
+          "uploadId" in attachment ? UPLOADED_PDF : attachment,
+        ),
+      ),
+      discardUsed: jest.fn().mockResolvedValue(undefined),
+    };
     service = new McpDraftToolsService(
       draftsService as unknown as DraftsService,
       emailsService as unknown as EmailsService,
+      attachmentUploads as unknown as McpAttachmentUploadsService,
     );
+  });
+
+  describe("uploaded attachments", () => {
+    const uploadRef = [{ uploadId: UPLOAD_ID }];
+
+    it("attaches an uploaded file to a new draft, then discards the upload", async () => {
+      const result = await service.createDraft(USER_ID, {
+        to: ["supplier@example.com"],
+        subject: "Guide",
+        body: "Attached.",
+        attachments: [{ attachmentId: UPLOAD_ID }],
+      });
+
+      expect(attachmentUploads.resolveAttachments).toHaveBeenCalledWith(
+        USER_ID,
+        uploadRef,
+      );
+      expect(draftsService.createAssistantDraft).toHaveBeenCalledWith(
+        USER_ID,
+        null,
+        expect.objectContaining({ attachments: [UPLOADED_PDF] }),
+      );
+      expect(result.attachments).toEqual(["guide.pdf"]);
+      expect(attachmentUploads.discardUsed).toHaveBeenCalledWith(
+        USER_ID,
+        uploadRef,
+      );
+    });
+
+    it("keeps the upload for a retry when the draft can't be saved", async () => {
+      await expect(
+        service.createDraft(USER_ID, {
+          body: "Attached.",
+          attachments: [{ attachmentId: UPLOAD_ID }],
+        }),
+      ).rejects.toThrow(McpToolInputError);
+      expect(attachmentUploads.discardUsed).not.toHaveBeenCalled();
+    });
+
+    it("attaches an uploaded file to an existing draft", async () => {
+      await service.updateDraft(USER_ID, {
+        draftId: DRAFT_ID,
+        attachments: [{ attachmentId: UPLOAD_ID }],
+      });
+
+      expect(draftsService.updateAssistantDraft).toHaveBeenCalledWith(
+        expect.objectContaining({ id: DRAFT_ID }),
+        { attachments: [UPLOADED_PDF] },
+      );
+      expect(attachmentUploads.discardUsed).toHaveBeenCalledWith(
+        USER_ID,
+        uploadRef,
+      );
+    });
   });
 
   describe("createDraft — new message", () => {

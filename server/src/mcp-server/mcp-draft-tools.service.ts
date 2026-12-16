@@ -3,13 +3,16 @@ import { Injectable } from "@nestjs/common";
 import { REPLY_DRAFT_SOURCES } from "../constants/domain-types";
 import { MCP_DRAFTS, MCP_SERVER } from "../constants/mcp-server.constants";
 import { Email } from "../database/entities/email.entity";
+import { QueuedAttachment } from "../database/entities/email-send-attempt.entity";
 import { ReplyDraft } from "../database/entities/reply-draft.entity";
 import { AssistantDraftFields, DraftsService } from "../drafts/drafts.service";
 import { EmailsService } from "../emails/emails.service";
 import { cleanEmailContent } from "../llm/email-content-cleaner";
 import { resolveFrontendBaseUrl } from "../utils/frontend-base-url.util";
+import { McpAttachmentUploadsService } from "./mcp-attachment-uploads.service";
 import {
   addressListChange,
+  DraftAttachmentArg,
   joinAddresses,
   optionalUuid,
   parseDraftAttachments,
@@ -92,6 +95,7 @@ export class McpDraftToolsService {
   constructor(
     private readonly draftsService: DraftsService,
     private readonly emailsService: EmailsService,
+    private readonly attachmentUploads: McpAttachmentUploadsService,
   ) {}
 
   async createDraft(userId: string, args: ToolArgs) {
@@ -99,27 +103,36 @@ export class McpDraftToolsService {
     const body = toSendableHtmlBody(
       requiredString(args, "body", MCP_SERVER.MAX_SEND_BODY_LENGTH),
     );
+    const attachmentArgs = parseDraftAttachments(args);
     const fields = {
       content: body,
       subject: optionalSubject(args) ?? null,
       cc: joinAddresses(optionalEmailList(args, "cc")),
       bcc: joinAddresses(optionalEmailList(args, "bcc")),
-      attachments: parseDraftAttachments(args) ?? null,
+      attachments:
+        (await this.resolveAttachments(userId, attachmentArgs)) ?? null,
     };
     const to = optionalEmailList(args, "to");
 
-    return replyToEmailId
-      ? this.createReplyDraft(userId, replyToEmailId, to, fields)
-      : this.createNewMessageDraft(userId, to, fields);
+    const view = replyToEmailId
+      ? await this.createReplyDraft(userId, replyToEmailId, to, fields)
+      : await this.createNewMessageDraft(userId, to, fields);
+    await this.attachmentUploads.discardUsed(userId, attachmentArgs ?? []);
+    return view;
   }
 
   async updateDraft(userId: string, args: ToolArgs) {
     const draft = await this.findAssistantDraft(userId, args);
-    const changes = this.parseDraftChanges(args);
+    const attachmentArgs = parseDraftAttachments(args);
+    const changes = this.parseDraftChanges(
+      args,
+      await this.resolveAttachments(userId, attachmentArgs),
+    );
     const updated = await this.draftsService.updateAssistantDraft(
       draft,
       changes,
     );
+    await this.attachmentUploads.discardUsed(userId, attachmentArgs ?? []);
     return draftView(updated, await this.draftUrl(userId, updated));
   }
 
@@ -240,7 +253,20 @@ export class McpDraftToolsService {
     return draft;
   }
 
-  private parseDraftChanges(args: ToolArgs): Partial<AssistantDraftFields> {
+  /** Undefined when the caller passed no `attachments` at all. */
+  private async resolveAttachments(
+    userId: string,
+    attachmentArgs: DraftAttachmentArg[] | undefined,
+  ): Promise<QueuedAttachment[] | undefined> {
+    return attachmentArgs
+      ? this.attachmentUploads.resolveAttachments(userId, attachmentArgs)
+      : undefined;
+  }
+
+  private parseDraftChanges(
+    args: ToolArgs,
+    attachments: QueuedAttachment[] | undefined,
+  ): Partial<AssistantDraftFields> {
     if (!DRAFT_FIELD_KEYS.some((key) => args[key] !== undefined)) {
       throw new McpToolInputError(
         `Pass at least one of ${DRAFT_FIELD_KEYS.join(", ")} to change`,
@@ -252,7 +278,7 @@ export class McpDraftToolsService {
       recipients: addressListChange(args, "to"),
       cc: addressListChange(args, "cc"),
       bcc: addressListChange(args, "bcc"),
-      attachments: parseDraftAttachments(args),
+      attachments,
     };
     if (changes.attachments?.length === 0) {
       changes.attachments = null;

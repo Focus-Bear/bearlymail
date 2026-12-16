@@ -34,7 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "axios": "^1.21.1",
     "chrono-node": "^2.10.3",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "email-addresses": "^5.0.0",
     "emoji-mart": "^5.6.0",
     "i18next": "^26.5.7",

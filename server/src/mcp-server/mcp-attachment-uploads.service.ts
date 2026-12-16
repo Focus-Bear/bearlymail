@@ -116,12 +116,12 @@ export class McpAttachmentUploadsService {
   async storeContent(uploadId: string, bytes: Buffer): Promise<number> {
     const result = await this.uploads.update(
       { id: uploadId, sizeBytes: IsNull() },
-      { content: bytes.toString("base64"), sizeBytes: bytes.length },
+      { content: bytes.toString("base64"), sizeBytes: bytes.byteLength },
     );
     if (!result.affected) {
       throw new ConflictException("This upload already has its file");
     }
-    return bytes.length;
+    return bytes.byteLength;
   }
 
   /**

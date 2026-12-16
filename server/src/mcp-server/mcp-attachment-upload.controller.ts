@@ -29,7 +29,7 @@ export class McpAttachmentUploadController {
     @Request() req: AttachmentUploadRequest,
   ) {
     const { body } = req;
-    if (!Buffer.isBuffer(body) || body.length === 0) {
+    if (!Buffer.isBuffer(body) || body.byteLength === 0) {
       throw new BadRequestException(
         "Send the file's bytes as the request body",
       );

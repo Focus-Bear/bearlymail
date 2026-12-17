@@ -8,6 +8,7 @@ import { startGoogleReconnect } from 'components/gmail-access/GmailAccessAlert';
 import { WaitlistForm } from 'components/landing/WaitlistForm';
 import {
   ERROR_TYPE_AUTH_ERROR,
+  ERROR_TYPE_MICROSOFT_CONSENT_NEEDED,
   ERROR_TYPE_MISSING_GMAIL_PERMISSION,
   ERROR_TYPE_NOT_ON_WAITLIST,
   ERROR_TYPE_PENDING_APPROVAL,
@@ -23,6 +24,7 @@ type ErrorType =
   | typeof ERROR_TYPE_PENDING_APPROVAL
   | typeof ERROR_TYPE_NOT_ON_WAITLIST
   | typeof ERROR_TYPE_MISSING_GMAIL_PERMISSION
+  | typeof ERROR_TYPE_MICROSOFT_CONSENT_NEEDED
   | typeof ERROR_TYPE_AUTH_ERROR;
 
 interface ErrorContent {
@@ -83,6 +85,13 @@ function getErrorContent(
         showWaitlistButton: false,
         showLoginButton: true,
         showGrantGmailButton: true,
+      };
+    case ERROR_TYPE_MICROSOFT_CONSENT_NEEDED:
+      return {
+        title: tFunc('auth.errors.microsoftConsentNeeded.title'),
+        description: tFunc('auth.errors.microsoftConsentNeeded.description'),
+        showWaitlistButton: false,
+        showLoginButton: true,
       };
     default:
       if (errorMessage.includes(STRING_WAITLIST)) {

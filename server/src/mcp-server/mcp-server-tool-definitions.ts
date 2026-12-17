@@ -1,4 +1,5 @@
 import {
+  MCP_ATTACHMENT_UPLOADS,
   MCP_DRAFTS,
   MCP_INBOX_MODES,
   MCP_SERVER,
@@ -78,10 +79,18 @@ const DRAFT_ID_PROPERTY = {
 const DRAFT_ATTACHMENTS_PROPERTY = {
   type: "array",
   maxItems: MCP_DRAFTS.MAX_ATTACHMENTS,
-  description: `Files to attach: at most ${MCP_DRAFTS.MAX_ATTACHMENTS}, and ${MCP_DRAFTS.MAX_ATTACHMENT_TOTAL_MB} MB in total.`,
+  description:
+    `Files to attach: at most ${MCP_DRAFTS.MAX_ATTACHMENTS}, and ${MCP_DRAFTS.MAX_ATTACHMENT_TOTAL_MB} MB in total. ` +
+    "Each item is either { attachmentId } for a file uploaded with create_attachment_upload (use this for any file on disk), " +
+    "or { filename, mimeType, contentBase64 } for content short enough to write out in the call.",
   items: {
     type: "object",
     properties: {
+      attachmentId: {
+        type: "string",
+        description:
+          "The `attachmentId` returned by create_attachment_upload, once the file has been uploaded to it.",
+      },
       filename: {
         type: "string",
         minLength: 1,
@@ -96,7 +105,6 @@ const DRAFT_ATTACHMENTS_PROPERTY = {
         description: "The file's bytes, standard base64-encoded.",
       },
     },
-    required: ["filename", "mimeType", "contentBase64"],
     additionalProperties: false,
   },
 } as const;
@@ -353,6 +361,38 @@ export const MCP_TOOL_SPECS: readonly McpToolSpec[] = [
       additionalProperties: false,
     },
     annotations: { title: "Delete draft", ...DRAFT_DELETE_ANNOTATIONS },
+    allowedScopes: DRAFT_SCOPES,
+  },
+  {
+    name: MCP_TOOL_NAMES.CREATE_ATTACHMENT_UPLOAD,
+    title: "Create attachment upload",
+    description:
+      "Reserve a place to upload one file so it can be attached to a draft without writing its base64 into a tool call. " +
+      "Returns an `attachmentId`, an `uploadUrl` and a one-time `uploadSecret`: send the file's raw bytes to the url with an HTTP PUT and the secret as a bearer token (the result includes a ready curl command), " +
+      "then pass { attachmentId } in the `attachments` of create_draft or update_draft. " +
+      `The upload expires after ${MCP_ATTACHMENT_UPLOADS.TTL_MINUTES} minutes and can be attached once. Nothing is sent or shown to anyone.`,
+    inputSchema: {
+      type: "object",
+      properties: {
+        filename: {
+          type: "string",
+          minLength: 1,
+          maxLength: MCP_DRAFTS.MAX_FILENAME_LENGTH,
+          description:
+            "The name the recipient will see, without folders: for example quote.pdf.",
+        },
+        mimeType: {
+          type: "string",
+          description: "For example application/pdf or image/png.",
+        },
+      },
+      required: ["filename", "mimeType"],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Create attachment upload",
+      ...DRAFT_WRITE_ANNOTATIONS,
+    },
     allowedScopes: DRAFT_SCOPES,
   },
   ...MCP_SETTINGS_TOOL_SPECS,

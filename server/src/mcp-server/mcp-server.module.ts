@@ -5,6 +5,7 @@ import { AskAiModule } from "../ask-ai/ask-ai.module";
 import { CategoryRulesModule } from "../category-rules/category-rules.module";
 import { ContextModule } from "../context/context.module";
 import { AuditLog } from "../database/entities/audit-log.entity";
+import { McpAttachmentUpload } from "../database/entities/mcp-attachment-upload.entity";
 import { DraftsModule } from "../drafts/drafts.module";
 import { EmailSendQueueModule } from "../email-send-queue/email-send-queue.module";
 import { EmailTrackingModule } from "../email-tracking/email-tracking.module";
@@ -13,6 +14,9 @@ import { FollowUpsModule } from "../follow-ups/follow-ups.module";
 import { PersonalAccessTokensModule } from "../personal-access-tokens/personal-access-tokens.module";
 import { ProtoCategoriesModule } from "../proto-categories/proto-categories.module";
 import { UsersModule } from "../users/users.module";
+import { McpAttachmentUploadController } from "./mcp-attachment-upload.controller";
+import { McpAttachmentUploadGuard } from "./mcp-attachment-upload.guard";
+import { McpAttachmentUploadsService } from "./mcp-attachment-uploads.service";
 import { McpAuthFailureGuard } from "./mcp-auth-failure.guard";
 import { McpCategoryMergeService } from "./mcp-category-merge.service";
 import { McpCategoryToolsService } from "./mcp-category-tools.service";
@@ -34,7 +38,7 @@ import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools
  */
 @Module({
   imports: [
-    TypeOrmModule.forFeature([AuditLog]),
+    TypeOrmModule.forFeature([AuditLog, McpAttachmentUpload]),
     PersonalAccessTokensModule,
     EmailsModule,
     DraftsModule,
@@ -47,7 +51,7 @@ import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools
     ProtoCategoriesModule,
     UsersModule,
   ],
-  controllers: [McpServerController],
+  controllers: [McpServerController, McpAttachmentUploadController],
   providers: [
     McpRateLimitGuard,
     McpAuthFailureGuard,
@@ -57,6 +61,8 @@ import { McpSuggestedCategoryToolsService } from "./mcp-suggested-category-tools
     McpReadToolsService,
     McpSendToolsService,
     McpDraftToolsService,
+    McpAttachmentUploadsService,
+    McpAttachmentUploadGuard,
     McpCategoryToolsService,
     McpCategoryMergeService,
     McpSuggestedCategoryToolsService,

@@ -9,7 +9,10 @@ import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 import { BOOLEAN_STRING_VALUES } from "./constants/domain-types";
 import { HTTP_HEADERS } from "./constants/http-headers";
-import { MCP_SERVER } from "./constants/mcp-server.constants";
+import {
+  MCP_ATTACHMENT_UPLOADS,
+  MCP_SERVER,
+} from "./constants/mcp-server.constants";
 import bootstrapDataSource from "./data-source";
 import {
   verifyEncryptionRoundTrip,
@@ -20,7 +23,10 @@ import { ErrorTrackingService } from "./error-tracking/error-tracking.service";
 import { initializeGlobalErrorTracking } from "./error-tracking/error-tracking-setup";
 import { AllExceptionsFilter } from "./filters/http-exception.filter";
 import { setPromptsLogger } from "./llm/prompts";
-import { mcpJsonBodyParser } from "./mcp-server/mcp-body-parser.middleware";
+import {
+  mcpAttachmentUploadBodyParser,
+  mcpJsonBodyParser,
+} from "./mcp-server/mcp-body-parser.middleware";
 import { logErrorToFile, setupGlobalErrorHandlers } from "./utils/error-logger";
 import { applyLoadBalancerKeepAlive } from "./utils/http-server-timeouts";
 import { logError, logLog, logWarn } from "./utils/logger";
@@ -44,11 +50,13 @@ setupGlobalErrorHandlers("Server");
 
 /**
  * Middleware that must run before Nest registers its own body parser at
- * init: security headers (CASA Tier 2/3 compliance) and the larger JSON limit
- * `/mcp` needs for base64 draft attachments.
+ * init: security headers (CASA Tier 2/3 compliance), the raw-bytes parser for
+ * attachment uploads, and the larger JSON limit `/mcp` needs for base64 draft
+ * attachments.
  */
 function applyEarlyMiddleware(app: INestApplication): void {
   app.use(securityHeadersMiddleware);
+  app.use(`/${MCP_ATTACHMENT_UPLOADS.ROUTE}`, mcpAttachmentUploadBodyParser);
   app.use(`/${MCP_SERVER.ROUTE}`, mcpJsonBodyParser);
 }
 

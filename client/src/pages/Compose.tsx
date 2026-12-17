@@ -13,6 +13,7 @@ import { markScheduledEmailSent } from 'utils/scheduledTour';
 import { buildToneCheckContext } from 'utils/toneCheckContext';
 
 import { BackToInboxLink } from 'components/common/BackToInboxLink';
+import { FileDropOverlay } from 'components/common/FileDropOverlay';
 import { ComposeActions } from 'components/compose/ComposeActions';
 import { ComposeBody } from 'components/compose/ComposeBody';
 import { ComposeFollowUpSection } from 'components/compose/ComposeFollowUpSection';
@@ -40,6 +41,7 @@ import { useComposeDraft } from 'hooks/useComposeDraft';
 import { useComposeForm } from 'hooks/useComposeForm';
 import { useContactSearch } from 'hooks/useContactSearch';
 import { useEmailDetailToneCheck } from 'hooks/useEmailDetailToneCheck';
+import { useFileDrop } from 'hooks/useFileDrop';
 import { useFollowUpDuration } from 'hooks/useFollowUpDuration';
 import { useScheduledEmails } from 'hooks/useScheduledEmails';
 import { useUnsavedChangesGuard } from 'hooks/useUnsavedChangesGuard';
@@ -49,6 +51,10 @@ const Compose: React.FC = () => {
   const { t, i18n } = useTranslation();
 
   const form = useComposeForm();
+  const { setAttachments } = form;
+  const { isDragging, dropZoneProps } = useFileDrop({
+    onFilesDropped: droppedFiles => setAttachments(previous => [...previous, ...droppedFiles]),
+  });
   const search = useContactSearch();
   const { showError, showLoading } = useNotifications();
   const { checkingTone, toneCheckResult, setToneCheckResult, checkTone, disputing, disputeResult, disputeToneCheck } =
@@ -338,7 +344,9 @@ const Compose: React.FC = () => {
       </div>
 
       <div
+        {...dropZoneProps}
         style={{
+          position: 'relative',
           maxWidth: '900px',
           margin: '0 auto',
           backgroundColor: theme.colors.background.paper,
@@ -349,6 +357,7 @@ const Compose: React.FC = () => {
           overflow: 'clip',
         }}
       >
+        {isDragging && <FileDropOverlay dropText={t('compose.dropFilesToAttach')} />}
         <div
           style={{
             padding: `${theme.spacing.md} ${theme.spacing.lg}`,

@@ -563,6 +563,10 @@
         "description": "La pantalla de permisos de Google te dejó iniciar sesión sin permitir el acceso a Gmail, así que BearlyMail no puede ver tu bandeja. Vuelve a iniciar sesión y, en la pantalla de Google, marca la casilla para leer tu correo.",
         "grantButton": "Permitir acceso a Gmail"
       },
+      "microsoftConsentNeeded": {
+        "title": "BearlyMail aún no tiene acceso a tu cuenta de Microsoft",
+        "description": "Si pediste al administrador de tu trabajo o centro educativo que apruebe BearlyMail, vuelve a iniciar sesión cuando lo haya aprobado. Si pulsaste Cancelar en la pantalla de Microsoft, vuelve a iniciar sesión y elige Aceptar."
+      },
       "generic": {
         "title": "Error de autenticación"
       }

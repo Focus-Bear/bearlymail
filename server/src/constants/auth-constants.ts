@@ -41,8 +41,21 @@ export const OAUTH_ERROR_TYPES = {
   PENDING_APPROVAL: "pending_approval",
   NOT_ON_WAITLIST: "not_on_waitlist",
   MISSING_GMAIL_PERMISSION: "missing_gmail_permission",
+  MICROSOFT_CONSENT_NEEDED: "microsoft_consent_needed",
   AUTH_ERROR: "auth_error",
 } as const;
+
+/**
+ * Microsoft sign-in codes meaning nobody has granted BearlyMail access yet.
+ * Microsoft sends 65004 both when the user presses Cancel and when they request
+ * admin approval and then press "Back to app", so the two can't be told apart.
+ * 90094 means an admin must consent; 90095 is the request-approval screen.
+ */
+export const MICROSOFT_CONSENT_ERROR_CODES = [
+  "AADSTS65004",
+  "AADSTS90094",
+  "AADSTS90095",
+] as const;
 
 // Number of random bytes for password reset token generation
 export const TOKEN_BYTES = 32;

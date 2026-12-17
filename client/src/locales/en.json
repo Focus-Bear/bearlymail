@@ -179,6 +179,10 @@
         "description": "Google's permission screen let you sign in without allowing Gmail access, so BearlyMail can't see your inbox. Sign in again and, on the Google screen, tick the box to read your email.",
         "grantButton": "Allow Gmail access"
       },
+      "microsoftConsentNeeded": {
+        "title": "BearlyMail doesn't have access to your Microsoft account yet",
+        "description": "If you asked your work or school admin to approve BearlyMail, sign in again once they've approved it. If you pressed Cancel on Microsoft's screen, sign in again and choose Accept."
+      },
       "generic": {
         "title": "Authentication Error"
       }

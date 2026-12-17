@@ -391,12 +391,18 @@ export class UsersService {
   }
 
   /**
-   * Selects id + focusBearApiToken only, for the Focus Bear task suggestions.
+   * Selects id + the Focus Bear credentials only, for the Focus Bear task suggestions.
    */
-  async findOneWithFocusBearToken(id: string): Promise<User | null> {
+  async findOneWithFocusBearCredentials(id: string): Promise<User | null> {
     return this.userRepository
       .createQueryBuilder("user")
-      .select(["user.id", "user.focusBearApiToken"])
+      .select([
+        "user.id",
+        "user.focusBearApiToken",
+        "user.focusBearRefreshToken",
+        "user.focusBearAccessToken",
+        "user.focusBearAccessTokenRenewAt",
+      ])
       .where("user.id = :id", { id })
       .getOne();
   }
@@ -477,8 +483,11 @@ export class UsersService {
     // Save will trigger @UpdateDateColumn() to update updatedAt automatically
     const savedUser = await this.userRepository.save(user);
     const afterUpdatedAt = savedUser.updatedAt?.toISOString() || "null";
-    const logMsg = `[UsersService.update] User ${id} updated. updatedAt: ${beforeUpdatedAt} -> ${afterUpdatedAt}`;
-    writeDebugLog(logMsg);
+    // Console, not the debug.log file: `id` can come from a request (e.g. a
+    // verified OAuth state), and request data has no business in local files.
+    this.logger.debug(
+      `User ${id} updated. updatedAt: ${beforeUpdatedAt} -> ${afterUpdatedAt}`,
+    );
     return savedUser;
   }
 

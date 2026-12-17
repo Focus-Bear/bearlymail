@@ -12,6 +12,31 @@ ensureLogsDirSync();
 const AUTH_LOG_FILE = path.join(LOGS_DIR, "auth-failures.log");
 const DEBUG_LOG_FILE = path.join(LOGS_DIR, "debug.log");
 
+/** Longest message a file entry keeps, so request data can't grow the log without bound. */
+export const MAX_LOG_FILE_MESSAGE_CHARS = 16_384;
+/** Control characters other than tab and newline, which could rewrite what a terminal shows. */
+const UNSAFE_CONTROL_CHARACTERS = /[\u0000-\u0008\u000b-\u001f\u007f]/g;
+const LINE_BREAKS = /\n/g;
+const CONTINUATION_LINE_PREFIX = "\n    ";
+
+/**
+ * One timestamped file-log entry. Messages can quote request data (error
+ * bodies, ids from a callback), so control characters are dropped, the message
+ * is capped, and every continuation line is indented: no message can forge a
+ * line that reads as a fresh `[timestamp]` entry.
+ */
+export function formatLogFileEntry(message: string, timestamp: string): string {
+  const overflow = message.length - MAX_LOG_FILE_MESSAGE_CHARS;
+  const bounded =
+    overflow > 0
+      ? `${message.slice(0, MAX_LOG_FILE_MESSAGE_CHARS)}… [truncated ${overflow} chars]`
+      : message;
+  const safe = bounded
+    .replace(UNSAFE_CONTROL_CHARACTERS, "")
+    .replace(LINE_BREAKS, CONTINUATION_LINE_PREFIX);
+  return `[${timestamp}] ${safe}\n`;
+}
+
 // Helper to write to log file
 function writeToAuthLog(message: string) {
   // Development only. In production the container filesystem is read-only, so
@@ -23,8 +48,7 @@ function writeToAuthLog(message: string) {
     // Ensure logs directory exists (in case it was deleted between boot and now).
     // No-op in production — ensureLogsDirSync() returns early when !isDevelopment.
     ensureLogsDirSync();
-    const timestamp = new Date().toISOString();
-    const logLine = `[${timestamp}] ${message}\n`;
+    const logLine = formatLogFileEntry(message, new Date().toISOString());
     fs.appendFileSync(AUTH_LOG_FILE, logLine, "utf8");
   } catch (error) {
     logError(
@@ -40,8 +64,7 @@ export function writeDebugLog(message: string) {
   if (!isDevelopment) return;
   try {
     ensureLogsDirSync();
-    const timestamp = new Date().toISOString();
-    const logLine = `[${timestamp}] ${message}\n`;
+    const logLine = formatLogFileEntry(message, new Date().toISOString());
     fs.appendFileSync(DEBUG_LOG_FILE, logLine, "utf8");
   } catch (error) {
     logError(

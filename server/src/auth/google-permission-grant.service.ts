@@ -60,7 +60,7 @@ export class GooglePermissionGrantService {
     callback: GoogleGrantCallback,
     frontendUrl: string,
   ): Promise<string | null> {
-    const state = rawState ? parseSignedOAuthState(rawState) : null;
+    const state = parseSignedOAuthState(rawState);
     if (state?.action !== AUTH_ACTION_TYPES.GRANT_GOOGLE_PERMISSION) {
       return null;
     }

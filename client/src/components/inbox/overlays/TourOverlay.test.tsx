@@ -4,7 +4,7 @@
  * the element isn't on screen, and be keyboard operable.
  */
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { TOUR_SPOTLIGHT_PADDING_PX, TOUR_SPOTLIGHT_RADIUS_PX, TourOverlay } from 'components/inbox/overlays/TourOverlay';
 import { toJoyrideStep, TOUR_PLACEMENT_CENTER, TourStep } from 'components/inbox/overlays/tourSteps';
@@ -44,6 +44,9 @@ function mountTarget(target: string, rect: Partial<DOMRect> = TAB_RECT): HTMLEle
 }
 
 afterEach(() => {
+  // Close the tour before removing its targets: a pending effect that finds its
+  // target already detached makes react-joyride throw.
+  cleanup();
   document.body.innerHTML = '';
 });
 

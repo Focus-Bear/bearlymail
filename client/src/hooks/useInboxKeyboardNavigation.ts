@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Email } from 'types/email';
 
+import { SPLIT_DIVIDER_ID } from 'constants/splitView';
 import { KEY_ARROW_DOWN, KEY_ARROW_UP, KEY_ENTER, KEY_ESCAPE, KEY_TAB } from 'constants/strings';
 import { useSplitView } from 'hooks/useSplitView';
 
@@ -54,7 +55,7 @@ export function useInboxKeyboardNavigation({
               const firstFocusableInDetail = emailDetailRef.current?.querySelector(
                 'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
               ) as HTMLElement;
-              firstFocusableInDetail?.focus();
+              (document.getElementById(SPLIT_DIVIDER_ID) ?? firstFocusableInDetail)?.focus();
             }
           }
         }
@@ -76,7 +77,7 @@ export function useInboxKeyboardNavigation({
               const lastFocusableInList = emailListRef.current?.querySelector(
                 'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
               ) as HTMLElement;
-              lastFocusableInList?.focus();
+              (document.getElementById(SPLIT_DIVIDER_ID) ?? lastFocusableInList)?.focus();
             }
           }
         }

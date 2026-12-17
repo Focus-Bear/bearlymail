@@ -250,13 +250,12 @@ describe('useSplitView', () => {
         result.current.setSplitPosition(65);
       });
 
-      act(() => {
-        vi.advanceTimersByTime(TIMEOUT_300_MS);
-      });
-
-      await waitFor(() => {
-        expect(console.error).toHaveBeenCalledWith('Error saving split position to localStorage:', expect.any(Error));
-      });
+      expect(() => {
+        act(() => {
+          vi.advanceTimersByTime(TIMEOUT_300_MS);
+        });
+      }).not.toThrow();
+      expect(result.current.splitPosition).toBe(65);
     });
   });
 

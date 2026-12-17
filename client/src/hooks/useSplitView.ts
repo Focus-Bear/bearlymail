@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { clampSplitPosition, loadSplitPosition, saveSplitPosition } from 'utils/splitPosition';
 
 import { TIMEOUT_300_MS } from 'constants/numbers';
 import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
-
-const STORAGE_KEY = 'bearlymail_split_position';
-// Email-list width as a % of the split container. The reading pane (which now also
-// hosts the action sidebar) gets the rest, so we bias toward a narrower list.
-const DEFAULT_SPLIT_POSITION = 38;
-const MIN_SPLIT_POSITION = 20;
-const MAX_SPLIT_POSITION = 80;
 
 interface UseSplitViewReturn {
   selectedEmailId: string | null;
@@ -31,25 +25,10 @@ interface UseSplitViewReturn {
 export function useSplitView(): UseSplitViewReturn {
   const [selectedEmailId, setSelectedEmailId] = useState<string | null>(null);
   const [panelExpanded, setPanelExpanded] = useState(false);
-  const [splitPosition, setSplitPositionState] = useState<number>(DEFAULT_SPLIT_POSITION);
+  const [splitPosition, setSplitPositionState] = useState<number>(loadSplitPosition);
   const [isResizing, setIsResizing] = useState(false);
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const breakpoints = useResponsiveBreakpoints();
-
-  // Load saved position from localStorage on mount
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const position = parseFloat(saved);
-        if (!isNaN(position) && position >= MIN_SPLIT_POSITION && position <= MAX_SPLIT_POSITION) {
-          setSplitPositionState(position);
-        }
-      }
-    } catch (error) {
-      console.error('Error loading split position from localStorage:', error);
-    }
-  }, []);
 
   // Save position to localStorage with debounce
   const savePosition = useCallback((position: number) => {
@@ -57,18 +36,13 @@ export function useSplitView(): UseSplitViewReturn {
       clearTimeout(saveTimeoutRef.current);
     }
     saveTimeoutRef.current = setTimeout(() => {
-      try {
-        localStorage.setItem(STORAGE_KEY, position.toString());
-      } catch (error) {
-        console.error('Error saving split position to localStorage:', error);
-      }
+      saveSplitPosition(position);
     }, TIMEOUT_300_MS); // Debounce by 300ms
   }, []);
 
   const setSplitPosition = useCallback(
     (position: number) => {
-      // Clamp position between min and max
-      const clampedPosition = Math.max(MIN_SPLIT_POSITION, Math.min(MAX_SPLIT_POSITION, position));
+      const clampedPosition = clampSplitPosition(position);
       setSplitPositionState(clampedPosition);
       savePosition(clampedPosition);
     },

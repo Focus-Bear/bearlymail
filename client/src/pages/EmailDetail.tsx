@@ -34,6 +34,7 @@ import { ActionSidebar } from 'components/inbox/ActionSidebar';
 import { AskAiPanel } from 'components/inbox/AskAiPanel';
 import { SuggestedAction } from 'components/quick-actions/QuickActionsMenu';
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
+import { ACTION_SIDEBAR_COLLAPSED_WIDTH_PX, READING_PANE_EMAIL_MIN_WIDTH_PX } from 'constants/splitView';
 import {
   ACTION_TYPE_CALENDAR_CREATE_INVITE,
   ACTION_TYPE_GITHUB_ADD_COMMENT,
@@ -860,7 +861,15 @@ const EmailDetailContent: React.FC<EmailDetailContentProps> = ({
   if (isCompact) {
     return (
       <div style={{ display: 'flex', flex: 1, minHeight: 0, width: '100%', overflow: 'hidden' }}>
-        <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', overflowX: 'hidden', padding: theme.spacing.sm }}>
+        <div
+          style={{
+            flex: 1,
+            minWidth: `min(${READING_PANE_EMAIL_MIN_WIDTH_PX}px, calc(100% - ${ACTION_SIDEBAR_COLLAPSED_WIDTH_PX}px))`,
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            padding: theme.spacing.sm,
+          }}
+        >
           {mainContent}
         </div>
         <ActionSidebar

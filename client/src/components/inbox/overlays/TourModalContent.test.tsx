@@ -65,7 +65,7 @@ describe('TourModalContent Next lock', () => {
   it('fills the Next button up over exactly the lock duration', () => {
     renderModal({ isNextLocked: true, nextLockDurationMs: 2_500 });
 
-    expect(screen.getByTestId('tour-next-fill')).toHaveStyle({ animationDuration: '2500ms' });
+    expect(screen.getByTestId('tour-next-fill')).toHaveStyle({ animationDuration: '2.5s' });
   });
 
   it('drops the fill once Next unlocks', () => {

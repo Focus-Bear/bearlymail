@@ -173,7 +173,8 @@
     "@nestjs/throttler": {
       "@nestjs/common": "$@nestjs/common",
       "@nestjs/core": "$@nestjs/core"
-    }
+    },
+    "cross-spawn": "^7.1.2"
   },
   "jest": {
     "moduleFileExtensions": [

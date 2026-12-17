@@ -14,11 +14,11 @@ import { FiChevronsRight, FiList, FiZap } from 'react-icons/fi';
 import { theme } from 'theme/theme';
 
 import { COLOR_TRANSPARENT } from 'constants/colors';
+import { ACTION_SIDEBAR_COLLAPSED_WIDTH_PX } from 'constants/splitView';
 import { STRING_NONE, STRING_TRUE } from 'constants/strings';
 
 const COLLAPSED_KEY = 'bearlymail-action-sidebar-collapsed';
 const EXPANDED_WIDTH = 360;
-const COLLAPSED_WIDTH = 48;
 
 // Soft left-edge shadow so the assistant panel reads as a surface distinct from
 // the email content, rather than being separated only by a faint 1px line (#252).
@@ -98,7 +98,9 @@ export const ActionSidebar: React.FC<ActionSidebarProps> = ({ actionsContent, as
     <div
       aria-label={t('inbox.assistant.ariaLabel')}
       style={{
-        flex: `0 0 ${EXPANDED_WIDTH}px`,
+        // Shrinks in a narrow reading pane so the email text stays readable.
+        flex: `0 1 ${EXPANDED_WIDTH}px`,
+        minWidth: 0,
         maxWidth: `${EXPANDED_WIDTH}px`,
         display: 'flex',
         flexDirection: 'column',
@@ -171,7 +173,7 @@ const CollapsedRail: React.FC<{ onExpand: (tab: ActionSidebarTab) => void }> = (
     <div
       aria-label={t('inbox.assistant.ariaLabel')}
       style={{
-        flex: `0 0 ${COLLAPSED_WIDTH}px`,
+        flex: `0 0 ${ACTION_SIDEBAR_COLLAPSED_WIDTH_PX}px`,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

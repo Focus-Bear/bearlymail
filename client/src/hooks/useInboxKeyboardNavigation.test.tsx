@@ -2,7 +2,8 @@ import React, { useRef, useState } from 'react';
 import { fireEvent, render } from '@testing-library/react';
 import type { Email } from 'types/email';
 
-import { KEY_ARROW_DOWN, KEY_ENTER, KEY_ESCAPE } from 'constants/strings';
+import { SPLIT_DIVIDER_ID } from 'constants/splitView';
+import { KEY_ARROW_DOWN, KEY_ENTER, KEY_ESCAPE, KEY_TAB } from 'constants/strings';
 
 import { useInboxKeyboardNavigation } from './useInboxKeyboardNavigation';
 
@@ -104,5 +105,56 @@ describe('useInboxKeyboardNavigation — work items', () => {
 
     fireEvent.keyDown(list, { key: KEY_ENTER });
     expect(onEmailSelect).toHaveBeenCalledWith('jira-item', expect.anything());
+  });
+});
+
+const TabHarness: React.FC<{ hasDivider: boolean }> = ({ hasDivider }) => {
+  const emailListRef = useRef<HTMLDivElement>(null);
+  const emailDetailRef = useRef<HTMLDivElement>(null);
+  useInboxKeyboardNavigation({
+    emails: [],
+    selectedEmailIndex: -1,
+    setSelectedEmailIndex: vi.fn(),
+    splitView: { isMobile: false, selectedEmailId: 'email-1', closeEmail: vi.fn() } as never,
+    onEmailSelect: vi.fn(),
+    emailListRef,
+    emailDetailRef,
+  });
+  return (
+    <>
+      <div ref={emailListRef}>
+        <button data-testid="list-button" />
+      </div>
+      {hasDivider && <div id={SPLIT_DIVIDER_ID} data-testid="divider" tabIndex={0} />}
+      <div ref={emailDetailRef}>
+        <button data-testid="detail-button" />
+      </div>
+    </>
+  );
+};
+
+describe('useInboxKeyboardNavigation — Tab between the list and the open email', () => {
+  it.each([
+    { from: 'list-button', shiftKey: false },
+    { from: 'detail-button', shiftKey: true },
+  ])('stops on the divider when leaving $from', ({ from, shiftKey }) => {
+    const { getByTestId } = render(<TabHarness hasDivider />);
+    getByTestId(from).focus();
+
+    fireEvent.keyDown(getByTestId(from), { key: KEY_TAB, shiftKey });
+
+    expect(getByTestId('divider')).toHaveFocus();
+  });
+
+  it.each([
+    { from: 'list-button', to: 'detail-button', shiftKey: false },
+    { from: 'detail-button', to: 'list-button', shiftKey: true },
+  ])('goes from $from to $to when there is no divider', ({ from, to, shiftKey }) => {
+    const { getByTestId } = render(<TabHarness hasDivider={false} />);
+    getByTestId(from).focus();
+
+    fireEvent.keyDown(getByTestId(from), { key: KEY_TAB, shiftKey });
+
+    expect(getByTestId(to)).toHaveFocus();
   });
 });

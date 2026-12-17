@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { theme } from 'theme/theme';
 import { nextSplitPositionForKey, pointerToSplitPosition } from 'utils/splitPosition';
 
-import { SPLIT_POSITION_MAX, SPLIT_POSITION_MIN } from 'constants/splitView';
+import { SPLIT_DIVIDER_ID, SPLIT_POSITION_MAX, SPLIT_POSITION_MIN } from 'constants/splitView';
 
 const DIVIDER_WIDTH_PX = 4;
 // The visible line is thin; this invisible strip on each side makes it easy to grab.
@@ -66,6 +66,7 @@ export const ResizableDivider: React.FC<ResizableDividerProps> = ({
 
   return (
     <div
+      id={SPLIT_DIVIDER_ID}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={endDrag}

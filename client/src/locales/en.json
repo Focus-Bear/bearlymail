@@ -82,7 +82,6 @@
     "settingUp": "Setting up...",
     "setUpAccount": "Set Up Account",
     "setupPasswordError": "Failed to set up password. The link may have expired.",
-    "joinWaitlist": "Join Waitlist",
     "backToLogin": "Back to Login",
     "goToHomepage": "Go to Homepage",
     "forgotPasswordTitle": "Forgot Password",
@@ -162,18 +161,6 @@
       }
     },
     "errors": {
-      "waitlistSubmitted": {
-        "title": "You're on the waitlist!",
-        "description": "We've received your request. You'll receive an email when your account is approved."
-      },
-      "pendingApproval": {
-        "title": "Account Pending Approval",
-        "description": "Your account is on the waitlist and pending approval. We'll notify you by email once your account is approved."
-      },
-      "notOnWaitlist": {
-        "title": "Join the Waitlist",
-        "description": "You need to join our waitlist first before you can sign in. Sign up below to get early access to BearlyMail."
-      },
       "missingGmailPermission": {
         "title": "BearlyMail needs access to your Gmail",
         "description": "Google's permission screen let you sign in without allowing Gmail access, so BearlyMail can't see your inbox. Sign in again and, on the Google screen, tick the box to read your email.",
@@ -181,7 +168,10 @@
       },
       "microsoftConsentNeeded": {
         "title": "BearlyMail doesn't have access to your Microsoft account yet",
-        "description": "If you asked your work or school admin to approve BearlyMail, sign in again once they've approved it. If you pressed Cancel on Microsoft's screen, sign in again and choose Accept."
+        "description": "BearlyMail needs permission from your organisation's Microsoft admin before it can read your mail, and that approval hasn't been recorded yet.",
+        "stepAskAdmin": "Ask your IT admin to approve BearlyMail in Microsoft (send them the \"Approval required\" request, or ask them to grant admin consent for the app).",
+        "stepRetry": "Once they've approved it, come back and sign in again.",
+        "stepOtherAccount": "Can't wait? Go back to login and use a personal Microsoft or Google account instead."
       },
       "generic": {
         "title": "Authentication Error"

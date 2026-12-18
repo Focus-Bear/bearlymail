@@ -38,8 +38,6 @@ export const AUTH_CONSTANTS = {
  * switches on these exact values (client/src/constants/strings.ts).
  */
 export const OAUTH_ERROR_TYPES = {
-  PENDING_APPROVAL: "pending_approval",
-  NOT_ON_WAITLIST: "not_on_waitlist",
   MISSING_GMAIL_PERMISSION: "missing_gmail_permission",
   MICROSOFT_CONSENT_NEEDED: "microsoft_consent_needed",
   AUTH_ERROR: "auth_error",

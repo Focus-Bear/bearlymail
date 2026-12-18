@@ -466,7 +466,6 @@
     "signIn": "Iniciar sesión",
     "forgotPasswordLink": "¿Olvidaste tu contraseña?",
     "signUp": "Registrarse",
-    "joinWaitlist": "Unirse a la lista de espera",
     "backToLogin": "Volver al inicio de sesión",
     "goToHomepage": "Ir a la página principal",
     "forgotPasswordTitle": "Olvidé mi contraseña",
@@ -546,18 +545,6 @@
       }
     },
     "errors": {
-      "waitlistSubmitted": {
-        "title": "¡Estás en la lista de espera!",
-        "description": "Hemos recibido tu solicitud. Recibirás un correo electrónico cuando tu cuenta sea aprobada."
-      },
-      "pendingApproval": {
-        "title": "Cuenta pendiente de aprobación",
-        "description": "Tu cuenta está en la lista de espera y pendiente de aprobación. Te notificaremos por correo electrónico una vez que tu cuenta sea aprobada."
-      },
-      "notOnWaitlist": {
-        "title": "Unirse a la lista de espera",
-        "description": "Necesitas unirte a nuestra lista de espera primero antes de poder iniciar sesión. Regístrate a continuación para obtener acceso anticipado a BearlyMail."
-      },
       "missingGmailPermission": {
         "title": "BearlyMail necesita acceso a tu Gmail",
         "description": "La pantalla de permisos de Google te dejó iniciar sesión sin permitir el acceso a Gmail, así que BearlyMail no puede ver tu bandeja. Vuelve a iniciar sesión y, en la pantalla de Google, marca la casilla para leer tu correo.",
@@ -565,7 +552,10 @@
       },
       "microsoftConsentNeeded": {
         "title": "BearlyMail aún no tiene acceso a tu cuenta de Microsoft",
-        "description": "Si pediste al administrador de tu trabajo o centro educativo que apruebe BearlyMail, vuelve a iniciar sesión cuando lo haya aprobado. Si pulsaste Cancelar en la pantalla de Microsoft, vuelve a iniciar sesión y elige Aceptar."
+        "description": "BearlyMail necesita el permiso del administrador de Microsoft de tu organización antes de poder leer tu correo, y esa aprobación aún no se ha registrado.",
+        "stepAskAdmin": "Pide a tu administrador de TI que apruebe BearlyMail en Microsoft (envíale la solicitud de \"Aprobación necesaria\" o pídele que conceda el consentimiento de administrador para la aplicación).",
+        "stepRetry": "Cuando lo haya aprobado, vuelve e inicia sesión de nuevo.",
+        "stepOtherAccount": "¿No puedes esperar? Vuelve al inicio de sesión y usa una cuenta personal de Microsoft o Google."
       },
       "generic": {
         "title": "Error de autenticación"

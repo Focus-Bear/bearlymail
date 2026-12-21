@@ -37,7 +37,7 @@
     "dompurify": "^3.5.1",
     "email-addresses": "^5.0.0",
     "emoji-mart": "^5.6.0",
-    "i18next": "^26.5.7",
+    "i18next": "^27.2.15",
     "i18next-browser-languagedetector": "^8.3.1",
     "posthog-js": "^1.458.9",
     "pusher-js": "^8.6.0",

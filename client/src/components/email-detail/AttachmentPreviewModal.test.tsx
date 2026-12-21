@@ -100,7 +100,7 @@ describe('AttachmentPreviewModal', () => {
     const onDownload = vi.fn().mockResolvedValue(undefined);
     render(<AttachmentPreviewModal {...defaultProps} onDownload={onDownload} />);
     await waitFor(() => screen.getByAltText('photo.png'));
-    fireEvent.click(screen.getByLabelText('emailDetail.downloadAttachment'));
+    fireEvent.click(screen.getByLabelText('emailDetail.downloadAttachment:photo.png'));
     await waitFor(() => {
       expect(onDownload).toHaveBeenCalledWith('email-1', 'att-1', 'photo.png');
     });

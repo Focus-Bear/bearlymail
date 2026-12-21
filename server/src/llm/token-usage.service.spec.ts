@@ -393,7 +393,7 @@ describe("TokenUsageService - getUsageByOperation cost estimates", () => {
       {
         operation: "categorise_summary",
         provider: "typesafe",
-        model: "jev-1.13.0",
+        model: "jev-1.16.0",
         callCount: 30,
         totalPromptTokens: 3_000_000,
         totalCompletionTokens: 0,

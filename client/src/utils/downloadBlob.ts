@@ -1,3 +1,10 @@
+/**
+ * Revoking the object URL in the same tick as the click can abort a large
+ * download before the browser has finished reading the blob, so the URL is
+ * kept alive for a while after the save starts.
+ */
+export const OBJECT_URL_REVOKE_DELAY_MS = 60_000;
+
 /** Saves `blob` to the user's downloads folder under `filename`. */
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = window.URL.createObjectURL(blob);
@@ -7,5 +14,5 @@ export function downloadBlob(blob: Blob, filename: string): void {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  window.URL.revokeObjectURL(url);
+  window.setTimeout(() => window.URL.revokeObjectURL(url), OBJECT_URL_REVOKE_DELAY_MS);
 }

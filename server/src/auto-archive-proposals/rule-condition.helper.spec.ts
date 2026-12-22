@@ -36,6 +36,7 @@ function email(
   return {
     id: `e${counter}`,
     from: SENDER,
+    fromName: "",
     subject,
     body,
     receivedAt: signals.receivedAt,

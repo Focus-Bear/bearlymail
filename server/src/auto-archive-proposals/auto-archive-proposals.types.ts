@@ -10,12 +10,15 @@ import {
 } from "class-validator";
 
 import type { AutoArchiveSenderScope } from "../constants/auto-archive-proposal.constants";
+import { MAX_SENDER_NAME_PATTERN_CHARS } from "../constants/workflow-condition.constants";
 import type { EngagementLevel, EngagementSignals } from "./engagement.helper";
 
 /** One received email as the miner sees it (decrypted, in memory only). */
 export interface AnalysedEmail {
   id: string;
   from: string;
+  /** Sender display name ("" when the email has none). */
+  fromName: string;
   subject: string;
   /** Body truncated to what the workflow engine evaluates. */
   body: string;
@@ -43,6 +46,13 @@ export interface ArchiveRuleKeywords {
 export interface ArchiveRuleCondition extends ArchiveRuleKeywords {
   /** Exact address or `*@domain` glob, in the workflow engine's pattern syntax. */
   senderPattern: string;
+  /**
+   * When set, the sender's display name must also equal this (ignoring case
+   * and outer quotes) — for a shared address like `info@email.meetup.com`
+   * that many groups send from. The miner never sets it; the user opts in
+   * when approving.
+   */
+  senderName?: string;
 }
 
 /** A sender (address or automated domain group) heavy enough to analyse. */
@@ -96,6 +106,8 @@ export interface ProposalDraft {
   senderKey: string;
   scope: AutoArchiveSenderScope;
   senderDisplay: string;
+  /** Display names of the emails the rule matches, most frequent first. */
+  senderNames: string[];
   condition: ArchiveRuleCondition;
   evidence: ProposalEvidence;
 }
@@ -106,6 +118,8 @@ export interface AutoArchiveProposalView {
   status: string;
   scope: AutoArchiveSenderScope;
   senderDisplay: string;
+  /** Names the user may narrow the rule to (empty until the sender is re-mined). */
+  senderNames: string[];
   condition: ArchiveRuleCondition;
   evidence: ProposalEvidence;
   workflowRuleId: string | null;
@@ -125,6 +139,13 @@ const MAX_KEYWORDS_PER_FIELD = 10;
 const MAX_KEYWORD_CHARS = 200;
 const MAX_RULE_NAME_CHARS = 200;
 
+/** The user's edits to a proposal: keywords plus an optional sender-name narrowing. */
+export interface ArchiveRuleEdits {
+  keywords?: ArchiveRuleKeywords;
+  /** Also require this sender name; omitted, null or blank = any name. */
+  senderName?: string | null;
+}
+
 /** Edited keywords sent with a preview or an approval. */
 export class ProposalKeywordsDto implements ArchiveRuleKeywords {
   @IsArray()
@@ -140,6 +161,14 @@ export class ProposalKeywordsDto implements ArchiveRuleKeywords {
   bodyPatterns!: string[];
 }
 
+/** Keywords to re-simulate, optionally narrowed to one sender name. */
+export class ProposalPreviewDto extends ProposalKeywordsDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(MAX_SENDER_NAME_PATTERN_CHARS)
+  senderName?: string | null;
+}
+
 export class ApproveProposalDto {
   /** Workflow name, localised by the client. */
   @IsString()
@@ -152,4 +181,10 @@ export class ApproveProposalDto {
   @ValidateNested()
   @Type(() => ProposalKeywordsDto)
   keywords?: ProposalKeywordsDto;
+
+  /** Also require this sender name; omitted or null = every email from the sender. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(MAX_SENDER_NAME_PATTERN_CHARS)
+  senderName?: string | null;
 }

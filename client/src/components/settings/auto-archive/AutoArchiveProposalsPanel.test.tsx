@@ -40,6 +40,7 @@ const proposal: AutoArchiveProposal = {
   status: 'pending',
   scope: 'address',
   senderDisplay: 'GitHub <notifications@github.com>',
+  senderNames: [],
   condition: {
     senderPattern: 'notifications@github.com',
     subjectPatterns: ['check translations'],
@@ -148,6 +149,91 @@ describe('AutoArchiveProposalsPanel', () => {
     expect(approveCall?.[1]).toMatchObject({
       keywords: { subjectPatterns: ['[Focus-Bear/Mac-App]'], bodyPatterns: [] },
     });
+  });
+
+  describe('sender name on a shared address', () => {
+    const MEETUP_ADDRESS = 'info@email.meetup.com';
+    const IGNORED_GROUP = "Men's ADHD Support Group National";
+    const KEPT_GROUP = 'Melbourne Rust Meetup';
+    const meetupProposal: AutoArchiveProposal = {
+      ...proposal,
+      id: 'meetup',
+      senderDisplay: `"${IGNORED_GROUP}" <${MEETUP_ADDRESS}>`,
+      senderNames: [IGNORED_GROUP, KEPT_GROUP],
+      condition: { senderPattern: MEETUP_ADDRESS, subjectPatterns: [], bodyPatterns: [] },
+    };
+    const previewBodies = () =>
+      mockedAxios.post.mock.calls.filter(([url]) => String(url).endsWith('/preview')).map(([, body]) => body);
+
+    beforeEach(() => {
+      mockedAxios.get.mockResolvedValue({ data: [meetupProposal] });
+      mockedAxios.post.mockImplementation(async (url: string) =>
+        url.endsWith('/preview')
+          ? { data: { condition: meetupProposal.condition, senderTotal: 99, window: stats({ matched: 40 }), sampleSubjects: [] } }
+          : { data: { ...meetupProposal, status: 'approved' } }
+      );
+    });
+
+    it('offers every email from the address (the default) or only one sender name', async () => {
+      renderPanel();
+
+      const anyName = await screen.findByLabelText(
+        `settings.autoArchive.senderName.anyName:{"address":"${MEETUP_ADDRESS}"}`
+      );
+      expect(anyName).toBeChecked();
+      expect(screen.getByLabelText('settings.autoArchive.senderName.onlyNamePicker')).not.toBeChecked();
+      expect(screen.getByRole('option', { name: KEPT_GROUP })).toBeInTheDocument();
+      expect(mockedAxios.post).not.toHaveBeenCalled();
+    });
+
+    it('re-checks and approves the rule narrowed to the chosen sender name', async () => {
+      renderPanel();
+
+      await userEvent.click(await screen.findByLabelText('settings.autoArchive.senderName.onlyNamePicker'));
+      await waitFor(() => expect(previewBodies()).toContainEqual(expect.objectContaining({ senderName: IGNORED_GROUP })));
+      expect(screen.getByText(/settings\.autoArchive\.rule\.senderNameIs/)).toBeInTheDocument();
+
+      await userEvent.selectOptions(screen.getByLabelText('settings.autoArchive.senderName.pickerLabel'), KEPT_GROUP);
+      await waitFor(() =>
+        expect(previewBodies()[previewBodies().length - 1]).toEqual({
+          subjectPatterns: [],
+          bodyPatterns: [],
+          senderName: KEPT_GROUP,
+        })
+      );
+      expect(
+        await screen.findByText('settings.autoArchive.impact.matchedValue:{"count":40,"total":99}')
+      ).toBeInTheDocument();
+
+      await userEvent.click(screen.getByText('settings.autoArchive.card.approveEdited'));
+      await waitFor(() => expect(showSuccess).toHaveBeenCalled());
+      const approveCall = mockedAxios.post.mock.calls.find(([url]) => String(url).endsWith('/approve'));
+      expect(approveCall?.[1]).toMatchObject({
+        senderName: KEPT_GROUP,
+        name: expect.stringMatching(/ruleNameSenderOnly.*senderWithName.*Melbourne Rust Meetup/),
+      });
+    });
+
+    it('switching back to every email approves an address-only rule', async () => {
+      renderPanel();
+
+      await userEvent.click(await screen.findByLabelText('settings.autoArchive.senderName.onlyNamePicker'));
+      await userEvent.click(
+        screen.getByLabelText(`settings.autoArchive.senderName.anyName:{"address":"${MEETUP_ADDRESS}"}`)
+      );
+      await userEvent.click(screen.getByText('settings.autoArchive.card.approve'));
+
+      await waitFor(() => expect(showSuccess).toHaveBeenCalled());
+      const approveCall = mockedAxios.post.mock.calls.find(([url]) => String(url).endsWith('/approve'));
+      expect(approveCall?.[1]).toEqual({ name: expect.any(String), keywords: undefined, senderName: undefined });
+    });
+  });
+
+  it('offers no sender-name choice before the sender has been re-checked', async () => {
+    renderPanel();
+
+    expect(await screen.findByText('GitHub <notifications@github.com>')).toBeInTheDocument();
+    expect(screen.queryByText('settings.autoArchive.senderName.legend')).not.toBeInTheDocument();
   });
 
   it('shows an empty state when there is nothing to suggest', async () => {

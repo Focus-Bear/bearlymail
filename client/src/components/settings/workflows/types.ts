@@ -5,10 +5,16 @@
  * Part of feature #1483 — Automated Email Workflows.
  */
 
+import { SenderNameMatch } from 'constants/workflowConditions';
+
 export type WorkflowPriorityLevel = 'veryHigh' | 'high' | 'medium' | 'low' | 'veryLow';
 
 export interface WorkflowCondition {
   fromPatterns: string[];
+  /** Matched against the sender's display name, ANDed with fromPatterns; empty = any name. */
+  fromNamePatterns?: string[];
+  /** Missing = CONTAINS. */
+  fromNameMatch?: SenderNameMatch;
   subjectPatterns: string[];
   /** Plain text/glob/regex matched against the start of the body; empty = any. */
   bodyPatterns?: string[];

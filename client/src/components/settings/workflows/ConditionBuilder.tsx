@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
+import { SENDER_NAME_MATCH } from 'constants/workflowConditions';
+
 import { CategoryNamesById, describeCategoryScope } from './describeWorkflowCondition';
 import { PatternTagInput } from './PatternTagInput';
 import { WorkflowCondition } from './types';
@@ -12,19 +14,28 @@ interface ConditionBuilderProps {
   categoryNamesById: CategoryNamesById;
 }
 
-type PatternField = 'fromPatterns' | 'subjectPatterns' | 'bodyPatterns';
+type PatternField = 'fromPatterns' | 'fromNamePatterns' | 'subjectPatterns' | 'bodyPatterns';
 
 const PATTERN_FIELDS: ReadonlyArray<{
   field: PatternField;
   labelKey: string;
   hintKey: string;
   placeholderKey: string;
+  /** Offers the "name must match exactly" switch (sender-name patterns only). */
+  hasExactToggle?: boolean;
 }> = [
   {
     field: 'fromPatterns',
     labelKey: 'settings.workflows.condition.fromLabel',
     hintKey: 'settings.workflows.condition.fromHint',
     placeholderKey: 'settings.workflows.condition.fromPlaceholder',
+  },
+  {
+    field: 'fromNamePatterns',
+    labelKey: 'settings.workflows.condition.fromNameLabel',
+    hintKey: 'settings.workflows.condition.fromNameHint',
+    placeholderKey: 'settings.workflows.condition.fromNamePlaceholder',
+    hasExactToggle: true,
   },
   {
     field: 'subjectPatterns',
@@ -40,11 +51,51 @@ const PATTERN_FIELDS: ReadonlyArray<{
   },
 ];
 
-const EMPTY_INPUTS: Record<PatternField, string> = { fromPatterns: '', subjectPatterns: '', bodyPatterns: '' };
+const EMPTY_INPUTS: Record<PatternField, string> = {
+  fromPatterns: '',
+  fromNamePatterns: '',
+  subjectPatterns: '',
+  bodyPatterns: '',
+};
+
+const SenderNameExactToggle: React.FC<{
+  condition: WorkflowCondition;
+  onChange: (condition: WorkflowCondition) => void;
+}> = ({ condition, onChange }) => {
+  const { t } = useTranslation();
+  if ((condition.fromNamePatterns?.length ?? 0) === 0) {
+    return null;
+  }
+  return (
+    <label
+      style={{
+        ...theme.typography.body.small,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 6,
+        marginTop: 6,
+        color: theme.colors.text.secondary,
+      }}
+    >
+      <input
+        type="checkbox"
+        checked={condition.fromNameMatch === SENDER_NAME_MATCH.EXACT}
+        onChange={evt =>
+          onChange({
+            ...condition,
+            fromNameMatch: evt.target.checked ? SENDER_NAME_MATCH.EXACT : SENDER_NAME_MATCH.CONTAINS,
+          })
+        }
+      />
+      {t('settings.workflows.condition.fromNameExact')}
+    </label>
+  );
+};
 
 /**
  * Builds the "When" condition part of a workflow rule.
- * Supports from/subject/body patterns and an optional natural-language condition.
+ * Supports sender address/name, subject and body patterns and an optional
+ * natural-language condition.
  */
 export const ConditionBuilder: React.FC<ConditionBuilderProps> = ({ condition, onChange, categoryNamesById }) => {
   const { t } = useTranslation();
@@ -95,7 +146,7 @@ export const ConditionBuilder: React.FC<ConditionBuilderProps> = ({ condition, o
           {t('settings.workflows.condition.categoryScopeNote', { category: categoryScope })}
         </p>
       )}
-      {PATTERN_FIELDS.map(({ field, labelKey, hintKey, placeholderKey }) => (
+      {PATTERN_FIELDS.map(({ field, labelKey, hintKey, placeholderKey, hasExactToggle }) => (
         <div key={field}>
           <label style={labelStyle}>{t(labelKey)}</label>
           <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary, marginBottom: 4 }}>
@@ -109,6 +160,7 @@ export const ConditionBuilder: React.FC<ConditionBuilderProps> = ({ condition, o
             onRemove={index => removePattern(field, index)}
             placeholder={t(placeholderKey)}
           />
+          {hasExactToggle && <SenderNameExactToggle condition={condition} onChange={onChange} />}
         </div>
       ))}
 

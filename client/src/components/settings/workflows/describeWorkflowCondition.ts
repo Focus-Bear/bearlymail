@@ -9,6 +9,7 @@ const CATEGORY_NAME_SEPARATOR = ', ';
 
 const CONDITION_LABEL_KEYS = [
   ['fromPatterns', 'settings.workflows.list.conditionFrom'],
+  ['fromNamePatterns', 'settings.workflows.list.conditionFromName'],
   ['subjectPatterns', 'settings.workflows.list.conditionSubject'],
   ['bodyPatterns', 'settings.workflows.list.conditionBody'],
 ] as const;

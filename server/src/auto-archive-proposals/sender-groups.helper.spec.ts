@@ -1,10 +1,17 @@
-import { AUTO_ARCHIVE_SENDER_SCOPE } from "../constants/auto-archive-proposal.constants";
+import {
+  AUTO_ARCHIVE_PROPOSAL_CONFIG,
+  AUTO_ARCHIVE_SENDER_SCOPE,
+} from "../constants/auto-archive-proposal.constants";
+import { AnalysedEmail } from "./auto-archive-proposals.types";
 import {
   domainSenderKey,
   isAutomatedAddress,
   planSenderGroups,
+  senderNamesByFrequency,
   toSenderIdentity,
 } from "./sender-groups.helper";
+
+const withName = (fromName: string) => ({ fromName }) as AnalysedEmail;
 
 describe("sender-groups.helper", () => {
   describe("isAutomatedAddress", () => {
@@ -104,6 +111,35 @@ describe("sender-groups.helper", () => {
           [identity("a", "alice@acme.com"), identity("b", "bob@acme.com")],
         ),
       ).toEqual([]);
+    });
+  });
+
+  describe("senderNamesByFrequency", () => {
+    it("lists each name once, most frequent first, ignoring case and quotes", () => {
+      const emails = [
+        withName("Melbourne Rust Meetup"),
+        withName('"Men\'s ADHD Support Group National"'),
+        withName("men's adhd support group national"),
+        withName("Men's ADHD Support Group National"),
+        withName(""),
+        withName("Melbourne Rust Meetup"),
+        withName("Agile Melbourne"),
+      ];
+      expect(senderNamesByFrequency(emails)).toEqual([
+        "Men's ADHD Support Group National",
+        "Melbourne Rust Meetup",
+        "Agile Melbourne",
+      ]);
+    });
+
+    it("caps the options offered", () => {
+      const emails = Array.from(
+        { length: AUTO_ARCHIVE_PROPOSAL_CONFIG.MAX_SENDER_NAME_OPTIONS + 5 },
+        (_, index) => withName(`Group ${String(index).padStart(2, "0")}`),
+      );
+      expect(senderNamesByFrequency(emails)).toHaveLength(
+        AUTO_ARCHIVE_PROPOSAL_CONFIG.MAX_SENDER_NAME_OPTIONS,
+      );
     });
   });
 });

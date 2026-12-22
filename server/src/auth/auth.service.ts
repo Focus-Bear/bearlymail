@@ -24,6 +24,7 @@ import {
   STEP_UP_TOKEN_EXPIRY_MINUTES,
 } from "../constants/auth-constants";
 import { ERROR_MESSAGES } from "../constants/error-messages";
+import { GOOGLE_CONSENT_REQUIRED_MESSAGE } from "../constants/google-oauth-scopes";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
 import { SECONDS } from "../constants/time-constants";
@@ -315,14 +316,7 @@ export class AuthService {
       user = await this.emailVerificationService.claimForProviderSignIn(user);
     }
 
-    await this.handleMissingRefreshToken({
-      user,
-      email,
-      isJeremy,
-      accessToken,
-      profileId: profile.id,
-      refreshToken,
-    });
+    this.assertUsableRefreshToken(user, refreshToken);
 
     const grantUpdates = buildGoogleGrantUpdates(refreshToken, grantedScopes);
     if (!user) {
@@ -351,69 +345,26 @@ export class AuthService {
     return result;
   }
 
-  private async handleMissingRefreshToken(options: {
-    user: User | null;
-    email: string;
-    isJeremy: boolean;
-    accessToken: string;
-    profileId: string;
-    refreshToken: string;
-  }): Promise<void> {
-    const { user, email, isJeremy, accessToken, profileId, refreshToken } =
-      options;
+  /**
+   * Sign-in no longer forces Google's consent screen, so a returning user's
+   * callback normally carries no refresh token and the stored one is kept.
+   * When there is no usable stored token (new user, none stored, or the last
+   * one was rejected) only the consent screen can issue one, so ask for it.
+   */
+  private assertUsableRefreshToken(
+    user: User | null,
+    refreshToken: string,
+  ): void {
     if (refreshToken) return;
-    this.logger.error(
-      `[LOGIN] CRITICAL: Google OAuth did not provide a refresh token for user ${email}`,
-    );
-    writeDebugLog(
-      `[LOGIN] CRITICAL: Google OAuth did not provide a refresh token for user ${email}`,
-    );
-    if (!user) {
-      throw new Error(
-        "Google OAuth did not provide a refresh token. Please try logging in again. If the issue persists, you may need to revoke app access at https://myaccount.google.com/permissions and try again.",
-      );
-    }
-    if (!user.googleCalendarRefreshToken) {
-      this.logger.error(
-        `[LOGIN] User ${user.id} has no refresh token and Google didn't provide one. Email sync will fail.`,
-      );
-      writeDebugLog(
-        `[LOGIN] User ${user.id} has no refresh token and Google didn't provide one. Email sync will fail.`,
-      );
-      const updates: UserUpdateData = {
-        googleId: profileId,
-        googleCalendarAccessToken: accessToken,
-        needsRelogin: true,
-      };
-      if (isJeremy) {
-        updates.isApproved = true;
-        updates.isAdmin = true;
-      }
-      await this.usersService.update(user.id, updates);
-      const refreshedUser = await this.usersService.findOne(user.id);
-      new AuthLogger().logAuthFailure(
-        refreshedUser.id,
-        refreshedUser.email || null,
-        "LOGIN_MISSING_REFRESH_TOKEN",
-        new Error("Google OAuth did not provide refresh token"),
-        {
-          hasAccessToken: true,
-          hasRefreshToken: false,
-          action:
-            "User logged in but Google did not provide refresh token. Email sync will not work until user re-authenticates.",
-        },
-      );
+    if (!user || !user.googleCalendarRefreshToken || user.needsRelogin) {
       this.logger.warn(
-        `[LOGIN] Login allowed but user ${user.id} will need to re-authenticate for email sync to work`,
+        `[LOGIN] Google sent no refresh token and ${user ? `user ${user.id} has no usable one` : "the account is new"}; asking for consent`,
       );
-    } else {
-      this.logger.log(
-        `[LOGIN] Preserving existing refresh token since Google didn't provide a new one`,
-      );
-      writeDebugLog(
-        `[LOGIN] Preserving existing refresh token since Google didn't provide a new one`,
-      );
+      throw new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     }
+    this.logger.log(
+      `[LOGIN] Preserving existing refresh token since Google didn't provide a new one`,
+    );
   }
 
   private async createGoogleUser(
@@ -422,11 +373,7 @@ export class AuthService {
     grant: GoogleSignInGrant,
   ): Promise<User> {
     const { accessToken, refreshToken, isJeremy, grantUpdates } = grant;
-    if (!refreshToken) {
-      throw new Error(
-        "Google OAuth did not provide a refresh token. Please try logging in again. If the issue persists, you may need to revoke app access at https://myaccount.google.com/permissions and try again.",
-      );
-    }
+    if (!refreshToken) throw new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     const guessedName = profile.displayName || guessNameFromEmail(email);
     return this.usersService.create({
       email,

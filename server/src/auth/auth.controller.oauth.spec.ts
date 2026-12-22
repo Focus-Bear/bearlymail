@@ -3,7 +3,12 @@ import { createHmac } from "crypto";
 import { Response } from "express";
 
 import { AUTH_CONSTANTS, OAUTH_ERROR_TYPES } from "../constants/auth-constants";
-import { MISSING_GMAIL_PERMISSION_MESSAGE } from "../constants/google-oauth-scopes";
+import {
+  GOOGLE_CONSENT_REQUIRED_MESSAGE,
+  GOOGLE_SIGN_IN_CONSENT,
+  GOOGLE_SIGN_IN_WITH_CONSENT_PATH,
+  MISSING_GMAIL_PERMISSION_MESSAGE,
+} from "../constants/google-oauth-scopes";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
 import { UserEncryptionService } from "../encryption/user-encryption.service";
@@ -224,6 +229,50 @@ describe("AuthController OAuth callbacks", () => {
         expectedErrorRedirect(
           MISSING_GMAIL_PERMISSION_MESSAGE,
           OAUTH_ERROR_TYPES.MISSING_GMAIL_PERMISSION,
+        ),
+      );
+    });
+
+    it("restarts sign-in with the consent screen when Google sent no usable refresh token", async () => {
+      const res = createMockResponse();
+
+      await controller.googleAuthRedirect(
+        {
+          authError: new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE),
+          user: { authFailed: true },
+        },
+        asResponse(res),
+        undefined,
+      );
+
+      expect(mockAuthService.login).not.toHaveBeenCalled();
+      expect(res.redirect).toHaveBeenCalledWith(
+        GOOGLE_SIGN_IN_WITH_CONSENT_PATH,
+      );
+    });
+
+    it("shows the error instead of looping when the consent screen still gave no refresh token", async () => {
+      const res = createMockResponse();
+
+      await controller.googleAuthRedirect(
+        {
+          headers: {
+            cookie: `${GOOGLE_SIGN_IN_CONSENT.COOKIE_NAME}=${GOOGLE_SIGN_IN_CONSENT.QUERY_VALUE}`,
+          },
+          authError: new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE),
+          user: { authFailed: true },
+        },
+        asResponse(res),
+        undefined,
+      );
+
+      expect(res.clearCookie).toHaveBeenCalledWith(
+        GOOGLE_SIGN_IN_CONSENT.COOKIE_NAME,
+      );
+      expect(res.redirect).toHaveBeenCalledWith(
+        expectedErrorRedirect(
+          GOOGLE_CONSENT_REQUIRED_MESSAGE,
+          OAUTH_ERROR_TYPES.AUTH_ERROR,
         ),
       );
     });

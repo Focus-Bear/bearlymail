@@ -33,6 +33,7 @@ import { logError } from "../utils/logger";
 import { ZohoAccountsService } from "../zoho-accounts/zoho-accounts.service";
 import { AuthService } from "./auth.service";
 import { GoogleAuthGuard } from "./google-auth.guard";
+import { takeGoogleConsentRetry } from "./google-consent-retry";
 import { GooglePermissionGrantService } from "./google-permission-grant.service";
 import { JwtAuthGuard } from "./jwt-auth.guard";
 import { jwtCookieOptions } from "./jwt-cookie.util";
@@ -382,6 +383,8 @@ export class AuthController {
         frontendUrl,
       );
     if (grantRedirect) return res.redirect(grantRedirect);
+    const consentRetry = takeGoogleConsentRetry(req, res);
+    if (consentRetry) return res.redirect(consentRetry);
     if (req.authError || req.user?.authFailed) {
       return this.redirectWithAuthError(
         req.authError as Error,

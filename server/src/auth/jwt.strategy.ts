@@ -7,6 +7,7 @@ import { ExtractJwt, Strategy } from "passport-jwt";
 import { AUTH_CONSTANTS } from "../constants/auth-constants";
 import { MILLISECONDS } from "../constants/time-constants";
 import { UsersService } from "../users/users.service";
+import { readCookie } from "./read-cookie.util";
 
 interface JwtPayload {
   sub: string;
@@ -29,23 +30,11 @@ interface JwtPayload {
 }
 
 /**
- * Extracts the JWT from the HttpOnly cookie by parsing the raw Cookie header.
- * Does not require cookie-parser middleware. Returns null when the cookie is
+ * Extracts the JWT from the HttpOnly cookie. Returns null when the cookie is
  * absent so passport-jwt falls through to the next extractor.
  */
 function extractFromCookie(req: Request): string | null {
-  const cookieHeader = req?.headers?.cookie;
-  if (!cookieHeader) return null;
-  for (const part of cookieHeader.split(";")) {
-    const eqIdx = part.indexOf("=");
-    if (eqIdx > 0) {
-      const name = part.slice(0, eqIdx).trim();
-      if (name === AUTH_CONSTANTS.COOKIE_NAME) {
-        return decodeURIComponent(part.slice(eqIdx + 1).trim());
-      }
-    }
-  }
-  return null;
+  return readCookie(req, AUTH_CONSTANTS.COOKIE_NAME);
 }
 
 @Injectable()

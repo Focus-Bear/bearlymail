@@ -4,6 +4,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import * as bcrypt from "bcrypt";
 import type { PgBoss } from "pg-boss";
 
+import { GOOGLE_CONSENT_REQUIRED_MESSAGE } from "../constants/google-oauth-scopes";
 import {
   DeletedAccount,
   DeletionReason,
@@ -416,7 +417,7 @@ describe("AuthService", () => {
 
       await expect(
         service.validateGoogleUser(mockProfile, "access-token", ""),
-      ).rejects.toThrow("Google OAuth did not provide a refresh token");
+      ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     });
 
     it("should update existing user with new tokens", async () => {
@@ -516,23 +517,28 @@ describe("AuthService", () => {
       );
     });
 
-    it("should set needsRelogin when refresh token is missing for existing user", async () => {
-      const userWithoutToken = {
+    it("asks for consent when an existing user has no stored refresh token", async () => {
+      usersService.findByEmail.mockResolvedValue({
         ...mockUser,
         googleCalendarRefreshToken: null,
-      };
-      usersService.findByEmail.mockResolvedValue(userWithoutToken);
-      usersService.update.mockResolvedValue(userWithoutToken);
-      usersService.findOne.mockResolvedValue(userWithoutToken);
+      });
 
-      await service.validateGoogleUser(mockProfile, "access-token", "");
+      await expect(
+        service.validateGoogleUser(mockProfile, "access-token", ""),
+      ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
+      expect(usersService.update).not.toHaveBeenCalled();
+    });
 
-      expect(usersService.update).toHaveBeenCalledWith(
-        mockUser.id,
-        expect.objectContaining({
-          needsRelogin: true,
-        }),
-      );
+    it("asks for consent when the stored refresh token was rejected", async () => {
+      usersService.findByEmail.mockResolvedValue({
+        ...mockUser,
+        googleCalendarRefreshToken: "dead-refresh-token",
+        needsRelogin: true,
+      });
+
+      await expect(
+        service.validateGoogleUser(mockProfile, "access-token", ""),
+      ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     });
 
     it("should auto-approve a legacy unapproved user on login (no waitlist gate)", async () => {

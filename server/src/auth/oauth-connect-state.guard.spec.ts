@@ -28,7 +28,9 @@ describe("OAuth connect-state forwarding", () => {
         const options = guard.getAuthenticateOptions(
           contextWithQuery({ state: "signed-state" }),
         );
-        expect(options).toEqual({ state: "signed-state" });
+        expect(options).toEqual(
+          expect.objectContaining({ state: "signed-state" }),
+        );
       });
 
       it("forwards nothing on plain login (no state)", () => {

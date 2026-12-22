@@ -1,13 +1,17 @@
 import { Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { JwtService } from "@nestjs/jwt";
 import { PassportStrategy } from "@nestjs/passport";
 import { Request } from "express";
 import { ExtractJwt, Strategy } from "passport-jwt";
 
 import { AUTH_CONSTANTS } from "../constants/auth-constants";
+import { NODE_ENV_VALUES } from "../constants/domain-types";
 import { MILLISECONDS } from "../constants/time-constants";
 import { UsersService } from "../users/users.service";
+import { jwtCookieOptions } from "./jwt-cookie.util";
 import { readCookie } from "./read-cookie.util";
+import { planSessionRenewal } from "./session-renewal";
 
 interface JwtPayload {
   sub: string;
@@ -27,6 +31,8 @@ interface JwtPayload {
    * independent of the token's own (session-length) expiry.
    */
   mfaVerifiedAt?: number;
+  /** Epoch ms of the sign-in that started this session (see session-renewal.ts). */
+  authTime?: number;
 }
 
 /**
@@ -44,8 +50,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     private configService: ConfigService,
     private usersService: UsersService,
+    private jwtService: JwtService,
   ) {
     super({
+      passReqToCallback: true,
       // Dual-read: HttpOnly cookie first (browser clients), Bearer header as fallback
       // (API clients, mobile apps, backward-compat during transition). OWASP ASVS GAP-4.
       jwtFromRequest: ExtractJwt.fromExtractors([
@@ -57,7 +65,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: JwtPayload) {
+  async validate(req: Request, payload: JwtPayload) {
     // A step-up token only confirms a sensitive action (X-Step-Up-Token); it
     // is signed with the same key but must never work as a session.
     if (payload.stepUp) {
@@ -96,11 +104,35 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       });
     }
 
+    this.renewSessionCookie(req, payload);
+
     return {
       userId: user.id,
       email: user.email,
       mfaVerified: payload.mfaVerified === true,
       mfaVerifiedAt: payload.mfaVerifiedAt,
     };
+  }
+
+  /**
+   * Re-issues an ageing session cookie so an active user is not signed out
+   * seven days after signing in. Only the browser cookie is renewed: a Bearer
+   * token belongs to its caller, which has nowhere to receive a new one.
+   */
+  private renewSessionCookie(req: Request, payload: JwtPayload): void {
+    if (!readCookie(req, AUTH_CONSTANTS.COOKIE_NAME)) return;
+    const renewal = planSessionRenewal(payload, Date.now());
+    if (!renewal || !req.res) return;
+    const token = this.jwtService.sign(renewal.claims, {
+      expiresIn: Math.floor(renewal.lifetimeMs / MILLISECONDS.SECOND),
+    });
+    req.res.cookie(
+      AUTH_CONSTANTS.COOKIE_NAME,
+      token,
+      jwtCookieOptions(
+        process.env.NODE_ENV === NODE_ENV_VALUES.PRODUCTION,
+        renewal.lifetimeMs,
+      ),
+    );
   }
 }

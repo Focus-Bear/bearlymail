@@ -1,9 +1,15 @@
 import { UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { JwtService } from "@nestjs/jwt";
 import { Test, TestingModule } from "@nestjs/testing";
+import { Request } from "express";
 
+import { AUTH_CONSTANTS } from "../constants/auth-constants";
+import { MILLISECONDS } from "../constants/time-constants";
 import { UsersService } from "../users/users.service";
 import { JwtStrategy } from "./jwt.strategy";
+
+const requestWithoutCookie = { headers: {} } as Request;
 
 describe("JwtStrategy", () => {
   let strategy: JwtStrategy;
@@ -24,6 +30,8 @@ describe("JwtStrategy", () => {
       .mockReturnValue("test-jwt-secret-1234567890-strong-32"),
   };
 
+  const mockJwtService = { sign: jest.fn().mockReturnValue("renewed-jwt") };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -36,6 +44,7 @@ describe("JwtStrategy", () => {
           provide: ConfigService,
           useValue: mockConfigService,
         },
+        { provide: JwtService, useValue: mockJwtService },
       ],
     }).compile();
 
@@ -68,7 +77,7 @@ describe("JwtStrategy", () => {
 
       mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-      const result = await strategy.validate(payload);
+      const result = await strategy.validate(requestWithoutCookie, payload);
 
       expect(result).toEqual({
         userId: "user-123",
@@ -80,7 +89,10 @@ describe("JwtStrategy", () => {
 
     it("rejects a step-up token presented as a session token", async () => {
       await expect(
-        strategy.validate({ sub: "user-123", stepUp: true }),
+        strategy.validate(requestWithoutCookie, {
+          sub: "user-123",
+          stepUp: true,
+        }),
       ).rejects.toThrow(UnauthorizedException);
       expect(mockUsersService.findOneForAuth).not.toHaveBeenCalled();
     });
@@ -90,9 +102,9 @@ describe("JwtStrategy", () => {
 
       mockUsersService.findOneForAuth.mockResolvedValue(null);
 
-      await expect(strategy.validate(payload)).rejects.toThrow(
-        UnauthorizedException,
-      );
+      await expect(
+        strategy.validate(requestWithoutCookie, payload),
+      ).rejects.toThrow(UnauthorizedException);
       expect(mockUsersService.findOneForAuth).toHaveBeenCalledWith("user-123");
     });
 
@@ -106,7 +118,7 @@ describe("JwtStrategy", () => {
 
       mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-      const result = await strategy.validate(payload);
+      const result = await strategy.validate(requestWithoutCookie, payload);
 
       expect(result).toEqual({
         userId: "user-123",
@@ -122,9 +134,9 @@ describe("JwtStrategy", () => {
         new Error("Database error"),
       );
 
-      await expect(strategy.validate(payload)).rejects.toThrow(
-        "Database error",
-      );
+      await expect(
+        strategy.validate(requestWithoutCookie, payload),
+      ).rejects.toThrow("Database error");
     });
 
     it("should read JWT_SECRET via getOrThrow (no hardcoded default)", () => {
@@ -143,7 +155,7 @@ describe("JwtStrategy", () => {
 
       mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-      const result = await strategy.validate(payload);
+      const result = await strategy.validate(requestWithoutCookie, payload);
 
       expect(result).toHaveProperty("userId");
       expect(result).toHaveProperty("email");
@@ -171,7 +183,7 @@ describe("JwtStrategy", () => {
 
         mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-        const result = await strategy.validate(payload);
+        const result = await strategy.validate(requestWithoutCookie, payload);
         expect(result).toEqual({
           userId: "user-123",
           email: "test@example.com",
@@ -195,9 +207,9 @@ describe("JwtStrategy", () => {
 
         mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-        await expect(strategy.validate(payload)).rejects.toThrow(
-          UnauthorizedException,
-        );
+        await expect(
+          strategy.validate(requestWithoutCookie, payload),
+        ).rejects.toThrow(UnauthorizedException);
       });
 
       it("should accept a token when passwordChangedAt is null", async () => {
@@ -212,7 +224,7 @@ describe("JwtStrategy", () => {
 
         mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-        const result = await strategy.validate(payload);
+        const result = await strategy.validate(requestWithoutCookie, payload);
         expect(result).toEqual({
           userId: "user-123",
           email: "test@example.com",
@@ -232,13 +244,73 @@ describe("JwtStrategy", () => {
 
         mockUsersService.findOneForAuth.mockResolvedValue(mockUser);
 
-        const result = await strategy.validate(payload);
+        const result = await strategy.validate(requestWithoutCookie, payload);
         expect(result).toEqual({
           userId: "user-123",
           email: "test@example.com",
           mfaVerified: false,
         });
       });
+    });
+  });
+
+  describe("session renewal", () => {
+    const user = { id: "user-123", email: "test@example.com" };
+    const secondsAgo = (ms: number) =>
+      Math.floor((Date.now() - ms) / MILLISECONDS.SECOND);
+
+    function cookieRequest() {
+      const res = { cookie: jest.fn() };
+      const req = {
+        headers: { cookie: `${AUTH_CONSTANTS.COOKIE_NAME}=old-jwt` },
+        res,
+      } as unknown as Request;
+      return { req, res };
+    }
+
+    beforeEach(() => {
+      mockUsersService.findOneForAuth.mockResolvedValue(user);
+    });
+
+    it("re-issues the session cookie once it is a day old", async () => {
+      const { req, res } = cookieRequest();
+
+      await strategy.validate(req, {
+        sub: "user-123",
+        iat: secondsAgo(2 * MILLISECONDS.DAY),
+      });
+
+      expect(mockJwtService.sign).toHaveBeenCalledWith(
+        expect.objectContaining({
+          sub: "user-123",
+          authTime: expect.any(Number),
+        }),
+        expect.objectContaining({ expiresIn: expect.any(Number) }),
+      );
+      expect(res.cookie).toHaveBeenCalledWith(
+        AUTH_CONSTANTS.COOKIE_NAME,
+        "renewed-jwt",
+        expect.objectContaining({ httpOnly: true }),
+      );
+    });
+
+    it("leaves a fresh session cookie alone", async () => {
+      const { req, res } = cookieRequest();
+
+      await strategy.validate(req, { sub: "user-123", iat: secondsAgo(0) });
+
+      expect(res.cookie).not.toHaveBeenCalled();
+    });
+
+    it("never renews a Bearer token", async () => {
+      const res = { cookie: jest.fn() };
+
+      await strategy.validate({ headers: {}, res } as unknown as Request, {
+        sub: "user-123",
+        iat: secondsAgo(2 * MILLISECONDS.DAY),
+      });
+
+      expect(res.cookie).not.toHaveBeenCalled();
     });
   });
 });

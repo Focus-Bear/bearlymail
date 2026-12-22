@@ -707,6 +707,7 @@ describe("AuthService", () => {
       expect(jwtService.sign).toHaveBeenCalledWith({
         email: mockUser.email,
         sub: mockUser.id,
+        authTime: expect.any(Number),
       });
     });
 

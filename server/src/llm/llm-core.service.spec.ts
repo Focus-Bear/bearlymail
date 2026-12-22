@@ -1282,6 +1282,34 @@ describe("LLMCoreService", () => {
       expect(onProviderResolved).toHaveBeenCalledWith(JEV_DECISION_PROVIDER);
     });
 
+    it("scores on Nova, not Gemini, when Jev fails and logs why", async () => {
+      jest
+        .spyOn(global, "fetch")
+        .mockResolvedValue(new Response("{}", { status: 503 }));
+      mockBedrockSend.mockResolvedValue({
+        output: { message: { content: [{ text: '{"result":{}}' }] } },
+        usage: { inputTokens: 40, outputTokens: 8, totalTokens: 48 },
+      });
+      const warnSpy = jest.spyOn(Logger.prototype, "warn");
+      const onProviderResolved = jest.fn();
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      await service.generateText(
+        priorityRequest(onProviderResolved),
+        LLMProvider.GEMINI,
+      );
+
+      expect(mockGeminiGenerateContent).not.toHaveBeenCalled();
+      expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.BEDROCK);
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Jev prioritise-email-prompts decision unavailable (http_503); using the LLM fallback",
+      );
+      warnSpy.mockRestore();
+    });
+
     it("records the LLM when Jev is unsure and the prompt scores the priority", async () => {
       respondWithPriorityScores(0.4);
       mockGeminiGenerateContent.mockResolvedValue({

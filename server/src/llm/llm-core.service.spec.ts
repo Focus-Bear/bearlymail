@@ -1282,13 +1282,13 @@ describe("LLMCoreService", () => {
       expect(onProviderResolved).toHaveBeenCalledWith(JEV_DECISION_PROVIDER);
     });
 
-    it("scores on Nova, not Gemini, when Jev fails and logs why", async () => {
+    it("logs why Jev failed and scores with the requested provider", async () => {
       jest
         .spyOn(global, "fetch")
-        .mockResolvedValue(new Response("{}", { status: 503 }));
-      mockBedrockSend.mockResolvedValue({
-        output: { message: { content: [{ text: '{"result":{}}' }] } },
-        usage: { inputTokens: 40, outputTokens: 8, totalTokens: 48 },
+        .mockResolvedValue(new Response("{}", { status: 402 }));
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: '{"result":{"urgencyScore":40}}',
+        usageMetadata: undefined,
       });
       const warnSpy = jest.spyOn(Logger.prototype, "warn");
       const onProviderResolved = jest.fn();
@@ -1302,10 +1302,9 @@ describe("LLMCoreService", () => {
         LLMProvider.GEMINI,
       );
 
-      expect(mockGeminiGenerateContent).not.toHaveBeenCalled();
-      expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.BEDROCK);
+      expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.GEMINI);
       expect(warnSpy).toHaveBeenCalledWith(
-        "Jev prioritise-email-prompts decision unavailable (http_503); using the LLM fallback",
+        "Jev prioritise-email-prompts decision unavailable (http_402); using the LLM fallback",
       );
       warnSpy.mockRestore();
     });

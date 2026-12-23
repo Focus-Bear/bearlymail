@@ -213,3 +213,57 @@ describe('remote content blocking', () => {
     expect(hasRemoteContent('<a href="https://example.com">site</a>')).toBe(false);
   });
 });
+
+describe('inline image lightbox', () => {
+  const SCREENSHOT_SRC = 'data:image/png;base64,c2NyZWVuc2hvdA==';
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  /** Renders an email whose parsed document holds one loaded screenshot, as a browser would. */
+  function renderEmailWithScreenshot(): { container: HTMLElement; screenshot: HTMLImageElement } {
+    const { container } = render(<EmailBodyIframe html={`<p>Bug</p><img src="${SCREENSHOT_SRC}">`} />);
+    const { doc } = installFakeEmailDocument(renderedIframe(container), 600);
+    const screenshot = doc.createElement('img');
+    screenshot.src = SCREENSHOT_SRC;
+    screenshot.alt = 'Bug report form';
+    for (const [property, value] of Object.entries({ naturalWidth: 1600, naturalHeight: 900, width: 480, height: 270 })) {
+      Object.defineProperty(screenshot, property, { value });
+    }
+    doc.body.appendChild(screenshot);
+    advanceFrames();
+    return { container, screenshot };
+  }
+
+  it('leaves the sandbox strict: no scripts in the email document', () => {
+    const { container } = render(<EmailBodyIframe html={`<img src="${SCREENSHOT_SRC}">`} />);
+    const iframe = renderedIframe(container);
+
+    expect(iframe.getAttribute('sandbox')).not.toContain('allow-scripts');
+    expect(iframe.getAttribute('srcdoc')).not.toContain('<script');
+  });
+
+  it('opens a clicked body image in the preview lightbox and closes it with Escape', () => {
+    const { screenshot } = renderEmailWithScreenshot();
+    expect(screenshot.style.cursor).toBe('zoom-in');
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+
+    act(() => {
+      // The email document has no window of its own, so dispatch the click directly.
+      screenshot.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    });
+
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(dialog?.querySelector('img')?.getAttribute('src')).toBe(SCREENSHOT_SRC);
+
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+  });
+});

@@ -5,6 +5,15 @@ import { theme } from 'theme/theme';
 import { COLOR_TRANSPARENT } from 'constants/colors';
 import { EVENT_ERROR, EVENT_FONTS_LOADING_DONE, EVENT_LOAD, STRING_NONE } from 'constants/strings';
 
+import { attachInlineImageLightbox, LightboxImage, OpenImageLightbox } from './enlargeableEmailImages';
+import { InlineImageLightbox } from './InlineImageLightbox';
+
+/** The email images open in the lightbox, and which one is showing. */
+interface LightboxState {
+  images: LightboxImage[];
+  index: number;
+}
+
 interface EmailBodyIframeProps {
   html: string;
   minHeight?: number;
@@ -51,6 +60,7 @@ export const EmailBodyIframe: React.FC<EmailBodyIframeProps> = ({ html, minHeigh
   const allowRemote = remoteAllowedFor === html;
   const showRemoteBanner = !allowRemote && hasRemoteContent(html);
   const fullDocument = buildIframeDocument(html, allowRemote);
+  const iframeDocumentKey = `${allowRemote}:${html}`;
 
   // Resize iframe to match content dimensions (height and natural width)
   const measureContent = useCallback(
@@ -71,6 +81,8 @@ export const EmailBodyIframe: React.FC<EmailBodyIframeProps> = ({ html, minHeigh
     }
     return watchEmailDocumentSize(iframe, measureContent);
   }, [html, allowRemote, measureContent]);
+
+  const lightbox = useInlineImageLightbox(iframeRef, iframeDocumentKey);
 
   return (
     <div style={{ overflowX: 'auto', width: '100%' }}>
@@ -112,7 +124,7 @@ export const EmailBodyIframe: React.FC<EmailBodyIframeProps> = ({ html, minHeigh
       <iframe
         // A fresh iframe per body (and per image choice), so the size watcher can never latch
         // onto the previous document while the new srcdoc is still loading.
-        key={`${allowRemote}:${html}`}
+        key={iframeDocumentKey}
         ref={iframeRef}
         srcDoc={fullDocument}
         title="Email content"
@@ -126,9 +138,48 @@ export const EmailBodyIframe: React.FC<EmailBodyIframeProps> = ({ html, minHeigh
           backgroundColor: COLOR_TRANSPARENT,
         }}
       />
+      {lightbox}
     </div>
   );
 };
+
+/**
+ * Opens the email's enlargeable images in the preview lightbox when clicked. `documentKey`
+ * changes whenever the iframe gets a new document, so the click wiring follows it. Returns the
+ * lightbox to render (or null while closed).
+ */
+function useInlineImageLightbox(
+  iframeRef: React.RefObject<HTMLIFrameElement | null>,
+  documentKey: string,
+): React.ReactElement | null {
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const openLightbox = useCallback<OpenImageLightbox>((images, index) => setLightbox({ images, index }), []);
+  const closeLightbox = useCallback(() => setLightbox(null), []);
+  const showLightboxImage = useCallback(
+    (index: number) => setLightbox(current => (current ? { ...current, index } : current)),
+    [],
+  );
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) {
+      return undefined;
+    }
+    return whenEmailDocumentParsed(iframe, doc => attachInlineImageLightbox(doc, openLightbox));
+  }, [iframeRef, documentKey, openLightbox]);
+
+  if (!lightbox) {
+    return null;
+  }
+  return (
+    <InlineImageLightbox
+      images={lightbox.images}
+      index={lightbox.index}
+      onIndexChange={showLightboxImage}
+      onClose={closeLightbox}
+    />
+  );
+}
 
 /**
  * The iframe height for `contentHeight` of email content. Grows whenever the content would
@@ -165,19 +216,35 @@ function parsedEmailDocument(iframe: HTMLIFrameElement): Document | null {
  * Returns a cleanup that stops watching.
  */
 function watchEmailDocumentSize(iframe: HTMLIFrameElement, measure: (doc: Document) => void): () => void {
-  let pollFrame: number | null = null;
-  let measureFrame: number | null = null;
-  let stopObserving: (() => void) | null = null;
+  return whenEmailDocumentParsed(iframe, doc => {
+    let measureFrame: number | null = null;
+    const scheduleMeasure = () => {
+      if (measureFrame !== null) {
+        return;
+      }
+      measureFrame = requestAnimationFrame(() => {
+        measureFrame = null;
+        measure(doc);
+      });
+    };
+    const stopObserving = observeDocumentSize(doc, scheduleMeasure);
+    measure(doc);
+    return () => {
+      if (measureFrame !== null) {
+        cancelAnimationFrame(measureFrame);
+      }
+      stopObserving();
+    };
+  });
+}
 
-  const scheduleMeasure = (doc: Document) => {
-    if (measureFrame !== null) {
-      return;
-    }
-    measureFrame = requestAnimationFrame(() => {
-      measureFrame = null;
-      measure(doc);
-    });
-  };
+/**
+ * Runs `attach` on the iframe's email document as soon as it is parsed (polling once per frame
+ * until then). Returns a cleanup that stops polling, or undoes whatever `attach` set up.
+ */
+function whenEmailDocumentParsed(iframe: HTMLIFrameElement, attach: (doc: Document) => () => void): () => void {
+  let pollFrame: number | null = null;
+  let detach: (() => void) | null = null;
 
   const attachWhenParsed = () => {
     const doc = parsedEmailDocument(iframe);
@@ -186,8 +253,7 @@ function watchEmailDocumentSize(iframe: HTMLIFrameElement, measure: (doc: Docume
       return;
     }
     pollFrame = null;
-    stopObserving = observeDocumentSize(doc, () => scheduleMeasure(doc));
-    measure(doc);
+    detach = attach(doc);
   };
 
   attachWhenParsed();
@@ -196,10 +262,7 @@ function watchEmailDocumentSize(iframe: HTMLIFrameElement, measure: (doc: Docume
     if (pollFrame !== null) {
       cancelAnimationFrame(pollFrame);
     }
-    if (measureFrame !== null) {
-      cancelAnimationFrame(measureFrame);
-    }
-    stopObserving?.();
+    detach?.();
   };
 }
 

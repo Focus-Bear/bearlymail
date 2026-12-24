@@ -227,12 +227,16 @@ export class UsersController {
   }
 }
 
-const FOCUS_BEAR_TOKEN_FIELD: keyof User = "focusBearRefreshToken";
+const FOCUS_BEAR_TOKEN_FIELDS: readonly (keyof User)[] = [
+  "focusBearRefreshToken",
+  // The pasted token: unused, on the entity only until its column is dropped.
+  "focusBearApiToken",
+];
 
 const USER_SECRET_FIELDS: ReadonlySet<string> = new Set([
   ...USER_AI_PROVIDER_DESCRIPTORS.map(({ column }) => column),
   "aiKeyRejections",
-  FOCUS_BEAR_TOKEN_FIELD,
+  ...FOCUS_BEAR_TOKEN_FIELDS,
   "password",
   "passwordSetupTokenHash",
   "passwordSetupTokenExpiresAt",

@@ -270,6 +270,17 @@ export class User {
   @Column({
     type: "text",
     nullable: true,
+    transformer: makeGlobalEncryptedColumnTransformer(
+      "users.focusBearApiToken",
+    ),
+    comment:
+      "Focus Bear access token pasted before sign-in existed (encrypted). No longer read; kept until a later migration drops the column",
+  })
+  focusBearApiToken: string | null;
+
+  @Column({
+    type: "text",
+    nullable: true,
     comment:
       "Connected GitHub account's login (e.g. 'jeremynagel'). Used to match " +
       "the user against PR authors / requested reviewers when surfacing " +

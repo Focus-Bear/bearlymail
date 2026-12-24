@@ -203,7 +203,7 @@ Need to modify something? Here's where to find it:
 - `hasSeenTour`, `hasScannedHistory`, `hasCompletedOnboarding`
 - `lastEmailSyncAt`, `subscriptionStatus`, `trialStartedAt`
 - `openAiApiKey` (encrypted, user's own key), `githubToken` (encrypted)
-- `focusBearApiToken` (encrypted, scope `tasks:read`; set only via `PUT /focus-bear/connection`, never returned by `/users/me`)
+- `focusBearRefreshToken` (encrypted Focus Bear OAuth refresh token; set only by the `/focus-bear/oauth/callback` sign-in, never returned by `/users/me`). `focusBearApiToken` (the old pasted token) is unused and kept only until a later migration drops it
 - `toneSettings` (encrypted JSON: `{ rules: string[] }`)
 - `autoResponderSettings` (encrypted JSON)
 - Relations: `emails`, `contexts`, `notes`, `summarizationRules`, `actionItems`, `googleAccounts`, `office365Accounts`, `zohoAccounts`

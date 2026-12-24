@@ -171,7 +171,15 @@ describe("JevCategoryClient", () => {
     );
     expect(await client.categorise(PARAMS, CREDENTIALS)).toBeNull();
     expect(logger.warn).toHaveBeenCalledWith(
-      "Jev categorisation unavailable; falling back to Gemini",
+      "Jev categorisation unavailable (request_failed); falling back to Gemini",
+    );
+  });
+
+  it("logs the HTTP status when TypeSafe refuses a categorisation request", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 402 }));
+    expect(await client.categorise(PARAMS, CREDENTIALS)).toBeNull();
+    expect(logger.warn).toHaveBeenCalledWith(
+      "Jev categorisation unavailable (http_402); falling back to Gemini",
     );
   });
 

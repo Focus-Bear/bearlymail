@@ -964,7 +964,7 @@ When a self-contained change is complete and verified (build, lint, and tests gr
 - **Create the PR when you're confident** the change is correct and verified. Don't stop at "pushed" or leave the work uncommitted waiting for a go-ahead.
 - **Then monitor the PR** and fix what comes back, without being asked:
   - **CI** via `gh pr checks <n>` — fix any failures.
-  - **Automated review feedback** (Gemini / `gemini-code-assist`, or any review bot) via `gh api repos/<owner>/<repo>/pulls/<n>/comments` and `gh pr view <n> --json reviews` — apply valid findings; if a comment is wrong/stale/ambiguous, say why instead of blindly applying it.
+  - **Automated review feedback** (CodeQL comments, and any review bot: none has commented since September 2026, so do not wait for one) via `gh api repos/<owner>/<repo>/pulls/<n>/comments` and `gh pr view <n> --json reviews` — apply valid findings; if a comment is wrong/stale/ambiguous, say why instead of blindly applying it.
   - Poll within the session (CI and bot reviews take minutes) rather than declaring done immediately.
 - **Use an isolated git worktree off `main`** for a self-contained change that is unrelated to the branch currently checked out, on a branch named after the issue. Stay on the current branch only when the work is clearly a continuation of it.
 - **Guardrails:** check a PR's merge state before pushing (never push to a merged/closed branch — branch off fresh `main` and open a new PR instead); never force-push a shared branch unless asked. Merging is the human's call unless they say otherwise.
@@ -1008,6 +1008,178 @@ Skip the auto-PR only if the user explicitly says not to, or the work is clearly
 - Use the `check-and-add-indexes.ts` script to find missing indexes
 - Prefer TypeORM query builder over `.find()` for complex queries
 - Use transactions for atomic multi-table updates
+
+---
+
+## Before you push
+
+Run these in the worktree, after the last merge of `origin/main`, not before it.
+
+```bash
+cd server && npm run build                      # type-check + nest build
+cd server && npm run lint                       # also enforces 800 lines per file, 100 per function, nesting depth 4
+cd server && npm test -- src/database/migration-timestamps.spec.ts src/database/entities/all-entities.spec.ts \
+  src/shared/email-intelligence/email-intelligence.boundary.spec.ts
+cd server && npm run build:lambda:prioritisation   # if you touched an entity, src/shared, src/llm or a service the Lambda uses
+cd client && npm run type-check && npm run lint && npm run check-translations && npm test
+# any spec that touches dates, once more outside UTC (the npm scripts force TZ=UTC):
+cd server && TZ=Australia/Perth NODE_OPTIONS=--experimental-vm-modules npx jest <path/to/spec>
+```
+
+## Mistakes reviewers keep fixing (read before every change)
+
+Written 2026-12-24 from all 237 AI-written PRs since 2026-09-01: their 174 reviews, the 86 commits the
+reviewer pushed onto 40 of them, the follow-up PRs other developers opened, and the 20 CodeQL comments.
+The reviewer almost never requests changes (once in 174 reviews). He fixes the problem on your branch and
+approves, so this list is the only way those fixes reach you. PR numbers are the evidence.
+
+1. **Pick a migration timestamp that is higher than every migration on `origin/main` and in every open PR,
+   and check it again after each merge of main.** This is the most common fix: 12 PRs. #356 and #357 both
+   used 1797000000000, each passed CI alone, and main went red (#365). The reviewer renumbered #455, #477,
+   #478, #502 (twice), #513, #519 and #559: "1797900000000 was already used by #473", "1798050000000 was
+   older than one already deployed". Migrations here use hand-picked numbers that are ahead of the clock, so
+   `migration:generate`'s stamp sorts too early: rename the file and the class.
+   ```bash
+   git fetch origin && git ls-tree --name-only origin/main server/src/database/migrations/ | tail -3
+   gh pr list --state open --json number,files \
+     --jq '.[] | .number as $n | .files[].path | select(test("database/migrations/")) | "\($n) \(.)"'
+   ```
+   Never rename a migration that has been deployed.
+
+2. **A migration must be safe while the old code is still running.** Deploys run migrations first. #607
+   dropped `workItemNeedsYouAt`: "It's already live (added in #580), so dropping it would cause errors during
+   the deploy." Add columns as nullable or with a default. Drop or rename a column in a later PR, after the
+   code that reads it is gone, and keep it on the entity until then so `server/scripts/check-schema-drift.js` passes.
+
+3. **When you fix a bug or add a guard, find every path that does the same thing and change them all.**
+   9 PRs. #209 fixed `analyze_priority` and left `categoriseFromSummary`: "the same root cause in a second,
+   actively-used path". #402 saved the rule id everywhere except incremental re-categorisation. #576 missed
+   the `past_due` path, so "a successful retry could leave two subscriptions billing". #519 stripped
+   unsubscribe URLs from `GET /emails/:id` and not from `GET /emails/:id/thread` (#552). The usual pairs:
+   first analysis and incremental re-categorise; worker and prioritisation Lambda; reply and compose and
+   forward and scheduled send; web composer and MCP tools; single email and thread endpoint; split view and
+   full view. Grep for the callers and writers, and list the paths you checked in the PR description.
+
+4. **A check that never ran or that failed is not a pass.** #555 showed "No signs of phishing" for every
+   email with no stored verdict, and "a failed phishing check returned null, the same as legitimate". #326
+   treated `isProcessingPriority = false` as sorted, but it "starts as false and only turns on once a
+   background worker actually starts", so queued emails counted as done (again in #606). #424 showed the
+   placeholder `email_analysis` as a reason. Give every status three states (not yet, failed, done), read the
+   code that sets the flag before relying on it, and add a test for the not-yet and the failed case.
+
+5. **Test every hand-written detector on ordinary mail that must not match.** 10 PRs. The brand check in
+   #454 forced a "DANGEROUS" verdict on real Adobe Sign, SharePoint and PayPal mail. #518 flagged mailing
+   lists ("GitHub via Engineering"). #573 let "URGENT" from an unknown sender jump the queue. #456 read "I'm
+   free from 2pm" as one proposed slot. #517 read lowercase "may" as a month. #486 took `<name@example.com>`
+   in plain text for HTML. #555 stopped matching unquoted `href=`. For a new regex or keyword rule, add spec
+   cases for the legitimate sender's real domains, a mailing-list "via" sender, a quoted reply, a forwarded
+   message and Spanish text, and keep every case the old pattern matched.
+
+6. **Say what happens to users and rows that exist before the deploy.** 6 PRs. #362 would have removed email
+   tracking from "$15 Starter subscribers ... at renewal". #329 turned tracking on for existing users with
+   no notice. #448 moved all AI calls onto a key users had saved earlier for something else. #555 gave old
+   emails the new "safe" label. #557 stopped new junk Q&A and left "the 44 junk items already in Settings".
+   Put a line in the PR description: existing users, existing rows, grandfathered plans, and whether a
+   backfill or cleanup is needed.
+
+7. **A limit, a dedupe or a "only once" must hold when two requests arrive together.** 6 PRs. The MCP send
+   cap in #431 did not hold "with many sends at once" until the reviewer tested it "on a real Postgres". Two
+   auto-responder jobs both passed the already-sent check and sent two replies (#379, fixed in #382 with an
+   `UPDATE ... WHERE ... IS NULL` claim). A second re-sort "in the same minute" was dropped (#425). Enforce
+   the limit in one SQL statement or a transaction, and add an integration test that fires the calls with
+   `Promise.all` (`cd server && npm run test:integration`). Throttle windows are in milliseconds (#487).
+
+8. **New endpoints that create credentials or change account access go behind `StepUpAuthGuard`, and limits
+   are per user.** The reviewer added step-up to MCP token creation (#431) and to approving an OAuth
+   connection (#432), and #353 added it to `set-password`. A request that needs step-up must send the
+   `X-Step-Up-Token` header from the client, or the 401 logs the user out (#269).
+
+9. **Email content, task text, tokens and URLs with tokens do not go to PostHog, logs, the browser or
+   another AI vendor.** 5 PRs. #455: the reviewer "added ph-no-capture ... so PostHog autocapture doesn't
+   record the task text" (use `POSTHOG_NO_CAPTURE_CLASS` on any element that shows mail or task text). #583
+   sent a sample of mail to Gemini for users on their own AI key. #519 returned per-recipient unsubscribe
+   URLs to the client. #502 logged ciphertext prefixes. For each new log line, analytics property, response
+   field and LLM call, check what it carries and whether the user's own-AI setting applies.
+
+10. **Do not write a new regex to strip or scan HTML.** CodeQL flagged 6 PRs (#517 polynomial regex, #525
+    and #527 incomplete sanitisation, #608 missing anchor, #502 and #513 a branch on user input before a
+    signature check). Use `stripTags` and `stripElementBlocks` in `server/src/utils/html-strip.util.ts`,
+    anchor every alternative of a pattern, and verify a signed value unconditionally. CodeQL only runs in
+    CI, so read its comments on your PR after pushing.
+
+11. **Run `cd server && npm run lint` after every merge of main.** The limits are 800 lines per file, 100
+    per function and 4 nested callbacks. A file can pass on your branch and fail once main's lines are added:
+    #583 "after merging main (#586) llm-core.service.ts went over 800 lines", #430 "shorten emails
+    controller to pass max-lines", #525 and #583 tests "nested too deep". Put new logic in a new helper file
+    when the service is near 800, and flatten spec callbacks with named functions.
+
+12. **Build the prioritisation Lambda when you touch code it shares.** Four PRs broke it and found out in
+    CI (#394, #445, #448, #614): a new entity missing from `ALL_ENTITIES`, a NestJS import inside
+    `server/src/shared/email-intelligence/`, a new constructor argument the Lambda runtime does not pass.
+    Run `npm run build:lambda:prioritisation` and the two specs in the block above.
+
+13. **Every package you import is declared in that package.json, under `dependencies` if production code
+    uses it.** #243 removed a hoisted copy of `dotenv` that `data-source.ts` imported without declaring it,
+    and "prod deploys are down" (#248). The same happened with `google-auth-library` (#293) and a YAML
+    package (#614). CI installs dev dependencies, so it does not catch this. Check each new `import` against
+    `server/package.json`.
+
+14. **Put what must exist outside the repo at the top of the PR, and do not rename an env var production
+    sets.** 6 PRs. #430 got the only "changes requested": the new Google scope was not verified, so merging
+    "would put that warning in front of every new Gmail user". #242 merged while no Pusher app existed, so a
+    failed send showed success (#247). #362 had to go back "to the original STRIPE_PRICE_* keys so deploys
+    work again". The production client was built without `VITE_POSTHOG_KEY` (#582). Add a "Needs before
+    merge" list (Google Cloud, Stripe, Auth0, secrets, `bearlymail-infra` variables), and make the code
+    safe, with a visible error, when the setup is missing.
+
+15. **Help articles, the tour, the landing page and the privacy policy must describe what the code does
+    today.** 7 PRs. The reviewer rewrote help steps to "match help articles to the current Settings" (#533,
+    #551, #556), corrected a tour step where "press Delete ... arms archive all for the category" (#415),
+    removed a pricing claim (#358) and corrected the policy on automatic sends (#428). The tour said snooze
+    syncs to Outlook; it does not (#539). When you rename or move a control, grep both locale files for the
+    old name: `grep -rn "Old Name" client/src/locales/`. For each product claim you write, open the code
+    that does it.
+
+16. **Check every new or changed screen at 390 px wide and with the keyboard.** 9 PRs. The reviewer fixed
+    cards that "overflow on mobile" (#355), a divider that hid the email and that Tab could not reach
+    (#643), and a 68 px time dropdown that showed "11:0(" in Safari (#441, #463); #465 and #609 were whole
+    PRs of phone fixes. Use `min-width`, not a fixed width, on anything holding text. The PR screenshots
+    rule above applies to every UI change: include a 390 px Storybook shot each time, and Tab to each new
+    control and operate it with Enter or Space.
+
+17. **If a provider cannot do something, hide the control or fail loudly for that provider.** Zoho sends
+    went out without their attachments: "The code only logged a warning and sent the email anyway, so the
+    user thought the file was sent" (#515, #543). Snooze sync and the older-email import are Gmail only but
+    were shown to everyone (#539, #631), and copy said "Gmail or Outlook" to Zoho and IMAP users (#631,
+    #255). For each feature, state in the PR what Gmail, Office 365, Zoho, IMAP and Apple Mail each do. Use
+    wording that names no provider unless the feature really is for one.
+
+18. **Compare and store times as `Date` objects in the user's time zone, and never use a fixed calendar
+    date in a test.** `receivedAt` is `timestamp without time zone`; #457 compared it with an ISO string, so
+    "on a server not running in UTC the comparison was hours off". #456 counted "tomorrow" from when the
+    email was opened, not received. A spec with the date 2026-09-01 "started failing on every branch" on 23
+    Nov (#529). Build test dates relative to now, and run date specs with the `TZ=Australia/Perth` command
+    above.
+
+19. **A mock must behave like the real thing.** The mjml mock returned synchronously while the real v5 API
+    is async, so password reset and booking emails went out with no HTML body and every test passed (#396).
+    The prompt renderer treats `[]` as false and Nunjucks treats it as true, so promptfoo "validated a shape
+    prod never produces" (#266, #278): gate templates on an explicit boolean such as `hasEmailExamples`,
+    never on an array, and run `npm test -- src/llm/renderer-nunjucks-parity.spec.ts`. When a provider path
+    is tested only with fakes, say so in the PR (#544).
+
+20. **Choose the encryption key scope on purpose.** Data read by more than one user, or outside a request
+    (OAuth callbacks, cron jobs, seeds), uses the global transformers (`makeGlobalEncryptedColumnTransformer`
+    and friends). Per-user columns read in a worker or callback must be inside
+    `userEncryptionService.withUserKey(userId, ...)`. Getting this wrong caused the decrypt-failure alarm in
+    September: `organizations.name` (#277) and provider accounts read in OAuth callbacks (#274). Never call
+    `EncryptionHelper.encrypt` on a value you then save through an entity: the transformer encrypts again
+    (#488).
+
+Rules above this section that are holding, so keep doing them: decrypting in raw SQL, calling
+`EmailProviderManager`, adding both `en.json` and `es.json` keys (`npm run check-translations` is the CI
+check), and `@RequireGooglePermission` on interactive Gmail writes. One gap in the last: a new way to send
+mail that queues the send itself (MCP tools in #430) must check `gmail_send` before queueing.
 
 ---
 
@@ -1329,7 +1501,7 @@ All tests must pass before merging to `main`:
 | `server-smoke-test` | Server builds, migrations run, health check | ❌ PR blocked                |
 | `promptfoo-tests`   | LLM prompt quality tests                    | ❌ PR blocked (can be flaky) |
 
-**Note**: E2E tests are NOT run in CI (too slow, too flaky). Run manually before major releases.
+**Note**: the `smoke-and-e2e` job in `ci.yml` also runs the Playwright suite on PRs.
 
 ---
 

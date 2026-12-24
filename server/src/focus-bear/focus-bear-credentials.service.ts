@@ -135,11 +135,8 @@ export class FocusBearCredentialsService {
     refreshToken: string,
     forceRenewal: boolean,
   ): Promise<FocusBearCredential | null> {
-    const cachedToken = decrypt(columns?.focusBearAccessToken);
-    const renewAt = columns?.focusBearAccessTokenRenewAt;
-    const isCachedTokenFresh =
-      cachedToken !== null && renewAt != null && renewAt.getTime() > Date.now();
-    if (isCachedTokenFresh && !forceRenewal) {
+    const cachedToken = this.freshAccessToken(columns);
+    if (cachedToken && !forceRenewal) {
       return {
         method: FOCUS_BEAR_CONNECTION_METHODS.OAUTH,
         accessToken: cachedToken,
@@ -187,14 +184,41 @@ export class FocusBearCredentialsService {
         error instanceof FocusBearOAuthError &&
         error.oauthError === FOCUS_BEAR_OAUTH.INVALID_GRANT_ERROR
       ) {
-        this.logger.warn(
-          `Focus Bear refused the refresh token for user ${userId}; the user must connect again`,
-        );
-        await this.usersService.update(userId, CLEARED_SIGN_IN_COLUMNS);
-        return null;
+        return this.endConnectionUnlessReplaced(userId, refreshToken);
       }
       throw error;
     }
+  }
+
+  /**
+   * A refresh token that was already rotated away is refused like a revoked
+   * one, and that is what a renewal sees when another server task renewed
+   * first, or the user signed in again while it was in flight. Only the token
+   * that was refused is cleared: a newer stored one is a live connection.
+   */
+  private async endConnectionUnlessReplaced(
+    userId: string,
+    refusedRefreshToken: string,
+  ): Promise<string | null> {
+    const stored = await this.load(userId);
+    if (decrypt(stored?.focusBearRefreshToken) !== refusedRefreshToken) {
+      return this.freshAccessToken(stored);
+    }
+    this.logger.warn(
+      `Focus Bear refused the refresh token for user ${userId}; the user must connect again`,
+    );
+    await this.usersService.update(userId, CLEARED_SIGN_IN_COLUMNS);
+    return null;
+  }
+
+  /** The stored access token, unless it's missing or due for renewal. */
+  private freshAccessToken(
+    columns: FocusBearCredentialColumns | null,
+  ): string | null {
+    const renewAt = columns?.focusBearAccessTokenRenewAt;
+    return renewAt != null && renewAt.getTime() > Date.now()
+      ? decrypt(columns?.focusBearAccessToken)
+      : null;
   }
 
   private accessTokenColumns(
@@ -209,7 +233,11 @@ export class FocusBearCredentialsService {
   private renewAtMs(expiresInSeconds: number | undefined): number {
     const now = Date.now();
     const latest = now + FOCUS_BEAR_OAUTH.MAX_ACCESS_TOKEN_AGE_MS;
-    if (expiresInSeconds === undefined) {
+    // Anything but a number (Auth0 always sends one) would store an invalid date.
+    if (
+      typeof expiresInSeconds !== "number" ||
+      !Number.isFinite(expiresInSeconds)
+    ) {
       return latest;
     }
     const beforeExpiry =

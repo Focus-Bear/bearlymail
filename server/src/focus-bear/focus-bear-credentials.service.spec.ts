@@ -129,6 +129,53 @@ describe("FocusBearCredentialsService", () => {
       expect(usersService.update).toHaveBeenCalledWith(USER_ID, CLEARED_OAUTH);
     });
 
+    it("keeps a connection that was renewed elsewhere while this renewal was refused", async () => {
+      const renewedElsewhere = columns({
+        focusBearRefreshToken: "refresh-from-another-task",
+        focusBearAccessToken: "access-from-another-task",
+        focusBearAccessTokenRenewAt: new Date(
+          NOW.getTime() + MILLISECONDS.HOUR,
+        ),
+      });
+      usersService.findOneWithFocusBearCredentials
+        .mockResolvedValueOnce(SIGNED_IN)
+        .mockResolvedValue(renewedElsewhere);
+      oauthClient.refresh.mockRejectedValue(
+        new FocusBearOAuthError(
+          FOCUS_BEAR_OAUTH.INVALID_GRANT_ERROR,
+          "Focus Bear token endpoint responded 403",
+        ),
+      );
+
+      await expect(
+        service.resolve(USER_ID, { forceRenewal: true }),
+      ).resolves.toEqual({
+        method: FOCUS_BEAR_CONNECTION_METHODS.OAUTH,
+        accessToken: "access-from-another-task",
+      });
+      expect(oauthClient.refresh).toHaveBeenCalledWith("refresh-1");
+      expect(usersService.update).not.toHaveBeenCalled();
+    });
+
+    it("renews daily when Focus Bear's expiry isn't a number", async () => {
+      oauthClient.refresh.mockResolvedValue({
+        access_token: "access-2",
+        refresh_token: "refresh-2",
+        expires_in: "soon",
+      });
+
+      await service.resolve(USER_ID, { forceRenewal: true });
+
+      expect(usersService.update).toHaveBeenCalledWith(
+        USER_ID,
+        expect.objectContaining({
+          focusBearAccessTokenRenewAt: new Date(
+            NOW.getTime() + FOCUS_BEAR_OAUTH.MAX_ACCESS_TOKEN_AGE_MS,
+          ),
+        }),
+      );
+    });
+
     it("keeps the connection when the refresh fails for another reason", async () => {
       oauthClient.refresh.mockRejectedValue(new Error("fetch failed"));
 

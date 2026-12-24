@@ -166,6 +166,7 @@ export class EmailsController {
       emails: result.emails,
       total: result.total,
       hasMore: result.hasMore,
+      isTruncated: result.isTruncated,
       page: pageNum,
       limit: pageSize,
     };
@@ -332,8 +333,10 @@ export class EmailsController {
         perf.finish();
         return { nextDelivery: nextTime };
       }
-      const nextTime =
-        this.batchScheduleService.getNextScheduledDeliveryTime(schedule);
+      // "Always on" delivers mail as it arrives, so there is no next batch to show.
+      const nextTime = schedule.isEnabled
+        ? this.batchScheduleService.getNextScheduledDeliveryTime(schedule)
+        : null;
       perf.finish();
       return { nextDelivery: nextTime };
     } catch (error) {

@@ -1,6 +1,16 @@
-import { json, NextFunction, Request, RequestHandler, Response } from "express";
+import {
+  json,
+  NextFunction,
+  raw,
+  Request,
+  RequestHandler,
+  Response,
+} from "express";
 
-import { MCP_SERVER } from "../constants/mcp-server.constants";
+import {
+  MCP_ATTACHMENT_UPLOADS,
+  MCP_SERVER,
+} from "../constants/mcp-server.constants";
 
 const parseMcpJson: RequestHandler = json({
   limit: MCP_SERVER.MAX_REQUEST_BODY,
@@ -24,4 +34,22 @@ export function mcpJsonBodyParser(
   next: NextFunction,
 ): void {
   parseMcpJson(req, res, next);
+}
+
+const parseUploadBytes: RequestHandler = raw({
+  type: () => true,
+  limit: MCP_ATTACHMENT_UPLOADS.MAX_BYTES,
+});
+
+/**
+ * Reads an attachment upload's body as raw bytes whatever Content-Type the
+ * client sent, so a JSON or form file isn't parsed into an object. Mounted
+ * before `mcpJsonBodyParser`, whose path prefix also covers this route.
+ */
+export function mcpAttachmentUploadBodyParser(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void {
+  parseUploadBytes(req, res, next);
 }

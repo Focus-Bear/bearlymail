@@ -31,6 +31,7 @@ function normaliseEmailAttachmentsList(raw: unknown): EmailAttachmentMeta[] {
   }
   return [];
 }
+import type { InboxPage } from "./email-inbox.types";
 import { CreateEmailOptions } from "./email-lifecycle.service";
 import { EmailDataWithOptionalThreadProps } from "./interfaces/email-data.interface";
 import { PerformanceTracker } from "./performance-tracker";
@@ -209,7 +210,7 @@ export class EmailsService {
       assigneeId?: string;
     },
     pagination?: { offset?: number; limit?: number },
-  ): Promise<{ emails: Email[]; total: number; hasMore: boolean }> {
+  ): Promise<InboxPage> {
     return this.emailServiceDeps.emailInboxService.getInbox({
       userId,
       includeBatched: _includeBatched,

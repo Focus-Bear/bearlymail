@@ -50,6 +50,10 @@ import { githubSignalsEmailFields } from "./email-github-signals.helper";
 import { groupEmailsByThread } from "./group-emails-by-thread.helper";
 import { LLMPriorityResultService } from "./llm-priority-result.service";
 import { LLMSummaryProcessorService } from "./llm-summary-processor.service";
+import {
+  findEmailsWithChangedRuleCategory,
+  type RuleCategoryChangeArgs,
+} from "./rule-category-change.helper";
 import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
 
 /** Delay in seconds before re-queuing a fallback email for retry. */
@@ -187,7 +191,7 @@ export class PriorityBatchAnalysisRunner {
       contexts: UserContext[];
       protoCategories: ProtoCategoryInput;
       tracker: JobPerformanceTracker;
-      /** Emails whose stale rule label was released — they skip triage. */
+      /** Emails whose stale rule label was released — they skip triage (as do emails a rule now moves). */
       forceFullAnalysisEmailIds?: ReadonlySet<string>;
     },
   ): Promise<void> {
@@ -204,12 +208,21 @@ export class PriorityBatchAnalysisRunner {
       emailsNeedingFullAnalysis,
       threadMapForPayload,
     );
+    const forceFullAnalysisEmailIds = await this.addRuleCategoryChanges(
+      userId,
+      opts.forceFullAnalysisEmailIds,
+      {
+        emails: emailsNeedingFullAnalysis,
+        threadsById: threadMapForPayload,
+        githubSignals,
+      },
+    );
     const batchEmails = withGithubFacts(
       buildBatchEmailPayloads(
         emailsNeedingFullAnalysis,
         threadMapForPayload,
         this.buildCategoryIdNameMap(contexts),
-        opts.forceFullAnalysisEmailIds,
+        forceFullAnalysisEmailIds,
       ),
       githubSignals,
     );
@@ -242,6 +255,28 @@ export class PriorityBatchAnalysisRunner {
       userId,
       buildBatchPriorityDebugPayloads(emailsNeedingFullAnalysis),
     );
+  }
+
+  /**
+   * The caller's force-full set plus every email a category rule now moves to
+   * a different category (see {@link findEmailsWithChangedRuleCategory}), so
+   * triage can't preserve the thread's old category over a matching rule.
+   */
+  private async addRuleCategoryChanges(
+    userId: string,
+    forceFullAnalysisEmailIds: ReadonlySet<string> | undefined,
+    batch: Omit<RuleCategoryChangeArgs, "userId">,
+  ): Promise<ReadonlySet<string>> {
+    const ruleChanged = await findEmailsWithChangedRuleCategory(
+      this.categoryRulesService,
+      { userId, ...batch },
+    );
+    if (ruleChanged.size > 0) {
+      this.logger.log(
+        `analyseAndApply: ${ruleChanged.size} email(s) skip triage because a category rule now files them elsewhere`,
+      );
+    }
+    return new Set([...(forceFullAnalysisEmailIds ?? []), ...ruleChanged]);
   }
 
   /**

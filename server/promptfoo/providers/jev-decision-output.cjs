@@ -34,15 +34,6 @@ function compose(plan, answers) {
         reason: verdictText("opt-out"),
       };
       break;
-    case "batch-priority-triage":
-      output = {
-        results: plan.candidates.map((key, index) => ({
-          key,
-          needsReanalysis: bool(`thread_${index}`),
-          reason: verdictText("reanalysis"),
-        })),
-      };
-      break;
     case "assess-category-rule-value":
       output = {
         makesSense: bool("makesSense"),

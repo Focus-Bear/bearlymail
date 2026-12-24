@@ -2,6 +2,8 @@ import { MCP_DRAFTS } from "../constants/mcp-server.constants";
 import { addressListChange, parseDraftAttachments } from "./mcp-draft-args";
 import { McpToolInputError } from "./mcp-tool-args";
 
+const UPLOAD_ID = "55555555-5555-4555-8555-555555555555";
+
 const base64Of = (text: string) => Buffer.from(text).toString("base64");
 
 function attachment(overrides: Record<string, unknown> = {}) {
@@ -68,6 +70,29 @@ describe("parseDraftAttachments", () => {
         ],
       }),
     ).toThrow(/at most 10 MB/);
+  });
+
+  it("takes a reference to an uploaded file alongside inline files, in order", () => {
+    expect(
+      parseDraftAttachments({
+        attachments: [{ attachmentId: UPLOAD_ID }, attachment()],
+      }),
+    ).toEqual([
+      { uploadId: UPLOAD_ID },
+      expect.objectContaining({ filename: "invoice.pdf" }),
+    ]);
+  });
+
+  it.each([
+    ["an attachmentId that is not an id", { attachmentId: "quote.pdf" }],
+    [
+      "an attachmentId together with inline content",
+      { attachmentId: UPLOAD_ID, contentBase64: base64Of("%PDF-1.4") },
+    ],
+  ])("rejects %s", (_label, item) => {
+    expect(() => parseDraftAttachments({ attachments: [item] })).toThrow(
+      McpToolInputError,
+    );
   });
 
   it("rejects a non-array or a non-object entry", () => {

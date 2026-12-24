@@ -9,6 +9,7 @@ import {
   PAT_SCOPES,
   PatScope,
 } from "../constants/personal-access-tokens.constants";
+import { McpAttachmentUploadsService } from "./mcp-attachment-uploads.service";
 import { McpCategoryMergeService } from "./mcp-category-merge.service";
 import { McpCategoryToolsService } from "./mcp-category-tools.service";
 import { McpDraftToolsService } from "./mcp-draft-tools.service";
@@ -65,6 +66,7 @@ export class McpServerToolsService {
     draftTools: McpDraftToolsService,
     categoryMerge: McpCategoryMergeService,
     suggestedCategoryTools: McpSuggestedCategoryToolsService,
+    attachmentUploads: McpAttachmentUploadsService,
     private readonly settingsWriteLimiter: McpSettingsWriteLimiter,
   ) {
     this.handlers = {
@@ -88,6 +90,8 @@ export class McpServerToolsService {
         draftTools.listDrafts(context.principal.userId, args),
       [MCP_TOOL_NAMES.DELETE_DRAFT]: (context, args) =>
         draftTools.deleteDraft(context.principal.userId, args),
+      [MCP_TOOL_NAMES.CREATE_ATTACHMENT_UPLOAD]: (context, args) =>
+        attachmentUploads.createUpload(context.principal.userId, args),
       [MCP_TOOL_NAMES.LIST_CATEGORIES]: (context) =>
         categoryTools.listCategories(context),
       [MCP_TOOL_NAMES.GET_CATEGORY]: (context, args) =>

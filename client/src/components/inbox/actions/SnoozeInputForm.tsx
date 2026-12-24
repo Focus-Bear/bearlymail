@@ -1,16 +1,15 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 import { Email } from 'types/email';
-import { humanizeDuration } from 'utils/parseDuration';
 import { captureEvent } from 'utils/posthog';
 
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
 import { COLOR_TRANSPARENT } from 'constants/colors';
 import { OPACITY_DISABLED, OPACITY_FULL } from 'constants/numbers';
-import { SNOOZE_PREVIEW_KEYS } from 'constants/snooze';
 import { KEY_ENTER, KEY_ESCAPE, STRING_NONE } from 'constants/strings';
 import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
+import { useSnoozePreview } from 'hooks/useSnoozePreview';
 
 const labelStyle: React.CSSProperties = {
   fontSize: theme.typography.fontSize.xs,
@@ -86,19 +85,14 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
   onConfirm,
   onCancel,
 }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { isMobile } = useResponsiveBreakpoints();
-  const hasValue = snoozeValue?.trim();
-  const preview = useMemo(
-    () => humanizeDuration(snoozeValue, i18n.language, undefined, SNOOZE_PREVIEW_KEYS),
-    [snoozeValue, i18n.language]
-  );
-  const humanizedPreview = preview ? t(preview.i18nKey, preview.values) : null;
+  const { previewText, hintText, canConfirm } = useSnoozePreview(snoozeValue);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === KEY_ENTER) {
       event.preventDefault();
-      if (hasValue) {
+      if (canConfirm) {
         onConfirm();
       }
     }
@@ -132,23 +126,23 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
         />
         <button
           onClick={() => {
-            if (hasValue) {
+            if (canConfirm) {
               onConfirm();
             }
           }}
-          disabled={!hasValue}
+          disabled={!canConfirm}
           style={{
             padding: `${theme.spacing.xs} ${theme.spacing.sm}`,
             borderRadius: theme.borderRadius.sm,
-            backgroundColor: hasValue
+            backgroundColor: canConfirm
               ? theme.colors.primary.main
               : theme.colors.background.subtle,
-            color: hasValue ? 'white' : theme.colors.text.tertiary,
+            color: canConfirm ? 'white' : theme.colors.text.tertiary,
             border: STRING_NONE,
-            cursor: hasValue ? 'pointer' : 'not-allowed',
+            cursor: canConfirm ? 'pointer' : 'not-allowed',
             fontSize: theme.typography.fontSize.xs,
             fontWeight: theme.typography.fontWeight.medium,
-            opacity: hasValue ? OPACITY_FULL : OPACITY_DISABLED,
+            opacity: canConfirm ? OPACITY_FULL : OPACITY_DISABLED,
             ...(isMobile ? mobileButtonSizing : {}),
           }}
         >
@@ -164,9 +158,14 @@ export const SnoozeInputForm: React.FC<SnoozeInputFormProps> = ({
           {t('common.cancel')}
         </button>
       </div>
-      {humanizedPreview && (
+      {previewText && (
         <span data-testid="snooze-humanized-preview" style={previewStyle}>
-          {humanizedPreview}
+          {previewText}
+        </span>
+      )}
+      {hintText && (
+        <span data-testid="snooze-hint" role="status" style={previewStyle}>
+          {hintText}
         </span>
       )}
     </div>

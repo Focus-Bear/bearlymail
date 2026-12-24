@@ -75,6 +75,27 @@ export const MCP_DRAFTS = {
   EMAIL_DETAIL_PATH: "/email",
 } as const;
 
+const ATTACHMENT_UPLOAD_TTL_MINUTES = 15;
+
+/**
+ * Upload slots for draft attachments (create_attachment_upload). An assistant
+ * can't practically write a file's base64 into a tool call, so it reserves a
+ * slot, PUTs the file's bytes to it over plain HTTP, and passes the slot's id
+ * to create_draft/update_draft.
+ */
+export const MCP_ATTACHMENT_UPLOADS = {
+  ROUTE: `${MCP_SERVER.ROUTE}/attachment-uploads`,
+  ID_PARAM: "id",
+  /** Prefix of the one-time secret that authorises the PUT. */
+  SECRET_PREFIX: "bm_upl_",
+  TTL_MINUTES: ATTACHMENT_UPLOAD_TTL_MINUTES,
+  TTL_MS: ATTACHMENT_UPLOAD_TTL_MINUTES * MILLISECONDS.MINUTE,
+  /** Unexpired slots one user may hold at once, so storage stays bounded. */
+  MAX_PENDING_PER_USER: 20,
+  /** One file can be as large as a whole draft's attachments together. */
+  MAX_BYTES: MCP_DRAFTS.MAX_ATTACHMENT_TOTAL_BYTES,
+} as const;
+
 /** Limits and audit names for the category/rule settings tools. */
 export const MCP_SETTINGS = {
   /** Most rules one bulk call (delete_rules, set_rules_enabled) may touch. */
@@ -128,6 +149,7 @@ export const MCP_TOOL_NAMES = {
   UPDATE_DRAFT: "update_draft",
   LIST_DRAFTS: "list_drafts",
   DELETE_DRAFT: "delete_draft",
+  CREATE_ATTACHMENT_UPLOAD: "create_attachment_upload",
   LIST_CATEGORIES: "list_categories",
   GET_CATEGORY: "get_category",
   CREATE_CATEGORY: "create_category",

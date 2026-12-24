@@ -64,6 +64,7 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
   let mockTracker: jest.Mocked<JobPerformanceTracker>;
   let mockCheckAiCapacity: jest.Mock;
   let mockStaleRuleRelease: jest.Mock;
+  let mockPeekMatchingRule: jest.Mock;
   let mockSummaryProcessor: {
     tryIncrementalAnalysis: jest.Mock;
     ensureThreadSummaryFresh: jest.Mock;
@@ -121,6 +122,7 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
     } as unknown as jest.Mocked<Repository<EmailThread>>;
 
     mockStaleRuleRelease = jest.fn().mockResolvedValue(false);
+    mockPeekMatchingRule = jest.fn().mockResolvedValue({ match: null });
 
     mockTracker = {
       startPhase: jest.fn(),
@@ -202,6 +204,8 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
         {
           provide: CategoryRulesService,
           useValue: {
+            loadRuleEvaluationSet: jest.fn().mockResolvedValue({}),
+            peekMatchingRuleWithTrace: mockPeekMatchingRule,
             findMatchingRuleWithTrace: jest.fn().mockResolvedValue({
               match: null,
               snapshot: {
@@ -501,6 +505,48 @@ describe("LLMPriorityBatchService — SQS dispatch path", () => {
       expect(mockStaleRuleRelease).toHaveBeenCalledWith(
         expect.objectContaining({ userId: USER_ID, workerId: "worker-1" }),
       );
+      const [batchEmails] =
+        mockPriorityAnalysis.analyzePriorityBatch.mock.calls[0];
+      const byKey = new Map(
+        batchEmails.map((email) => [email.emailKey, email]),
+      );
+      expect(byKey.get("email-1")?.existingUrgencyScore).toBeUndefined();
+      expect(byKey.get("email-2")?.existingUrgencyScore).toBe(30);
+    });
+
+    it("sends an email that a category rule now files elsewhere to full analysis (no triage)", async () => {
+      jest
+        .spyOn(service, "shouldSkipPriorityRecalculation")
+        .mockResolvedValue(false);
+      mockThreadRepository.find.mockResolvedValue([
+        {
+          id: EMAIL_THREAD_ID_1,
+          categoryId: "bug-reports",
+          categorySource: "priority",
+          prioritySource: "llm",
+          urgencyScore: 40,
+        },
+        {
+          id: EMAIL_THREAD_ID_2,
+          categoryId: "qa-passed",
+          categorySource: "priority",
+          prioritySource: "llm",
+          urgencyScore: 30,
+        },
+      ] as unknown as EmailThread[]);
+      // Both new replies match the QA-passed rule; only thread 1 is filed
+      // somewhere else, so only it has a category to change.
+      mockPeekMatchingRule.mockResolvedValue({
+        match: { categoryId: "qa-passed", categoryName: "QA passed" },
+      });
+
+      await service.runBatchRefinement(
+        USER_ID,
+        ["email-1", "email-2"],
+        "worker-1",
+        mockTracker,
+      );
+
       const [batchEmails] =
         mockPriorityAnalysis.analyzePriorityBatch.mock.calls[0];
       const byKey = new Map(

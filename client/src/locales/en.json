@@ -39,7 +39,9 @@
     "checkmark": "✓",
     "confirmDelete": "Confirm Delete",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "submit": "Submit",
+    "submitting": "Submitting..."
   },
   "auth": {
     "loginTitle": "Welcome Back",
@@ -177,6 +179,10 @@
         "description": "Google's permission screen let you sign in without allowing Gmail access, so BearlyMail can't see your inbox. Sign in again and, on the Google screen, tick the box to read your email.",
         "grantButton": "Allow Gmail access"
       },
+      "microsoftConsentNeeded": {
+        "title": "BearlyMail doesn't have access to your Microsoft account yet",
+        "description": "If you asked your work or school admin to approve BearlyMail, sign in again once they've approved it. If you pressed Cancel on Microsoft's screen, sign in again and choose Accept."
+      },
       "generic": {
         "title": "Authentication Error"
       }
@@ -250,7 +256,9 @@
     "snoozePreviewToday": "Reappears today at {{time}}",
     "snoozePreviewTomorrow": "Reappears tomorrow at {{time}}",
     "snoozePreviewDate": "Reappears {{date}} at {{time}}",
-    "toggleStar": "Toggle star"
+    "toggleStar": "Toggle star",
+    "snoozeNotUnderstood": "Not sure when that is. Try '4h', '5pm', 'Wed 3pm' or 'tomorrow'.",
+    "snoozeInPast": "That time has already passed. Pick a later one."
   },
   "inbox": {
     "title": "Inbox",
@@ -1263,12 +1271,12 @@
       "bodyPhrasesField": "Body contains — one phrase per line, any match",
       "bodyPhrasesPlaceholder": "invoice number\npayment due",
       "bodyPhrasesHelp": "Plain text from the email body is searched (case-insensitive). Any non-empty line that appears in the message satisfies the body condition.",
-      "subjectNotContainsField": "Subject does NOT contain — one phrase per line (optional)",
+      "subjectNotContainsField": "Subject does NOT contain — one phrase per line",
       "subjectNotContainsPlaceholder": "Issue #\nDiscussion",
-      "subjectNotContainsHelp": "Optional. The rule fails to match if ANY of these phrases appears in the subject. Use to disambiguate from closely-related categories (e.g. exclude \"Issue #\" so a PR-specific rule does not match GitHub issue notifications).",
-      "bodyNotContainsField": "Body does NOT contain — one phrase per line (optional)",
+      "subjectNotContainsHelp": "The rule fails to match if ANY of these phrases appears in the subject. Add at least one NOT-contains phrase (subject or body). Use to disambiguate from closely-related categories (e.g. exclude \"Issue #\" so a PR-specific rule does not match GitHub issue notifications).",
+      "bodyNotContainsField": "Body does NOT contain — one phrase per line",
       "bodyNotContainsPlaceholder": "unsubscribe link\ndigest summary",
-      "bodyNotContainsHelp": "Optional. The rule fails to match if ANY of these phrases appears in the body. Useful when the same sender produces both wanted and unwanted notifications.",
+      "bodyNotContainsHelp": "The rule fails to match if ANY of these phrases appears in the body. Add at least one NOT-contains phrase (subject or body). Useful when the same sender produces both wanted and unwanted notifications.",
       "bodyPhraseSeparator": " · ",
       "notificationSubtypeField": "Notification type is any of",
       "githubStateField": "GitHub PR/issue state is any of",
@@ -5817,7 +5825,7 @@
       "titleEmphasis": "Let's get you set up.",
       "lede": "Three things will happen in the next two minutes. After that, your inbox stops interrupting you.",
       "prop1Title": "Your inbox is connected",
-      "prop1Body": "Gmail or Outlook. Nothing moves, no new address. You can keep using it directly any time.",
+      "prop1Body": "Your own email account. Nothing moves, no new address. You can keep using it directly any time.",
       "prop1BodyAppleMail": "Apple Mail on this Mac. Nothing moves, no new address. You can keep using Mail.app directly any time.",
       "prop1BodyGmailReadOnly": "Gmail, read-only for now: BearlyMail can see your email but can't change or send anything. The first time you archive, snooze or reply, we'll ask Google for that permission.",
       "prop2Title": "Choose when email arrives",

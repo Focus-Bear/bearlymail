@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
 import { COLOR_TRANSPARENT } from 'constants/colors';
@@ -16,11 +17,12 @@ interface ModalFooterProps {
 export const ModalFooter: React.FC<ModalFooterProps> = ({
   onCancel,
   onSubmit,
-  submitLabel = 'Submit',
-  cancelLabel = 'Cancel',
+  submitLabel,
+  cancelLabel,
   isSubmitting = false,
   canSubmit = true,
 }) => {
+  const { t } = useTranslation();
   const isDisabled = !canSubmit || isSubmitting;
 
   return (
@@ -38,7 +40,7 @@ export const ModalFooter: React.FC<ModalFooterProps> = ({
           fontWeight: theme.typography.fontWeight.medium,
         }}
       >
-        {cancelLabel}
+        {cancelLabel ?? t('common.cancel')}
       </button>
       <button
         onClick={onSubmit}
@@ -54,7 +56,7 @@ export const ModalFooter: React.FC<ModalFooterProps> = ({
           fontWeight: theme.typography.fontWeight.medium,
         }}
       >
-        {isSubmitting ? 'Submitting...' : submitLabel}
+        {isSubmitting ? t('common.submitting') : (submitLabel ?? t('common.submit'))}
       </button>
     </div>
   );

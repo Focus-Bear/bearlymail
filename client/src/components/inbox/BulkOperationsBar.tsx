@@ -42,6 +42,7 @@ export const BulkOperationsBar: React.FC<BulkOperationsBarProps> = ({
         borderRadius: theme.borderRadius.md,
         margin: theme.spacing.md,
         display: 'flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: theme.spacing.md,

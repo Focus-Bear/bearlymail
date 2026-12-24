@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { In, Repository } from "typeorm";
+import { In, IsNull, Repository } from "typeorm";
 
 import {
   AUTO_ARCHIVE_PROPOSAL_CONFIG,
@@ -21,11 +21,13 @@ import {
   WorkflowActionArchive,
   WorkflowCondition,
 } from "../workflows/types/workflow.types";
+import { normalizeSenderName } from "../workflows/workflow-condition-matcher";
 import { WorkflowsService } from "../workflows/workflows.service";
 import { AutoArchiveMailboxLoader } from "./auto-archive-mailbox.loader";
 import {
   ApproveProposalDto,
   ArchiveRuleCondition,
+  ArchiveRuleEdits,
   ArchiveRuleKeywords,
   AutoArchiveProposalView,
   ProposalDraft,
@@ -54,11 +56,17 @@ function windowStart(now: Date): Date {
 function conditionFingerprint(condition: ArchiveRuleCondition): string {
   const canonical = (patterns: string[]) =>
     patterns.map((pattern) => pattern.trim().toLowerCase()).sort();
+  // Appended only when set, so a rule without a name keeps the key it was
+  // stored (and dismissed) under before names existed.
+  const senderName = condition.senderName
+    ? [normalizeSenderName(condition.senderName).toLowerCase()]
+    : [];
   return computeFingerprintHmac(
     JSON.stringify([
       condition.senderPattern.trim().toLowerCase(),
       canonical(condition.subjectPatterns),
       canonical(condition.bodyPatterns),
+      ...senderName,
     ]),
   );
 }
@@ -75,6 +83,7 @@ function toView(proposal: AutoArchiveProposal): AutoArchiveProposalView {
     status: proposal.status,
     scope: proposal.scope,
     senderDisplay: proposal.senderDisplay,
+    senderNames: proposal.senderNames ?? [],
     condition: proposal.condition,
     evidence: proposal.evidence,
     workflowRuleId: proposal.workflowRuleId,
@@ -121,9 +130,11 @@ export class AutoArchiveProposalsService {
       windowStart(now),
       since,
     );
+    const missingNames = await this.senderKeysMissingNames(userId);
     const due = groups.filter(
       (group) =>
         fullScan ||
+        missingNames.has(group.senderKey) ||
         group.newSinceScan >=
           AUTO_ARCHIVE_PROPOSAL_CONFIG.RESCAN_MIN_NEW_EMAILS,
     );
@@ -153,6 +164,22 @@ export class AutoArchiveProposalsService {
       ageMs >=
       AUTO_ARCHIVE_PROPOSAL_CONFIG.FULL_RESCAN_AFTER_DAYS * MILLISECONDS.DAY
     );
+  }
+
+  /**
+   * Senders with a pending proposal mined before sender names were recorded;
+   * re-mined on the next run so the user can narrow them to one name.
+   */
+  private async senderKeysMissingNames(userId: string): Promise<Set<string>> {
+    const unnamed = await this.proposalRepository.find({
+      where: {
+        userId,
+        status: AUTO_ARCHIVE_PROPOSAL_STATUS.PENDING,
+        senderNames: IsNull(),
+      },
+      select: { id: true, senderKey: true },
+    });
+    return new Set(unnamed.map((proposal) => proposal.senderKey));
   }
 
   /** Conditions of the user's enabled archive workflows — never re-proposed. */
@@ -220,6 +247,7 @@ export class AutoArchiveProposalsService {
         status: AUTO_ARCHIVE_PROPOSAL_STATUS.PENDING,
         conditionKey,
         senderDisplay: draft.senderDisplay,
+        senderNames: draft.senderNames,
         condition: draft.condition,
         evidence: draft.evidence,
       });
@@ -323,6 +351,16 @@ export class AutoArchiveProposalsService {
     return edited;
   }
 
+  /** The proposal's condition with the user's keyword and sender-name choices. */
+  private withEdits(
+    condition: ArchiveRuleCondition,
+    edits: ArchiveRuleEdits,
+  ): ArchiveRuleCondition {
+    const edited = this.withKeywords(condition, edits.keywords);
+    const senderName = normalizeSenderName(edits.senderName ?? "");
+    return senderName ? { ...edited, senderName } : edited;
+  }
+
   /**
    * Replays edited keywords over the sender's mail so the user sees what the
    * rule would have archived — including anything they opened — before
@@ -331,10 +369,10 @@ export class AutoArchiveProposalsService {
   async preview(
     userId: string,
     id: string,
-    keywords: ArchiveRuleKeywords,
+    edits: ArchiveRuleEdits,
   ): Promise<ProposalPreviewResult> {
     const proposal = await this.findPending(userId, id);
-    const condition = this.withKeywords(proposal.condition, keywords);
+    const condition = this.withEdits(proposal.condition, edits);
     const emails = await this.mailboxLoader.loadGroupEmails(
       userId,
       proposal.memberSenderKeys,
@@ -359,7 +397,7 @@ export class AutoArchiveProposalsService {
     dto: ApproveProposalDto,
   ): Promise<AutoArchiveProposalView> {
     const proposal = await this.findPending(userId, id);
-    const condition = this.withKeywords(proposal.condition, dto.keywords);
+    const condition = this.withEdits(proposal.condition, dto);
     const rule = await this.workflowsService.create(userId, {
       name: dto.name,
       enabled: true,

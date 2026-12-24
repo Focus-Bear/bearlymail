@@ -19,7 +19,12 @@ export interface AutoArchiveProposalsState {
   isLoading: boolean;
   hasLoadError: boolean;
   isScanQueued: boolean;
-  approve: (proposal: AutoArchiveProposal, name: string, keywords?: ArchiveRuleKeywords) => Promise<void>;
+  approve: (
+    proposal: AutoArchiveProposal,
+    name: string,
+    keywords?: ArchiveRuleKeywords,
+    senderName?: string | null
+  ) => Promise<void>;
   dismiss: (proposal: AutoArchiveProposal) => Promise<void>;
   scan: () => Promise<void>;
 }
@@ -68,11 +73,12 @@ export function useAutoArchiveProposals(onApproved?: () => void): AutoArchivePro
   );
 
   const approve = useCallback(
-    async (proposal: AutoArchiveProposal, name: string, keywords?: ArchiveRuleKeywords) => {
-      await approveAutoArchiveProposal(proposal.id, name, keywords);
+    async (proposal: AutoArchiveProposal, name: string, keywords?: ArchiveRuleKeywords, senderName?: string | null) => {
+      await approveAutoArchiveProposal(proposal.id, name, keywords, senderName);
       captureEvent(ANALYTICS_EVENTS.AUTO_ARCHIVE_PROPOSAL_APPROVED, {
         scope: proposal.scope,
         edited: isEdited(proposal, keywords),
+        narrowedToSenderName: Boolean(senderName),
         matched: proposal.evidence.window.matched,
       });
       removeProposal(proposal.id);

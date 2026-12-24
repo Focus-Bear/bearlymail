@@ -2,6 +2,8 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { SENDER_NAME_MATCH } from 'constants/workflowConditions';
+
 import { ConditionBuilder } from './ConditionBuilder';
 import { WorkflowCondition } from './types';
 
@@ -48,6 +50,23 @@ describe('ConditionBuilder', () => {
     const removeButtons = screen.getAllByLabelText('common.remove');
     await userEvent.click(removeButtons[removeButtons.length - 1]);
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ bodyPatterns: [] }));
+  });
+
+  it('adds a sender-name pattern and offers an exact-match toggle once it has one', async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<ConditionBuilder condition={condition} onChange={onChange} categoryNamesById={{}} />);
+
+    expect(screen.queryByText('settings.workflows.condition.fromNameExact')).not.toBeInTheDocument();
+    await userEvent.type(
+      screen.getByPlaceholderText('settings.workflows.condition.fromNamePlaceholder'),
+      'Melbourne Rust Meetup{enter}'
+    );
+    const withName = { ...condition, fromNamePatterns: ['Melbourne Rust Meetup'] };
+    expect(onChange).toHaveBeenCalledWith(withName);
+
+    rerender(<ConditionBuilder condition={withName} onChange={onChange} categoryNamesById={{}} />);
+    await userEvent.click(screen.getByLabelText('settings.workflows.condition.fromNameExact'));
+    expect(onChange).toHaveBeenLastCalledWith({ ...withName, fromNameMatch: SENDER_NAME_MATCH.EXACT });
   });
 
   it('names the category a category-scoped workflow runs on', () => {

@@ -1,4 +1,5 @@
 import { AUTO_ARCHIVE_PROPOSAL_CONFIG } from "../constants/auto-archive-proposal.constants";
+import { SENDER_NAME_MATCH } from "../constants/workflow-condition.constants";
 import { WorkflowCondition } from "../workflows/types/workflow.types";
 import { matchesWorkflowCondition } from "../workflows/workflow-condition-matcher";
 import {
@@ -12,8 +13,15 @@ import { tallyEngagement } from "./engagement.helper";
 export function toWorkflowCondition(
   condition: ArchiveRuleCondition,
 ): WorkflowCondition {
+  const senderName = condition.senderName
+    ? {
+        fromNamePatterns: [condition.senderName],
+        fromNameMatch: SENDER_NAME_MATCH.EXACT,
+      }
+    : {};
   return {
     fromPatterns: [condition.senderPattern],
+    ...senderName,
     subjectPatterns: condition.subjectPatterns,
     bodyPatterns: condition.bodyPatterns,
     categories: [],
@@ -39,6 +47,7 @@ export function matchingEmails(
   return emails.filter((email) =>
     matchesWorkflowCondition(condition, {
       from: email.from,
+      fromName: email.fromName,
       subject: email.subject,
       body: email.body,
       category: "",

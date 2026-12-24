@@ -86,6 +86,8 @@ type Engagement = (typeof KIND)[keyof typeof KIND];
 
 interface Template {
   from: string;
+  /** Sender display name; most notifiers in the fixture send without one. */
+  fromName?: string;
   subject: () => string;
   body: () => string;
   count: number;
@@ -145,6 +147,7 @@ function generate([name, template]: [string, Template]): AnalysedEmail[] {
     return {
       id,
       from: template.from,
+      fromName: template.fromName ?? "",
       subject,
       body,
       receivedAt,

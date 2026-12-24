@@ -1,8 +1,13 @@
+import { SENDER_NAME_MATCH } from "../../constants/workflow-condition.constants";
 import { WorkflowCondition } from "../types/workflow.types";
-import { matchesWorkflowCondition } from "../workflow-condition-matcher";
+import {
+  matchesWorkflowCondition,
+  normalizeSenderName,
+} from "../workflow-condition-matcher";
 
 const input = {
   from: "notifications@github.com",
+  fromName: "GitHub",
   subject:
     "[Focus-Bear/Mac-App] Run failed: Check Translations - main (abc1234)",
   body: "Check Translations: Some jobs were not successful",
@@ -66,5 +71,96 @@ describe("matchesWorkflowCondition", () => {
     expect(
       matchesWorkflowCondition(condition({ priorityLevels: ["low"] }), input),
     ).toBe(true);
+  });
+
+  describe("sender name", () => {
+    const SHARED_ADDRESS = "info@email.meetup.com";
+    const meetup = (fromName: string) => ({
+      ...input,
+      from: SHARED_ADDRESS,
+      fromName,
+    });
+    const archiveOneGroup = condition({
+      fromPatterns: [SHARED_ADDRESS],
+      fromNamePatterns: ["Men's ADHD Support Group National"],
+      fromNameMatch: SENDER_NAME_MATCH.EXACT,
+    });
+
+    it("archives one sender on a shared address and keeps the others", () => {
+      expect(
+        matchesWorkflowCondition(
+          archiveOneGroup,
+          meetup('"Men\'s ADHD Support Group National"'),
+        ),
+      ).toBe(true);
+      expect(
+        matchesWorkflowCondition(
+          archiveOneGroup,
+          meetup("Melbourne Rust Meetup"),
+        ),
+      ).toBe(false);
+    });
+
+    it("compares exact names ignoring case, outer quotes and spacing", () => {
+      expect(
+        matchesWorkflowCondition(
+          archiveOneGroup,
+          meetup("  men's adhd  SUPPORT group national "),
+        ),
+      ).toBe(true);
+      expect(
+        matchesWorkflowCondition(
+          archiveOneGroup,
+          meetup("Men's ADHD Support Group National Melbourne"),
+        ),
+      ).toBe(false);
+    });
+
+    it("ANDs the name with the address", () => {
+      expect(
+        matchesWorkflowCondition(archiveOneGroup, {
+          ...input,
+          from: "someone@example.com",
+          fromName: "Men's ADHD Support Group National",
+        }),
+      ).toBe(false);
+    });
+
+    it("uses pattern syntax (substring, glob, regex) when not exact", () => {
+      const contains = (pattern: string) =>
+        condition({
+          fromNamePatterns: [pattern],
+          fromNameMatch: SENDER_NAME_MATCH.CONTAINS,
+        });
+      const name = meetup("Jimmy Clare via LinkedIn");
+      expect(matchesWorkflowCondition(contains("via linkedin"), name)).toBe(
+        true,
+      );
+      expect(matchesWorkflowCondition(contains("* via LinkedIn"), name)).toBe(
+        true,
+      );
+      expect(matchesWorkflowCondition(contains("/^jimmy/i"), name)).toBe(true);
+      expect(matchesWorkflowCondition(contains("via GitHub"), name)).toBe(
+        false,
+      );
+    });
+
+    it("leaves rules without name patterns matching any name, or none", () => {
+      const addressOnly = condition({ fromPatterns: [SHARED_ADDRESS] });
+      expect(matchesWorkflowCondition(addressOnly, meetup("Anything"))).toBe(
+        true,
+      );
+      expect(matchesWorkflowCondition(addressOnly, meetup(""))).toBe(true);
+      expect(matchesWorkflowCondition(archiveOneGroup, meetup(""))).toBe(false);
+    });
+  });
+});
+
+describe("normalizeSenderName", () => {
+  it("drops outer quotes and collapses whitespace", () => {
+    expect(normalizeSenderName('  "Acme   Alerts" ')).toBe("Acme Alerts");
+    expect(normalizeSenderName("'Acme'")).toBe("Acme");
+    expect(normalizeSenderName("Men's Group")).toBe("Men's Group");
+    expect(normalizeSenderName("")).toBe("");
   });
 });

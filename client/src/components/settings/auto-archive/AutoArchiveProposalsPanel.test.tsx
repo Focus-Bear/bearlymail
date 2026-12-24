@@ -186,6 +186,13 @@ describe('AutoArchiveProposalsPanel', () => {
       expect(mockedAxios.post).not.toHaveBeenCalled();
     });
 
+    it('keeps the sender names and address out of analytics autocapture', async () => {
+      renderPanel();
+
+      const picker = await screen.findByLabelText('settings.autoArchive.senderName.pickerLabel');
+      expect(picker.closest('.ph-no-capture')).not.toBeNull();
+    });
+
     it('re-checks and approves the rule narrowed to the chosen sender name', async () => {
       renderPanel();
 

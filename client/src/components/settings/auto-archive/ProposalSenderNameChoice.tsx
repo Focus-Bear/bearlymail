@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
+import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
+
 interface ProposalSenderNameChoiceProps {
   proposalId: string;
   senderPattern: string;
@@ -48,7 +50,11 @@ export const ProposalSenderNameChoice: React.FC<ProposalSenderNameChoiceProps> =
   };
 
   return (
-    <fieldset style={{ border: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+    // The labels and options show sender names and the address, which are mail content.
+    <fieldset
+      className={POSTHOG_NO_CAPTURE_CLASS}
+      style={{ border: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}
+    >
       <legend style={{ ...theme.typography.body.small, fontWeight: 600, padding: 0, marginBottom: 4 }}>
         {t('settings.autoArchive.senderName.legend')}
       </legend>

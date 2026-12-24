@@ -298,6 +298,7 @@ export class AuthController {
       req.user.userId,
       req.user.email,
       body.token,
+      req.user.authTime,
     );
     if (!result) throw new UnauthorizedException("Invalid TOTP code");
     const isProduction = process.env.NODE_ENV === NODE_ENV_VALUES.PRODUCTION;
@@ -383,7 +384,7 @@ export class AuthController {
         frontendUrl,
       );
     if (grantRedirect) return res.redirect(grantRedirect);
-    const consentRetry = takeGoogleConsentRetry(req, res);
+    const consentRetry = takeGoogleConsentRetry(req, res, state);
     if (consentRetry) return res.redirect(consentRetry);
     if (req.authError || req.user?.authFailed) {
       return this.redirectWithAuthError(

@@ -938,11 +938,14 @@ export class AuthService {
    * enforced as a recency window (MFA_ELEVATION_TTL_MS) by AdminGuard, not by the
    * token/cookie expiring — so a stale elevation prompts re-verification for admin
    * endpoints instead of logging the user out of the whole app (SAQ Q35 / GAP-2).
+   * `authTime` is the session's sign-in time: carrying it over keeps the
+   * absolute session lifetime counting from sign-in, not from this code.
    */
   async verifyMfaAndElevate(
     userId: string,
     email: string,
     token: string,
+    authTime?: number,
   ): Promise<{ access_token: string } | null> {
     const valid = await this.totpService.verifyMfa(userId, token);
     if (!valid) return null;
@@ -952,6 +955,7 @@ export class AuthService {
       email,
       mfaVerified: true,
       mfaVerifiedAt: Date.now(),
+      ...(authTime === undefined ? {} : { authTime }),
     });
     this.logger.log(`[MFA] Elevated JWT issued for user ${userId}`);
     return { access_token: elevatedToken };

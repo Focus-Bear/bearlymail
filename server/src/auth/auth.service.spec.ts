@@ -1082,6 +1082,23 @@ describe("AuthService", () => {
       expect(signOptions).toBeUndefined();
     });
 
+    it("keeps the session's sign-in time so elevating does not restart the 30-day cap", async () => {
+      totpService.verifyMfa.mockResolvedValue(true);
+      jwtService.sign.mockReturnValue("elevated-jwt");
+      const authTime = Date.now() - 1000;
+
+      await service.verifyMfaAndElevate(
+        mockUser.id,
+        mockUser.email,
+        "123456",
+        authTime,
+      );
+
+      expect(jwtService.sign).toHaveBeenCalledWith(
+        expect.objectContaining({ mfaVerified: true, authTime }),
+      );
+    });
+
     it("should return null when TOTP token is invalid", async () => {
       totpService.verifyMfa.mockResolvedValue(false);
 

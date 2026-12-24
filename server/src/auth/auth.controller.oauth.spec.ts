@@ -251,6 +251,26 @@ describe("AuthController OAuth callbacks", () => {
       );
     });
 
+    it("never restarts a connect flow as a plain sign-in", async () => {
+      const res = createMockResponse();
+
+      await controller.googleAuthRedirect(
+        {
+          authError: new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE),
+          user: { authFailed: true },
+        },
+        asResponse(res),
+        "signed-connect-state",
+      );
+
+      expect(res.redirect).toHaveBeenCalledWith(
+        expectedErrorRedirect(
+          GOOGLE_CONSENT_REQUIRED_MESSAGE,
+          OAUTH_ERROR_TYPES.AUTH_ERROR,
+        ),
+      );
+    });
+
     it("shows the error instead of looping when the consent screen still gave no refresh token", async () => {
       const res = createMockResponse();
 

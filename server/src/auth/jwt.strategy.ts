@@ -11,7 +11,10 @@ import { MILLISECONDS } from "../constants/time-constants";
 import { UsersService } from "../users/users.service";
 import { jwtCookieOptions } from "./jwt-cookie.util";
 import { readCookie } from "./read-cookie.util";
-import { planSessionRenewal } from "./session-renewal";
+import {
+  isSessionPastMaxLifetime,
+  planSessionRenewal,
+} from "./session-renewal";
 
 interface JwtPayload {
   sub: string;
@@ -68,7 +71,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   async validate(req: Request, payload: JwtPayload) {
     // A step-up token only confirms a sensitive action (X-Step-Up-Token); it
     // is signed with the same key but must never work as a session.
-    if (payload.stepUp) {
+    if (payload.stepUp || isSessionPastMaxLifetime(payload, Date.now())) {
       throw new UnauthorizedException();
     }
     const user = await this.usersService.findOneForAuth(payload.sub);
@@ -111,6 +114,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       email: user.email,
       mfaVerified: payload.mfaVerified === true,
       mfaVerifiedAt: payload.mfaVerifiedAt,
+      authTime: payload.authTime,
     };
   }
 

@@ -4,7 +4,7 @@ import { JwtService } from "@nestjs/jwt";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Request } from "express";
 
-import { AUTH_CONSTANTS } from "../constants/auth-constants";
+import { AUTH_CONSTANTS, SESSION_RENEWAL } from "../constants/auth-constants";
 import { MILLISECONDS } from "../constants/time-constants";
 import { UsersService } from "../users/users.service";
 import { JwtStrategy } from "./jwt.strategy";
@@ -300,6 +300,31 @@ describe("JwtStrategy", () => {
       await strategy.validate(req, { sub: "user-123", iat: secondsAgo(0) });
 
       expect(res.cookie).not.toHaveBeenCalled();
+    });
+
+    it("rejects a session that has passed its absolute lifetime, however new the token", async () => {
+      const { req, res } = cookieRequest();
+
+      await expect(
+        strategy.validate(req, {
+          sub: "user-123",
+          mfaVerified: true,
+          iat: secondsAgo(MILLISECONDS.HOUR),
+          authTime: Date.now() - SESSION_RENEWAL.MAX_LIFETIME_MS,
+        }),
+      ).rejects.toThrow(UnauthorizedException);
+      expect(res.cookie).not.toHaveBeenCalled();
+    });
+
+    it("hands the sign-in time to the request so MFA elevation can keep it", async () => {
+      const authTime = Date.now() - MILLISECONDS.DAY;
+
+      const result = await strategy.validate(requestWithoutCookie, {
+        sub: "user-123",
+        authTime,
+      });
+
+      expect(result.authTime).toBe(authTime);
     });
 
     it("never renews a Bearer token", async () => {

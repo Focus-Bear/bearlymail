@@ -20,6 +20,21 @@ export interface SessionRenewal {
 }
 
 /**
+ * True once a session has run for its absolute lifetime since sign-in. Checked
+ * on every request, so a token that carries `authTime` but was not issued by a
+ * renewal (the MFA-elevated one) cannot outlive the cap either.
+ */
+export function isSessionPastMaxLifetime(
+  payload: SessionClaims,
+  nowMs: number,
+): boolean {
+  return (
+    Number.isFinite(payload.authTime) &&
+    nowMs - (payload.authTime as number) >= SESSION_RENEWAL.MAX_LIFETIME_MS
+  );
+}
+
+/**
  * The replacement session token for a cookie old enough to renew, or null
  * when it is still fresh or the session has reached its absolute lifetime.
  * Tokens issued before `authTime` existed count from their own issue time.

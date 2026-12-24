@@ -552,7 +552,7 @@
       },
       "microsoftConsentNeeded": {
         "title": "BearlyMail aún no tiene acceso a tu cuenta de Microsoft",
-        "description": "BearlyMail necesita el permiso del administrador de Microsoft de tu organización antes de poder leer tu correo, y esa aprobación aún no se ha registrado.",
+        "description": "Microsoft no dio permiso a BearlyMail para leer tu correo. Si pulsaste Cancelar en la pantalla de Microsoft, inicia sesión de nuevo y elige Aceptar. Si Microsoft indicó que el administrador de tu organización debe aprobar BearlyMail primero:",
         "stepAskAdmin": "Pide a tu administrador de TI que apruebe BearlyMail en Microsoft (envíale la solicitud de \"Aprobación necesaria\" o pídele que conceda el consentimiento de administrador para la aplicación).",
         "stepRetry": "Cuando lo haya aprobado, vuelve e inicia sesión de nuevo.",
         "stepOtherAccount": "¿No puedes esperar? Vuelve al inicio de sesión y usa una cuenta personal de Microsoft o Google."

@@ -168,7 +168,7 @@
       },
       "microsoftConsentNeeded": {
         "title": "BearlyMail doesn't have access to your Microsoft account yet",
-        "description": "BearlyMail needs permission from your organisation's Microsoft admin before it can read your mail, and that approval hasn't been recorded yet.",
+        "description": "Microsoft didn't give BearlyMail permission to read your mail. If you pressed Cancel on Microsoft's screen, sign in again and choose Accept. If Microsoft said your organisation's admin has to approve BearlyMail first:",
         "stepAskAdmin": "Ask your IT admin to approve BearlyMail in Microsoft (send them the \"Approval required\" request, or ask them to grant admin consent for the app).",
         "stepRetry": "Once they've approved it, come back and sign in again.",
         "stepOtherAccount": "Can't wait? Go back to login and use a personal Microsoft or Google account instead."

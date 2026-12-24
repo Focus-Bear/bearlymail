@@ -21,10 +21,10 @@ const COLUMNS = [
   }),
 ];
 
-export class AddFocusBearOAuthTokensToUsers1799300000000
+export class AddFocusBearOAuthTokensToUsers1799500000000
   implements MigrationInterface
 {
-  name = "AddFocusBearOAuthTokensToUsers1799300000000";
+  name = "AddFocusBearOAuthTokensToUsers1799500000000";
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     const usersTable = await queryRunner.getTable(TABLE);

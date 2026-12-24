@@ -184,6 +184,16 @@ export class LLMService {
     );
   }
 
+  async checkAndConfirmPhishing(options: {
+    emailBody: string;
+    emailSubject: string;
+    phishingSignals: PhishingSignals;
+    provider?: LLMProvider;
+    userId?: string;
+  }): Promise<PhishingLLMResult | null | undefined> {
+    return this.llmSummarizationService.checkAndConfirmPhishing(options);
+  }
+
   async summarizeCustomPromptWithPhishing(options: {
     emailBody: string;
     emailSubject: string;

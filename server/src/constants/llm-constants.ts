@@ -30,7 +30,21 @@ export const QA_EXTRACTION = {
   MIN_REPLY_WORDS: 8,
   // Characters of each side of a question/reply pair shown to the model.
   PAIR_PREVIEW_CHARS: 700,
+  // Pairs shown to the model in one run; recurring answers are picked first.
   MAX_PAIRS_PER_RUN: 40,
+  // Question/reply pairs considered before picking the ones shown to the model.
+  MAX_CANDIDATE_PAIRS: 500,
+  // How far back stored sent replies are read. A routine request (a podcast
+  // pitch, a pricing question) can come once every week or two, so a window
+  // of a few days never sees the same question from two people.
+  STORED_REPLY_LOOKBACK_DAYS: 90,
+  MAX_STORED_REPLIES: 500,
+  // Two replies to different people this similar (shared-term ratio) are the
+  // user giving the same standard answer.
+  MIN_REPLY_SIMILARITY: 0.5,
+  // A link in more than this share of all replies is a signature or a
+  // booking link, not the answer to one recurring question.
+  MAX_SHARED_LINK_SHARE: 0.2,
 } as const;
 
 // QA keyword scanning constants

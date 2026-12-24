@@ -4,6 +4,7 @@ import type { Repository } from "typeorm";
 import { JEV_DECISION_PROVIDER } from "../constants/ai-decision-provider.constants";
 import type { EmailThread } from "../database/entities/email-thread.entity";
 import { LLMProvider } from "../llm/llm.types";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import {
   buildCategoryColumnUpdates,
   persistCategoryDecisionTraceOnly,
@@ -11,6 +12,12 @@ import {
 } from "./category-column-updates.helper";
 import type { CategoryDecisionTrace } from "./category-decision-trace.types";
 import { updateThreadCategoryWithPrecedence } from "./category-precedence.helper";
+
+// Work-item alignment reads the thread back; these mocked repositories have
+// no rows, and alignment is covered in work-items/.
+jest.mock("../work-items/work-item-thread.helper", () => ({
+  alignWorkItemCategoryAfterWrite: jest.fn(),
+}));
 
 jest.mock("./category-precedence.helper", () => ({
   ...jest.requireActual("./category-precedence.helper"),
@@ -149,5 +156,13 @@ describe("persistLlmCategoryWithPrecedence — decision provider", () => {
   it("writes null (generic AI label) when the provider is unknown", async () => {
     await persistLlmCategoryWithPrecedence(repository, logger, baseArgs);
     expect(updateMock.mock.calls[0][1].set.categoryDecisionProvider).toBeNull();
+  });
+
+  it("aligns the rest of the thread's work item after the write", async () => {
+    await persistLlmCategoryWithPrecedence(repository, logger, baseArgs);
+    expect(alignWorkItemCategoryAfterWrite).toHaveBeenCalledWith(
+      repository,
+      "thread-1",
+    );
   });
 });

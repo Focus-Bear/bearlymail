@@ -184,3 +184,47 @@ describe("buildCategoryNameToContextIdMap", () => {
     expect(map.size).toBe(0);
   });
 });
+
+describe("buildCategoryNameToContextIdMap alternate names", () => {
+  const userId = "user-1";
+
+  it("resolves a merged-away category's name to the survivor", async () => {
+    const repo = makeContextRepo([
+      {
+        contextId: "survivor",
+        contextValue: "🎧 Media & Communications - press",
+        contextKey: ContextKey.EMAIL_CATEGORY,
+        alternateNames: ["📰 Media & PR Inquiries"],
+      },
+    ]);
+
+    const id = await findCategoryContextIdByName(
+      repo,
+      userId,
+      "Media & PR Inquiries",
+    );
+
+    expect(id).toBe("survivor");
+  });
+
+  it("never lets an alternate name shadow another category's real name", async () => {
+    const repo = makeContextRepo([
+      {
+        contextId: "has-alias",
+        contextValue: "Receipts",
+        contextKey: ContextKey.EMAIL_CATEGORY,
+        alternateNames: ["Billing"],
+      },
+      {
+        contextId: "billing",
+        contextValue: "Billing",
+        contextKey: ContextKey.EMAIL_CATEGORY,
+      },
+    ]);
+
+    const map = await buildCategoryNameToContextIdMap(repo, userId);
+
+    expect(map.get("billing")).toBe("billing");
+    expect(map.get("receipts")).toBe("has-alias");
+  });
+});

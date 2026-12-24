@@ -113,11 +113,13 @@ export class ErrorTrackingService {
    * @param eventName - Event name
    * @param userId - Optional user ID (NO PII - use UUID)
    * @param properties - Event properties (NO PII)
+   * @param timestamp - When the event happened, if not now (e.g. a backfill)
    */
   captureEvent(
     eventName: string,
     userId?: string,
     properties?: Record<string, unknown>,
+    timestamp?: Date,
   ): void {
     if (!this.isEnabled || !this.posthog) {
       return;
@@ -135,6 +137,7 @@ export class ErrorTrackingService {
           environment: process.env.NODE_ENV,
           service: "backend",
         },
+        ...(timestamp ? { timestamp } : {}),
       });
     } catch (captureError) {
       this.logger.error("Failed to capture event to PostHog", captureError);
@@ -150,11 +153,14 @@ export class ErrorTrackingService {
     eventName: string,
     systemDistinctId: SystemDistinctId,
     properties: Record<string, unknown>,
+    timestamp?: Date,
   ): void {
-    this.captureEvent(eventName, systemDistinctId, {
-      ...properties,
-      [POSTHOG_PROCESS_PERSON_PROFILE]: false,
-    });
+    this.captureEvent(
+      eventName,
+      systemDistinctId,
+      { ...properties, [POSTHOG_PROCESS_PERSON_PROFILE]: false },
+      timestamp,
+    );
   }
 
   /**

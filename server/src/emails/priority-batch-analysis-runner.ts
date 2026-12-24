@@ -18,6 +18,10 @@ import {
 import { DebugService } from "../debug/debug.service";
 import { DEBUG_FEATURES } from "../debug/debug-feature-names";
 import {
+  type GithubCategorySignals,
+  githubFactsTraceDetail,
+} from "../github/github-category-signals.helper";
+import {
   buildEmailCategoryInputs,
   buildProtoCategoryInputs,
 } from "../llm/category-context-input.helper";
@@ -34,11 +38,22 @@ import { getJobPriority } from "../queue/job-priorities";
 import { parseCategoryValue } from "../utils/category-name.util";
 import { mapWithConcurrency } from "../utils/concurrency.util";
 import { buildBatchEmailPayloads } from "./batch-email-payloads.helper";
+import {
+  type GithubSignalsByEmailId,
+  loadSettledGithubSignalsByEmailId,
+  settledGithubSignalsByEmailId,
+  withGithubFacts,
+} from "./batch-github-facts.helper";
 import { buildBatchPriorityDebugPayloads } from "./batch-priority-debug-payloads.helper";
 import { applyCategoryRuleToResult } from "./category-rule-apply.helper";
+import { githubSignalsEmailFields } from "./email-github-signals.helper";
 import { groupEmailsByThread } from "./group-emails-by-thread.helper";
 import { LLMPriorityResultService } from "./llm-priority-result.service";
 import { LLMSummaryProcessorService } from "./llm-summary-processor.service";
+import {
+  findEmailsWithChangedRuleCategory,
+  type RuleCategoryChangeArgs,
+} from "./rule-category-change.helper";
 import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
 
 /** Delay in seconds before re-queuing a fallback email for retry. */
@@ -176,7 +191,7 @@ export class PriorityBatchAnalysisRunner {
       contexts: UserContext[];
       protoCategories: ProtoCategoryInput;
       tracker: JobPerformanceTracker;
-      /** Emails whose stale rule label was released — they skip triage. */
+      /** Emails whose stale rule label was released — they skip triage (as do emails a rule now moves). */
       forceFullAnalysisEmailIds?: ReadonlySet<string>;
     },
   ): Promise<void> {
@@ -189,11 +204,27 @@ export class PriorityBatchAnalysisRunner {
     const threadMapForPayload = await this.loadThreadMapForEmails(
       emailsNeedingFullAnalysis,
     );
-    const batchEmails = buildBatchEmailPayloads(
+    const githubSignals = settledGithubSignalsByEmailId(
       emailsNeedingFullAnalysis,
       threadMapForPayload,
-      this.buildCategoryIdNameMap(contexts),
+    );
+    const forceFullAnalysisEmailIds = await this.addRuleCategoryChanges(
+      userId,
       opts.forceFullAnalysisEmailIds,
+      {
+        emails: emailsNeedingFullAnalysis,
+        threadsById: threadMapForPayload,
+        githubSignals,
+      },
+    );
+    const batchEmails = withGithubFacts(
+      buildBatchEmailPayloads(
+        emailsNeedingFullAnalysis,
+        threadMapForPayload,
+        this.buildCategoryIdNameMap(contexts),
+        forceFullAnalysisEmailIds,
+      ),
+      githubSignals,
     );
     tracker.endPhase("processing");
     tracker.startPhase("llmCall");
@@ -215,7 +246,7 @@ export class PriorityBatchAnalysisRunner {
       userId,
       emailsNeedingFullAnalysis,
       batchResults,
-      { contexts, tracker },
+      { contexts, tracker, githubSignals },
     );
 
     // Instrument each batch email for redundancy tracking (issue #1595)
@@ -224,6 +255,28 @@ export class PriorityBatchAnalysisRunner {
       userId,
       buildBatchPriorityDebugPayloads(emailsNeedingFullAnalysis),
     );
+  }
+
+  /**
+   * The caller's force-full set plus every email a category rule now moves to
+   * a different category (see {@link findEmailsWithChangedRuleCategory}), so
+   * triage can't preserve the thread's old category over a matching rule.
+   */
+  private async addRuleCategoryChanges(
+    userId: string,
+    forceFullAnalysisEmailIds: ReadonlySet<string> | undefined,
+    batch: Omit<RuleCategoryChangeArgs, "userId">,
+  ): Promise<ReadonlySet<string>> {
+    const ruleChanged = await findEmailsWithChangedRuleCategory(
+      this.categoryRulesService,
+      { userId, ...batch },
+    );
+    if (ruleChanged.size > 0) {
+      this.logger.log(
+        `analyseAndApply: ${ruleChanged.size} email(s) skip triage because a category rule now files them elsewhere`,
+      );
+    }
+    return new Set([...(forceFullAnalysisEmailIds ?? []), ...ruleChanged]);
   }
 
   /**
@@ -268,17 +321,21 @@ export class PriorityBatchAnalysisRunner {
     userId: string,
     emailsNeedingFullAnalysis: Email[],
     batchResults: Map<string, BatchPriorityResult>,
-    options: { contexts: UserContext[]; tracker: JobPerformanceTracker },
+    options: {
+      contexts: UserContext[];
+      tracker: JobPerformanceTracker;
+      githubSignals: GithubSignalsByEmailId;
+    },
   ): Promise<void> {
-    const { contexts, tracker } = options;
+    const { contexts, tracker, githubSignals } = options;
     tracker.startPhase("dbUpdate");
     await this.serialiseApply(userId, () =>
-      this.applyBatchResults(
+      this.applyBatchResultsWithGithubSignals(
         workerId,
         userId,
         emailsNeedingFullAnalysis,
         batchResults,
-        contexts,
+        { contexts, githubSignals },
       ),
     );
     tracker.endPhase("dbUpdate");
@@ -305,6 +362,35 @@ export class PriorityBatchAnalysisRunner {
     batchResults: Map<string, BatchPriorityResult>,
     contexts: Array<{ contextKey: string; contextValue: string }>,
   ): Promise<void> {
+    const githubSignals = await loadSettledGithubSignalsByEmailId(
+      this.emailThreadRepository,
+      emailsToProcess,
+    );
+    await this.applyBatchResultsWithGithubSignals(
+      workerId,
+      userId,
+      emailsToProcess,
+      batchResults,
+      { contexts, githubSignals },
+    );
+  }
+
+  /**
+   * {@link applyBatchResults} with the batch's settled GitHub facts already
+   * built (the analysis step built them for the categoriser), so rule matching
+   * and the decision trace see the same facts the categoriser was given.
+   */
+  private async applyBatchResultsWithGithubSignals(
+    workerId: string,
+    userId: string,
+    emailsToProcess: Email[],
+    batchResults: Map<string, BatchPriorityResult>,
+    options: {
+      contexts: Array<{ contextKey: string; contextValue: string }>;
+      githubSignals: GithubSignalsByEmailId;
+    },
+  ): Promise<void> {
+    const { contexts, githubSignals } = options;
     const unwrittenThreadIds = new Set<string>();
     for (const email of emailsToProcess) {
       const llmResult = batchResults.get(email.id);
@@ -313,6 +399,7 @@ export class PriorityBatchAnalysisRunner {
         (await this.applySingleBatchResult(workerId, userId, email, {
           llmResult,
           contexts,
+          githubSignals: githubSignals.get(email.id) ?? null,
         }));
       if (!isWritten && email.emailThreadId) {
         unwrittenThreadIds.add(email.emailThreadId);
@@ -350,9 +437,11 @@ export class PriorityBatchAnalysisRunner {
     options: {
       llmResult: BatchPriorityResult;
       contexts: Array<{ contextKey: string; contextValue: string }>;
+      /** The settled GitHub facts; null for non-GitHub mail. */
+      githubSignals: GithubCategorySignals | null;
     },
   ): Promise<boolean> {
-    const { llmResult, contexts } = options;
+    const { llmResult, contexts, githubSignals } = options;
     try {
       // Apply deterministic category rules and capture the rule-trace snapshot
       // here too — the single-email path does this in `resolveCategoryHint`,
@@ -362,13 +451,18 @@ export class PriorityBatchAnalysisRunner {
       const { match: categoryRuleMatch, snapshot: ruleTraceSnapshot } =
         await this.categoryRulesService.findMatchingRuleWithTrace(
           userId,
-          buildRuleEmailMetadata(email),
+          buildRuleEmailMetadata(email, githubSignals),
         );
       applyCategoryRuleToResult(
         llmResult,
         categoryRuleMatch,
         ruleTraceSnapshot,
       );
+      llmResult.githubFactsTrace =
+        githubFactsTraceDetail(
+          githubSignalsEmailFields(email),
+          githubSignals,
+        ) ?? undefined;
       const finalScore = await this.priorityResultService.applyPriorityResult(
         email,
         llmResult as Parameters<

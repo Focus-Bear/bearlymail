@@ -78,7 +78,9 @@ export async function findCategoryContextIdByName(
  *
  * Keyed on the parsed name (the `"Name - Description"` value's name portion) so
  * a rule's bare `categoryName` matches. On duplicate names the first context
- * wins (stable with the previous `.find` behaviour).
+ * wins (stable with the previous `.find` behaviour). A category's alternate
+ * names (confirmed misspellings, and the names of categories merged into it)
+ * resolve to it too, but never shadow another category's real name.
  */
 export async function buildCategoryNameToContextIdMap(
   userContextRepository: Repository<UserContext>,
@@ -89,15 +91,22 @@ export async function buildCategoryNameToContextIdMap(
     select: {
       contextId: true,
       contextValue: true,
+      alternateNames: true,
     },
   });
   const byName = new Map<string, string>();
+  const addName = (name: string, contextId: string) => {
+    const key = normaliseCategoryNameForMatch(name);
+    if (key && !byName.has(key)) byName.set(key, contextId);
+  };
   for (const ctx of contexts) {
-    if (!ctx.contextValue) continue;
-    const key = normaliseCategoryNameForMatch(
-      parseCategoryName(ctx.contextValue),
-    );
-    if (key && !byName.has(key)) byName.set(key, ctx.contextId);
+    if (ctx.contextValue)
+      addName(parseCategoryName(ctx.contextValue), ctx.contextId);
+  }
+  for (const ctx of contexts) {
+    for (const alternateName of ctx.alternateNames ?? []) {
+      addName(alternateName, ctx.contextId);
+    }
   }
   return byName;
 }
@@ -381,12 +390,32 @@ export function decryptValidationRow(
 }
 
 /**
+ * The matching view per decrypted row, memoised: a draft probes dozens of
+ * candidate specs against the same windows, and rebuilding the cleaned body,
+ * sub-stream and GitHub facts for every probe dominated its cost. Keyed by the
+ * row object so entries are collected with the window.
+ */
+const matchMetadataByRow = new WeakMap<DecryptedValidationRow, EmailMetadata>();
+
+/**
  * The rule-matching view of a decrypted validation row: cleaned body text,
  * the notification subtype resolved from the RAW body/HTML, and the GitHub
  * facts built from the thread's metadata — exactly what the live category
  * step evaluates rules against, so validation never disagrees with processing.
  */
 export function validationRowToEmailMetadata(
+  row: DecryptedValidationRow,
+): EmailMetadata {
+  const cached = matchMetadataByRow.get(row);
+  if (cached) {
+    return cached;
+  }
+  const metadata = buildValidationRowMetadata(row);
+  matchMetadataByRow.set(row, metadata);
+  return metadata;
+}
+
+function buildValidationRowMetadata(
   row: DecryptedValidationRow,
 ): EmailMetadata {
   return {

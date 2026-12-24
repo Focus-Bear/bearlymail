@@ -9,15 +9,22 @@
  * target category it matches (true positives) versus threads under OTHER
  * categories (false positives). A clean fact (≥1 TP, 0 FP) becomes the
  * rule's condition with no phrases at all — "board status QA passed → QA
- * passed category" is exactly such a rule. When no single fact is clean,
- * AND-pairs of different facts are probed (e.g. `author = bot` AND
- * `state = merged` for an "AI PRs merged" category). The whole breakdown is
- * shown to the strong-model reviewer.
+ * passed category" is exactly such a rule. When no single fact is clean, each
+ * fact is narrowed to the seed's own sub-stream (coarsest first: `github:issue`
+ * + "QA passed" separates a QA-passed ISSUE from a PR on the same board; a
+ * `github:pr:comment:bot` comment on a human-authored PR is a bot update, on a
+ * bot-authored PR an AI-PR update), and only then are AND-pairs of different
+ * facts probed (e.g. `author = bot` AND `state = merged` for an "AI PRs
+ * merged" category). The whole breakdown is shown to the strong-model reviewer.
  */
 import { CATEGORY_RULE_COMPOSITE } from "../constants/category-rule-composite.constants";
-import type { CompositeCategoryRuleSpec } from "../database/entities/category-rule.entity";
+import type {
+  CompositeCategoryRuleSpec,
+  CompositeCategoryRuleSpecV3,
+} from "../database/entities/category-rule.entity";
 import type { GithubCategorySignals } from "../github/github-category-signals.helper";
 import type { GithubFactsBreakdownEntry } from "../llm/llm-rule-sanity";
+import { NOTIFICATION_SUBTYPE_SEPARATOR } from "../utils/notification-subtype.util";
 import {
   countDisqualifyingFalsePositives,
   type FamilyIdByCategoryId,
@@ -43,18 +50,27 @@ export interface GithubFactsBreakdownParams {
   familyIdByCategoryId?: FamilyIdByCategoryId;
   /** The seed email's facts — only conditions it satisfies are candidates. */
   seed: GithubCategorySignals;
+  /**
+   * The seed's resolved GitHub sub-stream (`github:pr:comment:bot`), when
+   * known — a fact that is not clean on its own is retried narrowed to it.
+   */
+  seedSubtype?: string;
 }
+
+/** GitHub facts, optionally narrowed to a notification sub-stream. */
+export type GithubFactsConditions = GithubRuleConditions &
+  Pick<CompositeCategoryRuleSpecV3, "notificationSubtypeAny">;
 
 /** A breakdown row together with the structured condition it probed. */
 export interface GithubFactsBreakdownCandidate extends GithubFactsBreakdownEntry {
-  conditions: GithubRuleConditions;
+  conditions: GithubFactsConditions;
   /** False positives left once same-family ones are tolerated. */
   disqualifyingFalsePositives: number;
 }
 
 export interface GithubFactsSelection {
   /** The clean condition set to pin, or null when nothing is clean. */
-  conditions: GithubRuleConditions | null;
+  conditions: GithubFactsConditions | null;
   /** Every probed fact (singles, then any pairs), for the sanity reviewer. */
   breakdown: GithubFactsBreakdownEntry[];
 }
@@ -65,6 +81,8 @@ const MIN_TRUE_POSITIVES_PER_FACT = 1;
 const MAX_FALSE_POSITIVES_PER_FACT =
   CATEGORY_RULE_COMPOSITE.RULE_MAX_ACCEPTABLE_FP;
 const CONDITION_SEPARATOR = "; ";
+/** Segments of the coarsest useful sub-stream pin: platform + item (`github:pr`). */
+const MIN_SUBTYPE_PIN_DEPTH = 2;
 
 /**
  * The single-fact conditions the seed satisfies, most decisive first: a board
@@ -92,9 +110,26 @@ export function seedGithubConditions(
   return conditions;
 }
 
+/**
+ * The seed sub-stream and each coarser parent, coarsest first:
+ * `github:pr:comment:bot` → `github:pr`, `github:pr:comment`,
+ * `github:pr:comment:bot`. A coarser pin covers more of the category, so it is
+ * tried first.
+ */
+export function subtypePinsCoarsestFirst(
+  subtype: string | undefined,
+): string[] {
+  const segments = (subtype ?? "").split(NOTIFICATION_SUBTYPE_SEPARATOR);
+  const pins: string[] = [];
+  for (let depth = MIN_SUBTYPE_PIN_DEPTH; depth <= segments.length; depth++) {
+    pins.push(segments.slice(0, depth).join(NOTIFICATION_SUBTYPE_SEPARATOR));
+  }
+  return pins;
+}
+
 function probeSpec(
   senderPatterns: string[],
-  conditions: GithubRuleConditions,
+  conditions: GithubFactsConditions,
 ): CompositeCategoryRuleSpec {
   return {
     v: CATEGORY_RULE_COMPOSITE.SPEC_VERSION,
@@ -105,7 +140,7 @@ function probeSpec(
   };
 }
 
-function conditionKind(conditions: GithubRuleConditions): string {
+function conditionKind(conditions: GithubFactsConditions): string {
   return Object.keys(conditions).sort().join(",");
 }
 
@@ -118,8 +153,8 @@ function isClean(candidate: GithubFactsBreakdownCandidate): boolean {
 
 /** Probes one condition set as sender + facts against both windows. */
 export function tallyGithubConditions(
-  params: Omit<GithubFactsBreakdownParams, "seed">,
-  conditions: GithubRuleConditions,
+  params: Omit<GithubFactsBreakdownParams, "seed" | "seedSubtype">,
+  conditions: GithubFactsConditions,
 ): GithubFactsBreakdownCandidate {
   const spec = probeSpec(params.senderPatterns, conditions);
   const truePositives = partitionMatchesByCategory(
@@ -135,7 +170,7 @@ export function tallyGithubConditions(
     params.targetCategoryId,
   );
   return {
-    condition: describeGithubConditions(spec).join(CONDITION_SEPARATOR),
+    condition: describeFactsConditions(conditions, spec),
     truePositives,
     falsePositives: falsePositiveRows.length,
     disqualifyingFalsePositives: countDisqualifyingFalsePositives({
@@ -146,6 +181,18 @@ export function tallyGithubConditions(
     }),
     conditions,
   };
+}
+
+function describeFactsConditions(
+  conditions: GithubFactsConditions,
+  spec: CompositeCategoryRuleSpec,
+): string {
+  const subtypeLines = (conditions.notificationSubtypeAny ?? []).map(
+    (subtype) => `notification sub-stream refines ${subtype}`,
+  );
+  return [...describeGithubConditions(spec), ...subtypeLines].join(
+    CONDITION_SEPARATOR,
+  );
 }
 
 function bestClean(
@@ -179,26 +226,62 @@ function pairsOfDifferentKinds(
 }
 
 /**
- * Probes every single fact the seed satisfies and, when none is clean, every
- * AND-pair of different facts. Returns the cleanest condition set (most true
- * positives; single facts preferred over pairs because they cover more mail)
- * and the full evidence list, sorted strongest first.
+ * The probe stages, broadest first: single facts, single facts narrowed to the
+ * seed's sub-stream, then AND-pairs of different facts. Later stages only run
+ * when no earlier one produced a clean candidate.
+ */
+function probeStages(
+  params: GithubFactsBreakdownParams,
+): Array<() => GithubFactsConditions[]> {
+  const singles = seedGithubConditions(params.seed);
+  return [
+    () => singles,
+    () => narrowedToSubtype(params, singles),
+    () => pairsOfDifferentKinds(singles),
+  ];
+}
+
+/**
+ * Every fact narrowed to every pin of the seed's sub-stream, coarsest pin
+ * first. Empty when the sub-stream is clean on its own at any depth: the
+ * sub-stream draft then authors that rule without depending on fetched
+ * metadata, which a stale fetch can withhold at match time.
+ */
+function narrowedToSubtype(
+  params: GithubFactsBreakdownParams,
+  facts: GithubRuleConditions[],
+): GithubFactsConditions[] {
+  const pins = subtypePinsCoarsestFirst(params.seedSubtype);
+  const isPinCleanAlone = pins.some((pin) =>
+    isClean(tallyGithubConditions(params, { notificationSubtypeAny: [pin] })),
+  );
+  if (isPinCleanAlone) {
+    return [];
+  }
+  return pins.flatMap((pin) =>
+    facts.map((fact) => ({ ...fact, notificationSubtypeAny: [pin] })),
+  );
+}
+
+/**
+ * Probes every single fact the seed satisfies and, stage by stage (see
+ * {@link probeStages}), narrower combinations until one is clean. Returns the
+ * cleanest condition set (most true positives; earlier stages preferred
+ * because they cover more mail) and the full evidence list, sorted strongest
+ * first.
  */
 export function selectCleanGithubConditions(
   params: GithubFactsBreakdownParams,
 ): GithubFactsSelection {
-  const singles = seedGithubConditions(params.seed);
-  const singleCandidates = singles.map((conditions) =>
-    tallyGithubConditions(params, conditions),
-  );
-  let chosen = bestClean(singleCandidates);
-  let candidates = singleCandidates;
-  if (!chosen) {
-    const pairCandidates = pairsOfDifferentKinds(singles).map((conditions) =>
+  let chosen: GithubFactsBreakdownCandidate | null = null;
+  const candidates: GithubFactsBreakdownCandidate[] = [];
+  for (const stage of probeStages(params)) {
+    const stageCandidates = stage().map((conditions) =>
       tallyGithubConditions(params, conditions),
     );
-    chosen = bestClean(pairCandidates);
-    candidates = [...singleCandidates, ...pairCandidates];
+    candidates.push(...stageCandidates);
+    chosen = bestClean(stageCandidates);
+    if (chosen) break;
   }
   const breakdown = candidates
     .map(({ condition, truePositives, falsePositives }) => ({

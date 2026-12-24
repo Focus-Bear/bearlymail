@@ -14,10 +14,9 @@ import { sanitizeAxiosError } from "../utils/axios-error.utils";
 import { ContextEmailDataService } from "./context-gmail-data.service";
 import { ContextQaExtractionService } from "./context-qa-extraction.service";
 
-// How far back to look, and how many sent emails to sample, when learning Q&A
-// from recent activity. Kept modest because this runs on a per-user debounce
-// (at most once per window) triggered by real sends. Each reply is paired with
-// the synced message it answered; see ContextQaExtractionService.
+// The provider's latest sends, which may not be stored yet. Older replies come
+// from stored sent mail (see ContextQaExtractionService), so this stays small:
+// it runs on a per-user debounce triggered by real sends.
 const QA_LOOKBACK_DAYS = DAYS.MONTH;
 const QA_MAX_SENT_EMAILS = 40;
 
@@ -94,8 +93,6 @@ export class LearnQaProcessor implements OnModuleInit {
         new Date(),
         QA_MAX_SENT_EMAILS,
       );
-    if (sentEmails.length === 0) return;
-
     await this.qaExtractionService.extractQAndAFromSentEmails(
       userId,
       sentEmails,

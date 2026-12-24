@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { IsNull, Not, Repository } from "typeorm";
+import { FindOptionsWhere, IsNull, Not, Repository } from "typeorm";
 
 import { ActionItem } from "../database/entities/action-item.entity";
 
@@ -22,8 +22,16 @@ export class ActionItemsService {
     return this.actionItemRepository.save(item);
   }
 
+  /**
+   * The user's to-do list. Typed suggested actions (scheduling requests, GitHub
+   * updates) share this table but are shown by their own cards, so they are left
+   * out here — listed, they read as tasks titled with the AI's reasoning.
+   */
   async findAll(userId: string, emailId?: string): Promise<ActionItem[]> {
-    const where: { userId: string; emailId?: string } = { userId };
+    const where: FindOptionsWhere<ActionItem> = {
+      userId,
+      actionType: IsNull(),
+    };
     if (emailId) {
       where.emailId = emailId;
     }

@@ -34,6 +34,7 @@ export const emailKeys = {
   category: (mode: string, category: string, filters: Record<string, unknown>) =>
     [...emailKeys.all, 'category', mode, category, filters] as const,
   detail: (threadId: string) => [...emailKeys.all, 'detail', threadId] as const,
+  sent: ['emails', 'sent'] as const,
 } as const;
 
 export const focusBearKeys = {

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
-import { Repository, UpdateResult } from "typeorm";
+import { IsNull, Repository, UpdateResult } from "typeorm";
 
 import { ActionItem } from "../database/entities/action-item.entity";
 import { ActionItemsService } from "./action-items.service";
@@ -119,7 +119,7 @@ describe("ActionItemsService", () => {
       const result = await service.findAll("user-1");
 
       expect(repository.find).toHaveBeenCalledWith({
-        where: { userId: "user-1" },
+        where: { userId: "user-1", actionType: IsNull() },
         order: { isCompleted: "ASC", createdAt: "DESC" },
       });
       expect(result).toEqual(mockItems);
@@ -132,10 +132,19 @@ describe("ActionItemsService", () => {
       const result = await service.findAll("user-1", "email-1");
 
       expect(repository.find).toHaveBeenCalledWith({
-        where: { userId: "user-1", emailId: "email-1" },
+        where: { userId: "user-1", actionType: IsNull(), emailId: "email-1" },
         order: { isCompleted: "ASC", createdAt: "DESC" },
       });
       expect(result).toEqual(mockItems);
+    });
+
+    it("leaves out typed suggested actions, which have their own cards", async () => {
+      repository.find.mockResolvedValue([]);
+
+      await service.findAll("user-1", "email-1");
+
+      const [{ where }] = repository.find.mock.calls[0];
+      expect(where).toMatchObject({ actionType: IsNull() });
     });
 
     it("should return empty array when no action items exist", async () => {
@@ -163,7 +172,7 @@ describe("ActionItemsService", () => {
 
       // Verify the order parameter
       expect(repository.find).toHaveBeenCalledWith({
-        where: { userId: "user-1" },
+        where: { userId: "user-1", actionType: IsNull() },
         order: { isCompleted: "ASC", createdAt: "DESC" },
       });
     });

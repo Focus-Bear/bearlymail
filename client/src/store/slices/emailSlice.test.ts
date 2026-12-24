@@ -283,6 +283,19 @@ describe('updateCategoryEmails', () => {
     expect(ids.filter(id => id === '2')).toHaveLength(1);
   });
 
+  it.each([
+    ['isArchived', { isArchived: false }],
+    ['isCategoryPending', { isCategoryPending: true }],
+    ['phishingConfidence', { phishingConfidence: 'high' }],
+  ])('replaces a stored row whose %s changed, since that decides where (or if) it renders', (_field, change) => {
+    const staleArchived = { ...makeEmail('1', 'Work'), isArchived: true } as Email;
+    const state = inboxDataReducer(
+      { ...baseDataState, emails: [staleArchived] },
+      updateCategoryEmails({ categoryKey: 'Work', emails: [{ ...staleArchived, ...change } as Email] })
+    );
+    expect(state.emails).toEqual([{ ...staleArchived, ...change }]);
+  });
+
   it('handles an empty replacement (all emails in category removed)', () => {
     const state = inboxDataReducer(stateWithCategories, updateCategoryEmails({ categoryKey: 'Work', emails: [] }));
     const ids = state.emails.map(event => event.id);

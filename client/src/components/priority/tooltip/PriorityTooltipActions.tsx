@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
-import { EMOJI_COMMENT } from 'constants/emojis';
+import { correctLinkStyle } from 'components/priority/tooltip/priorityPopup.styles';
 
 interface PriorityTooltipActionsProps {
   emailId: string;
@@ -13,14 +13,7 @@ export const PriorityTooltipActions: React.FC<PriorityTooltipActionsProps> = ({ 
   const { t } = useTranslation();
 
   return (
-    <div
-      style={{
-        marginTop: theme.spacing.xs || '4px',
-        paddingTop: theme.spacing.xs || '4px',
-        borderTop: `1px solid ${theme.colors.border.light}`,
-        textAlign: 'center',
-      }}
-    >
+    <div style={{ marginTop: theme.spacing.sm, textAlign: 'center' }}>
       <a
         href={`/email/${emailId}`}
         onClick={event => {
@@ -30,14 +23,9 @@ export const PriorityTooltipActions: React.FC<PriorityTooltipActionsProps> = ({ 
             onProvideFeedback();
           }
         }}
-        style={{
-          color: theme.colors.primary.main,
-          cursor: 'pointer',
-          fontSize: theme.typography.fontSize.xs,
-          textDecoration: 'underline',
-        }}
+        style={correctLinkStyle}
       >
-        {EMOJI_COMMENT} {t('priority.tooltip.correctPrioritization')}
+        {t('priority.tooltip.correctPrioritization')}
       </a>
     </div>
   );

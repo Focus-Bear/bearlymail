@@ -56,6 +56,12 @@ export interface CategoryFetchTraceThreadDetail {
   };
   /** True if this summary-counted thread was returned by the unfiltered raw inbox query. */
   inRawQuery: boolean;
+  /**
+   * Phishing verdict of the representative email. The client files a high verdict
+   * (or a medium one without a category) under its own Dangerous / Phishing
+   * section, so a thread can be counted here yet render outside this category.
+   */
+  phishingConfidence: InboxEmail["phishingConfidence"];
 }
 
 /**
@@ -274,6 +280,7 @@ export class EmailInboxTraceService {
         keyMismatch: clientGroupKey !== summaryBucketKey,
         account: this.resolveAccount(email),
         inRawQuery: email !== undefined,
+        phishingConfidence: email?.phishingConfidence ?? null,
       };
     });
   }

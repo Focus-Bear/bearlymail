@@ -7,6 +7,7 @@ import { BlockedKeywordsSection } from 'components/settings/email-delivery/Block
 import { BlockedSendersSection } from 'components/settings/email-delivery/BlockedSendersSection';
 import { EmailAccountsSection } from 'components/settings/email-delivery/EmailAccountsSection';
 import { EmailBatchingSection } from 'components/settings/email-delivery/EmailBatchingSection';
+import { SubscriptionsSection } from 'components/settings/email-delivery/subscriptions/SubscriptionsSection';
 
 interface BlockedSender {
   id: string;
@@ -42,10 +43,8 @@ interface EmailDeliverySectionProps {
   batchSchedule: BatchSchedule;
   blockedSenders: BlockedSender[];
   blockedKeywords: BlockedKeyword[];
-  newDeliveryTime: string;
   onFetchData: () => Promise<void>;
   onBatchScheduleChange: (schedule: BatchSchedule) => void;
-  onNewDeliveryTimeChange: (time: string) => void;
   onSaveBatchSchedule: (schedule: BatchSchedule) => Promise<boolean>;
   onUnblockSender: (id: string) => Promise<void>;
   onUnblockKeyword: (id: string) => Promise<void>;
@@ -62,10 +61,8 @@ export const EmailDeliverySection: React.FC<EmailDeliverySectionProps> = ({
   batchSchedule,
   blockedSenders,
   blockedKeywords,
-  newDeliveryTime,
   onFetchData,
   onBatchScheduleChange,
-  onNewDeliveryTimeChange,
   onSaveBatchSchedule,
   onUnblockSender,
   onUnblockKeyword,
@@ -96,11 +93,10 @@ export const EmailDeliverySection: React.FC<EmailDeliverySectionProps> = ({
       />
       <EmailBatchingSection
         batchSchedule={batchSchedule}
-        newDeliveryTime={newDeliveryTime}
         onBatchScheduleChange={onBatchScheduleChange}
-        onNewDeliveryTimeChange={onNewDeliveryTimeChange}
         onSaveBatchSchedule={onSaveBatchSchedule}
       />
+      <SubscriptionsSection onChanged={() => void onFetchData()} />
       <BlockedSendersSection blockedSenders={blockedSenders} onUnblockSender={onUnblockSender} />
       <BlockedKeywordsSection
         blockedKeywords={blockedKeywords}

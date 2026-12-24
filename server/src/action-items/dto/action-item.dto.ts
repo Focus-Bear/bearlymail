@@ -7,9 +7,13 @@ import {
   MaxLength,
 } from "class-validator";
 
+import {
+  ACTION_ITEM_SOURCES,
+  type ActionItemSource,
+} from "../../constants/domain-types";
+
 const MAX_DESCRIPTION_LENGTH = 2000;
 const MAX_ID_LENGTH = 255;
-const ACTION_ITEM_SOURCES = ["user", "llm"] as const;
 
 /**
  * What a client may set when adding an action item. A class rather than
@@ -27,8 +31,8 @@ export class CreateActionItemDto {
   isCompleted?: boolean;
 
   @IsOptional()
-  @IsIn(ACTION_ITEM_SOURCES)
-  source?: (typeof ACTION_ITEM_SOURCES)[number];
+  @IsIn(Object.values(ACTION_ITEM_SOURCES))
+  source?: ActionItemSource;
 
   @IsOptional()
   @IsString()

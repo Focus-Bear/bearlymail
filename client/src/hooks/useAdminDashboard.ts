@@ -32,6 +32,10 @@ export interface AdminOrgPlanInfo {
   trialEndsAt: string | null;
   maxSeats: number;
   hasRevenueCatSubscription: boolean;
+  /** A Stripe subscription is billing this org right now. */
+  hasStripeSubscription?: boolean;
+  /** The org has a Stripe customer (it has paid, or tried to, at least once). */
+  hasStripeCustomer?: boolean;
 }
 
 export interface UserWithSubscription {

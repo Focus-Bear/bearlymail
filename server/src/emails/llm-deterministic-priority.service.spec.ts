@@ -1,6 +1,12 @@
 import type { CategoryRuleTraceSnapshot } from "../category-rules/category-rules.types";
 import { LLMDeterministicPriorityService } from "./llm-deterministic-priority.service";
 
+// Work-item alignment reads the thread back; these mocked repositories have
+// no rows, and alignment is covered in work-items/.
+jest.mock("../work-items/work-item-thread.helper", () => ({
+  alignWorkItemCategoryAfterWrite: jest.fn(),
+}));
+
 /**
  * Chainable mock for the update query builder used by
  * updateThreadCategoryWithPrecedence. Captures the `.set()` payload so tests

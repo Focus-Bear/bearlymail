@@ -6,17 +6,17 @@
  * `category-rules-sanity-gate.helper.ts`.
  */
 import { QUERY_LIMITS } from "../constants/query-limits";
+import {
+  RULE_SANITY_VERDICTS,
+  type RuleSanityVerdict,
+} from "../constants/rule-sanity.constants";
 import { cleanEmailContent } from "./email-content-cleaner";
 import { RuleSpecSummary } from "./llm-rule-value";
 
-export const RULE_SANITY_VERDICTS = {
-  ACCEPT: "accept",
-  REJECT: "reject",
-  REVISE: "revise",
-} as const;
-
-export type RuleSanityVerdict =
-  (typeof RULE_SANITY_VERDICTS)[keyof typeof RULE_SANITY_VERDICTS];
+export {
+  RULE_SANITY_VERDICTS,
+  type RuleSanityVerdict,
+} from "../constants/rule-sanity.constants";
 
 /** A category the reviewer may judge to be a better home for the rule's emails. */
 export interface RuleSanityCategory {

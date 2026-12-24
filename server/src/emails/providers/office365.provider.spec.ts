@@ -7,6 +7,23 @@ import { UsersService } from "../../users/users.service";
 import { EmailsService } from "../emails.service";
 import { ScanEmailService } from "../scan-email.service";
 import { Office365Provider } from "./office365.provider";
+import { Office365ReconnectRequiredError } from "./office365/office365-operations";
+/**
+ * Graph stub for a user who removed BearlyMail's access mid-scan: the inbox
+ * lists three messages, other folders none, and every message fetch is a 401.
+ */
+function graphWhereEveryMessageIsUnauthorized(url: string): Promise<unknown> {
+  if (url.includes("/mailFolders/inbox/")) {
+    return Promise.resolve({
+      data: { value: [{ id: "m1" }, { id: "m2" }, { id: "m3" }] },
+    });
+  }
+  if (url.includes("/mailFolders/")) {
+    return Promise.resolve({ data: { value: [] } });
+  }
+  return Promise.reject({ code: 401 });
+}
+
 describe("Office365Provider", () => {
   let provider: Office365Provider;
   let usersService: jest.Mocked<UsersService>;
@@ -158,6 +175,62 @@ describe("Office365Provider", () => {
         "msg-123",
       );
     });
+    it("retries once after an auth error, then gives up instead of looping", async () => {
+      office365AccountsService.findPrimary.mockResolvedValue(mockAccount);
+      scanEmailService.findByMessageId.mockResolvedValue(null);
+      const unauthorized = { code: 401, message: "Unauthorized" };
+      const get = jest.fn().mockRejectedValue(unauthorized);
+      jest
+        .spyOn(provider.client, "createGraphClient")
+        .mockReturnValue(mockPartial({ get }));
+      const refresh = jest
+        .spyOn(provider.client, "refreshTokenIfNeeded")
+        .mockResolvedValue("new-token");
+
+      await provider.processScanEmail("user-123", "msg-123");
+
+      expect(refresh).toHaveBeenCalledTimes(1);
+      expect(get).toHaveBeenCalledTimes(2);
+      expect(scanEmailService.createScanEmail).not.toHaveBeenCalled();
+    });
+
+    it("counts a message that keeps failing once in scan progress", async () => {
+      office365AccountsService.findPrimary.mockResolvedValue(mockAccount);
+      scanEmailService.findByMessageId.mockResolvedValue(null);
+      jest.spyOn(provider.client, "createGraphClient").mockReturnValue(
+        mockPartial({
+          get: jest.fn().mockRejectedValue({ code: 401 }),
+        }),
+      );
+      jest
+        .spyOn(provider.client, "refreshTokenIfNeeded")
+        .mockResolvedValue("new-token");
+      const updateScanProgress = jest.spyOn(
+        provider as unknown as { updateScanProgress: () => Promise<void> },
+        "updateScanProgress",
+      );
+
+      await provider.processScanEmail("user-123", "msg-123");
+
+      expect(updateScanProgress).toHaveBeenCalledTimes(1);
+    });
+
+    it("asks to reconnect when the token can't be refreshed", async () => {
+      office365AccountsService.findPrimary.mockResolvedValue(mockAccount);
+      scanEmailService.findByMessageId.mockResolvedValue(null);
+      jest.spyOn(provider.client, "createGraphClient").mockReturnValue(
+        mockPartial({
+          get: jest.fn().mockRejectedValue({ code: 401 }),
+        }),
+      );
+      jest
+        .spyOn(provider.client, "refreshTokenIfNeeded")
+        .mockRejectedValue(new Error("Token refresh failed"));
+
+      await expect(
+        provider.processScanEmail("user-123", "msg-123"),
+      ).rejects.toBeInstanceOf(Office365ReconnectRequiredError);
+    });
   });
 
   describe("syncEmails", () => {
@@ -190,6 +263,50 @@ describe("Office365Provider", () => {
       await provider.scanHistory("user-123");
 
       expect(scanEmailService.createScanEmail).not.toHaveBeenCalled();
+    });
+
+    it("stops after the first failed refresh instead of trying every message", async () => {
+      office365AccountsService.findPrimary.mockResolvedValue(mockAccount);
+      scanEmailService.findByMessageId.mockResolvedValue(null);
+      const get = jest.fn(graphWhereEveryMessageIsUnauthorized);
+      jest
+        .spyOn(provider.client, "createGraphClient")
+        .mockReturnValue(mockPartial({ get }));
+      const refresh = jest
+        .spyOn(provider.client, "refreshTokenIfNeeded")
+        .mockRejectedValue(new Error("Token refresh failed"));
+
+      await expect(provider.scanHistory("user-123")).rejects.toThrow(
+        "Token refresh failed - please reconnect",
+      );
+
+      expect(refresh).toHaveBeenCalledTimes(1);
+      expect(get).toHaveBeenCalledWith("/me/messages/m1", expect.anything());
+      expect(get).not.toHaveBeenCalledWith(
+        "/me/messages/m2",
+        expect.anything(),
+      );
+      expect(usersService.update).not.toHaveBeenCalledWith("user-123", {
+        hasScannedHistory: true,
+      });
+    });
+
+    it("retries the message list once, then asks to reconnect", async () => {
+      office365AccountsService.findPrimary.mockResolvedValue(mockAccount);
+      jest
+        .spyOn(provider.client, "createGraphClient")
+        .mockReturnValue(
+          mockPartial({ get: jest.fn().mockRejectedValue({ code: 401 }) }),
+        );
+      const refresh = jest
+        .spyOn(provider.client, "refreshTokenIfNeeded")
+        .mockResolvedValue("new-token");
+
+      await expect(provider.scanHistory("user-123")).rejects.toThrow(
+        "Token refresh failed - please reconnect",
+      );
+
+      expect(refresh).toHaveBeenCalledTimes(1);
     });
   });
 

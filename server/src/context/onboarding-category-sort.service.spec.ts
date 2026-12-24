@@ -1,6 +1,6 @@
 import { Logger } from "@nestjs/common";
 import type { PgBoss } from "pg-boss";
-import type { Repository } from "typeorm";
+import { FindOperator, type Repository } from "typeorm";
 
 import { STAR_COUNTS } from "../constants/priority-constants";
 import type { EmailThread } from "../database/entities/email-thread.entity";
@@ -24,6 +24,7 @@ interface OnboardingSortMocks {
   executeSql: jest.Mock;
   findUser: jest.Mock;
   queryThreads: jest.Mock;
+  updateThreads: jest.Mock;
   checkAiCapacity: jest.Mock;
 }
 
@@ -39,9 +40,10 @@ function buildOnboardingSortService(
       hasCompletedOnboarding: false,
     })),
     queryThreads: jest.fn(async () => [
-      { emailId: "email-a" },
-      { emailId: "email-b" },
+      { emailId: "email-a", threadId: "thread-a" },
+      { emailId: "email-b", threadId: "thread-b" },
     ]),
+    updateThreads: jest.fn(async () => ({ affected: 2 })),
     checkAiCapacity: jest.fn(async () => ({ allowed: true, percentUsed: 10 })),
     ...overrides,
   };
@@ -52,7 +54,10 @@ function buildOnboardingSortService(
   const service = new OnboardingCategorySortService(
     boss,
     { findOne: mocks.findUser } as unknown as Repository<User>,
-    { query: mocks.queryThreads } as unknown as Repository<EmailThread>,
+    {
+      query: mocks.queryThreads,
+      update: mocks.updateThreads,
+    } as unknown as Repository<EmailThread>,
     {
       checkAiCapacity: mocks.checkAiCapacity,
     } as unknown as SubscriptionsService,
@@ -93,6 +98,41 @@ describe("OnboardingCategorySortService", () => {
     expect(new Set(batchIds).size).toBe(1);
   });
 
+  it("marks the queued threads as processing before their jobs are sent, so they don't show as Other", async () => {
+    const { service, mocks } = buildOnboardingSortService();
+
+    await service.sortOnboardingThreadsIntoCategories(USER_ID);
+
+    expect(mocks.updateThreads).toHaveBeenCalledTimes(1);
+    const [criteria, values] = mocks.updateThreads.mock.calls[0];
+    expect(criteria.id).toBeInstanceOf(FindOperator);
+    expect(criteria.id.value).toEqual(["thread-a", "thread-b"]);
+    expect(criteria.userId).toBe(USER_ID);
+    expect(criteria.isProcessingPriority).toBe(false);
+    expect(criteria.categoryId).toBeInstanceOf(FindOperator);
+    expect(values).toEqual({ isProcessingPriority: true });
+    expect(mocks.updateThreads.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.send.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("clears the mark again when the jobs could not be queued", async () => {
+    const { service, mocks } = buildOnboardingSortService({
+      send: jest.fn(async () => {
+        throw new Error("pg-boss down");
+      }),
+    });
+
+    const outcome = await service.sortOnboardingThreadsIntoCategories(USER_ID);
+
+    expect(outcome).toBe(ONBOARDING_CATEGORY_SORT_OUTCOME.FAILED);
+    expect(mocks.updateThreads).toHaveBeenCalledTimes(2);
+    const [criteria, values] = mocks.updateThreads.mock.calls[1];
+    expect(criteria.id.value).toEqual(["thread-a", "thread-b"]);
+    expect(criteria.isProcessingPriority).toBe(true);
+    expect(values).toEqual({ isProcessingPriority: false });
+  });
+
   it("does nothing for a user who already finished onboarding (a Settings re-run)", async () => {
     const { service, mocks } = buildOnboardingSortService({
       findUser: jest.fn(async () => ({
@@ -118,6 +158,7 @@ describe("OnboardingCategorySortService", () => {
     expect(sql).toContain('thread."isArchived" = false');
     expect(sql).toContain('thread."starCount" = $2');
     expect(sql).toContain('thread."categorySource" NOT IN ($3, $4)');
+    expect(sql).toContain('thread."isProcessingPriority" = false');
     expect(params.slice(0, 4)).toEqual([
       USER_ID,
       STAR_COUNTS.NONE,
@@ -171,6 +212,7 @@ describe("OnboardingCategorySortService", () => {
 
     expect(outcome).toBe(ONBOARDING_CATEGORY_SORT_OUTCOME.NOTHING_TO_SORT);
     expect(mocks.send).not.toHaveBeenCalled();
+    expect(mocks.updateThreads).not.toHaveBeenCalled();
   });
 
   it("never throws when queuing fails", async () => {

@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
   Request,
@@ -15,6 +16,7 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { SUMMARY_TYPES } from "../llm/prompts";
 import { AiCapacityGuard } from "../subscriptions/ai-capacity.guard";
 import { validatePatterns } from "./pattern-matcher";
+import { PhishingCheckService } from "./phishing-check.service";
 import {
   SummarizationRule,
   SummarizationService,
@@ -23,7 +25,10 @@ import {
 @Controller("summarize")
 @UseGuards(JwtAuthGuard, AiCapacityGuard)
 export class SummarizationController {
-  constructor(private readonly summarizationService: SummarizationService) {}
+  constructor(
+    private readonly summarizationService: SummarizationService,
+    private readonly phishingCheckService: PhishingCheckService,
+  ) {}
 
   // Specific routes must come BEFORE parameterized routes to avoid conflicts
   @Get("rules")
@@ -101,6 +106,24 @@ export class SummarizationController {
     return { rule: matchedRule };
   }
 
+  /**
+   * POST /summarize/:id/phishing-check — runs the phishing check for an email
+   * that was never checked (e.g. summarised before verdicts were stored) and
+   * stores the verdict. `checked: false` means the check gave no verdict, so
+   * nothing was stored and it can be tried again.
+   */
+  @Post(":id/phishing-check")
+  async checkPhishing(
+    @Request() req,
+    @Param("id", new ParseUUIDPipe()) id: string,
+  ) {
+    const stored = await this.phishingCheckService.checkAndStore(
+      req.user.userId,
+      id,
+    );
+    return stored ? { checked: true, ...stored } : { checked: false };
+  }
+
   // Parameterized route comes LAST to avoid matching "rules" as an ID
   @Post(":id")
   async summarizeEmail(
@@ -126,6 +149,12 @@ export class SummarizationController {
       summaryType = rule?.type ?? SUMMARY_TYPES.TLDR;
     }
 
+    // undefined when the analysis gave no verdict: the stored one is kept, and
+    // the field is left out of the response so the client keeps it too.
+    const phishingSignal = result.phishingVerdictMissing
+      ? undefined
+      : (result.phishingSignal ?? null);
+
     // Persist the full-thread summary to the DB so subsequent page loads show
     // the refreshed version. Fire-and-forget — the response is already correct.
     this.summarizationService
@@ -134,7 +163,7 @@ export class SummarizationController {
         result.threadId,
         result.emailThreadId,
         result.summary,
-        summaryType,
+        { summaryType, phishingSignal },
       )
       .catch(() => {
         // Non-critical: response already contains the correct summary
@@ -142,7 +171,7 @@ export class SummarizationController {
 
     return {
       summary: result.summary,
-      phishingSignal: result.phishingSignal ?? null,
+      phishingSignal,
       summaryDebug: result.summaryDebug,
     };
   }

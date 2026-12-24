@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAcceptInvite } from 'queries/useAcceptInvite';
 import { useValidateInvite } from 'queries/useValidateInvite';
 import { theme } from 'theme/theme';
+import { clearPostLoginPath, rememberPostLoginPath } from 'utils/postLoginRedirect';
 
 import { useAuth } from 'contexts/AuthContext';
 
@@ -69,13 +70,21 @@ const AcceptInvite: React.FC = () => {
   const { data: invite, isLoading, isError } = useValidateInvite(token);
   const acceptMutation = useAcceptInvite();
 
+  // Back here after signing in: stop sending every later page to the invite.
+  useEffect(() => {
+    if (user) {
+      clearPostLoginPath();
+    }
+  }, [user]);
+
   const handleAccept = async () => {
     if (!token) {
       return;
     }
 
     if (!user) {
-      navigate(`/login?redirect=/accept-invite/${token}`);
+      rememberPostLoginPath(`/accept-invite/${token}`);
+      navigate('/login');
       return;
     }
 

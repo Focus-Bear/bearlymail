@@ -32,6 +32,10 @@ vi.mock('utils/posthog', () => ({
   captureEvent: vi.fn(),
 }));
 
+vi.mock('hooks/useBookingPageEnabled', () => ({
+  useBookingPageEnabled: () => true,
+}));
+
 vi.mock('config/api', () => ({
   API_URL: 'http://localhost:3001',
 }));

@@ -2,7 +2,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { startGoogleReconnect } from 'components/gmail-access/GmailAccessAlert';
-import { ERROR_TYPE_MISSING_GMAIL_PERMISSION } from 'constants/strings';
+import { ERROR_TYPE_MICROSOFT_CONSENT_NEEDED, ERROR_TYPE_MISSING_GMAIL_PERMISSION } from 'constants/strings';
 
 import AuthError from './AuthError';
 
@@ -42,6 +42,23 @@ describe('AuthError', () => {
     fireEvent.click(screen.getByText('auth.errors.missingGmailPermission.grantButton'));
 
     expect(startGoogleReconnect).toHaveBeenCalledTimes(1);
+  });
+
+  it('explains Microsoft admin approval instead of showing the raw error and the waitlist', () => {
+    const rawMessage = 'AADSTS65004: User declined to consent to access the app.';
+    renderAuthError(
+      new URLSearchParams({
+        error: 'auth_failed',
+        message: rawMessage,
+        type: ERROR_TYPE_MICROSOFT_CONSENT_NEEDED,
+      }).toString()
+    );
+
+    expect(screen.getByText('auth.errors.microsoftConsentNeeded.title')).toBeInTheDocument();
+    expect(screen.getByText('auth.errors.microsoftConsentNeeded.description')).toBeInTheDocument();
+    expect(screen.getByText('auth.backToLogin')).toBeInTheDocument();
+    expect(screen.queryByText(rawMessage)).not.toBeInTheDocument();
+    expect(screen.queryByText('auth.joinWaitlist')).not.toBeInTheDocument();
   });
 
   it('does not offer the Gmail button for other auth errors', () => {

@@ -13,6 +13,8 @@ export interface SchedulingPreferenceData {
   deepWorkHoursPerDay: number;
   slotDurationMinutes: number;
   timezone: string;
+  /** false = the public booking page (/book/:userId) is turned off. */
+  bookingPageEnabled: boolean;
 }
 
 const DEFAULT_PREFERENCES: SchedulingPreferenceData = {
@@ -23,6 +25,7 @@ const DEFAULT_PREFERENCES: SchedulingPreferenceData = {
   deepWorkHoursPerDay: 2,
   slotDurationMinutes: 30,
   timezone: FALLBACK_TIMEZONE,
+  bookingPageEnabled: true,
 };
 
 @Injectable()
@@ -47,6 +50,7 @@ export class SchedulingPreferencesService {
       // Sanitise on read: existing DB rows may contain Windows-style timezone
       // strings from before this guard was added.
       timezone: normalizeTimezone(prefs.timezone),
+      bookingPageEnabled: prefs.bookingPageEnabled !== false,
     };
   }
 
@@ -73,6 +77,7 @@ export class SchedulingPreferencesService {
       deepWorkHoursPerDay: saved.deepWorkHoursPerDay,
       slotDurationMinutes: saved.slotDurationMinutes,
       timezone: saved.timezone,
+      bookingPageEnabled: saved.bookingPageEnabled !== false,
     };
   }
 

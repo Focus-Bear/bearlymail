@@ -111,3 +111,39 @@ export const GITHUB_AUTHOR_TYPES = {
  * the badge afterwards.
  */
 export const GITHUB_METADATA_INLINE_FETCH_TIMEOUT_MS = 8000;
+
+/** Domain of GitHub's reason/repo Cc addresses, which are never the user. */
+export const GITHUB_NOREPLY_DOMAIN = "noreply.github.com";
+
+/**
+ * AI agents and review bots whose comments never count as a mention of the
+ * user: they @-mention whoever asked them to run ("Claude finished @jeznag's
+ * task"), so their pings are the user's own work coming back. `[bot]` App
+ * accounts are excluded anyway; the bare logins are listed for mailboxes where
+ * the suffix is missing.
+ */
+export const AI_AGENT_GITHUB_LOGINS: readonly string[] = [
+  "claude",
+  "claude[bot]",
+  "github-actions",
+  "github-actions[bot]",
+  "gemini-code-assist",
+  "gemini-code-assist[bot]",
+  "copilot-pull-request-reviewer",
+  "copilot-pull-request-reviewer[bot]",
+  "coderabbitai",
+  "coderabbitai[bot]",
+];
+
+/**
+ * Text that marks a comment as written by Claude, whoever's account posted it
+ * (Claude Code posts as the user it runs for): the "🤖 Generated with [Claude
+ * Code]" footer, a "Co-Authored-By: Claude" trailer, a Claude Code session link
+ * and the Claude GitHub Action's progress line.
+ */
+export const AI_AGENT_AUTHORED_BODY_PATTERNS: readonly RegExp[] = [
+  /generated with \[?claude code\b/i,
+  /co-authored-by:\s*claude\b/i,
+  /claude\.(?:com|ai)\/(?:claude-)?code\b/i,
+  /\bclaude (?:finished|is working on) @?[A-Za-z0-9-]+['’]s task\b/i,
+];

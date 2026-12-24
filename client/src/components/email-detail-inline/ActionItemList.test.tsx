@@ -34,7 +34,7 @@ const ITEMS = [
   { id: 'a2', description: 'Book the kickoff', isCompleted: true, source: 'llm' },
 ];
 
-function renderList(focusBearTaskSource?: typeof SOURCE) {
+function renderList(focusBearTaskSource?: typeof SOURCE, onEditActionItem = vi.fn()) {
   return render(
     <QueryClientProvider client={new QueryClient()}>
       <MemoryRouter>
@@ -42,6 +42,7 @@ function renderList(focusBearTaskSource?: typeof SOURCE) {
           actionItems={ITEMS}
           onToggleActionItem={vi.fn()}
           onDeleteActionItem={vi.fn()}
+          onEditActionItem={onEditActionItem}
           focusBearTaskSource={focusBearTaskSource}
         />
       </MemoryRouter>
@@ -89,5 +90,95 @@ describe('ActionItemList — Save to Focus Bear', () => {
     renderList();
 
     expect(screen.queryByRole('button', { name: 'emailDetail.saveTaskInFocusBear' })).toBeNull();
+  });
+});
+
+describe('ActionItemList — inline edit', () => {
+  const FIRST_ITEM_NAME = 'emailDetail.editActionItem {"description":"Send the signed contract"}';
+
+  function startEditingFirstItem(onEditActionItem = vi.fn()) {
+    renderList(undefined, onEditActionItem);
+    fireEvent.click(screen.getByRole('button', { name: FIRST_ITEM_NAME }));
+    return screen.getByRole('textbox', { name: 'emailDetail.editActionItemInput' }) as HTMLTextAreaElement;
+  }
+
+  beforeEach(() => vi.clearAllMocks());
+
+  it('renders each saved item as a focusable control that edits it', () => {
+    renderList();
+
+    const itemText = screen.getByRole('button', { name: FIRST_ITEM_NAME });
+    expect(itemText).toHaveTextContent('Send the signed contract');
+    expect(itemText).toHaveAttribute('title', 'emailDetail.clickToEditActionItem');
+  });
+
+  it('opens an editor holding the current text when the text is clicked', () => {
+    const editor = startEditingFirstItem();
+
+    expect(editor.value).toBe('Send the signed contract');
+    expect(editor).toHaveFocus();
+  });
+
+  it('opens the editor with F2', () => {
+    renderList();
+
+    fireEvent.keyDown(screen.getByRole('button', { name: FIRST_ITEM_NAME }), { key: 'F2' });
+
+    expect(screen.getByRole('textbox', { name: 'emailDetail.editActionItemInput' })).toBeInTheDocument();
+  });
+
+  it('saves the trimmed text on Enter, records it, and returns focus to the item', () => {
+    const onEditActionItem = vi.fn();
+    const editor = startEditingFirstItem(onEditActionItem);
+
+    fireEvent.change(editor, { target: { value: '  Send the countersigned contract  ' } });
+    fireEvent.keyDown(editor, { key: 'Enter' });
+
+    expect(onEditActionItem).toHaveBeenCalledWith('a1', 'Send the countersigned contract');
+    expect(captureEvent).toHaveBeenCalledWith(ANALYTICS_EVENTS.ACTION_ITEM_EDITED, { source: 'user' });
+    expect(screen.queryByRole('textbox', { name: 'emailDetail.editActionItemInput' })).toBeNull();
+    expect(screen.getByRole('button', { name: FIRST_ITEM_NAME })).toHaveFocus();
+  });
+
+  it('saves on blur', () => {
+    const onEditActionItem = vi.fn();
+    const editor = startEditingFirstItem(onEditActionItem);
+
+    fireEvent.change(editor, { target: { value: 'Send it today' } });
+    fireEvent.blur(editor);
+
+    expect(onEditActionItem).toHaveBeenCalledTimes(1);
+    expect(onEditActionItem).toHaveBeenCalledWith('a1', 'Send it today');
+  });
+
+  it('discards the change on Escape', () => {
+    const onEditActionItem = vi.fn();
+    const editor = startEditingFirstItem(onEditActionItem);
+
+    fireEvent.change(editor, { target: { value: 'Something else' } });
+    fireEvent.keyDown(editor, { key: 'Escape' });
+
+    expect(onEditActionItem).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: FIRST_ITEM_NAME })).toHaveTextContent('Send the signed contract');
+  });
+
+  it('keeps the original text when the edit is emptied', () => {
+    const onEditActionItem = vi.fn();
+    const editor = startEditingFirstItem(onEditActionItem);
+
+    fireEvent.change(editor, { target: { value: '   ' } });
+    fireEvent.keyDown(editor, { key: 'Enter' });
+
+    expect(onEditActionItem).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: FIRST_ITEM_NAME })).toHaveTextContent('Send the signed contract');
+  });
+
+  it('does not save unchanged text', () => {
+    const onEditActionItem = vi.fn();
+    const editor = startEditingFirstItem(onEditActionItem);
+
+    fireEvent.keyDown(editor, { key: 'Enter' });
+
+    expect(onEditActionItem).not.toHaveBeenCalled();
   });
 });

@@ -31,7 +31,14 @@ export const ChooseYourUnlock = {
         background: theme.colors.background.default,
       }}
     >
-      <DistractionFrictionModal existingWorkCount={12} onUnlock={() => undefined} onDismiss={() => undefined} />
+      <DistractionFrictionModal
+        existingActionCount={8}
+        existingFollowUpCount={4}
+        onOpenAction={() => undefined}
+        onOpenFollowUp={() => undefined}
+        onUnlock={() => undefined}
+        onDismiss={() => undefined}
+      />
     </div>
   ),
 };

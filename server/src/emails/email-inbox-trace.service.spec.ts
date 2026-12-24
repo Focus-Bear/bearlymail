@@ -11,6 +11,8 @@ describe("EmailInboxTraceService", () => {
   const PRESENT = "thread-present";
   const GONE = "thread-gone";
 
+  const PHISHING = "thread-phishing";
+
   function makeEmail(threadId: string) {
     return {
       id: `email-${threadId}`,
@@ -18,6 +20,7 @@ describe("EmailInboxTraceService", () => {
       categoryId: CATEGORY,
       category: "Security & Compliance",
       from: "them@example.com",
+      phishingConfidence: threadId === PHISHING ? "high" : null,
     };
   }
 
@@ -141,6 +144,32 @@ describe("EmailInboxTraceService", () => {
     expect(trace.summaryStale).toBe(true);
     expect(trace.serverSummaryThreadIds).toEqual([]);
     expect(trace.summaryOnlyThreadIds).toEqual([]);
+  });
+
+  it("reports each counted thread's phishing verdict, which can file it outside this category on the client", async () => {
+    const { service } = makeService({
+      summaryCategories: [
+        {
+          id: CATEGORY,
+          name: "Security & Compliance",
+          count: 2,
+          threadIds: [PHISHING, PRESENT],
+        },
+      ],
+      rawRows: [{ threadId: PHISHING }, { threadId: PRESENT }],
+    });
+
+    const trace = await service.traceCategoryFetch(USER, CATEGORY, "action");
+
+    expect(
+      trace.summaryThreadDetails.map((detail) => [
+        detail.threadId,
+        detail.phishingConfidence,
+      ]),
+    ).toEqual([
+      [PHISHING, "high"],
+      [PRESENT, null],
+    ]);
   });
 
   it("does not report staleness when the caller supplied no client summary", async () => {

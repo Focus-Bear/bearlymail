@@ -6,8 +6,15 @@
 import React from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { VolumeUsage } from 'queries/useOrgUsage';
 
 import { TeamSettingsSection } from './TeamSettingsSection';
+
+const billing = vi.hoisted(() => ({
+  openBillingPortal: vi.fn(),
+  hasBillingAccount: false,
+}));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -49,7 +56,7 @@ vi.mock('queries/useMyOrganization', () => ({
 
 vi.mock('queries/useOrgUsage', () => ({
   useSeatUsage: () => ({ data: undefined }),
-  useVolumeUsage: () => ({
+  useVolumeUsage: (): { data: VolumeUsage } => ({
     data: {
       emailsUsed: 3000,
       emailLimit: 3000,
@@ -58,6 +65,8 @@ vi.mock('queries/useOrgUsage', () => ({
       planStatus: 'active',
       trialEndsAt: null,
       selfHosted: false,
+      hasBillingAccount: billing.hasBillingAccount,
+      hasStripeSubscription: billing.hasBillingAccount,
     },
   }),
   useApplyPromoCode: () => mutationMock(),
@@ -80,6 +89,10 @@ vi.mock('components/settings/plan-picker/PlanPickerModal', () => ({
 // test doesn't provide; its own behaviour is covered separately.
 vi.mock('components/settings/plan-picker/useCheckoutReturn', () => ({
   useCheckoutReturn: vi.fn(),
+}));
+
+vi.mock('components/settings/plan-picker/useBillingPortal', () => ({
+  useBillingPortal: () => ({ isOpening: false, openBillingPortal: billing.openBillingPortal }),
 }));
 
 const LocationProbe: React.FC = () => {
@@ -136,5 +149,27 @@ describe('TeamSettingsSection plans deep link', () => {
 
     expect(screen.getByTestId('plan-picker-closed')).toBeInTheDocument();
     expect(screen.queryByTestId('plan-picker-open')).not.toBeInTheDocument();
+  });
+});
+
+describe('TeamSettingsSection Manage billing', () => {
+  afterEach(() => {
+    billing.hasBillingAccount = false;
+    billing.openBillingPortal.mockReset();
+  });
+
+  it('opens the billing portal for an owner whose org has a Stripe account', async () => {
+    billing.hasBillingAccount = true;
+    renderAt('/settings#team-usage');
+
+    await userEvent.click(screen.getByTestId('manage-billing-button'));
+
+    expect(billing.openBillingPortal).toHaveBeenCalledTimes(1);
+  });
+
+  it('hides Manage billing when the org has never been billed through Stripe', () => {
+    renderAt('/settings#team-usage');
+
+    expect(screen.queryByTestId('manage-billing-button')).not.toBeInTheDocument();
   });
 });

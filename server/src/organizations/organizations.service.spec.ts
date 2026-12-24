@@ -98,6 +98,14 @@ const makeMember = (
   ...overrides,
 });
 
+/** Stands in for `manager.transaction(fn)`: runs fn against the given fake entity manager. */
+const runWith =
+  <T>(manager: T) =>
+  (fn: (tx: T) => unknown) =>
+    fn(manager);
+
+const resolveWithArg = (value: unknown) => Promise.resolve(value);
+
 describe("OrganizationsService", () => {
   let service: OrganizationsService;
 
@@ -409,6 +417,92 @@ describe("OrganizationsService", () => {
         ForbiddenException,
       );
     });
+
+    describe("when the invitee already has their sign-in personal org (#537)", () => {
+      const TEAM_ORG_ID = "team-org-uuid";
+      const pendingInvite = () =>
+        makeMember({
+          id: "invite-member-uuid",
+          organizationId: TEAM_ORG_ID,
+          role: "member",
+          status: "pending",
+          inviteToken: "tok",
+          inviteExpires: new Date(Date.now() + 86_400_000),
+          userId: null,
+        });
+      const tx = { delete: jest.fn(), save: jest.fn() };
+
+      beforeEach(() => {
+        mockUserRepo.findOne.mockResolvedValue(makeUser());
+        mockOrgRepo.manager.transaction.mockImplementation(runWith(tx));
+        tx.save.mockImplementation(resolveWithArg);
+      });
+
+      const givenPersonalOrg = (
+        org: Partial<Organization>,
+        activeMembers = 1,
+      ) => {
+        // Second lookup: the invitee's owner membership of their personal org ORG_ID.
+        mockMemberRepo.findOne
+          .mockResolvedValueOnce(pendingInvite())
+          .mockResolvedValueOnce(makeMember());
+        mockOrgRepo.findOne.mockResolvedValue(
+          makeOrg({ planStatus: "trial", ...org }),
+        );
+        mockMemberRepo.count.mockResolvedValue(activeMembers);
+      };
+
+      it("drops a free single-seat personal org and joins the team", async () => {
+        givenPersonalOrg({});
+
+        const result = await service.acceptInvite("tok", USER_ID);
+
+        expect(tx.delete).toHaveBeenCalledWith(Organization, { id: ORG_ID });
+        expect(result).toMatchObject({
+          organizationId: TEAM_ORG_ID,
+          userId: USER_ID,
+          status: "active",
+          inviteToken: null,
+        });
+        expect(mockMemberRepo.save).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ["has a paid plan", { planStatus: "active" as const }],
+        ["has a Stripe subscription", { stripeSubscriptionId: "sub_1" }],
+        [
+          "has a RevenueCat subscription",
+          { revenueCatOrgSubscriptionId: "rc_1" },
+        ],
+      ])("keeps the invite blocked when the org %s", async (_label, org) => {
+        givenPersonalOrg(org);
+
+        await expect(service.acceptInvite("tok", USER_ID)).rejects.toThrow(
+          ConflictException,
+        );
+        expect(tx.delete).not.toHaveBeenCalled();
+      });
+
+      it("keeps the invite blocked when the org has other members", async () => {
+        givenPersonalOrg({}, 2);
+
+        await expect(service.acceptInvite("tok", USER_ID)).rejects.toThrow(
+          ConflictException,
+        );
+        expect(tx.delete).not.toHaveBeenCalled();
+      });
+
+      it("keeps the invite blocked for a member of another team", async () => {
+        mockMemberRepo.findOne
+          .mockResolvedValueOnce(pendingInvite())
+          .mockResolvedValueOnce(makeMember({ role: "member" }));
+
+        await expect(service.acceptInvite("tok", USER_ID)).rejects.toThrow(
+          ConflictException,
+        );
+        expect(tx.delete).not.toHaveBeenCalled();
+      });
+    });
   });
 
   // ─── updateMemberRole ──────────────────────────────────────────────────────
@@ -602,7 +696,25 @@ describe("OrganizationsService", () => {
         selfHosted: false,
         includesEmailTracking: false,
         includesCrm: false,
+        hasBillingAccount: false,
+        hasStripeSubscription: false,
       });
+    });
+
+    it("reports the Stripe billing account and live subscription so the client offers Manage billing", async () => {
+      mockOrgRepo.findOneOrFail.mockResolvedValue(
+        makeOrg({
+          volumeTierProductId: "bearlymail_starter",
+          planStatus: "active",
+          stripeCustomerId: "cus_123",
+          stripeSubscriptionId: "sub_123",
+        } as Partial<Organization>),
+      );
+
+      const result = await service.getVolumeUsage(ORG_ID);
+
+      expect(result.hasBillingAccount).toBe(true);
+      expect(result.hasStripeSubscription).toBe(true);
     });
 
     it("reports email tracking and the CRM as included on an active Growth plan", async () => {

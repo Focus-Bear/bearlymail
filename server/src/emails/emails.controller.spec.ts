@@ -5,6 +5,7 @@ import { AppleMailAccountsService } from "../apple-mail-accounts/apple-mail-acco
 import { AuditService } from "../audit/audit.service";
 import { BatchScheduleService } from "../batch-schedule/batch-schedule.service";
 import { JOB_NAMES } from "../constants/job-names";
+import { UNSUBSCRIBE_METHODS } from "../constants/unsubscribe.constants";
 import { BatchSchedule } from "../database/entities/batch-schedule.entity";
 import { EmailTrackingSummaryService } from "../email-tracking/email-tracking-summary.service";
 import { GoogleAccountsService } from "../google-accounts/google-accounts.service";
@@ -45,6 +46,9 @@ describe("EmailsController", () => {
     searchEmails: jest.fn(),
     getPriorityExplanation: jest.fn(),
     getThreadEmails: jest.fn(),
+    getWorkItemEmails: jest.fn(),
+    getWorkItemSummary: jest.fn().mockResolvedValue(null),
+    markWorkItemSiblingsRead: jest.fn().mockResolvedValue([]),
     getPriorityCounts: jest.fn(),
     // Default: no connected providers → search uses the legacy path. Individual
     // instant-search tests override this with a Gmail-only provider list.
@@ -218,7 +222,7 @@ describe("EmailsController", () => {
 
       const result = await controller.markAsRead(mockRequest, "e1");
 
-      expect(result).toEqual({ id: "e1", isRead: true });
+      expect(result).toMatchObject({ id: "e1", isRead: true });
       expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob("e1"));
     });
 
@@ -249,7 +253,9 @@ describe("EmailsController", () => {
       });
       mockBoss.send.mockRejectedValueOnce(new Error("boss down"));
 
-      await expect(controller.markAsRead(mockRequest, "e1")).resolves.toEqual({
+      await expect(
+        controller.markAsRead(mockRequest, "e1"),
+      ).resolves.toMatchObject({
         id: "e1",
         isRead: true,
       });
@@ -265,6 +271,56 @@ describe("EmailsController", () => {
       );
       expect(mockBoss.send).not.toHaveBeenCalled();
     });
+  });
+
+  describe("endpoints that answer with the updated email", () => {
+    const mockRequest = { user: { userId: "user-123" } };
+    const storedEmail = () => ({
+      id: VALID_EMAIL_ID,
+      unsubscribeOptions: {
+        oneClick: true,
+        httpsUrl: "https://lists.example.com/u?token=secret",
+      },
+    });
+
+    it.each([
+      [
+        "mark as read",
+        "markAsRead",
+        () => controller.markAsRead(mockRequest, VALID_EMAIL_ID),
+      ],
+      [
+        "mark as unread",
+        "markAsUnread",
+        () => controller.markAsUnread(mockRequest, VALID_EMAIL_ID),
+      ],
+      [
+        "toggle star",
+        "toggleStar",
+        () => controller.toggleStar(mockRequest, VALID_EMAIL_ID),
+      ],
+      [
+        "set star count",
+        "setStarCount",
+        () =>
+          controller.setStarCount(mockRequest, VALID_EMAIL_ID, {
+            starCount: 2,
+          }),
+      ],
+    ] as const)(
+      "%s keeps the unsubscribe URL on the server",
+      async (_label, method, call) => {
+        mockEmailsService[method].mockResolvedValue(storedEmail());
+
+        const result = await call();
+
+        expect(JSON.stringify(result)).not.toContain("token=secret");
+        expect(result).toHaveProperty(
+          "unsubscribeMethod",
+          UNSUBSCRIBE_METHODS.ONE_CLICK,
+        );
+      },
+    );
   });
 
   describe("getInbox", () => {
@@ -829,7 +885,7 @@ describe("EmailsController", () => {
       const result = await controller.toggleStar(mockRequest, emailId);
 
       expect(emailsService.toggleStar).toHaveBeenCalledWith(userId, emailId);
-      expect(result).toEqual(mockResult);
+      expect(result).toMatchObject(mockResult);
     });
   });
 
@@ -850,7 +906,7 @@ describe("EmailsController", () => {
         emailId,
         2,
       );
-      expect(result).toEqual(mockResult);
+      expect(result).toMatchObject(mockResult);
     });
   });
 
@@ -932,6 +988,63 @@ describe("EmailsController", () => {
     });
   });
 
+  describe("work items", () => {
+    const userId = "user-123";
+    const emailId = "04547756-9d11-42b4-beae-227d52377fcd";
+
+    const readSyncJob = (syncedEmailId: string) => [
+      JOB_NAMES.READ_STATUS_PROVIDER_SYNC,
+      { userId, emailId: syncedEmailId },
+      expect.any(Object),
+    ];
+
+    it("opening an item's row marks its other threads read and syncs them too", async () => {
+      mockEmailsService.markAsRead.mockResolvedValue({ id: emailId });
+      mockEmailsService.markWorkItemSiblingsRead.mockResolvedValueOnce([
+        "sibling-1",
+        "sibling-2",
+      ]);
+
+      await controller.markAsRead({ user: { userId } }, emailId);
+
+      expect(mockEmailsService.markWorkItemSiblingsRead).toHaveBeenCalledWith(
+        userId,
+        [emailId],
+      );
+      expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob(emailId));
+      expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob("sibling-1"));
+      expect(mockBoss.send).toHaveBeenCalledWith(...readSyncJob("sibling-2"));
+    });
+
+    it("returns the item's summary with the opened email", async () => {
+      const summary = {
+        steps: [{ event: "merged", count: 1 }],
+        omittedSteps: 0,
+        quietCount: 2,
+        total: 3,
+      };
+      mockEmailsService.getEmailById.mockResolvedValue({
+        id: emailId,
+        emailThreadId: "thread-1",
+        subject: "Test",
+      });
+      mockEmailAdminService.getEmailThreadById.mockResolvedValue({
+        workItemKey: "item-key",
+      });
+      mockEmailsService.getWorkItemSummary.mockResolvedValueOnce(summary);
+
+      const result = await controller.getEmail({ user: { userId } }, emailId);
+
+      expect(mockEmailsService.getWorkItemSummary).toHaveBeenCalledWith(
+        userId,
+        "item-key",
+      );
+      expect(result).toEqual(
+        expect.objectContaining({ workItemSummary: summary }),
+      );
+    });
+  });
+
   describe("getThread", () => {
     it("should return thread emails", async () => {
       const userId = "user-123";
@@ -942,16 +1055,53 @@ describe("EmailsController", () => {
       const mockThreadEmails = [{ id: "1" }, { id: "2" }];
 
       mockEmailsService.getEmailById.mockResolvedValue(mockEmail);
-      mockEmailsService.getThreadEmails.mockResolvedValue(mockThreadEmails);
+      mockEmailsService.getWorkItemEmails.mockResolvedValue(mockThreadEmails);
 
       const result = await controller.getThread(mockRequest, emailId);
 
-      expect(result).toEqual(mockThreadEmails);
-      expect(emailsService.getThreadEmails).toHaveBeenCalledWith(
+      expect(result).toEqual(
+        mockThreadEmails.map((threadEmail) => ({
+          ...threadEmail,
+          unsubscribeOptions: null,
+          unsubscribeMethod: null,
+        })),
+      );
+      expect(emailsService.getWorkItemEmails).toHaveBeenCalledWith(
         userId,
-        threadId,
+        mockEmail,
         { order: "DESC" },
       );
+    });
+
+    it("keeps unsubscribe URLs on the server and exposes only the method", async () => {
+      const emailId = "04547756-9d11-42b4-beae-227d52377fcd";
+      mockEmailsService.getEmailById.mockResolvedValue({
+        id: emailId,
+        threadId: "thread-1",
+      });
+      mockEmailsService.getWorkItemEmails.mockResolvedValue([
+        {
+          id: "1",
+          unsubscribeOptions: {
+            oneClick: true,
+            httpsUrl: "https://lists.example.com/u?token=secret",
+          },
+          attachments: { bad: true },
+        },
+      ]);
+
+      const [threadEmail] = await controller.getThread(
+        { user: { userId: "user-123" } },
+        emailId,
+      );
+
+      expect(threadEmail.unsubscribeOptions).toBeNull();
+      expect(threadEmail).toHaveProperty(
+        "unsubscribeMethod",
+        UNSUBSCRIBE_METHODS.ONE_CLICK,
+      );
+      expect(JSON.stringify(threadEmail)).not.toContain("token=secret");
+      expect(threadEmail.attachments).toBeNull();
     });
 
     it("should throw error when email not found", async () => {
@@ -998,6 +1148,7 @@ describe("EmailsController", () => {
       const mockSchedule = {
         id: "schedule-1",
         userId,
+        isEnabled: true,
         createdAt: new Date(),
         updatedAt: new Date(),
       } as BatchSchedule;
@@ -1014,10 +1165,26 @@ describe("EmailsController", () => {
       expect(mockBatchScheduleService.getSchedule).toHaveBeenCalledWith(userId);
     });
 
+    it("returns no next delivery when Always on is selected", async () => {
+      const mockRequest = { user: { userId: "user-123" } };
+      mockBatchScheduleService.getSchedule.mockResolvedValue({
+        id: "schedule-1",
+        userId: "user-123",
+        isEnabled: false,
+      } as BatchSchedule);
+
+      const result = await controller.getBatchStatus(mockRequest);
+
+      expect(result).toEqual({ nextDelivery: null });
+      expect(
+        mockBatchScheduleService.getNextScheduledDeliveryTime,
+      ).not.toHaveBeenCalled();
+    });
+
     it("should use default schedule when no schedule exists", async () => {
       const userId = "user-123";
       const mockRequest = { user: { userId } };
-      const defaultSchedule = { enabled: true };
+      const defaultSchedule = { isEnabled: true };
       const nextTime = new Date();
 
       mockBatchScheduleService.getSchedule.mockResolvedValue(null);

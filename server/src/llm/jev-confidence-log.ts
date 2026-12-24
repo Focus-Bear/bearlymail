@@ -16,6 +16,14 @@ export const JEV_OUTCOMES = {
 
 export type JevOutcome = (typeof JEV_OUTCOMES)[keyof typeof JEV_OUTCOMES];
 
+/** Which question of two-stage categorisation an answer was for. */
+export const JEV_STAGES = {
+  FAMILY: "family",
+  CATEGORY: "category",
+} as const;
+
+export type JevStage = (typeof JEV_STAGES)[keyof typeof JEV_STAGES];
+
 export interface JevConfidenceRecord {
   /** Operation (categorisation) or decision kind the answer was for. */
   decision: string;
@@ -31,11 +39,14 @@ export interface JevConfidenceRecord {
   runnerUpMargin?: number;
   /** Summed probability of the most probable category family (categorisation only). */
   familyConfidence?: number;
+  /** Two-stage categorisation only: which stage answered. */
+  stage?: JevStage;
 }
 
 const DECIMAL_PLACES = 2;
 
-function formatNumber(value: number | null): string {
+/** Two decimals, or "none"; shared by every Jev calibration log line. */
+export function formatNumber(value: number | null): string {
   return value === null ? "none" : value.toFixed(DECIMAL_PLACES);
 }
 
@@ -55,6 +66,7 @@ export function formatJevConfidenceRecord(record: JevConfidenceRecord): string {
     fields.push(`margin=${formatNumber(record.runnerUpMargin)}`);
   if (record.familyConfidence !== undefined)
     fields.push(`family_confidence=${formatNumber(record.familyConfidence)}`);
+  if (record.stage !== undefined) fields.push(`stage=${record.stage}`);
   return `${JEV_CONFIDENCE_LOG_TAG} ${fields.join(" ")}`;
 }
 
@@ -66,24 +78,40 @@ export function logJevConfidence(
 }
 
 /**
- * Prefix of the one-line, content-free record written when Jev's answer was
- * below threshold and the LLM fallback then decided: whether the two agreed.
- * Agreement rate per confidence band is the accuracy estimate for lowering a
- * threshold. Lines end in an ANSI colour code, so parse with a regex. Query with:
+ * Prefix of the one-line, content-free record of whether the LLM fallback
+ * agreed with Jev's pick. `outcome=below_threshold`: Jev was not trusted and
+ * the fallback decided; agreement per confidence band is the accuracy estimate
+ * for lowering a threshold. `outcome=accepted`: Jev's answer was used and a
+ * sample (JEV_ACCEPTED_AUDIT) re-ran the fallback in the background;
+ * agreement is the accuracy estimate for the answers BearlyMail actually
+ * applies. `outcome` is the last field so older parse patterns still match;
+ * lines from before it existed are all below_threshold. Lines end in an ANSI
+ * colour code, so parse with a regex. Query with:
  *   filter @message like "[JEV-SHADOW]"
  *   | parse @message /confidence=(?<confidence>[0-9.]+) agreed=(?<agreed>true|false) family_agreed=(?<familyAgreed>true|false) family_confidence=(?<familyConfidence>[0-9.]+) family="(?<family>[^"]+)"/
+ *   | parse @message /outcome=(?<outcome>accepted|below_threshold)/
+ *   | filter outcome = "accepted"
+ *   | stats count(*) as answers by decision, agreed, familyAgreed
  * Family fields are present only on categorisation records.
  */
 export const JEV_SHADOW_LOG_TAG = "[JEV-SHADOW]";
 
+/** Whether Jev's answer was used (and audited) or handed to the fallback. */
+export type JevShadowOutcome =
+  typeof JEV_OUTCOMES.ACCEPTED | typeof JEV_OUTCOMES.BELOW_THRESHOLD;
+
 export interface JevShadowRecord {
   decision: string;
-  /** Jev's confidence in the answer it was not trusted with. */
+  /** Jev's confidence in its answer. */
   confidence: number;
-  /** True when the LLM fallback reached the same answer as Jev. */
-  agreed: boolean;
+  /**
+   * True when the LLM fallback reached the same answer as Jev; null when Jev
+   * declined before naming one (two-stage: only a family was chosen).
+   */
+  agreed: boolean | null;
   /** Categorisation only: how Jev's most probable family compared with the fallback's pick. */
   family?: FamilyShadowRecord;
+  outcome: JevShadowOutcome;
 }
 
 export interface FamilyShadowRecord {
@@ -95,10 +123,22 @@ export interface FamilyShadowRecord {
 }
 
 export function formatJevShadowRecord(record: JevShadowRecord): string {
-  const base = `${JEV_SHADOW_LOG_TAG} decision=${record.decision} confidence=${formatNumber(record.confidence)} agreed=${record.agreed}`;
-  if (!record.family) return base;
-  const { family, confidence, agreed } = record.family;
-  return `${base} family_agreed=${agreed} family_confidence=${formatNumber(confidence)} family="${family}"`;
+  const fields = [
+    JEV_SHADOW_LOG_TAG,
+    `decision=${record.decision}`,
+    `confidence=${formatNumber(record.confidence)}`,
+    `agreed=${record.agreed ?? "none"}`,
+  ];
+  if (record.family) {
+    const { family, confidence, agreed } = record.family;
+    fields.push(
+      `family_agreed=${agreed}`,
+      `family_confidence=${formatNumber(confidence)}`,
+      `family="${family}"`,
+    );
+  }
+  fields.push(`outcome=${record.outcome}`);
+  return fields.join(" ");
 }
 
 export function logJevShadowAgreement(

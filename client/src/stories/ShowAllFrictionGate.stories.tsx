@@ -93,7 +93,14 @@ export const ShowAllOpensFrictionGate = {
         background: theme.colors.background.default,
       }}
     >
-      <DistractionFrictionModal existingWorkCount={10} onUnlock={() => undefined} onDismiss={() => undefined} />
+      <DistractionFrictionModal
+        existingActionCount={7}
+        existingFollowUpCount={3}
+        onOpenAction={() => undefined}
+        onOpenFollowUp={() => undefined}
+        onUnlock={() => undefined}
+        onDismiss={() => undefined}
+      />
     </div>
   ),
 };

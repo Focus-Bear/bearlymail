@@ -10,7 +10,7 @@ import type { CategoryDecisionTrace } from "./category-decision-trace.types";
  * allowed to replace what a previous writer decided.
  */
 export type CategoryWriterSource =
-  "user" | "rule" | "local" | "priority" | "proto";
+  "user" | "rule" | "local" | "priority" | "work_item" | "proto";
 
 /**
  * The authoritative, user-set category source. It is top-ranked in the
@@ -43,6 +43,10 @@ export const SUMMARY_CATEGORY_SOURCE = "summary";
  * - `local` / `priority` — automated per-run decisions (local model / LLM).
  *   Equal rank: each fresh refine run may replace the previous automated pick,
  *   whichever engine produced it.
+ * - `work_item` — a thread aligned to the rest of its work item (see
+ *   work-items/). Same rank as the automated picks: alignment may replace
+ *   them, and the next refine run of that thread may replace it in turn
+ *   (alignment then re-runs and settles the item on one anchor again).
  * - `summary` — legacy value from the removed summary categoriser (#2549);
  *   any current writer may replace it.
  * - `proto` — proto-category promotion bulk reassign. Lowest: it may only fill
@@ -54,6 +58,7 @@ const CATEGORY_SOURCE_RANK: Record<string, number> = {
   rule: 40,
   local: 20,
   priority: 20,
+  work_item: 20,
   summary: 10,
   proto: 1,
 };

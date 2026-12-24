@@ -10,7 +10,8 @@ interface ScheduledCoachmarkProps {
 }
 
 /**
- * One-time popover anchored under the inbox ⋮ menu, shown after a user's first
+ * One-time popover anchored under the inbox ⋮ menu (left-aligned with it, as the
+ * menu sits beside the filter toggle near the header's left edge), shown after a user's first
  * scheduled send to point them at where Scheduled emails live (since the
  * Scheduled link is not in the sidebar). The parent must be position:relative.
  */
@@ -23,7 +24,7 @@ export const ScheduledCoachmark: React.FC<ScheduledCoachmarkProps> = ({ onDismis
       aria-label={t('inbox.scheduledTour.title')}
       style={{
         position: 'absolute',
-        right: 0,
+        left: 0,
         top: 'calc(100% + 10px)',
         zIndex: 40,
         width: '260px',
@@ -39,7 +40,7 @@ export const ScheduledCoachmark: React.FC<ScheduledCoachmarkProps> = ({ onDismis
         style={{
           position: 'absolute',
           top: '-6px',
-          right: '14px',
+          left: '14px',
           width: '12px',
           height: '12px',
           backgroundColor: theme.colors.primary.main,

@@ -42,6 +42,7 @@ export const WithWaitingWork = {
         actionCount={5}
         followUpCount={2}
         onTakeAction={() => undefined}
+        onOpenFollowUp={() => undefined}
         onPeek={() => undefined}
       />
     </InboxColumn>
@@ -56,6 +57,7 @@ export const NoWaitingWork = {
         actionCount={0}
         followUpCount={0}
         onTakeAction={() => undefined}
+        onOpenFollowUp={() => undefined}
         onPeek={() => undefined}
       />
     </InboxColumn>

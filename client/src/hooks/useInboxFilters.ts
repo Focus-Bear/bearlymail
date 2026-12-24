@@ -13,56 +13,65 @@ import { useConnectedAccountsQuery } from 'queries/useConnectedAccountsQuery';
 import { InboxMode } from 'types/email';
 
 import { API_URL } from 'config/api';
+import { BREAKPOINT_TABLET } from 'constants/numbers';
 import { PRIORITY_BUCKET_DEFS, PRIORITY_BUCKET_RANGES } from 'constants/priorityBuckets';
-import { MODE_TRIAGE } from 'constants/strings';
+import { MODE_SCHEDULED, MODE_SENT, MODE_TRIAGE } from 'constants/strings';
 import { CATEGORY_KEY_UNCATEGORIZED } from 'store/slices/inboxDataSlice';
 
 /**
- * How the current priority filter came to be set. This governs whether the filter
- * is applied to every inbox mode or to Triage only:
+ * How the current priority filter came to be set, which decides the tabs it applies to.
+ * Action and Follow Up show all their threads unless the user narrowed them there:
  *  - `guided`: auto-applied by the guided-triage flow (auto-advance, gate floor,
- *    peek/unlock). It is Triage-scoped — dropped from the Action / Follow-Up email
- *    list fetch so those tabs show all their threads.
- *  - `manual`: explicitly chosen by the user via the priority slider. Applies to
- *    every mode, exactly as before.
- * A `null`/absent source means no priority filter is active (or a legacy stored
- * filter that predates source tracking — treated as `manual`, see loadInitialFilters).
+ *    peek/unlock). Triage only.
+ *  - `manual` (MANUAL_TRIAGE): picked by hand on Triage. Triage only. The stored value
+ *    stays `manual` so filters saved before this split keep loading, now Triage-scoped:
+ *    a Triage filter used to leak into Action and hide its threads.
+ *  - `manual_every_tab`: picked by hand on Action or Follow Up. Applies to every tab.
+ * A `null`/absent source means no priority filter is active (or a legacy stored filter
+ * that predates source tracking, treated as `manual`, see sanitizeStoredFilters).
  */
 export const PRIORITY_FILTER_SOURCE = {
   GUIDED: 'guided',
-  MANUAL: 'manual',
+  MANUAL_TRIAGE: 'manual',
+  MANUAL_EVERY_TAB: 'manual_every_tab',
 } as const;
 
 export type PriorityFilterSource = (typeof PRIORITY_FILTER_SOURCE)[keyof typeof PRIORITY_FILTER_SOURCE];
+
+const PRIORITY_FILTER_SOURCES: ReadonlySet<string> = new Set(Object.values(PRIORITY_FILTER_SOURCE));
 
 export interface InboxFilter {
   accountIds: string[];
   categories: string[];
   minPriority: number | null;
   maxPriority: number | null;
-  /** Provenance of the priority filter — see PRIORITY_FILTER_SOURCE. Absent = legacy/manual. */
+  /** Provenance of the priority filter, see PRIORITY_FILTER_SOURCE. Absent = legacy, Triage only. */
   priorityFilterSource?: PriorityFilterSource | null;
 }
 
+/** The source for a priority filter the user picks by hand while on `mode`. */
+export function manualPriorityFilterSourceFor(mode: InboxMode): PriorityFilterSource {
+  return mode === MODE_TRIAGE ? PRIORITY_FILTER_SOURCE.MANUAL_TRIAGE : PRIORITY_FILTER_SOURCE.MANUAL_EVERY_TAB;
+}
+
 /**
- * A guided (auto-applied) priority filter is Triage-only. In any non-Triage mode it must not
- * constrain the email list, so its min/max priority bounds are dropped there. A manually set
- * priority filter (or no filter / legacy filter) always applies as-is.
+ * Outside Triage only a filter picked by hand on Action / Follow Up narrows the list;
+ * guided and Triage-picked filters have their min/max bounds dropped there.
  */
-export function isGuidedPriorityFilterSuppressed(
+export function isPriorityFilterSuppressed(
   mode: InboxMode,
   filters?: Pick<InboxFilter, 'priorityFilterSource'> | null
 ): boolean {
-  return !!filters && filters.priorityFilterSource === PRIORITY_FILTER_SOURCE.GUIDED && mode !== MODE_TRIAGE;
+  return !!filters && mode !== MODE_TRIAGE && filters.priorityFilterSource !== PRIORITY_FILTER_SOURCE.MANUAL_EVERY_TAB;
 }
 
 /**
  * Returns the filters that should actually drive the email-list fetch for `mode`:
- * identical to the input, except a guided priority filter has its bounds dropped for
- * non-Triage modes (see isGuidedPriorityFilterSuppressed).
+ * identical to the input, except a Triage-scoped priority filter has its bounds dropped
+ * for non-Triage modes (see isPriorityFilterSuppressed).
  */
 export function resolveEffectiveFilters(mode: InboxMode, filters?: InboxFilter): InboxFilter | undefined {
-  if (filters && isGuidedPriorityFilterSuppressed(mode, filters)) {
+  if (filters && isPriorityFilterSuppressed(mode, filters)) {
     return { ...filters, minPriority: null, maxPriority: null };
   }
   return filters;
@@ -70,11 +79,19 @@ export function resolveEffectiveFilters(mode: InboxMode, filters?: InboxFilter):
 
 /**
  * Whether a priority filter is actually applied for `mode` — i.e. a bound is set AND it is not
- * a guided filter being suppressed outside Triage. Used to keep the active-filter indicator honest.
+ * a Triage-scoped filter being suppressed outside Triage. Keeps the active-filter indicator honest.
  */
 export function isPriorityFilterActiveForMode(mode: InboxMode, filters: InboxFilter): boolean {
   const hasBound = filters.minPriority !== null || filters.maxPriority !== null;
-  return hasBound && !isGuidedPriorityFilterSuppressed(mode, filters);
+  return hasBound && !isPriorityFilterSuppressed(mode, filters);
+}
+
+/** Scheduled and sent emails are not inbox threads, so category and priority filters do not apply. */
+const UNFILTERABLE_MODES: ReadonlySet<InboxMode> = new Set<InboxMode>([MODE_SCHEDULED, MODE_SENT]);
+
+/** Whether the inbox filter toggle and filter bar apply to `mode`. */
+export function isFilterableMode(mode: InboxMode): boolean {
+  return !UNFILTERABLE_MODES.has(mode);
 }
 
 export interface ConnectedAccount {
@@ -160,15 +177,13 @@ function sanitizeStoredFilters(filters: InboxFilter): InboxFilter {
     return { ...filters, minPriority: null, maxPriority: null, priorityFilterSource: null };
   }
 
-  // Preserve an explicitly stored source; otherwise a stored priority filter predates
-  // source tracking. Treat it as `manual` so existing users keep their explicit choice
-  // applied across all modes — the guided-triage flow re-tags it to `guided` on the next
-  // Triage entry if it is really the guided default.
+  // Preserve a known stored source; a stored priority filter without one predates source
+  // tracking and is treated as picked on Triage (Triage only). The guided-triage flow
+  // re-tags it to `guided` on the next Triage entry if it is really the guided default.
   const priorityFilterSource =
-    filters.priorityFilterSource === PRIORITY_FILTER_SOURCE.GUIDED ||
-    filters.priorityFilterSource === PRIORITY_FILTER_SOURCE.MANUAL
+    filters.priorityFilterSource && PRIORITY_FILTER_SOURCES.has(filters.priorityFilterSource)
       ? filters.priorityFilterSource
-      : PRIORITY_FILTER_SOURCE.MANUAL;
+      : PRIORITY_FILTER_SOURCE.MANUAL_TRIAGE;
 
   return { ...filters, minPriority, maxPriority, priorityFilterSource };
 }
@@ -259,12 +274,27 @@ function loadInitialFilters(): InboxFilter {
   };
 }
 
-/** The filter panel starts open on a first visit; afterwards it remembers the user's choice. */
+/**
+ * On a phone the open panel fills about half the first screen and pushes the
+ * emails below the fold, so it only starts open on wider screens.
+ */
+function isPhoneWidth(): boolean {
+  return typeof window !== 'undefined' && window.innerWidth < BREAKPOINT_TABLET;
+}
+
+/**
+ * The filter panel starts open on a first visit (closed on a phone); afterwards
+ * it remembers the user's choice.
+ */
 function loadInitialFilterBarVisible(): boolean {
   try {
-    return localStorage.getItem(FILTER_BAR_VISIBLE_KEY) !== STORED_FALSE;
+    const stored = localStorage.getItem(FILTER_BAR_VISIBLE_KEY);
+    if (stored === null) {
+      return !isPhoneWidth();
+    }
+    return stored !== STORED_FALSE;
   } catch {
-    return true;
+    return !isPhoneWidth();
   }
 }
 
@@ -349,7 +379,7 @@ export function useInboxFilters() {
     (
       minPriority: number | null,
       maxPriority: number | null = null,
-      source: PriorityFilterSource = PRIORITY_FILTER_SOURCE.MANUAL
+      source: PriorityFilterSource = PRIORITY_FILTER_SOURCE.MANUAL_TRIAGE
     ) => {
       // Clearing the priority filter clears its provenance too.
       const priorityFilterSource = minPriority === null && maxPriority === null ? null : source;

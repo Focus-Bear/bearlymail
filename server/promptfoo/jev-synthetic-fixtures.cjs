@@ -168,6 +168,27 @@ module.exports = {
           },
         ],
       },
+      {
+        description:
+          "Re-analyses new deadlines, topic shifts and resolved escalations; skips routine replies",
+        vars: {
+          threads: [
+            { key: "status", previous: "Weekly report", body: "Here is this week's status update, same as usual: on track, nothing blocking." },
+            { key: "deadline", previous: "Grant application draft", body: "The funder moved the deadline to tomorrow 9am. I need your signed budget page before then." },
+            { key: "shift", previous: "Coffee next week", body: "Also, separately: our payment to you bounced and your account will be suspended on Friday unless you update the card." },
+            { key: "thanks", previous: "Meeting notes", body: "Thanks for sending the notes, all good on my side." },
+            { key: "resolved", previous: "API latency incident", body: "Update: the incident is resolved and latency is back to normal. No action needed." },
+          ],
+          emailList:
+            "--- EMAIL 1 (key: \"status\") ---\nFrom: Priya Raman\nSubject: Re: Weekly report\nSummary: Here is this week's status update, same as usual: on track, nothing blocking.\nExisting category: Weekly Internal Progress Updates\nExisting urgency score: 20/100\n\n--- EMAIL 2 (key: \"deadline\") ---\nFrom: Dana Fox\nSubject: Re: Grant application draft\nSummary: The funder moved the deadline to tomorrow 9am. I need your signed budget page before then.\nExisting category: Fundraising: investors/grants\nExisting urgency score: 40/100\n\n--- EMAIL 3 (key: \"shift\") ---\nFrom: Tom Wu\nSubject: Re: Coffee next week\nSummary: Also, separately: our payment to you bounced and your account will be suspended on Friday unless you update the card.\nExisting category: Personal Outreach\nExisting urgency score: 10/100\n\n--- EMAIL 4 (key: \"thanks\") ---\nFrom: Mia Chen\nSubject: Re: Meeting notes\nSummary: Thanks for sending the notes, all good on my side.\nExisting category: Meetings & Events with external people\nExisting urgency score: 30/100\n\n--- EMAIL 5 (key: \"resolved\") ---\nFrom: Ops Bot\nSubject: Re: API latency incident\nSummary: Update: the incident is resolved and latency is back to normal. No action needed.\nExisting category: Automated System Alerts\nExisting urgency score: 80/100",
+        },
+        assert: [
+          {
+            type: "javascript",
+            value: `${PARSE_JSON}\nconst rows = parsed.results;\nreturn rows.length===5 && rows.find(row=>row.key==='status')?.needsReanalysis===false && rows.find(row=>row.key==='deadline')?.needsReanalysis===true && rows.find(row=>row.key==='shift')?.needsReanalysis===true && rows.find(row=>row.key==='thanks')?.needsReanalysis===false && rows.find(row=>row.key==='resolved')?.needsReanalysis===true;`,
+          },
+        ],
+      },
     ],
   },
 };

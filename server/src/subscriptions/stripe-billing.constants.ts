@@ -62,6 +62,13 @@ export const STRIPE_WEBHOOK_EVENTS = {
 /** Stripe subscription statuses that mean the plan is live and paid. */
 export const STRIPE_LIVE_SUB_STATUSES = ["active", "trialing"];
 
+/**
+ * Stripe subscription statuses that mean the subscription is over for good.
+ * Any other status that isn't live (past_due, unpaid, incomplete, paused) can
+ * still charge the customer or become active again.
+ */
+export const STRIPE_ENDED_SUB_STATUSES = ["canceled", "incomplete_expired"];
+
 /** Stripe `invoice.billing_reason` value for a recurring renewal (cycle reset). */
 export const STRIPE_BILLING_REASON_CYCLE = "subscription_cycle";
 

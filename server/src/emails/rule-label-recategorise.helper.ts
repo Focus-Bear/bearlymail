@@ -7,7 +7,7 @@ import {
   recategoriseFromSummary,
   type RecategoriseFromSummaryDeps,
 } from "./incremental-recategorise.helper";
-import { buildRuleEmailMetadata } from "./rule-email-metadata.helper";
+import { buildRuleEmailMetadataFromThread } from "./rule-email-metadata.helper";
 
 /** The "Other" sentinel used in audit output when a thread has no real category. */
 const OTHER_CATEGORY_LABEL = "Other";
@@ -93,7 +93,7 @@ export async function recategoriseRuleThread(
   // authoritative decision is made by recategoriseFromSummary below.
   const { match } = await deps.categoryRulesService.peekMatchingRuleWithTrace(
     userId,
-    buildRuleEmailMetadata(email),
+    buildRuleEmailMetadataFromThread(email, thread),
   );
   const ruleStillMatched = match?.categoryId != null;
 

@@ -1,13 +1,14 @@
 import { Logger } from "@nestjs/common";
 
 import { JEV_DECISION_PROVIDER } from "../constants/ai-decision-provider.constants";
+import { LLMProvider } from "./llm.types";
 import { categoriseWithEscalation } from "./llm-categorise-summary";
 import { LLM_OP_SUGGEST_PROTO_CATEGORY } from "./llm-operations";
 
 const PARAMS = {
   subject: "Rent notice",
   summary: "Rent increases next month",
-  categories: [{ name: "Sales" }],
+  categories: [{ name: "Sales" }, { name: "🔧 GitHub PR Updates" }],
 };
 const OTHER = {
   categoryNumber: 0,
@@ -30,11 +31,14 @@ describe("category selection and independent enrichment", () => {
   it("generates a suggestion only after an Other choice", async () => {
     const client = {
       categoriseWithJev: jest.fn().mockResolvedValue(OTHER),
-      generateText: jest
-        .fn()
-        .mockResolvedValue(
-          JSON.stringify({ result: { protoCategorySuggestion: SUGGESTION } }),
-        ),
+      generateText: jest.fn().mockResolvedValue(
+        JSON.stringify({
+          result: {
+            existingCategoryNumber: 0,
+            protoCategorySuggestion: SUGGESTION,
+          },
+        }),
+      ),
     };
     expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
       ...OTHER,
@@ -55,6 +59,116 @@ describe("category selection and independent enrichment", () => {
     };
     expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
       ...OTHER,
+      decisionProvider: JEV_DECISION_PROVIDER,
+    });
+  });
+
+  it("files into an existing category the second look finds", async () => {
+    const client = {
+      categoriseWithJev: jest.fn().mockResolvedValue(OTHER),
+      generateText: jest.fn().mockResolvedValue(
+        JSON.stringify({
+          result: {
+            existingCategoryNumber: 2,
+            protoCategorySuggestion: null,
+            reasoning: "A release is a repository change.",
+          },
+        }),
+      ),
+    };
+    expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
+      categoryNumber: 2,
+      categoryName: "🔧 GitHub PR Updates",
+      categoryConfidence: "MEDIUM",
+      reasoning: "A release is a repository change.",
+      decisionProvider: LLMProvider.GEMINI,
+    });
+  });
+
+  it("keeps a one-off in Other without a suggestion", async () => {
+    const client = {
+      categoriseWithJev: jest.fn().mockResolvedValue(OTHER),
+      generateText: jest.fn().mockResolvedValue(
+        JSON.stringify({
+          result: {
+            existingCategoryNumber: 0,
+            protoCategorySuggestion: null,
+            reasoning: "An empty test message.",
+          },
+        }),
+      ),
+    };
+    expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
+      ...OTHER,
+      decisionProvider: JEV_DECISION_PROVIDER,
+    });
+  });
+
+  it("drops an inline suggestion the second look rejects", async () => {
+    const inlineOther = {
+      categoryNumber: 0,
+      categoryName: "Other",
+      categoryConfidence: "MEDIUM",
+      reasoning: "Nothing fits.",
+      protoCategorySuggestion: SUGGESTION,
+    };
+    const client = {
+      generateText: jest
+        .fn()
+        .mockResolvedValueOnce(JSON.stringify({ result: inlineOther }))
+        .mockResolvedValueOnce(JSON.stringify({ result: inlineOther }))
+        .mockResolvedValueOnce(
+          JSON.stringify({
+            result: {
+              existingCategoryNumber: 0,
+              protoCategorySuggestion: null,
+            },
+          }),
+        ),
+    };
+    const result = await categoriseWithEscalation(client, logger, {
+      ...PARAMS,
+      escalationModel: "strong-model",
+    });
+    expect(result?.categoryName).toBe("Other");
+    expect(result?.protoCategorySuggestion).toBeUndefined();
+    expect(client.generateText).toHaveBeenLastCalledWith(
+      expect.objectContaining({ operation: LLM_OP_SUGGEST_PROTO_CATEGORY }),
+      "gemini",
+      undefined,
+    );
+  });
+
+  it("keeps the verdict when the second look returns a malformed suggestion", async () => {
+    const client = {
+      categoriseWithJev: jest.fn().mockResolvedValue(OTHER),
+      generateText: jest.fn().mockResolvedValue(
+        JSON.stringify({
+          result: { protoCategorySuggestion: { name: "x" } },
+        }),
+      ),
+    };
+    expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
+      ...OTHER,
+      decisionProvider: JEV_DECISION_PROVIDER,
+    });
+  });
+
+  it("ignores an existing-category number outside the list", async () => {
+    const client = {
+      categoriseWithJev: jest.fn().mockResolvedValue(OTHER),
+      generateText: jest.fn().mockResolvedValue(
+        JSON.stringify({
+          result: {
+            existingCategoryNumber: 9,
+            protoCategorySuggestion: SUGGESTION,
+          },
+        }),
+      ),
+    };
+    expect(await categoriseWithEscalation(client, logger, PARAMS)).toEqual({
+      ...OTHER,
+      protoCategorySuggestion: SUGGESTION,
       decisionProvider: JEV_DECISION_PROVIDER,
     });
   });

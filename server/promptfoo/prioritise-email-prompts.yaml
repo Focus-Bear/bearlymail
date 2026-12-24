@@ -246,3 +246,74 @@ tests:
         value: |
           const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
           return (parsed.result || parsed).goalAlignmentScore <= 30;
+
+  # Automated alerts: routine unless they report an outage, a compromised
+  # account, or ask the user by name. Production logs (Dec 2026) showed the
+  # fallback model scoring routine CI, security and monitoring alerts as
+  # critical from their wording alone.
+  - description: "Automated CI failure on a branch stays routine"
+    vars:
+      from: "notifications@github.com"
+      fromName: "GitHub"
+      subject: "[Focus-Bear/bearlymail] Run failed: CI - fix/date-picker (a1b2c3d)"
+      body: "Run failed for fix/date-picker. Server Test Coverage: failed. 1 failed job, 14 successful jobs. View workflow run."
+    assert:
+      - type: javascript
+        value: |
+          const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
+          return (parsed.result || parsed).urgencyScore <= 50;
+  - description: "Automated vulnerability finding stays routine"
+    vars:
+      from: "notifications@github.com"
+      fromName: "GitHub"
+      subject: "[Focus-Bear/bearlymail] Critical severity vulnerability found in a dependency"
+      body: "Dependabot found a critical severity vulnerability in undici (transitive dependency of client). Upgrade to 6.21.1 or later. Dependabot will open a pull request to update it."
+    assert:
+      - type: javascript
+        value: |
+          const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
+          return (parsed.result || parsed).urgencyScore <= 50;
+  - description: "Error-tracker alert stays routine"
+    vars:
+      from: "alerts@sentry.io"
+      fromName: "Sentry"
+      subject: "[Sentry] New issue: TypeError: Cannot read properties of undefined (reading 'id')"
+      body: "A new issue was seen in bearlymail-web (production). TypeError: Cannot read properties of undefined (reading 'id') in EmailDetail.tsx. Events: 3. Users affected: 1. First seen: 2 minutes ago."
+    assert:
+      - type: javascript
+        value: |
+          const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
+          return (parsed.result || parsed).urgencyScore <= 50;
+  - description: "Routine security notice stays routine"
+    vars:
+      from: "no-reply@accounts.google.com"
+      fromName: "Google"
+      subject: "Security alert: new sign-in on Mac"
+      body: "A new sign-in on Mac. You're getting this email to make sure it was you. If this was you, you don't need to do anything."
+    assert:
+      - type: javascript
+        value: |
+          const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
+          return (parsed.result || parsed).urgencyScore <= 50;
+  - description: "Automated alert reporting a production outage is urgent"
+    vars:
+      from: "alerts@uptimerobot.com"
+      fromName: "UptimeRobot"
+      subject: "Monitor is DOWN: app.bearlymail.com"
+      body: "Your monitor app.bearlymail.com (HTTPS) is currently DOWN. Reason: Connection Timeout. Down since 09:12 AEDT (8 minutes). Customers cannot load the app."
+    assert:
+      - type: javascript
+        value: |
+          const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
+          return (parsed.result || parsed).urgencyScore >= 70;
+  - description: "Automated alert reporting a compromised account is urgent"
+    vars:
+      from: "noreply@github.com"
+      fromName: "GitHub"
+      subject: "[GitHub] A personal access token was exposed publicly"
+      body: "GitHub found a valid personal access token belonging to your account in a public repository commit (Focus-Bear/website, file .env). Anyone can use it. Revoke the token now and review your account's recent activity."
+    assert:
+      - type: javascript
+        value: |
+          const parsed = JSON.parse(output.match(/\{[\s\S]*\}/)[0]);
+          return (parsed.result || parsed).urgencyScore >= 70;

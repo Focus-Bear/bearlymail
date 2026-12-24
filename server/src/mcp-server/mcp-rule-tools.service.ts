@@ -42,14 +42,28 @@ const DTO_TO_MCP_FIELD_NAMES: ReadonlyArray<[string, string]> = [
   ["compositeSpec", "conditions"],
 ];
 
-/** null means "no such condition", so it's dropped rather than handed to the normaliser. */
-function withoutNulls(conditions: ToolArgs): ToolArgs {
+/**
+ * null and an empty optional list both mean "no such condition" (auto-generated
+ * structural rules store `subjectContainsAny: []`), so they're dropped rather
+ * than handed to the validator. The sender list is required, so an empty one is
+ * kept for the validator to reject.
+ */
+function withoutAbsentConditions(conditions: ToolArgs): ToolArgs {
   return Object.fromEntries(
-    Object.entries(conditions).filter(([, value]) => value !== null),
+    Object.entries(conditions).filter(
+      ([field, value]) => !isAbsentCondition(field, value),
+    ),
   );
 }
 
-/** A null in a partial `conditions` update clears that field. */
+function isAbsentCondition(field: string, value: unknown): boolean {
+  if (value === null) return true;
+  return (
+    field !== MCP_SENDER_FIELD && Array.isArray(value) && value.length === 0
+  );
+}
+
+/** A null (or empty optional list) in a partial `conditions` update clears that field. */
 function mergeConditions(
   current: McpRuleConditions,
   changes: ToolArgs,
@@ -59,7 +73,7 @@ function mergeConditions(
     // The normaliser unions the single and set forms; replacing the set must drop the old single one.
     delete merged.notificationSubtype;
   }
-  return withoutNulls(merged);
+  return withoutAbsentConditions(merged);
 }
 
 /** Conditions in MCP field names → the web DTO's field names. */
@@ -147,7 +161,7 @@ export class McpRuleToolsService {
     const category = findCategory(categories, categoryId);
     const created = await inMcpFieldNames(() => {
       const dto = validateAsDto(CreateCompositeCategoryRuleDto, {
-        ...toDtoFields(withoutNulls(conditions)),
+        ...toDtoFields(withoutAbsentConditions(conditions)),
         categoryId,
         categoryName: category.name,
       });

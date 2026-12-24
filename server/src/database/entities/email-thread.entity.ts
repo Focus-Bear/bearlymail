@@ -35,6 +35,16 @@ import { User } from "./user.entity";
 @Index(["userId", "priorityScore"])
 // For per-category inbox fetches (getInbox narrows threads by categoryId in SQL)
 @Index("IDX_email_threads_userId_categoryId", ["userId", "categoryId"])
+// For gathering every thread of one work item (work-items/)
+@Index("IDX_email_threads_userId_workItemKey", ["userId", "workItemKey"], {
+  where: '"workItemKey" IS NOT NULL',
+})
+// For finding a work item by another name (a PR's title, from its run emails)
+@Index(
+  "IDX_email_threads_userId_workItemAliasKey",
+  ["userId", "workItemAliasKey"],
+  { where: '"workItemAliasKey" IS NOT NULL' },
+)
 // For batch-status queries
 @Index(["userId", "isBatched", "batchReleaseAt"])
 @Index(["userId", "syncStatus", "syncStatusUpdatedAt"])
@@ -305,9 +315,42 @@ export class EmailThread {
     type: "varchar",
     nullable: true,
     comment:
-      "Which writer last set the category: 'user' (manual override), 'rule' (deterministic category rule), 'local' (confident local-model prediction), 'priority' (LLM priority analysis), or 'summary' (legacy, removed summarization categoriser). Ranked by the category precedence guard (see emails/category-precedence.helper.ts) so lower-ranked automated writers cannot overwrite higher-ranked decisions.",
+      "Which writer last set the category: 'user' (manual override), 'rule' (deterministic category rule), 'local' (confident local-model prediction), 'priority' (LLM priority analysis), 'work_item' (aligned to the other notifications about the same PR/issue/task), or 'summary' (legacy, removed summarization categoriser). Ranked by the category precedence guard (see emails/category-precedence.helper.ts) so lower-ranked automated writers cannot overwrite higher-ranked decisions.",
   })
-  categorySource: "user" | "rule" | "local" | "priority" | "summary" | null;
+  categorySource:
+    "user" | "rule" | "local" | "priority" | "work_item" | "summary" | null;
+
+  @Column({
+    type: "varchar",
+    length: 64,
+    nullable: true,
+    comment:
+      "HMAC fingerprint of the work item (PR, issue, ticket, task) this thread's tool notifications are about — see server/src/work-items. Threads sharing it are one item: one category, one inbox card. Null for mail no work-item parser recognises.",
+  })
+  workItemKey: string | null;
+
+  /**
+   * No longer used; kept only so the database and this entity match until a
+   * later release drops the column. Left out of every query, so dropping it
+   * cannot break the servers still running when that migration runs.
+   */
+  @Column({
+    type: "timestamptz",
+    nullable: true,
+    select: false,
+    insert: false,
+    update: false,
+  })
+  workItemNeedsYouAt?: Date | null;
+
+  @Column({
+    type: "varchar",
+    length: 64,
+    nullable: true,
+    comment:
+      "HMAC fingerprint of another name this thread's work item goes by in notifications that cannot carry its key — a GitHub PR's title, which its Actions run emails print instead of its number. Lets those emails join the item. Null when the item has no such name.",
+  })
+  workItemAliasKey: string | null;
 
   @Column({
     type: "varchar",
@@ -387,6 +430,17 @@ export class EmailThread {
       "re-hits the LLM for the same thread. Null = never processed by that job.",
   })
   lastRecategorisedAt: Date | null;
+
+  @Column({
+    type: "timestamp",
+    nullable: true,
+    comment:
+      "When a GitHub notification in this thread last mentioned the user's own GitHub " +
+      "account (not their own or an AI agent's comment). While set, priority is held in " +
+      "the urgent band and the inbox row shows a GitHub-mention badge; cleared when the " +
+      "user archives the thread.",
+  })
+  githubMentionedAt: Date | null;
 
   @ManyToOne(() => User, { onDelete: "CASCADE" })
   @JoinColumn({ name: "userId" })

@@ -6,6 +6,8 @@ import { captureEvent } from 'utils/posthog';
 
 import {
   EMAIL_ACTION_ICON_SIZE,
+  EMAIL_ACTION_ICON_SIZE_MOBILE,
+  emailActionButtonMobileStyle,
   emailActionButtonStyle,
   setEmailActionHover,
 } from 'components/inbox/actions/emailActionButton.styles';
@@ -15,9 +17,11 @@ import { TOUR_TARGETS } from 'constants/tour';
 interface SnoozeButtonProps {
   email: Email;
   onShowSnooze: (emailId: string) => void;
+  /** Use the larger phone-sized tap target. */
+  isMobile?: boolean;
 }
 
-export const SnoozeButton: React.FC<SnoozeButtonProps> = ({ email, onShowSnooze }) => {
+export const SnoozeButton: React.FC<SnoozeButtonProps> = ({ email, onShowSnooze, isMobile = false }) => {
   const { t } = useTranslation();
 
   return (
@@ -29,11 +33,11 @@ export const SnoozeButton: React.FC<SnoozeButtonProps> = ({ email, onShowSnooze 
         onShowSnooze(email.id);
       }}
       title={t('emailDetail.snooze')}
-      style={emailActionButtonStyle}
+      style={isMobile ? emailActionButtonMobileStyle : emailActionButtonStyle}
       onMouseEnter={event => setEmailActionHover(event.currentTarget, true)}
       onMouseLeave={event => setEmailActionHover(event.currentTarget, false)}
     >
-      <FiClock size={EMAIL_ACTION_ICON_SIZE} aria-hidden />
+      <FiClock size={isMobile ? EMAIL_ACTION_ICON_SIZE_MOBILE : EMAIL_ACTION_ICON_SIZE} aria-hidden />
       <span className="email-action-label">{t('emailDetail.snooze')}</span>
     </button>
   );

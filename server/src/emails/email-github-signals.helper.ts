@@ -2,9 +2,11 @@ import { Repository } from "typeorm";
 
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
-import type {
-  GithubCategorySignals,
-  GithubSignalsEmailInput,
+import {
+  buildGithubCategorySignals,
+  type GithubCategorySignals,
+  type GithubSignalsEmailInput,
+  withoutUnsettledGithubFacts,
 } from "../github/github-category-signals.helper";
 import type { GithubCategorySignalsService } from "../github/github-category-signals.service";
 
@@ -38,4 +40,22 @@ export async function cachedGithubSignalsForEmail(
       })
     : null;
   return signalsService.buildForEmail(githubSignalsEmailFields(email), thread);
+}
+
+/**
+ * GitHub facts from the thread's ALREADY-cached metadata with every fact the
+ * fetch cannot vouch for dropped (see {@link withoutUnsettledGithubFacts}), for
+ * the paths that use the cache without refreshing it first (batch apply and
+ * categorise, rule-based LLM skip, re-categorisation). Null for ordinary mail.
+ */
+export function settledGithubSignalsFromThread(
+  email: Email,
+  thread: Pick<EmailThread, "githubMetadata"> | null | undefined,
+): GithubCategorySignals | null {
+  return withoutUnsettledGithubFacts(
+    buildGithubCategorySignals(
+      githubSignalsEmailFields(email),
+      thread?.githubMetadata ?? null,
+    ),
+  );
 }

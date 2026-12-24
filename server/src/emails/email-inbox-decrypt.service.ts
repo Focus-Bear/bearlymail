@@ -2,6 +2,7 @@ import { forwardRef, Inject, Injectable, Logger } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 
+import type { ReplyDraftReason } from "../constants/domain-types";
 import { Email } from "../database/entities/email.entity";
 import { EncryptionHelper } from "../encryption/encryption.helper";
 import { buildDeterministicSummary } from "../llm/email-content-cleaner";
@@ -20,9 +21,28 @@ import {
 import { EmailProviderManager } from "./email-provider-manager.service";
 import { InboxEmail } from "./interfaces/inbox-email.interface";
 import { parseLabelsValue } from "./labels.util";
+import { unsubscribeMethodFromStored } from "./unsubscribe/list-unsubscribe.parser";
 
 /** Display name used for the null-category (uncategorized) bucket. */
 const OTHER_CATEGORY_NAME = "Other";
+
+/** The phishing verdict and the sender checks shown beside it. */
+function phishingFieldsOf(
+  row: RawEmailRow,
+): Pick<
+  RawEmailRow,
+  | "phishingConfidence"
+  | "phishingReason"
+  | "phishingCheckedAt"
+  | "senderAuthResults"
+> {
+  return {
+    phishingConfidence: row.phishingConfidence,
+    phishingReason: row.phishingReason,
+    phishingCheckedAt: row.phishingCheckedAt,
+    senderAuthResults: row.senderAuthResults,
+  };
+}
 
 /**
  * Decryption and label-conversion helpers extracted from EmailInboxService.
@@ -99,7 +119,7 @@ export class EmailInboxDecryptService {
       isRead: row.isRead,
       summary: this.deriveInboxSummary(row),
       isProcessingPriority: row.isProcessingPriority,
-      keepInAction: row.keepInAction ?? false,
+      ...this.threadFlagsOf(row),
       isProcessingSummary: row.isProcessingSummary,
       receivedAt: row.receivedAt,
       labels: labels || [],
@@ -146,8 +166,14 @@ export class EmailInboxDecryptService {
       correspondentName: row.correspondentName
         ? EncryptionHelper.tryDecrypt(row.correspondentName)
         : null,
-      phishingConfidence: row.phishingConfidence,
-      phishingReason: row.phishingReason,
+      ...phishingFieldsOf(row),
+      summarySource: row.summarySource,
+      unsubscribeMethod: unsubscribeMethodFromStored(
+        this.decryptEncryptedJsonField<unknown>(
+          row.unsubscribeOptions ?? undefined,
+          `unsubscribeOptions for email ${row.id}`,
+        ),
+      ),
       priorityScore: row.priorityScore ?? null,
       // Orphaned UUID: if the LEFT JOIN returned no categoryName, the referenced
       // user_context was deleted. Null out categoryId so this email is treated as
@@ -160,8 +186,32 @@ export class EmailInboxDecryptService {
       to: row.to ? EncryptionHelper.tryDecrypt(row.to) : null,
       cc: row.cc ? EncryptionHelper.tryDecrypt(row.cc) : null,
       sentByAutoResponder: row.sentByAutoResponder ?? false,
-      hasAutoResponseDraft: row.hasAutoResponseDraft === true,
+      ...this.preparedDraftFieldsOf(row),
     } as InboxEmail;
+  }
+
+  /** Thread-level flags that steer where and how the row is shown. */
+  private threadFlagsOf(
+    row: RawEmailRow,
+  ): Pick<InboxEmail, "keepInAction" | "workItemKey" | "githubMentionedAt"> {
+    return {
+      keepInAction: row.keepInAction ?? false,
+      workItemKey: row.workItemKey ?? null,
+      githubMentionedAt: row.githubMentionedAt ?? null,
+    };
+  }
+
+  /** The "Reply draft ready" flag and, when recorded, why the draft was made. */
+  private preparedDraftFieldsOf(
+    row: RawEmailRow,
+  ): Pick<InboxEmail, "hasAutoResponseDraft" | "autoDraftReason"> {
+    return {
+      hasAutoResponseDraft: row.hasAutoResponseDraft === true,
+      autoDraftReason: this.decryptEncryptedJsonField<ReplyDraftReason>(
+        row.autoDraftReason ?? undefined,
+        `autoDraftReason for thread ${row.emailThreadId}`,
+      ),
+    };
   }
 
   decryptEmailLabels(row: RawEmailRow): string[] {

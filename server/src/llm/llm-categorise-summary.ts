@@ -2,8 +2,9 @@ import {
   AiDecisionProvider,
   JEV_DECISION_PROVIDER,
 } from "../constants/ai-decision-provider.constants";
-import { JEV } from "../constants/jev.constants";
+import { JEV, JEV_ACCEPTED_AUDIT } from "../constants/jev.constants";
 import { RATIOS } from "../constants/percentages";
+import { isGithubSenderEmail } from "../constants/platform-pinning.constants";
 import { QUERY_LIMITS } from "../constants/query-limits";
 import { assignFamily } from "../context/category-family.taxonomy";
 import type { LoggerPort } from "../shared/email-intelligence/ports";
@@ -14,11 +15,23 @@ import {
   rewriteCategoryNumberReferences,
 } from "../utils/category-number.util";
 import { getErrorMessage } from "../utils/error-message.util";
-import type { JevDeclinedPick } from "./jev-category-client";
-import { suggestProtoCategory } from "./jev-category-enrichment";
-import { logJevShadowAgreement } from "./jev-confidence-log";
+import type { JevAcceptedPick, JevDeclinedPick } from "./jev-category-client";
+import {
+  OTHER_REVIEW_OUTCOMES,
+  type OtherVerdictReview,
+  reviewOtherVerdict,
+} from "./jev-category-enrichment";
+import {
+  JEV_OUTCOMES,
+  type JevShadowOutcome,
+  logJevShadowAgreement,
+} from "./jev-confidence-log";
 import { LLMProvider, type LLMRequest } from "./llm.types";
-import { LLM_OP_CATEGORISE_SUMMARY } from "./llm-operations";
+import {
+  LLM_OP_CATEGORISE_SUMMARY,
+  LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT,
+  type LLMOperation,
+} from "./llm-operations";
 import { getPrompt, renderPrompt, UTILITY_PROMPT_IDS } from "./prompts";
 
 /** The null-category bucket name the category prompt returns for number 0. */
@@ -78,6 +91,14 @@ function normaliseConfidence(raw: unknown): "HIGH" | "MEDIUM" | "LOW" {
   return value === "HIGH" || value === "LOW" ? value : "MEDIUM";
 }
 
+/** A thread from a GitHub sender, or one we hold GitHub API facts for. */
+function isGithubThread(params: CategoriseFromSummaryParams): boolean {
+  return (
+    isGithubSenderEmail(params.senderEmail ?? undefined) ||
+    Boolean(params.githubFacts?.trim())
+  );
+}
+
 /**
  * Lightweight, category-ONLY re-categorisation of a thread from its updated
  * summary — used by the incremental analysis path after a new email is
@@ -127,12 +148,11 @@ export async function categoriseFromSummary(
     summary,
     categories: numberedCategories,
     githubFacts: params.githubFacts || "",
-    // Category-only classification always wants the GitHub ruleset (QA
-    // pass/fail, bot-vs-human etc.); unlike the priority prompt it does not
-    // gate it on sender, so the shared {% if showGithubRules %} always resolves
-    // true here. The systemPrompt (which carries the injected shared rules) is
-    // rendered too so that conditional is evaluated rather than sent literally.
-    showGithubRules: true,
+    // The GitHub ruleset (QA pass/fail, bot-vs-human, AI-authored PRs) is ~1.3K
+    // tokens of every call, so it is sent only for GitHub mail. The
+    // systemPrompt (which carries the injected shared rules) is rendered too so
+    // that {% if showGithubRules %} is evaluated rather than sent literally.
+    showGithubRules: isGithubThread(params),
   };
   const prompt = renderPrompt(promptConfig.prompt || "", renderVars);
   const systemPrompt = renderPrompt(
@@ -213,44 +233,160 @@ export interface CategoryModelClient {
   categoriseWithJev?(
     params: CategoriseFromSummaryParams,
     onDeclined?: (pick: JevDeclinedPick) => void,
+    onAccepted?: (pick: JevAcceptedPick) => void,
   ): Promise<CategoriseFromSummaryResult | null>;
 }
 
 export const CATEGORY_FALLBACK_PROVIDER = LLMProvider.GEMINI;
+
+/** Test seam for the accepted-answer audit; production uses the defaults. */
+export interface JevAcceptedAuditOptions {
+  /** Returns a number in [0, 1); an answer is audited when it falls below the sample rate. */
+  random?: () => number;
+}
 
 /** Selects a category; new-category generation is a separate enrichment step. */
 export async function categoriseOnlyWithEscalation(
   llmCoreService: CategoryModelClient,
   logger: LoggerPort,
   params: CategoriseFromSummaryParams,
+  auditOptions: JevAcceptedAuditOptions = {},
 ): Promise<CategoriseFromSummaryResult | null> {
   if (!params.summary?.trim() || !params.categories.length) return null;
-  let declinedPick: JevDeclinedPick | null = null;
+  const jevPicks: { declined?: JevDeclinedPick; accepted?: JevAcceptedPick } =
+    {};
   try {
-    const jev = await llmCoreService.categoriseWithJev?.(params, (pick) => {
-      declinedPick = pick;
-    });
-    if (jev) return { ...jev, decisionProvider: JEV_DECISION_PROVIDER };
+    const jev = await llmCoreService.categoriseWithJev?.(
+      params,
+      (pick) => {
+        jevPicks.declined = pick;
+      },
+      (pick) => {
+        jevPicks.accepted = pick;
+      },
+    );
+    if (jev) {
+      if (jevPicks.accepted)
+        auditAcceptedJevAnswer(
+          llmCoreService,
+          logger,
+          params,
+          jevPicks.accepted,
+          auditOptions,
+        );
+      return { ...jev, decisionProvider: JEV_DECISION_PROVIDER };
+    }
   } catch {
     logger.warn("Jev categorisation failed; falling back to Gemini");
   }
-  const chosen = await categoriseWithGemini(llmCoreService, logger, params);
-  logShadowAgreement(logger, declinedPick, chosen);
+  const declinedPick = jevPicks.declined ?? null;
+  const chosen =
+    (await categoriseWithinJevFamily(
+      llmCoreService,
+      logger,
+      params,
+      declinedPick,
+    )) ?? (await categoriseWithGemini(llmCoreService, logger, params));
+  if (declinedPick && chosen)
+    logShadowAgreement(
+      logger,
+      declinedPick,
+      chosen,
+      JEV_OUTCOMES.BELOW_THRESHOLD,
+    );
   return chosen;
 }
 
-/** Content-free record of whether Gemini agreed with the pick Jev was not trusted with. */
+/**
+ * For a sample of accepted answers, runs the same fallback Jev's declined
+ * answers get and logs whether it agreed. Fire-and-forget: Jev's answer is
+ * returned without waiting, and an audit failure is only logged.
+ */
+function auditAcceptedJevAnswer(
+  llmCoreService: CategoryModelClient,
+  logger: LoggerPort,
+  params: CategoriseFromSummaryParams,
+  acceptedPick: JevAcceptedPick,
+  { random = Math.random }: JevAcceptedAuditOptions,
+): void {
+  if (random() >= JEV_ACCEPTED_AUDIT.sampleRate()) return;
+  categoriseWithGemini(
+    llmCoreService,
+    logger,
+    params,
+    LLM_OP_CATEGORISE_SUMMARY_JEV_AUDIT,
+  )
+    .then((audited) => {
+      if (audited)
+        logShadowAgreement(
+          logger,
+          acceptedPick,
+          audited,
+          JEV_OUTCOMES.ACCEPTED,
+        );
+    })
+    .catch(() => {
+      // Provider errors may contain email data; keep this log content-free.
+      logger.warn("Jev accepted-answer audit failed; Jev's answer stands");
+    });
+}
+
+/**
+ * When two-stage Jev was sure of the family but not the category, Gemini
+ * chooses among that family's categories only: a much smaller prompt, and a
+ * miss stays inside the right family. No escalation here; an Other, LOW or
+ * failed verdict returns null so the caller runs the full-list path.
+ */
+async function categoriseWithinJevFamily(
+  llmCoreService: CategoryModelClient,
+  logger: LoggerPort,
+  params: CategoriseFromSummaryParams,
+  declinedPick: JevDeclinedPick | null,
+): Promise<CategoriseFromSummaryResult | null> {
+  const familyNames = new Set(declinedPick?.narrowToCategoryNames ?? []);
+  if (!familyNames.size) return null;
+  const narrowed = await categoriseWithGemini(llmCoreService, logger, {
+    ...params,
+    categories: params.categories.filter((category) =>
+      familyNames.has(category.name),
+    ),
+    escalationModel: undefined,
+  });
+  if (
+    !narrowed ||
+    narrowed.categoryName === OTHER_CATEGORY_NAME ||
+    narrowed.categoryConfidence === "LOW"
+  )
+    return null;
+  return withFullListCategoryNumber(narrowed, params);
+}
+
+/** Re-numbers a verdict made on a sub-list against the caller's full list. */
+function withFullListCategoryNumber(
+  result: CategoriseFromSummaryResult,
+  params: CategoriseFromSummaryParams,
+): CategoriseFromSummaryResult {
+  const index = params.categories.findIndex(
+    (category) => category.name === result.categoryName,
+  );
+  return { ...result, categoryNumber: index === -1 ? null : index + 1 };
+}
+
+/** Content-free record of whether Gemini agreed with Jev's pick. */
 function logShadowAgreement(
   logger: LoggerPort,
-  declinedPick: JevDeclinedPick | null,
-  chosen: CategoriseFromSummaryResult | null,
+  jevPick: JevAcceptedPick | JevDeclinedPick,
+  chosen: CategoriseFromSummaryResult,
+  outcome: JevShadowOutcome,
 ): void {
-  if (!declinedPick || !chosen) return;
-  const { family } = declinedPick;
+  const { family } = jevPick;
   logJevShadowAgreement(logger, {
-    decision: LLM_OP_CATEGORISE_SUMMARY,
-    confidence: declinedPick.confidence,
-    agreed: declinedPick.categoryName === chosen.categoryName,
+    decision: jevPick.decision ?? LLM_OP_CATEGORISE_SUMMARY,
+    confidence: jevPick.confidence,
+    agreed:
+      jevPick.categoryName === null
+        ? null
+        : jevPick.categoryName === chosen.categoryName,
     family: family
       ? {
           family: family.family,
@@ -258,6 +394,7 @@ function logShadowAgreement(
           agreed: family.family === assignFamily(chosen.categoryName),
         }
       : undefined,
+    outcome,
   });
 }
 
@@ -266,6 +403,7 @@ async function categoriseWithGemini(
   llmCoreService: CategoryModelClient,
   logger: LoggerPort,
   params: CategoriseFromSummaryParams,
+  operation: LLMOperation = LLM_OP_CATEGORISE_SUMMARY,
 ): Promise<CategoriseFromSummaryResult | null> {
   const runWith = async (provider: LLMProvider, model?: string) => {
     let answeredBy: AiDecisionProvider | null = null;
@@ -274,7 +412,7 @@ async function categoriseWithGemini(
         llmCoreService.generateText(
           {
             ...request,
-            operation: LLM_OP_CATEGORISE_SUMMARY,
+            operation,
             model,
             onProviderResolved: (resolved) => {
               answeredBy = resolved;
@@ -315,20 +453,41 @@ async function categoriseWithGemini(
   return escalated;
 }
 
+/**
+ * Selects a category, then gives every "Other" verdict a second look before a
+ * new category is proposed — including one that already carries an inline
+ * suggestion — because a proposed category becomes a real one after a few
+ * more emails, and most "Other"s turn out to fit a broader existing category.
+ */
 export async function categoriseWithEscalation(
   client: CategoryModelClient,
   logger: LoggerPort,
   params: CategoriseFromSummaryParams,
 ): Promise<CategoriseFromSummaryResult | null> {
   const result = await categoriseOnlyWithEscalation(client, logger, params);
-  if (
-    !result ||
-    result.categoryName !== OTHER_CATEGORY_NAME ||
-    result.protoCategorySuggestion
-  )
-    return result;
-  const suggestion = await suggestProtoCategory(client, logger, params);
-  return suggestion
-    ? { ...result, protoCategorySuggestion: suggestion }
-    : result;
+  if (!result || result.categoryName !== OTHER_CATEGORY_NAME) return result;
+  const review = await reviewOtherVerdict(client, logger, params);
+  return review ? applyOtherVerdictReview(result, review) : result;
+}
+
+function applyOtherVerdictReview(
+  otherVerdict: CategoriseFromSummaryResult,
+  review: OtherVerdictReview,
+): CategoriseFromSummaryResult {
+  const { protoCategorySuggestion: _inlineSuggestion, ...withoutSuggestion } =
+    otherVerdict;
+  switch (review.outcome) {
+    case OTHER_REVIEW_OUTCOMES.EXISTING_CATEGORY:
+      return {
+        categoryNumber: review.categoryNumber,
+        categoryName: review.categoryName,
+        categoryConfidence: "MEDIUM",
+        reasoning: review.reasoning,
+        decisionProvider: CATEGORY_FALLBACK_PROVIDER,
+      };
+    case OTHER_REVIEW_OUTCOMES.NEW_CATEGORY:
+      return { ...otherVerdict, protoCategorySuggestion: review.suggestion };
+    case OTHER_REVIEW_OUTCOMES.STAYS_OTHER:
+      return withoutSuggestion;
+  }
 }

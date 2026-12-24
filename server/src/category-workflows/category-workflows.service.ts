@@ -52,10 +52,12 @@ export class CategoryWorkflowsService {
    * workflow for the category.
    *
    * Blindness is computed BEFORE archiving (archiving marks emails read).
+   * `isContinuation` marks a later round of the same click: it only archives.
    */
   async archiveAllInCategory(
     userId: string,
     emailIds: string[],
+    isContinuation = false,
   ): Promise<ArchiveAllResult> {
     if (emailIds.length === 0) {
       return { archived: 0, suggestion: null };
@@ -89,7 +91,7 @@ export class CategoryWorkflowsService {
     await this.emailArchiveService.bulkArchiveEmails(userId, emailIds);
 
     // Only categories (not "Other"/uncategorized) can be scoped by a workflow.
-    if (!categoryId) {
+    if (!categoryId || isContinuation) {
       return { archived: emails.length, suggestion: null };
     }
 

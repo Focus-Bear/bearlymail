@@ -157,6 +157,8 @@ export class OrganizationsController {
           // user with no org.
           includesEmailTracking: true,
           includesCrm: true,
+          hasBillingAccount: false,
+          hasStripeSubscription: false,
         };
       }
       throw err;

@@ -2,10 +2,10 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ReplyFooterSendRequest } from 'types/replySend';
 import { captureEvent } from 'utils/posthog';
+import { canSendReplyDraft } from 'utils/replyDraftRequirement';
 
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
 import { NO_FOLLOW_UP_HOURS } from 'constants/followUp';
-import { REPLY_MODE_FORWARD } from 'constants/strings';
 import { useFollowUpDuration } from 'hooks/useFollowUpDuration';
 
 export { DEFAULT_FOLLOW_UP_DURATION } from 'constants/followUp';
@@ -41,8 +41,7 @@ export const useReplyComposerFooter = (props: ReplyComposerFooterProps) => {
   const [showSchedulePopup, setShowSchedulePopup] = useState<boolean>(false);
   const scheduleButtonRef = useRef<HTMLDivElement>(null);
 
-  // Forwards may be sent without any added text — the original message is the content.
-  const isMissingDraft = !draft && replyMode !== REPLY_MODE_FORWARD;
+  const isMissingDraft = !canSendReplyDraft(draft, replyMode);
   const isDisabled = isMissingDraft || sending || checkingTone;
 
   const getButtonText = (): string => {

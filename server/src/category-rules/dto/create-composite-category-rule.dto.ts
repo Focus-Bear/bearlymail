@@ -67,21 +67,27 @@ export class CreateCompositeCategoryRuleDto {
   @MaxLength(CATEGORY_RULE_COMPOSITE.MAX_SENDER_LENGTH, { each: true })
   fromMatchesAny?: string[];
 
+  /**
+   * Optional: null, absent and [] all mean "no subject constraint". Structural
+   * rules (sub-stream / GitHub pinned) legitimately store []; whether a
+   * phrase-only rule has enough phrases is the normaliser's call, not the DTO's.
+   */
+  @IsOptional()
   @IsArray()
-  @ArrayMinSize(1)
   @ArrayMaxSize(CATEGORY_RULE_COMPOSITE.MAX_SUBJECT_PHRASES)
   @IsString({ each: true })
   @MaxLength(CATEGORY_RULE_COMPOSITE.MAX_SUBJECT_CONTAINS_LENGTH, {
     each: true,
   })
-  subjectContainsAny!: string[];
+  subjectContainsAny?: string[] | null;
 
+  /** Optional for the same reason as `subjectContainsAny`. */
+  @IsOptional()
   @IsArray()
-  @ArrayMinSize(1)
   @ArrayMaxSize(CATEGORY_RULE_COMPOSITE.MAX_BODY_PHRASES)
   @IsString({ each: true })
   @MaxLength(CATEGORY_RULE_COMPOSITE.MAX_BODY_PHRASE_LENGTH, { each: true })
-  bodyContainsAny!: string[];
+  bodyContainsAny?: string[] | null;
 
   /** Issue #1789: optional subject exclusion phrases. */
   @IsOptional()

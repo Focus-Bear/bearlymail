@@ -146,6 +146,36 @@ describe('PlanPickerModal (Stripe Hosted Checkout)', () => {
     expect(screen.getByTestId('plan-choose-bearlymail_starter')).toBeInTheDocument();
   });
 
+  it('sends an org that already has a subscription to the billing portal instead of a second checkout', async () => {
+    const portalUrl = 'https://billing.stripe.com/p/session/test_123';
+    mockedAxios.post.mockResolvedValue({ data: { url: portalUrl } });
+    renderModal({
+      volumeUsage: buildVolumeUsage({
+        planStatus: 'active',
+        tier: 'bearlymail_starter',
+        hasBillingAccount: true,
+        hasStripeSubscription: true,
+      }),
+    });
+
+    await userEvent.click(await screen.findByTestId('plan-manage-billing-bearlymail_growth'));
+
+    await waitFor(() => expect(assignMock).toHaveBeenCalledWith(portalUrl));
+    expect(mockedAxios.post).toHaveBeenCalledWith(expect.stringMatching(/\/subscriptions\/portal$/));
+    expect(mockedAxios.post).not.toHaveBeenCalledWith(expect.stringMatching(/\/subscriptions\/checkout$/), expect.anything());
+    expect(screen.queryByText('team.settings.planPicker.choosePlan')).not.toBeInTheDocument();
+    expect(screen.getByText('team.settings.planPicker.changeInBillingNote')).toBeInTheDocument();
+  });
+
+  it('lets an org whose subscription has ended buy again through checkout', async () => {
+    renderModal({
+      volumeUsage: buildVolumeUsage({ planStatus: 'expired', hasBillingAccount: true, hasStripeSubscription: false }),
+    });
+
+    expect(await screen.findByTestId('plan-choose-bearlymail_growth')).toBeInTheDocument();
+    expect(screen.queryByText('team.settings.planPicker.changeInBillingNote')).not.toBeInTheDocument();
+  });
+
   it('shows a read-only view with a hint for non-admin members', async () => {
     renderModal({ canPurchase: false, showMemberNote: true });
 

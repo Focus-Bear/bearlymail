@@ -19,7 +19,7 @@ export function buildGeminiGenerationConfig(
   request: LLMRequest,
 ): GenerateContentConfig {
   return {
-    temperature: request.temperature || RATIOS.SEVENTY_PERCENT,
+    temperature: request.temperature ?? RATIOS.SEVENTY_PERCENT,
     maxOutputTokens: request.maxTokens || QUERY_LIMITS.LLM_CONTEXT_WINDOW,
     ...(request.systemPrompt
       ? { systemInstruction: request.systemPrompt }

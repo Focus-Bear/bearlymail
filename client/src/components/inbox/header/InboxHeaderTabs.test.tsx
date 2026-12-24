@@ -7,7 +7,12 @@ import { InboxHeaderTabs } from './InboxHeaderTabs';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, options?: { count?: number }) => (options?.count === undefined ? key : `${key}:${options.count}`),
+    t: (key: string, options?: { count?: number; visible?: number; total?: number }) => {
+      if (options?.visible !== undefined) {
+        return `${key}:${options.visible}/${options.total}`;
+      }
+      return options?.count === undefined ? key : `${key}:${options.count}`;
+    },
   }),
 }));
 vi.mock('utils/posthog', () => ({ captureEvent: vi.fn() }));
@@ -74,5 +79,58 @@ describe('InboxHeaderTabs — moved-to-Action feedback', () => {
 
     fireAnimationEnd(actionTab());
     expect(onActionTabEmphasisEnd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('InboxHeaderTabs — icons', () => {
+  const tabCounts = { triage: 3, action: 7, followUp: 0 };
+
+  it.each([
+    ['tab-icon-triage', 'inbox.triageTab (3)'],
+    ['tab-icon-action', 'inbox.actionTab (7)'],
+    ['tab-icon-follow-up', 'inbox.followUpTab (0)'],
+  ])('shows %s before the label, hidden from screen readers', (iconTestId, label) => {
+    renderTabs({ tabCounts });
+
+    const tab = screen.getByRole('button', { name: label });
+    const icon = screen.getByTestId(iconTestId);
+    expect(tab.firstElementChild).toBe(icon);
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('draws icons in the text colour so they follow the selected and unselected pill', () => {
+    renderTabs({ tabCounts, mode: 'action' });
+
+    expect(screen.getByTestId('tab-icon-action')).toHaveAttribute('stroke', 'currentColor');
+    expect(screen.getByTestId('tab-icon-triage')).toHaveAttribute('stroke', 'currentColor');
+  });
+});
+
+describe('InboxHeaderTabs — filtered count', () => {
+  const tabCounts = { triage: 499, action: 4, followUp: 2 };
+
+  function triageTab(): HTMLElement {
+    return screen.getByText(/inbox\.(triageTab|tabCount)/).closest('button') as HTMLElement;
+  }
+
+  it('shows "N of M" on the active tab while a filter hides some of its emails', () => {
+    renderTabs({ tabCounts, activeTabVisibleCount: 3 });
+
+    expect(triageTab()).toHaveTextContent('inbox.tabCount.filtered:3/499');
+    expect(triageTab()).toHaveAttribute('title', 'inbox.tabCount.filteredHint:3/499');
+  });
+
+  it('keeps the plain count on the inactive tabs', () => {
+    renderTabs({ tabCounts, activeTabVisibleCount: 3 });
+
+    const action = screen.getByText('inbox.actionTab (4)').closest('button');
+    expect(action).not.toHaveAttribute('title');
+  });
+
+  it('shows the plain count when nothing is hidden', () => {
+    renderTabs({ tabCounts, activeTabVisibleCount: null });
+
+    expect(triageTab()).toHaveTextContent('inbox.triageTab (499)');
+    expect(triageTab()).not.toHaveAttribute('title');
   });
 });

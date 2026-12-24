@@ -4,7 +4,9 @@
  */
 
 import { INBOX_MODES } from "../constants/query-limits";
+import type { Email } from "../database/entities/email.entity";
 import { EncryptionHelper } from "../encryption/encryption.helper";
+import type { SenderAuthResults } from "../utils/authentication-results.util";
 import {
   appendInboxScopeFilters,
   InboxScopeFilters,
@@ -49,7 +51,8 @@ export function isSentinelCategoryKey(key: string): boolean {
  * A thread is "pending categorisation" when it has no resolved category yet and
  * the refine pipeline (rules → local model → LLM) is still running for it.
  * `isProcessingPriority` is set when the email is persisted for AI processing
- * and cleared once that pipeline writes the priority + category, so it is the
+ * (and when the onboarding sort re-queues a thread still in "Other") and
+ * cleared once that pipeline writes the priority + category, so it is the
  * in-flight signal for categorisation too. A null category with the flag clear
  * is a settled "Other".
  */
@@ -86,6 +89,8 @@ export interface RawEmailRow {
   senderJobTitle: string | null;
   subject: string | null;
   summary: string | null;
+  /** NULL when the shown summary is only a preview derived from the body. */
+  summarySource: "llm" | "deterministic" | null;
   // Only populated for blank-summary rows (see INBOX_PREVIEW_BODY_COLUMNS_SQL) so
   // the inbox can derive a deterministic preview; NULL for every other row.
   body: string | null;
@@ -102,6 +107,8 @@ export interface RawEmailRow {
   isRead: boolean;
   isProcessingPriority: boolean;
   keepInAction: boolean;
+  workItemKey?: string | null;
+  githubMentionedAt?: Date | null;
   isProcessingSummary: boolean;
   receivedAt: Date;
   starCount: number;
@@ -127,6 +134,12 @@ export interface RawEmailRow {
   correspondentName: string | null;
   phishingConfidence: "low" | "medium" | "high" | null;
   phishingReason: string | null;
+  /** When a full analysis last gave a verdict; NULL = never checked. */
+  phishingCheckedAt: Date | null;
+  /** Shown with the phishing verdict in the priority popover. */
+  senderAuthResults: SenderAuthResults | null;
+  /** Encrypted JSON; only the derived method is sent to the client. */
+  unsubscribeOptions?: string | null;
   priorityScore: number | null;
   to: string | null;
   cc: string | null;
@@ -134,6 +147,8 @@ export interface RawEmailRow {
   sentByAutoResponder?: boolean;
   /** See HAS_AUTO_RESPONSE_DRAFT_SQL in email-inbox-query.helpers.ts. */
   hasAutoResponseDraft?: boolean;
+  /** Encrypted JSON ReplyDraftReason; see AUTO_DRAFT_REASON_SQL. */
+  autoDraftReason?: string | null;
   /** Aggregated encrypted labels from all emails in the thread (used for blocked-mode app-level filter). */
   allThreadLabels?: string[] | null;
 }
@@ -207,6 +222,15 @@ export function threadHasBlockedLabel(
   });
 }
 
+/** One page of the inbox list. */
+export interface InboxPage {
+  emails: Email[];
+  total: number;
+  hasMore: boolean;
+  /** The query hit its per-mode row limit, so more threads may exist than `total`. */
+  isTruncated: boolean;
+}
+
 /**
  * Builds the SQL WHERE fragments and query parameters for inbox summary queries.
  * Delegates to the scope shared with runInboxQuery (issue #2062) so the summary
@@ -217,13 +241,17 @@ export function threadHasBlockedLabel(
 export function buildSummaryFiltersAndParams(
   userId: string,
   filters?: InboxScopeFilters,
-): { additionalFilters: string; queryParams: (string | number)[] } {
+): {
+  additionalFilters: string;
+  siblingFilters: string;
+  queryParams: (string | number)[];
+} {
   const queryParams: (string | number)[] = [userId];
-  const { additionalFilters } = appendInboxScopeFilters(
+  const { additionalFilters, siblingFilters } = appendInboxScopeFilters(
     filters,
     2,
     queryParams,
     "latest_email",
   );
-  return { additionalFilters, queryParams };
+  return { additionalFilters, siblingFilters, queryParams };
 }

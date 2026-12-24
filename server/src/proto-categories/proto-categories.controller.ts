@@ -29,8 +29,10 @@ export class ProtoCategoriesController {
   @Get()
   async getActiveProtoCategories(@Request() req: { user: { userId: string } }) {
     const { userId } = req.user;
-    const categories =
-      await this.protoCategoriesService.findActiveByUser(userId);
+    const [categories, promotionThreshold] = await Promise.all([
+      this.protoCategoriesService.findActiveByUser(userId),
+      this.protoCategoriesService.getPromotionThreshold(userId),
+    ]);
     return categories.map((item) => ({
       id: item.id,
       name: item.name,
@@ -41,6 +43,8 @@ export class ProtoCategoriesController {
       // (closest rejects + why). Surfaced so false "Other"s can be reviewed to
       // tune the prompt.
       creationReasoning: item.creationReasoning,
+      // Emails needed before auto-promotion; rises with the taxonomy size.
+      promotionThreshold,
     }));
   }
 

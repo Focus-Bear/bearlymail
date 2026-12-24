@@ -274,15 +274,24 @@ describe('ReplyComposerFooter', () => {
     it('disables Send button when draft is empty', () => {
       render(<ReplyComposerFooter {...defaultProps} draft={null} />);
 
-      const sendButton = screen.getByText('emailDetail.send');
+      const sendButton = screen.getByRole('button', { name: 'emailDetail.send' });
       expect(sendButton).toBeDisabled();
+    });
+
+    it('enables Send for a forward with no note, and sends it', () => {
+      render(<ReplyComposerFooter {...defaultProps} draft="" replyMode="forward" />);
+
+      const sendButton = screen.getByRole('button', { name: 'emailDetail.send' });
+      expect(sendButton).toBeEnabled();
+      fireEvent.click(sendButton);
+      expect(defaultProps.onSend).toHaveBeenCalledTimes(1);
     });
 
     it('disables Send button while sending', () => {
       render(<ReplyComposerFooter {...defaultProps} sending />);
 
       // Send button shows "sending" text when sending
-      const sendButton = screen.getByText('emailDetail.sending');
+      const sendButton = screen.getByRole('button', { name: 'emailDetail.sending' });
       expect(sendButton).toBeDisabled();
     });
 
@@ -290,7 +299,7 @@ describe('ReplyComposerFooter', () => {
       render(<ReplyComposerFooter {...defaultProps} checkingTone />);
 
       // Button text changes to the checkingTone i18n key
-      const sendButton = screen.getByText('emailDetail.checkingTone');
+      const sendButton = screen.getByRole('button', { name: 'emailDetail.checkingTone' });
       expect(sendButton).toBeDisabled();
     });
 

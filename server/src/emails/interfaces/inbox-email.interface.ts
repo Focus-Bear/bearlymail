@@ -1,7 +1,10 @@
 import type { AiDecisionProvider } from "../../constants/ai-decision-provider.constants";
+import type { ReplyDraftReason } from "../../constants/domain-types";
 import type { PriorityScoreSource } from "../../constants/priority-rule.constants";
+import type { UnsubscribeMethod } from "../../constants/unsubscribe.constants";
 import { Email } from "../../database/entities/email.entity";
 import { OpenTrackingSummary } from "../../email-tracking/email-tracking.types";
+import type { WorkItemSummary } from "../../work-items/work-item.types";
 import { CategorizationSourceKind } from "../category-source.helper";
 
 /**
@@ -20,12 +23,29 @@ export interface InboxEmail extends Email {
   isProcessingPriority: boolean;
   /** The auto-responder saved a reply draft here that the user hasn't sent, edited or discarded yet. */
   hasAutoResponseDraft?: boolean;
+  /** Why that draft was prepared, when BearlyMail recorded a reason. */
+  autoDraftReason?: ReplyDraftReason | null;
   /**
    * True when the user chose "I still need to take action" on their last reply,
    * pinning the thread to Action mode even though they sent the last message.
    * Keeps the Action↔Follow-Up split from dropping the thread into Follow-Up.
    */
   keepInAction: boolean;
+  /**
+   * Opaque fingerprint of the PR/issue/task this thread's tool notifications
+   * are about; threads sharing it are one work item and render as one card.
+   */
+  workItemKey?: string | null;
+  /**
+   * The work item's rolling history across all its notifications ("opened →
+   * 3 comments → merged"); null when the thread is not a tool notification.
+   */
+  workItemSummary?: WorkItemSummary | null;
+  /**
+   * When a GitHub notification in the thread mentioned the user's own GitHub
+   * account (not their own or an AI agent's comment); null once archived.
+   */
+  githubMentionedAt?: Date | null;
   githubMetadata: unknown;
   threadUpdatedAt: Date;
   category: string | null;
@@ -48,6 +68,8 @@ export interface InboxEmail extends Email {
   protoCategoryId: string | null;
   protoCategoryName: string | null;
   protoCategoryDescription: string | null;
+  /** How the user can unsubscribe from this email; null when it offers no way. */
+  unsubscribeMethod: UnsubscribeMethod | null;
   // Correspondent fields from lateral join
   correspondentEmail: string | null;
   correspondentName: string | null;

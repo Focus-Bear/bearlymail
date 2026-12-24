@@ -95,6 +95,11 @@ function assertCompositeSpecFieldsValid(
     minDistinctConditions, `Composite rules must include conditions for all ${CATEGORY_RULE_COMPOSITE.MIN_DISTINCT_CONDITION_TYPES} distinct fields: sender, subject, and body`);
 }
 
+/** Trimmed, non-blank phrases; an absent (null/undefined) list is no phrases. */
+function cleanPhrases(phrases: readonly string[] | null | undefined): string[] {
+  return (phrases ?? []).map((phrase) => phrase.trim()).filter(Boolean);
+}
+
 /**
  * Normalises and validates a CreateCompositeCategoryRuleDto into a V3 spec.
  * Extracted from CategoryRulesService to keep the service within the line limit.
@@ -106,18 +111,10 @@ export function normalizeCompositeSpec(
   const senderMatchesAny = (dto.fromMatchesAny ?? dto.senderMatchesAny)
     .map(normaliseSender)
     .filter(Boolean);
-  const subjectContainsAny = dto.subjectContainsAny
-    .map((phrase) => phrase.trim())
-    .filter(Boolean);
-  const bodyContainsAny = dto.bodyContainsAny
-    .map((phrase) => phrase.trim())
-    .filter(Boolean);
-  const subjectNotContainsAny = (dto.subjectNotContainsAny ?? [])
-    .map((phrase) => phrase.trim())
-    .filter(Boolean);
-  const bodyNotContainsAny = (dto.bodyNotContainsAny ?? [])
-    .map((phrase) => phrase.trim())
-    .filter(Boolean);
+  const subjectContainsAny = cleanPhrases(dto.subjectContainsAny);
+  const bodyContainsAny = cleanPhrases(dto.bodyContainsAny);
+  const subjectNotContainsAny = cleanPhrases(dto.subjectNotContainsAny);
+  const bodyNotContainsAny = cleanPhrases(dto.bodyNotContainsAny);
   // Single field ∪ set, canonicalised: one subtype → `notificationSubtype`,
   // several → `notificationSubtypeAny`, so persisted rules have one shape.
   const notificationSubtypes = cleanNotificationSubtypes([

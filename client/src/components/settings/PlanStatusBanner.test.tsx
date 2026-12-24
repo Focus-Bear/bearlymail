@@ -41,6 +41,14 @@ describe('PlanStatusBanner expiredOnly', () => {
     expect(screen.getByText(/planExpiredWarning/)).toBeInTheDocument();
   });
 
+  it('warns that urgent emails may be missed once the free limit is used up (#560)', () => {
+    render(
+      <PlanStatusBanner expiredOnly volumeUsage={makeUsage({ planStatus: 'expired', emailsUsed: 100, emailLimit: 100 })} />,
+    );
+    expect(screen.getByText(/planFreeLimitReachedWarning/)).toBeInTheDocument();
+    expect(screen.queryByText(/planExpiredWarning/)).not.toBeInTheDocument();
+  });
+
   it('renders nothing for a trial when expiredOnly is set', () => {
     const { container } = render(<PlanStatusBanner expiredOnly volumeUsage={makeUsage({ planStatus: 'trial' })} />);
     expect(container).toBeEmptyDOMElement();

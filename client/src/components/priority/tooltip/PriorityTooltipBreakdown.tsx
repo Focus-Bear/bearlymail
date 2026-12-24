@@ -2,91 +2,78 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
-import { PriorityTooltipBreakdownTotal } from 'components/priority/tooltip/PriorityTooltipBreakdownTotal';
+import {
+  bodyTextStyle,
+  cardStyle,
+  sectionTitleStyle,
+  strongTextStyle,
+} from 'components/priority/tooltip/priorityPopup.styles';
+import { FactorBar } from 'components/priority/tooltip/PriorityScoreBar';
+import { factorBarPercent, factorColor, ScoreFactor } from 'components/priority/tooltip/scoreBarSegments';
 
 interface PriorityTooltipBreakdownProps {
-  breakdown: Array<{ factor: string; value: number; description: string }>;
-  onExpedite?: () => void;
+  breakdown: ScoreFactor[];
 }
 
-export const PriorityTooltipBreakdown: React.FC<PriorityTooltipBreakdownProps> = ({ breakdown, onExpedite }) => {
+const FACTOR_CARD_PADDING = '15px';
+const FACTOR_CARD_GAP = '14px';
+const FACTOR_CARD_INNER_GAP = '6px';
+
+const formatSignedPoints = (value: number): string => `${value > 0 ? '+' : ''}${value.toFixed(0)}`;
+
+interface FactorCardProps {
+  item: ScoreFactor;
+  color: string;
+}
+
+const FactorCard: React.FC<FactorCardProps> = ({ item, color }) => (
+  <div
+    data-testid="priority-factor-card"
+    style={{
+      ...cardStyle,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: FACTOR_CARD_INNER_GAP,
+      padding: FACTOR_CARD_PADDING,
+    }}
+  >
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: theme.spacing.sm }}>
+      <span style={{ ...strongTextStyle, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {item.factor}
+      </span>
+      <span
+        style={{
+          ...strongTextStyle,
+          flexShrink: 0,
+          color: item.value < 0 ? theme.colors.error.main : theme.colors.priorityPopup.factorValue,
+        }}
+      >
+        {formatSignedPoints(item.value)}
+      </span>
+    </div>
+    <FactorBar color={color} percent={factorBarPercent(item.value)} />
+    {item.description && <div style={bodyTextStyle}>{item.description}</div>}
+  </div>
+);
+
+export const PriorityTooltipBreakdown: React.FC<PriorityTooltipBreakdownProps> = ({ breakdown }) => {
   const { t } = useTranslation();
   if (!breakdown || breakdown.length === 0) {
     return null;
   }
 
   return (
-    <div style={{ marginBottom: theme.spacing.sm }}>
-      <div
-        style={{
-          fontSize: theme.typography.fontSize.xs,
-          fontWeight: theme.typography.fontWeight.semibold,
-          color: theme.colors.text.secondary,
-          marginBottom: theme.spacing.sm,
-        }}
-      >
-        {t('emailDetail.scoreBreakdown').toUpperCase()}
+    <div style={{ marginBottom: theme.spacing.md }}>
+      <h4 style={sectionTitleStyle}>{t('emailDetail.scoreBreakdown')}</h4>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: FACTOR_CARD_GAP }}>
+        {breakdown.map((item, index) => (
+          <FactorCard
+            key={`${item.factor}-${item.value}-${item.description}`}
+            item={item}
+            color={factorColor(index, item.value)}
+          />
+        ))}
       </div>
-      {breakdown.map(item => (
-        <div
-          key={item.factor || `breakdown-${item.value}`}
-          style={{
-            marginBottom: theme.spacing.xs || '4px',
-            padding: theme.spacing.xs || '4px',
-            backgroundColor: theme.colors.background.subtle,
-            borderRadius: theme.borderRadius.sm,
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              marginBottom: '1px',
-              fontSize: theme.typography.fontSize.xs,
-            }}
-          >
-            <span
-              style={{
-                flex: 1,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-                marginRight: theme.spacing.xs || '4px',
-              }}
-            >
-              {item.factor}
-            </span>
-            <span
-              style={{
-                fontWeight: 'bold',
-                color: item.value >= 0 ? theme.colors.accent.success : theme.colors.accent.error,
-                flexShrink: 0,
-              }}
-            >
-              {item.value >= 0 ? '+' : ''}
-              {item.value.toFixed(0)}
-            </span>
-          </div>
-          {item.description && (
-            <div
-              style={{
-                fontSize: '0.65rem',
-                color: theme.colors.text.secondary,
-                marginTop: '1px',
-                lineHeight: '1.2',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-              }}
-            >
-              {item.description}
-            </div>
-          )}
-        </div>
-      ))}
-      <PriorityTooltipBreakdownTotal breakdown={breakdown} onExpedite={onExpedite} />
     </div>
   );
 };

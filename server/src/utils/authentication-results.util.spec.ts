@@ -1,6 +1,7 @@
 import {
   formatSenderAuthResults,
   hasSenderAuthFailure,
+  isSenderDomainVerified,
   parseAuthenticationResults,
 } from "./authentication-results.util";
 
@@ -34,7 +35,10 @@ describe("hasSenderAuthFailure", () => {
     // A valid DKIM signature vouches for a message whose SPF broke in forwarding.
     [{ spf: "fail" as const, dkim: "pass" as const }, false],
     [{ spf: "softfail" as const }, false],
-    [{ spf: "pass" as const, dkim: "pass" as const, dmarc: "pass" as const }, false],
+    [
+      { spf: "pass" as const, dkim: "pass" as const, dmarc: "pass" as const },
+      false,
+    ],
   ])("%j → %s", (results, expected) => {
     expect(hasSenderAuthFailure(results)).toBe(expected);
   });
@@ -50,5 +54,20 @@ describe("formatSenderAuthResults", () => {
       "spf=fail, dmarc=pass",
     );
     expect(formatSenderAuthResults(null)).toBe("");
+  });
+});
+
+describe("isSenderDomainVerified", () => {
+  it.each([
+    [
+      { spf: "pass" as const, dkim: "pass" as const, dmarc: "pass" as const },
+      true,
+    ],
+    // SPF and DKIM can pass for a domain other than the From address's.
+    [{ spf: "pass" as const, dkim: "pass" as const }, false],
+    [{ dmarc: "fail" as const }, false],
+    [null, false],
+  ])("%j → %s", (results, expected) => {
+    expect(isSenderDomainVerified(results)).toBe(expected);
   });
 });

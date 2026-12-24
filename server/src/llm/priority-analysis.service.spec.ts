@@ -11,6 +11,7 @@ import { PriorityAnalyzer } from "../shared/email-intelligence/priority-analyzer
 import { CategoryShortlistService } from "./category-shortlist.service";
 import { LLMProvider, LLMRequest } from "./llm.types";
 import { LLMCoreService } from "./llm-core.service";
+import { LLM_OP_BATCH_PRIORITY_TRIAGE } from "./llm-operations";
 import { PriorityAnalysisService } from "./priority-analysis.service";
 import * as prompts from "./prompts";
 
@@ -137,6 +138,15 @@ function createGatedAnalyzer(result: PriorityResult) {
     for (const release of pending.splice(0)) release();
   };
   return { state, analyzePriority, releaseAll };
+}
+
+/** The GitHub facts line each analyzePriority call received, by email subject. */
+function githubFactsBySubject(
+  calls: Array<Parameters<AnalyzePriority>>,
+): Map<string, string | null | undefined> {
+  return new Map(
+    calls.map(([options]) => [options.email.subject, options.githubFacts]),
+  );
 }
 
 /** analyzePriority stub that throws for one subject and succeeds otherwise. */
@@ -336,7 +346,7 @@ describe("PriorityAnalysisService", () => {
       expect(result.urgencyScore).toBe(75);
     });
 
-    it("should pass jsonMode: true to LLM to enforce JSON responses", async () => {
+    it("sends Jev's unsure priority cases to Gemini with JSON mode", async () => {
       routeLlm(mockLLMCoreService.generateText as jest.Mock);
 
       await service.analyzePriority({
@@ -345,11 +355,8 @@ describe("PriorityAnalysisService", () => {
       });
 
       expect(mockLLMCoreService.generateText).toHaveBeenCalledWith(
-        expect.objectContaining({
-          jsonMode: true,
-          model: "amazon.nova-micro-v1:0",
-        }),
-        LLMProvider.BEDROCK,
+        expect.objectContaining({ jsonMode: true, model: undefined }),
+        LLMProvider.GEMINI,
         undefined,
       );
     });
@@ -366,22 +373,22 @@ describe("PriorityAnalysisService", () => {
         expect.objectContaining({
           maxTokens: QUERY_LIMITS.LLM_MAX_TOKENS_MEDIUM,
         }),
-        LLMProvider.BEDROCK,
+        LLMProvider.GEMINI,
         undefined,
       );
     });
 
-    it("honours an explicit provider instead of forcing Bedrock", async () => {
+    it("honours an explicit provider instead of the Gemini default", async () => {
       routeLlm(mockLLMCoreService.generateText as jest.Mock);
 
       await service.analyzePriority({
         email: mockEmail,
-        provider: LLMProvider.GEMINI,
+        provider: LLMProvider.BEDROCK,
       });
 
       expect(mockLLMCoreService.generateText).toHaveBeenCalledWith(
-        expect.objectContaining({ model: undefined }),
-        LLMProvider.GEMINI,
+        expect.objectContaining({ model: "amazon.nova-micro-v1:0" }),
+        LLMProvider.BEDROCK,
         undefined,
       );
     });
@@ -618,13 +625,20 @@ describe("PriorityAnalysisService", () => {
       expect(mockLLMCoreService.generateText).not.toHaveBeenCalled();
     });
 
-    it("should pass jsonMode: true to LLM for the triage call", async () => {
+    it("asks Jev to triage each email, with JSON mode for the fallback", async () => {
       routeLlm(mockLLMCoreService.generateText as jest.Mock);
 
       await service.analyzePriorityBatch(batchEmails, USER_WITH_CATEGORIES);
 
       expect(mockLLMCoreService.generateText).toHaveBeenCalledWith(
-        expect.objectContaining({ jsonMode: true }),
+        expect.objectContaining({
+          jsonMode: true,
+          operation: LLM_OP_BATCH_PRIORITY_TRIAGE,
+          jevDecision: {
+            kind: JEV_DECISION_KINDS.BATCH_PRIORITY_TRIAGE,
+            input: { emailKeys: expect.any(Array) },
+          },
+        }),
         LLMProvider.BEDROCK,
         undefined,
       );
@@ -986,6 +1000,24 @@ describe("PriorityAnalysisService", () => {
             index === failingKeyIndex,
           );
         }
+      });
+
+      it("hands each email's GitHub facts line to its category step", async () => {
+        const githubFacts = "Item: PR #482 Focus-Bear/backend · state: open";
+        const analyzePrioritySpy = jest
+          .spyOn(PriorityAnalyzer.prototype, "analyzePriority")
+          .mockResolvedValue(priorityResult);
+
+        await service.analyzePriorityBatch(
+          [{ ...newEmails[0], githubFacts }, newEmails[1]],
+          USER_WITH_CATEGORIES,
+        );
+
+        const factsBySubject = githubFactsBySubject(
+          analyzePrioritySpy.mock.calls,
+        );
+        expect(factsBySubject.get(newEmails[0].subject)).toBe(githubFacts);
+        expect(factsBySubject.get(newEmails[1].subject)).toBeUndefined();
       });
     });
   });

@@ -28,6 +28,37 @@ describe("normalizeCompositeSpec", () => {
     expect(spec.notificationSubtype).toBe("github:pr");
   });
 
+  it("treats null or absent subject/body lists on a STRUCTURAL rule as no constraint, stored as []", () => {
+    const dto = {
+      categoryName: "GitHub PRs",
+      senderMatchesAny: ["*@github.com"],
+      subjectContainsAny: null,
+      notificationSubtypeAny: [
+        "github:pr:comment:human",
+        "github:pr:push:human",
+      ],
+    } as CreateCompositeCategoryRuleDto;
+
+    const spec = normalizeCompositeSpec(dto, normalise);
+
+    expect(spec.subjectContainsAny).toEqual([]);
+    expect(spec.bodyContainsAny).toEqual([]);
+    expect(spec).not.toHaveProperty("bodyNotContainsAny");
+  });
+
+  it("rejects a NON-structural rule whose subject list was removed (null)", () => {
+    const dto = {
+      categoryName: "Newsletters",
+      senderMatchesAny: ["news@acme.com"],
+      subjectContainsAny: null,
+      bodyContainsAny: ["unsubscribe"],
+    } as CreateCompositeCategoryRuleDto;
+
+    expect(() => normalizeCompositeSpec(dto, normalise)).toThrow(
+      /subjectContainsAny must contain at least one non-empty phrase/,
+    );
+  });
+
   it("still rejects a NON-structural rule that has no subject phrase", () => {
     const dto = {
       categoryName: "Newsletters",

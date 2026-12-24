@@ -40,6 +40,8 @@ interface CategoryFetchTraceThreadDetail {
     accountId: string | null;
   };
   inRawQuery: boolean;
+  /** Absent from servers that predate it. */
+  phishingConfidence?: 'low' | 'medium' | 'high' | null;
 }
 
 interface CategoryFetchTrace {
@@ -229,7 +231,8 @@ const SummaryThreadDetails: React.FC<{ details?: CategoryFetchTraceThreadDetail[
             </div>
             <div style={{ color: theme.colors.text.secondary }}>
               account=<code style={codeStyle}>{detail.account.provider}:{detail.account.accountId ?? 'null'}</code>{' '}
-              inRawQuery=<code style={codeStyle}>{String(detail.inRawQuery)}</code>
+              inRawQuery=<code style={codeStyle}>{String(detail.inRawQuery)}</code>{' '}
+              phishing=<code style={codeStyle}>{detail.phishingConfidence ?? 'null'}</code>
             </div>
           </div>
         ))}

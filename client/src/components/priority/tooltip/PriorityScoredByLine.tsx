@@ -4,6 +4,7 @@ import { theme } from 'theme/theme';
 import { AiDecisionProvider, PriorityScoreSource } from 'types/email';
 
 import { getPrioritySourceLabelKey } from 'components/priority/tooltip/decisionSourceLabels';
+import { mutedLineStyle } from 'components/priority/tooltip/priorityPopup.styles';
 
 interface PriorityScoredByLineProps {
   source: PriorityScoreSource;
@@ -14,14 +15,7 @@ interface PriorityScoredByLineProps {
 export const PriorityScoredByLine: React.FC<PriorityScoredByLineProps> = ({ source, provider }) => {
   const { t } = useTranslation();
   return (
-    <div
-      data-testid="priority-scored-by"
-      style={{
-        marginBottom: theme.spacing.sm,
-        fontSize: theme.typography.fontSize.xs,
-        color: theme.colors.text.tertiary,
-      }}
-    >
+    <div data-testid="priority-scored-by" style={{ ...mutedLineStyle, marginTop: 0, marginBottom: theme.spacing.md }}>
       {t('priority.tooltip.scoredBy.label', { sourceLabel: t(getPrioritySourceLabelKey(source, provider)) })}
     </div>
   );

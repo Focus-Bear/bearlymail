@@ -67,3 +67,36 @@ describe("SchedulingPreferencesService.upsertPreferences", () => {
     expect(saved.meetingGapMinutes).toBe(15);
   });
 });
+
+describe("SchedulingPreferencesService booking page setting", () => {
+  const serviceWith = (row: SchedulingPreference | null) =>
+    new SchedulingPreferencesService(
+      buildRepository(row)
+        .repository as unknown as Repository<SchedulingPreference>,
+    );
+
+  it("is on for a user who has never saved preferences", async () => {
+    const prefs = await serviceWith(null).getPreferences(USER_ID);
+
+    expect(prefs.bookingPageEnabled).toBe(true);
+  });
+
+  it("reads a saved off", async () => {
+    const row = {
+      ...buildRow(),
+      bookingPageEnabled: false,
+    } as SchedulingPreference;
+
+    const prefs = await serviceWith(row).getPreferences(USER_ID);
+
+    expect(prefs.bookingPageEnabled).toBe(false);
+  });
+
+  it("saves turning it off", async () => {
+    const saved = await serviceWith(buildRow()).upsertPreferences(USER_ID, {
+      bookingPageEnabled: false,
+    });
+
+    expect(saved.bookingPageEnabled).toBe(false);
+  });
+});

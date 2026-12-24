@@ -5,7 +5,6 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import axios from 'axios';
 import { theme } from 'theme/theme';
 import { Email, getEmailPriorityScore, InboxMode, TriageSuggestion } from 'types/email';
 import { devLog, devWarn } from 'utils/dev-logger';
@@ -20,18 +19,27 @@ import { DebugView } from 'components/inbox/DebugView';
 import { EmailListItem } from 'components/inbox/EmailListItem';
 import { EmailListStates } from 'components/inbox/EmailListStates';
 import { FollowUpActions } from 'components/inbox/FollowUpActions';
-import { hasPendingCategorisation, OtherProtoGroup } from 'components/inbox/inboxCategoryHelpers';
+import {
+  hasPendingCategorisation,
+  isClientDerivedCategory,
+  OtherProtoGroup,
+} from 'components/inbox/inboxCategoryHelpers';
 import { familyGroupingAppliesTo, orderCategoriesByFamily } from 'components/inbox/inboxFamilyGrouping';
 import { InboxFamilyHeader } from 'components/inbox/InboxFamilyHeader';
 import { ProtoCategorySubAccordion } from 'components/inbox/ProtoCategorySubAccordion';
 import { AnalysingPriorityCategory } from 'components/inbox/states/AnalysingPriorityCategory';
 import { ScheduledEmailsManager } from 'components/scheduled-emails/ScheduledEmailsManager';
-import { API_URL } from 'config/api';
-import { INBOX_FETCH_LIMIT } from 'constants/numbers';
-import { CATEGORY_OTHER, MODE_FOLLOW_UP, MODE_SCHEDULED, MODE_TRIAGE, PARAM_CATEGORY_IDS } from 'constants/strings';
+import { SentEmailsPanel } from 'components/sent-emails/SentEmailsPanel';
+import {
+  CATEGORY_OTHER,
+  MODE_FOLLOW_UP,
+  MODE_SCHEDULED,
+  MODE_SENT,
+  MODE_TRIAGE,
+} from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 import { OTHER_FAMILY, useCategoryFamilyMap } from 'hooks/useCategoryFamilies';
-import { useCategoryPagination } from 'hooks/useCategoryPagination';
+import { CategoryIds, useCategoryPagination } from 'hooks/useCategoryPagination';
 import { useDebugMode } from 'hooks/useDebugMode';
 import { useDebugViewOpen } from 'hooks/useDebugViewOpen';
 import { getCategoryKey } from 'hooks/useEmailFetching';
@@ -376,6 +384,22 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
     ? categoryEmails.filter(email => !protoGroupedEmailIds.has(email.id))
     : [];
 
+  /** Bulk archive only adjusts counts for rows it holds; this accounts for the others. */
+  const decrementCategoryCount = (count: number) => {
+    dispatch(decrementCategorySummaryCount({ categoryKey: categoryItem.id ?? CATEGORY_KEY_UNCATEGORIZED, count }));
+  };
+
+  const archiveRowsServerLeftOut = async (archivedIds: string[]) => {
+    try {
+      const count = await pagination.archiveTruncatedRows(archivedIds);
+      if (count > 0) {
+        decrementCategoryCount(count);
+      }
+    } catch (err) {
+      console.warn('[InboxContent] Archive All could not archive every row of a large category:', err);
+    }
+  };
+
   /**
    * Archive All must cover the whole category, not just the page on screen: when more
    * rows exist server-side, fetch their IDs and archive them in the same request.
@@ -384,25 +408,23 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
     if (!onBulkArchive) {
       return;
     }
-    let unloadedIds: string[] = [];
+    let unloaded: CategoryIds = { ids: [], isTruncated: false };
     try {
-      unloadedIds = await pagination.fetchUnloadedIds();
+      unloaded = await pagination.fetchUnloadedIds();
     } catch (err) {
       console.warn('[InboxContent] Could not fetch the unloaded rows for Archive All; archiving loaded rows only:', err);
     }
-    await onBulkArchive([...loadedIds, ...unloadedIds]);
-    if (unloadedIds.length > 0) {
-      // Bulk archive only adjusts counts for rows it holds; account for the unloaded ones.
-      dispatch(
-        decrementCategorySummaryCount({
-          categoryKey: categoryItem.id ?? CATEGORY_KEY_UNCATEGORIZED,
-          count: unloadedIds.length,
-        })
-      );
+    const archivedIds = [...loadedIds, ...unloaded.ids];
+    await onBulkArchive(archivedIds);
+    if (unloaded.ids.length > 0) {
+      decrementCategoryCount(unloaded.ids.length);
+    }
+    if (unloaded.isTruncated) {
+      await archiveRowsServerLeftOut(archivedIds);
     }
   };
 
-  const handleArchiveAll = async (catName: string, ids: string[]) => {
+  const handleArchiveAll = async (_catName: string, ids: string[]) => {
     if (!onBulkArchive) {
       return;
     }
@@ -411,31 +433,18 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
       return;
     }
     try {
-      const params = new URLSearchParams();
-      params.append('mode', mode);
-      // categoryItem.id must be a UUID — missing UUID is a server-side data bug.
-      params.append(PARAM_CATEGORY_IDS, categoryItem.id ?? catName);
-      params.append('limit', INBOX_FETCH_LIMIT.toString());
-      params.append('offset', '0');
-      const response = await axios.get(`${API_URL}/emails/inbox?${params.toString()}`);
-      const fetchedEmails = response.data?.emails || [];
-      const fetchedIds = fetchedEmails.map((email: { id?: string }) => email.id).filter(Boolean);
+      const { ids: fetchedIds, isTruncated } = await pagination.fetchAllIds();
       if (fetchedIds.length > 0) {
         await onBulkArchive(fetchedIds);
         // Mark the category as loaded and decrement the summary count so the ghost accordion
         // disappears. Without these dispatches the hide guard in InboxCategoryList
         // (`isLoaded && categoryEmails.length === 0 && categoryItem.count === 0`) is never
         // satisfied because neither condition is met for a collapsed-then-archived category.
-        // TODO: this only covers the first page (INBOX_FETCH_LIMIT). If a category has more
-        // emails than the fetch limit, the count will be under-decremented. Pagination is a
-        // pre-existing limitation of the fallback fetch and is out of scope for this fix.
         dispatch(markCategoryLoaded(categoryKey));
-        dispatch(
-          decrementCategorySummaryCount({
-            categoryKey: categoryItem.id ?? CATEGORY_KEY_UNCATEGORIZED,
-            count: fetchedIds.length,
-          })
-        );
+        decrementCategoryCount(fetchedIds.length);
+        if (isTruncated) {
+          await archiveRowsServerLeftOut(fetchedIds);
+        }
       }
     } catch (err) {
       console.error('[InboxContent] Failed to load category emails for archive:', err);
@@ -448,7 +457,8 @@ export const InboxCategoryItem: React.FC<InboxCategoryItemProps> = ({
       <CategoryAccordion
         key={categoryKey}
         category={categoryName}
-        categoryId={categoryItem.id}
+        // A client-derived section has no server category behind it to configure.
+        categoryId={isClientDerivedCategory(categoryItem) ? null : categoryItem.id}
         categoryKey={categoryKey}
         family={family}
         emails={categoryEmails}
@@ -642,7 +652,7 @@ next.add(family);
       {orderedCategories.map((categoryItem, catIdx) => {
         const categoryKey = getCategoryKey(categoryItem.id, categoryItem.name);
         const isExpanded = expandedCategories.has(categoryKey);
-        const isLoaded = (loadedCategoryNames ?? []).includes(categoryKey);
+        const isLoaded = isClientDerivedCategory(categoryItem) || (loadedCategoryNames ?? []).includes(categoryKey);
         const group = emailCategoryMap.get(categoryKey);
         const categoryEmails = group?.emails ?? [];
 
@@ -806,12 +816,18 @@ export interface InboxEmailListPanelProps {
   existingFollowUpCount?: number;
   /** Primary CTA on the guided peek prompt: go deal with the waiting Action work. */
   onTakeAction?: () => void;
+  /** Opens the Follow Up tab from the guided next-step sentence. */
+  onOpenFollowUp?: () => void;
+  /** Whether a filter is narrowing this tab's list (Triage-scoped priority filters excluded outside Triage). */
+  hasActiveFilters?: boolean;
   /** Called when user asks to peek at lower-priority emails (min=null, max=High floor) */
   onUnlockPriorityTier?: (minPriority: number | null, maxPriority: number | null) => void;
   /** Called when user clicks "Show all emails" to clear the priority filter */
   onClearFilters?: () => void;
   /** Count of threads not yet prioritised (priorityScore IS NULL) — used for the virtual "Analysing priority..." category */
   unprioritisedCount?: number;
+  /** Leaves the Sent view for the inbox tab the user came from. */
+  onBackFromSent?: () => void;
 }
 
 export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => {
@@ -867,9 +883,12 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
     existingActionCount,
     existingFollowUpCount,
     onTakeAction,
+    onOpenFollowUp,
+    hasActiveFilters,
     onUnlockPriorityTier,
     onClearFilters,
     unprioritisedCount,
+    onBackFromSent,
   } = props;
 
   const { isDebugModeEnabled } = useDebugMode();
@@ -946,8 +965,8 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
     renderItem,
   };
 
-  // Scheduled mode: render ScheduledEmailsManager inside the inbox shell
-  if (mode === MODE_SCHEDULED) {
+  // Scheduled and Sent load their own lists; render them inside the inbox shell
+  if (mode === MODE_SCHEDULED || mode === MODE_SENT) {
     return (
       <div
         ref={emailListRef}
@@ -962,7 +981,11 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
         }}
       >
         <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-          <ScheduledEmailsManager />
+          {mode === MODE_SENT ? (
+            <SentEmailsPanel onOpenEmail={onEmailSelect} onBack={onBackFromSent} />
+          ) : (
+            <ScheduledEmailsManager />
+          )}
         </div>
       </div>
     );
@@ -977,9 +1000,10 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
         overflowY: 'auto',
         // No top padding on the scroller itself: sticky category headers pin to the
         // padding edge, so cards scrolling past showed in that strip above the header.
-        // The inner wrapper carries the top gap instead.
+        // The inner wrapper carries the top gap instead. On a phone the side gutter is 16px:
+        // at 4px the cards ran almost to the screen edges.
         padding: isMobile
-          ? `0 ${theme.spacing.xs} ${theme.spacing.sm}`
+          ? `0 ${theme.spacing.md} ${theme.spacing.sm}`
           : `0 ${theme.spacing.lg} ${theme.spacing.lg}`,
         transition: splitView.isResizing ? 'none' : 'flex 0.3s ease',
         borderRight: computeEmailListBorderRight(splitView, isMobile),
@@ -1027,6 +1051,8 @@ export const InboxEmailListPanel: React.FC<InboxEmailListPanelProps> = props => 
           existingActionCount={existingActionCount}
           existingFollowUpCount={existingFollowUpCount}
           onTakeAction={onTakeAction}
+          onOpenFollowUp={onOpenFollowUp}
+          hasActiveFilters={hasActiveFilters}
           onUnlockPriorityTier={onUnlockPriorityTier}
           onClearFilters={onClearFilters}
         />

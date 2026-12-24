@@ -95,7 +95,8 @@ export const ButtonRow: React.FC<ButtonRowProps> = ({
           }}
         >
           {(checkingTone || sending) && <InlineSpinner size={14} />}
-          {buttonText}
+          {/* Own element so browser page translation can't detach the node the spinner is inserted before. */}
+          <span>{buttonText}</span>
         </button>
       )}
 

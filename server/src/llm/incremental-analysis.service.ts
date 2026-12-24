@@ -104,10 +104,10 @@ export class IncrementalAnalysisService {
     });
 
     try {
-      // Runs on the cheapest model by default — AWS Bedrock (Amazon Nova
-      // Micro), promptfoo-verified 7/7 for this prompt (unlike the full
-      // prioritise-email prompt, which underperforms on Nova). Bedrock
-      // failures fall back to Gemini inside the core service.
+      // Jev answers first. This prompt only runs when Jev was not confident,
+      // and those are the hard cases, so it goes to Gemini (the promptfoo
+      // suite's model) rather than Nova Micro, the cheaper model Jev already
+      // matches on the easy ones.
       const response = await this.llmCoreService.generateText(
         {
           prompt: renderedPrompt,
@@ -117,7 +117,7 @@ export class IncrementalAnalysisService {
             input: {},
           },
         },
-        provider ?? LLMProvider.BEDROCK,
+        provider ?? LLMProvider.GEMINI,
         userId,
       );
 

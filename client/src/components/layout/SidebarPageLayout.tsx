@@ -10,9 +10,10 @@ import { useSidebarState } from 'hooks/useSidebarState';
 interface SidebarPageLayoutProps {
   children: React.ReactNode;
   /**
-   * When true the scroll area gets no horizontal padding, so the page can
-   * render its own full-width header (e.g. the Search page). Narrow viewports
-   * keep top padding so content clears the floating mobile menu button.
+   * When true the scroll area gets no padding at all, so the page can render its
+   * own full-width header (e.g. the Search page). On narrow viewports that header
+   * must leave room for the floating menu button itself (MOBILE_MENU_BUTTON_CLEARANCE)
+   * so the two share the top row instead of the page starting below an empty band.
    */
   fullBleed?: boolean;
 }
@@ -29,7 +30,7 @@ export const SidebarPageLayout: React.FC<SidebarPageLayoutProps> = ({ children, 
   const { isCollapsed, canToggleCollapse, isMobileMenuOpen, toggleCollapse, openMobileMenu, closeMobileMenu } =
     useSidebarState({ alwaysToggleable: true });
 
-  const narrowPadding = fullBleed ? '70px 0 0' : `70px ${theme.spacing.sm} ${theme.spacing.md}`;
+  const narrowPadding = fullBleed ? 0 : `70px ${theme.spacing.sm} ${theme.spacing.md}`;
   const widePadding = fullBleed ? 0 : theme.spacing.xl;
 
   return (

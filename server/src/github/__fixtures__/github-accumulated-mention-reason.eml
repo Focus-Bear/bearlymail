@@ -1,0 +1,96 @@
+Delivered-To: user@example.com
+Return-Path: <notifications@github.com>
+Content-Type: multipart/alternative;
+ boundary="part_fixture"; charset=UTF-8
+List-Id: Focus-Bear/mobile-app <mobile-app.Focus-Bear.github.com>
+Precedence: list
+X-GitHub-Sender: qa-tester
+X-GitHub-Issuestate: open
+List-Post: noreply@github.com
+List-Archive: https://github.com/Focus-Bear/mobile-app
+Message-Id: <Focus-Bear/mobile-app/issues/5624/7693926996@github.com>
+X-GitHub-Labels: qa-evidence-approved
+In-Reply-To: <Focus-Bear/mobile-app/issues/5624@github.com>
+Date: Mon, 14 Dec 2026 01:32:56 -0800
+References: <Focus-Bear/mobile-app/issues/5624@github.com>
+X-GitHub-Recipient-Address: user@example.com
+X-GitHub-Recipient: octouser
+X-GitHub-Reason: mention; comment; author; subscribed
+X-GitHub-Notify-Platform: notifyd
+Subject: Re: [Focus-Bear/mobile-app] Skipped walkthroughs and the Hats intro
+ show again after every login (Issue #5624)
+Reply-To: <reply+REDACTED@reply.github.com>
+Cc: "Octo User" <user@example.com>, "Mention"
+ <mention@noreply.github.com>, "Comment" <comment@noreply.github.com>,
+ "Author" <author@noreply.github.com>, "Subscribed"
+ <subscribed@noreply.github.com>
+To: "Focus-Bear/mobile-app" <mobile-app@noreply.github.com>
+From: "QA Tester" <notifications@github.com>
+Mime-Version: 1.0
+
+--part_fixture
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+
+qa-tester left a comment (Focus-Bear/mobile-app#5624)
+
+This issue related to #5621 
+QA FAILED ❌
+Version: 1.28.0 (1004064), 1.28.0 (322)
+Platform: Android, iOS
+Repro Rate: 3/3
+
+TC1 – Verify that existing users are not redirected to the onboarding and Walkthroughs screens again
+Steps:
+
+Log in using an existing account.
+Observe the screen displayed after logging in.
+Actual Result:
+The app displays the onboarding screen, requiring the user to go through the onboarding process again (the user can skip it).
+
+Complete or skip the onboarding process.
+Navigate to an in-app screen.
+Observe the screen displayed.
+Expected Result:
+Existing users should be able to access the app directly without being required to go through the onboarding or Walkthroughs again.
+
+Actual Result:
+The app displays the Walkthroughs screen again.
+
+Platform-specific Result:
+
+Android: FAILED – Existing users are redirected to the onboarding screen and then the Walkthroughs screen again.
+iOS: No issue observed in this test case.
+https://example.com/qa-evidence/recording
+
+
+-- 
+Reply to this email directly or view it on GitHub: https://github.com/Focus-Bear/mobile-app/issues/5624#issuecomment-7693926996
+Unsubscribe from this thread: https://github.com/notifications/unsubscribe-auth/REDACTED
+You are receiving this because you were mentioned
+
+Message ID: <Focus-Bear/mobile-app/issues/5624/7693926996@github.com>
+
+--part_fixture
+Content-Transfer-Encoding: 8bit
+Content-Type: text/html; charset=utf-8
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Re: [Focus-Bear/mobile-app] Skipped walkthroughs and the Hats intro show again after every login (Issue #5624)</title></head><body><div style="display: flex; flex-wrap: wrap; white-space: pre-wrap; align-items: center;"><img src="https://avatars.githubusercontent.com/u/1?s=20&amp;v=4" alt height="20" width="20" style="border-radius:50%; margin-right: 4px;" decoding="async"><strong>qa-tester</strong> left a comment <a href="https://github.com/Focus-Bear/mobile-app/issues/5624#issuecomment-7693926996">(Focus-Bear/mobile-app#5624)</a></div><p dir="auto">This issue related to <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6912909177" data-permission-text="Title is private" data-url="https://github.com/Focus-Bear/mobile-app/issues/5621" data-hovercard-type="issue" data-hovercard-url="/Focus-Bear/mobile-app/issues/5621/hovercard" href="https://github.com/Focus-Bear/mobile-app/issues/5621">#5621</a><br>QA FAILED ❌<br>Version: 1.28.0 (1004064), 1.28.0 (322)<br>Platform: Android, iOS<br>Repro Rate: 3/3</p><p dir="auto">TC1 – Verify that existing users are not redirected to the onboarding and Walkthroughs screens again<br>Steps:</p><p dir="auto">Log in using an existing account.<br>Observe the screen displayed after logging in.<br>Actual Result:<br>The app displays the onboarding screen, requiring the user to go through the onboarding process again (the user can skip it).</p><p dir="auto">Complete or skip the onboarding process.<br>Navigate to an in-app screen.<br>Observe the screen displayed.<br>Expected Result:<br>Existing users should be able to access the app directly without being required to go through the onboarding or Walkthroughs again.</p><p dir="auto">Actual Result:<br>The app displays the Walkthroughs screen again.</p><p dir="auto">Platform-specific Result:</p><p dir="auto">Android: FAILED – Existing users are redirected to the onboarding screen and then the Walkthroughs screen again.<br>iOS: No issue observed in this test case.<br><a href="https://example.com/qa-evidence/recording" rel="nofollow">https://example.com/qa-evidence/recording</a></p><p style="font-size:small;-webkit-text-size-adjust:none;color:#666;">&mdash;<br>Reply to this email directly, <a href="https://github.com/Focus-Bear/mobile-app/issues/5624#issuecomment-7693926996">view it on GitHub</a> or <a href="https://github.com/notifications/unsubscribe-auth/REDACTED">unsubscribe</a>.<br>You are receiving this email because you were mentioned.</p><p style="font-size:small;-webkit-text-size-adjust:none;color:#666;">Triage notifications on the go with GitHub Mobile for <a href="https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&amp;mt=8&amp;pt=524675">iOS</a> or <a href="https://play.google.com/store/apps/details?id=com.github.android&amp;referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub">Android</a>.</p><div style="display:none; white-space:nowrap; font:15px courier; line-height:0;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</div><script type="application/ld+json">
+        [{
+            "@context": "http://schema.org",
+            "@type": "EmailMessage",
+            "potentialAction": {
+                "@type": "ViewAction",
+                "target": "https://github.com/Focus-Bear/mobile-app/issues/5624#issuecomment-7693926996",
+                "url": "https://github.com/Focus-Bear/mobile-app/issues/5624#issuecomment-7693926996",
+                "name": "View on GitHub"
+            },
+            "description": "View on GitHub",
+            "publisher": {
+            "@type": "Organization",
+            "name": "GitHub",
+            "url": "https://github.com"
+        }
+            }]
+    </script></body></html>
+--part_fixture--

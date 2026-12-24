@@ -23,6 +23,7 @@ describe("SuggestedActionsService", () => {
 
   const mockEmailsService = {
     getEmailById: jest.fn(),
+    getThreadEmails: jest.fn(),
   };
 
   const mockUsersService = {
@@ -57,6 +58,8 @@ describe("SuggestedActionsService", () => {
   const mockActionItemRepository = {
     find: jest.fn(),
     save: jest.fn(),
+    create: jest.fn((entity: Partial<ActionItem>) => entity),
+    delete: jest.fn(),
   };
 
   const mockEmailThreadRepository = {
@@ -167,6 +170,41 @@ describe("SuggestedActionsService", () => {
       expect(emailsService.getEmailById).toHaveBeenCalledWith(userId, emailId);
       expect(usersService.findOne).toHaveBeenCalledWith(userId);
       expect(llmService.detectSuggestedActions).toHaveBeenCalled();
+    });
+
+    it("saves a thread's suggestions titled by their reason, without the type label", async () => {
+      const userId = "user-123";
+      mockEmailsService.getEmailById.mockResolvedValue({
+        id: "email-123",
+        emailThreadId: "thread-123",
+        subject: "Contract",
+        body: "Can we meet to go over the DocuSign agreement?",
+        from: "sam@example.com",
+      });
+      mockEmailsService.getThreadEmails.mockResolvedValue([
+        { id: "email-123" },
+      ]);
+      mockActionItemRepository.find.mockResolvedValue([]);
+      mockUsersService.findOne.mockResolvedValue({ id: userId });
+      mockGitHubService.parseGitHubLinks.mockReturnValue([]);
+      mockEmailThreadRepository.findOne.mockResolvedValue(null);
+      mockLLMService.detectSuggestedActions.mockResolvedValue([
+        {
+          type: "scheduling_request",
+          confidence: 0.8,
+          reason: "The sender asks to meet about the agreement.",
+        },
+      ]);
+
+      await service.detectActions("email-123", userId);
+
+      const [[saved]] = mockActionItemRepository.save.mock.calls;
+      expect(saved).toEqual([
+        expect.objectContaining({
+          actionType: "scheduling_request",
+          description: "The sender asks to meet about the agreement.",
+        }),
+      ]);
     });
 
     it("should return empty array when email not found", async () => {

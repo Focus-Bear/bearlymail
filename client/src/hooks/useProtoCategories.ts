@@ -3,6 +3,7 @@ import axios from 'axios';
 
 import { API_URL } from 'config/api';
 
+/** Fallback for servers that don't send a per-user `promotionThreshold`. */
 export const PROTO_CATEGORY_PROMOTION_THRESHOLD = 5;
 
 export interface ProtoCategory {
@@ -15,7 +16,14 @@ export interface ProtoCategory {
    * existing category (closest rejects + why). Shown for review so the prompt
    * can be tuned to stop creating categories when an existing one fits. */
   creationReasoning: string | null;
+  /** Emails needed before auto-promotion; the server raises it for users with
+   * many categories. */
+  promotionThreshold?: number;
 }
+
+/** Emails this proto category needs before it is promoted automatically. */
+export const getPromotionThreshold = (category: ProtoCategory): number =>
+  category.promotionThreshold ?? PROTO_CATEGORY_PROMOTION_THRESHOLD;
 
 /** Removes a single id key from draftNames immutably. */
 const removeDraftName =

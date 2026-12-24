@@ -4,6 +4,7 @@ import type { Repository } from "typeorm";
 import type { CategoryRuleTraceSnapshot } from "../category-rules/category-rules.types";
 import type { AiDecisionProvider } from "../constants/ai-decision-provider.constants";
 import { EmailThread } from "../database/entities/email-thread.entity";
+import { alignWorkItemCategoryAfterWrite } from "../work-items/work-item-thread.helper";
 import type { CategoryDecisionTrace } from "./category-decision-trace.types";
 import {
   PRIORITY_CATEGORY_SOURCE,
@@ -93,6 +94,7 @@ export async function persistLlmCategoryWithPrecedence(
       ),
     },
   });
+  await alignWorkItemCategoryAfterWrite(repository, emailThreadId);
   if (applied === 0) {
     logger.log(
       `[Worker ${workerId}] Category write blocked by precedence for thread ${emailThreadId} (source=${writerSource} cannot override the stored categorySource, or a newer email in the thread decides it) — priority updated, category kept`,

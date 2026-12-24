@@ -58,6 +58,9 @@ const PRODUCTION_INPUTS = {
   "merge-duplicate-categories": (vars) => ({
     categories: categoryLines(vars.categories),
   }),
+  "batch-priority-triage": (vars) => ({
+    emailKeys: vars.threads.map((thread) => thread.key),
+  }),
 };
 const isProductionDecision = (suite) =>
   Object.hasOwn(JEV_DECISION_REGISTRY, suite);
@@ -80,30 +83,6 @@ function createPlan(suite, vars, policy) {
     throw new Error("Unsupported evaluation suite");
   const questions = structuredClone(definitions[suite]);
   const candidates = [];
-  if (suite === "batch-priority-triage") {
-    for (const [index, thread] of vars.threads.entries()) {
-      candidates.push(thread.key);
-      questions[`thread_${index}`] = booleanQuestion(
-        `Does this thread need full priority/category reanalysis under the supplied policy? Thread: ${JSON.stringify(thread)}`,
-      );
-    }
-  }
-  if (suite === "sanity-check-category-rule") {
-    questions.betterCategory = {
-      type: JEV_QUESTION_TYPES.CHOICE,
-      instructions:
-        "Assuming the verdict is reject, is one of the OTHER categories a better fit for the emails matched by this rule? Select its exact name, or none if rejection is for another reason.",
-      criteria: { 0: "No better category" },
-    };
-    for (const line of String(vars.otherCategories || "")
-      .split("\n")
-      .filter((line) => line.trim())) {
-      const match = line.match(/^\s*- (.+?) — (.+)$/);
-      if (!match) throw new Error("Invalid alternate category fixture format");
-      candidates.push(match[1]);
-      questions.betterCategory.criteria[candidates.length] = line.trim();
-    }
-  }
   if (suite === "dispute-tone-check") {
     for (const [index, rule] of (vars.rules || []).entries()) {
       questions[`rule_${index}`] = booleanQuestion(

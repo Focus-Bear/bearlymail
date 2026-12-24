@@ -44,9 +44,10 @@ describe("formatJevShadowRecord", () => {
         decision: "categorise_summary",
         confidence: 0.8449,
         agreed: false,
+        outcome: JEV_OUTCOMES.BELOW_THRESHOLD,
       }),
     ).toBe(
-      "[JEV-SHADOW] decision=categorise_summary confidence=0.84 agreed=false",
+      "[JEV-SHADOW] decision=categorise_summary confidence=0.84 agreed=false outcome=below_threshold",
     );
   });
 
@@ -57,9 +58,26 @@ describe("formatJevShadowRecord", () => {
         confidence: 0.6,
         agreed: false,
         family: { family: "GitHub / Issues", confidence: 0.951, agreed: true },
+        outcome: JEV_OUTCOMES.BELOW_THRESHOLD,
       }),
     ).toBe(
-      '[JEV-SHADOW] decision=categorise_summary confidence=0.60 agreed=false family_agreed=true family_confidence=0.95 family="GitHub / Issues"',
+      '[JEV-SHADOW] decision=categorise_summary confidence=0.60 agreed=false family_agreed=true family_confidence=0.95 family="GitHub / Issues" outcome=below_threshold',
+    );
+  });
+
+  it("marks audited accepted answers last, so the original fields still parse", () => {
+    const line = formatJevShadowRecord({
+      decision: "categorise_summary",
+      confidence: 0.93,
+      agreed: true,
+      family: { family: "GitHub / Issues", confidence: 0.97, agreed: true },
+      outcome: JEV_OUTCOMES.ACCEPTED,
+    });
+    expect(line).toBe(
+      '[JEV-SHADOW] decision=categorise_summary confidence=0.93 agreed=true family_agreed=true family_confidence=0.97 family="GitHub / Issues" outcome=accepted',
+    );
+    expect(line).toMatch(
+      /confidence=(?<confidence>[0-9.]+) agreed=(?<agreed>true|false) family_agreed=(?<familyAgreed>true|false) family_confidence=(?<familyConfidence>[0-9.]+) family="(?<family>[^"]+)"/,
     );
   });
 });

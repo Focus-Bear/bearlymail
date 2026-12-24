@@ -9,6 +9,13 @@ import { categoryRuleSettingsPath, extractMatchedRuleId } from 'utils/categoryRu
 import { CategoryDebugModal } from 'components/priority/CategoryDebugModal';
 import { CategoryOverrideModal } from 'components/priority/CategoryOverrideModal';
 import { getCategorisationSourceLabelKey } from 'components/priority/tooltip/decisionSourceLabels';
+import {
+  cardStyle,
+  editButtonStyle,
+  mutedLineStyle,
+  sectionTitleStyle,
+  strongTextStyle,
+} from 'components/priority/tooltip/priorityPopup.styles';
 import { CATEGORY_OTHER } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
 
@@ -69,26 +76,10 @@ const sourceLinkStyle: React.CSSProperties = {
   cursor: 'pointer',
 };
 
-/**
- * Category edit control. Rendered as a labelled, bordered button pushed to the
- * far right of the category row so it's clearly discoverable as an actionable
- * control (issue: the bare pencil icon was too subtle to notice).
- */
-const editButtonStyle: React.CSSProperties = {
-  marginLeft: 'auto',
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '4px',
-  padding: '3px 10px',
-  border: `1px solid ${theme.colors.primary.main}`,
-  borderRadius: theme.borderRadius.sm,
-  background: theme.colors.background.paper,
-  color: theme.colors.primary.main,
-  fontSize: theme.typography.fontSize.xs,
-  fontWeight: theme.typography.fontWeight.medium,
-  cursor: 'pointer',
-  whiteSpace: 'nowrap',
-};
+/** Padding of the category card, from the design (tighter on the right for the Edit button). */
+const CATEGORY_CARD_PADDING = '7px 10px 8px 15px';
+const CATEGORY_CARD_MIN_HEIGHT_PX = 47;
+const EDIT_ICON_SIZE_PX = 14;
 
 /**
  * Opens the matched-rule deep-link in a new tab so the user keeps their place
@@ -151,7 +142,7 @@ const CategoryActionButtons: React.FC<CategoryActionButtonsProps> = ({
         data-testid="edit-category-btn"
         type="button"
       >
-        <FiEdit2 size={12} aria-hidden />
+        <FiEdit2 size={EDIT_ICON_SIZE_PX} aria-hidden />
         {t('priority.categoryOverride.editButton')}
       </button>
     </>
@@ -199,13 +190,7 @@ const CategorisationSourceLine: React.FC<CategorisationSourceLineProps> = ({
   );
 
   return (
-    <div
-      style={{
-        marginTop: theme.spacing.xs,
-        fontSize: theme.typography.fontSize.xs,
-        color: theme.colors.text.tertiary,
-      }}
-    >
+    <div style={mutedLineStyle}>
       <Trans
         i18nKey="priority.tooltip.categorisedBy.label"
         values={{ sourceLabel }}
@@ -285,34 +270,20 @@ export const PriorityTooltipCategory: React.FC<PriorityTooltipCategoryProps> = (
     : t('priority.tooltip.openCategoryRulesList');
 
   return (
-    <div style={{ marginBottom: theme.spacing.sm }}>
+    <div style={{ marginBottom: theme.spacing.md }}>
+      <h4 style={sectionTitleStyle}>{t('priority.tooltip.category')}</h4>
       <div
         style={{
-          fontSize: theme.typography.fontSize.xs,
-          fontWeight: theme.typography.fontWeight.semibold,
-          color: theme.colors.text.secondary,
-          marginBottom: theme.spacing.xs,
-        }}
-      >
-        {t('priority.tooltip.category').toUpperCase()}
-      </div>
-      <div
-        style={{
+          ...cardStyle,
           display: 'flex',
           alignItems: 'center',
           gap: theme.spacing.xs,
-          padding: theme.spacing.xs,
-          backgroundColor: theme.colors.background.subtle,
-          borderRadius: theme.borderRadius.sm,
+          padding: CATEGORY_CARD_PADDING,
+          minHeight: `${CATEGORY_CARD_MIN_HEIGHT_PX}px`,
+          boxSizing: 'border-box',
         }}
       >
-        <span
-          style={{
-            fontSize: theme.typography.fontSize.sm,
-            color: theme.colors.text.primary,
-            fontWeight: theme.typography.fontWeight.medium,
-          }}
-        >
+        <span style={strongTextStyle}>
           {isOtherCategory && protoCategoryName ? `${category} (${protoCategoryName})` : category}
         </span>
         <CategoryActionButtons

@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 import { ReplyFooterSendRequest, ReplySendOptions } from 'types/replySend';
 
+import { FileDropOverlay } from 'components/common/FileDropOverlay';
 import { SignaturePreview } from 'components/compose/SignaturePreview';
 import { AttachmentReminderBanner } from 'components/email-detail-inline/AttachmentReminderBanner';
 import { CalendarConflictBanner } from 'components/email-detail-inline/CalendarConflictBanner';
+import { DateMismatchBanner } from 'components/email-detail-inline/DateMismatchBanner';
 import { RecipientMismatchBanner } from 'components/email-detail-inline/RecipientMismatchBanner';
 import { ReplyComposerAttachments } from 'components/email-detail-inline/ReplyComposerAttachments';
 import { ReplyComposerDebugPanel } from 'components/email-detail-inline/ReplyComposerDebugPanel';
@@ -17,8 +19,8 @@ import { ReplyOptionsSelector } from 'components/email-detail-inline/ReplyOption
 import { ReplyRecipientsInput } from 'components/email-detail-inline/ReplyRecipientsInput';
 import { ToneCheckResult } from 'components/email-detail-inline/ToneCheckResult';
 import { isToneCheckBlocking } from 'components/email-detail-inline/toneCheckResult.helpers';
-import { FONT_WEIGHT_SEMIBOLD } from 'constants/numbers';
 import { useAuth } from 'contexts/AuthContext';
+import { useFileDrop } from 'hooks/useFileDrop';
 import { ReplyGenerationDebugInfo } from 'hooks/useReplyDraftGeneration';
 
 import { DiscardReplyDialog } from './DiscardReplyDialog';
@@ -27,7 +29,6 @@ import { useReplyDiscardGuard } from './useReplyDiscardGuard';
 
 const EMPTY_ATTACHMENTS: EmailAttachment[] = [];
 const NO_OP = (): void => undefined;
-const DRAG_OVERLAY_OPACITY = 0.95;
 
 interface ReplyOption {
   label: string;
@@ -41,6 +42,7 @@ interface ToneCheckResultData {
   inappropriateTiming?: string | null;
   recipientMismatch?: string | null;
   calendarWarning?: string | null;
+  dateMismatch?: string | null;
 }
 interface DisputeResult {
   accepted: boolean;
@@ -73,6 +75,8 @@ interface ReplyComposerProps {
   toneCheckResult: ToneCheckResultData | null;
   sending: boolean;
   initialAttachments?: EmailAttachment[];
+  /** Files saved with a restored draft; they replace the composer's files when they arrive. */
+  restoredFiles?: File[];
   debugInfo?: ReplyGenerationDebugInfo | null;
   currentEmailId?: string;
   currentEmailObjectId?: string;
@@ -118,50 +122,6 @@ interface ReplyComposerProps {
   onTrackOpensChange?: (isTracking: boolean) => void;
 }
 
-const useDragFiles = (onFilesAdded: (newFiles: File[]) => void) => {
-  const [isDragging, setIsDragging] = useState(false);
-  const dragCounterRef = useRef(0);
-
-  const handleDragEnter = useCallback((event: React.DragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-    dragCounterRef.current++;
-    if (event.dataTransfer?.items && event.dataTransfer.items.length > 0) {
-      setIsDragging(true);
-    }
-  }, []);
-
-  const handleDragLeave = useCallback((event: React.DragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-    dragCounterRef.current--;
-    if (dragCounterRef.current === 0) {
-      setIsDragging(false);
-    }
-  }, []);
-
-  const handleDragOver = useCallback((event: React.DragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-  }, []);
-
-  const handleDrop = useCallback(
-    (event: React.DragEvent) => {
-      event.preventDefault();
-      event.stopPropagation();
-      setIsDragging(false);
-      dragCounterRef.current = 0;
-      const droppedFiles = event.dataTransfer?.files;
-      if (droppedFiles && droppedFiles.length > 0) {
-        onFilesAdded(Array.from(droppedFiles));
-      }
-    },
-    [onFilesAdded]
-  );
-
-  return { isDragging, handleDragEnter, handleDragLeave, handleDragOver, handleDrop };
-};
-
 interface ReplyComposerStateParams
   extends Pick<
     ReplyComposerProps,
@@ -175,12 +135,14 @@ interface ReplyComposerStateParams
     | 'onTrackOpensChange'
   > {
   initialAttachments: EmailAttachment[];
+  restoredFiles?: File[];
   /** Account-level open-tracking default the per-message toggle starts from. */
   isTrackingOpensByDefault: boolean;
 }
 
 const useReplyComposerState = ({
   initialAttachments,
+  restoredFiles,
   isTrackingOpensByDefault,
   onClose,
   onSend,
@@ -204,6 +166,12 @@ const useReplyComposerState = ({
       setForwardAttachmentIds(initialAttachments.map(attachment => attachment.attachmentId));
     }
   }, [initialAttachments]);
+
+  useEffect(() => {
+    if (restoredFiles?.length) {
+      setFiles(restoredFiles);
+    }
+  }, [restoredFiles]);
 
   // Keep parent refs in sync so the auto-send countdown handler can read current attachments
   useEffect(() => {
@@ -290,51 +258,6 @@ const useReplyComposerState = ({
     handleUseRevisedText,
   };
 };
-
-interface DragOverlayProps {
-  dropText: string;
-}
-
-const DragOverlay: React.FC<DragOverlayProps> = ({ dropText }) => (
-  <div
-    style={{
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: theme.colors.primary.light,
-      opacity: DRAG_OVERLAY_OPACITY,
-      borderRadius: theme.borderRadius.lg,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      zIndex: 10,
-      pointerEvents: 'none',
-    }}
-  >
-    <div
-      style={{
-        padding: theme.spacing.xl,
-        backgroundColor: theme.colors.background.paper,
-        borderRadius: theme.borderRadius.md,
-        border: `2px dashed ${theme.colors.primary.main}`,
-        textAlign: 'center',
-      }}
-    >
-      <div style={{ fontSize: '2rem', marginBottom: theme.spacing.sm }}>📎</div>
-      <div
-        style={{
-          fontSize: theme.typography.fontSize.lg,
-          fontWeight: FONT_WEIGHT_SEMIBOLD,
-          color: theme.colors.primary.main,
-        }}
-      >
-        {dropText}
-      </div>
-    </div>
-  </div>
-);
 
 interface ReplyComposerBodyProps {
   replyMode: ReplyComposerProps['replyMode'];
@@ -511,6 +434,7 @@ const ReplyComposerBody: React.FC<ReplyComposerBodyProps> = ({
     <AttachmentReminderBanner attachmentReminder={toneCheckResult?.attachmentReminder} />
     <RecipientMismatchBanner recipientMismatch={toneCheckResult?.recipientMismatch} />
     <CalendarConflictBanner calendarWarning={toneCheckResult?.calendarWarning} />
+    <DateMismatchBanner dateMismatch={toneCheckResult?.dateMismatch} />
     <ToneCheckResult
       toneCheckResult={toneCheckResult}
       onUseRevisedText={onUseRevisedText}
@@ -567,6 +491,7 @@ export const ReplyComposer: React.FC<ReplyComposerProps> = ({
   toneCheckResult,
   sending,
   initialAttachments,
+  restoredFiles,
   debugInfo,
   currentEmailId,
   currentEmailObjectId,
@@ -622,6 +547,7 @@ export const ReplyComposer: React.FC<ReplyComposerProps> = ({
     handleUseRevisedText,
   } = useReplyComposerState({
     initialAttachments: attachments,
+    restoredFiles,
     isTrackingOpensByDefault: user?.trackEmailOpens !== false,
     onClose,
     onSend,
@@ -632,9 +558,9 @@ export const ReplyComposer: React.FC<ReplyComposerProps> = ({
     onForwardAttachmentIdsChange,
     onTrackOpensChange,
   });
-  const { isDragging, handleDragEnter, handleDragLeave, handleDragOver, handleDrop } = useDragFiles(newFiles =>
-    setFiles(prev => [...prev, ...newFiles])
-  );
+  const { isDragging, dropZoneProps } = useFileDrop({
+    onFilesDropped: newFiles => setFiles(prev => [...prev, ...newFiles]),
+  });
   const initialDraftRef = useRef(draft);
   const discardGuard = useReplyDiscardGuard({
     hasUnsentChanges: hasUnsentReplyChanges({
@@ -712,12 +638,9 @@ export const ReplyComposer: React.FC<ReplyComposerProps> = ({
 
   return (
     <div
-      className="animate-fade-in"
+      className="animate-fade-in reply-composer"
       onKeyDown={discardGuard.handleEscapeKeyDown}
-      onDragEnter={handleDragEnter}
-      onDragLeave={handleDragLeave}
-      onDragOver={handleDragOver}
-      onDrop={handleDrop}
+      {...dropZoneProps}
       style={{
         marginBottom: theme.spacing.xl,
         padding: theme.spacing.xl,
@@ -728,7 +651,7 @@ export const ReplyComposer: React.FC<ReplyComposerProps> = ({
         position: 'relative',
       }}
     >
-      {isDragging && <DragOverlay dropText={t('compose.dropFilesToAttach')} />}
+      {isDragging && <FileDropOverlay dropText={t('compose.dropFilesToAttach')} />}
       <ReplyComposerBody {...bodyProps} />
       <DiscardReplyDialog
         isOpen={discardGuard.isConfirmOpen}

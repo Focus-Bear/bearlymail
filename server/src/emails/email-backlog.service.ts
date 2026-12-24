@@ -8,6 +8,9 @@ import { JOB_NAMES } from "../constants/job-names";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
 import { getJobPriority } from "../queue/job-priorities";
+import { SubscriptionsService } from "../subscriptions/subscriptions.service";
+
+const BACKLOG_LIMIT = 200;
 
 @Injectable()
 export class EmailBacklogService {
@@ -19,12 +22,23 @@ export class EmailBacklogService {
     private readonly threadRepository: Repository<EmailThread>,
     @InjectRepository(Email)
     private readonly emailRepository: Repository<Email>,
+    private readonly subscriptionsService: SubscriptionsService,
   ) {}
 
+  /**
+   * Catches up deferred threads (user was inactive, or the org was over its AI
+   * volume limit) with a priority batch and a summary each. Does nothing while
+   * the org is still over the limit, so a thread gets all its AI processing or
+   * none of it; the next login after the cycle resets or the plan is upgraded
+   * runs it.
+   */
   async queueBacklogProcessing(
     userId: string,
   ): Promise<{ threadCount: number }> {
-    const BACKLOG_LIMIT = 200;
+    const capacity = await this.subscriptionsService.checkAiCapacity(userId);
+    if (!capacity.allowed) {
+      return { threadCount: 0 };
+    }
 
     const deferredThreads = await this.threadRepository.find({
       where: { userId, aiProcessingDeferred: true },
@@ -39,26 +53,32 @@ export class EmailBacklogService {
       return { threadCount: 0 };
     }
 
-    const threadIds = deferredThreads.map((thread) => thread.id);
+    const latestEmailByThread = await this.findLatestEmailIds(
+      deferredThreads.map((thread) => thread.id),
+    );
 
-    await this.boss
-      .send(
-        JOB_NAMES.REFINE_PRIORITY_BATCH,
-        { userId, threadIds, isBacklogProcessing: true },
-        {
-          priority: getJobPriority(JOB_NAMES.REFINE_PRIORITY_BATCH, false),
-          singletonKey: `backlog-priority-${userId}`,
-        },
-      )
-      .catch((err) =>
-        this.logger.error(
-          `Failed to queue backlog priority batch for user ${userId}:`,
-          err,
-        ),
-      );
+    if (latestEmailByThread.size > 0) {
+      await this.queueBacklogPriorityBatch(userId, [
+        ...latestEmailByThread.values(),
+      ]);
+    }
+    await Promise.all(
+      [...latestEmailByThread].map(([threadId, emailId]) =>
+        this.queueBacklogSummary(userId, threadId, emailId),
+      ),
+    );
 
-    // Batch-fetch the latest email ID per thread in one query to avoid N+1.
-    // Subquery finds the max receivedAt per thread; outer query returns the email id.
+    this.logger.log(
+      `Queued backlog processing for user ${userId}: ${deferredThreads.length} deferred threads`,
+    );
+
+    return { threadCount: deferredThreads.length };
+  }
+
+  /** The newest email id per thread, in one query (no N+1). */
+  private async findLatestEmailIds(
+    threadIds: string[],
+  ): Promise<Map<string, string>> {
     const latestEmailRows = await this.emailRepository
       .createQueryBuilder("e")
       .select("e.id", "id")
@@ -71,43 +91,54 @@ export class EmailBacklogService {
         'e."receivedAt" = (SELECT MAX(e2."receivedAt") FROM emails e2 WHERE e2."emailThreadId" = e."emailThreadId")',
       )
       .getRawMany<{ id: string; threadId: string }>();
+    return new Map(latestEmailRows.map((row) => [row.threadId, row.id]));
+  }
 
-    const latestEmailByThread = new Map(
-      latestEmailRows.map((row) => [row.threadId, row.id]),
-    );
+  /** The batch job takes email ids: thread ids crashed it, so the backlog never got priority. */
+  private async queueBacklogPriorityBatch(
+    userId: string,
+    emailIds: string[],
+  ): Promise<void> {
+    await this.boss
+      .send(
+        JOB_NAMES.REFINE_PRIORITY_BATCH,
+        { userId, emailIds },
+        {
+          priority: getJobPriority(JOB_NAMES.REFINE_PRIORITY_BATCH, false),
+          singletonKey: `backlog-priority-${userId}`,
+        },
+      )
+      .catch((err) =>
+        this.logger.error(
+          `Failed to queue backlog priority batch for user ${userId}:`,
+          err,
+        ),
+      );
+  }
 
-    const summaryJobs = threadIds
-      .map((threadId) => {
-        const emailId = latestEmailByThread.get(threadId);
-        if (!emailId) return null;
-        return this.boss
-          .send(
-            JOB_NAMES.GENERATE_SUMMARY,
-            { userId, emailId, threadId, isBacklogProcessing: true },
-            {
-              priority: getJobPriority(
-                JOB_NAMES.GENERATE_SUMMARY_BACKGROUND,
-                false,
-              ),
-              singletonKey: `backlog-summary-${threadId}`,
-            },
-          )
-          .catch((err) =>
-            this.logger.error(
-              `Failed to queue backlog summary for thread ${threadId}:`,
-              err,
-            ),
-          );
-      })
-      .filter(Boolean);
-
-    await Promise.all(summaryJobs);
-
-    this.logger.log(
-      `Queued backlog processing for user ${userId}: ${deferredThreads.length} deferred threads`,
-    );
-
-    return { threadCount: deferredThreads.length };
+  private async queueBacklogSummary(
+    userId: string,
+    threadId: string,
+    emailId: string,
+  ): Promise<void> {
+    await this.boss
+      .send(
+        JOB_NAMES.GENERATE_SUMMARY,
+        { userId, emailId, threadId, isBacklogProcessing: true },
+        {
+          priority: getJobPriority(
+            JOB_NAMES.GENERATE_SUMMARY_BACKGROUND,
+            false,
+          ),
+          singletonKey: `backlog-summary-${threadId}`,
+        },
+      )
+      .catch((err) =>
+        this.logger.error(
+          `Failed to queue backlog summary for thread ${threadId}:`,
+          err,
+        ),
+      );
   }
 
   async getBacklogProgress(userId: string): Promise<{

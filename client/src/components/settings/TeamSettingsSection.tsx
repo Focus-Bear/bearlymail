@@ -13,6 +13,7 @@ import { theme } from 'theme/theme';
 
 import { ConfirmModal } from 'components/ConfirmModal';
 import { PlanPickerModal } from 'components/settings/plan-picker/PlanPickerModal';
+import { useBillingPortal } from 'components/settings/plan-picker/useBillingPortal';
 import { useCheckoutReturn } from 'components/settings/plan-picker/useCheckoutReturn';
 import { PlanStatusBanner } from 'components/settings/PlanStatusBanner';
 import { PLANS_QUERY_OPEN, PLANS_QUERY_PARAM } from 'constants/strings';
@@ -159,6 +160,36 @@ const EmailVolumeUsage: React.FC<{ volumeUsage?: VolumeUsage }> = ({ volumeUsage
   );
 };
 
+interface PlanActionsRowProps {
+  showViewPlans: boolean;
+  showManageBilling: boolean;
+  onViewPlans: () => void;
+}
+
+/** "View plans" and "Manage billing" (Stripe Billing Portal: change plan, update card, cancel). */
+const PlanActionsRow: React.FC<PlanActionsRowProps> = ({ showViewPlans, showManageBilling, onViewPlans }) => {
+  const { t } = useTranslation();
+  const { isOpening, openBillingPortal } = useBillingPortal();
+
+  if (!showViewPlans && !showManageBilling) {
+    return null;
+  }
+  return (
+    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      {showViewPlans && (
+        <button style={buttonStyle} onClick={onViewPlans} data-testid="view-plans-button">
+          {t('team.settings.planPicker.viewPlans')}
+        </button>
+      )}
+      {showManageBilling && (
+        <button style={buttonStyle} onClick={openBillingPortal} disabled={isOpening} data-testid="manage-billing-button">
+          {isOpening ? t('team.settings.planPicker.openingBillingPortal') : t('team.settings.planPicker.manageBilling')}
+        </button>
+      )}
+    </div>
+  );
+};
+
 // eslint-disable-next-line max-lines-per-function -- settings section with many conditional branches
 export const TeamSettingsSection: React.FC = () => {
   const { t } = useTranslation();
@@ -212,6 +243,7 @@ export const TeamSettingsSection: React.FC = () => {
     canPurchase &&
     !selfHosted &&
     (volumeUsage?.planStatus === PLAN_TRIAL || volumeUsage?.planStatus === PLAN_ACTIVE);
+  const showManageBillingButton = canPurchase && !selfHosted && volumeUsage?.hasBillingAccount === true;
   const openPlanPicker = () => setPlanPickerOpen(true);
 
   const planPickerModal = !selfHosted && (
@@ -334,13 +366,11 @@ export const TeamSettingsSection: React.FC = () => {
 
       <PlanStatusBanner volumeUsage={volumeUsage} onUpgradeClick={selfHosted ? undefined : openPlanPicker} />
 
-      {showViewPlansButton && (
-        <div style={{ marginBottom: '16px' }}>
-          <button style={buttonStyle} onClick={openPlanPicker} data-testid="view-plans-button">
-            {t('team.settings.planPicker.viewPlans')}
-          </button>
-        </div>
-      )}
+      <PlanActionsRow
+        showViewPlans={showViewPlansButton}
+        showManageBilling={showManageBillingButton}
+        onViewPlans={openPlanPicker}
+      />
 
       {planPickerModal}
 

@@ -67,6 +67,13 @@ vi.mock('components/inbox/states', () => ({
       )}
     </div>
   ),
+  FiltersHidingEmailsState: ({ onClearFilters }: { onClearFilters?: () => void }) => (
+    <div data-testid="filters-hiding-state">
+      <button data-testid="filters-hiding-clear-btn" onClick={onClearFilters}>
+        Clear filters
+      </button>
+    </div>
+  ),
   LoadingState: () => <div data-testid="loading-state">Loading</div>,
   ProgressiveUnlockPrompt: ({
     actionCount,
@@ -277,6 +284,42 @@ describe('EmailListStates', () => {
         expect(screen.getByTestId('empty-state').textContent).toBe(mode);
       }
     );
+  });
+
+  describe('Action / Follow Up empty under a filter', () => {
+    it.each(['action', 'follow-up'] as const)(
+      'says a filter is hiding emails in %s mode and offers Clear filters',
+      mode => {
+        const onClearFilters = vi.fn();
+        render(
+          <EmailListStates {...baseProps} mode={mode} emailsEmpty hasActiveFilters onClearFilters={onClearFilters} />
+        );
+        expect(screen.queryByTestId('empty-state')).toBeNull();
+        fireEvent.click(screen.getByTestId('filters-hiding-clear-btn'));
+        expect(onClearFilters).toHaveBeenCalledTimes(1);
+      }
+    );
+
+    it('keeps the caught-up empty state on Action when no filter applies there', () => {
+      render(<EmailListStates {...baseProps} mode="action" emailsEmpty hasActiveFilters={false} />);
+      expect(screen.queryByTestId('filters-hiding-state')).toBeNull();
+      expect(screen.getByTestId('empty-state').textContent).toBe('action');
+    });
+
+    it('does not replace the Triage guided states', () => {
+      render(
+        <EmailListStates
+          {...baseProps}
+          emailsEmpty
+          hasActiveFilters
+          minPriority={HIGH_PRIORITY_THRESHOLD}
+          maxPriority={null}
+          priorityCounts={{ veryHigh: 0, high: 0, medium: 7, low: 2, veryLow: 0 }}
+        />
+      );
+      expect(screen.queryByTestId('filters-hiding-state')).toBeNull();
+      expect(screen.getByTestId('filtered-empty-state')).toBeTruthy();
+    });
   });
 
   describe('no pre-existing Action/Follow-Up work → no gating prompt', () => {

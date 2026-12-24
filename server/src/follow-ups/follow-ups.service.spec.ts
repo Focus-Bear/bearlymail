@@ -3,6 +3,7 @@ import { getRepositoryToken } from "@nestjs/typeorm";
 import type { PgBoss } from "pg-boss";
 import { Repository } from "typeorm";
 
+import { STAR_COUNTS } from "../constants/priority-constants";
 import { ContextService } from "../context/context.service";
 import { Email } from "../database/entities/email.entity";
 import { EmailThread } from "../database/entities/email-thread.entity";
@@ -134,6 +135,7 @@ describe("FollowUpsService", () => {
           provide: EmailsService,
           useValue: {
             getInbox: jest.fn(),
+            updateThreadStarCount: jest.fn(),
           },
         },
         {
@@ -312,6 +314,18 @@ describe("FollowUpsService", () => {
       expect(result).toEqual(mockFollowUp);
       expect(followUpRepository.save).toHaveBeenCalledTimes(1);
       expect(followUpRepository.create.mock.calls[0][0].followUpDays).toBe(2);
+    });
+
+    it("stars the thread so Follow Up lists it, even on a retried send (#579)", async () => {
+      followUpRepository.findOne.mockResolvedValue(mockFollowUp);
+
+      await service.createFollowUpForSentMessage("user-1", "thread-1", 48);
+
+      expect(emailsService.updateThreadStarCount).toHaveBeenCalledWith(
+        "user-1",
+        "thread-1",
+        STAR_COUNTS.LOW,
+      );
     });
 
     it("uses the composed subject when the thread has no synced email yet", async () => {

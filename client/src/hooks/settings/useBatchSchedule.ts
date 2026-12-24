@@ -24,7 +24,6 @@ function defaultBatchSchedule(): BatchSchedule {
 export const useBatchSchedule = () => {
   const [batchSchedule, setBatchSchedule] = useState<BatchSchedule>(defaultBatchSchedule);
   const [savedBatchSchedule, setSavedBatchSchedule] = useState<BatchSchedule | null>(null);
-  const [newDeliveryTime, setNewDeliveryTime] = useState('');
 
   const isBatchScheduleDirty =
     savedBatchSchedule !== null && JSON.stringify(batchSchedule) !== JSON.stringify(savedBatchSchedule);
@@ -55,7 +54,7 @@ export const useBatchSchedule = () => {
   const updateBatchSchedule = useCallback(async (schedule: BatchSchedule): Promise<boolean> => {
     try {
       await axios.put(`${API_URL}/batch-schedule`, schedule);
-      setBatchSchedule(schedule);
+      // Only the saved copy: the user may have changed the schedule again while this was in flight.
       setSavedBatchSchedule(schedule);
       return true;
     } catch (error) {
@@ -64,36 +63,11 @@ export const useBatchSchedule = () => {
     }
   }, []);
 
-  const addDeliveryTime = useCallback(
-    (time: string) => {
-      if (!time.trim()) {
-        return;
-      }
-      const newTimes = [...batchSchedule.deliveryTimes, time.trim()];
-      updateBatchSchedule({ ...batchSchedule, deliveryTimes: newTimes });
-      setNewDeliveryTime('');
-    },
-    [batchSchedule, updateBatchSchedule]
-  );
-
-  const removeDeliveryTime = useCallback(
-    (index: number) => {
-      const newTimes = [...batchSchedule.deliveryTimes];
-      newTimes.splice(index, 1);
-      updateBatchSchedule({ ...batchSchedule, deliveryTimes: newTimes });
-    },
-    [batchSchedule, updateBatchSchedule]
-  );
-
   return {
     batchSchedule,
-    newDeliveryTime,
     isBatchScheduleDirty,
     setBatchSchedule,
-    setNewDeliveryTime,
     fetchBatchSchedule,
     updateBatchSchedule,
-    addDeliveryTime,
-    removeDeliveryTime,
   };
 };

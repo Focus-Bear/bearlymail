@@ -12,6 +12,8 @@ interface HoldToConfirmButtonProps {
   onConfirm: () => void;
   durationMs?: number;
   disabled?: boolean;
+  /** Id of text that explains what holding does, e.g. a warning beside the button. */
+  describedBy?: string;
 }
 
 const BUTTON_BASE_STYLE: React.CSSProperties = {
@@ -55,6 +57,7 @@ export const HoldToConfirmButton: React.FC<HoldToConfirmButtonProps> = ({
   onConfirm,
   durationMs = HOLD_TO_CONFIRM_DEFAULT_MS,
   disabled = false,
+  describedBy,
 }) => {
   const { progress, isHolding, holdHandlers } = useHoldToConfirm({ onConfirm, durationMs, disabled });
 
@@ -66,6 +69,7 @@ export const HoldToConfirmButton: React.FC<HoldToConfirmButtonProps> = ({
         {...holdHandlers}
         disabled={disabled}
         aria-label={label}
+        aria-describedby={describedBy}
         style={{
           ...BUTTON_BASE_STYLE,
           backgroundColor: disabled ? theme.colors.background.subtle : accentColor,

@@ -1,11 +1,13 @@
 import { Injectable, Logger } from "@nestjs/common";
 
+import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { BODY_PREVIEW_LENGTHS } from "../constants/llm-constants";
 import { RATIOS } from "../constants/percentages";
 import { QUERY_LIMITS } from "../constants/query-limits";
 import { convertLocalTimeInZoneToUtc } from "../utils/meeting-time.util";
 import { normalizeGeneratedReplyPlaintext } from "../utils/reply-plaintext-format.util";
 import { cleanEmailContent } from "./email-content-cleaner";
+import type { JevDecisionRequest } from "./jev-decisions/jev-decision.types";
 import type { LLMProvider } from "./llm.types";
 import { LLMCoreService } from "./llm-core.service";
 import {
@@ -95,6 +97,7 @@ export class LLMReplyService {
       maxTokens: number;
       jsonMode?: boolean;
       userId?: string;
+      jevDecision?: JevDecisionRequest;
     },
     provider?: LLMProvider,
     userId?: string,
@@ -566,6 +569,10 @@ export class LLMReplyService {
           maxTokens: QUERY_LIMITS.LLM_MAX_TOKENS_TINY,
           jsonMode: true,
           userId,
+          jevDecision: {
+            kind: JEV_DECISION_KINDS.MEETING_PROPOSAL_GATE,
+            input: {},
+          },
         },
         provider,
         userId,

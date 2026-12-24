@@ -6,6 +6,7 @@ import { AuditLog } from "../database/entities/audit-log.entity";
 import { EmailSendQueueService } from "../email-send-queue/email-send-queue.service";
 import { EmailProviderManager } from "../emails/email-provider-manager.service";
 import { EmailsService } from "../emails/emails.service";
+import { UsersService } from "../users/users.service";
 import { McpSendToolsService } from "./mcp-send-tools.service";
 import { McpCallContext } from "./mcp-server.types";
 import { McpToolInputError } from "./mcp-tool-args";
@@ -21,15 +22,21 @@ const CONTEXT: McpCallContext = {
   userAgent: "claude-code",
 };
 const QUEUED = { sendId: "send-1", status: "queued" as const };
+const READ_ONLY_GMAIL_USER = {
+  googleCalendarAccessToken: "google-token",
+  googleGrantedScopes:
+    "email profile https://www.googleapis.com/auth/gmail.readonly",
+};
 
 describe("McpSendToolsService", () => {
   let emailsService: { getEmailById: jest.Mock };
   let providerManager: { getPrimaryProvider: jest.Mock };
   let sendQueue: { queueReply: jest.Mock; queueNewEmail: jest.Mock };
   let savedAudits: Record<string, unknown>[];
-  let auditLogs: { count: jest.Mock; create: jest.Mock; save: jest.Mock };
+  let auditLogs: { find: jest.Mock; create: jest.Mock; save: jest.Mock };
   let lockQuery: jest.Mock;
   let auditLogRepository: { manager: { transaction: jest.Mock } };
+  let usersService: { findOneWithTokens: jest.Mock };
   let service: McpSendToolsService;
 
   beforeEach(() => {
@@ -43,7 +50,7 @@ describe("McpSendToolsService", () => {
     };
     savedAudits = [];
     auditLogs = {
-      count: jest.fn(async () => savedAudits.length),
+      find: jest.fn(async () => savedAudits),
       create: jest.fn((row: Record<string, unknown>) => row),
       save: jest.fn(async (row: Record<string, unknown>) => {
         savedAudits.push(row);
@@ -64,11 +71,14 @@ describe("McpSendToolsService", () => {
         }),
       },
     };
+    // A user with no recorded Google grant, as every non-Gmail mailbox is.
+    usersService = { findOneWithTokens: jest.fn().mockResolvedValue({}) };
     service = new McpSendToolsService(
       emailsService as unknown as EmailsService,
       providerManager as unknown as EmailProviderManager,
       sendQueue as unknown as EmailSendQueueService,
       auditLogRepository as unknown as Repository<AuditLog>,
+      usersService as unknown as UsersService,
     );
   });
 
@@ -125,7 +135,7 @@ describe("McpSendToolsService", () => {
         ["mcp-send:user-1"],
       );
       expect(lockQuery.mock.invocationCallOrder[0]).toBeLessThan(
-        auditLogs.count.mock.invocationCallOrder[0],
+        auditLogs.find.mock.invocationCallOrder[0],
       );
     });
 
@@ -138,7 +148,7 @@ describe("McpSendToolsService", () => {
     });
 
     it("sends nothing when the lock or count fails", async () => {
-      auditLogs.count.mockRejectedValue(new Error("database down"));
+      auditLogs.find.mockRejectedValue(new Error("database down"));
 
       await expect(
         service.sendReply(CONTEXT, { emailId: EMAIL_ID, body: "hi" }),
@@ -183,12 +193,50 @@ describe("McpSendToolsService", () => {
       expect(sendQueue.queueReply).not.toHaveBeenCalled();
     });
 
+    it("refuses before queueing when the Gmail grant is read-only", async () => {
+      usersService.findOneWithTokens.mockResolvedValue(READ_ONLY_GMAIL_USER);
+      await expect(
+        service.sendReply(CONTEXT, { emailId: EMAIL_ID, body: "hi" }),
+      ).rejects.toThrow(/permission to send/);
+      expect(sendQueue.queueReply).not.toHaveBeenCalled();
+      expect(savedAudits).toEqual([]);
+    });
+
     it("stops at the hourly send cap", async () => {
-      auditLogs.count.mockResolvedValue(MCP_SERVER.SEND_LIMIT_PER_HOUR);
+      auditLogs.find.mockResolvedValue(
+        Array.from({ length: MCP_SERVER.SEND_LIMIT_PER_HOUR }, () => ({
+          metadata: { recipientCount: 1 },
+        })),
+      );
       await expect(
         service.sendReply(CONTEXT, { emailId: EMAIL_ID, body: "hi" }),
       ).rejects.toThrow(/Send limit reached/);
       expect(sendQueue.queueReply).not.toHaveBeenCalled();
+    });
+
+    it("stops at the hourly recipient cap", async () => {
+      auditLogs.find.mockResolvedValue([
+        { metadata: { recipientCount: MCP_SERVER.SEND_RECIPIENTS_PER_HOUR } },
+      ]);
+      await expect(
+        service.sendReply(CONTEXT, { emailId: EMAIL_ID, body: "hi" }),
+      ).rejects.toThrow(/Recipient limit reached/);
+      expect(sendQueue.queueReply).not.toHaveBeenCalled();
+    });
+
+    it("refuses a message with too many addresses across to, cc and bcc", async () => {
+      const addresses = (prefix: string) =>
+        Array.from({ length: 20 }, (_, i) => `${prefix}${i}@example.com`);
+      await expect(
+        service.sendEmail(CONTEXT, {
+          to: addresses("to"),
+          cc: addresses("cc"),
+          bcc: addresses("bcc"),
+          subject: "Hi",
+          body: "hi",
+        }),
+      ).rejects.toThrow(/at most 50 addresses/);
+      expect(sendQueue.queueNewEmail).not.toHaveBeenCalled();
     });
   });
 
@@ -251,6 +299,31 @@ describe("McpSendToolsService", () => {
       expect(
         results.filter((result) => result.status === "rejected"),
       ).toHaveLength(10);
+    });
+
+    it("refuses before queueing when the Gmail grant is read-only", async () => {
+      usersService.findOneWithTokens.mockResolvedValue(READ_ONLY_GMAIL_USER);
+      await expect(
+        service.sendEmail(CONTEXT, {
+          to: ["a@example.com"],
+          subject: "s",
+          body: "b",
+        }),
+      ).rejects.toBeInstanceOf(McpToolInputError);
+      expect(sendQueue.queueNewEmail).not.toHaveBeenCalled();
+    });
+
+    it("sends when the Gmail grant includes gmail.modify", async () => {
+      usersService.findOneWithTokens.mockResolvedValue({
+        ...READ_ONLY_GMAIL_USER,
+        googleGrantedScopes: "https://www.googleapis.com/auth/gmail.modify",
+      });
+      await service.sendEmail(CONTEXT, {
+        to: ["a@example.com"],
+        subject: "s",
+        body: "b",
+      });
+      expect(sendQueue.queueNewEmail).toHaveBeenCalledTimes(1);
     });
 
     it("requires at least one recipient", async () => {

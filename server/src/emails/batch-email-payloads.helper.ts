@@ -19,6 +19,8 @@ export interface BatchEmailPayload {
   preComputedSentimentScore?: number;
   existingUrgencyScore?: number;
   existingCategory?: string;
+  /** The authoritative GitHub facts line for the category step (GitHub mail only). */
+  githubFacts?: string;
 }
 
 /**

@@ -11,6 +11,7 @@ import {
   MODE_BLOCKED,
   MODE_FOLLOW_UP,
   MODE_SCHEDULED,
+  MODE_SENT,
   MODE_TRIAGE,
 } from 'constants/strings';
 import { useAuth } from 'contexts/AuthContext';
@@ -30,7 +31,7 @@ import { useInboxModeChanges } from 'hooks/useInboxModeChanges';
 import { useInboxTourRefs } from 'hooks/useInboxTourRefs';
 import { useInboxUIState } from 'hooks/useInboxUIState';
 import { useInboxUrlSync } from 'hooks/useInboxUrlSync';
-import { reconcileActiveTabCounts, useTabCounts } from 'hooks/useTabCounts';
+import { getActiveTabVisibleCount, reconcileActiveTabCounts, useTabCounts } from 'hooks/useTabCounts';
 import { useTriageSuggestions } from 'hooks/useTriageSuggestions';
 import { clearCategoryState, setSummaryLoading } from 'store/slices/emailSlice';
 import { AppDispatch } from 'store/store';
@@ -42,6 +43,7 @@ const VALID_MODES: InboxMode[] = [
   MODE_BLOCKED,
   MODE_AUTORESPONDED,
   MODE_SCHEDULED,
+  MODE_SENT,
 ];
 
 function isValidMode(mode: string | undefined): mode is InboxMode {
@@ -426,6 +428,13 @@ export function useInboxState(options: UseInboxStateOptions = {}) {
     onUrlModeChange: handleUrlModeChange,
   });
 
+  const activeTabCountInputs = {
+    counts: tabCounts,
+    mode,
+    summary: loadingModeSwitch ? null : categorySummary,
+    filters: inboxFilters.filters,
+  };
+
   return {
     // State
     mode,
@@ -479,12 +488,8 @@ export function useInboxState(options: UseInboxStateOptions = {}) {
     nextDelivery,
     lastUrgentCheck,
     updateLastUrgentCheck,
-    tabCounts: reconcileActiveTabCounts({
-      counts: tabCounts,
-      mode,
-      summary: loadingModeSwitch ? null : categorySummary,
-      filters: inboxFilters.filters,
-    }),
+    tabCounts: reconcileActiveTabCounts(activeTabCountInputs),
+    activeTabVisibleCount: getActiveTabVisibleCount(activeTabCountInputs),
     fetchTabCounts,
     workAdditionCount,
     // Refs

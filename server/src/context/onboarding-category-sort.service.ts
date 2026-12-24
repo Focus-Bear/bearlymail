@@ -2,7 +2,7 @@ import { Inject, Injectable, Logger } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import * as crypto from "crypto";
 import type { PgBoss } from "pg-boss";
-import { Repository } from "typeorm";
+import { In, IsNull, Repository } from "typeorm";
 
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { STAR_COUNTS } from "../constants/priority-constants";
@@ -35,6 +35,7 @@ export type OnboardingCategorySortOutcome =
 
 interface UnsortedThreadEmailRow {
   emailId: string;
+  threadId: string;
 }
 
 const LOG_PREFIX = "[ONBOARDING-CATEGORY-SORT]";
@@ -47,7 +48,8 @@ const LOG_PREFIX = "[ONBOARDING-CATEGORY-SORT]";
  * so those threads land in "Other". Once the context analysis saves the
  * categories, this re-runs the same re-categorisation pipeline as the
  * Re-categorise buttons over the triage threads still in "Other", so the inbox
- * opens sorted without the user having to ask.
+ * opens sorted without the user having to ask. Queued threads are marked as
+ * mid-pipeline so they show as "AI deciding category", not as sorted "Other".
  */
 @Injectable()
 export class OnboardingCategorySortService {
@@ -108,18 +110,28 @@ export class OnboardingCategorySortService {
       return ONBOARDING_CATEGORY_SORT_OUTCOME.AI_CAPACITY_EXCEEDED;
     }
 
-    const emailIds = await this.findUnsortedThreadEmailIds(userId);
-    if (emailIds.length === 0) {
+    const rows = await this.findUnsortedThreads(userId);
+    if (rows.length === 0) {
       return ONBOARDING_CATEGORY_SORT_OUTCOME.NOTHING_TO_SORT;
     }
+    const emailIds = rows.map((row) => row.emailId);
+    const threadIds = rows.map((row) => row.threadId);
+
+    await this.markThreadsAsSorting(userId, threadIds);
 
     const batchId = crypto.randomUUID();
-    const queued = await enqueueRecategorizationJobs(this.boss, {
-      userId,
-      emailIds,
-      batchId,
-      trigger: RECATEGORIZE_TRIGGER.ONBOARDING_CATEGORIES_SAVED,
-    });
+    let queued: number;
+    try {
+      queued = await enqueueRecategorizationJobs(this.boss, {
+        userId,
+        emailIds,
+        batchId,
+        trigger: RECATEGORIZE_TRIGGER.ONBOARDING_CATEGORIES_SAVED,
+      });
+    } catch (error) {
+      await this.unmarkThreadsAsSorting(userId, threadIds);
+      throw error;
+    }
     this.logger.log(
       `${LOG_PREFIX} Queued ${queued}/${emailIds.length} threads for user ${userId}, batchId: ${batchId}`,
     );
@@ -136,17 +148,59 @@ export class OnboardingCategorySortService {
   }
 
   /**
+   * Marks the threads as mid-pipeline so the inbox shows them under "AI
+   * deciding category" while their job waits in the queue, instead of in
+   * "Other" where they look finished. The job clears the mark when it ends on
+   * every path; a job that dies is caught by the stuck-priority checks.
+   * Only threads still unsorted and unmarked are touched.
+   */
+  private async markThreadsAsSorting(
+    userId: string,
+    threadIds: string[],
+  ): Promise<void> {
+    await this.emailThreadRepository.update(
+      {
+        id: In(threadIds),
+        userId,
+        categoryId: IsNull(),
+        isProcessingPriority: false,
+      },
+      { isProcessingPriority: true },
+    );
+  }
+
+  /** Best effort: the jobs never got queued, so nothing would clear the mark. */
+  private async unmarkThreadsAsSorting(
+    userId: string,
+    threadIds: string[],
+  ): Promise<void> {
+    try {
+      await this.emailThreadRepository.update(
+        { id: In(threadIds), userId, isProcessingPriority: true },
+        { isProcessingPriority: false },
+      );
+    } catch (error) {
+      this.logger.warn(
+        `${LOG_PREFIX} Could not clear the sorting mark for user ${userId}: ${getErrorMessage(error)}`,
+      );
+    }
+  }
+
+  /**
    * The newest email of each triage thread still in "Other", newest threads
    * first. Threads the user or a category rule placed are left alone, as are
    * threads whose own pipeline run hasn't finished — that run reads the
    * categories that were just saved. Capped at the first sync's size.
    */
-  private async findUnsortedThreadEmailIds(userId: string): Promise<string[]> {
-    const rows = (await this.emailThreadRepository.query(
-      `SELECT latest."emailId"
+  private async findUnsortedThreads(
+    userId: string,
+  ): Promise<UnsortedThreadEmailRow[]> {
+    return (await this.emailThreadRepository.query(
+      `SELECT latest."emailId", latest."threadId"
        FROM (
          SELECT DISTINCT ON (email."emailThreadId")
-           email.id AS "emailId", email."receivedAt"
+           email.id AS "emailId", email."emailThreadId" AS "threadId",
+           email."receivedAt"
          FROM email_threads thread
          INNER JOIN emails email ON email."emailThreadId" = thread.id
          WHERE thread."userId" = $1
@@ -169,6 +223,5 @@ export class OnboardingCategorySortService {
         QUERY_LIMITS.INITIAL_SYNC_MAX_EMAILS,
       ],
     )) as UnsortedThreadEmailRow[];
-    return rows.map((row) => row.emailId);
   }
 }

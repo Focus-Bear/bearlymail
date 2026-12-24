@@ -34,6 +34,7 @@ import { ActionSidebar } from 'components/inbox/ActionSidebar';
 import { AskAiPanel } from 'components/inbox/AskAiPanel';
 import { SuggestedAction } from 'components/quick-actions/QuickActionsMenu';
 import { ANALYTICS_EVENTS } from 'constants/analytics-events';
+import { ACTION_SIDEBAR_COLLAPSED_WIDTH_PX, READING_PANE_EMAIL_MIN_WIDTH_PX } from 'constants/splitView';
 import {
   ACTION_TYPE_CALENDAR_CREATE_INVITE,
   ACTION_TYPE_GITHUB_ADD_COMMENT,
@@ -280,6 +281,11 @@ const EmailDetail = forwardRef<EmailDetailRef, EmailDetailProps>(
       setDraft: state.setDraft,
       setReplyRecipients: state.setReplyRecipients,
       setReplySubject: state.setReplySubject,
+      setReplyCc: state.setReplyCc,
+      setReplyBcc: state.setReplyBcc,
+      setShowCc: state.setShowCc,
+      setShowBcc: state.setShowBcc,
+      setRestoredReplyFiles: state.setRestoredReplyFiles,
       setReplyMode: state.setReplyMode,
       setShowReplyComposer: state.setShowReplyComposer,
       setReplyOptions: state.setReplyOptions,
@@ -393,7 +399,9 @@ const EmailDetailFullLayout: React.FC<EmailDetailFullLayoutProps> = ({ animation
           height: '100%',
           overflowY: 'auto',
           overflowX: 'hidden',
-          padding: isMobile ? `70px ${theme.spacing.xs} ${theme.spacing.md}` : theme.spacing['2xl'],
+          // The bottom padding on mobile lets the last lines scroll clear of the
+          // floating Assistant button (MobileAssistantSheet).
+          padding: isMobile ? `70px ${theme.spacing.xs} 96px` : theme.spacing['2xl'],
         }}
       >
         <div style={{ maxWidth: isMobile ? '100%' : '900px', margin: '0 auto' }}>{emailContent}</div>
@@ -580,6 +588,7 @@ const EmailDetailContent: React.FC<EmailDetailContentProps> = ({
       onAddActionItem={ops.handleAddActionItem}
       onToggleActionItem={ops.handleToggleActionItem}
       onDeleteActionItem={ops.handleDeleteActionItem}
+      onEditActionItem={ops.handleEditActionItem}
       onExtractActions={ops.handleExtractActions}
       onRegenerateActionItems={ops.handleRegenerateActionItems}
       onDismiss={() => hideCard('actionItems')}
@@ -741,7 +750,7 @@ const EmailDetailContent: React.FC<EmailDetailContentProps> = ({
           />
         )}
         {st.showReplyComposer && (
-          <div ref={replyComposerRef}>
+          <div ref={replyComposerRef} className="reply-composer-anchor">
             <ReplyComposer
               showReplyComposer={st.showReplyComposer}
               replyMode={st.replyMode}
@@ -759,6 +768,7 @@ const EmailDetailContent: React.FC<EmailDetailContentProps> = ({
               toneCheckResult={st.toneCheckResult}
               sending={st.sending}
               initialAttachments={st.replyMode === REPLY_MODE_FORWARD ? replyTargetEmail?.attachments : undefined}
+              restoredFiles={st.restoredReplyFiles}
               textareaRef={replyTextareaRef}
               scheduledSendAt={scheduledSendAt}
               onReplyRecipientsChange={st.setReplyRecipients}
@@ -851,7 +861,15 @@ const EmailDetailContent: React.FC<EmailDetailContentProps> = ({
   if (isCompact) {
     return (
       <div style={{ display: 'flex', flex: 1, minHeight: 0, width: '100%', overflow: 'hidden' }}>
-        <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', overflowX: 'hidden', padding: theme.spacing.sm }}>
+        <div
+          style={{
+            flex: 1,
+            minWidth: `min(${READING_PANE_EMAIL_MIN_WIDTH_PX}px, calc(100% - ${ACTION_SIDEBAR_COLLAPSED_WIDTH_PX}px))`,
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            padding: theme.spacing.sm,
+          }}
+        >
           {mainContent}
         </div>
         <ActionSidebar

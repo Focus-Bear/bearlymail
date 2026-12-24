@@ -4,6 +4,7 @@ import { AxiosInstance } from "axios";
 import { HTTP_STATUS } from "../../../constants/http-status";
 import { QUERY_LIMITS } from "../../../constants/query-limits";
 import { isApiError } from "../../../types/common";
+import { getErrorMessage } from "../../../utils/error-message.util";
 import { EmailAttachmentData } from "../../interfaces/email-provider.interface";
 import {
   excludeOffice365Drafts,
@@ -377,4 +378,85 @@ export function isAuthError(error: unknown): boolean {
     (apiError?.response &&
       apiError.response.status === HTTP_STATUS.UNAUTHORIZED)
   );
+}
+
+/**
+ * The token could not be refreshed (e.g. the user removed BearlyMail's
+ * access), so every further Graph call would fail too. Keeps the "Token
+ * refresh failed" wording that auth logging looks for.
+ */
+export class Office365ReconnectRequiredError extends Error {
+  constructor() {
+    super("Token refresh failed - please reconnect");
+    this.name = "Office365ReconnectRequiredError";
+  }
+}
+
+/**
+ * Rethrows an Office365ReconnectRequiredError so a loop over many messages
+ * stops at the first failed refresh; any other error is left to the caller.
+ */
+export function stopIfReconnectRequired(error: unknown): void {
+  if (error instanceof Office365ReconnectRequiredError) {
+    throw error;
+  }
+}
+
+/**
+ * Runs the history scan's per-message step in order. A message that fails is
+ * logged and skipped, but a failed token refresh stops the scan: every
+ * remaining message would fail and try to refresh again.
+ * @throws Office365ReconnectRequiredError when the token can't be refreshed.
+ */
+export async function scanMessagesUntilReconnectNeeded(
+  messageIds: (string | undefined)[],
+  scanMessage: (messageId: string) => Promise<void>,
+  logger: Pick<Logger, "warn">,
+): Promise<void> {
+  for (const messageId of messageIds) {
+    if (!messageId) continue;
+    try {
+      await scanMessage(messageId);
+    } catch (scanError: unknown) {
+      stopIfReconnectRequired(scanError);
+      logger.warn(
+        `[scanHistory] Message ${messageId} failed: ${getErrorMessage(scanError)}`,
+      );
+    }
+  }
+}
+
+/**
+ * Handles a failed Graph call that may be an expired token: refreshes it and
+ * runs `retry` once. `allowRetry` is false on the retry itself, so a revoked
+ * grant that keeps returning 401 ends after one attempt instead of recursing.
+ * Returns true when the retry ran; otherwise logs the failure and returns false.
+ * @throws Office365ReconnectRequiredError when the refresh fails (or `error`
+ *   already is one), so a caller working through many messages can stop
+ *   instead of refreshing for each one.
+ */
+export async function retryOnceAfterAuthRefresh(options: {
+  error: unknown;
+  allowRetry: boolean;
+  refresh: () => Promise<unknown>;
+  retry: () => Promise<void>;
+  logger: Pick<Logger, "warn">;
+  label: string;
+}): Promise<boolean> {
+  const { error, allowRetry, refresh, retry, logger, label } = options;
+  stopIfReconnectRequired(error);
+  if (!allowRetry || !isAuthError(error)) {
+    logger.warn(`${label} failed: ${getErrorMessage(error)}`);
+    return false;
+  }
+  try {
+    await refresh();
+  } catch (refreshError: unknown) {
+    logger.warn(
+      `${label} token refresh failed: ${getErrorMessage(refreshError)}`,
+    );
+    throw new Office365ReconnectRequiredError();
+  }
+  await retry();
+  return true;
 }

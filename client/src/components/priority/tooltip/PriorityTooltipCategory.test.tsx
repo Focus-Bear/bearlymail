@@ -35,23 +35,6 @@ vi.mock('contexts/AuthContext', () => ({
   useAuth: () => ({ user: { isAdmin: false } }),
 }));
 
-vi.mock('theme/theme', () => ({
-  theme: {
-    spacing: { xs: '4px', sm: '8px', md: '12px', lg: '16px', xl: '20px' },
-    colors: {
-      background: { subtle: '#f5f5f5', paper: '#fff' },
-      text: { primary: '#111', secondary: '#666', tertiary: '#999' },
-      border: { light: '#e0e0e0' },
-      primary: { main: '#E9902C' },
-    },
-    borderRadius: { sm: '4px' },
-    typography: {
-      fontSize: { xs: '11px', sm: '12px' },
-      fontWeight: { semibold: 600, medium: 500 },
-    },
-  },
-}));
-
 vi.mock('components/priority/CategoryDebugModal', () => ({
   CategoryDebugModal: () => null,
 }));

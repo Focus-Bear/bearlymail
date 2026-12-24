@@ -24,6 +24,36 @@ export const JEV = {
   MIN_ACCEPTED_CONFIDENCE: 0.85,
 } as const;
 
+/**
+ * Accepted Jev answers never reach the LLM, so nothing measures how often they
+ * are wrong, and users correct too few categories or priorities to stand in. A
+ * sample still runs the fallback in the background, logged as an accepted
+ * `[JEV-SHADOW]` record (categorisation) or `[JEV-DECISION-SHADOW]` record
+ * (decisions that define `shadow`); Jev's answer is used either way.
+ */
+export const JEV_ACCEPTED_AUDIT = {
+  /** Fraction of accepted answers re-checked; 0 turns the audit off. */
+  SAMPLE_RATE: 0.1,
+  sampleRate(): number {
+    return JEV_ACCEPTED_AUDIT.SAMPLE_RATE;
+  },
+} as const;
+
+/**
+ * Two-stage categorisation: Jev picks the category family first (a few options),
+ * then the category within that family. Off: the 2026-11-30 production replay
+ * accepted fewer cases at the same agreement (docs/experiments/jev-prompt-candidates.md).
+ */
+export const JEV_TWO_STAGE = {
+  IS_ENABLED: false,
+  FAMILY_QUESTION_ID: "family",
+  // Same bar as single-stage until production logs calibrate each stage.
+  FAMILY_MIN_ACCEPTED_CONFIDENCE: 0.85,
+  CATEGORY_MIN_ACCEPTED_CONFIDENCE: 0.85,
+  /** Log decision label, so two-stage lines never mix with single-stage calibration data. */
+  DECISION: "categorise_summary_two_stage",
+} as const;
+
 /** Production decisions that try Jev before their existing LLM call. */
 export const JEV_DECISION_KINDS = {
   WORKFLOW_CONDITION: "evaluate-workflow-condition",
@@ -39,7 +69,20 @@ export const JEV_DECISION_KINDS = {
   // Named after its promptfoo suite (prioritise-email-prompts.yaml) so the Jev
   // evaluation harness replays this production definition.
   PRIORITY_SCORES: "prioritise-email-prompts",
+  // Named after the promptfoo suites, which replay these production definitions.
+  MEETING_PROPOSAL_GATE: "detect-meeting-proposal",
+  RULE_SANITY_ACCEPT: "sanity-check-category-rule",
+  // Named after its Jev evaluation fixture suite, which replays this definition.
+  BATCH_PRIORITY_TRIAGE: "batch-priority-triage",
 } as const;
+
+/**
+ * Decision kinds sent straight to their LLM, skipping Jev. Every other kind
+ * asks Jev first whenever it is configured. A code change rather than an env
+ * var: a ~30 minute deploy is fast enough to switch one task off; the
+ * `JEV_DECISIONS_ENABLED=false` env kill switch stays for emergencies.
+ */
+export const JEV_DISABLED_DECISION_KINDS: ReadonlySet<string> = new Set([]);
 
 export const JEV_DECISIONS = {
   ENABLED_ENV: "JEV_DECISIONS_ENABLED",
@@ -47,6 +90,11 @@ export const JEV_DECISIONS = {
   // correct Jev decision while 0.9 sent 57% of cases to a slower, less
   // accurate fallback. Calibrate per decision as production data accrues.
   STANDARD_MIN_CONFIDENCE: 0.8,
+  // Production [JEV-DECISION-SHADOW] logs (4-11 Dec 2026): Nova agreed with
+  // 177 of 182 Jev answers at 0.60-0.80, and each of the 5 misses was Jev
+  // asking for a recalculation Nova would have skipped, which costs one model
+  // call rather than a stale score. Below 0.60 agreement falls to 90% and lower.
+  INCREMENTAL_PRIORITY_MIN_CONFIDENCE: 0.6,
   // A wrong clearance hides a phishing warning, so clearing needs more certainty.
   PHISHING_CLEARANCE_MIN_CONFIDENCE: 0.9,
   MAX_QUESTIONS: 100,

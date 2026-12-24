@@ -2,6 +2,7 @@ import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 
 import { BOOLEAN_STRING_VALUES } from "../constants/domain-types";
+import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { QUERY_LIMITS } from "../constants/query-limits";
 import { getErrorMessage } from "../types/common";
 import { LLMProvider } from "./llm.types";
@@ -22,6 +23,12 @@ export const CATEGORY_RULE_SANITY_CHECK_ENABLED_ENV_VAR =
   "CATEGORY_RULE_SANITY_CHECK_ENABLED";
 
 const LOG_PREFIX = "[SANITY-CHECK-CATEGORY-RULE]";
+
+/** Jev may sign off a rule as written; anything else goes to the strong model. */
+const RULE_SANITY_JEV_DECISION = {
+  kind: JEV_DECISION_KINDS.RULE_SANITY_ACCEPT,
+  input: {},
+} as const;
 
 /**
  * Strong-model reviewer for AUTO-generated composite category rules. Runs once
@@ -127,6 +134,9 @@ export class CategoryRuleSanityService {
           model: this.model,
           thinking,
           userId: params.userId,
+          // Only the first (thinking) pass: the no-thinking retry exists because
+          // that pass produced no verdict, and Jev has already declined it.
+          ...(thinking && { jevDecision: RULE_SANITY_JEV_DECISION }),
         },
         LLMProvider.GEMINI,
         params.userId,

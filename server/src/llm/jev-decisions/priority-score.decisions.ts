@@ -56,6 +56,11 @@ function newsletterExplanation(answer: JevAnswer): string {
 
 type PriorityScoreKinds = typeof JEV_DECISION_KINDS.PRIORITY_SCORES;
 
+const PRIORITY_SCORE_LEVELS = {
+  urgencyScore: levelPoints(JEV_PRIORITY_LEVELS.URGENCY),
+  goalAlignmentScore: levelPoints(JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT),
+};
+
 /**
  * Urgency and goal alignment for `prioritise-email.md`, in the same JSON
  * contract `PriorityAnalysisService.parsePriorityResponse` reads. The category
@@ -67,6 +72,10 @@ export const PRIORITY_SCORE_DECISIONS: Pick<
 > = {
   [JEV_DECISION_KINDS.PRIORITY_SCORES]: {
     minConfidence: JEV_DECISIONS.STANDARD_MIN_CONFIDENCE,
+    scoreSpreadGate: {
+      levels: PRIORITY_SCORE_LEVELS,
+      maxSpreadPoints: JEV_DECISIONS.PRIORITY_MAX_SCORE_SPREAD_POINTS,
+    },
     questions: ({ hasGoals }) => ({
       newsletter: noulQuestion(
         "Is this a newsletter, digest or mass promotional email?",
@@ -121,10 +130,7 @@ export const PRIORITY_SCORE_DECISIONS: Pick<
       };
     },
     shadow: {
-      scoreLevels: {
-        urgencyScore: levelPoints(JEV_PRIORITY_LEVELS.URGENCY),
-        goalAlignmentScore: levelPoints(JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT),
-      },
+      scoreLevels: PRIORITY_SCORE_LEVELS,
       compare: comparePriorityScores,
     },
   },

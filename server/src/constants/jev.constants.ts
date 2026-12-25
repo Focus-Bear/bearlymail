@@ -95,6 +95,14 @@ export const JEV_DECISIONS = {
   // asking for a recalculation Nova would have skipped, which costs one model
   // call rather than a stale score. Below 0.60 agreement falls to 90% and lower.
   INCREMENTAL_PRIORITY_MIN_CONFIDENCE: 0.6,
+  // Priority urgency and goal-alignment Scores are accepted on spread, not
+  // most-probable-level confidence (see JevScoreSpreadGate). Production
+  // [JEV-DECISION-SHADOW] logs (11-25 Dec 2026, 1,790 Gemini fallbacks): with
+  // both spreads at or under 20 points and a confident newsletter verdict,
+  // Gemini agreed with 90% of Jev answers (within 15 points on each score),
+  // the same bar categorisation is held to, and 17% of answers qualified
+  // against 4.6% accepted at 0.8 confidence. At 22 points agreement was 85%.
+  PRIORITY_MAX_SCORE_SPREAD_POINTS: 20,
   // A wrong clearance hides a phishing warning, so clearing needs more certainty.
   PHISHING_CLEARANCE_MIN_CONFIDENCE: 0.9,
   MAX_QUESTIONS: 100,

@@ -188,6 +188,21 @@ describe("JevDecisionClient", () => {
         },
         usage: { input_tokens: 1, output_tokens: 1 },
       });
+    // Most mass on "High urgency" but some on "Low" and "Critical": a ~27-point spread.
+    const respondWithWideUrgency = () =>
+      respondWith({
+        model: JEV.DEFAULT_MODEL,
+        answers: {
+          newsletter: { type: "noul", noul: 0.01 },
+          urgencyScore: {
+            type: "score",
+            score: 2.75,
+            confidence: 0.5,
+            probabilities: { "0": 0, "1": 0.25, "2": 0, "3": 0.5, "4": 0.25 },
+          },
+        },
+        usage: { input_tokens: 1, output_tokens: 1 },
+      });
     const shadowLines = () =>
       logger.log.mock.calls
         .map(([line]) => line as string)
@@ -201,6 +216,26 @@ describe("JevDecisionClient", () => {
           /^\[JEV-ANSWER-METRICS\] decision=prioritise-email-prompts outcome=accepted .* urgencyScore\.points=75 /,
         ),
       );
+    });
+
+    it("accepts urgency split between two neighbouring levels despite low level confidence", async () => {
+      respondWithUrgency(0.55);
+      const attempt = await client.decide(
+        PRIORITY_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(JSON.parse(attempt.output ?? "").result.urgencyScore).toBe(75);
+    });
+
+    it("falls back when urgency is spread across distant levels", async () => {
+      respondWithWideUrgency();
+      const attempt = await client.decide(
+        PRIORITY_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(attempt.output).toBeNull();
     });
 
     it("audits a sampled accepted answer against the fallback's", async () => {
@@ -245,7 +280,7 @@ describe("JevDecisionClient", () => {
         usage,
         ALWAYS_SAMPLED,
       );
-      respondWithUrgency(0.6);
+      respondWithWideUrgency();
       const declined = await sampledClient.decide(
         PRIORITY_REQUEST,
         undefined,
@@ -280,7 +315,7 @@ describe("JevDecisionClient", () => {
     });
 
     it("compares a below-threshold answer with the fallback's", async () => {
-      respondWithUrgency(0.6);
+      respondWithWideUrgency();
       const attempt = await client.decide(
         PRIORITY_REQUEST,
         undefined,
@@ -293,7 +328,7 @@ describe("JevDecisionClient", () => {
       );
       expect(shadowLines()).toEqual([
         expect.stringContaining(
-          "fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=75 fallback_urgency=80",
+          "fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=69 fallback_urgency=80",
         ),
       ]);
     });

@@ -1,0 +1,49 @@
+import type { JevAnswer } from "../jev-system-one";
+import { isAnswerTrusted } from "./jev-answer-gate";
+
+const LEVELS = [0, 25, 50, 75, 100];
+const SETTINGS = {
+  minConfidence: 0.8,
+  scoreSpreadGate: { levels: { urgency: LEVELS }, maxSpreadPoints: 20 },
+};
+
+const scoreAnswer = (probabilities: Record<string, number>): JevAnswer => ({
+  type: "score",
+  score: 0,
+  confidence: Math.max(...Object.values(probabilities)),
+  probabilities,
+});
+
+describe("isAnswerTrusted", () => {
+  it("trusts a gated Score split between neighbouring levels", () => {
+    // 12.5-point spread, though no level reaches 0.8.
+    const answer = scoreAnswer({ "0": 0, "1": 0, "2": 0.5, "3": 0.5, "4": 0 });
+    expect(isAnswerTrusted("urgency", answer, SETTINGS)).toBe(true);
+  });
+
+  it("distrusts a gated Score spread across distant levels", () => {
+    const answer = scoreAnswer({ "0": 0.3, "1": 0, "2": 0, "3": 0.7, "4": 0 });
+    expect(isAnswerTrusted("urgency", answer, SETTINGS)).toBe(false);
+  });
+
+  it("judges an ungated Score on documented confidence", () => {
+    const answer = scoreAnswer({ "0": 0, "1": 0, "2": 0.5, "3": 0.5, "4": 0 });
+    expect(isAnswerTrusted("goal", answer, SETTINGS)).toBe(false);
+  });
+
+  it("judges yes/no answers on documented confidence", () => {
+    expect(
+      isAnswerTrusted("urgency", { type: "noul", noul: 0.95 }, SETTINGS),
+    ).toBe(true);
+    expect(
+      isAnswerTrusted("urgency", { type: "noul", noul: 0.7 }, SETTINGS),
+    ).toBe(false);
+  });
+
+  it("uses documented confidence when the decision has no spread gate", () => {
+    const answer = scoreAnswer({ "0": 0, "1": 0, "2": 0.5, "3": 0.5, "4": 0 });
+    expect(isAnswerTrusted("urgency", answer, { minConfidence: 0.8 })).toBe(
+      false,
+    );
+  });
+});

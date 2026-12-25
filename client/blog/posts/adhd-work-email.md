@@ -62,7 +62,7 @@ Clock times are easy to miss. "After I put my lunch things away, I open my flagg
 
 ### What batching will and won't do
 
-Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. For one month, a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four of its teams to batch their email and left three other teams to carry on as usual. The batching teams reported slightly fewer email interruptions. Right after the month ended they also reported less emotional exhaustion, mainly people with heavy inboxes who believed instant replies were not expected. Two weeks later that benefit had faded. HR chose the teams, so this was not a random trial, and it was not about ADHD.
+Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. For one month, a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four of its teams to batch their email and left three other teams to carry on as usual. The batching teams reported slightly fewer email interruptions. Right after the month ended they also reported less emotional exhaustion, mainly people with heavy inboxes, and also people who believed instant replies were not expected. Two weeks later that benefit had faded. HR chose the teams, so this was not a random trial, and it was not about ADHD.
 
 Two things follow for your routine. Get the agreement with your manager first, because batching did more for people who felt free to answer later. Then put a monthly reminder in your calendar to restart the sessions if they have slipped.
 
@@ -75,7 +75,7 @@ Two things follow for your routine. Get the agreement with your manager first, b
 
 ## Agree on email expectations with your manager
 
-Do this before you close the inbox between sessions, and leave alerts on for your manager and key clients until you have an answer. A routine that breaks an unspoken rule will not last, although some of those rules turn out to be guesses. [Eight experiments](https://lbsresearch.london.edu/id/eprint/1928/) looked at non-urgent work email sent outside office hours, and the people receiving it kept overrating how soon the sender expected an answer. Those were mostly imagined scenarios, and your workplace may differ, so ask your manager three questions:
+Do this before you close the inbox between sessions, and leave alerts on for your manager and key clients until you have an answer. A routine that breaks an unspoken rule will not last, although some of those rules turn out to be guesses. [A set of eight studies](https://lbsresearch.london.edu/id/eprint/1928/) looked at non-urgent work email, mostly email sent outside office hours, and the people receiving it kept overrating how soon the sender expected an answer. Those were imagined or recalled scenarios, and your workplace may differ, so ask your manager three questions:
 
 - How soon do you expect a reply to a normal email?
 - Which people or topics need a faster one?

@@ -106,7 +106,7 @@ Who starts the check may matter as well. On heavy email days, the logged workers
 
 ## When checking less is the wrong call
 
-- **You look more often without alerts.** Some people do. In a [two-week field study](https://doi.org/10.1145/1718918.1718926) at work, turning off email alerts helped some people focus, while others interrupted themselves more to see what had arrived. If you are in the second group, keep an alert for the few senders who matter.
+- **You look more often without alerts.** Some people do. In a [two-week field study](https://doi.org/10.1145/1718918.1718926) at work, with email alerts off, most people opened their inbox less often, while others interrupted themselves more to see what had arrived. If you are in the second group, keep an alert for the few senders who matter.
 - **Being slower worries you.** [Thirty volunteers](https://arxiv.org/pdf/1612.02314) spent 24 hours without notifications on any of their devices. They felt less distracted and more productive, but some were anxious because they couldn't respond as fast as people expected. If that sounds like you, tell people beforehand that you will be slower.
 - **Your whole team treats email as a live channel.** Checking three times a day on your own may then cause friction. Talk about [team email norms](/blog/team-email-norms/) before you change your habits.
 - **One message really matters today.** With a contract, a job offer or an incident, search for that thread as often as you need to, and go back to your usual number tomorrow.

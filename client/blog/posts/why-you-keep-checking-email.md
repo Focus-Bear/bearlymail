@@ -20,7 +20,7 @@ faq:
   - q: "Does checking email give you a dopamine hit?"
     a: "Nobody seems to know. We found no study that measured dopamine while people checked email or messages, so the claim is untested, and it hasn't been ruled out. Studies of social media suggest that rewards shape how people use it. Dopamine is also linked more closely to wanting something than to enjoying it, so \"hit\" may be the wrong word for the pull you feel."
   - q: "Will turning off notifications stop me checking my email?"
-    a: "It may not, although it is a sensible first step. In a Microsoft study, some office workers focused better without email alerts and others looked more often. In a 2025 trial, young adults who silenced every app for a week checked their phones as much as before. If your checks begin with boredom or worry, silence won't reach them. Add planned check times."
+    a: "It may not, although it is a sensible first step. In a Microsoft study, 12 of 20 office workers opened their inbox less often without email alerts and 8 looked more often. In a 2025 trial, young adults who silenced every app for a week checked their phones as much as before. If your checks begin with boredom or worry, silence won't reach them. Add planned check times."
   - q: "Is checking email a way of avoiding work?"
     a: "It can be. An email is short and has a clear end, so it feels like progress when the job in front of you is long or unclear. Note what you were doing just before your next few checks. If it was the hard part of something, write down the smallest next step of that task and do it before you look."
 quote: "Any new email might have been a customer or an investor, so every new email got a look. Usually it was just more work. I'd leave it there and go back a bit later to see if anything better had turned up. Written down like that, it doesn't sound like much of a system."
@@ -80,7 +80,7 @@ Alerts don't explain everything, though. In a [study of 40 office workers](https
 
 ### Habit
 
-If you open your inbox every time a task ends or a page loads, the pause alone can be enough to set you off. No alert is needed. When a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) switched off email alerts for a group of office workers, part of the group concentrated better and part went looking for new mail more often. Phones tell a similar story. For a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), some of 205 young adults who wanted to cut their screen time turned off every app notification for a week. Checking felt less automatic to them, but they did it no less often.
+If you open your inbox every time a task ends or a page loads, the pause alone can be enough to set you off. No alert is needed. When a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) switched off email alerts for a group of office workers, 12 of the 20 opened their inbox less often and 8 went looking for new mail more often. Phones tell a similar story. For a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), some of 205 young adults who wanted to cut their screen time turned off every app notification for a week. Checking felt less automatic to them, but they did it no less often.
 
 ### Email as an easy win
 

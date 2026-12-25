@@ -48,7 +48,7 @@ In a [Florida State University experiment](https://www.eurekalert.org/news-relea
 
 ### Short trips turn into long ones
 
-In the mid-2000s, researchers [tracked 27 office workers' computers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) for two weeks. On average, going to look at a new email took people away for nearly 10 minutes, and it was another 10 to 15 before the original task was properly under way again. Some of that was people choosing to do other things. [The real cost of email interruptions](/blog/cost-of-email-interruptions/) goes through this study and the famous "23 minutes to refocus" claim.
+In the mid-2000s, researchers [tracked 27 office workers' computers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) for two weeks. On average, going to look at a new email took people away for nearly 10 minutes, and it was about 16 more before the original task was properly under way again. Some of that was people choosing to do other things. [The real cost of email interruptions](/blog/cost-of-email-interruptions/) goes through this study and the famous "23 minutes to refocus" claim.
 
 ## What the evidence doesn't show
 

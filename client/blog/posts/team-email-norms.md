@@ -106,7 +106,7 @@ If someone asks why this needs writing down, three findings help.
 
 **Feeling on call is tiring, whatever the hours.** A [survey of 570 working adults](https://doi.org/10.1177/1059601120933143) linked an employer's expectation of after-hours monitoring with exhaustion and a worse balance between work and home. The time people put into that email was not the main driver. These are people's own reports, so they show a link and cannot prove a cause.
 
-**One person's new habit struggles on its own.** Several teams in a Dutch financial firm [spent a month handling email in no more than three batches a day](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). They finished it less exhausted, but the gain was gone two weeks later. People who thought their workplace expected instant answers got the least from it, and the researchers' advice is to deal with that expectation first.
+**One person's new habit struggles on its own.** Several teams in a Dutch financial firm [were asked to handle email in no more than three batches a day for a month](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). They finished it less exhausted, but the gain was gone two weeks later. People who thought their workplace expected instant answers got the least from it, and the researchers' advice is to deal with that expectation first.
 
 A study of professionals with email on their phones called the wider pattern the ["autonomy paradox"](https://doi.org/10.1287/orsc.1120.0806). Being reachable anywhere gives each person more freedom at first. It also raises what everybody expects of everybody, and one person cannot lower that alone.
 

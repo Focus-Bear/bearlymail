@@ -9,7 +9,7 @@ imageAlt: "A small brass hourglass with white sand running through it, on a wood
 takeaways:
   - "The email urgency bias is the gap between how fast you think a sender wants a reply and how fast they actually do."
   - "In eight experiments with 4,004 people, receivers of non-urgent work email overestimated the speed senders expected when the mail was sent outside working hours. Results for mail sent during working hours were mixed."
-  - "One sentence from the sender about timing (\"no need to reply before Thursday\") reduced the bias."
+  - "In one experiment, a sentence from the sender saying the email was not urgent and could wait closed the gap."
   - "Read urgency from the content of a message (a stated deadline, a consequence), not from the hour it was sent."
   - "Nothing in the research says deadlines are imaginary. Roles with real response targets, such as support or on-call work, are a different case."
 faq:
@@ -20,7 +20,7 @@ faq:
   - q: "How do I tell someone there is no rush to reply?"
     a: "Say when you need the answer, in the first two lines. For example: \"No rush on this, any time before Friday is fine\" or \"Sending this now while I think of it. Please pick it up during your own working hours.\" A specific day works better than \"no rush\" alone, because the reader does not have to guess."
   - q: "Why do emails sent at night feel more urgent?"
-    a: "The experiments found the bias was strongest for email sent outside working hours. A plausible reading is that the unusual timing looks like a signal, when it often only reflects when the sender happened to be at their desk. The sender knows that. You only see the timestamp, so you fill the gap with the more worrying guess."
+    a: "In two of the three experiments that compared them, the bias was larger for email sent outside working hours. A plausible reading is that the unusual timing looks like a signal, when it often only reflects when the sender happened to be at their desk. The sender knows that. You only see the timestamp, so you fill the gap with the more worrying guess."
   - q: "Does the urgency bias mean I can ignore urgent emails?"
     a: "No. The research is mostly about non-urgent messages, and it does not say deadlines are imaginary. If an email names a deadline, describes a consequence, or comes through a channel your team reserves for emergencies, treat it as urgent. The bias is about the large middle ground of ordinary messages where nobody has said anything about timing."
 quote: "An email can feel urgent just because it's new. Then I remember that everyone who emails me also owns a phone, and it isn't ringing. So if it doesn't need an answer today, I might snooze it. Leaving people waiting is uncomfortable. Learning to put up with that took me a while."
@@ -72,7 +72,7 @@ For ordinary messages, no. To find out whether this one is ordinary, spend a few
 | A stated consequence ("the order ships without it") | A lot. |
 | The channel (your team's agreed urgent route, or a phone call following the email) | A lot. |
 | Someone is blocked and says so | Moderate. Ask how long they can wait if it is unclear. |
-| Sent at night or on a weekend | Very little. This is where the bias is strongest. |
+| Sent at night or on a weekend | Very little. In two of three experiments the bias was larger here. |
 | Marked "urgent" with no reason given | Little by itself. Look for a deadline in the body. |
 | A senior sender | Little about timing. Seniority changes importance more than the clock. |
 | A short, blunt message | Almost nothing. Brevity is usually haste on their side. |
@@ -116,7 +116,7 @@ Some people add a line such as: "I work flexible hours and sometimes send email 
 
 ### Send it later instead
 
-The bias was strongest for mail sent out of hours. The simplest way around that is to have the email arrive inside working hours.
+In two of three experiments the bias was larger for mail sent out of hours. The simplest way around that is to have the email arrive inside working hours.
 
 In Gmail on a computer, [write the message, click the down arrow next to Send, and choose Schedule send](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop). In new Outlook, Outlook on the web and Outlook.com, [select the drop-down next to Send and choose Schedule send](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook). You get the thought out of your head tonight, and your colleague gets it at 9 am. There are more uses for the feature in the guide to [Gmail snooze and schedule send](/blog/gmail-snooze-and-schedule-send/).
 

@@ -55,7 +55,7 @@ Three studies explain why this article also asks you to keep a way in and to set
 
 - **Silence did not cut checking.** In a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), 205 Android users (average age 24) who wanted less screen time either turned off all app notifications for a week or carried on as normal. The quiet group did not check their phones less often or for less time, although checking felt less automatic and they had more fear of missing out. If you still want everything silent, our guide to [turning off email notifications](/blog/turn-off-email-notifications/) goes through each device.
 - **Bundles did better than nothing.** In [an experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), getting phone notifications three times a day went with less stress and a better mood than the usual stream. A group that got none at all saw few of those gains and felt more anxious.
-- **People differ.** When [office workers lost their email alerts](https://doi.org/10.1145/1718918.1718926), some focused better and others broke off more often to look. The one-week test at the end of this article is how you find out which group you are in.
+- **People differ.** When [20 office workers lost their email alerts](https://doi.org/10.1145/1718918.1718926) for a week, 12 opened their inbox less often and 8 opened it more often. The one-week test at the end of this article is how you find out which group you are in.
 
 ## Run a 15-minute notification audit
 

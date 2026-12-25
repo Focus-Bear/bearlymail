@@ -58,9 +58,9 @@ An experiment changes something and compares the results, so it can show a cause
 
 ## 2. Check by choice, not because an alert tells you to
 
-**The study.** Researchers [logged the computers of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) and asked them what usually made them open their email. On days heavy with email, people who mostly went of their own accord rated their productivity higher than people who mostly followed alerts. In a separate [phone experiment](https://doi.org/10.1016/j.chb.2019.07.016), 237 people got their notifications as usual, in three bundles a day or not at all. Bundles did best: people reported less stress and a better mood than with the normal flow.
+**The study.** Researchers [logged the computers of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) and asked them what usually made them open their email. On days heavy with email, people who mostly went of their own accord rated their productivity higher than people who mostly followed alerts. In a separate [phone experiment](https://doi.org/10.1016/j.chb.2019.07.016), 237 people got their notifications as usual, in hourly bundles, in three bundles a day or not at all. Three a day did best, and hourly bundles made no difference: people reported less stress and a better mood than with the normal flow.
 
-**The limits.** The 40 workers had chosen their own habits, so the two groups may differ in other ways. The experiment covered phone notifications of every kind, and getting none at all brought few of the gains and more anxiety. And when [office workers had their email alerts switched off](https://doi.org/10.1145/1718918.1718926) in an earlier study, some focused better while others opened the inbox more often to look.
+**The limits.** The 40 workers had chosen their own habits, so the two groups may differ in other ways. The experiment covered phone notifications of every kind, and getting none at all brought few of the gains and more anxiety. And when [office workers had their email alerts switched off](https://doi.org/10.1145/1718918.1718926) in an earlier study, some opened the inbox less often and others opened it more often to look.
 
 **Try it.** For one week, keep alerts only for the few people whose messages cannot wait. Outlook's phone app and Gmail on Android can both do a version of this, and [how to turn off email notifications](/blog/turn-off-email-notifications/) has the steps. Count how often you open your inbox. If the number goes up, silence is not helping you.
 
@@ -100,7 +100,7 @@ An experiment changes something and compares the results, so it can show a cause
 
 ## 7. Tie each session to a cue
 
-**The study.** An if-then plan names a moment and an action: when X happens, I will do Y. A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) by Paschal Sheeran and colleagues found that such plans help people follow through on their goals. The effects ran from small to medium-large (d between .27 and .66, depending on the outcome). An [earlier review of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) had put the average effect at .65.
+**The study.** An if-then plan names a moment and an action: when X happens, I will do Y. A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) by Paschal Sheeran and colleagues found that such plans help people follow through on their goals. The average effect on behavior was small (d = .27), with larger effects on lab tasks and on managing feelings (up to .66). An [earlier review of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) had put the average effect at .65.
 
 **The limits.** We found no test that involved email. The newer review is far larger and reports smaller effects for some outcomes than the older one did, so expect help and not a cure.
 
@@ -116,7 +116,7 @@ An experiment changes something and compares the results, so it can show a cause
 
 ## 9. Send fewer updates, as a team
 
-**The study.** For a [2024 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people opened their mailboxes and counted how much of each type of email they got in a day. What added to the feeling of a high load was mail that passed on or coordinated information. Messages with a task in them did not. In the paper's other survey, 444 people answered twice, and a heavier email load the first time went with slightly more irritability two weeks later.
+**The study.** For a [2024 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people opened their mailboxes and counted how much of each type of email they got in a day. What went with the feeling of a high load was mail that passed on or coordinated information. Messages with a task in them did not. In the paper's other survey, 444 people answered twice, and a heavier email load the first time went with slightly more irritability two weeks later.
 
 **The limits.** Surveys cannot prove a cause, and we found no study that tested the rules below. The Dutch trial from strategy 1 is a hint that expectations matter, because people who believed they had to answer at once gained less than the others.
 

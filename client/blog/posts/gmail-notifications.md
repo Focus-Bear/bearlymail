@@ -135,7 +135,7 @@ If someone regularly needs you within minutes, email is the wrong channel for it
 
 ## What the research says about switching alerts off
 
-Fewer alerts seem to help, but complete silence does not suit everybody. In [an experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), those whose phone notifications came in three batches a day felt more attentive and in a better mood than those who got them as usual. Those who got none gained little, and felt more anxious and more afraid of missing something. The study covered every kind of phone notification, so email was only part of it.
+Fewer alerts seem to help, but complete silence does not suit everybody. In [an experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), those whose phone notifications came in three batches a day felt more attentive and in a better mood than those who got them as usual. Those who got none gained little and felt more anxious. Both groups worried more about missing something. The study covered every kind of phone notification, so email was only part of it.
 
 Some people also check more once the alerts stop. When [Microsoft researchers switched off office workers' email alerts](/blog/turn-off-email-notifications/), some focused better and others kept opening the inbox to look. If you catch yourself doing that every ten minutes "just in case", you have swapped one interruption for another. A short VIP list, or a set time for the next check, may suit you better than silence.
 

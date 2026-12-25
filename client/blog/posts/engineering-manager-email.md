@@ -136,7 +136,7 @@ If the shipping question arrives every week, agree on one weekly update that ans
 
 Paul Graham's 2009 essay on the [maker's schedule and the manager's schedule](https://paulgraham.com/makersschedule.html) argues that managers work in one-hour slots, while programmers prefer units of at least half a day, so a single meeting can ruin an afternoon. The essay is about meetings, and applying it to messages is our extension. It fits the engineering manager's odd position: you live on one schedule and lead people on the other.
 
-A "quick question" to an engineer at 10:30 may cost more than the minute it takes to answer. A small 2007 study [logged 27 office workers for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), developers and program managers among them. Answering an email alert led to a detour of almost 10 minutes on average, and it took 10 to 15 more to get back into the original work, though times varied widely.
+A "quick question" to an engineer at 10:30 may cost more than the minute it takes to answer. A small 2007 study [logged 27 office workers for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), developers and program managers among them. Answering an email alert led to a detour of almost 10 minutes on average, and it took about 16 more to get back into the original work, though times varied widely.
 
 Three habits follow:
 

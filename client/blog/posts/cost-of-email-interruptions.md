@@ -8,7 +8,7 @@ keywords: [email distractions at work, cost of interruptions, 23 minutes to refo
 imageAlt: "A black rotary dial telephone with its handset in the cradle, on a cloth-covered table"
 takeaways:
   - "The '23 minutes to refocus' claim misreads a study. It measured how long people took to return to a task while doing other work."
-  - "The best email-specific study logged nearly 10 minutes on the diversion, plus another 10 to 15 before focused work resumed."
+  - "The best email-specific study logged nearly 10 minutes on the diversion, plus about 16 more before the original task was back on track."
   - "In one lab experiment, interruptions made people slightly faster, but with more stress, frustration and time pressure."
   - "In the 2005 study behind the 23 minutes, just over half of the interruptions were self-started, so silencing alerts is only half the fix."
   - "Ten entries in a simple log will tell you more about your own cost than any published average."
@@ -16,7 +16,7 @@ faq:
   - q: "Does it really take 23 minutes to refocus after an interruption?"
     a: "No study we found shows that. The figure traces back to research by Gloria Mark, who watched 24 office workers. When interrupted work was picked up again the same day, people returned to it after about 25 minutes on average, having worked on roughly two other things in between. That is time spent elsewhere, and it varied widely."
   - q: "How much time do email interruptions waste?"
-    a: "There is no reliable universal figure. One two-week logging study of 27 office workers found nearly 10 minutes on average spent on the diversion after responding to an email alert, and another 10 to 15 before focused work resumed. A small 2001 study put recovery at 64 seconds. Logging your own detours for a couple of days will tell you more than either."
+    a: "There is no reliable universal figure. One two-week logging study of 27 office workers found nearly 10 minutes on average spent on the diversion after responding to an email alert, and about 16 more before the original task was back on track. A small 2001 study put recovery at 64 seconds. Logging your own detours for a couple of days will tell you more than either."
   - q: "Do interruptions make you less productive?"
     a: "The evidence is mixed. In one lab experiment with 48 people, interruptions by phone or chat left an email task slightly faster, with no clear rise in errors, at the price of more stress and effort. In other experiments, switching away from unfinished work hurt performance on the next task. The felt cost is better supported than a fixed loss of output."
   - q: "How do I reduce email interruptions at work?"
@@ -28,7 +28,7 @@ cta:
   inline: "If your log shows detours that began with mail that could have waited, change what gets through. BearlyMail gives each email a priority score. The ones scoring 75 or more out of 100 arrive straight away, and mail that can wait is held for set times."
 ---
 
-Email interruptions have a real cost, but it isn't the "23 minutes each" you have probably read. In the most useful study of email alerts, 27 office workers spent nearly 10 minutes on the diversion on average, then another 10 to 15 before focused work resumed. In a lab experiment, interruptions also brought more stress and effort, even though people worked slightly faster.
+Email interruptions have a real cost, but it isn't the "23 minutes each" you have probably read. In the most useful study of email alerts, 27 office workers spent nearly 10 minutes on the diversion on average, then about 16 more before the original task was back on track. In a lab experiment, interruptions also brought more stress and effort, even though people worked slightly faster.
 
 Here is what the best-known studies measured, which numbers get misquoted, how to put a figure on your own day, and six changes that make sense given the evidence.
 
@@ -58,7 +58,7 @@ Here are the main studies, including two that looked at incoming email directly.
 | --- | --- | --- | --- |
 | [Jackson, Dawson and Wilson, 2001](https://hdl.handle.net/2134/495) | 15 employees at one UK firm | Time to get back to the same work rate after an email, judged from screen recordings | 64 seconds on average |
 | [Mark, Gonzalez and Harris, 2005](https://ics.uci.edu/~gmark/CHI2005.pdf) | 24 information workers at one company | Time until interrupted work was resumed, for any type of interruption | 25 min 26 sec on average |
-| [Iqbal and Horvitz, 2007](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) | 27 office workers, two weeks of logs | Time away after responding to an email alert, then time to get back to focused work | Nearly 10 minutes, plus another 10 to 15 |
+| [Iqbal and Horvitz, 2007](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) | 27 office workers, two weeks of logs | Time away after responding to an email alert, then time to get back to focused work | Nearly 10 minutes, plus about 16 more (11 to 12 after an instant message) |
 | [Mark, Gudith and Klocke, 2008](https://ics.uci.edu/~gmark/chi08-mark.pdf) | 48 people in a lab | Speed, errors and stress while answering emails, with and without phone calls or chat messages breaking in | Slightly faster, no clear rise in errors, more stress |
 
 The 64 seconds and the 25 minutes don't contradict each other. One asks how long it takes to get back up to speed once you return. The other asks how long until you return at all. When someone quotes a recovery time, ask which of these they mean.

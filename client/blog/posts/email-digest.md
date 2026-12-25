@@ -185,7 +185,7 @@ We found no study of email digests. Two pieces of research come close.
 
 The first tested phone notifications. In [an experiment by Fitz and colleagues](https://doi.org/10.1016/j.chb.2019.07.016), some of the 237 people got theirs in three bundles a day. They felt more attentive and more productive than people whose phones worked as usual, and their mood was better. Others got no notifications, and they became more anxious. A digest is closer to the bundles, since the information still comes and you know when.
 
-The second asked what makes email feel like a burden. In a [2024 survey](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people counted how many messages of each type they had received in a day. Mail that passed on information or coordinated something, such as a newsletter or a general notice, went with a heavier feeling of email load. Mail with a task in it did not. Digests gather up mail of the first type, but nobody in the survey was testing one, so the link is our reading.
+The second asked what makes email feel like a burden. In a [2024 survey](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people counted how many messages of each type they had received in a day. Mail that only passed on information or coordinated something went with a heavier feeling of email load, and mail with a task in it did not. The authors' examples of the first kind include newsletters, general notices and scheduling. Digests gather up mail of that kind, but nobody in the survey was testing one, so the link is our reading.
 
 Checking email itself in batches has been tested several times, with mixed results. We go through those studies in [email batching](/blog/email-batching/).
 

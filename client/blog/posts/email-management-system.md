@@ -87,7 +87,7 @@ We found no study that compares these systems with each other, so be wary of any
 
 **Elaborate folders do not pay off for finding things.** [IBM researchers](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) tracked 345 people looking for old emails, and complicated folders gave them no advantage. Choose a system with few folders. The exceptions are in [folders or search](/blog/email-folders-vs-search/).
 
-**Set email times help some people and not others.** In a month-long test at [a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), 73 people were encouraged to batch their email and 39 were not. When the month ended, exhaustion was lower in the batching teams, mostly among people with heavy inboxes and people who did not think an instant reply was expected. The gap closed within two weeks. HR had picked the teams by location, which makes this a hint and not proof. The authors would only encourage batching where it fits the job and the reply times people expect.
+**Set email times help some people and not others.** In a month-long test at [a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), 73 people were encouraged to batch their email and 39 were not, and about half of them answered the survey at the end. Exhaustion was then lower in the batching teams, mostly among people with heavy inboxes and people who did not think an instant reply was expected. The gap closed within two weeks. HR had picked the teams by location, which makes this a hint and not proof. The authors would only encourage batching where it fits the job and the reply times people expect.
 
 ## How to match a system to your work
 

@@ -66,7 +66,7 @@ In general, yes. None of the rules described below makes it unlawful to send an 
 
 There is also a practical reason not to feel guilty about your own late sending. Many people work flexible hours by choice, and an evening session can be what makes a school pickup possible. The considerate move is to remove the expectation. Use schedule send, or put this at the top: "Sending this now because it suits my day. Please don't reply until yours starts."
 
-The line matters because receivers tend to read more urgency into an out-of-hours message than the sender intended. Our article on the [email urgency bias](/blog/email-urgency-bias/) covers that gap, and the experiments in which a short note like this one closed it.
+The line matters because receivers tend to read more urgency into an out-of-hours message than the sender intended. Our article on the [email urgency bias](/blog/email-urgency-bias/) covers that gap, and the experiment in which a short note from the sender closed it.
 
 ## What right-to-disconnect laws actually say
 

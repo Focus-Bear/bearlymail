@@ -76,7 +76,7 @@ If your job sits between two rows, [how often should you check email?](/blog/how
 
 ### Does batching work?
 
-It can take some of the stress out of email. In [one experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), 124 adults capped their email at three checks a day for one week and left it open-ended for another. The capped week brought less daily stress. Most of them also found the cap hard to keep, so begin with four sessions if three feels like a leap. [Nine email management strategies](/blog/email-management-strategies/) shows how strong the research is for this and for the other parts of the system.
+It can take some of the stress out of email. In [one experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), 124 adults were asked to cap their email at three checks a day for one week and to check as often as they could for another. The capped week brought less daily stress. Most of them also found the cap hard to keep, so begin with four sessions if three feels like a leap. [Nine email management strategies](/blog/email-management-strategies/) shows how strong the research is for this and for the other parts of the system.
 
 ### Handling urgent mail between sessions
 

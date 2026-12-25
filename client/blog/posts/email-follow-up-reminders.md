@@ -115,7 +115,7 @@ If nothing sets the date for you, three business days is a common convention for
 
 Say you need a signed form by the 20th and signing takes two days. The 20th is too late for a reminder. The 15th gives you time to chase and time to try another route.
 
-This kind of plan has research behind it. A [2024 review](https://doi.org/10.1080/10463283.2024.2334563) pooled 642 tests of plans shaped like "when X happens, I will do Y" and found small to medium-large effects on follow-through. We found none about email among them. Still, it is cheap to try: "When I press send on something I need back, I will set the date before I close the window."
+This kind of plan has research behind it. A [2024 review](https://doi.org/10.1080/10463283.2024.2334563) pooled 642 tests of plans shaped like "when X happens, I will do Y" and found that they help people act on their intentions, by a small margin on average. We found none about email among them. Still, it is cheap to try: "When I press send on something I need back, I will set the date before I close the window."
 
 ### Write the next action into the reminder
 

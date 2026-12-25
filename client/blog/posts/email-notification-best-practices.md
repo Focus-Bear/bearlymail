@@ -60,11 +60,11 @@ Your own table will differ, so fill one in. If you have never done this, your al
 
 **A buzz you ignore can still cost you.** In a [lab experiment](https://www.eurekalert.org/news-releases/595284), people got more wrong on an attention task when their own phone signaled a call or a text, and none of them picked it up. The study can't say what that adds up to in a working day.
 
-**Batches did better than silence.** A [randomized experiment](https://doi.org/10.1016/j.chb.2019.07.016) divided 237 people between normal phone notifications, three batches a day, and none. The batched group reported less stress, a better mood and more control over their phones. Those with nothing coming in saw little of that benefit, and felt more anxious about what they might be missing. The study covered every kind of notification and relied on people's own reports.
+**Batches did better than silence.** A [randomized experiment](https://doi.org/10.1016/j.chb.2019.07.016) divided 237 people between normal phone notifications, hourly batches, three batches a day, and none. Hourly batches changed nothing. The three-batch group reported less stress, better concentration and more control over their phones, though also more worry about missing a notification. Those with nothing coming in saw little of that benefit, and felt more anxious about what they might be missing. The study covered every kind of notification and relied on people's own reports.
 
 **Total silence may change less than you expect.** In a [2025 trial with 205 young Android users](https://doi.org/10.1080/15213269.2024.2334025), people who turned off every app's notifications for a week checked their phones about as often as before.
 
-**A glance is useful.** Office workers in a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) agreed that email alerts were disruptive and still wanted them, to stay aware of new mail. With alerts off, some focused better and others kept looking.
+**A glance is useful.** Office workers in a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) agreed that email alerts were disruptive and still wanted them, to stay aware of new mail. With alerts off, 12 of the 20 opened their inbox less often and 8 opened it more.
 
 Taken together, this points to a middle setting: a few live alerts, and everything else delivered at times you expect.
 

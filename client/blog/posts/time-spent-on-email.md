@@ -43,7 +43,7 @@ This guide puts the main figures side by side, says where each one comes from, a
 | [1 hour 23 minutes a day](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) (2016) | 1 hour 23 minutes | Software logs of 40 employees over about 12 workdays | One company, and phones were not logged |
 | [8.8 hours a week](https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work) (2023) | 1 hour 46 minutes | Microsoft 365 usage data | The heaviest quarter of users only |
 | [About 28% of the workweek](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-social-economy) (2012) | 2 hours 14 minutes | McKinsey estimate | High-skill "interaction workers" only, and old |
-| [11.7 hours a week](https://arxiv.org/abs/2504.11436) (2025) | 2 hours 20 minutes | Microsoft 365 usage data for 6,441 workers at very large firms | The clock runs on through gaps of up to 15 minutes |
+| [11.7 hours a week](https://arxiv.org/abs/2504.11436) (2025) | 2 hours 20 minutes | Microsoft 365 usage data for 6,441 workers at 66 large firms | The clock runs on through gaps of up to 15 minutes |
 | [Three-plus hours a day](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again) on work email (2019) | 3 hours or more | Survey of 1,002 US adults | People guessed their own time |
 
 The second column is our arithmetic. We divided weekly figures by five and took 28% of an eight-hour day.
@@ -53,7 +53,7 @@ These figures do not average out to a true answer, because they count different 
 ## Why the figures disagree
 
 - **When the clock stops.** In the 2016 study it stopped when the person switched to another window, or after five minutes without touching the keyboard or mouse. For the 11.7 hours, a session ran on until 15 minutes had passed without an email being opened. Picture someone who opens one message every ten minutes all morning. The first rule might count 20 minutes. The second counts the whole morning.
-- **Who was measured.** A research division, the heaviest quarter of users and staff at very large firms are three different crowds.
+- **Who was measured.** A research division, the heaviest quarter of users and staff at large firms are three different crowds.
 - **Whether anyone measured.** Adobe asked people to guess, and McKinsey published an estimate.
 - **Which email counts.** Adobe also asked about personal email, which added more than two hours a day. The 2016 study left out phones, although everyone in it said they mainly used a computer for email.
 

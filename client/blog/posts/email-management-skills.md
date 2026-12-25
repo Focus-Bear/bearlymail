@@ -120,7 +120,7 @@ Take one theme a week, so you can tell what helped. The order suits someone star
 
 **Week 4: time control.** Set your checking times, then turn off email notifications on your phone and computer, or limit them to the people who matter. If your job involves urgent email, first agree with your manager how those messages will reach you.
 
-Pin each practice to a moment that already exists in your day, in the form "when this happens, I do that". For example: "When I open my laptop after lunch, I triage for 15 minutes." In a [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563), people who made plans in this form were more likely to do what they intended, by a small to medium-large margin. We did not find a test that involved email.
+Pin each practice to a moment that already exists in your day, in the form "when this happens, I do that". For example: "When I open my laptop after lunch, I triage for 15 minutes." In a [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563), people who made plans in this form were more likely to do what they intended, by a small margin on average. We did not find a test that involved email.
 
 If you miss a few days, pick up at the same week.
 

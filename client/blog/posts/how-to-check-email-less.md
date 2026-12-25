@@ -62,7 +62,7 @@ Then add a backstop, because alerts only cover people you thought of. Tell your 
 
 ### Why not switch off every alert?
 
-You can, and it suits some people. Others go and look more often. In a [two-week field study](https://doi.org/10.1145/1718918.1718926), office workers had their email alerts switched off. The quiet helped some of them focus and sent others to the inbox more often than before. If that sounds like you, keep a few well-chosen alerts on. A quiet phone then tells you that nobody on your list has written.
+You can, and it suits some people. Others go and look more often. In a [two-week field study](https://doi.org/10.1145/1718918.1718926), office workers had their email alerts switched off for the second week. Twelve of the 20 then opened the inbox less often, and eight opened it more often than before. If that sounds like you, keep a few well-chosen alerts on. A quiet phone then tells you that nobody on your list has written.
 
 ## Step 3: Take away the reasons to open your inbox
 

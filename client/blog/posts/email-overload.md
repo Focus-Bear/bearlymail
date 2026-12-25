@@ -56,7 +56,7 @@ If you only attack volume, the inbox stays cluttered with half-finished tasks. I
 
 Microsoft publishes figures from its own business customers. Its 2025 report put the average at [117 emails received a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) for each Microsoft 365 worker, most of them skimmed in under a minute. People on other systems are not in the count, so read it as a rough reference point for office work. Messages to 20 or more people rose 7% in a year, while one-to-one threads fell 5%.
 
-What kind of mail it is matters too. In a [2024 paper by Marcel Kern and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people went through their own inboxes and counted messages by type. Messages that only coordinated or passed on information added to the feeling of a high email load. Messages carrying a work task did not. The authors' examples of the first kind include newsletters, general notices and scheduling, which is why step 2 below goes after newsletters and notices first. The survey was a single snapshot of volunteers, so it shows a link and cannot prove a cause.
+What kind of mail it is matters too. In a [2024 paper by Marcel Kern and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people went through their own inboxes and counted messages by type. People who got more messages that only coordinated or passed on information felt a higher email load. Messages carrying a work task did not. The authors' examples of the first kind include newsletters, general notices and scheduling, which is why step 2 below goes after newsletters and notices first. The survey was a single snapshot of volunteers, so it shows a link and cannot prove a cause.
 
 There is a wider set of figures, with the source of each, in [how much time we really spend on email](/blog/time-spent-on-email/).
 
@@ -146,7 +146,7 @@ This is the fix for overload in its original sense. The inbox should hold mail y
 - **Things you are waiting for** get a "Waiting" label or category that you look through twice a week.
 - **Reference material** goes to the archive. You do not need a folder tree for it: [the research on filing](/blog/email-folders-vs-search/) favors search.
 
-In the 1996 study, the five people who cleared their inbox every day kept about 43 items in it and had the fewest problems with email. The authors suspected this only works when less mail comes in, which is another reason to do step 2 first.
+In the 1996 study, the five people who cleared their inbox every day kept about 43 items in it, few enough to use as a to-do list, though it took constant upkeep. The authors suspected this only works when less mail comes in, which is another reason to do step 2 first.
 
 ### 5. Check in sessions
 

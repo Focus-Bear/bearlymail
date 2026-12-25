@@ -20,7 +20,7 @@ faq:
   - q: "Is it okay to not reply to every email?"
     a: "Yes. Updates, newsletters, group threads and most messages where you are only copied in need no answer. For the others, a short reply now can be kinder than a perfect one in three weeks. If you know you will not do what someone asked, tell them briefly so they can ask somebody else."
   - q: "How do I stop emails from stressing me out?"
-    a: "Cut down what can reach you, then cut down how often you look. Turn off alerts, unsubscribe from senders you never read, and check at a few set times. In one experiment people felt less stressed when they checked three times a day. Other studies found no benefit, so give it a week and see how you feel."
+    a: "Cut down what can reach you, then cut down how often you look. Turn off alerts, unsubscribe from senders you never read, and check at a few set times. In one experiment people felt less stressed in a week when they were asked to check only three times a day. Other studies found no benefit, so give it a week and see how you feel."
 quote: "My best move when everything is too much is to leave the desk. I take a piece of paper, do a lap of the block, and come back once I know what comes first. It doesn't feel like a serious response to a crisis. It beats sitting there switching from one thing to another and finishing none of them."
 cta:
   heading: "See the few that need you first"

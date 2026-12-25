@@ -61,7 +61,7 @@ You can, if overnight messages often change your plans. In that case, scan for f
 
 ### What to do between sessions
 
-Close the tab or the app, and turn off email alerts on your computer and phone. An alert costs far more than the glance it asks for. In a study that [recorded 27 people's computer use for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), answering an email alert led to nearly ten minutes away from the task, and it took another 10 to 15 to be properly back in it. The study is small, from 2007, and the times varied a lot.
+Close the tab or the app, and turn off email alerts on your computer and phone. An alert costs far more than the glance it asks for. In a study that [recorded 27 people's computer use for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), answering an email alert led to nearly ten minutes away from the task, and it took about 16 more to be properly back in it. The study is small, from 2007, and the times varied a lot.
 
 Some people find that with the alerts gone they check even more, just in case. If that happens to you, put a note with your next session time where you can see it. The settings for each device are in [turn off email notifications](/blog/turn-off-email-notifications/).
 

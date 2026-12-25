@@ -142,7 +142,7 @@ Two of those together is a cue to spend 15 minutes in the Snoozed list, applying
 
 ## When to schedule email, and when to just send it
 
-The strongest case for Schedule send is after-hours email. When a non-urgent work message arrives after hours, the person who gets it tends to think a reply is wanted sooner than the sender does. [The research behind that](https://lbsresearch.london.edu/id/eprint/1928/) relied mostly on imagined or recalled emails, and we go through it in [email urgency bias](/blog/email-urgency-bias/). A message written at 10 p.m. and delivered at 8:30 a.m. asks nothing of anyone's evening.
+The strongest case for Schedule send is after-hours email. When a non-urgent work message arrives after hours, the person who gets it tends to think a reply is wanted sooner than the sender does. [The research behind that](https://lbsresearch.london.edu/id/eprint/1928/) relied on imagined or recalled emails, not real inboxes, and we go through it in [email urgency bias](/blog/email-urgency-bias/). A message written at 10 p.m. and delivered at 8:30 a.m. asks nothing of anyone's evening.
 
 The same research found that a short note from the sender closed the gap. So if you would rather send it now, say when you need the answer: "This can wait until Thursday."
 

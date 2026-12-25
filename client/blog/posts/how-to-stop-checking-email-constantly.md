@@ -64,7 +64,7 @@ At the end of day two, count the letters and the check marks. Say you have 36 le
 
 An if-then plan, which psychologists call an implementation intention, ties an action to a moment: "When X happens, I will do Y." The idea is that [the moment itself then sets off the action](https://doi.org/10.1037/0003-066X.54.7.493), so you have less to decide while the urge is pulling at you.
 
-A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that these plans help people follow through on their goals, with effects from small to medium-large. We found no test that involved email. Expect some help, and keep the plans you catch yourself using.
+A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that these plans help people follow through on their goals. The average effect on behavior was small. We found no test that involved email. Expect some help, and keep the plans you catch yourself using.
 
 Write one for each of your top triggers. Borrow these if they fit.
 
@@ -97,7 +97,7 @@ You probably reach your inbox the same way each time: the same tab, the same cor
 
 There are more ideas like these, along with alerts for the few people who matter, in [how to check email less](/blog/how-to-check-email-less/).
 
-Turn off new-mail alerts too, but don't expect that to do the whole job. In a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025) with 205 young adults who wanted less screen time, those who switched off every app notification for a week checked their phones as often as before. They did say they checked less on autopilot, and they worried more about missing something. The trial was about phones in general, not email. An older [Microsoft field study](https://doi.org/10.1145/1718918.1718926) did look at email alerts, and found that without them some office workers focused better while others broke off more often to look.
+Turn off new-mail alerts too, but don't expect that to do the whole job. In a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025) with 205 young adults who wanted less screen time, those who switched off every app notification for a week checked their phones as often as before. They did say they checked less on autopilot, and they worried more about missing something. The trial was about phones in general, not email. An older [Microsoft field study](https://doi.org/10.1145/1718918.1718926) did look at email alerts, and found that without them most office workers opened their inbox less often, while others broke off more often to look.
 
 So if your sheet is mostly A's, alerts are the place to act. If it is mostly G's, H's or W's, your if-then plans and the next section matter more.
 

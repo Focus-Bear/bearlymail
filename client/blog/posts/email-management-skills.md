@@ -161,7 +161,7 @@ And if email causes you real dread, or you avoid it for days, that is a differen
 
 ## Your first practice session
 
-Set a timer for 15 minutes and triage your newest 20 emails. Give each one an outcome, answer only what takes two minutes, and put a date on anything bigger. Do the same tomorrow, and you have started week 1.
+Set a timer for 15 minutes and triage your newest 20 emails. Give each one an outcome, answer only what takes two minutes, and put a date on anything bigger. Do the same tomorrow, and you have started week 1. When you want a full day planned around these skills, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) lays one out hour by hour.
 
 More practical guides are in the [email at work](/blog/category/email-at-work/) section.
 

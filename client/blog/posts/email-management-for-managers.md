@@ -120,7 +120,7 @@ The evidence on whether fixed sessions reduce stress is mixed, and the [email ba
 
 ## Set the norms only a manager can set
 
-Your team reads your behavior as policy, including the hour you send things. In [experiments on work email sent in the evening or at the weekend](https://lbsresearch.london.edu/id/eprint/1928/), people who received a non-urgent message felt more hurry than the sender had in mind, and a short note from the sender about timing closed the gap. The research did not test whether it is worse when the sender is the boss, but it only costs you a sentence to assume so.
+Your team reads your behavior as policy, including the hour you send things. In [experiments on work email sent in the evening or on a weekend](https://lbsresearch.london.edu/id/eprint/1928/), people who received a non-urgent message felt more hurry than the sender had in mind, and a short note from the sender about timing closed the gap. The research did not test whether it is worse when the sender is the boss, but it only costs you a sentence to assume so.
 
 Say these four things out loud, then write them down:
 

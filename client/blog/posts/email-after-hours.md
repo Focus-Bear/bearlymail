@@ -109,7 +109,7 @@ Evening checking is often an attempt to quiet a worry about something unfinished
 
 ### 6. If you do work in the evening, keep it from spreading
 
-Write your replies and schedule them to send in the morning. You clear them tonight, and nobody else gets a late message to wonder about. Set a timer for the session, 30 minutes for example, and close the inbox when it rings.
+Write your replies and schedule them to send in the morning. Outlook and Gmail can both do it, and our guide to [Gmail Schedule send](/blog/gmail-snooze-and-schedule-send/) has the steps. You clear them tonight, and nobody else gets a late message to wonder about. Set a timer for the session, 30 minutes for example, and close the inbox when it rings.
 
 <!-- cta -->
 
@@ -130,7 +130,7 @@ For a fuller set of agreements, including response windows and cc rules, see [te
 - **On-call and emergency roles.** Availability is the job. The useful questions there are rotation, compensation and a clear end to each shift.
 - **Teams across time zones.** Someone's morning is always someone's night. Agree response windows by local working hours and lean on scheduled sending.
 - **People who prefer a split day.** If an hour of email at 9 pm buys you a free afternoon and you can stop thinking about it afterward, the research does not say you are harming yourself. Watch the expectation and whether you can switch off.
-- **Owners and freelancers.** Nobody else sets your expectations, which helps and hurts. A stated reply window in your onboarding email does the work a team rule would.
+- **Owners and freelancers.** Nobody else sets your expectations, which helps and hurts. A stated reply window in your onboarding email does the work a team rule would, and [email management for freelancers](/blog/email-management-for-freelancers/) has one to copy.
 
 ## A short plan for this week
 

@@ -39,14 +39,14 @@ The term comes from a 2021 paper by Laura Giurge and Vanessa Bohns, titled "You 
 Three findings matter for your inbox:
 
 1. **Receivers overestimated.** People who received a non-urgent work email thought the sender wanted a reply sooner than the sender did.
-2. **Timing mattered.** The gap showed up reliably for email sent in the evening or at the weekend. For email sent during working hours the results were mixed: some of the studies found a gap and others did not.
+2. **Timing mattered.** The gap showed up reliably for email sent in the evening or on a weekend. For email sent during working hours the results were mixed: some of the studies found a gap and others did not.
 3. **It had a cost, and a cheap fix.** The bias was linked to lower well-being through greater stress. A brief note from the sender about response expectations reduced it.
 
 ### What the research does not show
 
 The experiments were mostly scenario-based. Participants imagined sending or receiving a message, so this is not a record of observed behavior in real inboxes. The gap was measured on rating scales, such as 1 to 7, so be wary of any article that tells you how many hours people are out by.
 
-Most of the experiments asked about non-urgent email. One compared urgent and non-urgent messages at the weekend. Receivers overestimated the rush on both, but senders and receivers alike put urgent mail well ahead. So the bias is no reason to sit on a message that says it is urgent.
+Most of the experiments asked about non-urgent email. One compared urgent and non-urgent messages sent on a weekend. Receivers overestimated the rush on both, but senders and receivers alike put urgent mail well ahead. So the bias is no reason to sit on a message that says it is urgent.
 
 ## Why a neutral message feels like a demand
 

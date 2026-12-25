@@ -101,7 +101,7 @@ An email that needs 40 minutes of work is a task. Leaving it in the inbox, marke
 
 Write the task as an action, not a subject line. "Re: Re: Q1 numbers" tells you nothing on Thursday. "Check Q1 travel figure and reply to Aisha, Thu 2 pm" does. Archive the message once the task exists, and include enough detail to find it again.
 
-The time matters as much as the wording. "Reply to Aisha" with no day attached is the same open question in a different list. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) covers the reasons, and the ways to turn an email into a task in Gmail and Outlook.
+The time matters as much as the wording. "Reply to Aisha" with no day attached is the same open question in a different list. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) covers the reasons, and the ways to turn an email into a task in Gmail and Outlook. If your work runs on Outlook, our [Outlook email management tips](/blog/outlook-email-management-tips/) cover more settings that support this routine.
 
 <!-- cta -->
 

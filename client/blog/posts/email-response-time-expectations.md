@@ -83,7 +83,7 @@ That helps in both directions. If a colleague normally answers in two days, day 
 
 ## Senders often expect less speed than you think
 
-Reply-time data shows what people do. What senders want is a separate question, and we are not good at guessing it. [Giurge and Bohns (2021)](https://lbsresearch.london.edu/id/eprint/1928/) put about 4,000 people in the position of a sender or a receiver, across eight experiments. When the email went out in the evening or at the weekend, receivers believed the sender wanted an answer sooner than senders said they did. When it went out during the working day, some of the experiments found that gap and some did not.
+Reply-time data shows what people do. What senders want is a separate question, and we are not good at guessing it. [Giurge and Bohns (2021)](https://lbsresearch.london.edu/id/eprint/1928/) put about 4,000 people in the position of a sender or a receiver, across eight experiments. When the email went out in the evening or on a weekend, receivers believed the sender wanted an answer sooner than senders said they did. When it went out during the working day, some of the experiments found that gap and some did not.
 
 One line from the sender, saying the message was not urgent and could wait, made the gap smaller.
 
@@ -133,7 +133,7 @@ A simple routine:
 3. Keep one channel open for real emergencies (phone, or a chat mention) and tell people what it is.
 4. Before you finish for the day, scan for anything from a client or your manager that has had no acknowledgment.
 
-The guide to [email batching](/blog/email-batching/) has the full setup and the evidence for and against it.
+The guide to [email batching](/blog/email-batching/) has the full setup and the evidence for and against it. For a sample workday with the sessions in place, see [the best way to manage work emails](/blog/best-way-to-manage-work-emails/).
 
 <!-- cta -->
 

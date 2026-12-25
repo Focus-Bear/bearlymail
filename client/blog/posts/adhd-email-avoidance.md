@@ -127,7 +127,7 @@ Keep a short paper list of the two or three emails you are avoiding most. Once y
 
 Avoidance feeds on a guess about the other person: they are angry, they have given up on you, a late reply is worse than none. From outside the inbox you cannot check any of it.
 
-One part of the guess has been tested. When a work email could wait and landed in the evening or at the weekend, [receivers gave themselves a tighter deadline](/blog/email-urgency-bias/) than the sender had in mind. That says nothing about a deadline you have already missed, but the clock in your head may be running fast.
+One part of the guess has been tested. When a work email could wait and landed in the evening or on a weekend, [receivers gave themselves a tighter deadline](/blog/email-urgency-bias/) than the sender had in mind. That says nothing about a deadline you have already missed, but the clock in your head may be running fast.
 
 When you do reply late, apologize once, briefly, and move to the content. [Getting past email guilt](/blog/sorry-for-the-late-reply/) has example wording.
 

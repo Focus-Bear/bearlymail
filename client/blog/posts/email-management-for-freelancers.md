@@ -101,7 +101,7 @@ It is much easier to set expectations at the start than to change them in month 
 
 Three details make it work. It names times, it gives a real route for emergencies, and it asks for something specific in return.
 
-With clients you already have, ask: "Is a reply by the next working day fine for routine questions?" You may be answering faster than anyone wants. It is easy to [overestimate how soon a sender expects a reply](/blog/email-urgency-bias/), above all when the email arrives in the evening or at the weekend.
+With clients you already have, ask: "Is a reply by the next working day fine for routine questions?" You may be answering faster than anyone wants. It is easy to [overestimate how soon a sender expects a reply](/blog/email-urgency-bias/), above all when the email arrives in the evening or on a weekend.
 
 ### When a client emails at night
 

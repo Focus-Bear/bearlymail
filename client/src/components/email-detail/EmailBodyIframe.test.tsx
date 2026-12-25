@@ -266,4 +266,20 @@ describe('inline image lightbox', () => {
     });
     expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it('opens a focused body image with Enter and gives it focus back on close', () => {
+    const { screenshot } = renderEmailWithScreenshot();
+    const focus = vi.spyOn(screenshot, 'focus');
+
+    act(() => {
+      screenshot.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    });
+    expect(document.querySelector('[role="dialog"] img')?.getAttribute('src')).toBe(SCREENSHOT_SRC);
+    expect(focus).not.toHaveBeenCalled();
+
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    expect(focus).toHaveBeenCalledTimes(1);
+  });
 });

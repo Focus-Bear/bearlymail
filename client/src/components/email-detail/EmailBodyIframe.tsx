@@ -8,10 +8,11 @@ import { EVENT_ERROR, EVENT_FONTS_LOADING_DONE, EVENT_LOAD, STRING_NONE } from '
 import { attachInlineImageLightbox, LightboxImage, OpenImageLightbox } from './enlargeableEmailImages';
 import { InlineImageLightbox } from './InlineImageLightbox';
 
-/** The email images open in the lightbox, and which one is showing. */
+/** The email images open in the lightbox, which one is showing, and what gets focus back. */
 interface LightboxState {
   images: LightboxImage[];
   index: number;
+  returnFocusTo: HTMLElement | null;
 }
 
 interface EmailBodyIframeProps {
@@ -144,16 +145,21 @@ export const EmailBodyIframe: React.FC<EmailBodyIframeProps> = ({ html, minHeigh
 };
 
 /**
- * Opens the email's enlargeable images in the preview lightbox when clicked. `documentKey`
- * changes whenever the iframe gets a new document, so the click wiring follows it. Returns the
- * lightbox to render (or null while closed).
+ * Opens the email's enlargeable images in the preview lightbox. `documentKey` changes whenever
+ * the iframe gets a new document, so the wiring follows it. Returns the lightbox to render (or
+ * null while closed).
  */
 function useInlineImageLightbox(
   iframeRef: React.RefObject<HTMLIFrameElement | null>,
   documentKey: string,
 ): React.ReactElement | null {
+  const { t } = useTranslation();
+  const unnamedImageLabel = t('emailDetail.inlineImage');
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
-  const openLightbox = useCallback<OpenImageLightbox>((images, index) => setLightbox({ images, index }), []);
+  const openLightbox = useCallback<OpenImageLightbox>(
+    (images, index, returnFocusTo) => setLightbox({ images, index, returnFocusTo }),
+    [],
+  );
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const showLightboxImage = useCallback(
     (index: number) => setLightbox(current => (current ? { ...current, index } : current)),
@@ -165,8 +171,8 @@ function useInlineImageLightbox(
     if (!iframe) {
       return undefined;
     }
-    return whenEmailDocumentParsed(iframe, doc => attachInlineImageLightbox(doc, openLightbox));
-  }, [iframeRef, documentKey, openLightbox]);
+    return whenEmailDocumentParsed(iframe, doc => attachInlineImageLightbox(doc, openLightbox, unnamedImageLabel));
+  }, [iframeRef, documentKey, openLightbox, unnamedImageLabel]);
 
   if (!lightbox) {
     return null;
@@ -177,6 +183,7 @@ function useInlineImageLightbox(
       index={lightbox.index}
       onIndexChange={showLightboxImage}
       onClose={closeLightbox}
+      returnFocusTo={lightbox.returnFocusTo}
     />
   );
 }

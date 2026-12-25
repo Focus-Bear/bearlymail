@@ -20,13 +20,32 @@ function Harness({
   images = IMAGES,
   startAt = 0,
   onClose = vi.fn(),
+  returnFocusTo = null,
 }: {
   images?: LightboxImage[];
   startAt?: number;
   onClose?: () => void;
+  returnFocusTo?: HTMLElement | null;
 }) {
   const [index, setIndex] = useState(startAt);
-  return <InlineImageLightbox images={images} index={index} onIndexChange={setIndex} onClose={onClose} />;
+  return (
+    <InlineImageLightbox
+      images={images}
+      index={index}
+      onIndexChange={setIndex}
+      onClose={onClose}
+      returnFocusTo={returnFocusTo}
+    />
+  );
+}
+
+/** A focused button on the page behind the lightbox. */
+function focusedPageButton(): HTMLElement {
+  const button = document.createElement('button');
+  document.body.appendChild(button);
+  onTestFinished(() => button.remove());
+  button.focus();
+  return button;
 }
 
 function shownImage(): HTMLImageElement {
@@ -92,6 +111,54 @@ describe('InlineImageLightbox', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(inboxShortcut).not.toHaveBeenCalled();
     window.removeEventListener('keydown', inboxShortcut);
+  });
+
+  it('gives focus back to the image it was opened from', () => {
+    const { unmount } = render(<Harness returnFocusTo={focusedPageButton()} />);
+    expect(screen.getByRole('dialog')).toHaveFocus();
+
+    unmount();
+
+    expect(document.querySelector('button')).toHaveFocus();
+  });
+
+  it('leaves focus to the page when it was opened with the mouse', () => {
+    focusedPageButton();
+    const { unmount } = render(<Harness />);
+
+    unmount();
+
+    expect(document.body).toHaveFocus();
+  });
+
+  it('keeps Tab among its own buttons', () => {
+    const pageButton = focusedPageButton();
+    render(<Harness startAt={1} />);
+    const close = screen.getByLabelText('emailDetail.closePreview');
+    const next = screen.getByLabelText('emailDetail.nextImage');
+
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(next).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(next).toHaveFocus();
+
+    // Between two of its buttons the browser moves focus itself.
+    close.focus();
+    expect(fireEvent.keyDown(document, { key: 'Tab' })).toBe(true);
+
+    // Focus that got out, for example because the button it was on is gone, comes back in.
+    pageButton.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(close).toHaveFocus();
+  });
+
+  it("keeps the email's text out of analytics autocapture", () => {
+    render(<Harness />);
+
+    expect(screen.getByRole('dialog').getAttribute('aria-label')).toContain('Bug report form');
+    expect(screen.getByRole('dialog')).toHaveClass('ph-no-capture');
   });
 
   it('closes when the backdrop is clicked but not when the image is', () => {

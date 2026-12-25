@@ -1,4 +1,4 @@
-import { EVENT_CLICK, EVENT_LOAD } from 'constants/strings';
+import { EVENT_CLICK, EVENT_KEYDOWN, EVENT_LOAD, KEY_ENTER, KEY_SPACE } from 'constants/strings';
 
 /**
  * Images smaller than this (either side, in CSS px) are not opened in the lightbox: tracking
@@ -12,6 +12,7 @@ export const ENLARGEABLE_IMAGE_CURSOR = 'zoom-in';
 const IMAGE_TAG_NAME = 'IMG';
 const LINK_WITH_TARGET_SELECTOR = 'a[href]';
 const CURSOR_PROPERTY = 'cursor';
+const PROBE_EVENT = 'bearlymail-probe';
 
 /** An image from an email body, as the lightbox shows it. */
 export interface LightboxImage {
@@ -19,8 +20,11 @@ export interface LightboxImage {
   alt: string;
 }
 
-/** Called with every enlargeable image in the email and the index of the one clicked. */
-export type OpenImageLightbox = (images: LightboxImage[], index: number) => void;
+/**
+ * Called with every enlargeable image in the email, the index of the one opened, and what gets
+ * focus back when the lightbox closes (null: nothing in the email).
+ */
+export type OpenImageLightbox = (images: LightboxImage[], index: number, returnFocusTo: HTMLElement | null) => void;
 
 /**
  * Elements inside the email iframe belong to that frame's realm, so `instanceof HTMLImageElement`
@@ -64,21 +68,45 @@ export function enlargeableImages(doc: Document): HTMLImageElement[] {
 }
 
 function toLightboxImage(image: HTMLImageElement): LightboxImage {
-  return { src: image.currentSrc || image.src, alt: image.alt };
+  return { src: image.currentSrc || image.src, alt: image.alt.trim() };
 }
 
-/** Shows the zoom cursor on the images that open in the lightbox. */
-function markEnlargeableImages(doc: Document): void {
-  enlargeableImages(doc).forEach(image => image.style.setProperty(CURSOR_PROPERTY, ENLARGEABLE_IMAGE_CURSOR));
+/** Shows the zoom cursor on an image and makes it a button for the keyboard and screen readers. */
+function markEnlargeableImage(image: HTMLImageElement, unnamedImageLabel: string): void {
+  image.style.setProperty(CURSOR_PROPERTY, ENLARGEABLE_IMAGE_CURSOR);
+  image.tabIndex = 0;
+  image.setAttribute('role', 'button');
+  if (!image.alt.trim()) {
+    image.setAttribute('aria-label', unnamedImageLabel);
+  }
 }
 
 /**
- * Makes the enlargeable images in a rendered email open in the lightbox when clicked. Everything
- * runs from this (the parent) document: the email's sandbox has no `allow-scripts`, its HTML is
- * not touched, and listeners are added to its already-sanitised DOM through `allow-same-origin`.
- * Returns a cleanup that removes the listeners.
+ * False in Safari versions with WebKit bug 218086, which never call this page's listeners on a
+ * document sandboxed without `allow-scripts`.
  */
-export function attachInlineImageLightbox(doc: Document, openLightbox: OpenImageLightbox): () => void {
+function canHearEvents(doc: Document): boolean {
+  let isHeard = false;
+  doc.addEventListener(PROBE_EVENT, () => (isHeard = true), { once: true });
+  doc.dispatchEvent(new Event(PROBE_EVENT));
+  return isHeard;
+}
+
+/**
+ * Makes the enlargeable images in a rendered email open in the lightbox when clicked, or with
+ * Enter or Space. Everything runs from this (the parent) document: the email's sandbox has no
+ * `allow-scripts`, and listeners are added to its already-sanitised DOM through
+ * `allow-same-origin`. Where they can't work the images stay as they are, so nothing looks
+ * clickable that isn't. Returns a cleanup that removes the listeners.
+ */
+export function attachInlineImageLightbox(
+  doc: Document,
+  openLightbox: OpenImageLightbox,
+  unnamedImageLabel: string
+): () => void {
+  if (!canHearEvents(doc)) {
+    return () => {};
+  }
   const handleClick = (event: MouseEvent) => {
     const { target } = event;
     if (!isImageElement(target) || !isEnlargeableImage(target)) {
@@ -90,21 +118,32 @@ export function attachInlineImageLightbox(doc: Document, openLightbox: OpenImage
       return;
     }
     event.preventDefault();
-    openLightbox(images.map(toLightboxImage), index);
+    // `detail` is 0 for a click without a pointer. After a mouse click focus must not go back into
+    // the email: the inbox shortcuts don't hear keys pressed in there.
+    openLightbox(images.map(toLightboxImage), index, event.detail === 0 ? target : null);
+  };
+  const handleKeyDown = (event: KeyboardEvent) => {
+    const isActivation = event.key === KEY_ENTER || event.key === KEY_SPACE;
+    if (isActivation && isImageElement(event.target) && isEnlargeableImage(event.target)) {
+      event.preventDefault();
+      event.target.click();
+    }
   };
   // Image load events do not bubble, so listen in the capture phase; an image only knows its size
   // (and so whether it is enlargeable) once it has loaded.
   const handleLoad = (event: Event) => {
-    if (isImageElement(event.target)) {
-      markEnlargeableImages(doc);
+    if (isImageElement(event.target) && isEnlargeableImage(event.target)) {
+      markEnlargeableImage(event.target, unnamedImageLabel);
     }
   };
 
-  markEnlargeableImages(doc);
+  enlargeableImages(doc).forEach(image => markEnlargeableImage(image, unnamedImageLabel));
   doc.addEventListener(EVENT_CLICK, handleClick);
+  doc.addEventListener(EVENT_KEYDOWN, handleKeyDown);
   doc.addEventListener(EVENT_LOAD, handleLoad, true);
   return () => {
     doc.removeEventListener(EVENT_CLICK, handleClick);
+    doc.removeEventListener(EVENT_KEYDOWN, handleKeyDown);
     doc.removeEventListener(EVENT_LOAD, handleLoad, true);
   };
 }

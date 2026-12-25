@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { theme } from 'theme/theme';
 
+import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
 import { COLOR_WHITE_FULL } from 'constants/colors';
 import { EMOJI_CLOSE } from 'constants/emojis';
 import { Z_INDEX_MODAL_OVERLAY } from 'constants/numbers';
-import { EVENT_KEYDOWN, KEY_ARROW_LEFT, KEY_ARROW_RIGHT, KEY_ESCAPE } from 'constants/strings';
+import { EVENT_KEYDOWN, KEY_ARROW_LEFT, KEY_ARROW_RIGHT, KEY_ESCAPE, KEY_TAB } from 'constants/strings';
 
 const BG_OVERLAY = `rgba(0, 0, 0, 0.85)`;
 const BG_TOOLBAR = `rgba(0, 0, 0, 0.6)`;
@@ -14,12 +15,16 @@ const BG_CONTROL_BUTTON = `rgba(255, 255, 255, 0.15)`;
 const CONTROL_BUTTON_SIZE_PX = 32;
 const STEP_BUTTON_SIZE_PX = 44;
 const STEP_ICON_SIZE_PX = 24;
+/** Everything Tab can reach in the lightbox (the iframe is the PDF viewer). */
+const TAB_STOP_SELECTOR = 'button:not(:disabled), iframe';
 
 interface PreviewLightboxProps {
   /** Shown in the toolbar (a filename, or an image's alt text). */
   title: string;
   ariaLabel: string;
   onClose: () => void;
+  /** What gets focus back on close; by default what had it before. Null leaves focus to the page. */
+  returnFocusTo?: HTMLElement | null;
   /** Extra toolbar buttons shown before Close (e.g. Download). */
   toolbarActions?: React.ReactNode;
   /** Steps to the previous item; omit when there is no previous item. */
@@ -152,14 +157,48 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ src, alt }) => (
 );
 
 /**
+ * Moves focus into the lightbox so keys reach this document (after a click inside an email's
+ * iframe it would otherwise stay in the iframe, whose key events never do), and back on close.
+ */
+function useLightboxFocus(dialogRef: React.RefObject<HTMLDivElement | null>, returnFocusTo?: HTMLElement | null): void {
+  useEffect(() => {
+    const opener = returnFocusTo === undefined ? (document.activeElement as HTMLElement | null) : returnFocusTo;
+    dialogRef.current?.focus();
+    return () => opener?.focus();
+  }, [dialogRef, returnFocusTo]);
+}
+
+/**
+ * Keeps Tab inside the lightbox. Behind it the page is covered but still works, so a control
+ * reached there would be pressed unseen.
+ */
+function keepTabInside(event: KeyboardEvent, dialog: HTMLElement | null): void {
+  const tabStops = Array.from(dialog?.querySelectorAll<HTMLElement>(TAB_STOP_SELECTOR) ?? []);
+  const lastIndex = tabStops.length - 1;
+  const current = tabStops.indexOf(document.activeElement as HTMLElement);
+  if (current !== -1 && current !== (event.shiftKey ? 0 : lastIndex)) {
+    return;
+  }
+  event.preventDefault();
+  tabStops[event.shiftKey ? lastIndex : 0]?.focus();
+}
+
+/**
  * Handles every key while the lightbox is open. It is modal, so no key reaches the inbox's own
  * window-level shortcuts underneath (Esc there would also close the email; arrows would move the
  * inbox selection).
  */
-function useLightboxKeys(onClose: () => void, onPrevious?: () => void, onNext?: () => void): void {
+function useLightboxKeys(
+  dialogRef: React.RefObject<HTMLDivElement | null>,
+  { onClose, onPrevious, onNext }: Pick<PreviewLightboxProps, 'onClose' | 'onPrevious' | 'onNext'>
+): void {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       event.stopPropagation();
+      if (event.key === KEY_TAB) {
+        keepTabInside(event, dialogRef.current);
+        return;
+      }
       const action = { [KEY_ESCAPE]: onClose, [KEY_ARROW_LEFT]: onPrevious, [KEY_ARROW_RIGHT]: onNext }[event.key];
       if (!action) {
         return;
@@ -170,7 +209,7 @@ function useLightboxKeys(onClose: () => void, onPrevious?: () => void, onNext?: 
     // Capture phase on the document runs before the inbox's window listeners.
     document.addEventListener(EVENT_KEYDOWN, handleKeyDown, true);
     return () => document.removeEventListener(EVENT_KEYDOWN, handleKeyDown, true);
-  }, [onClose, onPrevious, onNext]);
+  }, [dialogRef, onClose, onPrevious, onNext]);
 }
 
 /**
@@ -182,6 +221,7 @@ export const PreviewLightbox: React.FC<PreviewLightboxProps> = ({
   title,
   ariaLabel,
   onClose,
+  returnFocusTo,
   toolbarActions,
   onPrevious,
   onNext,
@@ -190,17 +230,14 @@ export const PreviewLightbox: React.FC<PreviewLightboxProps> = ({
 }) => {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
-  useLightboxKeys(onClose, onPrevious, onNext);
-
-  // Take focus so keys reach this document: after a click inside an email's iframe, focus would
-  // otherwise stay in the iframe, whose key events never reach this document.
-  useEffect(() => {
-    dialogRef.current?.focus();
-  }, []);
+  useLightboxKeys(dialogRef, { onClose, onPrevious, onNext });
+  useLightboxFocus(dialogRef, returnFocusTo);
 
   return (
+    // PostHog records this label, a file name or text from the email, with every click inside.
     <div
       ref={dialogRef}
+      className={POSTHOG_NO_CAPTURE_CLASS}
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel}

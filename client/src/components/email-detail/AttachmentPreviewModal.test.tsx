@@ -88,6 +88,19 @@ describe('AttachmentPreviewModal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('gives focus back to the attachment it was opened from', () => {
+    const attachmentButton = document.createElement('button');
+    document.body.appendChild(attachmentButton);
+    attachmentButton.focus();
+    const { unmount } = render(<AttachmentPreviewModal {...defaultProps} />);
+    expect(screen.getByRole('dialog')).toHaveFocus();
+
+    unmount();
+
+    expect(attachmentButton).toHaveFocus();
+    attachmentButton.remove();
+  });
+
   it('calls onClose when overlay background is clicked', () => {
     const onClose = vi.fn();
     const { container } = render(<AttachmentPreviewModal {...defaultProps} onClose={onClose} />);

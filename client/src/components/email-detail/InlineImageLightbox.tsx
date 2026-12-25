@@ -10,6 +10,8 @@ interface InlineImageLightboxProps {
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  /** What gets focus back on close; null leaves focus to the page. */
+  returnFocusTo: HTMLElement | null;
 }
 
 /**
@@ -17,7 +19,13 @@ interface InlineImageLightboxProps {
  * email's other images with the arrow keys or buttons. Rendered into `document.body` so no
  * transformed or clipping ancestor of the email pane can trap the fixed overlay.
  */
-export const InlineImageLightbox: React.FC<InlineImageLightboxProps> = ({ images, index, onIndexChange, onClose }) => {
+export const InlineImageLightbox: React.FC<InlineImageLightboxProps> = ({
+  images,
+  index,
+  onIndexChange,
+  onClose,
+  returnFocusTo,
+}) => {
   const { t } = useTranslation();
   const image = images[index];
   const hasPrevious = index > 0;
@@ -35,6 +43,7 @@ export const InlineImageLightbox: React.FC<InlineImageLightboxProps> = ({ images
       title={title}
       ariaLabel={t('emailDetail.previewTitle', { filename: title })}
       onClose={onClose}
+      returnFocusTo={returnFocusTo}
       onPrevious={hasPrevious ? showPrevious : undefined}
       onNext={hasNext ? showNext : undefined}
       positionLabel={

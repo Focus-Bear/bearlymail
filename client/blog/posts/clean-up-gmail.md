@@ -26,7 +26,7 @@ faq:
 quote: "Giving myself credit for small wins works better on me than a good telling-off, and I've tried both. A neglected inbox looks like a few thousand small failures, so I'd start by collecting wins. Unsubscribing from one sender is one. Archiving a page of old promotions is another. Ten of those beat one big cleanup I keep putting off."
 cta:
   heading: "Clean it once, then choose when mail arrives"
-  text: "A cleared inbox starts to look full again when mail lands all day. BearlyMail works with your Gmail account and groups non-urgent email into two, three or four deliveries a day. Mail that scores as urgent still reaches you straight away."
+  text: "A cleared inbox starts to look full again when mail lands all day. BearlyMail works with your Gmail account and groups non-urgent email into two, three or four deliveries a day. Mail that scores as urgent is not held back."
   inline: "A cleanup shows you which mail still needs you. BearlyMail keeps that mail apart from then on. What you star goes to an Action view, highest priority first, and threads still waiting on somebody else go to Follow Up."
 ---
 

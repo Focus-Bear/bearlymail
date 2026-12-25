@@ -26,7 +26,7 @@ faq:
 quote: "The trips I enjoy most are the ones where the laptop stays in the bag and an auto-reply tells people I'm offline. Nothing bad has come of anyone waiting a day or two for me. That's good for my stress and slightly bad for my ego."
 cta:
   heading: "Let the inbox fill up and still see what matters"
-  text: "BearlyMail combines two of these alternatives, priority-only and batching. High-scoring mail reaches you at once, and non-urgent mail waits for two, three or four deliveries a day. It sorts everything into categories learned from your own email."
+  text: "BearlyMail combines two of these alternatives, priority-only and batching. High-scoring mail comes in at once, and non-urgent mail waits for two, three or four deliveries a day. It sorts everything into categories learned from your own email."
   inline: "The hard part of leaving mail unread is trusting that nothing important is in it. BearlyMail gives each email a score from 0 to 100, so you can skim the low end now and then and check its judgment against yours."
 ---
 

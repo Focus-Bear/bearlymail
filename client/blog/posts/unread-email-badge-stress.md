@@ -27,7 +27,7 @@ quote: "While I'm clearing a backlog, I go straight to my starred list so I can'
 cta:
   heading: "Replace the total with a list you can act on"
   text: "BearlyMail separates new mail from the emails you starred for action and the threads where you are waiting on someone. You can see what needs doing in priority order, which one unread total cannot tell you."
-  inline: "A badge counts a coupon and a contract the same way. BearlyMail scores each email from 0 to 100, brings anything at 75 or above to you immediately, and holds the rest for two, three or four deliveries a day at times you choose."
+  inline: "A badge counts a coupon and a contract the same way. BearlyMail scores each email from 0 to 100, lets anything at 75 or above in at once, and holds the rest for two, three or four deliveries a day at times you choose."
 ---
 
 Your unread email count matters much less than it feels like it does. It tells you how many messages you have not opened. It does not tell you how many need an answer, how many are important, or how far behind you are. If the number helps you act, keep it. If it only makes you uneasy, you can hide it in under a minute and lose very little.

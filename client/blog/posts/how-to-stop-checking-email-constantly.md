@@ -25,7 +25,7 @@ quote: "Once there were people watching our support inbox, with instructions to 
 cta:
   heading: "Make the unplanned check less rewarding"
   text: "Between deliveries there is less new mail to find. BearlyMail holds non-urgent email and brings it in two, three or four times a day at times you set, so an unplanned look has less to show you."
-  inline: "Part of the pull is the thought that something important is sitting there unread. With BearlyMail, an email that scores 75 or higher out of 100 reaches you at once, so whatever hasn't come through can wait for your next delivery."
+  inline: "Part of the pull is the thought that something important is sitting there unread. BearlyMail lets in what it scores 75 or higher out of 100 and holds the rest for a set time. It sends no alerts, so keep asking people to call when something can't wait."
 ---
 
 To stop checking email constantly, work on the habit as well as the schedule. Find out what sets off each unplanned check, decide in advance what you will do instead, and practice putting the urge off for a few minutes. If you have already tried checking at set times and still find your inbox open without having chosen to open it, this two-week plan is for you.

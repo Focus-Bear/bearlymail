@@ -25,7 +25,7 @@ quote: "I used to work with a podcast on, or something playing on a second scree
 cta:
   heading: "Have fewer emails arrive mid-task"
   text: "BearlyMail sits on top of Gmail, Microsoft 365 or Zoho Mail and saves routine email for delivery times you pick: two, three or four a day. In between, less new mail turns up while you are in the middle of something else."
-  inline: "If your log shows detours that began with mail that could have waited, change what gets through. BearlyMail gives each email a priority score, and only the ones scoring 75 or more out of 100, plus new replies on threads you starred, arrive straight away."
+  inline: "If your log shows detours that began with mail that could have waited, change what gets through. BearlyMail gives each email a priority score. The ones scoring 75 or more out of 100 arrive straight away, and mail that can wait is held for set times."
 ---
 
 Email interruptions have a real cost, but it isn't the "23 minutes each" you have probably read. In the most useful study of email alerts, 27 office workers spent nearly 10 minutes on the diversion on average, then another 10 to 15 before focused work resumed. In a lab experiment, interruptions also brought more stress and effort, even though people worked slightly faster.

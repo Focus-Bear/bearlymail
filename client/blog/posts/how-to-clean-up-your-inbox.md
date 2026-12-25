@@ -14,7 +14,7 @@ takeaways:
   - "Finish with fifteen minutes of prevention, or the inbox will refill."
 faq:
   - q: "How do I clean up my inbox quickly?"
-    a: "Stop handling messages one at a time. Star the recent emails that still need you, and search the older mail for bills and deadlines. Then archive your noisiest senders and everything past a cut-off date in bulk. In Gmail, check afterwards that no active conversation went too. Only the small recent pile needs sorting by hand."
+    a: "Stop handling messages one at a time. Star the recent emails that still need you, and search the older mail for bills and deadlines. Then archive your noisiest senders and everything past a cut-off date in bulk. In Gmail, check afterward that no active conversation went too. Only the small recent pile needs sorting by hand."
   - q: "Which emails are safe to delete in a cleanup?"
     a: "The ones that have expired and that nobody would ask you for: old offers, app alerts, used sign-in codes, reminders for events that are over. Archive receipts, contracts, tax papers and anything a person wrote. If one sender mixes both kinds, such as a shop that sends offers and order confirmations, archive everything from it."
   - q: "How long does it take to declutter an email inbox?"

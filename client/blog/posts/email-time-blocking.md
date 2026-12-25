@@ -24,7 +24,7 @@ faq:
 quote: "Three hours of my workday are meant to be blank. It looks like slacking on a calendar, but something always comes up, and the blank space is where it goes. Fill every slot and the first surprise wrecks the whole plan."
 cta:
   heading: "Have routine email arrive in time for your block"
-  text: "Set BearlyMail's two, three or four daily deliveries to match your email blocks. Routine mail then comes in when you have time set aside for it, and high-priority mail still reaches you right away."
+  text: "Set BearlyMail's two, three or four daily deliveries to match your email blocks. Routine mail then comes in when you have time set aside for it, and high-priority mail still comes in right away."
   inline: "The sorting quarter is the part software can help with. BearlyMail scores each email from 0 to 100, and its Action view lists the messages you starred in priority order, so you know which reply to start with."
 ---
 

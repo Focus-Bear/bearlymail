@@ -32,7 +32,7 @@ The best open source email client for most people is Thunderbird. It is free, ca
 
 If you do not already run a server, stop at Thunderbird or Mailspring. The self-hosted options need updates and backups for as long as you use them.
 
-BearlyMail, which publishes this blog, appears below too. You can read our code and host it yourself, but only for noncommercial use, so it is source-available and not open source. Licenses and versions come from each project's own site or repository, checked on 25 December 2026. This is a comparison on paper, with no hands-on testing.
+BearlyMail, which publishes this blog, appears below too. You can read our code and host it yourself, but only for noncommercial use, so it is source-available and not open source. Licenses and versions come from each project's own site or repository, checked on December 25, 2026. This is a comparison on paper, with no hands-on testing.
 
 ## Which open source email client should you choose?
 
@@ -104,7 +104,7 @@ KMail and Evolution both describe their Exchange support as EWS, the link Micros
 
 ## Self-hosted webmail
 
-[Roundcube](https://github.com/roundcube/roundcubemail) is a browser-based IMAP client with an address book, folder management, search and a plugin system. It needs a web server with PHP and a database. Choose it if you already run a mail server and want to read mail from any browser. Its latest version, from 23 November 2026, was a security update, so be ready to install new ones quickly.
+[Roundcube](https://github.com/roundcube/roundcubemail) is a browser-based IMAP client with an address book, folder management, search and a plugin system. It needs a web server with PHP and a database. Choose it if you already run a mail server and want to read mail from any browser. Its latest version, from November 23, 2026, was a security update, so be ready to install new ones quickly.
 
 [Nextcloud Mail](https://github.com/nextcloud/mail) makes sense if you already use Nextcloud for files and calendars. It connects any IMAP account, shows several accounts in a unified inbox, and includes a Priority Inbox. The project says that model is trained on your own server using your own data, so the sorting does not depend on an outside AI company. Thread summaries are optional, and where that text goes depends on the AI backend you install.
 
@@ -120,7 +120,7 @@ Read the [license](https://github.com/elie222/inbox-zero/blob/main/LICENSE) befo
 
 ### BearlyMail (our product)
 
-BearlyMail connects to Gmail, Microsoft 365 and Zoho Mail, scores email by priority, and holds non-urgent messages for scheduled delivery. The [code is public](https://github.com/Focus-Bear/bearlymail), and you can host it yourself with Docker by following the [setup guide](https://github.com/Focus-Bear/bearlymail/blob/main/SELF-HOSTING.md). The license is [PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0). Personal use is free, as is use by charities, schools and government bodies. Commercial use needs a paid license, so our terms are stricter than Inbox Zero's for a small business.
+BearlyMail connects to Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, scores email by priority, and holds non-urgent messages for scheduled delivery. The [code is public](https://github.com/Focus-Bear/bearlymail), and you can host it yourself with Docker by following the [setup guide](https://github.com/Focus-Bear/bearlymail/blob/main/SELF-HOSTING.md). The license is [PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0). Personal use is free, as is use by charities, schools and government bodies. Commercial use needs a paid license, so our terms are stricter than Inbox Zero's for a small business.
 
 The guide asks for an API key from OpenAI, Google Gemini or AWS Bedrock, so email text goes to that company. The hosted version uses outside AI providers too. It starts at $5 a month after a 7-day trial. Without a plan, its AI covers only the first 100 emails each month.
 

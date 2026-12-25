@@ -26,7 +26,7 @@ faq:
 quote: "I once criticized someone in chat for something they turned out to have a very good reason for. So a reminder from me assumes there's a good reason, right up until I hear there isn't one. It's kinder. It's also a lot less embarrassing."
 cta:
   heading: "Send the reminder while it is still early"
-  text: "Stuck on the wording? BearlyMail can draft a reply in the thread, and you change whatever you like before pressing send. Star the thread and the answer reaches you straight away when it comes."
+  text: "Stuck on the wording? BearlyMail can draft a reply in the thread, and you change whatever you like before pressing send. Star the thread and the answer won't be held back with the mail that can wait."
   inline: "An early reminder is easier to keep gentle, and that means spotting the silence in time. In BearlyMail, requests that are waiting on someone else have a view of their own, called Follow Up."
 ---
 

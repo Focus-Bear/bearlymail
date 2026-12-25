@@ -30,7 +30,7 @@ cta:
 
 The best email client for Gmail on a Mac is Mimestream, a native app that keeps Gmail's labels, categories and filters. Pick Shortwave if you want AI to search, sort and draft for you, Spark if you mix Gmail with other accounts, and Superhuman Mail if you clear a lot of mail from the keyboard and can justify the price. If you are not sure you need any of them, try Gmail's own layouts first, which cost nothing.
 
-All of these work on top of your Google account, so you keep your address and your mail stays in Gmail. One of the clients below, BearlyMail, is our own product. We compared what each vendor had published on 25 December 2026 and did not test the apps side by side.
+All of these work on top of your Google account, so you keep your address and your mail stays in Gmail. One of the clients below, BearlyMail, is our own product. We compared what each vendor had published on December 25, 2026, and did not test the apps side by side.
 
 ## First, get more out of Gmail itself
 
@@ -96,9 +96,9 @@ The free plan searches only your last 90 days of mail, which matters if you want
 
 ## BearlyMail: for fewer interruptions
 
-BearlyMail is our own web-based client for Gmail and Google Workspace, Microsoft 365 and Zoho Mail. Every email gets a priority score from 0 to 100. Non-urgent mail is held and arrives in two, three or four batches a day, at the hours you set. A score of 75 or more skips the wait, and so does a new reply on a thread you starred.
+BearlyMail is our own web-based client. It works with Gmail and Google Workspace, and with Microsoft 365, Zoho Mail and other IMAP accounts. Every email gets a priority score from 0 to 100. Non-urgent mail is held and arrives in two, three or four batches a day, at the hours you set. A score of 75 or more skips the wait, and so does a new reply on a thread you starred. The held messages are still in Gmail itself, so this works only if you read your mail in BearlyMail and turn off Gmail's own alerts.
 
-Plans start at $5 a month, which covers 3,000 AI-processed emails. The trial lasts 7 days and needs no card. If you do not pick a plan after it, the app keeps working, but its AI handles only the first 100 emails each month. BearlyMail suits people who get pulled into their inbox all day. It is a poor fit if you want a native app or a speed-first workflow, or if you also have mail with a fourth provider.
+Plans start at $5 a month, which covers 3,000 AI-processed emails. The trial lasts 7 days and needs no card. If you do not pick a plan after it, the app keeps working, but its AI handles only the first 100 emails each month. BearlyMail suits people who get pulled into their inbox all day. It is a poor fit if you want a native app, an alert when something urgent lands, or a speed-first workflow.
 
 ## Four things to check before you switch
 

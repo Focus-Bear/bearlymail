@@ -84,7 +84,7 @@ Tell anyone who might need you in a hurry to call or message instead. Our guide 
 
 ### Step 2: Move the backlog out of the way
 
-Do not process 6,000 old emails one by one. Skim the last month for anything you still owe someone, then select everything older than about two weeks and archive it in one action. It all stays searchable. If that feels risky, read [how to clean up your inbox in one afternoon](/blog/how-to-clean-up-your-inbox/) first, or consider a formal reset as described in [email bankruptcy](/blog/email-bankruptcy/).
+Do not process 6,000 old emails one by one. Skim the last month for anything you still owe someone, then select everything older than about two weeks and archive it in one action. It all stays searchable. Gmail archives whole conversations, so an old thread goes even if a reply came this morning. Afterward, search `in:archive newer_than:14d` and move anything live back to the inbox. If that feels risky, read [how to clean up your inbox in one afternoon](/blog/how-to-clean-up-your-inbox/) first, or consider a formal reset as described in [email bankruptcy](/blog/email-bankruptcy/).
 
 ### Step 3: Set up three places
 
@@ -148,7 +148,7 @@ In our view, Inbox Zero suits people who get a moderate volume of mail, control 
 
 You can try Inbox Zero today without committing to it:
 
-1. Archive everything older than two weeks, after a quick skim for promises you still owe.
+1. Archive everything older than two weeks, after a quick skim for promises you still owe and bills you still have to pay. In Gmail, do the check in Step 2 afterward.
 2. Create an Action label or folder and a Waiting one.
 3. Set a 15-minute timer and process what is left, top to bottom, one decision per message.
 4. Put 30 minutes on tomorrow's calendar for the Action list.

@@ -25,7 +25,7 @@ quote: "If I can see that something new is there, I'm going to want to look. I k
 cta:
   heading: "Decide what happens to the mail you silenced"
   text: "With BearlyMail, routine email turns up at the two, three or four delivery times you set for the day. Even with every alert off, you know when there will be something new to read."
-  inline: "The settings above silence alerts, but every email still lands as soon as it is sent. BearlyMail changes the arrival itself: high-priority mail comes through immediately, and the rest is held for set delivery times."
+  inline: "The settings above silence alerts, but every email still lands as soon as it is sent. BearlyMail holds the non-urgent ones for the delivery times you set. It has no phone or desktop alerts of its own, so people should still call you in an emergency."
 ---
 
 To turn off email notifications quickly, open your device's own settings and switch off notifications for your mail app. Look under **Settings > Notifications** on a phone, **Settings > System > Notifications** on Windows 11, or **System Settings > Notifications** on a Mac. If you want to keep some alerts, such as calendar reminders or mail from a few people, change the setting inside the email app instead.

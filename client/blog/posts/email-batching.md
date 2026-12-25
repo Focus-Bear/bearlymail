@@ -27,8 +27,8 @@ faq:
 quote: "These days my morning batch takes about 25 minutes. Getting there was hard because of what I call fires: a server problem could be hurting customers, and the first sign might be sitting in my inbox. You can't discipline your way past that. The bad news needs some other way to find you."
 cta:
   heading: "Batch your inbox at the times you choose"
-  text: "BearlyMail can do the batching for you. Choose two, three or four delivery times, and non-urgent email stays out of your inbox until then. It works with the Gmail, Microsoft 365 or Zoho Mail address you already have."
-  inline: "BearlyMail builds the escape hatch in. Email it scores 75 or higher out of 100, and new replies on threads you have starred, come through immediately. Everything else waits for the next batch."
+  text: "BearlyMail can do the batching for you. Choose two, three or four delivery times, and non-urgent email stays out of its inbox until then. It works with the address you already have. Read your mail there, and switch off the alerts in your old app."
+  inline: "BearlyMail leaves a gap for mail that can't wait. Email it scores 75 or higher out of 100, and new replies on threads you have starred, skip the batch. It won't alert you to them, so keep the phone calls and VIP alerts as your escape hatch."
 ---
 
 Email batching means handling your inbox in a few planned sessions a day and keeping it closed in between. For a desk job, three sessions of 20 to 40 minutes is a sensible first setup, with a separate route for anything urgent. You will break off from other work less often. Whether you will also feel calmer is less certain, because the studies disagree.

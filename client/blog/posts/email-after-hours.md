@@ -26,7 +26,7 @@ faq:
 quote: "When I was supporting customers in the US, Europe and Australia, I'd check email last thing at night and again as soon as I woke up. My sleep suffered, and willpower was no help. Once I'd seen a work email I was back at work. The only version that holds for me is not seeing it in the first place."
 cta:
   heading: "Choose when the last email of the day arrives"
-  text: "BearlyMail delivers non-urgent email in batches at two, three or four times a day that you choose. Set the last one before your stop time. Anything it scores 75 or higher out of 100 still comes through right away, so it helps to agree on a phone route too."
+  text: "BearlyMail delivers non-urgent email in batches at two, three or four times a day that you choose. Set the last one before your stop time. Anything it scores 75 or higher out of 100 still comes in, but nothing alerts you to it, so agree on a phone route too."
   inline: "A stop time is easier to keep when less mail lands after it. BearlyMail can hold non-urgent messages overnight and hand them over in the morning, at a delivery time you set, on top of your existing Gmail, Microsoft 365 or Zoho account."
 ---
 
@@ -74,7 +74,7 @@ This section summarizes official sources for four places. It is not legal advice
 
 | Place | What the official source says | What it does not do |
 | --- | --- | --- |
-| Australia | Employees can [refuse to monitor, read or respond to contact outside working hours](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect) unless the refusal is unreasonable. It started on 26 August 2024 for employers with 15 or more employees and on 26 August 2025 for small businesses. | It does not make out-of-hours contact unlawful. |
+| Australia | Employees can [refuse to monitor, read or respond to contact outside working hours](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect) unless the refusal is unreasonable. It started on August 26, 2024, for employers with 15 or more employees and on August 26, 2025, for small businesses. | It does not make out-of-hours contact unlawful. |
 | Ireland | A 2021 [Code of Practice](https://www.workplacerelations.ie/media/ck1pycc1/wrc-code-of-practice-right-to-disconnect.pdf) sets out a right not to routinely work outside normal hours, a right not to be penalized for refusing to attend to work matters then, and a duty to respect other people's right to disconnect (for example, by not routinely emailing them out of hours). | Failing to follow the code is not an offense in itself, though the code can be used as evidence in proceedings. |
 | Ontario, Canada | Employers with 25 or more employees must have a [written policy on disconnecting from work](https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work) and give staff a copy. | It does not create a new right to disconnect. |
 | France | The Labour Code recognizes a right to disconnect (Article L2242-17), described by the [French government's business site](https://entreprendre.service-public.gouv.fr/actualites/A18871?lang=en) as the employee's right not to connect to a professional digital tool outside working time. | It does not ban evening email. |
@@ -151,5 +151,5 @@ If work worries are regularly keeping you awake, or you feel anxious most evenin
 - Fair Work Ombudsman, Australian Government (2026). [Right to disconnect](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect).
 - Workplace Relations Commission, Ireland (2021). [Code of Practice for Employers and Employees on the Right to Disconnect](https://www.workplacerelations.ie/media/ck1pycc1/wrc-code-of-practice-right-to-disconnect.pdf).
 - Government of Ontario (2026). [Written policy on disconnecting from work](https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work). Your guide to the Employment Standards Act.
-- Service-Public Entreprendre, French Government (2026). [News item on the right to disconnect and the Cour de cassation ruling of 25 March 2026](https://entreprendre.service-public.gouv.fr/actualites/A18871?lang=en).
+- Service-Public Entreprendre, French Government (2026). [News item on the right to disconnect and the Cour de cassation ruling of March 25, 2026](https://entreprendre.service-public.gouv.fr/actualites/A18871?lang=en).
 - Microsoft (2026). [Microsoft Support page on Do not disturb in Outlook mobile](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working).

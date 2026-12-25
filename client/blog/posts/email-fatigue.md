@@ -5,7 +5,7 @@ date: 2026-12-25
 category: email-overload
 keyword: email fatigue
 keywords: [email fatigue at work, email fatigue in the workplace, inbox fatigue, email exhaustion]
-imageAlt: "White china cup of black coffee on a saucer, on a plain grey desk"
+imageAlt: "White china cup of black coffee on a saucer, on a plain gray desk"
 takeaways:
   - "Email fatigue at work is being worn down by a steady stream of messages, even on days when the count is not unusual."
   - "Volume is only one of five likely causes. The others are interruptions, the pressure to answer, evenings that never quite end, and a job that is too big."

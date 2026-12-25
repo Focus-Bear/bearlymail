@@ -18,7 +18,7 @@ faq:
   - q: "Is it rude to declare email bankruptcy?"
     a: "It is more considerate than silence. Someone who has waited two months already knows you have not replied. A short, honest note tells them where they stand and how to reach you. It becomes rude if you skip the note, blame the sender, or use it to dodge something you owe a particular person."
   - q: "How do I declare email bankruptcy in Gmail?"
-    a: "Go through recent mail first and star anything you must answer. Then search in:inbox older_than:30d -is:starred, select every match and click Archive. Afterwards, search in:archive newer_than:14d and use Move to Inbox on live threads, because an old conversation with a new reply is archived too. Last, send a short notice to the people who were waiting for you."
+    a: "Go through recent mail first and star anything you must answer. Then search in:inbox older_than:30d -is:starred, select every match and click Archive. Afterward, search in:archive newer_than:14d and use Move to Inbox on live threads, because an old conversation with a new reply is archived too. Last, send a short notice to the people who were waiting for you."
   - q: "Will I lose important messages if I declare email bankruptcy?"
     a: "Not if you archive. The messages leave your inbox but stay in your account, so you can search for one when somebody follows up. The bigger danger is forgetting something, such as an unpaid bill or a renewal date. That is why the plan spends an hour looking for names, money and deadlines before anything moves."
   - q: "Can I declare email bankruptcy at work?"
@@ -26,7 +26,7 @@ faq:
 quote: "In my experience people much prefer a clear no to an empty promise. 'I'm not going to get to this' is uncomfortable to type, but it lets them go and ask someone else. 'I'll look at it soon' is easier to send and worse to receive, and I still have the email."
 cta:
   heading: "Change how mail arrives after the reset"
-  text: "When people write back after the reset, star their threads in BearlyMail. They join an Action list sorted by priority, and new replies on them reach you at once instead of waiting for the next batch."
+  text: "When people write back after the reset, star their threads in BearlyMail. They join an Action list sorted by priority, and new replies on them come in at once instead of waiting for the next batch."
   inline: "Ordinary mail will not pause while you deal with those replies. BearlyMail keeps the non-urgent part back until delivery times you set, two, three or four a day, so there are fixed moments to sort it."
 ---
 

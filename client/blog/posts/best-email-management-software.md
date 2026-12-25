@@ -23,7 +23,7 @@ faq:
 quote: "I once built my own email software out of a spreadsheet. It collected my flagged emails and gave each one a score for who sent it, what it mentioned and how long it had waited. What I'd been missing all along was an order to work in. I'd have saved some effort by working that out before I started building."
 cta:
   heading: "One job: decide what can wait"
-  text: "BearlyMail is email management for one person's mailbox, with plans from $5 a month. It ranks new mail, keeps your starred to-dos in priority order and lists the threads where someone owes you a reply. It works with Gmail, Microsoft 365 and Zoho Mail."
+  text: "BearlyMail is email management for one person's mailbox, with plans from $5 a month. It ranks new mail, keeps your starred to-dos in priority order and lists the threads where someone owes you a reply. It connects to most mailboxes, Gmail and Outlook included."
   inline: "If constant checking is the problem you would pay to fix, look at how BearlyMail times your mail. Non-urgent messages wait for 2, 3 or 4 deliveries a day, and anything scoring 75 or more arrives right away."
 ---
 
@@ -36,7 +36,7 @@ The best email management software for one person is usually the email service y
 - **Constant checking:** BearlyMail, which is our own product
 - **No budget:** Thunderbird
 
-We worked from what each company says about its tool, read on 25 December 2026, and did not try them out side by side. Each entry has a line on limits, ours included.
+We worked from what each company says about its tool, read on December 25, 2026, and did not try them out side by side. Each entry has a line on limits, ours included.
 
 ## First, skip the software built for support teams
 
@@ -70,7 +70,7 @@ Set up three things: one rule that files automated notifications, importance sor
 
 ### Best for several accounts: Spark or Canary Mail
 
-[Spark](https://sparkmailapp.com/) combines Gmail, iCloud, Outlook, Exchange, Yahoo and IMAP accounts, with a calendar and a Smart Inbox meant to surface the mail that matters. It has desktop and phone apps. The [free plan](https://sparkmailapp.com/pricing) allows unlimited accounts. Plus is $10 a month or $99 a year.
+[Spark](https://sparkmailapp.com/) combines Gmail, iCloud, Outlook, Exchange, Yahoo and IMAP accounts, with a calendar and a [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) that puts mail from real people first. It has desktop and phone apps. The [free plan](https://sparkmailapp.com/pricing) allows unlimited accounts. Plus is $10 a month or $99 a year.
 
 [Canary Mail](https://canarymail.io/) has a similar spread and also lists Zoho Mail and Proton Mail. Growth is [$36 a year](https://canarymail.io/pricing) and adds AI writing, summaries and an inbox cleaner. Pro+ at $100 a year adds PGP encryption.
 
@@ -98,9 +98,9 @@ The cheapest plan, Snack, covers one email account and two features for $65 a ye
 
 ### Best for fewer interruptions: BearlyMail
 
-BearlyMail is our own product, an AI email client that runs in the browser with your Gmail, Microsoft 365 or Zoho Mail account. It ranks messages with a score out of 100, sorts them into categories it learns, and releases the non-urgent ones 2, 3 or 4 times a day. Scores of 75 and up skip the wait, and so do new replies on threads you have starred. It also summarizes threads and drafts replies, which go out only when you press send. The Starter plan is $5 a month and covers 3,000 AI-processed emails.
+BearlyMail is our own product, an AI email client that runs in the browser with your Gmail, Microsoft 365, Zoho Mail or other IMAP account. It ranks messages with a score out of 100, sorts them into categories it learns, and releases the non-urgent ones 2, 3 or 4 times a day. Scores of 75 and up skip the wait, and so do new replies on threads you have starred. It also summarizes threads and drafts replies, which go out only when you press send. The Starter plan is $5 a month and covers 3,000 AI-processed emails.
 
-**Limits:** after the 7-day trial, its AI covers only 100 emails a month unless you pay. There is no desktop app, and no support for iCloud, Yahoo or plain IMAP. A very busy mailbox needs the $15 plan, which covers 10,000 emails. If you only want to hold Gmail back for a while, Boomerang lists its Inbox Pause on [every plan, including the free one](https://www.boomeranggmail.com/subscriptions.html).
+**Limits:** after the 7-day trial, its AI covers only 100 emails a month unless you pay. There is no desktop or phone app, and no alert when something urgent arrives. A very busy mailbox needs the $15 plan, which covers 10,000 emails. If you only want to hold Gmail back for a while, Boomerang lists its Inbox Pause on [every plan, including the free one](https://www.boomeranggmail.com/subscriptions.html).
 
 ### Best free desktop program: Thunderbird
 

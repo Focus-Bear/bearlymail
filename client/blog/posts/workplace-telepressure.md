@@ -27,7 +27,7 @@ quote: "When I answered support email for my own businesses, no manager was timi
 cta:
   heading: "Leave ordinary messages until the next delivery"
   text: "BearlyMail holds non-urgent email and brings it to you two, three or four times a day, at times you choose. Leaving a message for an hour takes less resolve when it has not landed in front of you yet."
-  inline: "The worry behind constant checking is often the one message that cannot wait. BearlyMail lets email it scores 75 or more out of 100 through immediately, along with new replies on threads you starred. The rest waits for your next planned check."
+  inline: "The worry behind constant checking is often the one message that cannot wait. BearlyMail scores each email out of 100 and keeps the non-urgent ones for your planned checks. It sends no alerts, so the urgent route you agreed on still does that job."
 ---
 
 Workplace telepressure is the urge to answer work messages immediately, together with the mental space those messages take up while you are not answering them. You can feel it when nobody has asked for a fast reply. It eases when two things change: you find out what response time is really expected, and you get used to leaving ordinary messages for a while. You can start on both today: ask one colleague what reply time they need, and leave one non-urgent message for 30 minutes.

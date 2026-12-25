@@ -27,7 +27,7 @@ quote: "My system was Gmail stars: blue for urgent replies, yellow for lower pri
 cta:
   heading: "If noise and constant checking are your sticking point"
   text: "BearlyMail is aimed at that problem: priority scores, batched delivery, and separate views for new mail, starred to-dos and threads awaiting a reply. If reminders or raw speed matter more to you, another option above may fit better."
-  inline: "You can try BearlyMail on the Gmail, Microsoft 365 or Zoho Mail address you have now. The trial lasts seven days and needs no card. Choose your one measure first, and leave if the number does not move."
+  inline: "You can try BearlyMail on the address you have now, with Gmail, Microsoft 365, Zoho Mail or another IMAP provider. The trial lasts seven days and needs no card. Choose your one measure first, and leave if the number does not move."
 ---
 
 The best email app for ADHD is the one that takes over the specific step you keep missing. If noise is the problem, use built-in sorting or SaneBox. If you check constantly, look at an app that delivers mail in batches, such as Boomerang or BearlyMail (our own product). If you forget to follow up, look for automatic reminders. The free settings in Gmail, Outlook or Apple Mail may be all you need. Not sure which problem is yours? [Finish one sentence](#which-criterion-matters-most-for-you) to find out.
@@ -98,7 +98,7 @@ One caution. If the sentence ends "...feel sick about opening it", an app will n
 | Spark | Separate app | Filters out newsletters | Sender screening needs a paid plan | Free tier; Plus $10/month or $99/year |
 | HEY | Separate email service | Strong structure by default | New address, not a layer on Gmail | $99/year |
 | Superhuman Mail | Separate app | Speed, reminders, split inbox | Cost, keyboard-first style | From $25/month billed annually |
-| BearlyMail | Separate app, made by us | Priority scores, batched delivery | Gmail, Microsoft 365 and Zoho Mail only | From $5/month; without a plan, AI covers 100 emails a month |
+| BearlyMail | Separate app, made by us | Priority scores, batched delivery | Browser only, with no phone app or alerts | From $5/month; without a plan, AI covers 100 emails a month |
 
 ## Free settings you already have
 
@@ -144,7 +144,7 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 ### Spark
 
-[Spark](https://sparkmailapp.com/) is meant to put important email in front of you and filter out noisy newsletters. It handles Gmail, Outlook, iCloud and other accounts together. That sorting, called Smart Inbox, is in the free plan. Gatekeeper, which asks you to approve senders you have not heard from before, comes with the [paid plans](https://sparkmailapp.com/pricing), from $10 a month or $99 a year.
+[Spark](https://sparkmailapp.com/) puts [mail from real people at the top](https://sparkmailapp.com/features/smart_inbox) and sorts newsletters and notifications separately. It handles Gmail, Outlook, iCloud and other accounts together. That sorting, called Smart Inbox, is in the free plan. Gatekeeper, which asks you to approve senders you have not heard from before, comes with the [paid plans](https://sparkmailapp.com/pricing), from $10 a month or $99 a year.
 
 **Watch for:** it also does calendar, meeting notes and AI features. Turn off what you do not need.
 
@@ -164,9 +164,9 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 This one is ours, so read it with that in mind. Our founder, Jeremy Nagel, has ADHD. That explains the design, but it does not prove the app will help you.
 
-You keep your Gmail, Microsoft 365 or Zoho Mail address. Every email gets a priority score out of 100. Scores of 75 and up are let through at once, and mail that can wait is held for the next of two, three or four deliveries a day. New mail, starred to-dos and threads where you are waiting on someone each have their own view. For $5 a month you get 3,000 emails processed by AI, roughly 100 a day; $15 covers 10,000. You can try it for 7 days without a card.
+You keep your address, whether it is with Gmail, Microsoft 365, Zoho Mail or another IMAP provider. Every email gets a priority score out of 100. Scores of 75 and up are let through at once, and mail that can wait is held for the next of two, three or four deliveries a day. New mail, starred to-dos and threads where you are waiting on someone each have their own view. For $5 a month you get 3,000 emails processed by AI, roughly 100 a day; $15 covers 10,000. You can try it for 7 days without a card.
 
-**Watch for:** it supports those three mail services only. If you do not pick a plan after the trial, it keeps working, but its AI then handles only the first 100 emails each month. If you are comfortable running a server, you can host it yourself at no charge for noncommercial use. AI scoring can misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
+**Watch for:** it runs in the browser and has no alerts, so nothing tells you that an urgent email has come in. Choose four deliveries, or ask people to call, if that would worry you. If you do not pick a plan after the trial, it keeps working, but its AI then handles only the first 100 emails each month. If you are comfortable running a server, you can host it yourself at no charge for noncommercial use. AI scoring can misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
 
 <!-- cta -->
 

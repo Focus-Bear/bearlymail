@@ -23,8 +23,8 @@ faq:
     a: "Use a reading app that gives you its own email address, then subscribe with that address. Readwise Reader, Inoreader and Feedly all offer this. It needs the Pro plan in Inoreader and Pro+ in Feedly, so check the price first. A free option is Kill the Newsletter, which turns a newsletter into a feed for whichever feed reader you already use."
 quote: "What wore me out wasn't reading newsletters, it was deciding whether to read them. Fifty or more emails a day went to the archive unopened, and every single one got looked at and judged on the way. A newsletter you never open isn't free. You're paying in decisions."
 cta:
-  heading: "Keep long reads away from urgent mail"
-  text: "BearlyMail learns categories from your own mail and gives every message a priority score from 0 to 100, so a client question can rank above a 2,000-word essay. You keep your address and the subscriptions you chose."
+  heading: "Find out which newsletters write the most"
+  text: "BearlyMail counts how many emails a week each mailing list sends you. Select the ones that failed your audit and it unsubscribes you from all of them. It blocks those senders too, so skip any store whose receipts you want."
   inline: "BearlyMail can hold newsletters with your other non-urgent email and deliver them at two, three or four set times a day. The audit is still yours to do, since software cannot tell you which ones you would miss."
 ---
 
@@ -113,7 +113,7 @@ This gives the cleanest separation. It suits people who already use a reading ap
 
 ### Option C: A digest
 
-A digest bundles several newsletters into one scheduled email. [Leave Me Alone](https://leavemealone.com/) can combine them into daily or weekly digests, and [Unroll.Me](https://unroll.me/app) offers a daily one. Both need access to your mailbox. Unroll.Me is free, and [its owner, NielsenIQ, uses data from commercial emails](https://unroll.me/your-data) in products it sells. Read the policy before you connect anything.
+A digest bundles several newsletters into one scheduled email. [Leave Me Alone](https://leavemealone.com/) can combine them into daily or weekly digests, and [Unroll.Me](https://unroll.me/) offers a daily one. Both need access to your mailbox. Unroll.Me is free, and [its owner, NielsenIQ, uses data from commercial emails](https://unroll.me/your-data) in products it sells. Read the policy before you connect anything.
 
 Before you add a tool, check whether the publisher has a weekly edition. Some dailies offer one in their preferences, and it might be all you need. [Email digests](/blog/email-digest/) covers digests for app notifications as well.
 

@@ -7,13 +7,13 @@ keyword: best email client for windows
 keywords: [best email client for windows 11, best email app for windows, free email client for windows, windows mail replacement]
 imageAlt: "A widescreen monitor on a dark desk lit by purple light, with a desktop computer underneath"
 takeaways:
-  - "Windows Mail can no longer send or receive. Support ended on 31 December 2024, but mail stored in it can still be exported."
+  - "Windows Mail can no longer send or receive. Support ended on December 31, 2024, but mail stored in it can still be exported."
   - "New Outlook suits simple setups. Classic Outlook still matters if you depend on COM add-ins, VBA macros or full offline access."
   - "Thunderbird is the strongest free choice without ads. The free versions of Mailbird and eM Client leave out snooze and limit you to one or two accounts."
   - "Check your account type before the feature list. On-premises Exchange and Microsoft 365 rule some clients in or out."
 faq:
   - q: "What replaced Windows Mail?"
-    a: "The new Outlook for Windows. Microsoft ended support for the Windows Mail, Calendar and People apps on 31 December 2024 and moved people to new Outlook. You do not have to use it: Thunderbird, Mailbird, eM Client and Spark all run on Windows and connect to common accounts such as Gmail."
+    a: "The new Outlook for Windows. Microsoft ended support for the Windows Mail, Calendar and People apps on December 31, 2024, and moved people to new Outlook. You do not have to use it: Thunderbird, Mailbird, eM Client and Spark all run on Windows and connect to common accounts such as Gmail."
   - q: "What is the best free email client for Windows 11?"
     a: "Thunderbird is the easiest free recommendation because it has no ads and no paid tier for the desktop app. New Outlook works with several account types but shows ads in its free version. Spark's free plan allows unlimited accounts, Mailbird's free plan allows one, and eM Client's allows two on one device for home use."
   - q: "Is classic Outlook being discontinued?"
@@ -24,14 +24,14 @@ quote: "Having the same inbox on every screen is great until about dinner time. 
 cta:
   heading: "No install, fewer interruptions"
   text: "BearlyMail opens in any browser on your Windows PC. It scores every new message out of 100, shows you the urgent ones right away and keeps the others back until the delivery times you set. Your address and mailbox stay where they are."
-  inline: "There is nothing to install on Windows, because BearlyMail is a web app. It sits on your existing Gmail, Microsoft 365 or Zoho Mail account, and mail that can wait arrives in 2, 3 or 4 deliveries a day."
+  inline: "There is nothing to install on Windows, because BearlyMail is a web app. It sits on your existing Gmail, Microsoft 365, Zoho Mail or other IMAP account, and mail that can wait arrives in 2, 3 or 4 deliveries a day."
 ---
 
 The best email client for Windows depends on your account. Use Outlook if your work runs on Microsoft 365, Thunderbird if you want something free without ads, Mailbird or eM Client if you want a polished desktop app for several accounts, and Spark if you want the same app on your phone.
 
-If you are here because Windows Mail stopped working, that is expected. Microsoft [ended support for Windows Mail, Calendar and People](https://support.microsoft.com/en-us/office/windows-mail-calendar-and-people-become-outlook-773ecb94-5b16-4155-96e1-bc9afdc08e31) on 31 December 2024 and replaced them with the new Outlook. The old app can no longer send or receive, though anything stored in it can still be exported.
+If you are here because Windows Mail stopped working, that is expected. Microsoft [ended support for Windows Mail, Calendar and People](https://support.microsoft.com/en-us/office/windows-mail-calendar-and-people-become-outlook-773ecb94-5b16-4155-96e1-bc9afdc08e31) on December 31, 2024, and replaced them with the new Outlook. The old app can no longer send or receive, though anything stored in it can still be exported.
 
-We compared what each company says about its own app, as published on 25 December 2026, and did not test them side by side. BearlyMail is our own product. It has no Windows app, so it is not in the table and appears near the end as a browser option.
+We compared what each company says about its own app, as published on December 25, 2026, and did not test them side by side. BearlyMail is our own product. It has no Windows app, so it is not in the table and appears near the end as a browser option.
 
 ## The best email clients for Windows compared
 
@@ -100,7 +100,7 @@ The [free license](https://www.emclient.com/pricing) is for home use on one devi
 
 ### Spark: best if you also read mail on your phone
 
-[Spark](https://sparkmailapp.com/) runs on Windows, Mac, iPhone, iPad and Android. Its Smart Inbox is meant to bring important mail forward and filter out newsletters. The [Free plan](https://sparkmailapp.com/pricing) includes unlimited accounts, snooze and scheduled sending. Plus costs $10 a month or $99 a year and adds AI writing, quick replies and summaries.
+[Spark](https://sparkmailapp.com/) runs on Windows, Mac, iPhone, iPad and Android. Its [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) lifts mail from real people to the top and files newsletters and notifications under their own headings. The [Free plan](https://sparkmailapp.com/pricing) includes unlimited accounts, snooze and scheduled sending. Plus costs $10 a month or $99 a year and adds AI writing, quick replies and summaries.
 
 **Who should pick it:** people who want the same app on a PC and a phone, at no cost.
 
@@ -118,7 +118,7 @@ The [free license](https://www.emclient.com/pricing) is for home use on one devi
 
 Gmail and Outlook both work in a browser, and some tools exist only there. Nothing needs installing, though your IT team may still have to approve a connection to a work mailbox. The cost is weaker offline access. Gmail does offer an [offline mode](https://support.google.com/mail/answer/1306849?hl=en), in Chrome only.
 
-BearlyMail, our own product, belongs to this group. It works with Gmail, Microsoft 365 and Zoho Mail only, holds non-urgent mail and delivers it in batches. Plans start at $5 a month after a 7-day trial. Without one, its AI covers only the first 100 emails each month. It is the wrong choice if you want an installed Windows program, another mail provider or mail stored on your PC.
+BearlyMail, our own product, belongs to this group. It works with Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, holds non-urgent mail and delivers it in batches. Plans start at $5 a month after a 7-day trial. Without one, its AI covers only the first 100 emails each month. It is the wrong choice if you want an installed Windows program, desktop alerts or mail stored on your PC.
 
 <!-- cta -->
 

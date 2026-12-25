@@ -27,7 +27,7 @@ quote: "Clearing my inbox used to feel a bit sisyphean, because the replies star
 cta:
   heading: "Stop today's email from interrupting yesterday's"
   text: "BearlyMail does not run Yesterbox for you, but it helps with the same problem. Non-urgent email is held and delivered two to four times a day at times you set, and each delivery is a fixed list you can finish."
-  inline: "Skimming today's mail can easily turn into an hour. BearlyMail holds non-urgent mail back between batches. Email that scores 75 or more and new replies on threads you starred are all that come through early."
+  inline: "Skimming today's mail can easily turn into an hour. BearlyMail holds non-urgent mail back between batches, which leaves less to skim. Email that scores 75 or more and new replies on threads you starred still come through early."
 ---
 
 Yesterbox is an email method with one rule at its center: today, you deal with yesterday's email. Yesterday's inbox cannot get any longer, so you start the day knowing how many messages there are, and you can reach the end of them. The method comes from Tony Hsieh, the late chief executive of Zappos.

@@ -27,7 +27,7 @@ quote: "Any new email might have been a customer or an investor, so every new em
 cta:
   heading: "Know when the next email is coming"
   text: "Founder Jeremy Nagel has ADHD and built BearlyMail because his inbox \"was a slot machine\". You choose the two, three or four times a day that non-urgent email arrives, so between deliveries there is less new mail to look for."
-  inline: "BearlyMail has that other route built in. It scores every email from 0 to 100, and anything at 75 or above reaches you straight away, along with new replies on threads you've starred. Everything else waits for a delivery time you picked."
+  inline: "Once people know to call, the rest of your mail can wait. BearlyMail holds the non-urgent part for delivery times you picked and lets in what it scores 75 or more out of 100. It has no alerts, so the phone stays your route for emergencies."
 ---
 
 You probably keep checking your email because it pays off now and then, and you can't tell when. Alerts, habit and worry about being slow add to the pull. If you have been asking yourself "why do I keep checking my email?", weak willpower is a poor answer. Find out which of these drives most of your checks, and change that first.
@@ -118,7 +118,7 @@ You may have heard that willpower runs down like a battery. That idea did badly 
 
 You can't know what will be in your inbox, but you can know when you will find out. Pick fixed times, such as 10:00, 1:00 and 4:00, and tie each one to something you already do: "When I sit down after lunch, I open email for 20 minutes." If three doesn't suit your job, see [how often you should check email](/blog/how-often-should-you-check-email/).
 
-Holding email back goes a step further. If nothing new can arrive before 1:00, a look at 11:00 has little to pay you with, which is the bottom row of the first table. [Boomerang's Inbox Pause](https://www.boomeranggmail.com/) does this for Gmail, and our own product, BearlyMail, does it for non-urgent email in Gmail, Microsoft 365 and Zoho Mail. Set up step 3 first, because a pause can hold back something urgent too.
+Holding email back goes a step further. If nothing new can arrive before 1:00, a look at 11:00 has little to pay you with, which is the bottom row of the first table. [Boomerang's Inbox Pause](https://www.boomeranggmail.com/) does this for Gmail, and our own product, BearlyMail, does it for non-urgent email in Gmail, Microsoft 365, Zoho Mail and other IMAP mailboxes. Set up step 3 first, because a pause can hold back something urgent too.
 
 ### 2. Take away the prompts
 

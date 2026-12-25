@@ -25,7 +25,7 @@ quote: "Paying someone to do a job I could do myself still feels like wasting mo
 cta:
   heading: "Shrink the inbox before you share it"
   text: "BearlyMail sorts your email into categories it learns, scores each message from 0 to 100 and drafts replies for you to check. If volume is the problem more than judgment, try that first and see how much is left for a person to do."
-  inline: "Access settles who can open the mailbox. It does nothing about how much arrives. With BearlyMail, mail that can wait comes in two, three or four deliveries a day, and new replies on threads you have starred still reach you immediately."
+  inline: "Access settles who can open the mailbox. It does nothing about how much arrives. With BearlyMail, mail that can wait comes in two, three or four deliveries a day, and new replies on threads you have starred are not held back."
 ---
 
 To delegate email, use the delegate access built into Gmail or Outlook. It lets another person read and answer mail in your mailbox while signed in as themselves, so you never share a password and can remove them at any time. In Gmail you set it up under Settings, on the Accounts and Import tab. In Outlook you need a work or school account and the classic desktop app.

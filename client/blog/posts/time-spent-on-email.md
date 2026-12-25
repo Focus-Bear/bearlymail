@@ -5,7 +5,7 @@ date: 2026-12-25
 category: email-overload
 keyword: time spent on email
 keywords: [average time spent on email at work, how many emails per day, email statistics, how often people check email]
-imageAlt: "Two hourglasses with yellow and grey sand running on an open bookshelf, beside a yellow box file"
+imageAlt: "Two hourglasses with yellow and gray sand running on an open bookshelf, beside a yellow box file"
 takeaways:
   - "Where software did the measuring, averages run from 35 minutes to 2 hours 20 minutes a day, partly because each study starts and stops the clock differently."
   - "In the best-known logging study, 40 people averaged 1 hour 23 minutes a day. The person in the middle spent about 1 hour 6 minutes."

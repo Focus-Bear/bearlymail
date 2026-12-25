@@ -16,7 +16,7 @@ faq:
   - q: "Is it bad to have thousands of unread emails?"
     a: "Not in itself. A large count can be almost all promotions, notifications and newsletters that never needed reading. It becomes a problem when messages from real people get lost in the pile, when your storage fills up, or when the number makes you avoid opening your inbox. Fix those three things and the count matters much less."
   - q: "Should I mark all my emails as read?"
-    a: "Yes, once you have checked for messages that still need you. Search the unread mail for people, bills and deadlines, go through the last 30 days, and star what is live. Then mark the others as read. Nothing is deleted, but afterwards you cannot tell which ones you had never opened, so give them a label before you do it."
+    a: "Yes, once you have checked for messages that still need you. Search the unread mail for people, bills and deadlines, go through the last 30 days, and star what is live. Then mark the others as read. Nothing is deleted, but afterward you cannot tell which ones you had never opened, so give them a label before you do it."
   - q: "How do I find important emails among thousands of unread ones?"
     a: "Search instead of scrolling. Combine unread with a person's name, a client's domain, or words such as invoice, overdue, contract and appointment. In Gmail, a search for one person looks like is:unread from:name. Allow a quarter of an hour for about ten searches. They skip the automated mail that you would otherwise have to scroll past."
   - q: "Why do I have so many unread emails?"

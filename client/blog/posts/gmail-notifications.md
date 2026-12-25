@@ -26,8 +26,8 @@ faq:
 quote: "Server problems were my excuse for checking email constantly. What helped was asking the people watching our support inbox to call me if something bad happened. Even then it took me a while to trust that no call meant no fire."
 cta:
   heading: "Let urgent mail through and hold the rest"
-  text: "BearlyMail works on top of Gmail and scores every email out of 100. Mail at 75 or above reaches you right away, as do new replies on your starred threads. Everything else waits for the two, three or four deliveries a day that you choose."
-  inline: "Gmail's settings decide whether you hear about an email. BearlyMail also decides when non-urgent email reaches you. It holds that mail until your next delivery, so it is not sitting in the inbox if you look early."
+  text: "BearlyMail works on top of Gmail and scores every email out of 100. Mail at 75 or above goes straight to its inbox, as do new replies on your starred threads. The rest waits for two, three or four deliveries a day. It sends no alerts, so keep a phone route."
+  inline: "Gmail's settings decide whether you hear about an email. BearlyMail decides when you see the non-urgent ones: they are not in its inbox until your next delivery. They are still in Gmail, though, so read your mail in BearlyMail and leave Gmail's alerts off."
 ---
 
 You can cut Gmail notifications down to the ones that matter in about a minute per device. In the Gmail app, go to **Menu** > **Settings** > **Email notifications** and choose **High priority only** (on Android, tap **Notifications** first). On a computer, open **Settings** > **See all settings**, scroll to "Desktop notifications", select **Important mail notifications on** and click **Save Changes**.

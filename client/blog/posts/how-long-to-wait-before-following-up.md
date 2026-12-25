@@ -26,7 +26,7 @@ faq:
 quote: "On my better trips, an auto-responder tells people I'm offline, and they wait a day or two for me. Nothing bad has come of it. That's worth remembering when I'm the one waiting. The other person might be on a train with their phone in their bag, enjoying themselves."
 cta:
   heading: "Stop keeping the waiting list in your head"
-  text: "Star the thread in BearlyMail and a reply reaches you as soon as it arrives, while non-urgent mail waits for the delivery times you choose. That makes it easier to leave someone alone for three days."
+  text: "Star the thread in BearlyMail and a reply goes straight to your inbox, while non-urgent mail waits for the delivery times you choose. That makes it easier to leave someone alone for three days."
   inline: "Counting business days is simple for one email and hopeless for twenty. When you send from BearlyMail, you pick the wait (48 hours, 3 days, 7 days, 2 weeks or your own time), and its Follow Up view lists whoever has gone past it."
 ---
 

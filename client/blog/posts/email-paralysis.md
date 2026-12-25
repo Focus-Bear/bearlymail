@@ -59,7 +59,7 @@ You may have read that too many options shut people down. In well-known experime
 
 The later evidence is less tidy. A [2010 review of 50 experiments](https://doi.org/10.1086/651235) put the average effect at virtually zero, with big differences between studies. A [second review](https://doi.org/10.1016/j.jcps.2014.08.002), five years later, found four things that bring the effect out: complex options, a difficult decision, not knowing what you prefer, and wanting to spend as little effort as possible. Once those were taken into account, having more to choose from did get in the way.
 
-These studies were about things like shopping, so applying them to email is our own step. A neglected inbox on a tired afternoon does seem to tick all four boxes. Two of them are in your hands: you can make the decision simpler, and you can settle what you prefer before you look.
+These studies were about things like shopping, so applying them to email is our own step. A neglected inbox on a tired afternoon does seem to check all four boxes. Two of them are in your hands: you can make the decision simpler, and you can settle what you prefer before you look.
 
 ### Waiting for certainty
 

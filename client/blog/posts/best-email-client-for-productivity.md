@@ -27,9 +27,9 @@ cta:
   inline: "If the row you picked was timing or sorting, that is the part BearlyMail works on. It scores every message, lets the urgent ones through and holds the others, so there is less to check between batches."
 ---
 
-The best email client for productivity is the one that removes your particular bottleneck. If typing and clicking slow you down, look at Superhuman Mail. If you juggle several accounts, Spark. If you want AI to organize a Gmail inbox, Shortwave. If you need free, Thunderbird, or the Gmail or Outlook you already have. If email keeps breaking your concentration, pick a client that delivers mail in batches. Our own product, BearlyMail, does that for Gmail, Microsoft 365 and Zoho Mail, and Shortwave does it for Gmail.
+The best email client for productivity is the one that removes your particular bottleneck. If typing and clicking slow you down, look at Superhuman Mail. If you juggle several accounts, Spark. If you want AI to organize a Gmail inbox, Shortwave. If you need free, Thunderbird, or the Gmail or Outlook you already have. If email keeps breaking your concentration, pick a client that delivers mail in batches. Our own product, BearlyMail, does that for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, and Shortwave does it for Gmail.
 
-Everything below comes from the companies' own pages, as they stood on 25 December 2026, and not from hands-on testing.
+Everything below comes from the companies' own pages, as they stood on December 25, 2026, and not from hands-on testing.
 
 ## What makes an email client productive
 
@@ -58,7 +58,7 @@ Choose one row, two at most. If you cannot decide, look at the last five times e
 | Mimestream | Native Gmail app for Mac | Gmail, Google Workspace | macOS (iPhone app in beta) | $49.99 a year or $4.99 a month |
 | Thunderbird | Free and customizable | IMAP accounts, Exchange and Microsoft 365 email | Windows, macOS, Linux, Android | Free |
 | HEY | A different way of screening mail | Its own service only | Web, Mac, Windows, Linux, iOS, Android | $99 a year |
-| BearlyMail (our product) | Fewer interruptions | Gmail, Microsoft 365, Zoho Mail | Web | From $5 a month; without a plan, AI covers 100 emails a month |
+| BearlyMail (our product) | Fewer interruptions | Gmail, Microsoft 365, Zoho Mail, IMAP | Web | From $5 a month; without a plan, AI covers 100 emails a month |
 
 Superhuman, Shortwave, Mimestream and HEY price in US dollars. Spark shows a plain "$", so check its page for the amount in your country.
 
@@ -78,7 +78,7 @@ Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl
 
 ### Spark: for several accounts
 
-[Spark](https://sparkmailapp.com/) pulls Gmail, iCloud, Outlook, Exchange, Yahoo and IMAP accounts into one client with a calendar. Its Smart Inbox is designed to put important mail first and filter out newsletters. Both that and unlimited accounts, snooze and reminders are on the [free plan](https://sparkmailapp.com/pricing). Plus, at $10 a month or $99 a year, adds AI summaries, quick replies and templates. Pro, at $20 a month or $199 a year, adds Auto-Drafts and read statuses.
+[Spark](https://sparkmailapp.com/) pulls Gmail, iCloud, Outlook, Exchange, Yahoo and IMAP accounts into one client with a calendar. Its [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) puts mail from real people first, with newsletters and notifications in groups of their own. Both that and unlimited accounts, snooze and reminders are on the [free plan](https://sparkmailapp.com/pricing). Plus, at $10 a month or $99 a year, adds AI summaries, quick replies and templates. Pro, at $20 a month or $199 a year, adds Auto-Drafts and read statuses.
 
 **Choose it if** you switch between work and personal accounts all day. **Skip it if** you work mainly in a browser, since its site does not mention a web version.
 
@@ -108,9 +108,9 @@ Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl
 
 ### BearlyMail: for fewer interruptions
 
-This one is ours. BearlyMail is a web app for the Gmail, Microsoft 365 or Zoho Mail account you already have, and it gives each message a score out of 100. Anything at 75 or above reaches you immediately, as do new replies on threads you starred. Other mail waits for 2, 3 or 4 deliveries a day, at times you choose. Work is split into Triage, Action and Follow Up views, and it can summarize threads and draft replies for you to send. Plans run from $5 to $40 a month, based on how many emails the AI processes. After a 7-day trial, an account without a plan keeps working, with AI on its first 100 emails each month.
+This one is ours. BearlyMail is a web app for the Gmail, Microsoft 365, Zoho Mail or IMAP account you already have, and it gives each message a score out of 100. Anything at 75 or above shows up without a wait, as do new replies on threads you starred. Other mail waits for 2, 3 or 4 deliveries a day, at times you choose. Work is split into Triage, Action and Follow Up views, and it can summarize threads and draft replies for you to send. Plans run from $5 to $40 a month, based on how many emails the AI processes. After a 7-day trial, an account without a plan keeps working, with AI on its first 100 emails each month.
 
-**Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a desktop app or a keyboard-first client, use iCloud, Yahoo or plain IMAP, or do a job where every message needs a quick answer.
+**Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a desktop app, new-mail alerts or a keyboard-first client, or do a job where every message needs a quick answer.
 
 If you would rather add a pause button to the Gmail you have, Boomerang's [Inbox Pause](https://www.boomeranggmail.com/) stops new mail from appearing until you are ready.
 

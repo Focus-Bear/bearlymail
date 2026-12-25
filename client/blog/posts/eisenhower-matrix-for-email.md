@@ -26,7 +26,7 @@ faq:
 quote: "Fighting fires is more exciting than the quiet, important work, and I enjoy it far too much. Unless I guard some time for the second box, the first one eats the whole day. I'll have had a great time and got nowhere."
 cta:
   heading: "Give important email a fair chance against urgent email"
-  text: "BearlyMail scores each message from 0 to 100 before you see it. High scores reach you right away, and non-urgent mail is held for delivery times you choose, so a loud subject line does not get to pick your next task."
+  text: "BearlyMail scores each message from 0 to 100 before you see it. High scores come in right away, and non-urgent mail is held for delivery times you choose, so a loud subject line does not get to pick your next task."
   inline: "You still decide what counts as important. Star those emails in BearlyMail and they move to an Action view in priority order, so the polite message from last week does not sink under today's arrivals."
 ---
 
@@ -132,7 +132,7 @@ Quadrant 3 goes last on purpose. Those replies are quick and pleasant, and they 
 
 ## Did Eisenhower use the matrix?
 
-There is no confirmation that he did, and the connection is thin. In a speech on 19 August 1954 in Evanston, Illinois, Dwight Eisenhower told his audience: "I have two kinds of problems, the urgent and the important." He was quoting an unnamed former college president, and said so. [Quote Investigator](https://quoteinvestigator.com/2014/05/09/urgent/), which traced the remark, says it does not know whether Eisenhower ever used the four-box technique.
+There is no confirmation that he did, and the connection is thin. In a speech on August 19, 1954, in Evanston, Illinois, Dwight Eisenhower told his audience: "I have two kinds of problems, the urgent and the important." He was quoting an unnamed former college president, and said so. [Quote Investigator](https://quoteinvestigator.com/2014/05/09/urgent/), which traced the remark, says it does not know whether Eisenhower ever used the four-box technique.
 
 The line does not even describe the grid. It goes on to say that urgent problems are not important and important ones are never urgent, which would leave the first box empty for good. So bend the matrix to fit your inbox. You will not be betraying a president.
 

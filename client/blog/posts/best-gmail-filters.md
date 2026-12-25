@@ -14,9 +14,9 @@ takeaways:
   - "Begin with three filters, including one that lifts mail from key people, and check what they caught after seven days."
 faq:
   - q: "How do I create a filter in Gmail?"
-    a: "On a computer, click Show search options in the Gmail search box, enter your criteria, and click Create filter at the bottom of the window. Tick what you want done with matching mail, for example adding a label or keeping it out of the inbox, then click Create filter again. Google only describes these steps for a computer, so use a browser."
+    a: "On a computer, click Show search options in the Gmail search box, enter your criteria, and click Create filter at the bottom of the window. Check the boxes for what you want done with matching mail, for example adding a label or keeping it out of the inbox, then click Create filter again. Google only describes these steps for a computer, so use a browser."
   - q: "Do Gmail filters apply to old emails?"
-    a: "They can. When you choose the filter's actions, tick Also apply filter to matching conversations before you click Create filter. Existing mail that fits the search then gets the same treatment. Forwarding is the exception: a filter that forwards mail only affects new messages. Run the query as a normal search first so you know what will change."
+    a: "They can. When you choose the filter's actions, check Also apply filter to matching conversations before you click Create filter. Existing mail that fits the search then gets the same treatment. Forwarding is the exception: a filter that forwards mail only affects new messages. Run the query as a normal search first so you know what will change."
   - q: "Can a Gmail filter use more than one sender?"
     a: "Yes. Separate the addresses with OR in capital letters, and wrap them in parentheses if you use the search box: from:(ana@example.com OR ben@example.com). You can also use curly brackets, as in {from:ana@example.com from:ben@example.com}. Both mean that a message from any of the listed people will match."
   - q: "How do I edit or delete a Gmail filter?"
@@ -41,8 +41,8 @@ Filters are built [on a computer](https://support.google.com/mail/answer/6579?hl
 1. Paste the query into the Gmail search box and press Enter. Read the results.
 2. If they look right, click **Show search options** in the search box.
 3. Click **Create filter** at the bottom of the window.
-4. Tick the actions listed in the recipe.
-5. To treat existing mail the same way, tick **Also apply filter to matching conversations**.
+4. Check the boxes for the actions listed in the recipe.
+5. To treat existing mail the same way, check **Also apply filter to matching conversations**.
 6. Click **Create filter**.
 
 Step 1 matters most. A filter does exactly what its search says, so the search results are your preview. Scan at least a page of them for anything you would have been upset to miss.

@@ -26,7 +26,7 @@ faq:
 quote: "I used to take real pride in clearing the Slack badge, which tells you how well those little numbers work on me. Email is the same loop. When I'm clearing a backlog I don't want to see the count at all, so I wrote a browser extension to hide it."
 cta:
   heading: "Quiet by default, with a way in for what matters"
-  text: "With BearlyMail, an email has to earn its way in. Each one gets a score out of 100, and those at 75 or more reach you right away, as do new replies on threads you starred. The others wait for the next delivery time you set."
+  text: "With BearlyMail, an email has to earn its way in. Each one gets a score out of 100. Those at 75 or more skip the wait, and the others come at your next delivery time. BearlyMail has no alerts at all, so the people on your list should still call."
   inline: "Turning off an alert does not stop the mail landing. BearlyMail keeps non-urgent email out of sight until the next of your two to four daily deliveries, so if you do peek, there is less to find."
 ---
 

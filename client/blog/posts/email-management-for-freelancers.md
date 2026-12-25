@@ -46,7 +46,7 @@ The targets are suggested conventions. We did not find research on how fast free
 
 ### Set it up in fifteen minutes
 
-**In Gmail**, create a label for each lane: in the left sidebar next to Labels, select [Create new label](https://support.google.com/mail/answer/118708?hl=en). Then teach Gmail to apply them. Tick a client's email, choose More, then [Filter messages like these](https://support.google.com/mail/answer/6579?hl=en), create the filter and have it apply the label. Do the same for your invoicing tool and bank, with the Money label.
+**In Gmail**, create a label for each lane: in the left sidebar next to Labels, select [Create new label](https://support.google.com/mail/answer/118708?hl=en). Then teach Gmail to apply them. Select a client's email, choose More, then [Filter messages like these](https://support.google.com/mail/answer/6579?hl=en), create the filter and have it apply the label. Do the same for your invoicing tool and bank, with the Money label.
 
 **In new Outlook**, make a folder for receipts and one for newsletters. Right-click a message, hover over Rules, choose [Create rule](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook), and pick the folder. Leave client mail in the inbox, where you will see it. New Outlook does not run rules on Gmail, Yahoo or iCloud accounts you have added to it, so set those up with the mail provider.
 

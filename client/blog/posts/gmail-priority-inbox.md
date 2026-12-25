@@ -26,7 +26,7 @@ faq:
 quote: "At one point I built a spreadsheet that pulled in my flagged emails and scored them by sender and keyword, with extra points the longer someone had been waiting. Slightly unhinged, I know. But a flag only told me an email mattered. I needed to know which one came first."
 cta:
   heading: "When yes or no is not enough"
-  text: "BearlyMail runs on top of Gmail and uses its score for timing too. Email scoring 75 or more reaches you straight away, and anything that can wait is held for the delivery times you pick. Your starred to-dos are listed in order of priority."
+  text: "BearlyMail runs on top of Gmail and uses its score for timing too. Email scoring 75 or more comes in straight away, and anything that can wait is held for the delivery times you pick. Your starred to-dos are listed in order of priority."
   inline: "BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a score from 0 to 100 instead of a yes or no, so a borderline email can look borderline."
 ---
 

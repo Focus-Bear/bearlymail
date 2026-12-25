@@ -198,7 +198,7 @@ The other articles on [email psychology](/blog/category/email-psychology/) each 
 - National Institute of Mental Health. [I'm So Stressed Out! Fact Sheet](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet). NIH Publication No. 20-MH-8125.
 - National Institute of Mental Health. [Anxiety Disorders](https://www.nimh.nih.gov/health/topics/anxiety-disorders). Last reviewed December 2024.
 - NHS. [Facing your fears](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/facing-your-fears/). Every Mind Matters.
-- NHS. [Generalised anxiety disorder (GAD)](https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder-gad/). Page last reviewed 22 October 2024.
+- NHS. [Generalised anxiety disorder (GAD)](https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder-gad/). Page last reviewed October 22, 2024.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Becker, W. J., Belkin, L. Y., Conroy, S. A., & Tuskey, S. (2021). [Killing me softly: Organizational e-mail monitoring expectations' impact on employee and significant other well-being](https://doi.org/10.1177/0149206319890655). Journal of Management, 47(4), 1024-1052.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior, 43, 220-228 (read via the University of British Columbia summary).

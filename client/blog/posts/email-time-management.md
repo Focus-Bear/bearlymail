@@ -25,7 +25,7 @@ quote: "I'd love to say my email time is all people who need me. The less noble 
 cta:
   heading: "Spend your capped minutes on the right email"
   text: "BearlyMail gives each email a priority score, summarizes long threads and drafts replies for you to edit. A draft is only sent when you press send, so you decide what it says."
-  inline: "With BearlyMail you can time your daily deliveries to match your sessions. Non-urgent email waits until then, so there is less new mail to drift toward in between, and anything that scores 75 or higher still reaches you at once."
+  inline: "With BearlyMail you can time your daily deliveries to match your sessions. Non-urgent email waits until then, so there is less new mail to drift toward in between, and anything that scores 75 or higher still comes in at once."
 ---
 
 Good email time management has four steps: measure how long you spend now, set a daily cap, fit that cap into two to four sessions, and shorten the replies you write most. Whether you can cut your inbox time in half depends on where it goes today. If much of it is unplanned checking and mail you never needed, half is a realistic target. If most of it is necessary conversation, aim lower.

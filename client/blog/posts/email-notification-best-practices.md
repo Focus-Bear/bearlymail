@@ -23,9 +23,9 @@ faq:
     a: "Batching has the better evidence. In a 237-person experiment, people who received their phone notifications three times a day reported less stress and a better mood than people who got them as usual. Those who received none felt more anxious. The study covered every kind of notification, so email alone may differ. Try batches for a week and judge for yourself."
 quote: "Slack was my version of this. I loved getting that badge to zero, and it was the same loop as email. These days I use a cut-down web version with no channel list down the side. I can message one person and leave, and I never find out what I'm missing, which is the idea."
 cta:
-  heading: "Let priority decide what reaches you mid-task"
+  heading: "Let priority decide what has to wait"
   text: "BearlyMail holds non-urgent email and brings it to you at two, three or four set times a day. You pick the times, so fewer messages turn up while you are doing something else."
-  inline: "A VIP list only covers people you thought to add. BearlyMail scores every email from 0 to 100, so a message from someone new can still come straight through if it reaches 75."
+  inline: "A VIP list only covers people you thought to add. BearlyMail scores every email from 0 to 100, and one from a stranger skips the wait if it reaches 75. It sends no alerts, though, so keep the VIP list for anything that has to make a noise."
 ---
 
 Email notification best practices come down to one rule: let a message interrupt you only if it needs action within the hour and email is the way you would hear about it. Give that small group of senders a sound or a banner on one device. Move everything else to a badge, a scheduled summary, or nothing at all.

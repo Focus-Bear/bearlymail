@@ -25,8 +25,8 @@ faq:
     a: "The company may still be inside the 10 business days that US law allows. It may also run several lists, so look at the newest message and unsubscribe from that list too. Order confirmations and account notices are not marketing and can continue. If promotions are still arriving after two weeks, block the sender, unless you need its receipts."
 quote: "There was no heroic clean-out when I finally dealt with my 500-odd newsletters. I did a few a day, and after about two weeks I noticed how much less was arriving. If a big session sounds like something you'll keep postponing, the slow version is fine."
 cta:
-  heading: "For the mail you cannot unsubscribe from"
-  text: "Bills and security notices keep coming whatever you unsubscribe from. BearlyMail learns categories from your mail and gives every message a priority score, which helps separate a person who needs an answer from a notice you only need to keep."
+  heading: "Leave several lists at once"
+  text: "BearlyMail shows you which mailing lists wrote in the past 90 days, busiest first, and can unsubscribe you from several in one go. It also archives and blocks those senders, so leave out any shop that emails your receipts."
   inline: "That leaves the mail you do have to keep. In BearlyMail you set two, three or four delivery times a day, and the non-urgent part of it waits for the next one. It works with Gmail, Outlook and Zoho Mail accounts."
 ---
 

@@ -23,13 +23,13 @@ faq:
 quote: "I keep a hard limit of five browser tabs, so anything that wants a permanent spot has to earn it. I don't think email does. Whether it lives in a tab or the Dock, an inbox that's always open is always asking you for something. Pick the app you're happiest to close."
 cta:
   heading: "When the interruptions follow you to a new app"
-  text: "BearlyMail runs in your browser on any Mac, on top of Gmail, Microsoft 365 or Zoho Mail. Each email gets a score from 0 to 100. The urgent ones arrive right away and the others wait for the delivery times you choose."
+  text: "BearlyMail runs in your browser on any Mac, on top of Gmail, iCloud, Microsoft 365 or most other accounts. Each email gets a score from 0 to 100. The urgent ones arrive right away and the others wait for the delivery times you choose."
   inline: "If your annoyance in step 3 was mail arriving all day, a better-looking app will not change that. BearlyMail holds non-urgent messages and brings them in 2, 3 or 4 batches a day."
 ---
 
 The best email client for Mac is Apple Mail for most people, because it is free, already installed and handles several account types. Choose Mimestream if you live in Gmail, Spark if you want one app across every device, Outlook if your job runs on Microsoft 365, and Thunderbird if you want free and open source.
 
-The details come from each vendor's own pages, read on 25 December 2026. We have not tried the apps ourselves. BearlyMail is our own product. It is left out of the table because it runs in a browser and has no Mac app, and we say who it might suit further down.
+The details come from each vendor's own pages, read on December 25, 2026. We have not tried the apps ourselves. BearlyMail is our own product. It is left out of the table because it runs in a browser and has no Mac app, and we say who it might suit further down.
 
 ## The best email clients for Mac compared
 
@@ -65,7 +65,7 @@ One [subscription](https://mimestream.com/pricing) covers up to five devices, fo
 
 ### Spark: the best app across all your devices
 
-[Spark](https://sparkmailapp.com/) runs on Mac, Windows, iPhone, iPad, Apple Watch and Android. Its Smart Inbox is meant to put important mail in front of you and filter out newsletters.
+[Spark](https://sparkmailapp.com/) runs on Mac, Windows, iPhone, iPad, Apple Watch and Android. Its [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) puts mail from real people at the top and groups newsletters and notifications apart.
 
 The [Free plan](https://sparkmailapp.com/pricing) includes the Smart Inbox, unlimited accounts, snooze and scheduled sending. Plus costs $10 per user a month or $99 a year. It adds AI summaries and drafting, templates, and [Gatekeeper](https://sparkmailapp.com/features/gatekeeper), which asks you to accept or block each new sender.
 
@@ -103,7 +103,7 @@ If you use Microsoft 365, check the details first. Thunderbird added [Microsoft 
 
 Some email tools live in the browser. That can be a plus if you switch between computers, and a minus if you want offline access, a Dock icon and system-level features.
 
-BearlyMail, our own product, is a web app for Gmail, Microsoft 365 and Zoho Mail. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. It has no Mac version and no support for iCloud or Yahoo accounts, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
+BearlyMail, our own product, is a web app for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, iCloud and Yahoo among them. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. It has no Mac version and shows no notifications, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
 
 <!-- quote -->
 

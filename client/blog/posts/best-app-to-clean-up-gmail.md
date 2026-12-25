@@ -24,13 +24,13 @@ faq:
 quote: "The hardest part of clearing a backlog isn't the backlog. It's the new mail, which is always shinier. So before I clean anything, I hide what's arriving: I open a link to my starred list and work from there. An app can clear a thousand old emails for you. It can't stop you looking at the new one."
 cta:
   heading: "Your inbox is clean. Now slow the refill"
-  text: "BearlyMail will not bulk delete your old mail, but it can help with what arrives next. It sorts new email into categories learned from your inbox, scores each one, and holds the non-urgent mail for a few set times a day."
+  text: "BearlyMail will not clear years of old mail, but it can help with what arrives next. It can unsubscribe you from several lists at once, it sorts new email into categories learned from your inbox, and it holds non-urgent mail for a few set times a day."
   inline: "All of these tools deal with mail you already have or never wanted. For the legitimate email that keeps landing all day, BearlyMail does a different job: it ranks each message and keeps the non-urgent ones back until the times you choose."
 ---
 
 The best app to clean up Gmail, for most people, is Gmail itself. One search, `category:promotions older_than:1y`, plus bulk select can clear years of marketing mail in a few minutes, free and with no outside access to your account. If that is not enough, Clean Email is the broadest paid option, Mailstrom suits one very large backlog, and Leave Me Alone focuses on subscriptions.
 
-We compared the apps by their published features and prices on 25 December 2026 and have not tested them. We also make an email client, BearlyMail, which sorts and holds mail. It does not clear old mail, so it is not in the comparison.
+We compared the apps by their published features and prices on December 25, 2026, and have not tested them. We also make an email client, BearlyMail, which sorts and holds new mail and can unsubscribe you from lists. It does not clear old mail, so it is not in the comparison.
 
 ## Clean up Gmail for free first
 
@@ -100,7 +100,7 @@ Prices with a plain "$" did not name a currency. For Clean Email and Leave Me Al
 
 ### Clean Email: best for ongoing cleaning
 
-[Clean Email](https://clean.email/) sits beside your normal mail app. It bundles messages into Smart Folders, such as old mail or social notifications, so you can act on each group at once. Auto Clean rules keep working on new mail, and the Unsubscriber can also pause a sender or keep only their newest message. It has web, iPhone, iPad, Android and Mac apps, and handles Outlook, iCloud, Yahoo and other IMAP accounts alongside Gmail.
+[Clean Email](https://clean.email/) sits beside your normal mail app. It bundles messages into Smart Folders, such as old mail or social notifications, so you can act on each group at once. Auto Clean rules keep working on new mail, and the Unsubscriber can also pause a sender or keep only their newest message. Pausing [moves the sender's mail to the trash](https://clean.email/help/tools/unsubscriber) and keeping the newest deletes the rest, so use neither on a sender of bills or receipts. It has web, iPhone, iPad, Android and Mac apps, and handles Outlook, iCloud, Yahoo and other IMAP accounts alongside Gmail.
 
 The company says it sorts by details such as sender, subject, date and size, loads a message's content only when you open it, and never sells user data. If you have no subscription, it deletes its index of your mail 45 days after your last login.
 

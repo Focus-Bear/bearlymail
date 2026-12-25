@@ -167,7 +167,7 @@ On some paid Google plans and in some regions, you can also [ask a question in p
 
 If you run the same search every week, stop typing it.
 
-**Turn it into a filter.** Run the search, click **Show search options**, then **Create filter**. Choose **Apply the label**, tick **Also apply filter to matching conversations** to include existing mail, and click **Create filter** again. Your saved search is now a label in the sidebar. This suits conditions that never change, such as a sender or a file type. Avoid it for relative dates and statuses like `is:unread`, since a filter is meant to act on mail as it arrives, not to keep checking it. There are ready-made examples in [12 Gmail filters](/blog/best-gmail-filters/).
+**Turn it into a filter.** Run the search, click **Show search options**, then **Create filter**. Choose **Apply the label**, check **Also apply filter to matching conversations** to include existing mail, and click **Create filter** again. Your saved search is now a label in the sidebar. This suits conditions that never change, such as a sender or a file type. Avoid it for relative dates and statuses like `is:unread`, since a filter is meant to act on mail as it arrives, not to keep checking it. There are ready-made examples in [12 Gmail filters](/blog/best-gmail-filters/).
 
 **Make it an inbox section.** The Multiple inboxes layout shows search results beside your inbox. It handles changing conditions well, so `is:unread is:important` or `label:waiting older_than:7d` stay current. Setup is in [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/).
 

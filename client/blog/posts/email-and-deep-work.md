@@ -25,7 +25,7 @@ quote: "You can tell which days I made real progress by looking for one thing: a
 cta:
   heading: "Keep routine mail out of your focus session"
   text: "Set BearlyMail's delivery times, two, three or four a day, to fall after your focus sessions. Non-urgent email is held until then, so the routine mail turns up once the hard work is done."
-  inline: "It is easier to leave the inbox alone when you know what happens to urgent mail. BearlyMail scores each message out of 100. Anything at 75 or above, and any new reply on a thread you starred, comes through without waiting for the next delivery."
+  inline: "If you do look mid-session, there should be little to pull you in. BearlyMail holds back the non-urgent mail and shows you what it scores 75 or more out of 100. It sends no alerts, so an emergency still needs a call."
 ---
 
 Email and deep work compete for the same attention, and the inbox is always the easier of the two to open. To protect your focus, do your most demanding work before you look at email, close the inbox completely while you work, and write down a time for every open message so it stops tugging at you. One protected hour a day is enough to start.

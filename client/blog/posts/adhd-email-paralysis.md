@@ -26,7 +26,7 @@ faq:
 quote: "A 20-minute video task once sat undone for months because I didn't know how to start it. Breaking it into pieces is what finally got it moving. So when an email won't budge, my first guess is that the next step is fuzzy. Calling myself lazy never got a video made."
 cta:
   heading: "Begin with a draft already on the page"
-  text: "For some people, fixing a sentence is easier than starting one. BearlyMail drafts a reply for you to correct. Nothing goes out until you press send, so a bad first version costs you nothing."
+  text: "For some people, fixing a sentence is easier than starting one. BearlyMail drafts a reply for you to correct. The draft goes nowhere until you press send, so a bad first version costs you nothing."
   inline: "If the blocker is an unclear ask buried in a long chain, BearlyMail summarizes the thread, so you can work out what is wanted without rereading all of it."
 ---
 

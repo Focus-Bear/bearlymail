@@ -23,7 +23,7 @@ faq:
 quote: "\"One small extra\" is rarely one and rarely small. I used to agree on the spot. Now anything bigger than half an hour has to wait until tomorrow before I say yes, and it's surprising how many brilliant ideas look less brilliant by then."
 cta:
   heading: "Keep track of the quotes you're waiting on"
-  text: "BearlyMail's Follow Up view lists the threads where someone owes you a reply, which covers quotes and late invoices. It can draft the nudge as well, and nothing goes out until you press send."
+  text: "BearlyMail's Follow Up view lists the threads where someone owes you a reply, which covers quotes and late invoices. It can draft the nudge as well, for you to edit and send."
   inline: "Templates make the reply quick. BearlyMail keeps other mail quiet while you work: it scores each email, lets anything at 75 or above through right away, and holds newsletters and pitches for two to four deliveries a day."
 ---
 

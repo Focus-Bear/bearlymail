@@ -24,7 +24,7 @@ faq:
 quote: "Whole-email templates rarely survive contact with a real email, in my experience. Snippets do. Mine are links and small bits of text, and I use them all the time. What they save me is the hunting, because once I go off to hunt for a link, I've lost my flow."
 cta:
   heading: "For the replies a template can't cover"
-  text: "BearlyMail sorts incoming email by priority and drafts replies for you to edit, so you start from the message in front of you. Nothing is sent until you press send."
+  text: "BearlyMail sorts incoming email by priority and drafts replies for you to edit, so you start from the message in front of you. A draft is only sent when you press send."
   inline: "Templates suit answers that never change. For the ones that do, BearlyMail summarizes the thread and drafts a reply, which you can correct, add a personal line to, or throw away."
 ---
 

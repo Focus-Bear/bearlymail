@@ -24,7 +24,7 @@ faq:
 quote: "There's always a blank sheet of paper on my desk, for stray thoughts. It's the least impressive productivity tool I own. It catches 'I should just email someone about that' before I've opened my inbox to do it, which is where the next half hour would have gone."
 cta:
   heading: "Keep track of replies without a separate list"
-  text: "BearlyMail keeps your starred to-dos in one view, in order of priority. Threads that still need an answer from someone else have a view of their own. It can draft replies too, and nothing goes out until you send it."
+  text: "BearlyMail keeps your starred to-dos in one view, in order of priority. Threads that still need an answer from someone else have a view of their own. It can draft replies too, for you to edit and send."
   inline: "Tips 10 to 13 are mostly sorting, and BearlyMail can do the first pass. Every email gets a score out of 100 and a category learned from your own mail, which gives you a head start on each decision. The decisions themselves stay with you."
 ---
 

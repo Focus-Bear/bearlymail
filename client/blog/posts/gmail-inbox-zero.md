@@ -191,5 +191,5 @@ Whatever is left when the timer ends, leave it. Tomorrow's session starts with a
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
 - Google (2026). [Use Gmail with a screen reader](https://support.google.com/mail/answer/90559?hl=en). Gmail Help.
 - Wikipedia. [Merlin Mann](https://en.wikipedia.org/wiki/Merlin_Mann) (origin of the term inbox zero) and [Email bankruptcy](https://en.wikipedia.org/wiki/Email_bankruptcy).
-- Lawless, R. (2007). [Email bankruptcy](https://creditslips.org/2007/05/04/email_bankruptc/). Credit Slips.
+- Lawless, B. (2007). [E-mail bankruptcy](https://creditslips.org/2007/05/04/email_bankruptc/). Credit Slips.
 - Allen, D. (2020). [The two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast, episode 79.

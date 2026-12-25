@@ -20,7 +20,7 @@ faq:
   - q: "How do I turn off the unread email badge on my iPhone?"
     a: "Open Settings, tap Notifications, choose your mail app under Notification Style, then turn off Badges. This removes the number from the app icon. Your messages are not affected and stay unread in the app. If you use more than one mail app, repeat the steps for each of them."
   - q: "Should I mark all my old emails as read?"
-    a: "It can be a sensible reset if the old mail is no longer relevant. Before you do it, search for unread messages from people you work with and anything recent, and deal with those first. After that, marking the rest as read makes the count meaningful again without deleting anything."
+    a: "It can be a sensible reset if the old mail no longer matters. You lose the record of what you never opened, though, and in Outlook there is no undo. So first search for unread messages from people you know and anything recent, and deal with those. After that the count means something again, and nothing has been deleted."
   - q: "Will hiding the badge make me miss something important?"
     a: "It could, if the badge is your only prompt to look. Set fixed times to check email before you hide it, and give urgent contacts another route, such as a phone call. If you notice you are opening the app more often to make sure, turn the badge back on or add a scheduled check."
 quote: "While I'm clearing a backlog, I go straight to my starred list so I can't see the new mail, and I wrote a browser extension to hide the unread count. Someone else might just not look at the number. I know how I behave when I can see one, so I wrote code."
@@ -148,7 +148,7 @@ You do not have to read your way down from 4,212. Take five minutes to find out 
 
 1. Search for unread mail from the last week. Star anything that needs you.
 2. Search for unread mail from your three or four most important contacts, and do the same.
-3. Look at a page of what is left. If it is mostly automated mail, archive it or mark it as read.
+3. Look at a page of what is left. If it is mostly automated mail, archive it or mark it as read. Archiving is easier to take back: Microsoft says [marking everything as read cannot be undone](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read) in Outlook.
 
 The full process, including how to stop it climbing again, is in [what to do with thousands of unread emails](/blog/too-many-unread-emails/).
 
@@ -178,3 +178,4 @@ For other ways an inbox gets under your skin, browse the [email psychology](/blo
 - Google (2026). [Control notifications on Android](https://support.google.com/android/answer/9079661).
 - Microsoft (2026). [Customize the taskbar in Windows](https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows) and [Focus: Stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
 - Google (2026). [Gmail search operators](https://support.google.com/mail/answer/7190?hl=en).
+- Microsoft (2026). [You cannot undo the changes if you mark all messages as read](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read). Microsoft Learn.

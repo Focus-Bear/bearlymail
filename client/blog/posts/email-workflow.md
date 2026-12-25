@@ -26,7 +26,7 @@ faq:
 quote: "Whole-email templates sound great, and I can hardly ever use one as written. Snippets I use constantly: a link, a line or two of text. The typing was never the slow bit. The slow bit is going off to find a link and coming back with no idea what I was saying."
 cta:
   heading: "Automate the sorting and keep the decisions"
-  text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and nothing is sent until you press send."
+  text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and a draft waits until you press send."
   inline: "Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail scores each email from 0 to 100, lets anything at 75 or above through at once, and delivers the rest in batches two to four times a day."
 ---
 

@@ -24,7 +24,7 @@ faq:
 quote: "I'd love to say my email time is all people who need me. The less noble reason is that putting out fires is more exciting than the dull, important work, and there's usually a fire in there somewhere. The urgent stuff wins every time unless I've protected the hours for something else."
 cta:
   heading: "Spend your capped minutes on the right email"
-  text: "BearlyMail gives each email a priority score, summarizes long threads and drafts replies for you to edit. Nothing is sent until you press send, so you decide what each message says."
+  text: "BearlyMail gives each email a priority score, summarizes long threads and drafts replies for you to edit. A draft is only sent when you press send, so you decide what it says."
   inline: "With BearlyMail you can time your daily deliveries to match your sessions. Non-urgent email waits until then, so there is less new mail to drift toward in between, and anything that scores 75 or higher still reaches you at once."
 ---
 

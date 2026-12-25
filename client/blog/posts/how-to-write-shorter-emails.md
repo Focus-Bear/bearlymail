@@ -26,7 +26,7 @@ faq:
 quote: "Early in my career I emailed someone some critical feedback and BCC'd a colleague. It went about as well as you'd imagine. Trimming it wouldn't have helped, and neither would a kinder second paragraph. It needed to be a conversation."
 cta:
   heading: "Less to read before you write a short reply"
-  text: "BearlyMail summarizes long threads, so you can get to the question sooner. It also drafts replies you can cut down to the ask, the date and a thank-you, and nothing is sent until you press send."
+  text: "BearlyMail summarizes long threads, so you can get to the question sooner. It also drafts replies you can cut down to the ask, the date and a thank-you, and a draft is only sent when you press send."
   inline: "You can only control the length of the emails you send. For the long ones that land on you, BearlyMail summarizes the thread, so you can find the request without reading the history first."
 ---
 

@@ -9,6 +9,7 @@ import { EmailArchiveService } from "../../emails/email-archive.service";
 import { EmailProviderManager } from "../../emails/email-provider-manager.service";
 import { LLMCoreService } from "../../llm/llm-core.service";
 import { MCPClientManagerService } from "../../mcp/mcp-client-manager.service";
+import { UsersService } from "../../users/users.service";
 import { WorkflowContext } from "../types/workflow.types";
 import {
   truncateResponseSnippet,
@@ -19,6 +20,7 @@ import { WorkflowVariableResolver } from "../workflow-variable-resolver";
 const mockContext: WorkflowContext = {
   userId: "user-1",
   emailThreadId: "thread-1",
+  providerThreadId: "provider-thread-1",
   from: "billing@upwork.com",
   fromName: "Upwork",
   subject: "Weekly Billing Summary",
@@ -28,6 +30,8 @@ const mockContext: WorkflowContext = {
   category: "Billing",
   priority: "medium",
 };
+
+const OWN_EMAIL = "me@example.com";
 
 const makeRule = (overrides: Partial<WorkflowRule> = {}): WorkflowRule => ({
   id: "rule-1",
@@ -56,7 +60,13 @@ describe("WorkflowExecutionService", () => {
   let service: WorkflowExecutionService;
   let mcpClient: jest.Mocked<MCPClientManagerService>;
   let archiveService: { archiveThreadById: jest.Mock };
-  let logsRepo: { create: jest.Mock; save: jest.Mock; update: jest.Mock };
+  let logsRepo: {
+    create: jest.Mock;
+    save: jest.Mock;
+    update: jest.Mock;
+    find: jest.Mock;
+  };
+  let sendReply: jest.Mock;
 
   beforeEach(async () => {
     logsRepo = {
@@ -66,7 +76,9 @@ describe("WorkflowExecutionService", () => {
       }),
       save: jest.fn().mockResolvedValue({ id: "log-1" }),
       update: jest.fn().mockResolvedValue(undefined),
+      find: jest.fn().mockResolvedValue([]),
     };
+    sendReply = jest.fn().mockResolvedValue({ messageId: "sent-1" });
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -93,7 +105,7 @@ describe("WorkflowExecutionService", () => {
           provide: EmailProviderManager,
           useValue: {
             getProvider: jest.fn(),
-            getPrimaryProvider: jest.fn(),
+            getPrimaryProvider: jest.fn().mockResolvedValue({ sendReply }),
           },
         },
         {
@@ -106,6 +118,14 @@ describe("WorkflowExecutionService", () => {
           provide: LLMCoreService,
           useValue: {
             generateText: jest.fn(),
+          },
+        },
+        {
+          provide: UsersService,
+          useValue: {
+            findOneForSummary: jest
+              .fn()
+              .mockResolvedValue({ email: OWN_EMAIL }),
           },
         },
       ],
@@ -199,6 +219,95 @@ describe("WorkflowExecutionService", () => {
     const rule = makeRule({ actions: [] });
     const result = await service.execute(rule, mockContext);
     expect(result.status).toBe("success");
+  });
+
+  describe("executeReply", () => {
+    const replyRule = makeRule({
+      actions: [{ type: "archive" }, { type: "reply", templateBody: "Thanks" }],
+    });
+    const REPLY_ACTION_INDEX = 1;
+
+    const executeAndGetReplyResult = async (
+      context: Partial<WorkflowContext> = {},
+    ) => {
+      const result = await service.execute(replyRule, {
+        ...mockContext,
+        ...context,
+      });
+      return { result, reply: result.actionResults?.[REPLY_ACTION_INDEX] };
+    };
+
+    const givenEarlierRun = (replyStatus: "success" | "failed" | "skipped") =>
+      logsRepo.find.mockResolvedValue([
+        {
+          id: "log-0",
+          actionResults: [
+            { actionIndex: 0, status: "success", durationMs: 1 },
+            {
+              actionIndex: REPLY_ACTION_INDEX,
+              status: replyStatus,
+              durationMs: 1,
+            },
+          ],
+        },
+      ]);
+
+    it("replies in the provider's thread", async () => {
+      const { reply } = await executeAndGetReplyResult();
+
+      expect(reply?.status).toBe("success");
+      expect(sendReply).toHaveBeenCalledWith("user-1", {
+        threadId: "provider-thread-1",
+        to: "billing@upwork.com",
+        subject: "Re: Weekly Billing Summary",
+        body: "Thanks",
+      });
+    });
+
+    it("does not stack Re: prefixes", async () => {
+      await executeAndGetReplyResult({ subject: "Re: Invoice" });
+
+      expect(sendReply.mock.calls[0][1].subject).toBe("Re: Invoice");
+    });
+
+    it("sends one reply per thread and still runs the other steps", async () => {
+      givenEarlierRun("success");
+
+      const { result, reply } = await executeAndGetReplyResult();
+
+      expect(sendReply).not.toHaveBeenCalled();
+      expect(reply).toMatchObject({
+        status: "skipped",
+        output: { skipReason: "already_replied_in_thread" },
+      });
+      expect(archiveService.archiveThreadById).toHaveBeenCalledTimes(1);
+      expect(result.status).toBe("success");
+    });
+
+    it.each(["failed", "skipped"] as const)(
+      "still replies when the earlier reply was %s",
+      async (earlierStatus) => {
+        givenEarlierRun(earlierStatus);
+
+        await executeAndGetReplyResult();
+
+        expect(sendReply).toHaveBeenCalledTimes(1);
+      },
+    );
+
+    it.each([
+      ["Automatic reply: Invoice", "billing@upwork.com", "automatic_message"],
+      ["Undeliverable: Invoice", "postmaster@upwork.com", "automatic_message"],
+      ["Invoice", "Me <Me@Example.com>", "own_message"],
+    ])("sends nothing for %s from %s", async (subject, from, skipReason) => {
+      const { reply } = await executeAndGetReplyResult({ subject, from });
+
+      expect(sendReply).not.toHaveBeenCalled();
+      expect(reply).toMatchObject({
+        status: "skipped",
+        output: { skipReason },
+      });
+    });
   });
 
   describe("executeWebhook — SSRF protection", () => {

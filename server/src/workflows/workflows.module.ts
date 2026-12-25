@@ -10,6 +10,7 @@ import { EmailsModule } from "../emails/emails.module";
 import { LLMModule } from "../llm/llm.module";
 import { MCPModule } from "../mcp/mcp.module";
 import { QueueModule } from "../queue/queue.module";
+import { UsersModule } from "../users/users.module";
 import { WorkflowExecutionService } from "./workflow-execution.service";
 import { WorkflowProcessor } from "./workflow-processor";
 import { WorkflowVariableResolver } from "./workflow-variable-resolver";
@@ -34,6 +35,7 @@ import { WorkflowsService } from "./workflows.service";
     forwardRef(() => LLMModule),
     MCPModule,
     QueueModule,
+    forwardRef(() => UsersModule),
   ],
   controllers: [WorkflowsController],
   providers: [

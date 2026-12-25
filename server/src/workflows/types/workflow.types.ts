@@ -14,6 +14,8 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import { WorkflowResultStatus } from "../../constants/domain-statuses";
+
 // ── Condition ─────────────────────────────────────────────────────────────────
 
 export type WorkflowPriorityLevel =
@@ -120,7 +122,7 @@ export type WorkflowExecutionStatus =
 
 export interface WorkflowActionResult {
   actionIndex: number;
-  status: "success" | "failed" | "skipped";
+  status: WorkflowResultStatus;
   output?: unknown;
   error?: string;
   durationMs: number;
@@ -130,7 +132,10 @@ export interface WorkflowActionResult {
 
 export interface WorkflowContext {
   userId: string;
+  /** Our own id of the thread (`email_threads.id`). */
   emailThreadId: string;
+  /** The mail provider's id of the thread, which is what providers reply to. */
+  providerThreadId: string;
   from: string;
   fromName: string;
   subject: string;

@@ -75,6 +75,40 @@ describe("jev decision shadow logging", () => {
       expect(logger.log).toHaveBeenCalledWith(METRICS_LINE);
     });
 
+    it("logs a trial answer after the used ones, never as the weakest, and never in the output", () => {
+      const goalInput = { assignedCategoryName: "Investors", hasGoals: true };
+      const answers: Record<string, JevAnswer> = {
+        ...PRIORITY_ANSWERS,
+        goalAlignmentScore: {
+          type: "score",
+          score: 1,
+          confidence: 0.9,
+          probabilities: { "0": 0.05, "1": 0.9, "2": 0.05, "3": 0, "4": 0 },
+        },
+        goalAlignmentTrial: {
+          type: "score",
+          score: 0.5,
+          confidence: 0.5,
+          probabilities: { "0": 0.5, "1": 0.5, "2": 0, "3": 0 },
+        },
+      };
+      const outcome = PRIORITY.compose(goalInput, answers);
+      startJevDecisionShadow(
+        logger,
+        priorityShadowInput({
+          answers,
+          usedKeys: outcome.usedKeys,
+          jevOutput: outcome.output,
+        }),
+      );
+      expect(outcome.usedKeys).not.toContain("goalAlignmentTrial");
+      const [line] = logger.log.mock.calls[0] as [string];
+      expect(line).toContain("min_key=newsletter ");
+      expect(line).toMatch(
+        / goalAlignmentScore\.adj=1\.00 goalAlignmentTrial\.conf=0\.50 goalAlignmentTrial\.points=28 goalAlignmentTrial\.sd=17\.50 goalAlignmentTrial\.adj=1\.00$/,
+      );
+    });
+
     it("logs Jev's composed scores next to the fallback's when Jev was below threshold", () => {
       const compare = startJevDecisionShadow(logger, priorityShadowInput());
       compare(
@@ -227,6 +261,7 @@ describe("jev decision shadow logging", () => {
           confidence: null,
           threshold: 0.8,
           answers: [],
+          trialAnswers: [],
         }),
       ).toBe(
         "[JEV-ANSWER-METRICS] decision=d outcome=needs_generation confidence=none threshold=0.80 min_key=none",
@@ -237,6 +272,7 @@ describe("jev decision shadow logging", () => {
           outcome: JEV_OUTCOMES.BELOW_THRESHOLD,
           confidence: 0.5,
           answers: [],
+          trialAnswers: [],
           fallbackProvider: null,
           comparison: { agreed: true, fields: { ratio: 0.333 } },
         }),

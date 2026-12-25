@@ -122,6 +122,33 @@ export const JEV_PRIORITY_LEVELS = {
     { label: "Directly related", score: 75 },
     { label: "Critical to goals", score: 100 },
   ],
+  // Trial wording, asked beside GOAL_ALIGNMENT and only logged. It mirrors
+  // prioritise-email.md's four bands (0-30 / 31-60 / 61-89 / 90-100), which
+  // the Gemini fallback scores on. Production shadow logs (11-25 Dec 2026)
+  // showed goal alignment agreeing with Gemini 75% of the time and blocking
+  // 88% of rejected priority answers, with spread concentrated between
+  // "Unrelated" and "Weak connection", which the prompt treats as one band.
+  GOAL_ALIGNMENT_TRIAL: [
+    {
+      label:
+        "Not related: nothing in this email concerns a listed goal or current work item",
+      score: 10,
+    },
+    {
+      label: "Somewhat related: touches a goal's topic without advancing it",
+      score: 45,
+    },
+    {
+      label:
+        "Directly related: this email moves a listed goal or current work item forward or blocks it",
+      score: 75,
+    },
+    {
+      label:
+        "Critical to goals: a goal's outcome depends on acting on this email",
+      score: 95,
+    },
+  ],
   // The prompt's newsletter rule: urgency 0, goal alignment at most 20.
   NEWSLETTER_URGENCY: 0,
   NEWSLETTER_MAX_GOAL_ALIGNMENT: 20,

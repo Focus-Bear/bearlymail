@@ -39,6 +39,12 @@ export type JevContractResult = Record<string, unknown>;
 export interface JevDecisionShadow {
   /** Point value of each Score question's levels, in level order, so spreads read in points. */
   scoreLevels: Readonly<Record<string, readonly number[]>>;
+  /**
+   * Questions asked only to measure a candidate wording against the one in
+   * use. They are logged after the used answers and never shape the output or
+   * acceptance. `compose` must not read them.
+   */
+  trialKeys?: readonly string[];
   /** Null when the fallback result lacks the compared fields. */
   compare(
     jevResult: JevContractResult,

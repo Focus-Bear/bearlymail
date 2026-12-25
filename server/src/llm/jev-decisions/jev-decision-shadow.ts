@@ -86,6 +86,8 @@ export interface JevAnswerMetricsRecord {
   confidence: number | null;
   threshold: number;
   answers: JevAnswerMetrics[];
+  /** Trial questions' metrics; never part of `min_key`. */
+  trialAnswers: JevAnswerMetrics[];
 }
 
 export interface JevDecisionShadowRecord {
@@ -93,6 +95,7 @@ export interface JevDecisionShadowRecord {
   outcome: JevShadowOutcome;
   confidence: number | null;
   answers: JevAnswerMetrics[];
+  trialAnswers: JevAnswerMetrics[];
   /** Engine that produced the fallback answer (Nova and Gemini agree differently). */
   fallbackProvider: string | null;
   comparison: JevShadowComparison;
@@ -134,6 +137,7 @@ export function formatJevAnswerMetricsRecord(
     `threshold=${formatNumber(record.threshold)}`,
     minKeyField(record.answers),
     ...record.answers.flatMap(formatAnswer),
+    ...record.trialAnswers.flatMap(formatAnswer),
   ].join(" ");
 }
 
@@ -151,6 +155,7 @@ export function formatJevDecisionShadowRecord(
       ([field, value]) => `${field}=${formatShadowValue(value)}`,
     ),
     ...record.answers.flatMap(formatAnswer),
+    ...record.trialAnswers.flatMap(formatAnswer),
     // Last, so the documented parse patterns written before it still match.
     `outcome=${record.outcome}`,
   ].join(" ");
@@ -217,22 +222,38 @@ function runSafely<Result>(
   }
 }
 
-function measureUsedAnswers(input: JevShadowInput): JevAnswerMetrics[] {
-  return input.usedKeys.map((key) =>
+function measureAnswers(
+  input: JevShadowInput,
+  keys: readonly string[],
+): JevAnswerMetrics[] {
+  return keys.map((key) =>
     measureAnswer(key, input.answers[key], input.shadow.scoreLevels[key]),
   );
+}
+
+function measureUsedAnswers(input: JevShadowInput): JevAnswerMetrics[] {
+  return measureAnswers(input, input.usedKeys);
+}
+
+/** Trial questions are only asked for some inputs (e.g. users with goals). */
+function measureTrialAnswers(input: JevShadowInput): JevAnswerMetrics[] {
+  const askedKeys = (input.shadow.trialKeys ?? []).filter(
+    (key) => input.answers[key],
+  );
+  return measureAnswers(input, askedKeys);
 }
 
 /** Jev's side of a comparison, fixed when Jev answered. */
 interface JevShadowSide {
   outcome: JevShadowOutcome;
   answers: JevAnswerMetrics[];
+  trialAnswers: JevAnswerMetrics[];
 }
 
 function compareWithFallback(
   logger: ShadowLogger,
   input: JevShadowInput,
-  { outcome, answers }: JevShadowSide,
+  { outcome, answers, trialAnswers }: JevShadowSide,
   fallbackText: string,
   fallbackProvider: string | null,
 ): void {
@@ -247,6 +268,7 @@ function compareWithFallback(
       outcome,
       confidence: input.confidence,
       answers,
+      trialAnswers,
       fallbackProvider,
       comparison,
     }),
@@ -273,6 +295,7 @@ export function startJevDecisionShadow(
 ): JevFallbackComparer {
   return runSafely(logger, input.decision, NO_FALLBACK_COMPARISON, () => {
     const answers = measureUsedAnswers(input);
+    const trialAnswers = measureTrialAnswers(input);
     logger.log(
       formatJevAnswerMetricsRecord({
         decision: input.decision,
@@ -280,6 +303,7 @@ export function startJevDecisionShadow(
         confidence: input.confidence,
         threshold: input.threshold,
         answers,
+        trialAnswers,
       }),
     );
     const outcome = comparedOutcome(input);
@@ -289,7 +313,7 @@ export function startJevDecisionShadow(
         compareWithFallback(
           logger,
           input,
-          { outcome, answers },
+          { outcome, answers, trialAnswers },
           fallbackText,
           fallbackProvider,
         ),

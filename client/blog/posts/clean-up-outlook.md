@@ -9,12 +9,12 @@ imageAlt: "Close-up of a pile of shredded printed paper"
 takeaways:
   - "Decide which problem you have. A crowded inbox needs archiving, and a full mailbox needs deleting."
   - "Moving mail to the Archive folder does not reduce your mailbox size, according to Microsoft."
-  - "Sweep clears one sender at a time in new Outlook, on the web and in Outlook.com. Classic Outlook does not have it."
+  - "Sweep clears one sender at a time in new Outlook and on the web. Do not use it to delete mail from a shop or bank that also sends you bills."
   - "Classic Outlook has two tools of its own: Conversation Clean Up for long threads and Mailbox Cleanup for old or large items."
   - "Deleted mail still counts toward your quota until it leaves the Deleted Items folder."
 faq:
   - q: "What is the fastest way to clean up an Outlook inbox?"
-    a: "Archive everything older than a cutoff date, such as 30 days, then deal with what is left. Archived mail stays searchable, so you do not have to judge each old message. After that, use Sweep in new Outlook or on the web to clear bulk senders one at a time. In classic Outlook, use rules and Conversation Clean Up instead."
+    a: "Search for bills and for your most important contacts, and flag anything still open. Then archive everything older than a cutoff date, such as 30 days. Archived mail stays searchable, so you do not have to judge each old message. After that, use Sweep in new Outlook or on the web to clear bulk senders. In classic Outlook, use rules instead."
   - q: "Does archiving free up space in Outlook?"
     a: "No. Microsoft states that using the Archive button to move messages to the Archive folder does not reduce your mailbox size. To free space, delete mail and empty Deleted Items, or save large attachments elsewhere and delete the original messages. Some work accounts also have a separate online archive mailbox. Ask your IT team whether you have one."
   - q: "Where is Mailbox Cleanup in Outlook?"
@@ -30,7 +30,7 @@ cta:
   inline: "Sweep and Archive deal with mail that is already here. For what arrives next, BearlyMail sorts each email into categories it learns from your mail and gives it a priority score, so you can start with the real requests."
 ---
 
-To clean up your Outlook inbox quickly, archive everything older than 30 days, use Sweep to clear your noisiest bulk senders, and then sort the small pile that remains. If you are here because of a "mailbox full" warning, archiving will not help, because archived mail still takes up space. Skip to Part 2, delete the largest messages and empty Deleted Items.
+To clean up your Outlook inbox quickly, flag anything that is still open, archive everything older than 30 days, use Sweep to clear your noisiest bulk senders, and then sort the small pile that remains. If you are here because of a "mailbox full" warning, archiving will not help, because archived mail still takes up space. Skip to Part 2, delete the largest messages and empty Deleted Items.
 
 ## Which Outlook cleanup tool do you need?
 
@@ -42,7 +42,7 @@ To clean up your Outlook inbox quickly, archive everything older than 30 days, u
 | Mailbox Cleanup | Shows folder sizes, finds old or large items | Classic |
 | Storage page | Shows space per folder, deletes by age | New, web, Outlook.com |
 
-Classic Outlook is the older Windows desktop app. If you see a **Try the new Outlook** toggle at the top right, that is the one you have. With a work or school account you can usually open the same mailbox in a browser and use Sweep there.
+The last column follows [Microsoft's feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) and the help pages linked below. Classic Outlook is the older Windows desktop app. If you see a **Try the new Outlook** toggle at the top right, that is the one you have. With a work or school account you can usually open the same mailbox in a browser and use Sweep there.
 
 **Before you delete anything from a work account,** check whether your organization has a records or retention policy. Archiving is the safer default until you know.
 
@@ -50,32 +50,36 @@ Classic Outlook is the older Windows desktop app. If you see a **Try the new Out
 
 ### Step 1: Archive everything past a cutoff date
 
-Pick a date. Thirty days is a reasonable start, because a request older than that has often been chased, answered or overtaken. To catch the exceptions, search the old pile for your manager and your two or three most important contacts, and flag anything still open. That takes five minutes. Then:
+Pick a date. We suggest 30 days, which gives anyone who still needs an answer time to have asked again.
+
+Before you move anything, spend five minutes searching the old pile. Look for your manager and your most important contacts, then for words such as "invoice", "due" and "renewal". Flag whatever is still open. A flagged message can be archived with the rest and still shows up in your flag list. Then:
 
 1. Sort the inbox by date.
-2. Select the messages older than your cutoff. To select a range, click the first message, hold **Shift** and move down with the arrow key. With thousands of messages, work through a month or so at a time.
+2. Select the messages older than your cutoff: click the first one, hold **Shift** and click the last. With thousands of messages, work through a month or so at a time.
 3. Select **Archive** on the ribbon. In classic Outlook, the **Backspace** key also archives the selected messages.
 
-[Microsoft's archive page](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) says archived items stay easy to find from the search box, and that Outlook searches all folders by default. If you archive something by mistake, move it back from the Archive folder.
+[Microsoft's archive page](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) says archived items stay easy to find from the search box, and that Outlook searches all folders by default. New Outlook offers **Undo** in a pop-up straight afterward, and anything you notice later can be moved back by hand. At work, check whether a retention policy deletes old mail from that folder. Microsoft says such policies apply to it on Exchange accounts.
 
 If you would rather declare the whole backlog closed and tell people so, read [Email Bankruptcy](/blog/email-bankruptcy/) first.
 
 ### Step 2: Sweep bulk senders (new Outlook, web, Outlook.com)
 
-[Sweep](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web) works on one sender at a time.
+[Sweep](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) works on one sender at a time.
 
 1. Select a message from the sender.
 2. Select **Sweep** on the ribbon.
 3. Choose what to do. Options include deleting all incoming mail from that sender, keeping only the latest message, and deleting mail older than 10 days.
 4. Confirm with **Sweep** or **OK** (the label varies).
 
+**Check what else the sender mails you first.** Sweep goes by sender and does not look at the content. A shop, bank or airline may send promotions, receipts, bills and booking changes from one address, and Sweep would treat them all alike. For those, unsubscribe from the promotions and leave the address alone.
+
 Match the option to the sender:
 
 - **Keep only the latest** suits daily digests, price alerts and status reports, where yesterday's copy is worthless.
-- **Delete older than 10 days** suits store promotions and event notices that expire.
+- **Delete older than 10 days** suits event listings and sale announcements, from an address that sends nothing else.
 - **Delete all incoming** suits a sender you never want again and cannot unsubscribe from.
 
-Sweep is not available from Junk Email, Drafts, Sent Items or Deleted Items. Ongoing sweeps run once a day, so new mail from that sender can sit in your inbox for some hours. If you want it gone on arrival, use a rule.
+Swept mail goes to Deleted Items, so you can still fetch a mistake back until that folder is emptied. Ongoing sweeps [run once a day](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web), which means that new mail from the sender can sit in your inbox for some hours. If you want it gone on arrival, use a rule. Sweep is not available from Junk Email, Drafts, Sent Items or Deleted Items.
 
 For a sender you recognize, unsubscribing is the longer-lasting fix. [The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/) covers when the link is safe to click.
 
@@ -114,6 +118,8 @@ Microsoft says plainly that the Archive button [does not reduce your mailbox siz
 
 At the limit you cannot send or receive, and people who write to you get an error message.
 
+If you are near the limit at work, ask IT about an **Online Archive** before you delete years of mail. Despite the name, it is separate from the Archive folder. It works [somewhat like a second account with its own folders](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), and a search from your inbox does not include it.
+
 ### Check what is using the space
 
 - **New Outlook:** **File > Account info > Storage**.
@@ -140,19 +146,19 @@ Deleted and swept mail keeps counting toward your quota while it sits in Deleted
 
 ### Be careful with .pst archives
 
-Classic Outlook can also move old mail into a separate data file on your computer, through **File > Info > Tools > Clean up old items** or AutoArchive. That does take mail off the server. It also makes the mail harder to search, and Microsoft warns that if the drive holding an AutoArchive file becomes unusable, the messages are lost. Your organization may have turned the feature off. If you use it, keep a backup of the file.
+Classic Outlook can also move old mail into a separate data file on your computer, through [**File > Info > Tools > Clean up old items**](https://support.microsoft.com/en-us/outlook/archive-items-manually) or AutoArchive. That does take mail off the server. It also makes the mail harder to search, and Microsoft warns that if the drive holding an AutoArchive file becomes unusable, the messages are lost. AutoArchive does not exist in new Outlook, and on a work account the option may be missing. If you use it, keep a backup of the file.
 
 ## Keep Outlook clean afterward
 
-- **Write three rules** for newsletters, tool notifications and CC-only mail. [10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/) has the recipes.
-- **Sweep on sight.** When a bulk message annoys you, sweep that sender then and there.
+- **Write three rules:** newsletters to one folder, routine tool notifications to another, and a color for mail you are only copied on. [10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/) has the recipes.
+- **Sweep on sight.** When a sender that only advertises annoys you, sweep it then and there.
 - **Book ten minutes a month** to check the Storage page and empty Deleted Items.
 
 If the inbox refills within a week, the problem is the setup and another cleanup will not fix it. [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) covers that part. If your mail is spread over several services, [How to Clean Up Your Inbox in One Afternoon](/blog/how-to-clean-up-your-inbox/) works in any email app.
 
 ## If you only have fifteen minutes
 
-Archive everything older than 30 days, sweep your three noisiest senders, and stop. In classic Outlook, swap the sweeping for one Clean Up Conversation on your longest thread and one new rule. Leave the storage work for another day unless you have had a warning. More guides are in the [Outlook category](/blog/category/outlook/).
+Spend the first five on the search for open requests and bills. Then archive everything older than 30 days, sweep your three noisiest senders, and stop. In classic Outlook, swap the sweeping for one Clean Up Conversation on your longest thread and one new rule. Leave the storage work for another day unless you have had a warning.
 
 ## Sources
 

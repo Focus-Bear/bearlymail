@@ -16,12 +16,12 @@ faq:
   - q: "How do I manage a high volume of email in Outlook?"
     a: "Cut what reaches you first: use rules for newsletters and notifications, and ignore threads you do not need. Then process the rest in a few set sessions, flagging anything that takes more than a couple of minutes. Search Folders for unread and flagged mail help you find what still needs you without scrolling the whole inbox."
   - q: "What is the best way to prioritize emails in Outlook?"
-    a: "Use conditional formatting to color mail from your manager or key clients, flag what needs action, and pin the one or two messages that matter today in new Outlook or on the web. Focused Inbox adds a rough automatic split. Avoid building on Copilot's Prioritize my inbox, which is reported as being retired by the end of March 2027."
+    a: "Use conditional formatting to color mail from your manager or key clients, flag what needs action, and pin the one or two messages that matter today in new Outlook or on the web. Focused Inbox adds a rough automatic split. Do not plan around Copilot's Prioritize my inbox. A notice to administrators says it will be gone by the end of March 2027."
   - q: "Can Outlook send an email later?"
     a: "Yes. In new Outlook, on the web and in Outlook.com, select the drop-down next to Send and choose Schedule send. Classic Outlook has an option called Do not deliver before, under the message's delivery options. In classic Outlook the app needs to be online and connected at the delivery time for the message to go out."
   - q: "How do I find important emails faster in Outlook?"
     a: "Create a Search Folder. It is a saved view that collects matching mail from your folders, such as unread mail, flagged mail or mail from specific people. In new Outlook, go to File, Settings, Mail, Search folders. In classic Outlook, use New Search Folder on the Folder tab. Deleting a Search Folder does not delete the messages."
-quote: "I used to snooze everything to Monday. Then Monday would arrive with all of it at once, and I'd be flooded. I still snooze on busy days. I just spread it over the week now, so no single morning has to pay for the lot."
+quote: "Snooze has burned me before. I used to send everything to the same Monday, and then I'd sit there flooded. I still snooze on busy days. I just spread it over the week now, so no single morning has to pay for the lot."
 cta:
   heading: "For the mail these tips do not sort"
   text: "BearlyMail works on top of Outlook and Microsoft 365 accounts. It scores each email from 0 to 100, so the ranking does not depend on you pinning, flagging or coloring anything first."
@@ -34,7 +34,7 @@ The other 12 are grouped by the problem they solve: interruptions, slow processi
 
 ## Which version each Outlook tip works in
 
-This table follows [Microsoft's feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook), last updated 14 October 2026, and the help pages linked under each tip.
+This table follows [Microsoft's feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) as updated on October 14, 2026, and the help pages linked under each tip. "Not confirmed" means that we found no current Microsoft page that settles it.
 
 | Tip | Classic Outlook | New Outlook | Web |
 | --- | --- | --- | --- |
@@ -59,15 +59,15 @@ Some need a work or school account or a paid Microsoft 365 subscription. That is
 
 ### 1. Turn off new-mail alerts
 
-In [new Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook), select **View > View Settings**, then **General > Notifications**, and switch off **Mail**. In classic Outlook, go to **File > Options > Mail** and clear **Display a Desktop Alert** under **Message arrival**. The same section has check boxes for the sound and the taskbar envelope.
+In [new Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook), select **View > View Settings**, then **General > Notifications**, switch off **Mail** and select **Save**. In classic Outlook, go to **File > Options > Mail** and clear **Display a Desktop Alert** under **Message arrival**. The same section has check boxes for the sound and the taskbar envelope.
 
 You can keep calendar reminders on. To let a few people through while everything else stays silent, see [Outlook Notifications](/blog/outlook-notifications/).
 
 ### 2. Give email its own times
 
-With alerts off, you need a time to look. Put two or three 20-minute mail sessions in your calendar, for example 9:30, 1:00 and 4:00. On Windows 11, a focus session covers the gaps: press **Windows key + N**, choose a duration and select **Focus**. By default this [turns on Do not disturb and turns off taskbar flashing and badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
+With alerts off, you need a time to look. Put two or three mail sessions in your calendar, for example at 10:00, 1:00 and 4:00. Ten minutes each can be enough if you flag the long replies for later. Allow 20 or more if you answer as you go. On Windows 11, a focus session covers the gaps: press **Windows key + N**, choose a duration and select **Focus**. By default this [turns on Do not disturb and turns off taskbar flashing and badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
 
-Evidence for checking less often is mixed. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported lower stress in the week they were asked to check three times a day. A [study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that habitual batchers were less stressed. It suits jobs where nobody expects an instant answer. [Email Batching](/blog/email-batching/) covers how to set the schedule.
+This suits jobs where nobody expects an instant answer. In [one two-week experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people felt less stressed when they were asked to check only three times a day, though not every study agrees. [Email Batching](/blog/email-batching/) weighs them up and shows how to set a schedule.
 
 ### 3. Ignore threads that no longer concern you
 
@@ -77,7 +77,9 @@ Microsoft lists the feature as available in new Outlook too, although its how-to
 
 ### 4. Let rules handle predictable mail
 
-Right-click a newsletter, select **Rules > Create rule** and choose a folder. The route is the same in new and classic Outlook. Newsletters, tool notifications and CC-only mail are the best candidates. [10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/) has the full set.
+Right-click a newsletter, select **Rules > Create rule** and choose a folder. The route is the same in new and classic Outlook. Newsletters and routine tool notifications are the best candidates, as long as the same address does not also send you bills or account warnings.
+
+Mail you are only copied on is a different case. People do put questions to someone in CC, so let a rule give that mail a color category and leave it in the inbox. [10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/) has the recipes.
 
 <!-- cta -->
 
@@ -90,10 +92,11 @@ These work in both [classic and new Outlook](https://support.microsoft.com/en-us
 - **Ctrl+R** reply, **Ctrl+Shift+R** reply all, **Ctrl+F** forward
 - **Ctrl+Q** mark as read, **Ctrl+U** mark as unread
 - **Insert** flag
-- **Delete** delete
 - **Ctrl+N** new message
 
-Classic Outlook adds **Backspace** to archive the selected message and **Ctrl+Shift+V** to move it to a folder. Learn **Ctrl+R** and **Insert** first: reply now or flag for later covers most messages. For actions without a key, build a [Quick Step](/blog/outlook-quick-steps/) and give it a shortcut.
+Classic Outlook adds **Backspace** to archive the selected message and **Ctrl+Shift+V** to move it to a folder. On the web a few keys differ: **E** archives, **Shift+F** forwards and **N** starts a new message.
+
+Learn **Ctrl+R** and **Insert** first, because replying now and flagging for later are the two choices you make most. For actions without a key, build a [Quick Step](/blog/outlook-quick-steps/) and give it a shortcut.
 
 ### 6. Read threads as one item
 
@@ -106,7 +109,9 @@ Read the newest message first. It often answers the question asked in the older 
 
 ### 7. Save replies you type often
 
-If you have written the same answer three times, save it. In new Outlook, write the message, then on the **Message** ribbon select [**Mail template > Save email as template**](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). For short snippets, use the **My Templates** add-in, which works in classic Outlook, new Outlook and on the web. Microsoft notes that you need a qualifying Microsoft 365 subscription, and an organization can switch add-ins off.
+If you have written the same answer three times, save it. For replies, use [**My Templates**](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook): open a message, select **My Templates** on the ribbon (**View Templates** in classic Outlook), then **+Template**. From then on, one click puts the text into the email you are writing.
+
+The similar-sounding **Mail template** button stores a whole email, with its subject and attachments. It opens as a new message, so it suits announcements more than answers. In new Outlook and on the web, both need a qualifying Microsoft 365 subscription, and an organization can switch add-ins off. Ready-made texts and the full steps are in [Email Templates for Common Replies](/blog/email-templates-for-common-replies/).
 
 Good candidates: directions to your office, "received, I will reply by Thursday", and the polite no.
 
@@ -119,13 +124,15 @@ A [Search Folder](https://support.microsoft.com/en-us/outlook/mail/use-search-fo
 - **New Outlook:** **File > Settings > Mail > Search folders**, pick the account, then **Add search folder**.
 - **Classic:** **Folder** tab, **New Search Folder**, or press **Ctrl+Shift+P**.
 
-Start with **Mail either unread or flagged for follow-up**. It is the closest thing Outlook has to a "still needs me" list. **Mail from specific people** is a good second one, for your manager or main client. New Outlook offers a set list of types, and custom criteria need classic Outlook. In Outlook.com, Microsoft lists Search Folders as a subscriber feature.
+Start with **Mail either unread or flagged for follow-up**. It is the closest thing Outlook has to a "still needs me" list. **Mail from specific people** is a good second one, for your manager or main client. New Outlook offers a set list of types, and custom criteria need classic Outlook. In Outlook.com, Search Folders are [a benefit for Microsoft 365 subscribers](https://support.microsoft.com/en-us/outlook/premium-features-in-outlook-com-for-microsoft-365-subscribers).
 
 ### 9. Color mail from people who matter
 
 [Conditional formatting](https://support.microsoft.com/en-us/outlook/mail/use-conditional-formatting-rules-to-change-incoming-messages-in-outlook) changes how matching messages look in the list. In new Outlook: **File > Settings > Mail > Conditional Formatting**, select the account, then **+ Add rule**. In classic: **View > View Settings > Conditional Formatting**.
 
-Two rules cover most needs: one color for your manager, and another for messages that mention you. Microsoft says the feature needs a work or school account with a qualifying subscription. If you color six kinds of mail, none of them will stand out.
+Try two rules: one color for your manager, and another for messages that mention you. If you color six kinds of mail, none of them will stand out.
+
+You need a qualifying Microsoft 365 subscription. The help page mentions work and school accounts only, but Microsoft's list of benefits for paying Outlook.com users includes the feature too.
 
 ### 10. Pin today's one or two messages
 
@@ -143,9 +150,9 @@ Snooze things that depend on a date. If you have snoozed the same message twice,
 
 ### 12. Schedule the send
 
-Write the reply now and have it arrive in working hours. In new Outlook, on the web and in Outlook.com, select the drop-down next to **Send**, then [**Schedule send**](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook). The message waits in **Drafts**, where you can still cancel it.
+Write the reply now and have it arrive in working hours. In new Outlook, on the web and in Outlook.com, select the drop-down next to **Send**, then [**Schedule send**](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook). The message waits in **Drafts**, where you can still cancel it. In new Outlook, this does not work for IMAP or POP accounts.
 
-In classic Outlook, open the message's delivery options and tick **Do not deliver before**. The message waits in the **Outbox**, and Outlook has to be online and connected when the time comes.
+In classic Outlook, open the message's delivery options and check **Do not deliver before**. The message waits in the **Outbox**, and Outlook has to be online and connected when the time comes.
 
 ### 13. Give yourself a few minutes to catch mistakes
 
@@ -161,7 +168,7 @@ Access depends on your account and plan. [Copilot in Outlook](/blog/copilot-in-o
 
 ## A tip to skip: Prioritize my inbox
 
-Older lists recommend Copilot's **Prioritize my inbox**, which marks messages as high or low priority. Microsoft's support page still describes it, but a Message Center notice ([MC1519861, read through a public archive](https://mc.merill.net/message/MC1519861)) says it is being retired, with removal due to finish by the end of March 2027. Use tips 8 to 10 instead.
+Older lists recommend Copilot's **Prioritize my inbox**, which marks messages as high or low priority. Its help page is still online, but the feature is on its way out. A [notice to administrators](https://mc.merill.net/message/MC1519861), which we read in a public archive, says Microsoft started removing it in October 2026 and expects to finish by the end of March 2027. Tips 8 to 10 do a similar job with rules you set yourself.
 
 ## Choose three and start small
 
@@ -171,7 +178,7 @@ Fourteen changes at once will not last the week. Pick the line that sounds like 
 - **If each message takes too long:** tips 5, 6 and 7.
 - **If you keep missing things:** tips 8, 9 and 11 (or a flag in classic Outlook).
 
-Turn off alerts now, before you close this page. Then give your chosen tips a week, keep the ones you reached for, and drop the rest. To put the pieces into one system with folders and a daily routine, read [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/), or browse the [Outlook category](/blog/category/outlook/).
+Turn off alerts now, before you close this page. Then give your chosen tips a week, keep the ones you reached for, and drop the rest. To put the pieces into one system with folders and a daily routine, read [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/).
 
 ## Sources
 
@@ -186,7 +193,7 @@ Turn off alerts now, before you close this page. Then give your chosen tips a we
 - Microsoft Support. [Use conditional formatting rules to change incoming messages in Outlook](https://support.microsoft.com/en-us/outlook/mail/use-conditional-formatting-rules-to-change-incoming-messages-in-outlook).
 - Microsoft Support. [Organize your inbox (quick start)](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox).
 - Microsoft Support. [Delay or schedule sending email messages in Outlook](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook).
+- Microsoft Support. [Subscription features in Outlook.com for Microsoft 365 subscribers](https://support.microsoft.com/en-us/outlook/premium-features-in-outlook-com-for-microsoft-365-subscribers).
 - Microsoft Support. [Summarize an email thread with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook).
 - Microsoft 365 Message Center (2026). [MC1519861: Outlook: Copilot Prioritize feature will be retired](https://mc.merill.net/message/MC1519861) (read through a public archive of the Message Center).
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior, 43, 220-228 (read through the university's release).
-- Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.

@@ -161,10 +161,10 @@ You can find related guides in the [email overload](/blog/category/email-overloa
 ## Sources
 
 - Newman, N. (2022). [Email news: its contribution to engagement and monetisation](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2022/email-news-its-contribution-to-engagement-and-monetisation). Digital News Report 2022, Reuters Institute.
-- Google. Gmail Help: [manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [create filters](https://support.google.com/mail/answer/6579?hl=en). Accessed December 2026.
+- Google. Gmail Help: [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Accessed December 2026.
 - Microsoft. Microsoft Support: [manage email subscriptions in Outlook.com](https://support.microsoft.com/en-us/outlook/how-to-manage-email-subscriptions-in-outlook-com) and [manage email with rules](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). Accessed December 2026.
 - Apple. [iPhone User Guide: use categories in Mail](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios). Accessed December 2026.
 - Readwise. [Reader FAQ: email newsletters](https://docs.readwise.io/reader/docs/faqs/email-newsletters). Accessed December 2026.
 - Inoreader (August 14, 2026). [A better way to keep up with newsletters](https://www.inoreader.com/blog/2026/08/a-better-way-to-keep-up-with-newsletters.html).
 - Feedly (September 15, 2020). [Follow newsletters in Feedly](https://feedly.com/new-features/posts/get-newsletters-in-feedly).
-- [Kill the Newsletter](https://kill-the-newsletter.com), [Leave Me Alone](https://leavemealone.com/) and [Unroll.Me](https://unroll.me/app), product pages, and Unroll.Me's [data page](https://unroll.me/your-data). Accessed December 2026.
+- [Kill the Newsletter](https://kill-the-newsletter.com), [Leave Me Alone](https://leavemealone.com/) and [Unroll.Me](https://unroll.me/), product pages, and Unroll.Me's [data page](https://unroll.me/your-data). Accessed December 2026.

@@ -36,7 +36,7 @@ A note on terms. Stress is a response to an outside pressure. If you feel dread 
 
 | Study | Who and how | What it found | Main limit |
 | --- | --- | --- | --- |
-| [Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573) | Engineers, technical writers and marketers in three high-tech settings, who kept logs and were interviewed | More time on email went with feeling overloaded. Getting through more email went with feeling able to cope. | Correlational, older data |
+| [Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573) | [Engineers, technical writers and marketers](https://www.bu.edu/research/magazine/2011/02-2-inbox.html) in three high-tech settings, who kept logs and were interviewed | More time on email went with feeling overloaded. Getting through more email went with feeling able to cope. | Correlational, older data |
 | [Mark et al., 2012](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf) | 13 workers, five days without email | Less window switching, signs of lower stress | Tiny, with usable heart data from only 7 people |
 | [Kushlev and Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) | 124 adults, two-week experiment | Less daily stress in the week limited to three checks a day | Self-report, about two-thirds students |
 | [Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) | 40 workers, logged for about 12 workdays | More email time went with higher measured stress. No evidence that batching lowered it. | Observational, one company |

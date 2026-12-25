@@ -256,6 +256,6 @@ Add others only when you catch yourself retyping something. If replies still tak
 
 ## Sources
 
-- Google (2026). [Create email templates in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google (2026). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Microsoft (2026). [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
 - Microsoft (2026). [Send an email message based on a template in Outlook](https://support.microsoft.com/en-us/outlook/send-an-email-message-based-on-a-template). Microsoft Support.

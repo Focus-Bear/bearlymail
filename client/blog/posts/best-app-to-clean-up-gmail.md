@@ -160,9 +160,9 @@ After the clean-up, spend five minutes on two or three [Gmail filters](/blog/bes
 
 ## Sources
 
-- Google (2026). [Delete or recover deleted Gmail messages](https://support.google.com/mail/answer/7401?hl=en), [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en), [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Manage connections with third-party apps](https://support.google.com/accounts/answer/13533235?hl=en).
+- Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en), [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en), [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
 - Google (2025). [Gmail launches new "Manage Subscriptions" view](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).
-- Clean Email (2026). [Clean Email](https://clean.email/), [plans](https://clean.email/plans) and [free trial and subscriptions](https://clean.email/help/accounts/free-trial-and-subscriptions).
+- Clean Email (2026). [Clean Email](https://clean.email/), [plans](https://clean.email/plans), [Unsubscriber](https://clean.email/help/tools/unsubscriber) and [free trial and subscriptions](https://clean.email/help/accounts/free-trial-and-subscriptions).
 - Mailstrom (2026). [Mailstrom](https://mailstrom.co/) and [pricing](https://mailstrom.co/pricing/).
 - Leave Me Alone (2026). [Leave Me Alone](https://leavemealone.com/), [pricing](https://leavemealone.com/pricing/) and [security](https://leavemealone.com/security/).
 - Canary Mail (2026). [Canary Mail](https://canarymail.io/) and [pricing](https://canarymail.io/pricing).

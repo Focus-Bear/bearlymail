@@ -174,5 +174,5 @@ Open your inbox and find one email you cannot act on until a known date. Snooze 
 - Google (2026). [Snooze emails until later: computer](https://support.google.com/mail/answer/7622010?hl=en), [Android](https://support.google.com/mail/answer/7622010?hl=en&co=GENIE.Platform%3DAndroid), [iPhone and iPad](https://support.google.com/mail/answer/7622010?hl=en&co=GENIE.Platform%3DiOS). Gmail Help.
 - Google (2026). [Schedule emails to send: computer](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
-- Google (2026). [Reply to Gmail messages: Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (2026). [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.

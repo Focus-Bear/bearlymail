@@ -151,9 +151,9 @@ There are more guides like this one in the [ADHD and email collection](/blog/cat
 - Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/about/adhd-in-adults.html).
 - Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). [Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being](https://doi.org/10.1080/15213269.2024.2334025). Media Psychology, 28(1), 162-188.
 - Fitz, N., et al. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior.
-- Google. [Gmail Help: notifications](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid).
+- Google. [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) (Android). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Kushlev, K., Proulx, J., & Dunn, E. W. (2016). ["Silence your phones": Smartphone notifications increase inattention and hyperactivity symptoms](https://www.interruptions.net/literature/Kushlev-CHI16.pdf). Proceedings of CHI 2016.
 - Microsoft. [Focus: stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
 - Microsoft. [Turn new message alerts on or off in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook).
-- Stothart, C., Mitchum, A., & Yehnert, C. (2015). [The attentional cost of receiving a cell phone notification](https://www.eurekalert.org/news-releases/595284) (university release). Journal of Experimental Psychology: Human Perception and Performance.
+- Stothart, C., Mitchum, A., & Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. Journal of Experimental Psychology: Human Perception and Performance, 41(4), 893-897. Summarized in the [Florida State University release](https://www.eurekalert.org/news-releases/595284).

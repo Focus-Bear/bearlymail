@@ -152,6 +152,6 @@ More on the routine around replying is in the [ADHD and email guides](/blog/cate
 - Alderson, R. M., Kasper, L. J., Hudec, K. L., & Patros, C. H. G. (2013). [Attention-deficit/hyperactivity disorder (ADHD) and working memory in adults: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/23688211/). Neuropsychology.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
-- Google. [Gmail Help: templates](https://support.google.com/mail/answer/14864208?hl=en).
+- Google. [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Microsoft. [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook).
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).

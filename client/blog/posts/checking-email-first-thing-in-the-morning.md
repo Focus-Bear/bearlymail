@@ -154,7 +154,7 @@ You can find more routines like this in our [focus and batching guides](/blog/ca
 
 - British Psychological Society (2016). [Release on the Future Work Centre email survey](https://www.sciencedaily.com/releases/2016/01/160104081249.htm). ScienceDaily.
 - Dwyer, L. (2017). [Why this CEO says you shouldn't check your email today](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html). CNBC Make It.
-- Google. [Advice on inbox types and reaching a zero inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google. [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.
 - Microsoft (2025). [Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Work Trend Index Special Report.
 - Newport, C. (2013). [Deep Habits: The Importance of Planning Every Minute of Your Work Day](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/).

@@ -147,6 +147,6 @@ If you found no 2s at all, scroll back a month and check for important messages 
 - Quote Investigator (2014). [What is important is seldom urgent and what is urgent is seldom important](https://quoteinvestigator.com/2014/05/09/urgent/).
 - Zhu, M., Yang, Y., & Hsee, C. K. (2018). [The mere urgency effect](https://doi.org/10.1093/jcr/ucy008). Journal of Consumer Research.
 - Mills, R., Cubitt, R., & Starmer, C. (2026). [Brief commentary: An independent replication study of the mere urgency effect](https://doi.org/10.1093/jcr/ucag026). Journal of Consumer Research.
-- Google (n.d.). [Create labels to organize Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
-- Google (n.d.). [Create and manage multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en). Gmail Help.
+- Google (n.d.). [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
+- Google (n.d.). [Manage your emails with multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en). Gmail Help.
 - Microsoft (n.d.). [Create and assign color categories in Outlook](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook). Microsoft Support.

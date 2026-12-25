@@ -177,5 +177,5 @@ For other ways an inbox gets under your skin, browse the [email psychology](/blo
 - Apple (2026). [Change notification settings on iPhone](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios) and [Change Notifications settings on Mac](https://support.apple.com/guide/mac-help/change-notifications-settings-mh40583/mac).
 - Google (2026). [Control notifications on Android](https://support.google.com/android/answer/9079661).
 - Microsoft (2026). [Customize the taskbar in Windows](https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows) and [Focus: Stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
-- Google (2026). [Gmail search operators](https://support.google.com/mail/answer/7190?hl=en).
+- Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en).
 - Microsoft (2026). [You cannot undo the changes if you mark all messages as read](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read). Microsoft Learn.

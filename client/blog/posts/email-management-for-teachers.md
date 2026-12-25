@@ -172,7 +172,7 @@ You can add the other templates as the questions come up. More guides by role ar
 ## Sources
 
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.
-- Belkin, L. Y., Becker, W. J., and Conroy, S. A. (2020). [The invisible leash](https://doi.org/10.1177/1059601120933143). Group and Organization Management, 45(5), 709-740.
+- Belkin, L. Y., Becker, W. J., and Conroy, S. A. (2020). [The invisible leash: The impact of organizational expectations for email monitoring after-hours on employee resources, well-being, and turnover intentions](https://doi.org/10.1177/1059601120933143). Group and Organization Management, 45(5), 709-740.
 - US Department of Education. [What is FERPA?](https://studentprivacy.ed.gov/faq/what-ferpa) and [What is an education record?](https://studentprivacy.ed.gov/faq/what-education-record) Protecting Student Privacy.
-- Google. [Create and use email templates](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google. [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Microsoft. [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.

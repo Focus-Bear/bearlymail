@@ -174,7 +174,7 @@ Hold off on new habits until the three days are over, or your baseline will come
 - Adobe. (2019). [If you think email is dead, think again](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again) (2019 Adobe Email Usage Study). Adobe Blog.
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
 - Bradley, A., Brumby, D. P., Cox, A. L., & Bird, J. (2013). [How to manage your inbox: Is a once a day strategy best?](https://doi.org/10.14236/ewic/hci2013.29) Proceedings of the 27th BCS HCI Conference.
-- Google. [Create and use templates](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google. [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
 - Microsoft. [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.

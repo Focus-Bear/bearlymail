@@ -146,4 +146,4 @@ The count is the useful part. Mostly deletes means you should unsubscribe and fi
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8).
 - MacBeth, M. (2005). [4 Ds](https://learn.microsoft.com/en-us/archive/blogs/melissamacbeth/4-ds). Microsoft Learn blog archive.
 - Allen, D. (2020). [The two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast, episode 79.
-- Google. [Delete or recover deleted Gmail messages](https://support.google.com/mail/answer/7401?hl=en).
+- Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en).

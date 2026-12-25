@@ -162,7 +162,7 @@ There are more ways to shrink the flow in the [email overload](/blog/category/em
 - Federal Trade Commission (December 17, 2019). [Final order in the Unrollme case](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email).
 - Unroll.Me. [Your data](https://unroll.me/your-data). Accessed December 2026.
 - Fadilpašić, S. (June 13, 2025). [Experts warn clicking "unsubscribe" could be a security risk](https://www.techradar.com/pro/security/experts-warn-clicking-unsubscribe-on-that-boring-email-could-actually-be-a-security-risk-heres-why). TechRadar.
-- Google. Gmail Help: [unsubscribe from an email](https://support.google.com/mail/answer/15433283?hl=en) and [manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
+- Google. Gmail Help: [Unsubscribe from an email](https://support.google.com/mail/answer/15433283?hl=en) and [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
 - Google (October 3, 2023). [New Gmail protections for a safer, less spammy inbox](https://blog.google/products-and-platforms/products/gmail/gmail-security-authentication-spam-protection/).
 - Google Workspace Updates (July 2025). [Manage email subscriptions from a single location in Gmail](https://workspaceupdates.googleblog.com/2025/07/manage-email-subscriptions-in-gmail.html).
 - Google (July 8, 2025). [New ways to manage subscriptions in Gmail](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).

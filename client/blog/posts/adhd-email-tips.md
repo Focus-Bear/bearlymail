@@ -178,7 +178,7 @@ Look back at the table, find your problem and set up one tip before you do anyth
 ## Sources
 
 - Eagle, T., Baltaxe-Admony, L. B., & Ringland, K. E. (2024). ["It was something I naturally found worked and heard about later": An investigation of body doubling with neurodivergent participants](https://doi.org/10.1145/3689648). ACM Transactions on Accessible Computing.
-- Google. [Notifications](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid), [Unsubscribe](https://support.google.com/mail/answer/15433283?hl=en), [Filters](https://support.google.com/mail/answer/6579?hl=en) and [Inbox layouts](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google. [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) (Android), [Unsubscribe from an email](https://support.google.com/mail/answer/15433283?hl=en), [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en) and [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Kushlev, K., Proulx, J., & Dunn, E. W. (2016). ["Silence your phones": Smartphone notifications increase inattention and hyperactivity symptoms](https://www.interruptions.net/literature/Kushlev-CHI16.pdf). Proceedings of CHI 2016.
 - Microsoft. [Organize your inbox in Outlook on the web](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Microsoft Support.

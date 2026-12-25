@@ -62,7 +62,7 @@ If something looks wrong, stop and check Trash or All Mail before you run anothe
 
 Run these one at a time, using the select-all method above.
 
-The `category:` searches work [if you use Gmail's inbox categories](https://support.google.com/mail/answer/7190?hl=en). If you do not, go straight to search 5. `in:inbox` limits each search to [messages in the inbox folder](https://support.google.com/vault/answer/2474474?hl=en).
+The `category:` searches work [if you use Gmail's inbox categories](https://support.google.com/mail/answer/7190?hl=en). If you do not, go straight to search 5. `in:inbox` limits each search to [messages in the inbox folder](https://knowledge.workspace.google.com/vault/search/use-operators-to-refine-a-search-in-vault).
 
 | Order | Search | Action | What it clears |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ If you only have five minutes, clear the old promotions, looking for tickets and
 - Google (2026). [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help.
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
 - Google (2026). [Search in Gmail](https://support.google.com/mail/answer/6593?hl=en). Gmail Help.
-- Google (2026). [Use operators to refine a search in Vault](https://support.google.com/vault/answer/2474474?hl=en) (documents `in:inbox` and `in:trash`). Google Workspace Help.
+- Google (2026). [Use operators to refine a search in Vault](https://knowledge.workspace.google.com/vault/search/use-operators-to-refine-a-search-in-vault) (documents `in:inbox` and `in:trash`). Google Workspace Help.
 - Google (2026). [Organize your emails into categories](https://support.google.com/mail/answer/3094499?hl=en). Gmail Help.
 - Google (2026). [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2025). [Gmail launches new "Manage subscriptions" view](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). The Keyword.

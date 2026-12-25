@@ -177,7 +177,7 @@ Write the new goal on a sticky note: "Nobody waiting in the dark." Set a five-mi
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html). Blog post with excerpts from the original 43 Folders series.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
-- Google. [Choose your inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google. [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Gruber, J. (2007). [Rethinking email](https://daringfireball.net/2007/08/rethinking_email). Daring Fireball.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.

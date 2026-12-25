@@ -16,7 +16,7 @@ faq:
   - q: "What is AI Inbox in Gmail?"
     a: "It is an extra view in Gmail, opened from the left panel. It pulls to-dos and topics out of your recent Primary mail and sorts what is left into bundles you can archive in one go. Your normal inbox stays as it was. In December 2026 it is a beta for people in the US who use English and have an eligible paid plan."
   - q: "Is Gemini in Gmail free?"
-    a: "Some of it. A free personal account can summarize long threads and draft with Help me write, and in the US it also gets Suggested Replies. You have to pay for AI Inbox, for Proofread and for AI answers in search. The cheapest personal plan with all three is Google AI Plus, listed at US$4.99 a month in the US in December 2026."
+    a: "Some of it. A free personal account can summarize long threads and draft with Help me write, and in the US it also gets Suggested Replies. AI Inbox, Proofread and AI answers in search normally need a paid plan. The cheapest personal plan with all three is Google AI Plus, listed at US$4.99 a month in the US in December 2026."
   - q: "Why can't I see AI Inbox in Gmail?"
     a: "Check that you are in the US and use English, that your plan is eligible, that both smart features settings for Workspace and other Google products are on, and that Show AI Inbox is checked on the Inbox tab of your settings. If the view is there but empty, wait. It can need up to a week after you turn smart features on."
   - q: "How do I turn off Gemini in Gmail?"
@@ -60,6 +60,8 @@ Google's other pages tell a different story in six places, so a missing button m
 - **AI answers in search.** The table allows most countries. The US pricing page marks the feature "US only". The edition list leaves out Google AI Plus, which the other two include.
 - **Help me schedule.** The table has it on work plans only. The edition list adds Google AI Pro and Ultra.
 - **The side panel.** The table has it on work plans only. The edition list and the [side panel's own help page](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) include Google AI plans.
+
+There is one more way in. With a personal account, you can join [Google Workspace Experiments](https://support.google.com/docs/answer/13447104?hl=en), an early-access program for adults in some countries. Its Gmail list includes Proofread, AI answers in search and Gmail Live, but not AI Inbox. Read [the privacy terms](https://support.google.com/mail/answer/13447401?hl=en) before you sign up. Google uses the data to develop its products and machine learning, and human reviewers may read what you enter. Once you leave, you cannot rejoin.
 
 ## What is the Gmail AI Inbox?
 
@@ -163,7 +165,7 @@ A [separate setting](https://support.google.com/mail/answer/15604322?hl=en&co=GE
 
 In the EEA, Japan, Switzerland and the UK these settings are off by default, so there you would be opting in.
 
-If privacy is your reason, read Google's promise before you decide. It says that personal emails are [not used to train Gemini or its other foundational models](https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/), and that Gemini in Gmail does not keep your data once a request is done. [Is it safe to let AI read your email?](/blog/ai-email-privacy/) covers the questions that leaves open.
+If privacy is your reason, read Google's promise before you decide. It says that personal emails are [not used to train Gemini or its other foundational models](https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/), and that Gemini in Gmail does not keep your data once a request is done. The Workspace Experiments terms are looser: there, Google keeps the data for 18 months and uses it to develop machine learning. [Is it safe to let AI read your email?](/blog/ai-email-privacy/) covers the questions that leaves open.
 
 ## Is it worth paying for?
 
@@ -199,7 +201,8 @@ All pages checked in December 2026.
 - Google (2026). [Get an AI Overview in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Collaborate with Gemini in Gmail](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) (the side panel). Gmail Help.
 - Google (2026). [Learn about smart features & controls for Google Workspace & other Google products](https://support.google.com/mail/answer/15604322?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
-- Google (2026). [Delegate and collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
+- Google (2026). [Get started with Google Workspace Experiments](https://support.google.com/docs/answer/13447104?hl=en) and [Privacy Notice & Terms for Personal Accounts](https://support.google.com/mail/answer/13447401?hl=en). Google Help.
+- Google (2026). [Delegate & collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Google (2026). [Organize your emails into categories](https://support.google.com/mail/answer/3094499?hl=en). Gmail Help.
 - Google (2026). [Importance markers in Gmail](https://support.google.com/mail/answer/186543?hl=en). Gmail Help.
 - Google (January 2026). [Gmail is entering the Gemini era](https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/).

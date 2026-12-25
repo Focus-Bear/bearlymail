@@ -156,9 +156,9 @@ If you cannot finish the sentence in step 1, note every email annoyance for thre
 
 - Front (2026). [Home page](https://front.com/) and [pricing](https://front.com/pricing).
 - Missive (2026). [Home page](https://missiveapp.com/) and [pricing](https://missiveapp.com/pricing).
-- Google (2026). [Manage subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop).
+- Google (2026). [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop).
 - Microsoft (2026). [Focused Inbox for Outlook](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook).
-- Spark (2026). [Home page](https://sparkmailapp.com/) and [pricing](https://sparkmailapp.com/pricing).
+- Spark (2026). [Home page](https://sparkmailapp.com/), [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) and [pricing](https://sparkmailapp.com/pricing).
 - Canary Mail (2026). [Home page](https://canarymail.io/) and [pricing](https://canarymail.io/pricing).
 - SaneBox (2026). [Home page, with plans and prices](https://www.sanebox.com/).
 - Clean Email (2026). [Home page](https://clean.email/), [plans](https://clean.email/plans) and [free trial details](https://clean.email/help/accounts/free-trial-and-subscriptions).

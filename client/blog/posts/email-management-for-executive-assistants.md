@@ -193,7 +193,7 @@ Leave the old backlog alone until this is running. More guides for particular ro
 
 ## Sources
 
-- Google. [Delegate and collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
+- Google. [Delegate & collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Microsoft. [About delegates: allow someone to manage your mail and calendar](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook). Microsoft Support.
 - Microsoft. [Share and access a calendar with edit or delegate permissions](https://support.microsoft.com/en-us/office/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook-532e6410-ee80-42b5-9b1b-a09345ccef1b). Microsoft Support.
 - Microsoft. [Open and use a shared mailbox in Outlook](https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook). Microsoft Support.

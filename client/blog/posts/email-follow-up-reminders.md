@@ -169,7 +169,7 @@ That takes less than five minutes. More guides are in [replies and follow-ups](/
 
 ## Sources
 
-- Google (2026). [Change your Gmail settings (Nudges)](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) and [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
+- Google (2026). [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges) and [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
 - Microsoft (2026). [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up), [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox), [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) and [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook). Microsoft Support.
 - Apple (2026). [Mark emails to revisit later in Mail on Mac](https://support.apple.com/guide/mail/mark-emails-to-revisit-later-mlhlp1052/16.0/mac/27), [Manage notifications from Mail on Mac](https://support.apple.com/guide/mail/manage-notifications-mlhlc8ab2bf1/mac) and [Use mailboxes to organize email messages on your iPhone or iPad](https://support.apple.com/en-us/104971). Apple Support.
 - Boomerang (2026). [Plans and pricing for Gmail](https://www.boomeranggmail.com/subscriptions.html).

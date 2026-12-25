@@ -149,5 +149,5 @@ If inbox pressure affects your sleep or your mood on most days, more than email 
 
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15, 603-613.
-- Google (2026). [Gmail Help page on schedule send](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop).
+- Google (2026). [Schedule emails to send](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Microsoft (2026). [Microsoft Support page on delaying or scheduling email in Outlook](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook).

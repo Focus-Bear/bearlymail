@@ -158,4 +158,4 @@ Pick one stuck email and find its row in the table. Do the first step in that ro
 - Niermann, H. C. M., & Scheres, A. (2014). [The relation between procrastination and symptoms of ADHD in undergraduate students](https://pubmed.ncbi.nlm.nih.gov/24992694/). International Journal of Methods in Psychiatric Research.
 - Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Solanto, M. V., et al. (2010). [Efficacy of meta-cognitive therapy for adult ADHD](https://pubmed.ncbi.nlm.nih.gov/20231319/). American Journal of Psychiatry.
-- Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin.
+- Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin.

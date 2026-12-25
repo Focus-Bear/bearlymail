@@ -153,10 +153,10 @@ More guides on digging out are in the [email overload](/blog/category/email-over
 ## Sources
 
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.
-- Google. [Gmail Help: archiving messages](https://support.google.com/mail/answer/6576?hl=en). Accessed December 2026.
-- Google. [Gmail Help: deleting messages and selecting in bulk](https://support.google.com/mail/answer/7401?hl=en). Accessed December 2026.
-- Google. [Gmail Help: search operators](https://support.google.com/mail/answer/7190?hl=en). Accessed December 2026.
-- Google. [Gmail Help: Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
+- Google. [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
 - Microsoft. [Microsoft Support: organize your inbox in Outlook](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Accessed December 2026.
 - Microsoft. [Microsoft Support: archive in Outlook for Windows](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows). Accessed December 2026.
 - Microsoft. [Microsoft Support: Archive, Sweep and other inbox tools in Outlook on the web](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web). Accessed December 2026.

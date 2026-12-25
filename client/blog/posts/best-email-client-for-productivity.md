@@ -134,10 +134,10 @@ If you already know your platform, we have narrower lists for [Windows](/blog/be
 
 ## Sources
 
-- Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en) and [Gmail nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop).
+- Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en) and [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges).
 - Microsoft (2026). [Quick Steps in Outlook](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook).
 - Superhuman (2026). [Superhuman Mail](https://superhuman.com/products/mail) and [Mail plans](https://superhuman.com/plans/mail).
-- Spark (2026). [Home page](https://sparkmailapp.com/) and [pricing](https://sparkmailapp.com/pricing).
+- Spark (2026). [Home page](https://sparkmailapp.com/), [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) and [pricing](https://sparkmailapp.com/pricing).
 - Shortwave (2026). [Home page](https://www.shortwave.com/), [pricing](https://www.shortwave.com/pricing/), [billing docs](https://www.shortwave.com/docs/guides/billing/) and [provider support](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/).
 - Mimestream (2026). [Home page](https://mimestream.com/) and [pricing](https://mimestream.com/pricing).
 - Thunderbird (2026). [Desktop](https://www.thunderbird.net/), [mobile](https://www.thunderbird.net/en-US/mobile/), [iOS roadmap](https://roadmaps.thunderbird.net/en-US/ios/) and [Microsoft Graph API support](https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/).

@@ -85,7 +85,7 @@ The most useful email productivity tips do one of three things: they reduce how 
 
 **16. Offer options instead of open questions.** "When suits you?" starts a negotiation. "Tuesday at 2:00 or Thursday at 11:00? If neither works, send me two times that do" can end in one reply.
 
-**17. Keep it to five sentences when you can.** Designer Mike Davidson [made this his rule in 2007](https://mikeindustries.com/blog/archive/2007/07) for every email he sent. You do not need to be that strict. The limit is useful because it shows you when a message should have been a call or a document.
+**17. Keep it to five sentences when you can.** Designer Mike Davidson [made this his rule in 2007](https://mikeindustries.com/blog/archive/2007/07/fight-email-overload-with-sentences) for every email he sent. You do not need to be that strict. The limit is useful because it shows you when a message should have been a call or a document.
 
 **18. Say when you do not need a reply.** Add "No reply needed" or "No rush, any time this week is fine". This matters most in the evening and on weekends. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), after-hours emails that were not urgent seemed more pressing to the person reading them than the sender meant. One short line about timing corrected that.
 
@@ -137,9 +137,9 @@ If your problem is total hours more than technique, go to [email time management
 
 - Allen, D. (2020). [The two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast.
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
-- Davidson, M. (2007). [A low-fi solution to e-mail overload](https://mikeindustries.com/blog/archive/2007/07) (July 2007 archive). Mike Industries.
+- Davidson, M. (2007). [A Low-Fi Solution to E-Mail Overload: Sentenc.es](https://mikeindustries.com/blog/archive/2007/07/fight-email-overload-with-sentences). Mike Industries.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
-- Google. Gmail Help: [Mute conversations](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop), [Templates](https://support.google.com/mail/answer/14864208?hl=en), [Keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en), [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop).
+- Google. Gmail Help: [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop), [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en), [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges).
 - Google. (2025). [Manage subscriptions in Gmail](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). The Keyword.
 - Microsoft. [Ignore all email messages in a conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation) and [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.

@@ -209,12 +209,12 @@ Finish the sentence "My email goes wrong when I..." and change the one free sett
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
 - Apple. [Use categories in Mail](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) and [Apple Intelligence: stay organized](https://support.apple.com/guide/iphone/apple-intelligence-stay-organized-dom122pp864g/ios). iPhone User Guide.
 - Boomerang. [Features](https://www.boomeranggmail.com/) and [plans](https://www.boomeranggmail.com/subscriptions.html).
-- Google. [Inbox layouts](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop), [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) and [Notifications](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
+- Google. [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop), [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges) and [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) (Android). Gmail Help.
 - HEY. [Features](https://www.hey.com/features/) and [pricing](https://www.hey.com/pricing/).
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior (university summary).
 - Mark, G., et al. (2016). [Email duration, batching and self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Microsoft. [Focused Inbox for Outlook](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) and [Microsoft To Do with flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - SaneBox. [Product page with prices](https://www.sanebox.com/).
-- Spark. [Product page](https://sparkmailapp.com/) and [pricing](https://sparkmailapp.com/pricing).
+- Spark. [Product page](https://sparkmailapp.com/), [Smart Inbox](https://sparkmailapp.com/features/smart_inbox) and [pricing](https://sparkmailapp.com/pricing).
 - Superhuman. [Superhuman Mail](https://superhuman.com/products/mail) and [Mail plans](https://superhuman.com/plans/mail).

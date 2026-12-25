@@ -174,7 +174,7 @@ Finish the handover note, move any sensitive correspondence to another address, 
 
 ## Sources
 
-- Google. [Delegate and collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
+- Google. [Delegate & collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Google. [Let users delegate access to a Gmail account](https://knowledge.workspace.google.com/admin/gmail/let-users-delegate-access-to-a-gmail-account?hl=en). Google Workspace administrator help.
 - Google. [Automatically forward Gmail messages to another account](https://support.google.com/mail/answer/10957?hl=en) and [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Microsoft. [About delegates: allow someone to manage your mail and calendar](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook). Microsoft Support.

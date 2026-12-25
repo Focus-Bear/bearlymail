@@ -132,8 +132,8 @@ Go back to the section for that step and try its free option for a week. Pay onl
 ## Sources
 
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html) (a list of Merlin Mann's original 43 Folders articles).
-- Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [inbox and label tips](https://support.google.com/a/users/answer/9282734?hl=en) and (2025) [Manage subscriptions announcement](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).
-- Google (2026). [Select and delete messages in bulk](https://support.google.com/mail/answer/7401?hl=en) and [search operators for Gmail](https://support.google.com/mail/answer/7190?hl=en).
+- Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en) and (2025) [Manage subscriptions announcement](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).
+- Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en) and [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en).
 - Microsoft (2026). [Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook), [Sweep and other tools](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web) and [flagged email in To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).
 - Mailstrom (2026). [Home page](https://mailstrom.co/) and [pricing](https://mailstrom.co/pricing/).
 - Clean Email (2026). [Home page](https://clean.email/), [plans](https://clean.email/plans) and [free trial details](https://clean.email/help/accounts/free-trial-and-subscriptions).

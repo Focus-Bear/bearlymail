@@ -170,6 +170,6 @@ For the wider picture on why inboxes get this full, see the [email overload](/bl
 
 - Manjoo, F. (July 16, 2004). [Too much of a good thing](https://www.salon.com/2004/07/16/e_mail_2). Salon.
 - Wikipedia. [Email bankruptcy](https://en.wikipedia.org/wiki/Email_bankruptcy). Accessed December 2026.
-- Google. [Gmail Help: deleting messages and selecting in bulk](https://support.google.com/mail/answer/7401?hl=en). Accessed December 2026.
-- Google. [Gmail Help: archiving messages](https://support.google.com/mail/answer/6576?hl=en). Accessed December 2026.
+- Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help. Accessed December 2026.
 - Microsoft. [Microsoft Support: organize your inbox in Outlook](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Accessed December 2026.

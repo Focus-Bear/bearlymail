@@ -164,11 +164,11 @@ Run it for two weeks before adding anything. When a manual step starts to annoy 
 
 - Google (n.d.). [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Google (n.d.). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
-- Google (n.d.). [Create labels to organize Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
+- Google (n.d.). [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
 - Google (n.d.). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
-- Google (n.d.). [Create email templates in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
-- Google (n.d.). [Gmail productivity tips](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
-- Google (n.d.). [Nudges and other general Gmail settings](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (n.d.). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google (n.d.). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (n.d.). [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
 - Microsoft (n.d.). [Manage email messages by using rules in Outlook](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). Microsoft Support.
 - Microsoft (n.d.). [Edit or fix a broken rule in Outlook](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook). Microsoft Support.
 - Microsoft (n.d.). [Automate common or repetitive tasks with Quick Steps in Outlook](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook). Microsoft Support.

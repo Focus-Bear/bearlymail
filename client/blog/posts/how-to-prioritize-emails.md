@@ -150,6 +150,6 @@ A score gives you an order. If your trouble is that quiet, important mail never 
 ## Sources
 
 - Google (n.d.). [Importance markers in Gmail](https://support.google.com/mail/answer/186543?hl=en). Gmail Help.
-- Google (n.d.). [Choose your inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (n.d.). [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (n.d.). [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Microsoft (n.d.). [Focused Inbox for Outlook](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook). Microsoft Support.

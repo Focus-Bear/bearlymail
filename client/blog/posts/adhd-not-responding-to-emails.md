@@ -170,6 +170,6 @@ When you are ready to build the wider routine, the [ADHD email management guide]
 ## Sources
 
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
-- Google. [Snooze emails](https://support.google.com/mail/answer/7622010?hl=en) and [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google. [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en) and [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
 - Microsoft. [Organize your inbox in Outlook on the web](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).

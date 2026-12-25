@@ -153,12 +153,12 @@ Open your Sent folder and scroll back two weeks. Find up to three requests you s
 
 ## Sources
 
-- Google (2026). [Gmail productivity tips, including inbox sections and address variations](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en) (inbox sections and address variations). Google Workspace Learning Center.
 - Google (2026). [Manage your emails with multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en). Gmail Help.
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
-- Google (2026). [Create labels to organize Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
-- Google (2026). [Snooze emails](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
-- Google (2026). [Nudges and other Gmail settings](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (2026). [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
+- Google (2026). [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
+- Google (2026). [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
 - Microsoft (2026). [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up). Microsoft Support.
 - Microsoft (2026). [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Microsoft Support.
 - Microsoft (2026). [Use Search Folders to find messages or other Outlook items](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items). Microsoft Support.

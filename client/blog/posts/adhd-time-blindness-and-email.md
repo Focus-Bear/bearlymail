@@ -158,7 +158,7 @@ Follow-ups are one piece of a larger routine. [ADHD email management](/blog/adhd
 ## Sources
 
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
-- Google. [Gmail Help: snooze emails](https://support.google.com/mail/answer/7622010?hl=en) and [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop).
+- Google. [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en) and [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
 - Marx, I., Cortese, S., Koelch, M. G., & Hacker, T. (2022). [Meta-analysis: Altered perceptual timing abilities in attention-deficit/hyperactivity disorder](https://pubmed.ncbi.nlm.nih.gov/34923055/). Journal of the American Academy of Child & Adolescent Psychiatry.
 - Mette, C. (2023). [Time perception in adult ADHD: Findings from a decade - a review](https://pubmed.ncbi.nlm.nih.gov/36833791/). International Journal of Environmental Research and Public Health.
 - Microsoft. [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [flag email messages for follow-up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up).

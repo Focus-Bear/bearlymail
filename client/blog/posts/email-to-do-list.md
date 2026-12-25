@@ -140,8 +140,8 @@ Open your inbox and find the five oldest messages you have been keeping as remin
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
 - Google (n.d.). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
-- Google (n.d.). [Gmail productivity tips](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (n.d.). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
 - Google (n.d.). [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
-- Google (n.d.). [Archive or mute Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help.
+- Google (n.d.). [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help.
 - Microsoft (n.d.). [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). Microsoft Support.
 - Microsoft (n.d.). [Drag a message to create a task](https://support.microsoft.com/en-us/outlook/calendar/drag-a-message-to-create-a-task). Microsoft Support.

@@ -155,11 +155,11 @@ You will find more ways to dig out in our [email overload](/blog/category/email-
 ## Sources
 
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW 2015.
-- Google. [Gmail Help: search operators](https://support.google.com/mail/answer/7190?hl=en). Accessed December 2026.
-- Google. [Gmail Help: deleting messages and selecting in bulk](https://support.google.com/mail/answer/7401?hl=en). Accessed December 2026.
-- Google. [Gmail Help: mark messages as read or unread](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
-- Google. [Gmail Help: labels](https://support.google.com/mail/answer/118708?hl=en). Accessed December 2026.
-- Google. [Gmail Help: Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
-- Google. [Gmail Help: inbox types](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
+- Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Mark messages as read or unread](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
+- Google. [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
+- Google. [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
 - Microsoft. [Microsoft Support: organize your inbox in Outlook](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Accessed December 2026.
 - Microsoft. [Microsoft Learn: you cannot undo the changes if you mark all messages as read](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read). Accessed December 2026.

@@ -174,7 +174,7 @@ Then do the next two the same way. For habits beyond replying, choose three of o
 - Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin, 133(1).
 - Allen, D. (2020). [The Two-Minute Rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast, episode 79.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167.
-- Google (2026). [Create email templates in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google (2026). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
-- Google (2026). [Gmail productivity tips, including Send & Archive](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en) (Send & Archive). Google Workspace Learning Center.
 - Microsoft (2026). [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.

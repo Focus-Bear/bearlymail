@@ -154,7 +154,7 @@ Without an assistant, use Tuesday and Friday to hand one topic each to the perso
 ## Sources
 
 - Rosen, C. C., Simon, L. S., Gajendran, R. S., Johnson, R. E., Lee, H. W., & Lin, S.-H. J. (2019). [Boxed in by your inbox: Implications of daily e-mail demands for managers' leadership behaviors](https://pubmed.ncbi.nlm.nih.gov/30221954/). Journal of Applied Psychology.
-- Belkin, L. Y., Becker, W. J., & Conroy, S. A. (2020). [The invisible leash: The impact of organizational expectations for email monitoring after-hours](https://doi.org/10.1177/1059601120933143). Group & Organization Management.
+- Belkin, L. Y., Becker, W. J., & Conroy, S. A. (2020). [The invisible leash: The impact of organizational expectations for email monitoring after-hours on employee resources, well-being, and turnover intentions](https://doi.org/10.1177/1059601120933143). Group & Organization Management.
 - Wikipedia. [BLUF (communication)](https://en.wikipedia.org/wiki/BLUF_(communication)), on US Army Regulation 25-50.
-- Google. [Delegate and collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
+- Google. [Delegate & collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Microsoft. [About delegates: allow someone to manage your mail and calendar](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook). Microsoft Support.

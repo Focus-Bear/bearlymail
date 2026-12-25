@@ -153,7 +153,7 @@ Open your provider's subscriptions page, set a timer for ten minutes and work do
 
 ## Sources
 
-- Google (2026). [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Manage connections with third-party apps](https://support.google.com/accounts/answer/13533235?hl=en).
+- Google (2026). [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
 - Google (2025). [New ways to manage your Gmail subscriptions](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/) and, for Workspace, [Manage email subscriptions from a single location in Gmail](https://workspaceupdates.googleblog.com/2025/07/manage-email-subscriptions-in-gmail.html).
 - Google (2023). [New Gmail protections for a safer, less spammy inbox](https://blog.google/products-and-platforms/products/gmail/gmail-security-authentication-spam-protection/).
 - Microsoft (2026). [How to manage email subscriptions in Outlook.com](https://support.microsoft.com/en-us/outlook/how-to-manage-email-subscriptions-in-outlook-com).

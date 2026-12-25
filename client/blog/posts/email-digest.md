@@ -213,7 +213,7 @@ Newsletters need a slightly different approach, covered in [newsletter overload]
 - Every. [Cora](https://cora.computer/).
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
 - GitHub. [Configuring notifications for Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts) and [Configuring notifications](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). GitHub Docs.
-- Google. [Manage your subscriptions and global settings](https://support.google.com/groups/answer/9792489?hl=en). Google Groups Help.
+- Google. [Manage your subscriptions & global settings](https://support.google.com/groups/answer/9792489?hl=en). Google Groups Help.
 - Kern, M., Ohly, S., Duranova, L., & Friedrichs, J. (2024). [Drowning in emails: Investigating email classes and work stressors as antecedents of high email load and implications for well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/). Frontiers in Psychology, 15, 1439070.
 - Leave Me Alone. [Home page](https://leavemealone.com/).
 - LinkedIn. [Manage emails from LinkedIn](https://www.linkedin.com/help/linkedin/answer/a517979) and [Troubleshoot LinkedIn emails not received](https://www.linkedin.com/help/linkedin/answer/a522629). LinkedIn Help.

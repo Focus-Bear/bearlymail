@@ -191,8 +191,8 @@ More guides like this are in the [email at work](/blog/category/email-at-work/) 
 
 - Resnick, P., ed. (2008). [RFC 5322: Internet Message Format](https://www.rfc-editor.org/rfc/rfc5322.txt). Internet Engineering Task Force.
 - Google. [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
-- Google. [Nudges and default reply behavior settings](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
-- Google. [Mute conversations](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google. [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (default reply behavior). Gmail Help.
+- Google. [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Microsoft. [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook). Microsoft Support.
 - Microsoft. [Delay or schedule sending email messages in Outlook](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook). Microsoft Support.
 - Microsoft. [Ignore all email messages in a conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation). Microsoft Support.

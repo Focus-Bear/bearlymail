@@ -142,5 +142,5 @@ For the days that are not an emergency, the wider system in [ADHD email manageme
 - Willcutt, E. G., Doyle, A. E., Nigg, J. T., Faraone, S. V., & Pennington, B. F. (2005). [Validity of the executive function theory of attention-deficit/hyperactivity disorder: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
-- Google. [Delete or recover deleted Gmail messages](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.
+- Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.
 - Microsoft. [Mailbox storage limits in Outlook](https://support.microsoft.com/en-us/outlook/mailbox-storage-limits-in-outlook-1). Microsoft Support.

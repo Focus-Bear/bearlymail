@@ -150,5 +150,5 @@ More routines for the weeks after that are in the [ADHD and email collection](/b
 - Sirois, F. M., & Pychyl, T. A. (2013). [Procrastination and the priority of short-term mood regulation: Consequences for future self](https://eprints.whiterose.ac.uk/id/eprint/91793/). Social and Personality Psychology Compass.
 - National Institute of Mental Health. [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - Beheshti, A., Chavanon, M.-L., & Christiansen, H. (2020). [Emotion dysregulation in adults with attention deficit hyperactivity disorder: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/32164655/). BMC Psychiatry.
-- National Institute of Mental Health. [Social Anxiety Disorder: More Than Just Shyness](https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness).
+- National Institute of Mental Health. [Social Anxiety Disorder: What You Need to Know](https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness).
 - Safren, S. A., et al. (2010). [Cognitive behavioral therapy vs relaxation with educational support for medication-treated adults with ADHD and persistent symptoms](https://pubmed.ncbi.nlm.nih.gov/20736471/). JAMA.

@@ -214,6 +214,38 @@ describe('EmailAttachments', () => {
       await waitFor(() => expect(savedFilenames).toHaveLength(2));
     });
 
+    it('keeps the download button focusable while its file downloads', async () => {
+      const user = userEvent.setup();
+      mockedGet.mockReturnValue(new Promise(() => undefined));
+      render(<EmailAttachments emailId="email-1" attachments={[pdfAttachment]} />);
+
+      await user.click(downloadButtonFor(pdfAttachment.filename));
+
+      // A browser takes the focus from a button that becomes `disabled`; jsdom doesn't.
+      expect(downloadButtonFor(pdfAttachment.filename)).toBeEnabled();
+      expect(downloadButtonFor(pdfAttachment.filename)).toHaveAttribute('aria-busy', 'true');
+    });
+
+    it('downloads a file once when its row is double-clicked, then the button clicked', async () => {
+      const user = userEvent.setup();
+      mockedGet.mockReturnValue(new Promise(() => undefined));
+      render(<EmailAttachments emailId="email-1" attachments={[docxAttachment]} />);
+
+      await user.dblClick(screen.getByText(docxAttachment.filename));
+      await user.click(downloadButtonFor(docxAttachment.filename));
+
+      expect(mockedGet).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the file names in the card and the preview out of analytics autocapture', async () => {
+      const user = userEvent.setup();
+      render(<EmailAttachments emailId="email-1" attachments={[pdfAttachment]} />);
+
+      expect(downloadButtonFor(pdfAttachment.filename).closest('.ph-no-capture')).not.toBeNull();
+      await user.click(screen.getByText(pdfAttachment.filename));
+      expect((await screen.findByRole('dialog')).closest('.ph-no-capture')).not.toBeNull();
+    });
+
     it('reports a failed download instead of saving anything', async () => {
       const user = userEvent.setup();
       vi.spyOn(console, 'error').mockImplementation(() => undefined);

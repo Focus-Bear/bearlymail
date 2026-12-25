@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 import { getReferencedCidSet } from 'utils/emailBodyUtils';
 
+import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
 import { EMOJI_DOWNLOAD } from 'constants/emojis';
 import { FONT_WEIGHT_MEDIUM, FONT_WEIGHT_SEMIBOLD, OPACITY_DISABLED_ALT, OPACITY_FULL } from 'constants/numbers';
 import { useAttachmentDownload } from 'hooks/useAttachmentDownload';
@@ -77,7 +78,8 @@ const isPreviewable = (mimeType: string): boolean => getAttachmentPreviewType(mi
 
 interface AttachmentDownloadButtonProps {
   attachment: EmailAttachment;
-  onDownload: () => Promise<void>;
+  isDownloading: boolean;
+  onDownload: () => void;
 }
 
 /**
@@ -85,28 +87,22 @@ interface AttachmentDownloadButtonProps {
  * its click (mouse, Enter or Space) is stopped here and never reaches a row
  * handler that would open the preview instead.
  */
-const AttachmentDownloadButton: React.FC<AttachmentDownloadButtonProps> = ({ attachment, onDownload }) => {
+const AttachmentDownloadButton: React.FC<AttachmentDownloadButtonProps> = ({
+  attachment,
+  isDownloading,
+  onDownload,
+}) => {
   const { t } = useTranslation();
-  const [isDownloading, setIsDownloading] = useState(false);
-
-  const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    if (isDownloading) {
-      return;
-    }
-    setIsDownloading(true);
-    try {
-      await onDownload();
-    } finally {
-      setIsDownloading(false);
-    }
-  };
 
   return (
+    // `disabled` would take the keyboard focus away as soon as the download starts.
     <button
       type="button"
-      onClick={handleClick}
-      disabled={isDownloading}
+      onClick={event => {
+        event.stopPropagation();
+        onDownload();
+      }}
+      aria-disabled={isDownloading}
       aria-busy={isDownloading}
       aria-label={t('emailDetail.downloadAttachment', { filename: attachment.filename })}
       title={isDownloading ? t('emailDetail.downloading') : t('emailDetail.download')}
@@ -132,14 +128,27 @@ const AttachmentDownloadButton: React.FC<AttachmentDownloadButtonProps> = ({ att
 
 interface AttachmentItemProps {
   attachment: EmailAttachment;
-  onAttachmentClick: (attachment: EmailAttachment) => void;
+  onPreview: (attachment: EmailAttachment) => void;
   onDownload: (attachment: EmailAttachment) => Promise<void>;
 }
 
-const AttachmentItem: React.FC<AttachmentItemProps> = ({ attachment, onAttachmentClick, onDownload }) => {
+const AttachmentItem: React.FC<AttachmentItemProps> = ({ attachment, onPreview, onDownload }) => {
   const { t } = useTranslation();
   const [isHovered, setIsHovered] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const canPreview = isPreviewable(attachment.mimeType);
+
+  const download = async () => {
+    if (isDownloading) {
+      return;
+    }
+    setIsDownloading(true);
+    try {
+      await onDownload(attachment);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   return (
     <div
@@ -160,7 +169,7 @@ const AttachmentItem: React.FC<AttachmentItemProps> = ({ attachment, onAttachmen
           it is hidden from keyboard and screen-reader users to avoid announcing the same action twice. */}
       <button
         type="button"
-        onClick={() => onAttachmentClick(attachment)}
+        onClick={canPreview ? () => onPreview(attachment) : download}
         aria-label={canPreview ? t('emailDetail.previewAttachment', { filename: attachment.filename }) : undefined}
         aria-hidden={canPreview ? undefined : true}
         tabIndex={canPreview ? undefined : NOT_TABBABLE}
@@ -208,7 +217,7 @@ const AttachmentItem: React.FC<AttachmentItemProps> = ({ attachment, onAttachmen
         </div>
       </button>
 
-      <AttachmentDownloadButton attachment={attachment} onDownload={() => onDownload(attachment)} />
+      <AttachmentDownloadButton attachment={attachment} isDownloading={isDownloading} onDownload={download} />
     </div>
   );
 };
@@ -245,16 +254,9 @@ export const EmailAttachments: React.FC<EmailAttachmentsProps> = ({ emailId, att
   const handleDownload = (attachment: EmailAttachment) =>
     downloadAttachment(emailId, attachment.attachmentId, attachment.filename);
 
-  const handleAttachmentClick = (attachment: EmailAttachment) => {
-    if (isPreviewable(attachment.mimeType)) {
-      setPreviewAttachment(attachment);
-      return;
-    }
-    handleDownload(attachment);
-  };
-
   return (
-    <>
+    // PostHog records these labels, which hold the file names, with every click inside.
+    <div className={POSTHOG_NO_CAPTURE_CLASS}>
       <div
         style={{
           marginTop: theme.spacing.lg,
@@ -279,7 +281,7 @@ export const EmailAttachments: React.FC<EmailAttachmentsProps> = ({ emailId, att
             <AttachmentItem
               key={attachment.attachmentId}
               attachment={attachment}
-              onAttachmentClick={handleAttachmentClick}
+              onPreview={setPreviewAttachment}
               onDownload={handleDownload}
             />
           ))}
@@ -294,6 +296,6 @@ export const EmailAttachments: React.FC<EmailAttachmentsProps> = ({ emailId, att
           onDownload={downloadAttachment}
         />
       )}
-    </>
+    </div>
   );
 };

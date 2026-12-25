@@ -31,6 +31,21 @@ const URGENCY_DELTA_LEVELS = URGENCY_CHANGE_CRITERIA.map(
 );
 const STRING_SCHEMA_TYPE = "string";
 
+/**
+ * When Jev is unsure whether a new message needs a full recalculation, do the
+ * recalculation rather than ask Gemini: Gemini said yes on 77% of those
+ * checks (123 of 160, 18-25 Dec 2026 shadow logs), and the recalculation is
+ * itself a Jev decision, so this saves the Gemini call on most of them.
+ */
+const INCREMENTAL_UNSURE_RESULT = {
+  result: {
+    needsFullRecalc: true,
+    categoryMightChange: false,
+    suggestedUrgencyDelta: 0,
+    reason: "Jev unsure; recalculating",
+  },
+} as const;
+
 /** Every (tool, string argument) pair that could carry a sender's email. */
 function emailArgumentCandidates(tools: McpToolCandidate[]) {
   return tools.flatMap((tool) =>
@@ -92,6 +107,7 @@ export const PRIORITY_AND_TOOL_DECISIONS: Pick<
         usedKeys: tracked.usedKeys(),
       };
     },
+    unsureOutput: () => INCREMENTAL_UNSURE_RESULT,
     shadow: {
       scoreLevels: { urgencyChange: URGENCY_DELTA_LEVELS },
       compare: compareIncrementalPriority,

@@ -50,6 +50,9 @@ related: [inbox-zero, email-batching] # optional: slugs to show first under "Kee
 - Put `<!-- quote -->` and `<!-- cta -->` once each on a line of their own, where the founder quote
   and the mid-article call to action should appear. Quotes are attributed to a real person, who
   has to approve new ones before they are published.
+- New readers can sign up only with a Google, Microsoft or Zoho account. The line under the button at
+  the end says so (`SIGNUP_NOTE` in `scripts/blog/templates.mjs`), but the mid-article box has no such
+  line, so do not aim it at people who only have an iCloud, Yahoo or other IMAP address.
 - End with a `## Sources` list. Link every study or statistic to its original source.
 - Tables, lists, blockquotes and inline code are styled. Raw HTML is passed through.
 - Keep each paragraph on one line. A line break in the markdown is a line break on the page, so

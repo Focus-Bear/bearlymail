@@ -128,7 +128,7 @@ Read the [plans page](https://www.boomeranggmail.com/subscriptions.html) closely
 
 We make BearlyMail, and it asks for a bigger change than the other six. You read your mail in it, in a browser, instead of in your current app. Every message gets a score from 0 to 100, and the non-urgent ones arrive in groups, 2, 3 or 4 times a day. Anything scoring 75 or more goes into your inbox within minutes, along with time-critical mail and new replies on threads you starred.
 
-It only helps if you change two habits. BearlyMail sends no alerts, so you have to open it to find out that something urgent has come. Your old app also goes on showing every message as it lands, held or not, so close it and switch off its notifications. If you would rather have mail held back inside Gmail itself, Boomerang does that.
+It only helps if you change two habits. BearlyMail sends no alerts, so you have to open it to find out that something urgent has come. Your old app also goes on showing every message as it lands, held or not, so close it and switch off its notifications. You also need a Google, Microsoft or Zoho account to sign up, even if the mailbox you want to connect is somewhere else. If you would rather have mail held back inside Gmail itself, Boomerang does that.
 
 You can connect Gmail, Microsoft 365, Zoho Mail or any other account that supports IMAP. Starter is $5 a month for 3,000 AI-processed emails, and Growth is $15 for 10,000. After the 7-day trial you can stay on without paying, with AI on 100 emails a month. There is no phone app yet, and scoring makes mistakes, so an email you needed can end up in the next batch.
 

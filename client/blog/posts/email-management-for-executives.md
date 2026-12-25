@@ -25,7 +25,7 @@ quote: "I used to read email in meetings. Stopping was uncomfortable, a bit like
 cta:
   heading: "Let your first lane through and hold the rest"
   text: "BearlyMail scores every email from 0 to 100, sorts it into categories and summarizes long threads. Each email block can start with the highest-scoring messages, and starred ones wait in an Action view sorted by priority."
-  inline: "BearlyMail applies the same idea to your existing account, on Gmail, Microsoft 365, Zoho or another IMAP service. Non-urgent mail is held for two to four deliveries a day at times you set, and anything it scores 75 or more is let in immediately."
+  inline: "BearlyMail applies the same idea to your existing account, on Gmail, Microsoft 365 or Zoho Mail. Non-urgent mail is held for two to four deliveries a day at times you set, and anything it scores 75 or more is let in immediately."
 ---
 
 Email management for executives rests on four moves: sort senders into lanes so a short list of people can always reach you, ask for requests as decision emails you can answer in one line, hand the first pass of the inbox to an assistant, and read everything else at set times.

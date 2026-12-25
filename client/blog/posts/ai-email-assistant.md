@@ -111,7 +111,7 @@ These nine are a sample, not a ranking, with details taken from each vendor's ow
 | [Spark](https://sparkmailapp.com/) | Separate app: multi-account client with a Smart Inbox | Gmail, iCloud, Outlook, Exchange, Yahoo, IMAP | [Free; Plus at $10/month or $99/year adds the AI features](https://sparkmailapp.com/pricing) |
 | BearlyMail (our own product) | Separate app: scores mail from 0 to 100, delivers the non-urgent part in batches, drafts replies | Gmail, Microsoft 365, Zoho Mail, other IMAP accounts | $5/month for 3,000 AI-processed emails; 7-day trial, then AI on 100 emails a month |
 
-The last row is ours, so read it with that in mind. Leave BearlyMail off your list if you want to stay inside the Gmail or Outlook screen, if you need a phone app or an alert when urgent mail comes, or if you want free AI for more than about three emails a day. Our [comparison of the best AI email assistants](/blog/best-ai-email-assistants/) takes most of these one by one and says who each suits.
+The last row is ours, so read it with that in mind. Leave BearlyMail off your list if you want to stay inside the Gmail or Outlook screen, if you need a phone app or an alert when urgent mail comes, or if you want free AI for more than about three emails a day. You also need a Google, Microsoft or Zoho account to sign up. Our [comparison of the best AI email assistants](/blog/best-ai-email-assistants/) takes most of these one by one and says who each suits.
 
 ### Layer or separate app?
 

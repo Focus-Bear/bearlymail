@@ -17,7 +17,7 @@ faq:
   - q: "What is Superhuman pricing in 2026?"
     a: "On December 25, 2026, Superhuman's Mail plans page listed Starter at $25 and Business at $33 per member per month, both billed annually, with Enterprise on request. Its suite page puts Business at $40 if you pay by the month. The monthly price of Starter did not load for us, so check the plans page."
   - q: "Does Superhuman work with Zoho Mail?"
-    a: "Not according to its site. Superhuman's product page names Gmail and Outlook and no other provider. If your mailbox is on Zoho, iCloud, Yahoo, Fastmail or another IMAP service, that settles the choice between these two, because BearlyMail connects to those as well as to Gmail and Outlook."
+    a: "Not according to its site. Superhuman's product page names Gmail and Outlook and no other provider. If your mailbox is on Zoho, iCloud, Yahoo, Fastmail or another IMAP service, that settles the choice between these two, because BearlyMail connects to those as well as to Gmail and Outlook. You do need a Google, Microsoft or Zoho account to sign up, and then you add the other mailbox in Settings."
   - q: "Can I try either one for free?"
     a: "BearlyMail has a 7-day trial with no card. After that you can carry on without a plan, but the AI covers just 100 emails a month. Superhuman's Mail plans page mentions no trial, though its Shortwave comparison page had a \"Claim free month\" button when we looked. Superhuman's Free plan does not include the Mail app."
 quote: "Learning a few keyboard shortcuts didn't save me nearly as much time as I'd hoped. It feels faster, though, and feeling fast keeps me on task, so I still use them. Just be honest with yourself about whether you're buying time or buying the feeling. Both are allowed."
@@ -81,7 +81,7 @@ Batching has some research behind it. In a [two-week study of 124 adults](https:
 
 ### Where BearlyMail falls short
 
-- **App passwords for some accounts.** iCloud, Yahoo, AOL and Fastmail connect over IMAP, which usually means creating an app password with your provider first.
+- **Extra steps for some accounts.** You can sign up only with a Google, Microsoft or Zoho account. iCloud, Yahoo, AOL and Fastmail mailboxes are added after that over IMAP, which usually means creating an app password with your provider first.
 - **No apps to install, and no alerts.** It works in a phone's browser, but that is not the same as an app, and nothing buzzes when an urgent email comes in. Give people a number to call.
 - **You have to read your mail there.** The messages it holds back are still in Gmail or Outlook. If you keep that app open, or leave its notifications on, you will see them anyway.
 - **Scores can be wrong.** An email that matters may score too low and wait for the next batch. Look through the low scores for the first week or two, and star the threads you cannot afford to miss.

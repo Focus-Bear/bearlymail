@@ -27,7 +27,7 @@ quote: "There was no heroic clean-out when I finally dealt with my 500-odd newsl
 cta:
   heading: "Leave several lists at once"
   text: "BearlyMail shows you which mailing lists wrote in the past 90 days, busiest first, and can unsubscribe you from several in one go. It also archives and blocks those senders, so leave out any shop that emails your receipts."
-  inline: "That leaves the mail you do have to keep. In BearlyMail you set two, three or four delivery times a day, and the non-urgent part of it waits for the next one. It works with Gmail, Outlook, Zoho Mail and other IMAP accounts."
+  inline: "That leaves the mail you do have to keep. In BearlyMail you set two, three or four delivery times a day, and the non-urgent part of it waits for the next one. It works with Gmail, Outlook and Zoho Mail."
 ---
 
 The best way to unsubscribe from emails is to use the Unsubscribe button built into your mail app, not the link inside the message. In Gmail and Outlook.com, you can also open one page that lists your subscriptions and work down it. Only do this for senders you recognize. If a message looks like spam, report it as spam and leave its links alone.

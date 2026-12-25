@@ -103,7 +103,7 @@ If you use Microsoft 365, check the details first. Thunderbird added [Microsoft 
 
 Some email tools live in the browser. That can be a plus if you switch between computers, and a minus if you want offline access, a Dock icon and system-level features.
 
-BearlyMail, our own product, is a web app for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, iCloud and Yahoo among them. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. It has no Mac version and shows no notifications, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
+BearlyMail, our own product, is a web app for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, iCloud and Yahoo among them. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. You sign up with a Google, Microsoft or Zoho account and add any other mailbox in Settings. BearlyMail has no Mac version and shows no notifications, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
 
 <!-- quote -->
 

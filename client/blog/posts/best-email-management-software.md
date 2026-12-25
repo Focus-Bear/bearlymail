@@ -98,7 +98,7 @@ The cheapest plan, Snack, covers one email account and two features for $65 a ye
 
 ### Best for fewer interruptions: BearlyMail
 
-BearlyMail is our own product, an AI email client that runs in the browser with your Gmail, Microsoft 365, Zoho Mail or other IMAP account. It ranks messages with a score out of 100, sorts them into categories it learns, and releases the non-urgent ones 2, 3 or 4 times a day. Scores of 75 and up skip the wait, and so do new replies on threads you have starred. It also summarizes threads and drafts replies, which go out only when you press send. The Starter plan is $5 a month and covers 3,000 AI-processed emails.
+BearlyMail is our own product, an AI email client that runs in the browser with your Gmail, Microsoft 365, Zoho Mail or other IMAP account. It ranks messages with a score out of 100, sorts them into categories it learns, and releases the non-urgent ones 2, 3 or 4 times a day. Scores of 75 and up skip the wait, and so do new replies on threads you have starred. It also summarizes threads and drafts replies, which go out only when you press send. The Starter plan is $5 a month and covers 3,000 AI-processed emails. You need a Google, Microsoft or Zoho account to sign up.
 
 **Limits:** after the 7-day trial, its AI covers only 100 emails a month unless you pay. There is no desktop or phone app, and no alert when something urgent arrives. A very busy mailbox needs the $15 plan, which covers 10,000 emails. If you only want to hold Gmail back for a while, Boomerang lists its Inbox Pause on [every plan, including the free one](https://www.boomeranggmail.com/subscriptions.html).
 

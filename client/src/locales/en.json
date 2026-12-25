@@ -6493,7 +6493,7 @@
           },
           "providers": {
             "q": "Which email accounts does it work with?",
-            "a": "Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail. You can connect more than one account. You keep your email address and nothing is migrated."
+            "a": "Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail. Once you've signed up with one of those, you can add any other mailbox that supports IMAP, such as iCloud or Yahoo, in Settings. You can connect more than one account. You keep your email address and nothing is migrated."
           },
           "setup": {
             "q": "What happens when I sign up?",

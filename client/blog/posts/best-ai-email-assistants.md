@@ -142,7 +142,7 @@ This is our own product. BearlyMail uses AI mainly to decide what can wait. It s
 
 Know the limits first. There is no phone app, only the browser, and no alert of any kind, so an urgent email waits until you look. Held mail is still there to see in Gmail or Outlook. For the quiet to last, you have to read your mail in BearlyMail and mute the other app. A wrong score can also delay a message you needed.
 
-Plans cost $5, $15 and $40 a month, for 3,000, 10,000 and 30,000 emails processed by AI. The trial needs no card. Without a plan afterward, the AI covers 100 emails a month. [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) compares it with the app above.
+Plans cost $5, $15 and $40 a month, for 3,000, 10,000 and 30,000 emails processed by AI. You sign up with a Google, Microsoft or Zoho account, and the trial needs no card. Without a plan afterward, the AI covers 100 emails a month. [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) compares it with the app above.
 
 **Best for** people who are distracted by email more than slowed down by it. **Look elsewhere if** you want meeting notes, alerts, or an assistant that stays inside Gmail or Outlook.
 

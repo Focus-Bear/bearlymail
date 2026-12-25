@@ -256,16 +256,56 @@ export class User {
   })
   githubToken: string;
 
+  /**
+   * The Focus Bear credentials are `select: false`: saving a loaded user writes
+   * every encrypted column back as it was read, so an email sync that overlapped
+   * a disconnect or a token renewal would restore the old ones. Only
+   * UsersService.updateFocusBearCredentials writes these four columns.
+   */
   @Column({
     type: "text",
     nullable: true,
+    select: false,
     transformer: makeGlobalEncryptedColumnTransformer(
       "users.focusBearApiToken",
     ),
     comment:
-      "Focus Bear access token (encrypted, scope tasks:read) - for project and due-date suggestions on Save to Focus Bear",
+      "Focus Bear access token the user pasted before Connect Focus Bear existed (encrypted, scope tasks:read); cleared when they connect with sign-in",
   })
   focusBearApiToken: string | null;
+
+  @Column({
+    type: "text",
+    nullable: true,
+    select: false,
+    transformer: makeGlobalEncryptedColumnTransformer(
+      "users.focusBearRefreshToken",
+    ),
+    comment:
+      "Connect Focus Bear (OAuth) refresh token (encrypted) - for project and due-date suggestions on Save to Focus Bear",
+  })
+  focusBearRefreshToken: string | null;
+
+  @Column({
+    type: "text",
+    nullable: true,
+    select: false,
+    transformer: makeGlobalEncryptedColumnTransformer(
+      "users.focusBearAccessToken",
+    ),
+    comment:
+      "Connect Focus Bear (OAuth) access token (encrypted), cached until focusBearAccessTokenRenewAt",
+  })
+  focusBearAccessToken: string | null;
+
+  @Column({
+    type: "timestamptz",
+    nullable: true,
+    select: false,
+    comment:
+      "When the cached Focus Bear access token is next renewed with the refresh token",
+  })
+  focusBearAccessTokenRenewAt: Date | null;
 
   @Column({
     type: "text",

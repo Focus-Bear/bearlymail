@@ -4211,28 +4211,6 @@
         }
       }
     },
-    "waitlist": {
-      "description": "Obtenga acceso temprano a BearlyMail y ayude a dar forma al futuro del correo electrónico.",
-      "heading": "Únase a la lista de espera",
-      "success": {
-        "description": "Te enviaremos un correo electrónico cuando tu lugar esté listo. Mientras tanto, consulte nuestro blog para obtener actualizaciones.",
-        "goToLogin": "Ir a Iniciar sesión",
-        "heading": "¡Estás en la lista!"
-      },
-      "emailSystemLabel": "¿Qué sistema de correo electrónico usas?",
-      "emailSystemPlaceholder": "Selecciona tu sistema de correo",
-      "emailSystemGmail": "Gmail/Google Workspace",
-      "emailSystemOutlook": "Outlook/Office365",
-      "emailSystemZoho": "Zoho Mail",
-      "emailSystemOther": "Otro",
-      "emailSystemOtherLabel": "Por favor especifica tu sistema de correo",
-      "firstName": "First Name",
-      "email": "Email",
-      "reason": "Why do you want to use BearlyMail?",
-      "submitting": "Submitting...",
-      "join": "Join Waitlist",
-      "alreadyOnList": "Ya estás en la lista — ¡te contactaremos pronto!"
-    },
     "sidebar": {
       "expand": "Expandir barra lateral"
     },

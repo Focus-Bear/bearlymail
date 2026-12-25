@@ -73,20 +73,20 @@ const AuthErrorContent: React.FC<AuthErrorContentProps> = ({ content, navigate, 
             marginBottom: theme.spacing.lg,
           }}
         >
-                      <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill={STRING_NONE}
-              stroke={theme.colors.primary.main}
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
-            </svg>
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill={STRING_NONE}
+            stroke={theme.colors.primary.main}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
         </div>
 
         <h1
@@ -131,22 +131,22 @@ const AuthErrorContent: React.FC<AuthErrorContentProps> = ({ content, navigate, 
         <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.md }}>
           {content.showGrantGmailButton && <GrantGmailButton label={t('auth.errors.missingGmailPermission.grantButton', 'Allow Gmail access')} />}
 
-                      <button
-              onClick={() => navigate('/login')}
-              style={{
-                width: '100%',
-                padding: theme.spacing.md,
-                backgroundColor: isLoginSecondary ? STRING_TRANSPARENT : theme.colors.primary.main,
-                color: isLoginSecondary ? theme.colors.text.secondary : STRING_WHITE,
-                border: isLoginSecondary ? `1px solid ${theme.colors.border.medium}` : STRING_NONE,
-                borderRadius: theme.borderRadius.md,
-                fontSize: theme.typography.fontSize.base,
-                fontWeight: theme.typography.fontWeight.medium,
-                cursor: 'pointer',
-              }}
-            >
-              {t('auth.backToLogin', 'Back to Login')}
-            </button>
+          <button
+            onClick={() => navigate('/login')}
+            style={{
+              width: '100%',
+              padding: theme.spacing.md,
+              backgroundColor: isLoginSecondary ? STRING_TRANSPARENT : theme.colors.primary.main,
+              color: isLoginSecondary ? theme.colors.text.secondary : STRING_WHITE,
+              border: isLoginSecondary ? `1px solid ${theme.colors.border.medium}` : STRING_NONE,
+              borderRadius: theme.borderRadius.md,
+              fontSize: theme.typography.fontSize.base,
+              fontWeight: theme.typography.fontWeight.medium,
+              cursor: 'pointer',
+            }}
+          >
+            {t('auth.backToLogin', 'Back to Login')}
+          </button>
 
           <button
             onClick={() => navigate('/')}

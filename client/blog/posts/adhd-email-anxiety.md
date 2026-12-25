@@ -155,5 +155,5 @@ Ten minutes, one email, one line about what it asks for. Then stop, because one 
 - Lopez, P. L., et al. (2018). [Cognitive-behavioural interventions for ADHD in adults](https://pubmed.ncbi.nlm.nih.gov/29566425/). Cochrane Database of Systematic Reviews.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - Oguchi, M., et al. (2021). [The moderating effect of ADHD symptoms on the relationship between procrastination and internalizing symptoms in the general adult population](https://pubmed.ncbi.nlm.nih.gov/34764902/). Frontiers in Psychology.
-- Rowney-Smith, A., Sutton, B., Quadt, L., & Eccles, J. A. (2026). [The lived experience of rejection sensitivity in ADHD: A qualitative exploration](https://doi.org/10.1371/journal.pone.0314669). PLOS ONE.
+- Rowney-Smith, A., Sutton, B., Quadt, L., & Eccles, J. A. (2026). [The lived experiences of rejection sensitivity in ADHD: A qualitative exploration](https://doi.org/10.1371/journal.pone.0314669). PLOS ONE.
 - Shaw, P., Stringaris, A., Nigg, J., & Leibenluft, E. (2014). [Emotion dysregulation in attention deficit hyperactivity disorder](https://doi.org/10.1176/appi.ajp.2013.13070966). American Journal of Psychiatry.

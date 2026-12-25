@@ -58,6 +58,14 @@ const EMPTY_INPUTS: Record<PatternField, string> = {
   bodyPatterns: '',
 };
 
+const labelStyle: React.CSSProperties = {
+  ...theme.typography.body.small,
+  fontWeight: 600,
+  color: theme.colors.text.primary,
+  marginBottom: 4,
+  display: 'block',
+};
+
 const SenderNameExactToggle: React.FC<{
   condition: WorkflowCondition;
   onChange: (condition: WorkflowCondition) => void;
@@ -117,14 +125,6 @@ export const ConditionBuilder: React.FC<ConditionBuilderProps> = ({ condition, o
     const updated = [...(condition[field] ?? [])];
     updated.splice(index, 1);
     onChange({ ...condition, [field]: updated });
-  };
-
-  const labelStyle: React.CSSProperties = {
-    ...theme.typography.body.small,
-    fontWeight: 600,
-    color: theme.colors.text.primary,
-    marginBottom: 4,
-    display: 'block',
   };
 
   const categoryScope = describeCategoryScope(condition, categoryNamesById, t);

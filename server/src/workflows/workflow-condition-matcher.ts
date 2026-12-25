@@ -2,8 +2,7 @@ import { SENDER_NAME_MATCH } from "../constants/workflow-condition.constants";
 import { matchPattern } from "../summarization/pattern-matcher";
 import { WorkflowCondition } from "./types/workflow.types";
 
-/** A display name wrapped in quotes, as some providers store it. */
-const WRAPPING_QUOTES = /^(["'])(.*)\1$/;
+const QUOTES = ['"', "'"];
 const WHITESPACE_RUN = /\s+/g;
 
 /** Body characters a workflow condition is evaluated against. */
@@ -27,13 +26,24 @@ function matchesAnyPattern(value: string, patterns: string[] | undefined) {
 }
 
 /**
- * A display name as a person reads it: outer quotes dropped and whitespace
- * collapsed, so `"Meetup  Group"` and `Meetup Group` are the same sender.
+ * A display name as a person reads it: outer quotes dropped (some providers
+ * store them), whitespace collapsed and accents in one encoding, so
+ * `"Meetup  Group"` and `Meetup Group` are the same sender. Nested quotes
+ * (`"'Ann Lee'"`) all go: a name is normalised again when a rule stores and
+ * compares it, and that must not change it.
  */
 export function normalizeSenderName(name: string): string {
-  const collapsed = name.trim().replace(WHITESPACE_RUN, " ");
-  const unquoted = WRAPPING_QUOTES.exec(collapsed)?.[2] ?? collapsed;
-  return unquoted.trim();
+  const text = name.normalize().trim().replace(WHITESPACE_RUN, " ");
+  let start = 0;
+  let end = text.length - 1;
+  while (start < end && QUOTES.includes(text[start])) {
+    if (text[start] !== text[end]) break;
+    start += 1;
+    end -= 1;
+    if (text[start] === " ") start += 1;
+    if (text[end] === " ") end -= 1;
+  }
+  return text.slice(start, end + 1);
 }
 
 function isSameSenderName(name: string, expected: string): boolean {
@@ -52,7 +62,21 @@ function matchesSenderName(
   if (condition.fromNameMatch === SENDER_NAME_MATCH.EXACT) {
     return patterns.some((pattern) => isSameSenderName(fromName, pattern));
   }
-  return matchesAnyPattern(normalizeSenderName(fromName), patterns);
+  return matchesAnyPattern(
+    normalizeSenderName(fromName),
+    patterns.map((pattern) => pattern.normalize()),
+  );
+}
+
+/** The sender part of a condition alone: address AND display name. */
+export function matchesSender(
+  condition: WorkflowCondition,
+  input: Pick<WorkflowMatchInput, "from" | "fromName">,
+): boolean {
+  return (
+    matchesAnyPattern(input.from, condition.fromPatterns) &&
+    matchesSenderName(input.fromName, condition)
+  );
 }
 
 function matchesAnyValue<T>(value: T, allowed: T[] | undefined): boolean {
@@ -72,8 +96,7 @@ export function matchesWorkflowCondition(
   input: WorkflowMatchInput,
 ): boolean {
   return (
-    matchesAnyPattern(input.from, condition.fromPatterns) &&
-    matchesSenderName(input.fromName, condition) &&
+    matchesSender(condition, input) &&
     matchesAnyPattern(input.subject, condition.subjectPatterns) &&
     matchesAnyPattern(input.body, condition.bodyPatterns) &&
     matchesAnyValue(input.category, condition.categories) &&

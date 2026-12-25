@@ -2,6 +2,7 @@ import {
   AUTO_ARCHIVE_PROPOSAL_CONFIG,
   AUTO_ARCHIVE_SENDER_SCOPE,
 } from "../constants/auto-archive-proposal.constants";
+import { MAX_SENDER_NAME_PATTERN_CHARS } from "../constants/workflow-condition.constants";
 import { AnalysedEmail } from "./auto-archive-proposals.types";
 import {
   domainSenderKey,
@@ -130,6 +131,13 @@ describe("sender-groups.helper", () => {
         "Melbourne Rust Meetup",
         "Agile Melbourne",
       ]);
+    });
+
+    it("offers no name that a rule can't store", () => {
+      const longest = "a".repeat(MAX_SENDER_NAME_PATTERN_CHARS);
+      expect(
+        senderNamesByFrequency([withName(longest), withName(`${longest}b`)]),
+      ).toEqual([longest]);
     });
 
     it("caps the options offered", () => {

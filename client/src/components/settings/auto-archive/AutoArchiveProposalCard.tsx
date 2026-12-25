@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
+import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
+
 import { ArchiveRuleKeywords, AutoArchiveProposal, ProposalEdits } from './autoArchiveProposals.api';
 import { ProposalImpact } from './ProposalImpact';
 import { ProposalKeywordEditor } from './ProposalKeywordEditor';
@@ -52,7 +54,9 @@ export const AutoArchiveProposalCard: React.FC<AutoArchiveProposalCardProps> = (
   };
 
   return (
+    // PostHog records this label, which holds the sender's name, with every click inside the card.
     <article
+      className={POSTHOG_NO_CAPTURE_CLASS}
       aria-label={t('settings.autoArchive.card.ariaLabel', { sender: proposal.senderDisplay })}
       style={{
         border: `1px solid ${theme.colors.border.light}`,

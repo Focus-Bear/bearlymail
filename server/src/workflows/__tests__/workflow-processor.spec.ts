@@ -1,3 +1,4 @@
+import { Logger } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 
@@ -125,5 +126,18 @@ describe("WorkflowProcessor — NL condition gate", () => {
     expect(archiveThreadById).toHaveBeenCalledWith(USER_ID, THREAD_ID, {
       viaWorkflow: true,
     });
+  });
+
+  // A suggested rule is named after its sender, and names are encrypted at rest.
+  it("logs the rule by id, not by name", async () => {
+    const log = jest.spyOn(Logger.prototype, "log").mockImplementation();
+    generateText.mockResolvedValue('{"matches": true}');
+
+    await processThread();
+
+    const lines = log.mock.calls.join("\n");
+    log.mockRestore();
+    expect(lines).toContain(archiveRule.id);
+    expect(lines).not.toContain(archiveRule.name);
   });
 });

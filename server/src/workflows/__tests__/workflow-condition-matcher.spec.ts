@@ -116,6 +116,25 @@ describe("matchesWorkflowCondition", () => {
       ).toBe(false);
     });
 
+    it("matches an accented name whichever way it is encoded", () => {
+      const composed = "Café Montréal";
+      const decomposed = composed.normalize("NFD");
+      expect(decomposed).not.toBe(composed);
+      for (const fromNameMatch of Object.values(SENDER_NAME_MATCH)) {
+        for (const [pattern, name] of [
+          [composed, decomposed],
+          [decomposed, composed],
+        ]) {
+          expect(
+            matchesWorkflowCondition(
+              condition({ fromNamePatterns: [pattern], fromNameMatch }),
+              meetup(name),
+            ),
+          ).toBe(true);
+        }
+      }
+    });
+
     it("ANDs the name with the address", () => {
       expect(
         matchesWorkflowCondition(archiveOneGroup, {
@@ -162,5 +181,19 @@ describe("normalizeSenderName", () => {
     expect(normalizeSenderName("'Acme'")).toBe("Acme");
     expect(normalizeSenderName("Men's Group")).toBe("Men's Group");
     expect(normalizeSenderName("")).toBe("");
+  });
+
+  it("gives the same result when a normalised name is normalised again", () => {
+    // From: "'Ann Lee'" <ann@example.com>, as Outlook writes some names.
+    expect(normalizeSenderName("\"'Ann Lee'\"")).toBe("Ann Lee");
+    expect(normalizeSenderName("\"'Ann Lee' via Support\"")).toBe(
+      "'Ann Lee' via Support",
+    );
+    expect(normalizeSenderName('""')).toBe("");
+    expect(normalizeSenderName("\"' Ann Lee '\"")).toBe("Ann Lee");
+  });
+
+  it("copes with a name that is nothing but quotes, which any sender can write", () => {
+    expect(normalizeSenderName('"'.repeat(100_000))).toBe("");
   });
 });

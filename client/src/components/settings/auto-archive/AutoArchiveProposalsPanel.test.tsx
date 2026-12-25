@@ -4,6 +4,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axios from 'axios';
 
+import { AUTO_ARCHIVE_RULE_NAME_MAX_CHARS } from 'constants/autoArchive';
+
 import { AutoArchiveProposal } from './autoArchiveProposals.api';
 import { AutoArchiveProposalsPanel } from './AutoArchiveProposalsPanel';
 
@@ -189,8 +191,10 @@ describe('AutoArchiveProposalsPanel', () => {
     it('keeps the sender names and address out of analytics autocapture', async () => {
       renderPanel();
 
-      const picker = await screen.findByLabelText('settings.autoArchive.senderName.pickerLabel');
-      expect(picker.closest('.ph-no-capture')).not.toBeNull();
+      // The card itself, because a click inside it also reports the card's label.
+      const card = await screen.findByRole('article');
+      expect(card.getAttribute('aria-label')).toContain(MEETUP_ADDRESS);
+      expect(card).toHaveClass('ph-no-capture');
     });
 
     it('re-checks and approves the rule narrowed to the chosen sender name', async () => {
@@ -219,6 +223,20 @@ describe('AutoArchiveProposalsPanel', () => {
         senderName: KEPT_GROUP,
         name: expect.stringMatching(/ruleNameSenderOnly.*senderWithName.*Melbourne Rust Meetup/),
       });
+    });
+
+    it('shortens a rule name that is longer than the server accepts', async () => {
+      const longName = 'Adult ADHD Support Group '.repeat(8).trim();
+      mockedAxios.get.mockResolvedValue({ data: [{ ...meetupProposal, senderNames: [longName] }] });
+      renderPanel();
+
+      await userEvent.click(await screen.findByLabelText(/senderName\.onlyName:/));
+      await userEvent.click(screen.getByText('settings.autoArchive.card.approveEdited'));
+
+      await waitFor(() => expect(showSuccess).toHaveBeenCalled());
+      const approveCall = mockedAxios.post.mock.calls.find(([url]) => String(url).endsWith('/approve'));
+      expect(approveCall?.[1]).toMatchObject({ senderName: longName });
+      expect((approveCall?.[1] as { name: string }).name).toHaveLength(AUTO_ARCHIVE_RULE_NAME_MAX_CHARS);
     });
 
     it('switching back to every email approves an address-only rule', async () => {

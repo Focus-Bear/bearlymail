@@ -109,7 +109,7 @@ If you want chat to behave more like email, with replies in batches, four habits
 1. **Write the whole question in one message.** "Hi, quick question" followed by silence makes the other person wait and watch. Try: "Hi Sam, can the March invoice go out without the PO number? Need to know by 3 pm Thursday."
 2. **Reply in threads.** Thread replies in a channel [notify people who started the thread, replied to it or were mentioned](https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions), so everyone else is left alone by default.
 3. **Set notification hours.** On desktop, click your profile picture, choose Preferences, and set the days and times under [Working hours](https://slack.com/help/articles/214908388-Pause-notifications-with-Do-Not-Disturb). You can also pause notifications for a period from the same profile menu. Someone sending you a direct message can still override a pause once a day if it is urgent.
-4. **Schedule late messages.** Slack lets you [schedule a message](https://slack.com/help/articles/1500012915082-Schedule-messages-to-send-later) from the icon beside the send button, so an idea at 9 pm can arrive at 9 am. On a phone, tap and hold the send button.
+4. **Schedule late messages.** Slack lets you [schedule a message](https://slack.com/help/articles/201457107-Send-schedule-and-draft-messages) from the icon beside the send button, so an idea at 9 pm can arrive at 9 am. On a phone, tap and hold the send button.
 
 Then check chat at set points in the day, the way you would with [email batching](/blog/email-batching/). For someone who needs two quiet hours each morning, that might mean Slack paused until 11 am, with a status that says so and a phone number for emergencies.
 
@@ -156,7 +156,7 @@ More guides on working with colleagues are in the [email at work](/blog/category
 - Slack Help Center. [Notify a channel or workspace](https://slack.com/help/articles/202009646-Notify-a-channel-or-workspace).
 - Slack Help Center. [Use threads to organize discussions](https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions).
 - Slack Help Center. [Pause notifications with Do Not Disturb](https://slack.com/help/articles/214908388-Pause-notifications-with-Do-Not-Disturb).
-- Slack Help Center. [Schedule messages to send later](https://slack.com/help/articles/1500012915082-Schedule-messages-to-send-later).
+- Slack Help Center. [Send, schedule and draft messages](https://slack.com/help/articles/201457107-Send-schedule-and-draft-messages).
 - Microsoft (2025). [Work Trend Index Special Report: Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday).
 - Iqbal, S. T., and Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
 - Mark, G., Gudith, D., and Klocke, U. (2008). [The Cost of Interrupted Work: More Speed and Stress](https://ics.uci.edu/~gmark/chi08-mark.pdf). Proceedings of CHI 2008, 107-110.

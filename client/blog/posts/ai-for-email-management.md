@@ -24,7 +24,7 @@ faq:
 quote: "Ask which half of email you want the machine to do. Sorting is the half I'd happily do myself, because it's almost fun. The half I avoid is going back to the emails that need an answer, once they've stopped being new. If AI only takes the sorting, the hard bit is still sitting there waiting for you."
 cta:
   heading: "Hand over the sorting, keep the decisions"
-  text: "BearlyMail does the first sort by priority and saves what can wait for fixed delivery times. The 7-day trial is long enough for the sorting week in the plan above. Connect Gmail, Microsoft 365 or Zoho Mail."
+  text: "BearlyMail does the first sort by priority and saves what can wait for fixed delivery times. The 7-day trial is long enough for the sorting week in the plan above. It takes Gmail, Microsoft 365, Zoho Mail and other IMAP accounts."
   inline: "BearlyMail, our own app, takes on five of these seven jobs: sorting, summarizing, finding, drafting and pulling out tasks. The deciding stays with you, and a draft leaves only when you press send."
 ---
 
@@ -101,7 +101,7 @@ Old mail is repetitive, which suits software. Clean-up tools group thousands of 
 - **Hand over:** finding and grouping.
 - **Check:** the list of matches before you approve it. Archive instead of deleting, so a mistake can be reversed.
 - **Rescue live threads:** Gmail archives the full conversation, so an old thread with a reply from today goes too. After archiving by age, search `in:archive newer_than:14d`, select anything still active and click **Move to Inbox**.
-- **Know your tool's safeguards:** in Outlook, Copilot chat asks for [confirmation only when an action affects more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). The Gemini side panel in Gmail, on eligible plans, [waits for your confirmation and then gives you 60 seconds to undo](https://support.google.com/mail/answer/14199860?hl=en&co=GENIE.Platform%3DDesktop). It will not process a request that matches more than 10,000 threads.
+- **Know your tool's safeguards:** in Outlook, Copilot chat asks for [confirmation only when an action affects more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). The Gemini side panel in Gmail, on eligible plans, [waits for your confirmation and then gives you 60 seconds to undo](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop). It will not process a request that matches more than 10,000 threads.
 
 ### 7. Pulling out tasks
 
@@ -158,7 +158,7 @@ Apply the same test to [automations that connect several steps](/blog/ai-email-w
 
 ## What do you need to start?
 
-Possibly nothing new. Gmail, Outlook, Apple Mail and Zoho Mail all have some AI features, though many depend on your plan, device or country. A free Gmail account includes [thread summaries and Help me write](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise). If you use a general chatbot instead, whatever you paste goes to the company behind it, so take out names and account numbers first.
+Possibly nothing new. Gmail, Outlook, Apple Mail and Zoho Mail all have some AI features, though many depend on your plan, device or country. A free Gmail account includes [thread summaries and Help me write](https://support.google.com/mail/answer/16831098?hl=en). If you use a general chatbot instead, whatever you paste goes to the company behind it, so take out names and account numbers first.
 
 A separate tool makes sense when you want a job your provider does not do well. BearlyMail is one, and it is our own product. It covers jobs 1 to 4 and job 7, for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts. If you do not pay when the 7-day trial is over, it goes on doing those jobs for 100 emails a month and no more. [How to choose an AI email assistant](/blog/ai-email-assistant/) compares it with eight others.
 
@@ -180,5 +180,5 @@ To begin in the next five minutes, pick the job in the first table that annoys y
 ## Sources
 
 - Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.
-- Google (2026). [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop), [Get an AI Overview in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop), [Collaborate with Gemini in Gmail](https://support.google.com/mail/answer/14199860?hl=en&co=GENIE.Platform%3DDesktop) and [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise). Gmail Help.
+- Google (2026). [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop), [Get an AI Overview in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop), [Collaborate with Gemini in Gmail](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) and [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en). Gmail Help.
 - Microsoft (2026). [Create, view, update, and delete Outlook rules with Microsoft Copilot](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot) and [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). Microsoft Support.

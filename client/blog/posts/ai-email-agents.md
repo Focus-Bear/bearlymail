@@ -26,7 +26,7 @@ faq:
 quote: "Call me if something bad happens. That was the whole instruction I gave the people I hired to watch our support inbox, and it was a good one. I still kept looking for a while. Writing the rule took a minute. Trusting it took a lot longer, and I don't expect an AI agent to be any easier."
 cta:
   heading: "Get help with email and keep the send button"
-  text: "BearlyMail scores each message from 0 to 100. Non-urgent mail waits for one of two, three or four deliveries a day. Mail scoring 75 or more does not wait. It runs on Gmail, Microsoft 365 and Zoho Mail accounts."
+  text: "BearlyMail scores each message from 0 to 100. Non-urgent mail waits for one of two, three or four deliveries a day. Mail scoring 75 or more does not wait. It runs on Gmail, Microsoft 365, Zoho Mail and other IMAP accounts."
   inline: "BearlyMail is our own product, so put the same questions to it. It reads your mail to rank, sort and summarize it, and can write drafts. Each one is only sent when you press send. Its auto-responder can reply for you, but is off until you switch it on."
 ---
 
@@ -74,7 +74,7 @@ If the action is reversible and private, the agent can do it alone. If it is nei
 These descriptions come from the companies' own pages, read in December 2026. We have not tested the limits ourselves.
 
 - **The maker says it cannot send or delete.** [Cora](https://cora.computer/) says it has neither the ability nor the permission to do either.
-- **It stops and asks.** Hand Gemini a to-do in Gmail's AI Inbox and it works in the background, then [waits for your approval](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) before it sends, shares or changes anything. Google says it refuses to-dos that involve payments, sign-ups, approvals or accepting terms. To see AI Inbox at all you currently need a paid plan, a US location and English.
+- **It stops and asks.** Hand Gemini a to-do in Gmail's AI Inbox and it works in the background, then [waits for your approval](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) before it sends, shares or changes anything. Google says it refuses to-dos that involve payments, sign-ups, approvals or accepting terms. The buttons that hand work over are for eligible work accounts, and to see AI Inbox at all you currently need a paid plan, a US location and English.
 - **It asks until you tell it otherwise.** [Jace](https://jace.ai/) writes drafts, and automatic sending is a separate setting you would have to turn on. [Lindy](https://www.lindy.ai/) says anything with outside impact waits for your OK, until you tell it to go ahead.
 - **It depends on the mode.** In Claude, tools that change your Gmail [start at Needs approval](https://claude.com/docs/connectors/google/gmail). New conversations can start in Auto mode, though, where Claude may act without asking unless an automated check objects. Anthropic says the check can miss risky actions, so choose Manual.
 - **Low-risk actions go ahead.** In ChatGPT the default for connected apps is [Allow low-risk actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt). Sensitive ones may still need your approval, and you can tighten the setting to Always ask. Some apps and accounts also offer Allow all actions, which OpenAI says carries elevated risk.

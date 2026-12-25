@@ -147,7 +147,7 @@ Look for the default, in the vendor's own words. The answers vary a lot:
 - **Cora** says it has no permission to send or delete mail.
 - **Jace** saves drafts. Automatic sending is a separate setting that stays off unless you turn it on.
 - **Superhuman Mail** says its AI drafts whole emails and, if you want, sends them for you.
-- **Gemini in Gmail** stops for your approval before a task sends, shares or changes anything.
+- **Gemini in Gmail** takes on tasks only in eligible work accounts, and stops for your approval before it sends, shares or changes anything.
 - **Copilot in Outlook** asks first only when a chat command [affects more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). "Delete these four" goes straight through.
 - **BearlyMail**, our own app, sends a draft only when you press send. It has an auto-responder and template replies too, and neither runs until you switch it on.
 
@@ -155,7 +155,7 @@ If you cannot find the default on a vendor's site, ask before you connect an acc
 
 ### 4. Where does your mail go?
 
-A third-party assistant needs permission to read your mailbox and, if it labels, files or drafts, to change it too. Vendors use that access differently. SaneBox says it analyzes only the sender, subject and time of a message. Cora says it shares your mail with outside AI models, and that your data is not used to train them. BearlyMail also uses outside AI providers, some of them in the US, and [our privacy page](/privacy) names each one.
+A third-party assistant needs permission to read your mailbox and, if it labels, files or drafts, to change it too. Vendors use that access differently. SaneBox says it sorts by the sender, subject and time of a message, and [reads the text](https://www.sanebox.com/help/466-sanebox-ai-bundle-ai-email-drafts-summaries-follow-ups) only if you turn on its AI features. Cora says it shares your mail with outside AI models, and that your data is not used to train them. BearlyMail also uses outside AI providers, some of them in the US, and [our privacy page](/privacy) names each one.
 
 Get the same answers for any tool on your list: what it reads, where that is stored, whether it trains models, and how you cut off access. The full checklist, including prompt injection (hostile instructions hidden inside an incoming email), is in [is it safe to let AI read your email?](/blog/ai-email-privacy/)
 

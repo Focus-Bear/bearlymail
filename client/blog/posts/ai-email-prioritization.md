@@ -24,7 +24,7 @@ faq:
 quote: "Blue star for urgent, yellow for lower priority: that was my system in Gmail, and it didn't tell me nearly enough. So I built a spreadsheet that scored flagged emails by sender and keyword, then raised the score the longer each one had waited. Old emails stop being shiny long before they stop mattering."
 cta:
   heading: "A score for every email, and a line you can plan around"
-  text: "BearlyMail scores each email from 0 to 100 and lists your starred to-dos by priority. Connect Gmail, Microsoft 365 or Zoho Mail and compare its ranking with your own during the 7-day trial."
+  text: "BearlyMail scores each email from 0 to 100 and lists your starred to-dos by priority. Connect Gmail, Microsoft 365, Zoho Mail or another IMAP account, and compare its ranking with your own during the 7-day trial."
   inline: "BearlyMail, our own app, draws the line at 75. A message that scores 75 or higher is let in at once. Less urgent mail is kept back for the delivery times you picked, two to four a day."
 ---
 

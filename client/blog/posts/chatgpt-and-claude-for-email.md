@@ -26,7 +26,7 @@ faq:
 quote: "The text I reuse most is tiny: a link, or a couple of lines I'd otherwise lose my flow hunting for. Whole emails almost never fit the next person. I'd treat prompts the same way. Save the small pieces that always apply, and write the part about this email, to this person, fresh."
 cta:
   heading: "Retire the copy-and-paste routine"
-  text: "BearlyMail works on top of the Gmail, Outlook or Zoho account you already have. It summarizes threads and drafts replies there, and you review each draft and press send yourself."
+  text: "BearlyMail works on top of the account you already have, on Gmail, Outlook, Zoho Mail or another IMAP service. It summarizes threads and drafts replies there, and you review each draft and press send yourself."
   inline: "If you are pasting most days, our own product, BearlyMail, sorts mail as it arrives. Each email gets a priority score and a category learned from your mail. Anything that can wait arrives in batches, two to four times a day."
 ---
 

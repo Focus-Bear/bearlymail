@@ -24,7 +24,7 @@ faq:
 quote: "At one point more than 500 newsletters had my address. I was archiving 50 or more emails a day unopened, and I still had to look at each one to decide that. What I like about getting them in one lot is that I only have to decide once, and the answer can be no."
 cta:
   heading: "For email that has no digest setting"
-  text: "Clients and colleagues don't come with a digest option. BearlyMail sorts their email into categories it learns from your mail, and it can summarize a long thread for you. You keep the Gmail, Outlook or Zoho address you have now."
+  text: "Clients and colleagues don't come with a digest option. BearlyMail sorts their email into categories it learns from your mail, and it can summarize a long thread for you. You keep the address you have now, on Gmail, Outlook, Zoho or another IMAP service."
   inline: "BearlyMail applies the same idea to ordinary email. It doesn't merge messages into one, but it holds the non-urgent ones and delivers them together two, three or four times a day, while high-priority mail comes straight through."
 ---
 
@@ -145,7 +145,7 @@ We did not find a digest for issues and pull requests. For those, reduce the flo
 
 ### Slack
 
-Slack can email you about mentions, direct messages and thread replies when you are not active. Those emails are [bundled and sent every 15 minutes or once an hour](https://slack.com/help/articles/360042339754-Guide-to-email-notifications), and we found no daily version. Choose hourly in your Slack notification preferences, or turn the emails off if Slack on your phone already alerts you.
+Slack can email you about mentions, direct messages and thread replies when you are not active. Those emails are [bundled and sent every 15 minutes or once an hour](https://slack.com/help/articles/360025446073-Guide-to-Slack-notifications), and we found no daily version. Choose hourly in your Slack notification preferences, or turn the emails off if Slack on your phone already alerts you.
 
 ## How to build your own digest when there is no setting
 
@@ -219,4 +219,4 @@ Newsletters need a slightly different approach, covered in [newsletter overload]
 - LinkedIn. [Manage emails from LinkedIn](https://www.linkedin.com/help/linkedin/answer/a517979) and [Troubleshoot LinkedIn emails not received](https://www.linkedin.com/help/linkedin/answer/a522629). LinkedIn Help.
 - Microsoft. [Change how often you receive missed activity emails in Microsoft Teams](https://support.microsoft.com/en-us/teams/notifications-settings/change-how-often-you-receive-missed-activity-emails-in-microsoft-teams) and [Learn more about missed activity emails in Microsoft Teams for personal use](https://support.microsoft.com/en-us/teams/personal/get-started/learn-more-about-missed-activity-emails-in-microsoft-teams-personal). Microsoft Support.
 - SaneBox (2026). [The power user's guide to getting more done with SaneBox AI](https://blog.sanebox.com/2026/11/17/the-power-users-guide-to-getting-more-done-with-sanebox-ai/).
-- Slack. [Guide to Slack notifications](https://slack.com/help/articles/360042339754-Guide-to-email-notifications). Slack Help Center.
+- Slack. [Guide to Slack notifications](https://slack.com/help/articles/360025446073-Guide-to-Slack-notifications). Slack Help Center.

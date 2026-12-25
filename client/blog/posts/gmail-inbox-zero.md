@@ -63,9 +63,9 @@ If you change only one setting, make it this one. Without it, every reply leaves
 
 Auto-advance controls what you see after you archive or delete an open message. You want the next message, not the list, because the list invites you to pick the easy ones.
 
-On a computer, the simplest way is one key. With shortcuts on, `[` archives the open conversation and moves to the next one. (`]` archives and goes to the previous one.) There is also an "Auto-advance" option in the full settings, but Google's help pages do not say which tab it is on, so you may have to look for it.
+On a computer, open the **Advanced** tab in the full settings, choose **Enable** next to "Auto-advance" and save. Then go back to the **General** tab and choose the older conversation if you work from the top of your inbox down. Google's help pages skip this one, so the steps come from [Tom's Guide](https://www.tomsguide.com/computing/email/theres-a-hidden-gmail-feature-i-use-daily-and-it-drastically-cut-my-inbox-chaos). One key does the same job without the setting: with shortcuts on, `[` archives the open conversation and moves to the next. (`]` archives and goes to the previous one.)
 
-In the Android app, [Auto-advance](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) is in the general settings, with a choice of an older message, a newer message or the conversation list.
+In the Android app, [Auto-advance](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) is under **Settings** > **Inbox customizations** if you have the new menu that Google began rolling out in November 2026. If not, look in **General settings**.
 
 ### Undo Send
 
@@ -88,7 +88,7 @@ Google suggests much the same in its own "zero inbox" tips, with labels for acti
 Do not process thousands of old messages one by one. If something from last spring were still urgent, you would probably have heard about it again.
 
 1. Search `in:inbox older_than:14d is:starred`. These are messages you once marked as mattering. Label the live ones `action` and remove the star from the others.
-2. Search `in:inbox older_than:14d newer_than:1m` and skim the subjects. Label any bill, booking or promise that is still open.
+2. Search `in:inbox older_than:14d newer_than:2m` and skim the subjects. Label any bill, booking or promise that is still open.
 3. Search `in:inbox older_than:14d` for the whole backlog.
 4. Check the **Select** box above the list. If there is more than one page, a notice appears with [a link to select every conversation](https://support.google.com/mail/answer/7401?hl=en). Click it.
 5. Click **Archive**.
@@ -184,6 +184,7 @@ Whatever is left when the timer ends, leave it. Tomorrow's session starts with a
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
 - Google (2026). [Change your Gmail settings (Android)](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
+- Hill, K. (2026). [I discovered this hidden Gmail feature by accident](https://www.tomsguide.com/computing/email/theres-a-hidden-gmail-feature-i-use-daily-and-it-drastically-cut-my-inbox-chaos). Tom's Guide.
 - Google (2026). [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
 - Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.
 - Google (2026). [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help.

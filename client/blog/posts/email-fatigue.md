@@ -134,7 +134,7 @@ For threads you are only copied in on:
 
 ### Mostly I: fewer, planned checks
 
-Turn off new-mail alerts and choose two to four times a day to process email. A [Dutch financial firm tried something like this](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) for a month. Four teams were asked to check three times a day, and three other teams carried on as usual. By the end, the first group reported slightly fewer interruptions by email and less emotional exhaustion than the second.
+Turn off new-mail alerts and choose two to four times a day to process email. A [Dutch financial firm tried something like this](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) for a month. Four teams were asked to check at most three times a day, and three other teams carried on as usual. By the end, the first group reported slightly fewer interruptions by email and less emotional exhaustion than the second.
 
 The details matter if you want to copy it. The relief went mainly to people with a lot of email, and to people who did not think instant replies were expected of them. Two weeks later it had faded. Three checks a day also proved hard to keep to, and the reason people gave most often was client work. If clients write to you all day, a short check every hour or two may suit you better than three long ones.
 

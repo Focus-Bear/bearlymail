@@ -27,7 +27,7 @@ faq:
 quote: "My problem was never a shortage of systems. I tried inbox zero, filters and the fancy email clients, and each of them helped a bit. What none of them touched was the timing. Email turns up when somebody else wants attention, and I kept treating that as if it meant I was ready to give it."
 cta:
   heading: "Let something else hold the structure"
-  text: "BearlyMail splits email into three views: Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone. It works on top of Gmail, Microsoft 365 or Zoho Mail."
+  text: "BearlyMail splits email into three views: Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone. It works on top of Gmail, Outlook, Zoho Mail or another IMAP account."
   inline: "The windows in step 1 depend on you not peeking. BearlyMail delivers non-urgent email only at the two, three or four times a day you set, and lets high-priority messages through immediately."
 ---
 

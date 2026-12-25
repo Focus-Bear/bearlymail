@@ -24,7 +24,7 @@ faq:
 quote: "What stressed me most was the fire I might be missing: a server goes down, customers are stuck, and I'm the last to know. No checking schedule survives that thought. Hiring people to watch the support inbox and call me if something broke was a big part of the fix. I still peeked for a good while afterwards."
 cta:
   heading: "Test set email times without missing the urgent ones"
-  text: "Pick two, three or four delivery times and BearlyMail holds non-urgent email until then. New replies on threads you starred still arrive right away. It works on top of Gmail, Microsoft 365 and Zoho Mail, so your address stays the same."
+  text: "Pick two, three or four delivery times and BearlyMail holds non-urgent email until then. New replies on threads you starred still arrive right away. It works with Gmail, Microsoft 365, Zoho Mail and other IMAP accounts."
   inline: "Step 4 is easier if the waiting mail is out of sight. BearlyMail batches non-urgent email for you and lets anything it scores 75 or more out of 100 through immediately. Batching does not suit everyone, so rate your evenings either way."
 ---
 

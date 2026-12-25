@@ -113,7 +113,7 @@ Write your list before touching the settings, and try to keep it under ten names
 ### On your phone: favorite people
 
 1. In Outlook mobile, open the person's profile card and [select the star](https://support.microsoft.com/en-us/outlook/optimize-the-outlook-mobile-app-for-your-ios-or-android-phone) at the top.
-2. Go to **Settings > Notifications** and [choose **Favorite People Only**](https://support.microsoft.com/en-au/outlook/how-can-i-only-receive-notifications-from-my-favorite-people) for the account.
+2. Go to **Settings > Notifications** and [choose **Favorite People Only**](https://support.microsoft.com/en-us/outlook/how-can-i-only-receive-notifications-from-my-favorite-people) for the account.
 3. Test it. Ask one person on the list and one who is not to send you an email. Only the first should alert you.
 
 This is the simplest VIP system in Outlook, and it does not need your computer to be on.
@@ -206,7 +206,7 @@ More settings worth changing are in the [Outlook guides](/blog/category/outlook/
 - Microsoft Support (2026). [Why don't I get new message notifications?](https://support.microsoft.com/en-us/outlook/why-don-t-i-get-new-message-notifications).
 - Microsoft Support (2026). [Learn about Focused Inbox](https://support.microsoft.com/en-us/outlook/what-is-focused-inbox).
 - Microsoft Support (2026). [Optimize the Outlook mobile app for your iOS or Android device](https://support.microsoft.com/en-us/outlook/optimize-the-outlook-mobile-app-for-your-ios-or-android-phone).
-- Microsoft Support (2026). [How can I only receive notifications from my Favorite people?](https://support.microsoft.com/en-au/outlook/how-can-i-only-receive-notifications-from-my-favorite-people).
+- Microsoft Support (2026). [How can I only receive notifications from my Favorite people?](https://support.microsoft.com/en-us/outlook/how-can-i-only-receive-notifications-from-my-favorite-people).
 - Microsoft Support (2026). [Manage your notifications in Outlook mobile](https://support.microsoft.com/en-us/outlook/training/manage-your-notifications-in-outlook-mobile).
 - Microsoft Support (2026). ["Do Not Disturb" is enabled for my account but it doesn't seem to be working](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working).
 - Microsoft Support (2026). [How can I learn more about using Quiet Time across devices with Outlook mobile](https://support.microsoft.com/en-us/outlook/how-can-i-learn-more-about-using-quiet-time-across-devices-with-outlook-mobile).

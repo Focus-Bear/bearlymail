@@ -25,7 +25,7 @@ quote: "I like asking AI to explain things, and I've learned to ask someone else
 cta:
   heading: "Less to read, with the original still there"
   text: "BearlyMail ranks new email by priority and delivers the non-urgent part in batches, so you decide what to open from a shorter list. When a reply is needed it can draft one, and you press send."
-  inline: "BearlyMail, our own product, summarizes threads too, and the same checks apply to it. It works on top of your Gmail, Outlook or Zoho account, so the original email stays where it is for you to compare."
+  inline: "BearlyMail, our own product, summarizes threads too, and the same checks apply to it. It works on top of the mailbox you already have, so the original email stays where it is for you to compare."
 ---
 
 You can trust an AI email summary to tell you roughly what a thread is about and whether it deserves your time. Do not trust it as a record of what was agreed, when something is due, or how much it costs. For those details, open the original. A useful rule is that the summary decides whether you open the thread, and the thread decides what you do.

@@ -24,7 +24,7 @@ faq:
 quote: "During one stressful stretch I went straight to email when I woke up. I got into hyperfocus, looked up, and it was midday. Other people had planned my morning for me. If your first hour is the good one, spend it on something you picked."
 cta:
   heading: "Give your three sessions less to sort"
-  text: "BearlyMail works on top of Gmail, Outlook or Zoho Mail. It scores each email from 0 to 100 and sorts it into categories, so you can start each session with the highest-scoring messages instead of the newest ones."
+  text: "BearlyMail works on top of Gmail, Outlook, Zoho Mail or another IMAP account. It scores each email from 0 to 100 and sorts it into categories, so you can start each session with the highest-scoring messages instead of the newest ones."
   inline: "Staying out of the inbox between sessions is the hard part. BearlyMail can deliver non-urgent email at the two, three or four session times you pick, and let anything it scores 75 or more through straight away."
 ---
 

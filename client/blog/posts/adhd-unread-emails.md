@@ -26,7 +26,7 @@ faq:
 quote: "At one point I had more than 500 newsletter subscriptions, and I archived at least 50 emails a day unopened. The archiving wasn't the tiring part. It was asking myself the same question every time: do I want to read this? Getting rid of a few subscriptions a day got rid of most of the question."
 cta:
   heading: "Make the next pile easier to face"
-  text: "BearlyMail lets urgent mail in right away and keeps back the rest until the delivery times you choose, two to four a day. It connects to the Gmail, Microsoft 365 or Zoho account you already have, so your archive stays where it is."
+  text: "BearlyMail lets urgent mail in right away and keeps back the rest until the delivery times you choose, two to four a day. It connects to the account you already have, on Gmail, Microsoft 365, Zoho or any IMAP service, so your archive stays where it is."
   inline: "The reset deals with the old mail. For new mail, BearlyMail gives each email a priority score and a category it has learned from your own inbox, so a note from your sister and a shoe sale no longer look the same."
 ---
 

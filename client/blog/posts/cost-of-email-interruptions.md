@@ -24,7 +24,7 @@ faq:
 quote: "I used to work with a podcast on, or something playing on a second screen. I've stopped, because I now think it was training my brain to want something extra all the time. Email is very good at being something extra. I'd rather let the work be a bit boring than keep feeding that habit."
 cta:
   heading: "Have fewer emails arrive mid-task"
-  text: "BearlyMail sits on top of Gmail, Microsoft 365 or Zoho Mail and saves routine email for delivery times you pick: two, three or four a day. In between, less new mail turns up while you are in the middle of something else."
+  text: "BearlyMail sits on top of Gmail, Outlook or any other IMAP mailbox and saves routine email for delivery times you pick: two, three or four a day. Read your mail there, and less of it turns up while you are in the middle of something else."
   inline: "If your log shows detours that began with mail that could have waited, change what gets through. BearlyMail gives each email a priority score. The ones scoring 75 or more out of 100 arrive straight away, and mail that can wait is held for set times."
 ---
 

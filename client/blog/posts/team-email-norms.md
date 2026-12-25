@@ -26,7 +26,7 @@ faq:
 quote: "I don't answer everything the same day, and I had to learn to sit with that. What helps is knowing that if it were really urgent, they'd call. That only works if people know they're allowed to, so tell them. Out loud, more than once."
 cta:
   heading: "For the email your agreement can't reach"
-  text: "Clients and vendors never signed your team's page. BearlyMail works on each person's own Gmail, Outlook or Zoho account and gives every message a score from 0 to 100, so everyone can see which outside requests rank highest."
+  text: "Clients and vendors never signed your team's page. BearlyMail works on each person's own account, on Gmail, Outlook, Zoho or another IMAP service, and gives every message a score from 0 to 100, so everyone can see which outside requests rank highest."
   inline: "Once urgent things have their own channel, email can wait. BearlyMail delivers non-urgent email two, three or four times a day, at times each person chooses, and lets anything it scores 75 or more through immediately."
 ---
 

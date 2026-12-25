@@ -26,7 +26,7 @@ faq:
 quote: "I try not to check email in the breaks between work sessions. It looks like a rest and it isn't one. Washing the dishes, oddly enough, is. So when you count how often you check, count the quick peeks between tasks as well."
 cta:
   heading: "Pick your number and let routine email match it"
-  text: "BearlyMail can keep routine mail to the number you settle on. It holds non-urgent email and delivers it two, three or four times a day, at the times you set, from the Gmail, Outlook or Zoho address you already have."
+  text: "BearlyMail can keep routine mail to the number you settle on. It holds non-urgent email and delivers it two, three or four times a day, at the times you set, from the address you already have, on Gmail, Outlook, Zoho or another IMAP service."
   inline: "Longer gaps are easier to live with when urgent mail doesn't have to wait for them. BearlyMail scores each email from 0 to 100 and lets anything at 75 or more straight through, along with new replies on threads you starred."
 ---
 

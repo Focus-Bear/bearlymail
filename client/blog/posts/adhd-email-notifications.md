@@ -136,7 +136,7 @@ You can also change the environment. Close the email tab between checks. Put the
 - **If silence makes you uneasy.** Go one step at a time. Take away sound this week and banners next week.
 - **If the pull comes from you.** Settings cannot stop a habit of opening the app. [How to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) deals with that.
 
-If distraction is causing serious trouble at work or home, alerts are a small part of the picture. A clinician who knows adult ADHD can talk through assessment and treatment. The [CDC](https://www.cdc.gov/adhd/articles/adhd-across-the-lifetime.html) also notes that people with ADHD can ask employers for accommodations such as fewer distractions, and [managing work email with ADHD](/blog/adhd-work-email/) covers how to raise it.
+If distraction is causing serious trouble at work or home, alerts are a small part of the picture. A clinician who knows adult ADHD can talk through assessment and treatment. The [CDC](https://www.cdc.gov/adhd/about/adhd-in-adults.html) also notes that people with ADHD can ask employers for accommodations such as fewer distractions, and [managing work email with ADHD](/blog/adhd-work-email/) covers how to raise it.
 
 ## Your one-week test
 
@@ -148,7 +148,7 @@ There are more guides like this one in the [ADHD and email collection](/blog/cat
 
 - Alderson, R. M., Kasper, L. J., Hudec, K. L., & Patros, C. H. G. (2013). [Attention-deficit/hyperactivity disorder (ADHD) and working memory in adults: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/23688211/). Neuropsychology.
 - Apple. [Use mailboxes to organize email messages](https://support.apple.com/en-us/104971) and [Customize your Mail notifications](https://support.apple.com/en-us/108412).
-- Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/articles/adhd-across-the-lifetime.html).
+- Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/about/adhd-in-adults.html).
 - Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). [Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being](https://doi.org/10.1080/15213269.2024.2334025). Media Psychology, 28(1), 162-188.
 - Fitz, N., et al. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior.
 - Google. [Gmail Help: notifications](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid).

@@ -26,7 +26,7 @@ faq:
 quote: "An email I get might be from a customer or an investor, and neither of them agreed to my choice of AI tool. So it isn't only my privacy on the line when I click Allow. If a company can't explain in plain words where the mail goes and who can read it, I'd leave the button alone."
 cta:
   heading: "Put the ten questions to us too"
-  text: "BearlyMail is paid for by subscriptions, and it connects to Gmail, Microsoft 365 and Zoho Mail. Our privacy page names each AI provider that processes your email, what it receives, where, and what it says about training."
+  text: "BearlyMail connects to Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, and subscriptions pay for it. Our privacy page names each AI provider that processes your email, what it receives, where, and what it says about training."
   inline: "Our own answers for BearlyMail: mail is stored on AWS in Sydney and encrypted at rest. AI providers process some of it outside Australia, including in the US. A draft is only sent when you press send. You can also host it yourself, free for noncommercial use."
 ---
 

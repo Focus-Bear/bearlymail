@@ -26,7 +26,7 @@ faq:
 quote: "My to-do list has a score: time pressure times opportunity, divided by effort. What I like about it is that I know exactly why something is at the top. When an inbox decides what I should see first, I want to be able to ask it the same question."
 cta:
   heading: "An inbox that waits until you are ready"
-  text: "BearlyMail gives new mail, starred to-dos and threads awaiting an answer their own views, so each visit has one purpose. It connects to Gmail, Microsoft 365 and Zoho Mail, your address does not change, and you can try it for 7 days."
+  text: "BearlyMail gives new mail, starred to-dos and threads awaiting an answer their own views, so each visit has one purpose. It connects to Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, and you keep your address. The trial lasts 7 days."
   inline: "In BearlyMail, our own app, the mail that was set aside comes back to you. You pick two to four times a day for it to arrive together. Email that scores 75 or more out of 100 does not wait."
 ---
 

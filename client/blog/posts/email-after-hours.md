@@ -27,7 +27,7 @@ quote: "When I was supporting customers in the US, Europe and Australia, I'd che
 cta:
   heading: "Choose when the last email of the day arrives"
   text: "BearlyMail delivers non-urgent email in batches at two, three or four times a day that you choose. Set the last one before your stop time. Anything it scores 75 or higher out of 100 still comes in, but nothing alerts you to it, so agree on a phone route too."
-  inline: "A stop time is easier to keep when less mail lands after it. BearlyMail can hold non-urgent messages overnight and hand them over in the morning, at a delivery time you set, on top of your existing Gmail, Microsoft 365 or Zoho account."
+  inline: "A stop time is easier to keep when less mail lands after it. BearlyMail can hold non-urgent messages overnight and hand them over in the morning, at a delivery time you set, on top of the email account you already have."
 ---
 
 Email after hours wears people down mostly through expectation. In a survey of 570 working adults, exhaustion went with being expected to keep watching the inbox, more than with the time spent answering it. So the fix starts with a question to your manager ("is next morning fine unless someone calls?"), a stop time, and work alerts switched off for the evening. If you are the one sending late, a line saying no reply is needed until morning does most of the job.

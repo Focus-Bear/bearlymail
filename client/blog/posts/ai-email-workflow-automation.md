@@ -26,7 +26,7 @@ faq:
 quote: "Automation can be a trap, and it's a fun one. Building the robot feels so much better than doing the boring thing, even when the boring thing takes a minute and the robot takes all afternoon. If it's a minute a day, you're allowed to just do it by hand."
 cta:
   heading: "Skip building the sorting workflow"
-  text: "When you want a rule of your own, BearlyMail has workflows: if an email matches, archive it, reply from your template or call a webhook. The auto-responder is off until you switch it on. Connect Gmail, Microsoft 365 or Zoho Mail."
+  text: "When you want a rule of your own, BearlyMail has workflows: if an email matches, archive it, reply from your template or call a webhook. The auto-responder is off until you switch it on. Connect Gmail, Microsoft 365, Zoho Mail or another IMAP account."
   inline: "Is your sentence \"sort my mail and stop interrupting me\"? Then there may be nothing to build. BearlyMail, our own app, files each new email into a category and holds back what is not urgent until the times you chose."
 ---
 

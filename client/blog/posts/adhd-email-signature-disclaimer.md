@@ -142,7 +142,7 @@ If you hesitate between "Best", "Kind regards" and "Thanks", choose one and put 
 
 ## Where this advice may not fit
 
-If you run your own business, work in disability advocacy or belong to an openly neurodivergent team, the risks may be lower. If your job is insecure, or you have seen others treated badly after disclosing, take advice before you put anything in writing. If you are unsure whether you have ADHD, see a clinician before you tell colleagues. The [CDC](https://www.cdc.gov/adhd/articles/adhd-across-the-lifetime.html) explains what diagnosis involves.
+If you run your own business, work in disability advocacy or belong to an openly neurodivergent team, the risks may be lower. If your job is insecure, or you have seen others treated badly after disclosing, take advice before you put anything in writing. If you are unsure whether you have ADHD, see a clinician before you tell colleagues. The [CDC](https://www.cdc.gov/adhd/about/adhd-in-adults.html) explains what diagnosis involves.
 
 More on communicating and coping with the inbox is in the [ADHD and email guides](/blog/category/adhd-email/).
 
@@ -152,4 +152,4 @@ More on communicating and coping with the inbox is in the [ADHD and email guides
 - McIntosh, C. K., Hyde, S. A., Bell, M. P., & Yeatts, P. E. (2023). [Thriving at work with ADHD: Antecedents and outcomes of proactive disclosure](https://doi.org/10.1108/EDI-02-2022-0033). Equality, Diversity and Inclusion.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
 - US Equal Employment Opportunity Commission. [Enforcement guidance on reasonable accommodation and undue hardship under the ADA](https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada).
-- Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/articles/adhd-across-the-lifetime.html).
+- Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/about/adhd-in-adults.html).

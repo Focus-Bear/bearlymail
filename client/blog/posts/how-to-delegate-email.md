@@ -21,7 +21,7 @@ faq:
     a: "Delegation lets someone work inside your mailbox, so replies, folders and history stay in one place, and you can remove access later. Forwarding sends a copy to their mailbox. They reply from their own address, you may not see the reply, and the copies stay with them. Forward single messages or one narrow type of mail; delegate when someone handles your inbox regularly."
   - q: "Can people tell when a delegate replies for me?"
     a: "Usually. In Gmail, the delegate's address is shown on messages they send, although a Workspace administrator can choose to show only the account owner. In Outlook, recipients see the message as sent by the delegate on behalf of you. Only an administrator can grant Send As permission, which makes it appear to come directly from you."
-quote: "Paying someone to do a job I could do myself still feels like wasting money. I pay for podcast editing anyway, because I dislike it and it eats time I need for better work. Email is the same. If you dread sorting it, that's a good enough reason to hand the sorting over."
+quote: "Paying someone to do a job I could do myself still feels like a luxury. I pay for podcast editing anyway, because I dislike it and it eats time I need for better work. Email is the same. If you dread sorting it, that's a good enough reason to hand the sorting over."
 cta:
   heading: "Shrink the inbox before you share it"
   text: "BearlyMail sorts your email into categories it learns, scores each message from 0 to 100 and drafts replies for you to check. If volume is the problem more than judgment, try that first and see how much is left for a person to do."

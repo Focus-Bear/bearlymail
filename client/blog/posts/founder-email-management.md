@@ -25,7 +25,7 @@ quote: "Every new email used to give me a small buzz, because it might be a cust
 cta:
   heading: "Six lanes, and one founder to read them all"
   text: "BearlyMail learns categories from your mail and drafts replies to the messages that repeat, and you press send on each one. The Follow Up view keeps track of who still owes you an answer, from lawyers to candidates."
-  inline: "BearlyMail gives each email a priority score from 0 to 100, holds the non-urgent ones for two to four deliveries a day, and lets anything at 75 or more straight through. It runs on Gmail, Microsoft 365 or Zoho Mail."
+  inline: "BearlyMail gives each email a priority score from 0 to 100, holds the non-urgent ones for two to four deliveries a day, and lets anything at 75 or more straight through. It runs on Gmail, Microsoft 365, Zoho Mail and other IMAP accounts."
 ---
 
 Founder email works best as a set of lanes with a fixed order: customers in trouble and money first, then buyers, then hiring and your team, then current investors and partners, with cold inbound left for one session a week. Each lane gets a reply target and a stock response. Once a lane's rules fit on a page, you can hand it to someone else.

@@ -24,7 +24,7 @@ faq:
 quote: "My answer to the unread count was to write a browser extension that hides it. That's a lot of engineering to avoid looking at a number. But when I'm working through old mail, I don't need a counter in the corner telling me what else has turned up."
 cta:
   heading: "Keep new mail and to-dos in separate lists"
-  text: "BearlyMail shows new mail in a Triage view and starred to-dos in an Action view sorted by priority, so 'not seen yet' and 'still to do' are two lists instead of one count. You connect the Gmail, Outlook or Zoho Mail account you already have."
+  text: "BearlyMail shows new mail in a Triage view and starred to-dos in an Action view sorted by priority, so 'not seen yet' and 'still to do' are two lists instead of one count. You connect the account you already have, such as Gmail, Outlook or Yahoo."
   inline: "BearlyMail works on the first cause. Each email is scored for urgency, and routine mail stays back until your next delivery (you can set two, three or four a day) instead of trickling in while you do something else."
 ---
 

@@ -24,7 +24,7 @@ faq:
 quote: "I've tried the Eisenhower matrix, A/B/C priorities and Getting Things Done. They all helped, and I still ended up making my own: time pressure times opportunity, divided by effort. The useful part is that small jobs with a big payoff float to the top. Borrow bits of a system until you have one that suits you."
 cta:
   heading: "Test these strategies with less setup"
-  text: "BearlyMail also helps with strategies 4 and 6. Each email gets a score from 0 to 100, new mail sits in a Triage view, and the messages you star move to an Action view, highest priority first. It runs on your Gmail, Outlook or Zoho Mail account."
+  text: "BearlyMail also helps with strategies 4 and 6. Each email gets a score from 0 to 100, new mail sits in a Triage view, and the messages you star move to an Action view, highest priority first. It runs on Gmail, Outlook, Zoho Mail and other IMAP accounts."
   inline: "Strategies 1 and 2 are easier when new mail stays out of sight between sessions. BearlyMail collects non-urgent email and hands it over two, three or four times a day, when you choose. Email that scores 75 or more comes through at once."
 ---
 

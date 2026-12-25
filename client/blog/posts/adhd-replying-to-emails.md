@@ -27,7 +27,7 @@ quote: "Whole-email templates have rarely been usable for me. I keep a few, for 
 cta:
   heading: "A first draft while the answer is fresh"
   text: "BearlyMail summarizes threads, so you can decide on an answer without rereading the whole chain. The emails you star wait in an Action view sorted by priority, ready for your next reply session."
-  inline: "BearlyMail drafts replies for the Gmail, Microsoft 365 or Zoho Mail account you already use. A draft waits until you press send, so you can put in your own answer or cut it down first."
+  inline: "BearlyMail drafts replies for the account you already use, whether that is Gmail, Outlook, iCloud or Yahoo. A draft waits until you press send, so you can put in your own answer or cut it down first."
 ---
 
 Replying to emails with ADHD gets faster when you separate two jobs that easily get tangled: deciding what your answer is, and writing it down. Say your answer in one sentence, drop it into a ready-made script, check it against three questions, and send.

@@ -26,7 +26,7 @@ faq:
 quote: "Hyperfocus isn't picky. During a stressful time I'd open my email as soon as I woke up, and the next thing I knew, half the day was gone. I'd have been thrilled to get that sort of attention for something that mattered. These days exercise and journaling get to go first."
 cta:
   heading: "Three sessions, with less to sort in each"
-  text: "BearlyMail works on top of Gmail, Microsoft 365 or Zoho Mail. Triage holds new mail for your sort session, Action holds the starred emails you owe, and Follow Up shows the threads where you are waiting on someone."
+  text: "BearlyMail works on top of Gmail, Microsoft 365, Zoho Mail or another IMAP account. Triage holds new mail for your sort session, Action holds the starred emails you owe, and Follow Up shows the threads where you are waiting on someone."
   inline: "Once you have agreed on reply times, BearlyMail can match them: non-urgent email arrives at the two, three or four times a day you set, and email scoring 75 or more out of 100 comes through immediately."
 ---
 

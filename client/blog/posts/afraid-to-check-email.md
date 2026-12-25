@@ -24,7 +24,7 @@ faq:
 quote: "Opening the thing and looking at it counts as a win. I used to beat myself up over small failures instead, and I can't recommend it. Giving yourself credit for something that small feels a bit silly. Do it anyway. It works better."
 cta:
   heading: "Make your next look a planned one"
-  text: "BearlyMail works on top of your Gmail, Microsoft 365 or Zoho Mail account. Non-urgent email waits and arrives in two, three or four deliveries a day. You pick the times, so you can plan your 10 minutes for just after one."
+  text: "BearlyMail works on top of the email account you have, from Gmail and Outlook to iCloud and Yahoo. Non-urgent email waits and arrives in two, three or four deliveries a day. You pick the times, so you can plan your 10 minutes for just after one."
   inline: "When the one you dread is a long thread, BearlyMail can summarize it first, so you can see what is being asked before you read the whole exchange."
 ---
 

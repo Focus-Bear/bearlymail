@@ -22,17 +22,17 @@ faq:
   - q: "How do I turn off Gemini in Gmail?"
     a: "On a computer, open Settings, See all settings, General. Next to Google Workspace smart features, click Manage Workspace smart feature settings, turn off Smart features in Google Workspace, and save. That removes several features together, including AI writing help in other Workspace apps. To hide only AI Inbox, uncheck Show AI Inbox on the Inbox settings tab."
   - q: "Does Gemini send emails on its own?"
-    a: "Google says no. When you hand Gemini a to-do from AI Inbox, it stops for your approval before it sends an email, shares a file or changes anything. It also refuses to-dos where you would agree to terms, open an account, approve something or pay. Read every draft before you send it, because it goes out under your name."
+    a: "Google says no. On eligible work accounts you can hand Gemini a to-do from AI Inbox, and it stops for your approval before it sends an email, shares a file or changes anything. It also refuses to-dos where you would agree to terms, open an account, approve something or pay. Read every draft before you send it, because it goes out under your name."
 quote: "An AI chatbot once misread the tax code with complete confidence, and I emailed my accountant in a panic. I still ask AI to explain things. I just don't act on the answer until I've checked it with the source, or with a human who knows."
 cta:
   heading: "Put the whole inbox in order"
   text: "BearlyMail holds non-urgent email and delivers it at times you choose, while mail scoring 75 or more comes straight through. It also summarizes threads and drafts replies, and a draft is sent only when you press send. Try Gmail's free features first."
-  inline: "BearlyMail ranks the mail itself. Each message in your Gmail, Outlook or Zoho Mail account gets a score from 0 to 100, and the ones you star go into a to-do view of their own."
+  inline: "BearlyMail ranks the mail itself. Each message in the Gmail account you connect gets a score from 0 to 100, and the ones you star go into a to-do view of their own."
 ---
 
 The Gmail AI Inbox is a separate view that pulls suggested to-dos and topic summaries out of your Primary mail. As of December 2026 it is a beta for people on paid plans in the US, in English only. On a free personal account, the Gemini features you get are thread summaries and Help me write, plus Suggested Replies in the US.
 
-This guide follows Google's own pages. They have changed several times this year, and on four points they contradict each other. We list those points below. Check your own account before you pay for anything.
+This guide follows Google's own pages. They have changed several times this year, and on several points they contradict each other. We list those below. Check your own account before you pay for anything.
 
 ## What each Gemini feature in Gmail does
 
@@ -52,16 +52,18 @@ This table follows [Google's availability page](https://support.google.com/mail/
 
 The eight languages are English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. AI answers in search are not offered to personal accounts in the EEA, Japan, Switzerland or the UK. For all of these features you have to be [18 or over](https://gemini.google/us/subscriptions/?hl=en).
 
-Google's other pages tell a different story in four places, so a missing button may not be your mistake:
+Google's other pages tell a different story in six places, so a missing button may not be your mistake:
 
 - **AI Inbox on Starter plans.** We cover this below, under who can use it.
+- **Free thread summaries.** The table and [the feature's own page](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop) offer them on personal accounts worldwide. The [edition list](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) says US only.
 - **Gmail Live.** The table has it on personal plans only. A [Workspace post from October 2026](https://workspaceupdates.googleblog.com/2026/10/gmail-live-is-rolling-out-to-paid-Workspace-users.html) says paid work accounts are getting it too, in the US and in US English. The US pricing page lists it for Google AI Plus, but its footnote names only Pro and Ultra.
-- **AI answers in search.** The table allows most countries. The US pricing page marks the feature "US only".
-- **The side panel.** The table has it on work plans only. The [side panel's own help page](https://support.google.com/mail/answer/14199860?hl=en&co=GENIE.Platform%3DDesktop) says an eligible Workspace or Google AI plan.
+- **AI answers in search.** The table allows most countries. The US pricing page marks the feature "US only". The edition list leaves out Google AI Plus, which the other two include.
+- **Help me schedule.** The table has it on work plans only. The edition list adds Google AI Pro and Ultra.
+- **The side panel.** The table has it on work plans only. The edition list and the [side panel's own help page](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) include Google AI plans.
 
 ## What is the Gmail AI Inbox?
 
-AI Inbox is a second way to look at recent mail. Your normal inbox is still there. On a computer, click **AI Inbox** in the left panel, and **Refresh** when you want the latest. On [Android](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DAndroid), tap **Menu** > **AI Inbox** and pull down to refresh. The iPhone app has it as well, though we have not confirmed the steps there.
+AI Inbox is a second way to look at recent mail. Your normal inbox is still there. On a computer, click **AI Inbox** in the left panel, and **Refresh** when you want the latest. In the app on [Android](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DAndroid) or [iPhone](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DiOS), tap **Menu** > **AI Inbox** and pull down to refresh.
 
 Google's [help page](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) describes three parts:
 
@@ -69,7 +71,7 @@ Google's [help page](https://support.google.com/mail/answer/16845247?hl=en&co=GE
 - **Topics to catch up on** collects news from different threads under one subject, such as a trip. If you mark a topic as read here, its emails are marked read in your normal inbox too.
 - **Bundled for you** sorts what remains from the past seven days into groups, 20 at most. You can archive a whole group in one go.
 
-Some to-dos have a button that hands the next step to Gemini, such as **Suggest reply**. Gemini works in the background, then pauses for your approval before it sends an email, shares a file or changes anything. On work accounts, a broader [Gemini agent](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) for jobs with several steps began rolling out on December 10, 2026, first to new Business Standard and Plus customers. For a while, two companies on the same plan may see different buttons.
+On eligible work accounts, some to-dos have a button that hands the next step to Gemini, such as **Suggest reply**. Gemini works in the background, then pauses for your approval before it sends an email, shares a file or changes anything. A broader [Gemini agent](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) for jobs with several steps began rolling out on December 10, 2026, first to new Business Standard and Plus customers. For a while, two companies on the same plan may see different buttons.
 
 ### Who can use AI Inbox
 
@@ -89,7 +91,7 @@ On a computer:
 2. Click **Inbox**.
 3. Check or uncheck **Show AI Inbox**. If the page has a **Save Changes** button, click it.
 
-On Android, go to **Menu** > **Settings** > **AI Inbox** > **Show AI Inbox**.
+In the app, go to **Menu** > **Settings** > **AI Inbox** and turn **Show AI Inbox** on or off.
 
 An empty view at the start is normal. Once smart features are on, the first items need a few hours, and sometimes as long as a week.
 
@@ -191,11 +193,11 @@ All pages checked in December 2026.
 
 - Google (2026). [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en) (the availability table). Gmail Help.
 - Google (2026). [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) (features by edition). Gmail Help.
-- Google (2026). Organize & manage emails with AI Inbox: [computer](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
+- Google (2026). Organize & manage emails with AI Inbox: [computer](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DAndroid), [iPhone and iPad](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DiOS). Gmail Help.
 - Google (2026). [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Draft emails with Gemini in Gmail](https://support.google.com/mail/answer/13955415?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Get an AI Overview in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
-- Google (2026). [Gemini side panel in Gmail](https://support.google.com/mail/answer/14199860?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (2026). [Collaborate with Gemini in Gmail](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) (the side panel). Gmail Help.
 - Google (2026). [Learn about smart features & controls for Google Workspace & other Google products](https://support.google.com/mail/answer/15604322?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Delegate and collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Google (2026). [Organize your emails into categories](https://support.google.com/mail/answer/3094499?hl=en). Gmail Help.

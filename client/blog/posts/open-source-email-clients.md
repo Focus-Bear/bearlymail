@@ -24,7 +24,7 @@ faq:
 quote: "Automation can be a trap, and I say that as someone who builds it. Some jobs take a few minutes by hand and are horribly hard to automate. Before you set up a server to sort your email, time how long the sorting takes you now. If it's five minutes, close the terminal."
 cta:
   heading: "Priority sorting, with or without a server"
-  text: "BearlyMail ranks the mail in your Gmail, Microsoft 365 or Zoho Mail inbox by priority and holds the non-urgent messages for delivery times you choose. Hosted plans start at $5 a month, with a 7-day trial and no card needed."
+  text: "BearlyMail ranks the mail in your Gmail, Microsoft 365, Zoho or other IMAP inbox by priority and holds the non-urgent messages for delivery times you choose. Hosted plans start at $5 a month, with a 7-day trial and no card needed."
   inline: "BearlyMail comes both ways: a hosted service that stores data on AWS in Sydney, encrypted at rest, and a version you can read, change and host yourself for noncommercial use."
 ---
 

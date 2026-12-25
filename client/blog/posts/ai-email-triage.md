@@ -26,7 +26,7 @@ faq:
 quote: "My excuse for checking email constantly was fires: a server could be down and customers could be stuck. A sorter doesn't cure that worry on day one, because you can't see the email it got wrong. So check its reject pile until you're bored of finding nothing."
 cta:
   heading: "Let the first pass happen before you look"
-  text: "BearlyMail keeps new mail in a Triage view, apart from the to-dos you starred and the people you are waiting on. Try it on your own Gmail, Microsoft 365 or Zoho Mail account for 7 days."
+  text: "BearlyMail keeps new mail in a Triage view, apart from the to-dos you starred and the people you are waiting on. Try it for 7 days on your own account: Gmail, Microsoft 365, Zoho Mail or any other that supports IMAP."
   inline: "BearlyMail, our own app, combines stages 2 and 3. It scores and categorizes new mail, then delivers the non-urgent part in two, three or four batches a day. Anything scoring 75 or more skips the wait."
 ---
 

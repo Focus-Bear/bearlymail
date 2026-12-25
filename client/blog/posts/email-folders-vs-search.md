@@ -25,7 +25,7 @@ related: [email-folder-structure, gmail-search-operators, does-inbox-zero-work]
 quote: "Filing scratches the same itch as automating a tiny chore. It's very satisfying, and you can easily spend longer building the system than the job was ever going to take. Some things are quick enough that the sensible move is to leave them a bit messy."
 cta:
   heading: "One archive, plus the few lists search cannot give you"
-  text: "BearlyMail sorts incoming email into categories it learns from your mail, so grouping does not cost you a decision per message. It connects to Gmail, Outlook or Zoho Mail, and your old folders can stay as they are."
+  text: "BearlyMail sorts incoming email into categories it learns from your mail, so grouping does not cost you a decision per message. It connects to Gmail, Outlook, Zoho Mail and other IMAP accounts, and your old folders can stay as they are."
   inline: "Search cannot tell you what you meant to do. BearlyMail covers that part with two views: Action, for the emails you star, and Follow Up, for threads where the next move belongs to someone else."
 ---
 

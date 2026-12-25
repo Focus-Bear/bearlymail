@@ -26,7 +26,7 @@ faq:
 quote: "There are emails no draft can save. When I catch myself writing \"like I told you last time\", I need to pick up the phone instead, because I've misread situations before. AI would only have helped me be wrong more politely."
 cta:
   heading: "You decide what gets sent"
-  text: "BearlyMail scores incoming mail, so the messages most likely to need you come first. Its Follow Up view lists threads where you are waiting on someone. It works with Gmail, Outlook and Zoho Mail."
+  text: "BearlyMail scores incoming mail, so the messages most likely to need you come first. Its Follow Up view lists threads where you are waiting on someone. It works with Gmail, Outlook, Zoho Mail and other IMAP accounts."
   inline: "BearlyMail, which we make, writes drafts for you to check, and sends each one only when you press send. It also has an auto-responder that tells people their email arrived. That part stays off until you switch it on."
 ---
 

@@ -142,7 +142,7 @@ Two of those together is a cue to spend 15 minutes in the Snoozed list, applying
 
 ## When to schedule email, and when to just send it
 
-The strongest case for Schedule send is after-hours email. When a non-urgent work message arrives in the evening or at a weekend, the person who gets it tends to think a reply is wanted sooner than the sender does. [The research behind that](https://lbsresearch.london.edu/id/eprint/1928/1/The%20email%20response%20bias.pdf) relied mostly on imagined or recalled emails, and we go through it in [email urgency bias](/blog/email-urgency-bias/). A message written at 10 p.m. and delivered at 8:30 a.m. asks nothing of anyone's evening.
+The strongest case for Schedule send is after-hours email. When a non-urgent work message arrives after hours, the person who gets it tends to think a reply is wanted sooner than the sender does. [The research behind that](https://lbsresearch.london.edu/id/eprint/1928/) relied mostly on imagined or recalled emails, and we go through it in [email urgency bias](/blog/email-urgency-bias/). A message written at 10 p.m. and delivered at 8:30 a.m. asks nothing of anyone's evening.
 
 The same research found that a short note from the sender closed the gap. So if you would rather send it now, say when you need the answer: "This can wait until Thursday."
 
@@ -175,4 +175,4 @@ Open your inbox and find one email you cannot act on until a known date. Snooze 
 - Google (2026). [Schedule emails to send: computer](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
 - Google (2026). [Reply to Gmail messages: Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away!](https://lbsresearch.london.edu/id/eprint/1928/1/The%20email%20response%20bias.pdf) Organizational Behavior and Human Decision Processes, 167, 114-128.
+- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.

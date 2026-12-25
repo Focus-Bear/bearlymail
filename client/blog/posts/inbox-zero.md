@@ -28,7 +28,7 @@ related: [does-inbox-zero-work, email-triage, gmail-inbox-zero, outlook-inbox-ze
 quote: "Before BearlyMail, inbox zero lasted about as long as it took someone to answer one of the emails I'd just sent. I get there most days now, and I'd put it in the same category as the dishes: worth doing, never done for good, and no measure of whether I'm a decent human being."
 cta:
   heading: "Inbox Zero, without guarding the inbox all day"
-  text: "BearlyMail is laid out the way the method works. New mail waits in Triage, the emails you star go to Action in priority order, and threads where you are waiting on someone sit in Follow Up. It runs on top of Gmail, Outlook or Zoho Mail."
+  text: "BearlyMail is laid out the way the method works. New mail waits in Triage, the emails you star go to Action in priority order, and threads where you are waiting on someone sit in Follow Up. It runs on Gmail, Outlook, Zoho Mail and other IMAP accounts."
   inline: "Passes are easier to keep when mail is not trickling in between them. With BearlyMail, non-urgent email waits for a delivery time you set, up to four times a day. Anything that scores 75 or more out of 100 still comes straight in."
 ---
 

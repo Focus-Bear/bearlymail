@@ -25,7 +25,7 @@ related: [email-folders-vs-search, getting-things-done-email, gmail-labels]
 quote: "Once I've asked someone for something, I don't trust myself to remember that I asked. So I snooze my own sent request, and it pops back up if they haven't answered. It's a bit silly, nagging myself about nagging other people, but it beats finding out a month later."
 cta:
   heading: "Action and Waiting, without the filing"
-  text: "BearlyMail has the two working folders built in as views: Action for emails you star, Follow Up for threads where someone owes you a reply. You keep your current account, such as Gmail, Outlook or iCloud, and your existing folders stay where they are."
+  text: "BearlyMail has the two working folders built in as views: Action for emails you star, Follow Up for threads where someone owes you a reply. You keep your current account, and your existing folders stay where they are."
   inline: "Two folders in the app you already use will do this job, as long as you keep moving mail into them. If the moving is the part that lapses, BearlyMail does the sorting, using categories it learns from your own mail."
 ---
 

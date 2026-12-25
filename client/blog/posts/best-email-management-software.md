@@ -23,7 +23,7 @@ faq:
 quote: "I once built my own email software out of a spreadsheet. It collected my flagged emails and gave each one a score for who sent it, what it mentioned and how long it had waited. What I'd been missing all along was an order to work in. I'd have saved some effort by working that out before I started building."
 cta:
   heading: "One job: decide what can wait"
-  text: "BearlyMail is email management for one person's mailbox, with plans from $5 a month. It ranks new mail, keeps your starred to-dos in priority order and lists the threads where someone owes you a reply. It connects to most mailboxes, Gmail and Outlook included."
+  text: "BearlyMail is email management for one person's mailbox, with plans from $5 a month. It ranks new mail, keeps your starred to-dos in priority order and lists the threads where someone owes you a reply."
   inline: "If constant checking is the problem you would pay to fix, look at how BearlyMail times your mail. Non-urgent messages wait for 2, 3 or 4 deliveries a day, and anything scoring 75 or more arrives right away."
 ---
 

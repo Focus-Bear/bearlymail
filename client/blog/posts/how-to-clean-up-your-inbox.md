@@ -26,7 +26,7 @@ faq:
 quote: "When I'm clearing a backlog, new mail is the main hazard. So I skip the inbox and go straight to a link that shows only my starred emails. If I can't see what just arrived, I can't wander off to answer it."
 cta:
   heading: "After the cleanup, sort new mail as it lands"
-  text: "The cleanup deals with old mail. BearlyMail works on what comes next: each message gets a priority score from 0 to 100, and starred to-dos have their own Action view. It works with the account you have now, such as Gmail, Outlook, iCloud or Yahoo."
+  text: "The cleanup deals with old mail. BearlyMail works on what comes next: each message gets a priority score from 0 to 100, and starred to-dos have their own Action view. It works with the account you have now, on Google Workspace, Microsoft 365 or Zoho Mail."
   inline: "The senders you keep will go on writing. BearlyMail learns categories from the mail you already have, files new messages into them, and saves the non-urgent ones for a few deliveries a day, at hours you pick."
 ---
 

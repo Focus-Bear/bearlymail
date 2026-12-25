@@ -8,9 +8,9 @@ export const SITE_URL = 'https://app.bearlymail.com';
 export const SITE_NAME = 'BearlyMail';
 export const FOUNDER = { name: 'Jeremy Nagel', role: 'Founder of BearlyMail' };
 export const BLOG_TITLE = 'The BearlyMail Blog';
-export const BLOG_TAGLINE = 'Research-backed ways to spend less time in your inbox.';
+export const BLOG_TAGLINE = 'Research-backed ways to spend less of your workday in your inbox.';
 export const BLOG_DESCRIPTION =
-  'Practical, research-backed guides to email overload, inbox triage, batching, ADHD-friendly email habits and AI email tools, from the team behind BearlyMail.';
+  'Research-backed guides for people whose work arrives by email: overload, triage, batching, ADHD-friendly habits and AI tools. From the team behind BearlyMail.';
 export const BLOG_BASE_PATH = '/blog';
 export const SIGNUP_PATH = '/login';
 export const PUBLISHER_LOGO_PATH = '/landing/bearlymail-logo.png';
@@ -51,7 +51,7 @@ export const CATEGORIES = [
   {
     slug: 'email-overload',
     name: 'Email overload',
-    description: 'Why inboxes get out of hand, what it costs, and how to dig out.',
+    description: 'Why work inboxes get out of hand, what that costs, and how to dig out.',
   },
   {
     slug: 'inbox-systems',
@@ -61,7 +61,7 @@ export const CATEGORIES = [
   {
     slug: 'adhd-email',
     name: 'ADHD and email',
-    description: 'Email strategies that work with an ADHD brain instead of against it.',
+    description: 'Ways to handle work email that suit an ADHD brain instead of fighting it.',
   },
   {
     slug: 'focus-and-batching',
@@ -71,7 +71,7 @@ export const CATEGORIES = [
   {
     slug: 'email-psychology',
     name: 'Email psychology',
-    description: 'The science of email stress, anxiety, avoidance and the urge to check.',
+    description: 'The science of email stress, anxiety, avoidance and the urge to check, at work and after hours.',
   },
   {
     slug: 'gmail',

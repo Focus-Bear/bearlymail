@@ -23,7 +23,7 @@ faq:
 quote: "I keep a hard limit of five browser tabs, so anything that wants a permanent spot has to earn it. I don't think email does. Whether it lives in a tab or the Dock, an inbox that's always open is always asking you for something. Pick the app you're happiest to close."
 cta:
   heading: "When the interruptions follow you to a new app"
-  text: "BearlyMail runs in your browser on any Mac, on top of Gmail, iCloud, Microsoft 365 or most other accounts. Each email gets a score from 0 to 100. The urgent ones arrive right away and the others wait for the delivery times you choose."
+  text: "BearlyMail runs in your browser on any Mac, on top of Google Workspace, Microsoft 365 or Zoho Mail. Each email gets a score from 0 to 100. The urgent ones arrive right away and the others wait for the delivery times you choose."
   inline: "If your annoyance in step 3 was mail arriving all day, a better-looking app will not change that. BearlyMail holds non-urgent messages and brings them in 2, 3 or 4 batches a day."
 ---
 
@@ -103,7 +103,7 @@ If you use Microsoft 365, check the details first. Thunderbird added [Microsoft 
 
 Some email tools live in the browser. That can be a plus if you switch between computers, and a minus if you want offline access, a Dock icon and system-level features.
 
-BearlyMail, our own product, is a web app for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, iCloud and Yahoo among them. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. You sign up with a Google, Microsoft or Zoho account and add any other mailbox in Settings. BearlyMail has no Mac version and shows no notifications, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
+BearlyMail, our own product, is a web app for Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. A mailbox on another provider can be added over IMAP after you sign up. BearlyMail has no Mac version and shows no notifications, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
 
 <!-- quote -->
 

@@ -22,9 +22,9 @@ const DEFAULT_CTA = {
   text: `${SITE_NAME} scores every email by importance, groups the rest into categories and delivers non-urgent mail in batches at the times you choose. It works with Gmail, Microsoft 365 and Zoho.`,
 };
 const TRIAL_LINK_TEXT = `Try ${SITE_NAME} free for 7 days`;
-/** The app has no sign-up with just an email address, so readers must learn here which accounts let them in. */
+/** Names the same work mail providers as the landing page, so readers know before they click whether their account is supported. */
 const SIGNUP_NOTE =
-  'No card needed to start. You sign up with a Google, Microsoft or Zoho account, and can add other mailboxes, such as iCloud or Yahoo, in Settings.';
+  'No card needed to start. Works with Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail.';
 const MIN_TOC_ENTRIES = 3;
 const OG_TYPE_ARTICLE = 'article';
 const OG_TYPE_WEBSITE = 'website';

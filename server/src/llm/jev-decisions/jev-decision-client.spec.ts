@@ -188,7 +188,7 @@ describe("JevDecisionClient", () => {
         },
         usage: { input_tokens: 1, output_tokens: 1 },
       });
-    // Most mass on "High urgency" but some on "Low" and "Critical": a ~27-point spread.
+    // Mass split across "None", "Medium" and "Critical": a ~44-point spread.
     const respondWithWideUrgency = () =>
       respondWith({
         model: JEV.DEFAULT_MODEL,
@@ -196,9 +196,9 @@ describe("JevDecisionClient", () => {
           newsletter: { type: "noul", noul: 0.01 },
           urgencyScore: {
             type: "score",
-            score: 2.75,
+            score: 2.4,
             confidence: 0.5,
-            probabilities: { "0": 0, "1": 0.25, "2": 0, "3": 0.5, "4": 0.25 },
+            probabilities: { "0": 0.3, "1": 0, "2": 0.2, "3": 0, "4": 0.5 },
           },
         },
         usage: { input_tokens: 1, output_tokens: 1 },
@@ -323,12 +323,12 @@ describe("JevDecisionClient", () => {
       );
       expect(attempt.output).toBeNull();
       attempt.compareWithFallback(
-        '{"result":{"urgencyScore":80,"goalAlignmentScore":0}}',
+        '{"result":{"urgencyScore":60,"goalAlignmentScore":0}}',
         "gemini",
       );
       expect(shadowLines()).toEqual([
         expect.stringContaining(
-          "fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=69 fallback_urgency=80",
+          "fallback_provider=gemini agreed=true urgency_agreed=true jev_urgency=60 fallback_urgency=60",
         ),
       ]);
     });

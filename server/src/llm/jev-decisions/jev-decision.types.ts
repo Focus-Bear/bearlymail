@@ -28,6 +28,12 @@ export interface JevDecisionDefinition<Input> {
   minConfidence: number;
   /** Score answers judged on spread rather than `minConfidence`. */
   scoreSpreadGate?: JevScoreSpreadGate;
+  /**
+   * Lower confidence bar for a yes/no answer that says "no", by question key,
+   * where a wrong "no" costs much less than a wrong "yes". A "yes" still needs
+   * `minConfidence`.
+   */
+  noAnswerMinConfidence?: Readonly<Record<string, number>>;
   questions(input: Input): Record<string, JevQuestion>;
   compose(input: Input, answers: Record<string, JevAnswer>): JevDecisionOutcome;
   /** Opt-in calibration logging; never changes what is accepted. */

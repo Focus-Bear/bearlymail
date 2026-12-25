@@ -104,6 +104,12 @@ export const JEV_DECISIONS = {
   // though Gemini's scores set the inbox order. 35 points lets 86% of answers
   // through (4.6% at 0.8 confidence); goal-alignment spreads top out near 32.
   PRIORITY_MAX_SCORE_SPREAD_POINTS: 35,
+  // A "newsletter: yes" sets urgency to 0, so it keeps the standard bar: on
+  // the same logs Gemini treated only 21% of Jev's weak "yes" answers as a
+  // newsletter. A wrong "no" just scores the email on urgency and goal
+  // alignment, whose questions already keep mass email low. Accepting "no"
+  // at 0.6 lifts priority acceptance from 86% to 90%.
+  PRIORITY_NOT_NEWSLETTER_MIN_CONFIDENCE: 0.6,
   // A wrong clearance hides a phishing warning, so clearing needs more certainty.
   PHISHING_CLEARANCE_MIN_CONFIDENCE: 0.9,
   MAX_QUESTIONS: 100,

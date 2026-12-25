@@ -76,6 +76,9 @@ export const PRIORITY_SCORE_DECISIONS: Pick<
       levels: PRIORITY_SCORE_LEVELS,
       maxSpreadPoints: JEV_DECISIONS.PRIORITY_MAX_SCORE_SPREAD_POINTS,
     },
+    noAnswerMinConfidence: {
+      newsletter: JEV_DECISIONS.PRIORITY_NOT_NEWSLETTER_MIN_CONFIDENCE,
+    },
     questions: ({ hasGoals }) => ({
       newsletter: noulQuestion(
         "Is this a newsletter, digest or mass promotional email?",

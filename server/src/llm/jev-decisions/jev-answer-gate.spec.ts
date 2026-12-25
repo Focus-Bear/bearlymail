@@ -40,6 +40,34 @@ describe("isAnswerTrusted", () => {
     ).toBe(false);
   });
 
+  describe("with a lower bar for 'no'", () => {
+    const settings = {
+      ...SETTINGS,
+      noAnswerMinConfidence: { newsletter: 0.6 },
+    };
+
+    it("trusts a 'no' that clears the lower bar", () => {
+      // Confidence 0.6: below the 0.8 standard bar.
+      const answer: JevAnswer = { type: "noul", noul: 0.2 };
+      expect(isAnswerTrusted("newsletter", answer, settings)).toBe(true);
+    });
+
+    it("distrusts a 'no' below the lower bar", () => {
+      const answer: JevAnswer = { type: "noul", noul: 0.3 };
+      expect(isAnswerTrusted("newsletter", answer, settings)).toBe(false);
+    });
+
+    it("keeps the standard bar for 'yes'", () => {
+      const answer: JevAnswer = { type: "noul", noul: 0.85 };
+      expect(isAnswerTrusted("newsletter", answer, settings)).toBe(false);
+    });
+
+    it("leaves other questions on the standard bar", () => {
+      const answer: JevAnswer = { type: "noul", noul: 0.2 };
+      expect(isAnswerTrusted("urgency", answer, settings)).toBe(false);
+    });
+  });
+
   it("uses documented confidence when the decision has no spread gate", () => {
     const answer = scoreAnswer({ "0": 0, "1": 0, "2": 0.5, "3": 0.5, "4": 0 });
     expect(isAnswerTrusted("urgency", answer, { minConfidence: 0.8 })).toBe(

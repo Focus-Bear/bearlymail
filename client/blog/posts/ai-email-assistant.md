@@ -8,7 +8,7 @@ keywords: [ai for email, ai email assistant for gmail, ai email assistant for ou
 imageAlt: "Close-up of a fountain pen writing on lined paper"
 featured: true
 takeaways:
-  - "AI email assistants do four jobs: prioritize incoming mail, summarize it, draft replies, and act on it. Most products are strong at one or two."
+  - "AI email assistants do four jobs: prioritize incoming mail, summarize it, draft replies, and act on it. Decide which one you need before you compare products."
   - "You may already have one. Gmail, Outlook, Apple Mail and Zoho Mail all include AI features, some of them free."
   - "Before connecting a third-party assistant, check which mailboxes it supports, who presses send, where your mail is processed, and what it costs at your volume."
   - "Every assistant can miss an important email or get a summary wrong. Choose one that shows its reasoning and lets you correct it."
@@ -19,21 +19,21 @@ faq:
   - q: "What is the best AI email assistant?"
     a: "It depends on the job you need and the mailbox you use. If you mainly want summaries and drafts, the features built into Gmail or Outlook may be enough. If you want sorting and batching, look at a dedicated tool that supports your provider. Shortlist two, then run each on your real mail for a week."
   - q: "Is there a free AI email assistant?"
-    a: "Yes, in part. As of December 2026, personal Gmail accounts get Help me write, thread summaries and Suggested Replies without a paid plan. Apple Mail includes summaries and priority messages on supported devices. Some third-party tools have free tiers with limits, and most paid ones offer a free trial of about a week."
+    a: "Partly. A personal Gmail account includes Help me write and thread summaries at no cost, plus Suggested Replies in the US. Apple Mail has summaries and priority messages on recent devices. Shortwave's free plan includes its AI assistant, Spark's gives a limited preview, and Fyxer's does not sort or draft. Most paid tools have a 7-day trial."
   - q: "Can an AI email assistant send emails without asking me?"
-    a: "Most are designed not to. Many put drafts in your drafts folder and leave the sending to you, and Gmail's Gemini tasks pause for approval before sending. A few tools offer automatic sending as an opt-in setting. Check the default before you connect an account, and leave auto-send off until you trust the drafts."
+    a: "Some can, if you let them. Cora says it has no permission to send or delete mail. Jace saves drafts and keeps automatic sending as a separate setting that you must turn on. Tasks you give Gemini in Gmail stop for your approval before anything is sent. Find this setting before you connect an account, and leave automatic sending off."
   - q: "Are AI email assistants safe to use with work email?"
     a: "That depends on your employer's rules and the tool's data handling. A third-party assistant needs permission to read your mailbox, so check where mail is processed, whether it is used to train models, and what certifications the vendor holds. Ask your IT team before connecting a work account."
-quote: "Inbox zero, filters, fancy email clients: I tried them all. Each one helped a bit. None of them touched my actual problem, which was that email turns up when other people want my attention, whether or not I'm ready to give it. Work out what your problem is before you go shopping."
+quote: "I tried the fancy email apps before I'd worked out what I needed from one. They helped a bit. They didn't change when email turned up, which was whenever somebody else wanted my attention. Work out what your problem is before you go shopping, or you'll buy a very clever answer to a different one."
 cta:
   heading: "Put BearlyMail through the same six questions"
-  text: "It connects to Gmail, Outlook and Zoho Mail, and gives each email a priority score from 0 to 100. Mail is stored encrypted on AWS in Sydney. Drafts wait until you press send."
+  text: "It works with Gmail, Microsoft 365, Zoho Mail and IMAP accounts. It scores each email from 0 to 100, sends a draft only when you press send, and stores mail encrypted in Sydney. Plans start at $5 a month. Use the 7-day trial to see how often you disagree."
   inline: "If your answer was missed messages or constant interruptions, that is the job BearlyMail takes on. It ranks incoming mail and holds the non-urgent part for delivery at times you set."
 ---
 
 An AI email assistant is software that reads your incoming mail and does part of the handling for you. The work falls into four jobs: deciding what matters (prioritize), shortening what you have to read (summarize), writing a first version of your reply (draft), and carrying out routine steps such as archiving or labeling (act). To choose one, pick the job you need most, confirm it works with your mailbox, and check who presses send and where your mail goes.
 
-Before you compare products, try [the five-minute test](#start-in-five-minutes) at the end. It uses a button you may already have. Product details and prices here are as of December 2026.
+Before you compare products, try [the five-minute test](#start-in-five-minutes) at the end. It uses a button you may already have. Product details and prices here are as of December 2026. One of the products listed, BearlyMail, is our own.
 
 ## What is an AI email assistant?
 
@@ -45,18 +45,9 @@ The term covers three kinds of product, and the differences matter more than the
 
 General chatbots are a fourth route. You can paste a thread into ChatGPT or Claude, or connect your mailbox to one, and ask for a summary or a draft. That works for occasional use and has its own limits, covered in [using ChatGPT or Claude for email](/blog/chatgpt-and-claude-for-email/).
 
-The reason these products exist is volume. Microsoft's 2025 telemetry found that [the average Microsoft 365 worker receives 117 emails a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). That figure covers Microsoft 365 customers only, but it gives a sense of scale. A first pass by software is attractive when a person cannot give each message real attention.
-
 ## The four jobs: prioritize, summarize, draft, act
 
-Most assistants are good at one or two of these. Knowing which job you need is the fastest way to narrow the field.
-
-| Job | What the assistant does | What you still do | Main risk |
-| --- | --- | --- | --- |
-| Prioritize | Scores, labels or sorts incoming mail so important messages surface first | Check the low-priority pile, correct mistakes | An important email ranked low |
-| Summarize | Condenses a long thread or a day of mail into a few lines | Open the original before acting on a detail | A wrong date, amount or name stated with confidence |
-| Draft | Writes a reply for you to edit | Read it, fix it, press send | A fluent reply that commits you to something untrue |
-| Act | Archives, labels, files, creates rules, schedules, sometimes sends | Approve, review and undo | An action you did not intend, repeated at scale |
+Decide which job you need before you read a feature list. If you are not sure which tasks suit AI at all, [seven jobs it does well in email, and three it doesn't](/blog/ai-for-email-management/) takes them one at a time.
 
 ### Prioritize
 
@@ -66,19 +57,17 @@ The mechanics, and how to correct a tool that keeps getting a sender wrong, are 
 
 ### Summarize
 
-Thread summaries are the most widely available AI email feature. Gmail and Outlook both put a summarize button at the top of a conversation. Digest-style summaries go further and describe a whole batch of mail in one message.
+Gmail and Outlook both put a summarize button at the top of a conversation. Digest-style summaries go further and describe a whole batch of mail in one message.
 
-Summaries save reading time and can be wrong in ways that are hard to spot. [When to trust AI email summaries](/blog/ai-email-summary/) covers the failure patterns and a checking habit.
+Either kind saves reading time, and either can be wrong in ways that are hard to spot. [When to trust AI email summaries](/blog/ai-email-summary/) covers the failure patterns and a checking habit.
 
 ### Draft
 
-Drafting ranges from one-line suggested replies to full responses written in your tone, sometimes prepared before you open the message. The useful question is what happens after the draft exists. In most products it waits in your drafts folder until you send it.
-
-For which messages deserve a draft at all, [Should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/) offers a policy you can adopt.
+Drafting ranges from one-line suggested replies to full responses in your tone, sometimes prepared before you open the message. Fyxer, Cora and Jace, for example, leave the draft in your drafts folder until you send it. For which messages deserve one at all, [Should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/) offers a policy you can adopt.
 
 ### Act
 
-This is the newest job and the one with the widest range. At the mild end, an assistant archives newsletters or applies labels from a rule you wrote in plain English. At the far end, an agent works through multi-step tasks across your mail, calendar and files. The guardrails for autonomous tools are in [what AI email agents can safely do on their own](/blog/ai-email-agents/).
+This job has the widest range. At the mild end, an assistant archives newsletters or applies labels from a rule you wrote in plain English. At the far end, an agent works through multi-step tasks across your mail, calendar and files. Before you hand over anything at that end, read [which tasks are safe to give an AI email agent](/blog/ai-email-agents/).
 
 <!-- quote -->
 
@@ -88,66 +77,87 @@ Before paying for anything, check what your current mailbox includes.
 
 ### Gmail
 
-According to [Gmail Help](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise), personal accounts without a paid plan get three features: Help me write (drafting from a prompt), AI Overview conversation summaries, and Suggested Replies. Google's [feature table](https://support.google.com/mail/answer/16831098?hl=en) lists Suggested Replies for personal accounts in the US only.
+With no paid plan, a personal account gets [three AI features](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise): Help me write, which drafts from a prompt, AI Overview conversation summaries, and Suggested Replies. The last one is [for the US only](https://support.google.com/mail/answer/16831098?hl=en) on personal accounts. If a feature is missing, [what Gemini does in Gmail](/blog/gmail-ai-inbox-and-gemini/) lists the settings, plans and countries that decide it.
 
-The larger feature is [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), a separate Gmail view with suggested to-dos, topics to catch up on, and bundles of remaining mail. It is still labeled beta, works in English in the US only, and needs a Google AI Plus, Pro or Ultra subscription or an eligible Workspace plan. Google AI Plus is [listed at $4.99 a month and Pro at $19.99 a month in the US](https://gemini.google/us/subscriptions/?hl=en) at the time of writing (December 2026).
+Paid plans add [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), a separate view that turns recent mail into suggested to-dos, topics and bundles. Google still calls it a beta. It is limited to the US and to English, and it reads the Primary tab only, so a bill that Gmail files under Updates will not appear there. You get it with Google AI Plus ([$4.99 a month in the US](https://gemini.google/us/subscriptions/?hl=en)), Pro ($19.99) or Ultra, and with several Workspace editions.
 
 ### Outlook
 
-Microsoft's [Copilot in Outlook FAQ](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook) lists thread summaries, drafting from a prompt, coaching on tone and clarity, and a chat pane that can carry out triage actions such as flagging, archiving and moving mail, or create inbox rules from a plain-language request.
+Microsoft's [Copilot in Outlook FAQ](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook) lists thread summaries, drafting from a prompt, and feedback on your own drafts. Work and school accounts also get a chat pane, where you can ask Copilot to flag, archive or move mail or to create an inbox rule. It takes those commands in English only for now.
 
-For work and school accounts, Microsoft says [all subscribers have access to Copilot in Outlook](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have), with deeper features on the paid Microsoft 365 Copilot add-on, which is [listed at $30 per user per month, paid yearly](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise). For personal accounts, Copilot in Outlook comes with [Microsoft 365 Personal ($9.99 a month), Family ($12.99) and Premium ($19.99)](https://www.microsoft.com/en-us/copilot/pricing/individuals), US list prices at the time of writing (December 2026). In Family and Premium, the AI features are for the subscription owner only.
+What you get depends on who pays. At work, [every Microsoft 365 subscriber has some of Copilot in Outlook](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have), and a full license, [$30 per user a month on a yearly plan](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise), goes further. At home you need [Microsoft 365 Personal, Family or Premium](https://www.microsoft.com/en-us/copilot/pricing/individuals), which cost $9.99, $12.99 and $19.99 a month in the US. If you share a Family or Premium plan, only the person who holds the subscription gets the AI features.
 
-One caution: Outlook's "Prioritize my inbox" feature still appears in Microsoft's help pages, but a Microsoft 365 Message Center notice ([MC1519861](https://mc.merill.net/message/MC1519861), read through a public archive) says it is being retired, with removal due to finish by the end of March 2027. Do not choose Outlook for that feature. A side-by-side view is in [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/).
+Ignore any review that picks Outlook for "Prioritize my inbox". According to a notice to administrators, which we read in [a public archive](https://mc.merill.net/message/MC1519861), Microsoft began withdrawing that feature in October 2026 and plans to be done by the end of March 2027. For the two assistants side by side, see [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/).
 
 ### Apple Mail and Zoho Mail
 
-Apple Mail sorts mail into [four categories](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) (Primary, Transactions, Updates, Promotions). On [devices that support Apple Intelligence](https://support.apple.com/en-us/121115), it also offers Priority Messages, summaries and Smart Reply, with no subscription mentioned on Apple's pages. Zoho Mail's assistant, [Zia](https://www.zoho.com/mail/help/zia-in-zoho-mail.html), drafts from a prompt, summarizes conversations and answers questions about your mailbox, with some features still rolling out in phases.
+Apple Mail sorts messages into [four categories](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) (Primary, Transactions, Updates, Promotions), though not in every country. [Devices that support Apple Intelligence](https://support.apple.com/en-us/121115), such as an iPhone 15 Pro, an iPhone 16 or later, or a Mac with an M1 chip or later, add priority messages, summaries and Smart Reply. Apple's pages mention no subscription.
 
-## Third-party AI email assistants: three designs
+Zoho Mail's assistant, [Zia](https://www.zoho.com/mail/help/zia-in-zoho-mail.html), drafts from a prompt and summarizes conversations. Asking it questions about your mailbox is still being rolled out in phases, and what you see depends on your plan and your administrator.
 
-Dedicated tools differ less in "how smart" they are than in where they sit and what they change. The examples below are a sample, with facts taken from each vendor's own pages in December 2026. Several vendors show a bare "$" without naming the currency, and prices vary by region, so treat these as "from about" figures and check the linked page.
+## Third-party AI email assistants: two designs
+
+These nine are a sample, not a ranking, with details taken from each vendor's own pages in December 2026. Look at the design first, because it decides how much of your current setup changes. Not every page says which dollar it means, so check the price for your country before you buy.
 
 | Product | Design | Works with | Starting price (December 2026) |
 | --- | --- | --- | --- |
-| [SaneBox](https://www.sanebox.com/) | Layer: moves less important mail into folders in your existing mailbox | Gmail, Microsoft 365, iCloud, Yahoo, Fastmail, IMAP, Exchange | [From $7/month](https://www.sanebox.com/pricing) |
+| [SaneBox](https://www.sanebox.com/) | Layer: moves less important mail into folders in your existing mailbox | Gmail, Microsoft 365, iCloud, Yahoo, Fastmail, IMAP, Exchange | [$5.42/month billed annually, or $9.49 month to month](https://www.sanebox.com/) |
 | [Fyxer](https://www.fyxer.com/) | Layer: labels mail by action needed, leaves reply drafts in your drafts folder | Gmail, Outlook | [Pro $37 per person/month billed annually](https://www.fyxer.com/pricing); the free plan does not sort or draft |
 | [Cora](https://cora.computer/) | Layer: keeps mail needing a reply in the inbox, summarizes the rest in twice-daily briefs | Gmail and Google Workspace only | $20/month billed annually |
 | [Jace](https://jace.ai/) | Layer: pre-drafts replies, applies AI labels, runs plain-language automations | Gmail, Google Workspace, Outlook.com, Microsoft 365 | $20/month billed yearly |
-| [Inbox Zero](https://www.getinboxzero.com/) | Layer, open source (AGPL-3.0 with additional commercial terms), hosted or self-hosted | Gmail, Outlook | [$20/month billed annually](https://www.getinboxzero.com/pricing) |
-| [Superhuman Mail](https://superhuman.com/products/mail) | Separate app: keyboard-driven client with auto labels, auto archive and auto drafts | Gmail, Outlook | [$25 per member/month billed annually](https://superhuman.com/plans/mail) |
-| [Shortwave](https://www.shortwave.com/) | Separate app: bundles, splits and an assistant that works from prompts | Gmail and Google Workspace sign-in; [Microsoft 365 and Exchange not supported](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/) | [Business $30 per seat/month](https://www.shortwave.com/pricing/); a free plan exists |
-| [Spark](https://sparkmailapp.com/) | Separate app: multi-account client with a Smart Inbox | Gmail, iCloud, Outlook, Exchange, Yahoo, IMAP | [Free; Plus at $10 per user/month adds AI](https://sparkmailapp.com/pricing) |
+| [Inbox Zero](https://www.getinboxzero.com/) | Layer, now with its own mail app too: labels mail and drafts replies. Open source (AGPL-3.0 with additional commercial terms), hosted or self-hosted | Gmail, Outlook | [$20/month billed annually](https://www.getinboxzero.com/pricing) |
+| [Superhuman Mail](https://superhuman.com/products/mail) | Separate app: keyboard-driven client with auto labels and auto archive | Gmail, Outlook | [$25 per member/month billed annually](https://superhuman.com/plans/mail); automatic drafts need the $33 plan |
+| [Shortwave](https://www.shortwave.com/) | Separate app: bundles, splits and an assistant that works from prompts | Gmail and Google Workspace sign-in; [Microsoft 365 and Exchange not supported](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/) | [Free; Pro $18/month; Business $30 per seat/month](https://www.shortwave.com/pricing/). Filters in plain English need Business |
+| [Spark](https://sparkmailapp.com/) | Separate app: multi-account client with a Smart Inbox | Gmail, iCloud, Outlook, Exchange, Yahoo, IMAP | [Free; Plus at $10/month or $99/year adds the AI features](https://sparkmailapp.com/pricing) |
+| BearlyMail (our own product) | Separate app: scores mail from 0 to 100, delivers the non-urgent part in batches, drafts replies | Gmail, Microsoft 365, Zoho Mail, other IMAP accounts | $5/month for 3,000 AI-processed emails; 7-day trial, then AI on 100 emails a month |
 
-This blog is published by BearlyMail, which belongs in the third group. It works on top of Gmail or Google Workspace, Microsoft 365 or Outlook, and Zoho Mail, gives each email a priority score from 0 to 100, holds non-urgent mail for delivery in batches at two to four times a day that you choose, and drafts replies that are only sent when you press send. Plans start at $5 a month for 3,000 AI-processed emails at the time of writing (December 2026), with a 7-day free trial.
-
-A fuller comparison, with more products and what each automates, is in [the best AI email assistants compared](/blog/best-ai-email-assistants/).
+The last row is ours, so read it with that in mind. Leave BearlyMail off your list if you want to stay inside the Gmail or Outlook screen, if you need a phone app or an alert when urgent mail comes, or if you want free AI for more than about three emails a day. Our [comparison of the best AI email assistants](/blog/best-ai-email-assistants/) takes most of these one by one and says who each suits.
 
 ### Layer or separate app?
 
-A layer changes the least. Your mail app, shortcuts and phone setup stay the same, and if you cancel, you are left with some extra labels or folders. The trade-off is that the assistant can only express itself through what your mailbox supports: labels, folders, drafts and digest emails.
+A layer changes the least. Your mail app, shortcuts and phone setup stay the same, and if you cancel, you are left with some extra labels or folders. In return, the assistant can only use what your mailbox supports: labels, folders, drafts and digest emails.
 
-A separate app can change the whole experience, including how and when mail is shown to you. The trade-off is a new interface to learn and a dependency on that app. In both designs your messages should remain in your own Gmail, Outlook or Zoho account. Confirm that before you commit, because products do close. Notion Mail, an AI email client launched in 2025, [shut down on 22 September 2026](https://9to5mac.com/2026/06/25/notion-shutting-down-its-ai-powered-email-client-including-mac-and-ios-apps/). Its users kept their mail because it had stayed in Gmail the whole time.
+A separate app can change the whole experience, including how and when mail is shown to you. The trade-off is a new interface to learn and a dependency on that app, and products do close. Notion Mail, an AI email client launched in 2025, [shut down on September 22, 2026](https://9to5mac.com/2026/06/25/notion-shutting-down-its-ai-powered-email-client-including-mac-and-ios-apps/). Its users' mail stayed in Gmail, but drafts and scheduled emails had to be exported first. With either design, confirm that your messages remain in your own Gmail, Outlook or Zoho account.
 
 ## How to choose an AI email assistant: six questions
 
 ### 1. Which job hurts most?
 
-Write down the last three times email went wrong for you. If you missed something important under a pile of noise, you need prioritizing. If long threads eat your mornings, you need summaries. If replies sit for days because starting them is hard, you need drafting. If the problem is repetitive filing, you need actions or plain filters and rules, which cost nothing.
+Write down the last three times email went wrong for you, then find the row that matches.
+
+| What went wrong | Try first, because you may already have it | If that is not enough, look for |
+| --- | --- | --- |
+| You missed something important under a pile of noise | [Priority Inbox in Gmail](/blog/gmail-priority-inbox/) or [Focused Inbox in Outlook](/blog/outlook-focused-inbox/) | A tool that sorts, such as SaneBox or Fyxer |
+| Long threads eat your mornings | The summarize button in Gmail or Outlook | A daily digest, as in Cora, or an app with summaries, such as Spark Plus |
+| Replies sit for days because starting is hard | Help me write in Gmail, Draft with Copilot in Outlook | A tool that drafts in advance, such as Fyxer, Jace or Inbox Zero |
+| You do the same filing every day | Gmail filters or Outlook rules, which cost nothing | Rules in plain English, as in Inbox Zero or Shortwave Business |
 
 <!-- cta -->
 
 ### 2. Does it work with your mailbox, region and language?
 
-This rules out more options than any other question. Cora supports Gmail only. Shortwave does not support Microsoft 365. Gmail's AI Inbox is US and English only. If you use a shared or delegated mailbox, check that case specifically: Google says [delegates cannot use Gemini in Gmail](https://support.google.com/mail/answer/138350?hl=en) in the delegated mailbox.
+Check this before any feature, because it can end the search. Cora supports Gmail only. Shortwave does not support Microsoft 365. Gmail's AI Inbox is US and English only.
+
+If you look after someone else's mailbox, check that case too. Google says [delegates cannot use Gemini in Gmail](https://support.google.com/mail/answer/138350?hl=en) there. Microsoft's FAQ says Copilot works in shared and delegate mailboxes you have access to, but not in group mailboxes.
 
 ### 3. Who presses send, and what can it do without asking?
 
-Look for the default, in the vendor's own words. Cora's page states that it never sends emails for you. Jace does not send by default and offers auto-send as an opt-in. Gmail's Gemini tasks pause for approval before sending email, sharing files or changing anything. Copilot's chat triage shows a [confirmation card for actions affecting more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). An assistant that drafts and waits is a different level of risk from one that sends.
+Look for the default, in the vendor's own words. The answers vary a lot:
+
+- **Cora** says it has no permission to send or delete mail.
+- **Jace** saves drafts. Automatic sending is a separate setting that stays off unless you turn it on.
+- **Superhuman Mail** says its AI drafts whole emails and, if you want, sends them for you.
+- **Gemini in Gmail** stops for your approval before a task sends, shares or changes anything.
+- **Copilot in Outlook** asks first only when a chat command [affects more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). "Delete these four" goes straight through.
+- **BearlyMail**, our own app, sends a draft only when you press send. It has an auto-responder and template replies too, and neither runs until you switch it on.
+
+If you cannot find the default on a vendor's site, ask before you connect an account.
 
 ### 4. Where does your mail go?
 
-A third-party assistant needs permission to read your mailbox, and usually to modify it. Find out where mail is processed and stored, whether it is used to train models, what the vendor's certifications are, and how to revoke access. The full checklist, including prompt injection (hostile instructions hidden inside an incoming email), is in [is it safe to let AI read your email?](/blog/ai-email-privacy/)
+A third-party assistant needs permission to read your mailbox and, if it labels, files or drafts, to change it too. Vendors use that access differently. SaneBox says it analyzes only the sender, subject and time of a message. Cora says it shares your mail with outside AI models, and that your data is not used to train them. BearlyMail also uses outside AI providers, some of them in the US, and [our privacy page](/privacy) names each one.
+
+Get the same answers for any tool on your list: what it reads, where that is stored, whether it trains models, and how you cut off access. The full checklist, including prompt injection (hostile instructions hidden inside an incoming email), is in [is it safe to let AI read your email?](/blog/ai-email-privacy/)
 
 ### 5. Can you see why it decided, and correct it?
 
@@ -155,54 +165,64 @@ Every assistant will misjudge some mail. What matters is how quickly you find ou
 
 ### 6. What does it cost at your volume?
 
-Pricing models differ: per seat, per connected inbox, per processed email, or by credits. Estimate your monthly incoming mail first. In Gmail, searching `newer_than:30d` shows the last 30 days. Then count the accounts you would connect and price each tool on your shortlist against both numbers. At 100 emails a day you process about 3,000 a month, which is the whole allowance of BearlyMail's $5 plan, so a busier inbox would need the next tier up.
+Pricing models differ: per seat, per connected inbox, per processed email, or by credits. Count everything that arrived on one ordinary weekday, including the mail you deleted, and multiply by 30. If your weekends are quiet the result runs high, which is the safer way to be wrong when a plan has a cap.
+
+Then count the accounts you would connect, and price your shortlist against both numbers. At 100 emails a day you receive about 3,000 a month, the whole allowance of BearlyMail's $5 plan. A busier inbox would need the $15 one.
+
+## Do AI email assistants save time?
+
+The best evidence we found covers one product. In a six-month trial at 66 large companies, office workers picked at random to get Microsoft 365 Copilot ended up spending [1.4 fewer hours a week in Outlook](https://arxiv.org/abs/2504.11436) than colleagues without it, about 12% less, while answering as many threads. Microsoft ran the trial, and the researchers could not see whether the replies were as good.
+
+We found nothing comparable for any other tool on this page, including ours. The figures on sales pages are the seller's own (four hours a week at Superhuman, up to three or four at SaneBox), and neither page says how it was measured. Time yourself instead, as in [the one-week trial](#a-one-week-trial-that-tells-you-something) below.
 
 ## What AI email assistants get wrong
 
-The vendors say this themselves. Google's help page for Gmail summaries states that ["Gemini features may suggest inaccurate or inappropriate information."](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop) Microsoft's [Copilot in Outlook FAQ](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook) tells users to check and edit whatever it produces.
+The vendors warn you themselves. Google's page about [Gmail summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop) says Gemini may suggest inaccurate information, and Microsoft's Copilot FAQ tells you to review, edit and verify whatever it creates. We found no independent error rate for email, and an accuracy percentage on a sales page was not measured on your mail.
 
-We found no reliable public figure for how often email assistants make mistakes, and you should be skeptical of any accuracy percentage on a sales page, since it will not have been measured on your mail. Evidence from a neighboring task is a reason for care. In a 2025 study coordinated by the European Broadcasting Union and led by the BBC, journalists assessed more than 3,000 answers from four AI assistants to questions about the news and found that [45% had at least one significant issue](https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste), with 20% containing major accuracy problems. That study was about news, used 2025 models, and did not test email, so it says nothing direct about your inbox. It does show that fluent output and correct output are separate things.
+These are the mistakes to plan for:
 
-In email, the errors to plan for are:
+| Mistake | How it happens | What to do |
+| --- | --- | --- |
+| An important message is ranked low | A first-time sender, an unusual request, a serious message written casually | Look through the low-priority pile once a day. Write a rule for the few senders you cannot afford to miss |
+| A summary gets a detail wrong | A date, an amount, who agreed to what, or a dropped "only if" | Open the original before you act on a detail |
+| A draft makes something up | It promises a deadline, or accepts a meeting you cannot attend | Check every fact and promise before you press send |
+| The assistant works from old priorities | It learned your work in March, and your project changed in June | Correct it when your work changes |
+| An email gives the AI orders | Hidden text tells the assistant to forward or reveal something | Keep your approval on for anything that sends, shares or deletes |
 
-- **A missed important message.** A first-time sender, an unusual request from a known sender, or a serious message written casually can be ranked low.
-- **A wrong detail in a summary.** Dates, amounts, names and who agreed to what are the usual casualties. Summaries can also drop the one caveat that changes the meaning.
-- **An invented detail in a draft.** A draft may promise a deadline, attach meaning to something never said, or agree to a meeting you cannot attend.
-- **Stale assumptions.** An assistant that learned your priorities in March does not know your project changed in June unless you tell it.
-
-AI also leaves some things untouched. It does not reduce how much mail people send you, and it cannot make the decision inside an email for you. If your real difficulty is deciding, a manual method such as [email triage](/blog/email-triage/) is still the foundation, with software doing the sorting underneath.
+An assistant also leaves the decision inside each email to you. If deciding is the part you find hard, learn a manual method such as [email triage](/blog/email-triage/) first, and let software do the sorting underneath it.
 
 ### Who should hold off
 
-- **People with low volume.** If you get 20 emails a day, filters and a twice-daily check will do the job.
+- **People with low volume.** If you get 20 emails a day, filters and a twice-daily check may do the job.
 - **People handling confidential or regulated material** (legal, medical, financial) without clearance from whoever is responsible for compliance.
 - **People who cannot connect third-party apps to a work account.** Use the features built into your provider.
 
 ## A one-week trial that tells you something
 
-Most paid tools offer a free trial of about a week. Use it deliberately.
+SaneBox, Fyxer, Cora, Jace, Inbox Zero, Spark and BearlyMail each have a 7-day trial, and Shortwave has 14 days. Superhuman's plans page mentions none. Some trials need a card, Inbox Zero's for one, so put the end date in your calendar.
 
-1. **Before you start,** list ten recent emails that mattered and ten that did not. This is your answer key.
-2. **Day 1:** connect one account. Turn off any automatic sending or automatic archiving until you have seen how it behaves.
-3. **Days 1 to 7:** once a day, spend three minutes in the low-priority folder, label or digest. Count anything that should have reached you sooner.
+1. **Before you start,** list ten senders whose mail matters to you and ten whose mail does not. This is your answer key. Time your email on two ordinary days as well. For a trial that starts on a Wednesday, use the Monday and Tuesday before it.
+2. **Day 1:** connect one account. Turn off automatic sending, and automatic archiving if you can, until you have seen how the tool behaves.
+3. **Days 1 to 7:** once a day, spend three minutes in the low-priority folder, label or digest, and note where mail from your twenty senders went. Judge new mail only. Some tools, Cora among them, do not touch what arrived before you connected.
 4. **Days 3 to 7:** check the first twenty drafts and summaries against the original emails, then spot-check.
-5. **Day 7:** look at the count. If the assistant hid something important more than once or twice and correcting it did not help, it is the wrong tool or the wrong settings. If the miss count is low and you opened your inbox less often, keep going.
+5. **Day 7:** count the misses. One hidden message from a client, your manager or your family is reason enough to turn off automatic archiving or pick another tool. A few mislabeled newsletters are not. Then compare your time on the last two days with your first figure.
 6. **If you cancel,** revoke the app's access in your Google or Microsoft account settings as well as closing the subscription.
 
 ## Start in five minutes
 
-Open the longest thread in your inbox. In Gmail, click **Summarize this email** at the top. In Outlook, select **Summary by Copilot** (or **Summarize**) if your plan includes it. Read the summary, then skim the thread and note what the summary left out. That gives you a first idea of how much checking these tools need on your kind of mail.
+Open the longest thread in your inbox. In Gmail, click **Summarize this email** at the top. In Outlook, select **Summary by Copilot** (or **Summarize**) if your plan includes it. Read the summary, then skim the thread and note what the summary left out. You now have a first idea of how much checking these tools need on your kind of mail.
 
-Then decide which of the four jobs you would hand over first, and shortlist two tools that support your mailbox. The rest of the [AI and email](/blog/category/ai-email/) articles go deeper on each job.
+Then decide which of the four jobs you would hand over first, and shortlist two tools that support your mailbox. The [AI and email](/blog/category/ai-email/) section has a guide to each job.
 
 ## Sources
 
-- Microsoft (2025). [Work Trend Index Special Report: Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday).
-- European Broadcasting Union and BBC (2025). [Largest study of its kind shows AI assistants misrepresent news content 45% of the time](https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste).
-- Google (2026). [Gemini in Gmail feature availability](https://support.google.com/mail/answer/16831098?hl=en), [Workspace editions and free features](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise), [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop), [delegation](https://support.google.com/mail/answer/138350?hl=en) and [Google AI subscription prices](https://gemini.google/us/subscriptions/?hl=en).
-- Microsoft (2026). [Frequently asked questions about Copilot in Outlook](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook), [What Copilot license do I have?](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have), [Triage email with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), [Microsoft 365 Copilot pricing](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise) and [individual plan pricing](https://www.microsoft.com/en-us/copilot/pricing/individuals).
-- Microsoft 365 Message Center (2026). [MC1519861: Outlook Copilot Prioritize feature will be retired](https://mc.merill.net/message/MC1519861) (public archive copy).
-- Apple (2026). [Use categories in Mail on iPhone](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) and [How to get Apple Intelligence](https://support.apple.com/en-us/121115).
+- Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.
+- Google (2026). Gmail Help: [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise), [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en), [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop) and [Delegate and collaborate on email](https://support.google.com/mail/answer/138350?hl=en).
+- Google (2026). [Get more out of Gemini](https://gemini.google/us/subscriptions/?hl=en) (US plans and prices).
+- Microsoft Support (2026). [Frequently asked questions about Copilot in Outlook](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook), [What Copilot license do I have](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have) and [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook).
+- Microsoft (2026). [Copilot for enterprise](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise) and [Copilot pricing plans for individuals](https://www.microsoft.com/en-us/copilot/pricing/individuals).
+- Microsoft 365 Message Center, via public archive (October 2026). [MC1519861: Copilot Prioritize feature will be retired](https://mc.merill.net/message/MC1519861).
+- Apple (2026). [Automatically categorize incoming emails in Mail on iPhone](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) and [Get started with the next generation of Apple Intelligence](https://support.apple.com/en-us/121115).
 - Zoho (2026). [Zia in Zoho Mail](https://www.zoho.com/mail/help/zia-in-zoho-mail.html).
-- Vendor pages, read December 2026: [SaneBox](https://www.sanebox.com/), [Fyxer pricing](https://www.fyxer.com/pricing), [Cora](https://cora.computer/), [Jace](https://jace.ai/), [Inbox Zero pricing](https://www.getinboxzero.com/pricing), [Superhuman Mail plans](https://superhuman.com/plans/mail), [Shortwave pricing](https://www.shortwave.com/pricing/) and [provider support](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/), [Spark pricing](https://sparkmailapp.com/pricing).
-- 9to5Mac (2026). [Notion shutting down its AI-powered email client](https://9to5mac.com/2026/06/25/notion-shutting-down-its-ai-powered-email-client-including-mac-and-ios-apps/).
+- Vendor pages, read December 2026: [SaneBox](https://www.sanebox.com/), [Fyxer](https://www.fyxer.com/) and its [pricing](https://www.fyxer.com/pricing), [Cora](https://cora.computer/), [Jace](https://jace.ai/), [Inbox Zero](https://www.getinboxzero.com/) and its [pricing](https://www.getinboxzero.com/pricing), [Superhuman Mail](https://superhuman.com/products/mail) and its [plans](https://superhuman.com/plans/mail), [Shortwave](https://www.shortwave.com/), its [pricing](https://www.shortwave.com/pricing/) and [provider support](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/), [Spark](https://sparkmailapp.com/) and its [pricing](https://sparkmailapp.com/pricing).
+- 9to5Mac (2026). [Notion shutting down its AI-powered email client, including Mac and iOS apps](https://9to5mac.com/2026/06/25/notion-shutting-down-its-ai-powered-email-client-including-mac-and-ios-apps/).

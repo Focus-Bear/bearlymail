@@ -1,6 +1,6 @@
 ---
 title: "How to Manage Email: A Simple System for Busy People"
-description: "Learn how to manage email with a four-part daily system: batch your checks, triage fast, decide once per message and track every follow-up."
+description: "How to manage email at work with a four-part daily system: check it in batches, sort fast, decide once per message and track every reply you are owed."
 date: 2026-12-25
 category: email-overload
 keyword: how to manage email
@@ -27,11 +27,11 @@ faq:
 quote: "Flagging emails is almost fun. There's novelty, you feel organized, and you haven't answered anything. Going back to the flagged ones is the work, and by then the novelty has gone. I set a timer for that part. It's a lot less overwhelming when I know it's going to end."
 cta:
   heading: "Have both lists set up from day one"
-  text: "BearlyMail also takes care of the batch step. Non-urgent mail is handed over two, three or four times a day, on a schedule you set, and each message carries a score from 0 to 100 that you can triage by. The decisions stay yours."
+  text: "BearlyMail also takes care of the batch step. Non-urgent mail is handed over two, three or four times a day, on a schedule you set, and each message carries a priority score that you can triage by. The decisions stay yours."
   inline: "In BearlyMail you do not have to build these two lists. Star an email and it joins Action, sorted by priority. Follow Up collects the threads that are waiting on another person."
 ---
 
-To manage email, give it a routine with four parts. Check it in a few planned sessions, sort the new mail before you answer anything, make one decision about each message, and keep two short lists: replies you owe and replies you are waiting for. It works in the email program you already have and takes about 15 minutes to set up.
+To manage email at work, give it a routine with four parts. Check it in a few planned sessions, sort the new mail before you answer anything, make one decision about each message, and keep two short lists: replies you owe and replies you are waiting for. It works in the email program you already have and takes about 15 minutes to set up.
 
 Below are the setup, with the clicks for Gmail and Outlook, the decision rules, wording you can copy and a sample day.
 
@@ -44,7 +44,7 @@ Below are the setup, with the clicks for Gmail and Outlook, the decision rules, 
 | Decide | Work through the marked mail: do, delegate, defer or drop | Second part of the session | 15 to 20 minutes |
 | Follow up | Look over what you owe and what you are waiting for | Last session of the day | 5 extra minutes |
 
-The times are a place to begin, not research findings. Adjust them after a week.
+The times are a place to begin, not research findings. Adjust them after a week. If you would rather compare this with Inbox Zero, GTD and Yesterbox first, see [how to choose an email management system](/blog/email-management-system/).
 
 ## Before you start: a 15-minute setup
 
@@ -83,7 +83,7 @@ It can take some of the stress out of email. In [one experiment](https://psych.u
 You may worry about missing something urgent. Settle that before the first day:
 
 - Tell the people who depend on you how to reach you fast: "I check email at 11, 2 and 4:30. For anything that can't wait, call or message me."
-- Keep alerts on for one or two people who cannot wait, such as your manager or a key client, if your app can do that.
+- Keep alerts on for one or two people who cannot wait, such as your manager or a key client. Outlook's phone app can do that for favorite people, and Gmail on Android for one label.
 - When an email arrives in the evening or on a weekend, do not assume that the sender wants an answer right then. [The email urgency bias](/blog/email-urgency-bias/) explains why we tend to guess wrong.
 
 ## Step 2: Triage. Sort new mail in minutes
@@ -133,7 +133,7 @@ If a reply needs more than a few paragraphs, a call may be faster. [How to answe
 
 ## Step 4: Follow up. Track what you owe and what you are owed
 
-This step stops things falling through the cracks. It uses the two markers you set up.
+This step uses the two markers you set up.
 
 **Action list (what you owe).** These are your starred or flagged messages. In the last session of the day, check that each one has a date, and clear the marker from anything you have finished. If the list is longer than you can handle this week, tell the people who are waiting.
 
@@ -147,7 +147,7 @@ When the answer arrives, take the Waiting marker off, or the list will fill up w
 
 ## How to run the system in Gmail and Outlook
 
-You do not need new software. Both of the big email programs have the pieces, under different names.
+Both of the big email programs have the pieces, under different names.
 
 | Job | Gmail on a computer | Outlook |
 | --- | --- | --- |
@@ -170,17 +170,15 @@ Gmail can also show both lists beside your inbox on a computer. In **Settings**,
 Say you are a project lead who chose sessions at 11:00, 2:00 and 4:30. This is a hypothetical day, not a case study.
 
 - **9:00 to 11:00.** Email closed. You work on the project plan.
-- **11:00.** 34 new messages. Triage takes ten minutes: 22 archived, 5 answered on the spot, 7 marked. You then reply to four of the seven, delegate one (now in Waiting) and snooze two to Thursday morning, when the data you need arrives.
+- **11:00.** 34 new messages. Triage takes ten minutes: 22 archived (Jira updates, two vendor newsletters, threads you were only copied on), 5 answered on the spot, 7 marked. You then reply to four of the seven, starting with the client who cannot log in. One, a disputed invoice, goes to finance and into Waiting. The last two need usage figures, so you tell both people "Thursday" and snooze the emails until that morning.
 - **2:00.** 15 new messages. Ten archived, three quick replies, two marked and answered.
 - **4:30.** 12 new messages, handled the same way. You scan the Waiting list, send one nudge, and check that every Action item has a date.
 
-You have spent a little over an hour in three sittings, and nothing is left undecided.
+You have spent a little over an hour in three sittings, and nothing is left undecided. [The best way to manage work emails](/blog/best-way-to-manage-work-emails/) plans the hours between the sessions as well.
 
 ## Email management best practices that support the system
 
-A few habits make every step above lighter.
-
-- **Reduce what arrives.** Each week, unsubscribe from three senders whose mail you delete without opening. If you use a filter instead, check that the sender never bills you.
+- **Reduce what arrives.** Each week, unsubscribe from three senders whose mail you delete without opening. If you use a filter instead, check that the sender never bills you. For newsletters you half want, [a 15-minute audit](/blog/newsletter-overload/) sorts out which ones to keep.
 - **Write emails that need fewer replies.** Put the request in the first line, offer specific options ("Tuesday 2:00 or Wednesday 10:00"), and say when no reply is needed.
 - **Tell people your rhythm.** One line in your signature or team chat about when you check email can head off "did you see my message?"
 - **Review weekly.** Take ten minutes on Friday to clear the Action and Waiting lists. [How to stay on top of emails](/blog/how-to-stay-on-top-of-emails/) has a fuller weekly review.
@@ -190,11 +188,11 @@ A few habits make every step above lighter.
 
 **Shared or high-volume service inboxes.** A support queue needs ticketing and assignment, which personal habits cannot provide.
 
-**Workplaces that expect instant replies.** A [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) spent a month encouraging some of its teams to keep email to three blocks a day. People who thought instant answers were expected got less relief from it than their colleagues. So if your team treats email like chat, talk to your manager before you change your habits. You could say: "I'd like to check email three times a day so I can finish the project work. I'll keep my phone on for anything urgent. Can we try that for two weeks?" A trial with an end date is easier to agree to than a permanent change.
+**Workplaces that expect instant replies.** If your team treats email like chat, talk to your manager before you change your habits. You could say: "I'd like to check email three times a day so I can finish the project work. I'll keep my phone on for anything urgent. Can we try that for two weeks?" A trial with an end date is easier to agree to than a permanent change.
 
 **People who find waiting more stressful than checking.** If closed email makes you tense, keep the triage and decide steps and check more often. [Email batching](/blog/email-batching/) has lighter schedules.
 
-**When the real problem is workload.** A tidy system makes a too-large job visible. It does not shrink it.
+**When the real problem is workload.** No system shrinks a job that is too big, but this one gives you the evidence. Take the Action list to your manager or your client and ask what should slip.
 
 ## Start tomorrow morning
 
@@ -205,7 +203,6 @@ Run it for a week before you judge it. For related guides on backlogs, unread co
 ## Sources
 
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior (University of British Columbia summary).
-- Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions.
 - Allen, D. (2020). [The Two-Minute Rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast, episode 79.
 - Google. [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
 - Microsoft. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8).

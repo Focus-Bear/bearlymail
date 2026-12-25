@@ -1,6 +1,6 @@
 ---
 title: "How to Stay on Top of Emails Without Living in Your Inbox"
-description: "How to stay on top of emails with a small daily routine, a 15-minute weekly review and a bare-minimum version for the weeks that go wrong."
+description: "How to stay on top of emails at work: two or three short sessions a day, a 15-minute weekly review to copy, and a ten-minute version for bad weeks."
 date: 2026-12-25
 category: email-overload
 keyword: how to stay on top of emails
@@ -24,11 +24,11 @@ faq:
 quote: "My morning batch takes me about 25 minutes on average. Mondays take longer, because the weekend's email is waiting as well. Most days I get to inbox zero, but I haven't replied to everyone. Some of it is snoozed, because it didn't need an urgent reply."
 cta:
   heading: "Match email deliveries to your sessions"
-  text: "Pick two, three or four delivery times in BearlyMail and make them the same as your sessions. Mail that is not urgent waits for the next delivery. Anything it scores 75 or more out of 100 comes through immediately."
+  text: "Pick two, three or four delivery times in BearlyMail and make them the same as your sessions. Mail that is not urgent waits for the next delivery. Anything with a priority score of 75 or more comes through immediately."
   inline: "BearlyMail keeps two of these lists as you go. Its Action view sorts your starred to-dos by priority, and its Follow Up view gathers what you are still waiting for from other people."
 ---
 
-To stay on top of emails, run a routine small enough to survive a busy week. Use two or three short sessions a day to process new mail, one 15-minute review a week to catch what slipped, and a bare-minimum version for the days when everything goes wrong. The daily sessions below add up to an hour, and the bare-minimum version takes ten minutes.
+To stay on top of emails, run a routine small enough to survive a busy week. Use two or three short sessions a day to process new mail, one 15-minute review a week to catch the reply you owe a client and the answer a colleague never sent, and a bare-minimum version for the days when everything goes wrong. The daily sessions below add up to an hour, and the bare-minimum version takes ten minutes.
 
 This guide is about keeping up once you are roughly caught up. If you are starting from a large backlog, [clean up your inbox](/blog/how-to-clean-up-your-inbox/) first and come back.
 
@@ -58,17 +58,17 @@ In each session, do the same three things in the same order.
 2. **Answer.** Reply to anything you can finish in a couple of minutes.
 3. **Mark.** Star or flag what is left, and give each message a day. Snooze it until then, or put it on your calendar.
 
-Then close the inbox. [How to manage email](/blog/how-to-manage-email/) explains each part in more depth, with decision rules and the clicks for Gmail and Outlook. If you would like to see email fitted around a whole workday, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) goes through one hour by hour.
+Then close the inbox. [How to manage email](/blog/how-to-manage-email/) explains each part in more depth, with decision rules and the clicks for Gmail and Outlook. [The best way to manage work emails](/blog/best-way-to-manage-work-emails/) fits email around a whole workday, hour by hour.
 
 ### Attach it to something you already do
 
-A routine you have to remember is one you will forget. Tie each session to an event that happens anyway:
+Tie each session to an event that happens anyway:
 
 - "When the team meeting ends, I do my first email session."
 - "When I sit down after lunch, I do 20 minutes of email."
 - "Before I shut my laptop, I check tomorrow's marked messages."
 
-Psychologists call these if-then plans. There is good evidence that people who make them are more likely to follow through, though we found no test on email. [Nine email management strategies](/blog/email-management-strategies/) has the details. Writing yours down takes a minute.
+Psychologists call these if-then plans. There is good evidence that people who make them are more likely to follow through, though we found no test on email. [Nine email management strategies](/blog/email-management-strategies/) has the details.
 
 ### When the day is not normal
 
@@ -78,8 +78,6 @@ Psychologists call these if-then plans. There is good evidence that people who m
 | Meetings from morning to night | Ten minutes before the first one, a full session after the last |
 | A deadline, a sick day or a long trip | Use the ten-minute version below |
 | First day back from vacation | Follow [the plan for clearing a week of email](/blog/email-after-vacation/) |
-
-<!-- quote -->
 
 ## The weekly layer: a 15-minute review
 
@@ -92,9 +90,9 @@ Put 15 minutes in your calendar at the same time each week. Friday afternoon let
 1. **Marked messages (5 minutes).** Go through everything starred or flagged. Clear the marker from what is finished. Give each of the others a day next week, or admit you will not get to it and tell the sender.
 2. **Waiting (3 minutes).** Look through the mail you sent between three and ten days ago. If you asked for something and heard nothing, send a one-line nudge. Anything newer is too fresh to chase, and next week's review will catch it.
 3. **Leftovers (4 minutes).** Archive whatever is still sitting in the inbox without a reason.
-4. **One leak (3 minutes).** Find the sender who added the most noise this week, and unsubscribe. Leave out anyone who sends you bills.
+4. **One leak (3 minutes).** Find the sender who added the most noise this week, and unsubscribe. Leave out anyone who sends you bills. If the noise comes from a tool such as Jira, turn down its emails in its own settings.
 
-The fourth step pays off slowly. One sender a week is about 50 a year.
+An invented Friday: a consultant has nine flagged emails. Four are finished, three get a day next week and two get a polite no. In her sent mail she finds two clients who never answered, and schedules a nudge to each for Monday morning. She archives 14 leftovers and leaves one webinar list.
 
 ### Where to click
 
@@ -105,7 +103,7 @@ The fourth step pays off slowly. One sender a week is about 50 a year.
 | Leftovers | Check the boxes, then click **Archive** | Right-click the message and choose **Archive** |
 | One leak | **More > Manage subscriptions** [lists your most frequent senders](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) first, each with an **Unsubscribe** button | Look for the name that keeps repeating, and use the unsubscribe link in one of its emails |
 
-Reading back through sent mail is the low-tech way to find missing replies. If you do a lot of chasing, [tracking emails you're waiting on](/blog/track-emails-waiting-for-reply/) describes a label that saves you the search.
+If you do a lot of chasing, [tracking emails you're waiting on](/blog/track-emails-waiting-for-reply/) describes a label that saves you reading back through sent mail.
 
 <!-- cta -->
 
@@ -122,6 +120,8 @@ The first one suits an optional request. With your manager or a client, offer a 
 ## The minimum version for bad weeks
 
 Some weeks you will be sick, traveling or on a deadline. Decide now what the smallest useful routine looks like, so that a bad week does not end the habit.
+
+<!-- quote -->
 
 **The ten-minute day:**
 
@@ -143,7 +143,7 @@ You will fall behind at some point. When a [Dutch financial firm](https://pmc.nc
 It is tempting to begin with the oldest mail. That can take hours, and new messages pile up while you do it.
 
 1. **Do today first.** One normal session, on today's mail only.
-2. **Look for damage.** Search for your manager, your key clients and your family, then for "invoice", "overdue" and "deadline". Deal with what is late and star what is still open.
+2. **Look for damage.** Search for your manager, your key clients and anyone waiting for a contract or a payment, then for "invoice", "overdue" and "deadline". Deal with what is late and star what is still open.
 3. **Archive the old mail.** Move everything older than two weeks out of the inbox, where search will still find it. In Gmail on a computer, search `in:inbox older_than:14d -is:starred` and look down the first page. Check the box above the list, click the link that selects every match, then click **Archive**. An old message takes its whole thread along, so search `in:archive newer_than:14d` afterward, select anything still active and click **Move to Inbox**.
 4. **Split what remains.** Take one extra 20-minute session a day until the last two weeks are clear.
 
@@ -156,6 +156,8 @@ The steps for Outlook and Apple Mail are in pass 3 of [our one-afternoon cleanup
 **Say when you reply.** Tell the people you work with most: "I check email mid-morning, after lunch and at the end of the day. Call if it's urgent." They know when to expect you, and you know that something urgent will reach you.
 
 **Turn off new-mail alerts.** Each one is an invitation to start an extra session. [Turn off email notifications](/blog/turn-off-email-notifications/) has the steps for every device, ways to keep alerts for a few people, and what to do if the silence makes you look more often.
+
+For more changes of this size, choose three from [21 email productivity tips](/blog/email-productivity-tips/).
 
 ## Who this routine will not suit
 

@@ -1,6 +1,6 @@
 ---
 title: "Gmail Notifications: How to Get Only the Ones That Matter"
-description: "Set Gmail notifications to high priority only, turn them off, or allow alerts from a few key people. Steps for computer, Android and iPhone."
+description: "Set Gmail notifications so work email alerts you only when it matters: high priority only, a few key people, or off. Steps for computer, Android and iPhone."
 date: 2026-12-25
 category: gmail
 keyword: gmail notifications
@@ -14,7 +14,7 @@ takeaways:
   - "With no alerts at all, some people worry more or check more often. Pair silence with fixed times to check."
 faq:
   - q: "How do I turn off Gmail notifications?"
-    a: "On a computer, open Settings, then See all settings, find Desktop notifications, choose Mail notifications off, and click Save Changes. In the Android app, open Menu, Settings, Email notifications, Notifications, and choose None. Do both for each account you have. On an iPhone, the phone's own switch silences the whole app: Settings, Notifications, Gmail, then turn off Allow Notifications."
+    a: "In a browser, go to Settings, See all settings and find Desktop notifications. Choose Mail notifications off, and click Save Changes. In the Android app, open Menu, Settings, Email notifications, Notifications, and choose None. Do both for each account you have. On an iPhone, the phone's own switch silences the whole app: Settings, Notifications, Gmail, then turn off Allow Notifications."
   - q: "What does High priority only mean in Gmail?"
     a: "It is a notification level in the Gmail app that alerts you only to mail Gmail judges to need your attention right away. Google says you cannot control which emails qualify. On Android it also overrides the notification settings of your other labels, so do not combine it with a label-based VIP setup."
   - q: "Can I get Gmail notifications for only certain people?"
@@ -26,25 +26,25 @@ faq:
 quote: "Server problems were my excuse for checking email constantly. What helped was asking the people watching our support inbox to call me if something bad happened. Even then it took me a while to trust that no call meant no fire."
 cta:
   heading: "Let urgent mail through and hold the rest"
-  text: "BearlyMail works on top of Gmail and scores every email out of 100. Mail at 75 or above goes straight to its inbox, as do new replies on your starred threads. The rest waits for two, three or four deliveries a day. It sends no alerts, so keep a phone route."
+  text: "BearlyMail works on top of Gmail and gives every email a priority score. Mail at 75 or above goes straight to its inbox. The rest waits for two, three or four deliveries a day. It sends no alerts, so keep a phone route."
   inline: "Gmail's settings decide whether you hear about an email. BearlyMail decides when you see the non-urgent ones: they are not in its inbox until your next delivery. They are still in Gmail, though, so read your mail in BearlyMail and leave Gmail's alerts off."
 ---
 
-You can cut Gmail notifications down to the ones that matter in about a minute per device. In the Gmail app, go to **Menu** > **Settings** > **Email notifications** and choose **High priority only** (on Android, tap **Notifications** first). On a computer, open **Settings** > **See all settings**, scroll to "Desktop notifications", select **Important mail notifications on** and click **Save Changes**.
+You can cut Gmail notifications down to the ones that matter in about a minute per device. In the Gmail app, go to **Menu** > **Settings** > **Email notifications** and choose **High priority only** (on Android, tap **Notifications** first). On a computer, the choice is under **Settings** > **See all settings**: find "Desktop notifications", select **Important mail notifications on** and click **Save Changes**.
 
-There is a more precise option too: alerts from a handful of people you name, and nothing else. The Gmail app can do this on Android. On an iPhone you need Apple's Mail app. Both recipes come after the basic settings for each device, which also cover turning alerts off.
+You can also be more precise and allow alerts only from a handful of people, such as your manager and one client in a launch week. The Gmail app can do this on Android. On an iPhone you need Apple's Mail app. Both recipes come after the basic settings for each device, which also cover turning alerts off.
 
 ## Pick your notification level first
 
 Decide what you want before you open any menus. There are three sensible levels.
 
-| Level | Suits you if | What you give up |
-| --- | --- | --- |
-| Off everywhere | You check email at set times and urgent things reach you by phone or chat | Early warning of the rare urgent email |
-| High priority or important only | You want some warning and do not mind Gmail choosing | Control over what counts |
-| Named people only (phone) | A few senders really do need a fast answer | About ten minutes of setup |
+| Level | Suits you if | For example | What you give up |
+| --- | --- | --- | --- |
+| Off everywhere | You check email at set times and urgent things reach you by phone or chat | An engineering manager whose outages come through a paging tool | Early warning of the rare urgent email |
+| High priority or important only | You want some warning and do not mind Gmail choosing | A product manager between meetings | Control over what counts |
+| Named people only (phone) | A few senders really do need a fast answer | A founder in the week a contract is signed | About ten minutes of setup |
 
-If you change nothing, the phone apps alert you to all mail in **Primary**. That makes sense if answering quickly is your actual job, such as staffing a shared bookings address. If it is not, you are being interrupted for mail that could have waited.
+If you change nothing, the phone apps alert you to all mail in **Primary**. That makes sense if answering quickly is your actual job, such as covering the support address. If it is not, you are being interrupted for mail that could have waited.
 
 ## Gmail notification settings on a computer
 
@@ -58,13 +58,13 @@ A few details:
 
 - Desktop alerts work in Chrome, Firefox and Safari, and only while Gmail is open and you are signed in.
 - If you use [category tabs](https://support.google.com/mail/answer/3094499?hl=en), "new mail" means mail in **Primary**. The other tabs are already silent, including **Updates**, where Gmail puts statements and confirmations.
-- "Important mail" relies on Gmail's importance markers. If the wrong messages set it off, click the marker beside them to correct it. Our guide to [Gmail Priority Inbox](/blog/gmail-priority-inbox/) explains how that training works.
+- "Important mail" relies on Gmail's importance markers. If the wrong messages set it off, click the marker beside them to correct it. [Gmail Priority Inbox](/blog/gmail-priority-inbox/) explains how that training works.
 - To keep the pop-up and lose the noise, set **Mail notification sounds** in the same section to **None**, then save again.
 - Google Chat inside Gmail has notification settings of its own, which you change separately.
 
 ## Gmail notification settings on Android
 
-1. Open the Gmail app and tap **Menu**, then **Settings**.
+1. In the Gmail app, go to **Menu** > **Settings**.
 2. Tap **Email notifications**, then **Notifications**.
 3. Choose **All**, **High priority only**, or **None**.
 
@@ -81,7 +81,7 @@ For sound, go to **Email notifications** > **Notification sounds**. To cut off e
 
 To silence the sound and keep the banner, open **Notification sounds** on the same screen and choose **None**. For complete silence, turn off **Allow Notifications** in step 1 instead. That covers every account in the Gmail app.
 
-On both kinds of phone, the settings inside the Gmail app belong to one account at a time. If you have work and personal Gmail in the same app, set each one. The two do not have to match.
+On both kinds of phone, the settings inside the Gmail app belong to one account at a time. If you have work and personal Gmail in the same app, set each one. The two do not have to match, so you can quiet the work account on Friday evening and leave the personal one alone. For the rest of that boundary, see [email after hours](/blog/email-after-hours/).
 
 For other mail apps and for phone-wide settings, see [how to turn off email notifications on every device](/blog/turn-off-email-notifications/).
 
@@ -93,15 +93,15 @@ This is the most useful setup if a small number of senders matter much more than
 
 Filters are [made on a computer](https://support.google.com/mail/answer/6579?hl=en), so do this part in a browser.
 
-1. In the left sidebar, next to "Labels", click **Create new label**. Name it `VIP` and click **Create**.
+1. Make a label called `VIP`: click **Create new label** beside "Labels" in the sidebar, type the name and click **Create**.
 2. In the search box, click **Show search options**.
-3. In **From**, enter the addresses you care about, separated by `OR`. For example: `amy@example.com OR school@example.org`.
+3. In **From**, enter the addresses you care about, separated by `OR`. For example: `manager@example.com OR bigclient.com`, where the second part covers everyone at that client.
 4. Click **Search** and see whether the results look right.
 5. Open the search options again and click **Create filter**.
 6. Check **Apply the label** and choose `VIP`. Leave **Skip the Inbox (Archive it)** unchecked.
 7. Click **Create filter**.
 
-To add or remove someone later, go to **Settings** > **See all settings** > **Filters and Blocked Addresses** and click **Edit** beside the filter. Change the addresses, click **Continue**, then **Update filter**. Our guide to [Gmail filters](/blog/best-gmail-filters/) has more on building these.
+To add or remove someone later, go to **Settings** > **See all settings** > **Filters and Blocked Addresses** and click **Edit** beside the filter. Change the addresses, click **Continue**, then **Update filter**. For other ones to build, see [12 Gmail filters](/blog/best-gmail-filters/).
 
 ### On Android: turn on alerts for that label
 
@@ -115,29 +115,27 @@ Step 5 keeps everyone else quiet. We did not find that step on Google's help pag
 
 ### On an iPhone: use VIPs in Apple's Mail app
 
-Google describes no alerts for a single label on the iPhone, so **High priority only** is as close as the Gmail app gets. Apple's Mail app can do it, provided your Gmail account is also set up there.
+Google describes no alerts for a single label on the iPhone, so **High priority only** is as close as the Gmail app gets. Apple's Mail app can do it, provided your Gmail account is also set up there. With a work account, ask first, because your IT team may have to approve another mail app.
 
-1. In Mail, open a message from the person and tap their name at the top.
+1. In Mail, open any message the person sent you and tap the sender's name.
 2. Tap **View Contact Card**, then **Add to VIP**.
-3. In the list of mailboxes, tap the Info button next to **VIP**, then **VIP Alerts**, and [choose the alerts you want](https://support.apple.com/en-us/104971).
-4. Now silence everyone else. In the iPhone's **Settings** app, go to **Apps** > **Mail** > **Notifications** > **Customize Notifications**, tap your Gmail account and [turn off **Alerts**](https://support.apple.com/en-us/108412).
+3. Go back to your mailboxes, tap the Info button beside **VIP** and open **VIP Alerts** to [choose the alerts you want](https://support.apple.com/en-us/104971).
+4. Now silence everyone else. The switch is in the iPhone's **Settings** app, under **Apps** > **Mail** > **Notifications** > **Customize Notifications**. Tap your Gmail account and [turn off **Alerts**](https://support.apple.com/en-us/108412).
 5. Turn off **Allow Notifications** for the Gmail app, so that you do not hear about the same email twice.
 
 Test this one in the same way, and see how long the alert takes to arrive.
 
 ### Who belongs on the list
 
-Keep it short. A fair test is this: *if this person emails at 2 p.m. and I see it at 5 p.m., does something go wrong?* You may be left with a manager, a child's school and perhaps one client in a busy week. Add a client while a project is live and take them off when it ends.
+Keep it short. A fair test is this: *if this person emails at 2 p.m. and I see it at 5 p.m., does something go wrong?* You may be left with your manager, a cofounder and one client whose launch is this week. Add a client while a project is live and take them off when it ends. If your list runs to a board, direct reports and several key customers, [sort them into lanes](/blog/email-management-for-executives/) and let only the first lane interrupt you.
 
 If someone regularly needs you within minutes, email is the wrong channel for it. Ask them to call.
-
-<!-- quote -->
 
 ## What the research says about switching alerts off
 
 Fewer alerts seem to help, but complete silence does not suit everybody. In [an experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), those whose phone notifications came in three batches a day felt more attentive and in a better mood than those who got them as usual. Those who got none gained little and felt more anxious. Both groups worried more about missing something. The study covered every kind of phone notification, so email was only part of it.
 
-Some people also check more once the alerts stop. When [Microsoft researchers switched off office workers' email alerts](/blog/turn-off-email-notifications/), some focused better and others kept opening the inbox to look. If you catch yourself doing that every ten minutes "just in case", you have swapped one interruption for another. A short VIP list, or a set time for the next check, may suit you better than silence.
+Some people also check more once the alerts stop. When [Microsoft researchers switched off office workers' email alerts](/blog/turn-off-email-notifications/), some seemed to focus better, while others opened the inbox more often than before. If you catch yourself doing that every ten minutes "just in case", you have swapped one interruption for another. A short VIP list, or a set time for the next check, may suit you better than silence.
 
 <!-- cta -->
 
@@ -149,9 +147,11 @@ Fewer Gmail notifications only feel safe if you know when you will next look. Ch
 2. **Tell the people who rely on you.** One line will do: "I check email around 10, 1 and 4. If it is urgent, call me."
 3. **Clear what piled up at each check,** so that nothing waits on an alert you have turned off.
 
-Our guide to [email batching](/blog/email-batching/) goes through schedules for different kinds of work.
+You will find schedules for different kinds of work in [email batching](/blog/email-batching/).
 
 None of these settings change when mail arrives, only whether you hear about it. If you open Gmail between checks, the new mail will be there, so close the tab as well.
+
+<!-- quote -->
 
 ## Do these three things now
 
@@ -159,7 +159,7 @@ None of these settings change when mail arrives, only whether you hear about it.
 2. On your computer, choose **Mail notifications off**, or **Important mail notifications on** with the sound set to **None**. Then save.
 3. Put your next email check in your calendar.
 
-Leave the settings alone for a week, then look back. If something important reached you late, add that sender to your VIP list. If you have no list, ask them to call when a message cannot wait. For what to do about badges, sounds and summaries more generally, read our [notification best practices](/blog/email-notification-best-practices/), and find more setup guides in the [Gmail category](/blog/category/gmail/).
+Leave the settings alone for a week, then look back. If something important reached you late, add that sender to your VIP list. If you have no list, ask them to call when a message cannot wait. For badges, sounds and a table of which messages deserve an alert, read our [notification best practices](/blog/email-notification-best-practices/). More setup guides are in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 

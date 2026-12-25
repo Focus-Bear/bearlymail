@@ -1,34 +1,34 @@
 ---
 title: "The Best AI Email Assistants Compared"
-description: "Compare the best AI email assistant options by what each one automates, which inboxes it supports, what it costs and who has the final say on sending."
+description: "The best AI email assistants for a work inbox, compared by what each one does without asking, which mailboxes it supports and what it costs."
 date: 2026-12-25
 category: email-tools
 keyword: best ai email assistant
 keywords: [best ai email assistant for gmail, best ai email assistant for outlook, ai email assistant comparison]
 imageAlt: "Close-up of the round keys of an old black typewriter on a wooden desk"
 takeaways:
-  - "Try the AI you already have first. Personal Gmail includes free thread summaries and drafting, and Copilot in Outlook comes with most Microsoft 365 plans."
+  - "Try the AI your company already pays for. Gemini's thread summaries and drafting come with Google Workspace's Business and Enterprise editions, and part of Copilot in Outlook comes with any Microsoft 365 work subscription."
   - "For replies drafted before you open the thread, Superhuman's Email Assistant was the cheapest we found, at $12 a month billed yearly. Fyxer costs $37 on the same terms and adds meeting notes."
   - "Cora and Shortwave need a Gmail account. Fyxer, Jace AI, Inbox Zero and both Superhuman products also work with Outlook."
   - "Compare what each tool does without asking. Fyxer and Cora move mail out of your inbox from the first day, and Copilot's chat can delete up to five emails without a confirmation."
   - "Test with 20 emails that arrive during the trial. One important message filed out of sight is reason enough to turn off archiving."
 faq:
   - q: "What is the best AI email assistant for Gmail?"
-    a: "Gemini, to begin with, because thread summaries and Help me write are free on a personal account. If you want replies drafted before you open a message, Superhuman's Email Assistant, Fyxer, Jace AI, Inbox Zero and Cora all do that in Gmail. Cora also turns low-priority mail into two summaries a day. Shortwave replaces Gmail's screen with its own app."
+    a: "Gemini, to begin with, because thread summaries and Help me write are part of every Google Workspace Business and Enterprise edition. If you want replies drafted before you open a message, Superhuman's Email Assistant, Fyxer, Jace AI, Inbox Zero and Cora all do that in Gmail. Cora also turns low-priority mail into two summaries a day. Shortwave replaces Gmail's screen with its own app."
   - q: "What is the best AI email assistant for Outlook?"
     a: "Copilot in Outlook is the one to try first. It summarizes threads, writes drafts and comments on your own writing. For drafts that are ready before you look, Superhuman's Email Assistant, Fyxer, Jace AI and Inbox Zero all work inside Outlook. Cora and Shortwave do not support it. Ask your IT team before you connect any of them to a work mailbox."
   - q: "How much does an AI email assistant cost?"
-    a: "Nothing, if Gmail's free features or Shortwave's free plan are enough for you. Among the separate products here, the cheapest paid plans run from $5 a month for BearlyMail, our own, to $37 for Fyxer. In between are Superhuman's Email Assistant ($12), Shortwave ($18), Jace AI, Inbox Zero and Cora ($20 each) and Superhuman Mail ($25). Most of those prices assume yearly billing."
+    a: "Nothing extra, if the Gemini or Copilot features in your company's plan are enough. The full Copilot license is $30 per user a month. The cheapest paid plans of the separate products run from $5 a month for BearlyMail, our own, to $37 for Fyxer. In between are Superhuman's Email Assistant ($12), Shortwave ($18), Jace AI, Inbox Zero and Cora ($20 each) and Superhuman Mail ($25)."
   - q: "Which AI email assistants work on a phone?"
     a: "Gemini and Copilot are built into the Gmail and Outlook phone apps. Shortwave and Superhuman Mail have iPhone and Android apps. Inbox Zero has one for iPhone, and an Android app that it says is due for an update. Jace has none, but its drafts and labels appear in the mail app you use. BearlyMail, our own product, runs in a phone's browser and sends no alerts."
 quote: "An AI chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the bot had misunderstood the tax code. So I'm happy to have AI explain things to me. I just don't let it have the last word."
 cta:
   heading: "An assistant for the mail that can wait"
-  text: "BearlyMail scores each email from 0 to 100, learns categories from your own mail and saves the non-urgent messages for set times of day. Long threads come with a summary. It works with Gmail, Microsoft 365, Zoho Mail and other IMAP accounts."
+  text: "BearlyMail gives each email a priority score, learns categories from your own mail and saves the non-urgent messages for set times of day. Long threads come with a summary, and suggested replies wait for you to edit and send."
   inline: "BearlyMail, our own app, takes over the sorting. It ranks each email, holds the non-urgent ones until the times you choose, and leaves every send to you unless you set up automatic replies. The 7-day trial needs no card."
 ---
 
-The best AI email assistant to try first is the one already in your mailbox: Gemini in Gmail, where summaries and drafting are free, or Copilot in Outlook, which comes with most Microsoft 365 plans. Pay for another only when you can name the job the built-in one does not do. This is our shortlist, job by job:
+The best AI email assistant to try first is the one your company already pays for: Gemini in Gmail, which comes with every Google Workspace Business and Enterprise edition, or Copilot in Outlook, which every Microsoft 365 work subscriber has in some form. Pay for another only when you can name the job the built-in one does not do. This is our shortlist, job by job:
 
 - **Replies drafted before you open the thread:** Superhuman's Email Assistant, or Fyxer if you also want meeting notes
 - **Drafts that use old threads and attachments:** Jace AI
@@ -43,8 +43,8 @@ We compared the features and prices that each vendor published in December 2026.
 
 | Assistant | Sorts mail | Summarizes | Drafts replies | Works with | Price per month (December 2026) |
 | --- | --- | --- | --- | --- | --- |
-| Gemini in Gmail | A to-do view (US, paid plans) | Yes | When you ask | Gmail | Free basics; [more from $4.99](https://gemini.google/us/subscriptions/?hl=en) in the US |
-| Copilot in Outlook | On command (work and school accounts) | Yes | When you ask | Outlook | Part of Microsoft 365; [Personal is $9.99](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products) in the US |
+| Gemini in Gmail | A to-do view (US, eligible plans) | Yes | When you ask | Gmail | [Included](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) in Workspace Business and Enterprise |
+| Copilot in Outlook | On command | Yes | When you ask | Outlook | Basics included at work; full license [$30, billed yearly](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise) |
 | Superhuman Email Assistant | Labels, archives | Daily recap | In advance | Gmail, Outlook | [$15, or $12 billed yearly](https://superhuman.com/plans) |
 | Fyxer | Labels, files | Daily briefing | In advance | Gmail, Outlook | [$49, or $37 billed yearly](https://www.fyxer.com/pricing) |
 | Jace AI | Labels | Yes | In advance | Gmail, Outlook | [$25, or $20 billed yearly](https://jace.ai/pricing) |
@@ -52,15 +52,17 @@ We compared the features and prices that each vendor published in December 2026.
 | Cora | Archives what needs no reply | Two Briefs a day | In advance | Gmail | [$20 billed yearly](https://cora.computer/) |
 | Shortwave | Bundles, tabs, AI filters | Yes | When you ask | Gmail | [Free; Pro $18, Business $30](https://www.shortwave.com/pricing/) |
 | Superhuman Mail | Labels, archives | Yes | In advance on the $33 plan | Gmail, Outlook | [From $25 billed yearly](https://superhuman.com/plans/mail) |
-| BearlyMail (our product) | Scores 0 to 100, batches | Yes | When you ask | Gmail, Microsoft 365, Zoho Mail, other IMAP accounts | $5; 7-day trial, then AI on 100 emails a month |
+| BearlyMail (our product) | Priority scores, batches | Yes | When you open or star an email | Gmail, Microsoft 365, Zoho Mail | $5; 7-day trial, then AI on 100 emails a month |
 
 **In advance** means that a draft is waiting when you open the thread. **When you ask** covers prompts, buttons and one-click suggestions. Prices are per user, as each vendor shows them, and several pages write "$" without saying whose dollar it is.
 
 ## Built-in assistants: try these first
 
+At work there is a practical reason to begin here. Google or Microsoft already hosts your mail, so your company has no new supplier to approve. Everything further down needs access to your mailbox, and your IT team may want to clear that first. We have written [a message you can send them](/blog/ai-email-assistant/#a-message-to-it-you-can-copy).
+
 ### Gemini in Gmail
 
-[Google's own table](https://support.google.com/mail/answer/16831098?hl=en) gives personal accounts three Gemini features for nothing: thread summaries, Help me write and, in the US, Suggested Replies. Paid Google AI plans and eligible Workspace plans add a proofreader, answers to questions you type in the search box, and AI Inbox. AI Inbox is still a beta, limited to the US and English. It lists to-dos and topics from your Primary tab in a view of its own and leaves your normal inbox as it was.
+On Google Workspace, [every Business and Enterprise edition](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) has thread summaries, Help me write, Suggested Replies, a proofreader and answers to questions you type in the search box. A personal Gmail address that you use for work gets [the first two free](https://support.google.com/mail/answer/16831098?hl=en). AI Inbox needs an eligible plan and is still a beta, limited to the US and English. It lists to-dos and topics from your Primary tab in a view of its own and leaves your normal inbox as it was.
 
 **Try it today:** find a long thread on your computer and use the **Summarize this email** button at the top. No button? [What Gemini in Gmail does](/blog/gmail-ai-inbox-and-gemini/) shows which settings to check.
 
@@ -68,13 +70,13 @@ We compared the features and prices that each vendor published in December 2026.
 
 ### Copilot in Outlook
 
-Copilot [summarizes threads, writes drafts and comments on yours](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook). [Every Microsoft 365 subscriber at work or school](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have) has some of it. Home users need Microsoft 365 Personal, Family or Premium. Microsoft has to host the mailbox, so Copilot skips a Gmail account that you read in Outlook.
+Copilot [summarizes threads, writes drafts and comments on yours](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook). [Every Microsoft 365 work subscriber](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have) has some of it. Microsoft has to host the mailbox, so Copilot skips a Gmail account that you read in Outlook.
 
-Work and school accounts also get a chat. It can set up an inbox rule, and it can flag, move or delete messages if you give the command in English. Word it carefully. Copilot [asks you to confirm](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook) only when more than five emails are affected.
+There is also a chat. It can set up an inbox rule, and it can flag, move or delete messages if you give the command in English. Word it carefully. Copilot [asks you to confirm](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook) only when more than five emails are affected.
 
 It is the only product here with a controlled trial that we could find. In the second half of a six-month test at 66 large companies, workers given Copilot used Outlook for [1.4 fewer hours a week](https://arxiv.org/abs/2504.11436), about 12% less than the others. Microsoft ran the test, which could not judge the quality of the replies.
 
-Do not choose Copilot for Prioritize my inbox. Microsoft [started to remove that feature in October 2026](https://mc.merill.net/message/MC1519861), and the last of it should be gone by the end of March 2027. Our [guide to Copilot in Outlook](/blog/copilot-in-outlook/) covers what stays.
+Ignore older reviews that praise Prioritize my inbox. Microsoft [started to remove it in October 2026](https://mc.merill.net/message/MC1519861) and plans to finish by the end of March 2027. [Copilot in Outlook](/blog/copilot-in-outlook/) covers what stays.
 
 **Look elsewhere if** you want drafts prepared before you open a thread, or your mail is not with Microsoft.
 
@@ -132,17 +134,17 @@ The free plan includes the assistant, with limited use. Filters written in plain
 
 ### Superhuman Mail: for speed
 
-[Superhuman Mail](https://superhuman.com/products/mail) is a keyboard-driven app for Gmail and Outlook accounts. AI that labels, archives and summarizes comes with every plan. Drafts that are ready in advance need Business, and we found no trial on the plans page. More apps of this kind, including cheaper ones, are in [Superhuman alternatives](/blog/superhuman-alternatives/).
+[Superhuman Mail](https://superhuman.com/products/mail) is a keyboard-driven app for Gmail and Outlook accounts. AI that labels, archives and summarizes comes with every plan. Drafts that are ready in advance need Business, and the plans page mentions no trial. More apps of this kind, including cheaper ones, are in [Superhuman alternatives](/blog/superhuman-alternatives/).
 
 **Best for** people who live in their inbox and will learn the shortcuts. **Look elsewhere if** you want to keep the Gmail or Outlook screen. The Email Assistant above was made for that.
 
 ### BearlyMail: for fewer interruptions
 
-This is our own product. BearlyMail uses AI mainly to decide what can wait. It scores new mail out of 100. The non-urgent part arrives in two to four deliveries a day, at hours you pick. Mail that scores 75 or more is in your inbox within minutes, and so are time-critical messages and new replies on starred threads. It also summarizes threads and suggests replies when you ask.
+This is our own product. BearlyMail uses AI mainly to decide what can wait. It gives new email a priority score. The non-urgent part arrives in two to four deliveries a day, at hours you pick. Mail that scores 75 or more is in your inbox within minutes, and so are time-critical messages. It also summarizes threads, and suggests a reply when you open or star one.
 
 Know the limits first. There is no phone app, only the browser, and no alert of any kind, so an urgent email waits until you look. Held mail is still there to see in Gmail or Outlook. For the quiet to last, you have to read your mail in BearlyMail and mute the other app. A wrong score can also delay a message you needed.
 
-Plans cost $5, $15 and $40 a month, for 3,000, 10,000 and 30,000 emails processed by AI. You sign up with a Google, Microsoft or Zoho account, and the trial needs no card. Without a plan afterward, the AI covers 100 emails a month. [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) compares it with the app above.
+Plans cost $5, $15 and $40 a month, for 3,000, 10,000 and 30,000 emails processed by AI. You sign up with a Google, Microsoft or Zoho account, and the trial needs no card. [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) compares it with the app above.
 
 **Best for** people who are distracted by email more than slowed down by it. **Look elsewhere if** you want meeting notes, alerts, or an assistant that stays inside Gmail or Outlook.
 
@@ -163,9 +165,9 @@ When a tool labels or drafts something badly, you notice and fix it. When it arc
 | Superhuman Mail | Yes, with Auto Archive | Its product page says the AI can, if you want |
 | BearlyMail (our product) | Holds non-urgent mail for the next delivery | Not its drafts. Automatic replies can, if you set them up |
 
-With any of them, we would leave labels and drafts on. Archiving and delays are fine too, if you look through what was moved once a day for the first two weeks. Keep sending and deleting for yourself.
+With any of them, we would leave labels and drafts on. Archiving and delays are fine too, if you look through what was moved at the end of each day for the first two weeks. Keep sending and deleting for yourself.
 
-ChatGPT and Claude can connect to a mailbox as well, and they begin from different settings. ChatGPT [goes ahead with low-risk actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) unless you choose **Always ask**. Claude's Gmail tools [wait for approval before they change anything](https://claude.com/docs/connectors/google/gmail), but a new conversation can start in Auto mode, where it may act without asking, so choose **Manual**. [Using ChatGPT and Claude for email](/blog/chatgpt-and-claude-for-email/) walks through both.
+ChatGPT and Claude can connect to a mailbox as well. To make them stop before they change anything, choose [**Always ask**](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) in ChatGPT and [**Manual**](https://claude.com/docs/connectors/google/gmail) in Claude. [Using ChatGPT and Claude for email](/blog/chatgpt-and-claude-for-email/) walks through both.
 
 One more risk comes with any tool that reads mail from strangers and can act on it: a message can carry hidden instructions meant for the AI. [AI email agents](/blog/ai-email-agents/) explains which limits help.
 
@@ -174,11 +176,13 @@ One more risk comes with any tool that reads mail from strangers and can act on 
 ## How to choose and test one
 
 1. **Write down one job.** For example: "Draft replies to routine client questions." A tool that cannot do that job is off the list, whatever else it offers.
-2. **Check your mailbox and your employer's rules.** Cora and Shortwave are out if you use Outlook. At work, ask IT before you connect anything that reads mail.
+2. **Check your mailbox and get approval.** Cora and Shortwave are out if you use Outlook. Wait for IT's answer before you start a trial, because most of them last only seven days.
 3. **Read the privacy page.** Find out which AI companies see your mail, how long it is kept and whether it trains a model. Cora names Google, Anthropic and OpenAI, and [our privacy page](/privacy) lists the providers BearlyMail uses. The [AI email privacy checklist](/blog/ai-email-privacy/) has the other questions.
 4. **Note when the trial ends.** Fyxer, Jace, Inbox Zero, Cora and BearlyMail give you 7 days, Shortwave 14 and Superhuman's Email Assistant 30. Jace and Inbox Zero ask for a card first.
 5. **Check 20 emails on the third day.** Take messages that came in after you connected the tool, because some leave older mail alone. Mark each label, summary or draft as right, fixable or wrong.
 6. **Weigh the mistakes.** A clumsy draft costs you a minute of editing. An important email filed out of sight can cost you a client. If you find even one of those among the 20, turn off automatic archiving or drop the tool.
+
+Use messages from your own week for that test. A vendor's demo shows the tool doing jobs you may never have.
 
 <!-- quote -->
 
@@ -187,8 +191,8 @@ A built-in assistant takes five minutes to check. Have it summarize three long t
 ## Sources
 
 - Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.
-- Google (2026). [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en), [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) and [Google AI plans, US](https://gemini.google/us/subscriptions/?hl=en).
-- Microsoft (2026). [Frequently asked questions about Copilot in Outlook](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook), [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), [What Copilot license do I have](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have) and [plan comparison](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products).
+- Google (2026). [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise), [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en) and [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop).
+- Microsoft (2026). [Frequently asked questions about Copilot in Outlook](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook), [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), [What Copilot license do I have](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have) and [Microsoft 365 Copilot for enterprise](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise).
 - Microsoft 365 Message Center, via public archive (October 2026). [MC1519861: Copilot Prioritize feature will be retired](https://mc.merill.net/message/MC1519861).
 - Superhuman (2026). [Email Assistant](https://superhuman.com/agents/email-assistant), [suite plans](https://superhuman.com/plans), [Superhuman Mail](https://superhuman.com/products/mail) and [Mail plans](https://superhuman.com/plans/mail).
 - Fyxer (2026). [Home page](https://www.fyxer.com/), [pricing](https://www.fyxer.com/pricing) and [Where did my emails go?](https://support.fyxer.com/article/where-did-my-emails-go)

@@ -23,30 +23,34 @@ faq:
 quote: "I used to love Slack, and I was proud of keeping the unread badge at zero. Then I noticed I'd rebuilt the same habit I already had with email. Now I use a stripped-down web version with the channel list hidden, so I can message one person without seeing what everybody else is up to."
 cta:
   heading: "Make email the calm channel"
-  text: "BearlyMail sorts the client, supplier and formal mail that stays in email. It scores each message from 0 to 100, summarizes long threads, and shows which ones are waiting on somebody else."
+  text: "BearlyMail sorts the client, supplier and formal mail that stays in email. It gives each message a priority score, summarizes long threads, and shows which ones are waiting on somebody else."
   inline: "If email is the channel for things that can wait a day, it should behave that way. BearlyMail delivers non-urgent email in two, three or four batches a day, at times you pick. A message that scores 75 or more does not wait for the next one."
 ---
 
 The short answer to email vs Slack: use email for people outside your company, for decisions and records, and for anything that can wait a day. Use Slack (or Teams, or any chat tool) for quick internal questions and for coordinating something that is happening now. If it is an emergency, use neither and call.
 
-The harder part is getting a team to agree on it. Below are a decision table, what the interruption research does and does not show, and a channel agreement you can paste into a shared document. With only five minutes, settle [one kind of message](#try-this-today).
+The harder part is getting a team to agree on it, so there is [a channel agreement](#a-channel-agreement-you-can-copy) below that you can paste into a shared document. With only five minutes, settle [one kind of message](#try-this-today).
 
 ## Email vs Slack: the decision table
 
-These are suggested conventions. They come from how the tools work, and no study has ranked them, so adjust them to your team.
+These suggestions come from how the tools work, so adjust them to your team.
 
 | Situation | Use | Why |
 | --- | --- | --- |
 | Client, supplier or job applicant | Email | They have it, and you both keep a copy |
 | Quick question with a one-line answer | Slack, in a channel | Others can answer, and others can learn from it |
-| Decision that people will ask about later | Email or a shared document | Easier to find and to forward |
-| Coordinating something live today | Slack | Short messages, several people, fast turns |
+| Decision that people will ask about later | Email, or a [decision log](/blog/product-manager-email/) | Easier to find and to forward |
+| Approval of a price, a hire or a contract | Email | It shows who approved what, and when |
+| Release or event happening today | Slack | Short messages, several people, fast turns |
+| Pull request waiting for review | The code tool, then a channel if it blocks someone today | [GitHub can already email the reviewer](/blog/engineering-manager-email/) |
 | Explanation longer than a few paragraphs | Email or a document | Long chat messages are easy to skim and lose |
 | Sensitive feedback or conflict | A conversation | Text strips out tone in both tools |
 | Passwords and other secrets | Neither, use a password manager | Both tools keep a copy that others may be able to search |
 | FYI to the whole company | Email or an announcement channel | One place, no replies needed |
-| Weekly status | Shared document | It gets read on the reader's schedule |
+| Weekly status | Shared document, or one weekly email | It gets read on the reader's schedule |
 | Server down, building locked, client at the door | Phone call | Nobody should have to monitor a tool for this |
+
+Here is how the two fit together on a hypothetical release day at a ten-person software company. A customer emails that their export fails. The reply stays in email, because the customer is outside the company, and support posts a link in #release. The engineers find the cause there in twenty short messages. The product manager decides to ship everything else today and the export on Thursday, writes that in the decision log, and emails the customer the date. A week later, nobody has to search #release to find out what was agreed.
 
 If you keep nothing else from the table, ask two questions before you write. **Does it need an answer today?** If no, email is fine. **Will anyone need to find this in six months?** If yes, keep it out of chat, or copy the outcome somewhere durable.
 
@@ -74,13 +78,11 @@ Probably not by itself. Moving messages to Slack can shrink your inbox while the
 
 Chat also seems harder to put off. One older study compared the two side by side, by [logging what 27 people at one software company did for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). When an email alert appeared, they went to it within 15 seconds about 41 percent of the time. For chat alerts it was about 71 percent. The detour was long either way: nine and a half minutes on average for email and eight for chat. These were the chat programs of 2007, so trust the direction more than the exact figures.
 
-The channel may not change how an interruption feels, either. In a [lab experiment with 48 people](https://ics.uci.edu/~gmark/chi08-mark.pdf), mostly students, some were interrupted by phone and some by instant message while they answered email. The interruptions left them more stressed and more pressed for time, and it made no difference which of the two they got.
-
 There is something on the other side of the scale. In a [diary study of 174 employees](https://doi.org/10.1002/job.2239), feeling interrupted by online messages went with time pressure and a worse mood, but answering them also went with a sense of getting things done. That may be one reason chat is hard to close.
 
 <!-- quote -->
 
-Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](https://www.city-journal.org/article/inboxed): work run through a constant flow of unscheduled messages. By that argument, swapping email for Slack leaves the way of working alone. More on the research is in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
+Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](https://www.city-journal.org/article/inboxed): work run through a constant flow of unscheduled messages. By that argument, swapping email for Slack changes the tool and keeps the way of working. More on the research is in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
 
 ## A channel agreement you can copy
 
@@ -142,7 +144,6 @@ If Slack itself is filling your inbox with notification emails, you can have the
 - **Regulated work** may dictate which tool holds the record. Your compliance rules beat any table here.
 - **Teams spread across time zones** often do better treating chat as slow by default, since someone is always asleep.
 - **Very small teams** can run on almost no email internally. They still need a place to write decisions down.
-- **Some people find chat easier than email**, and others find it much harder to ignore. Ask before you set a rule for everyone.
 
 ## Try this today
 
@@ -159,6 +160,5 @@ More guides on working with colleagues are in the [email at work](/blog/category
 - Slack Help Center. [Send, schedule and draft messages](https://slack.com/help/articles/201457107-Send-schedule-and-draft-messages).
 - Microsoft (2025). [Work Trend Index Special Report: Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday).
 - Iqbal, S. T., and Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
-- Mark, G., Gudith, D., and Klocke, U. (2008). [The Cost of Interrupted Work: More Speed and Stress](https://ics.uci.edu/~gmark/chi08-mark.pdf). Proceedings of CHI 2008, 107-110.
 - Sonnentag, S., Reinecke, L., Mata, J., and Vorderer, P. (2018). [Feeling interrupted - being responsive: How online messages relate to affect at work](https://doi.org/10.1002/job.2239). Journal of Organizational Behavior, 39(3), 369-383.
 - Jones, B. (2021). [Inboxed](https://www.city-journal.org/article/inboxed). City Journal. A review of Cal Newport's A World Without Email.

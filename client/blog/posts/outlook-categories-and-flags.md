@@ -1,6 +1,6 @@
 ---
 title: "Outlook Categories and Flags: A System That Makes Sense"
-description: "Use Outlook categories for what an email is and flags for what you owe. Steps for new, classic and web Outlook, plus how flags reach Microsoft To Do."
+description: "Use Outlook categories for what an email is and flags for what you owe. Six categories to copy, and the steps for new, classic and web Outlook."
 date: 2026-12-25
 category: outlook
 keyword: outlook categories
@@ -11,22 +11,23 @@ takeaways:
   - "Keep to five or six categories. Outlook's Categorize menu only shows your most recently used ones, so a long list slows you down."
   - "Flagged emails from a Microsoft-hosted mailbox appear as tasks in Microsoft To Do's Flagged email list."
   - "Categories do not work on IMAP accounts, and classic rules that assign a category only run while classic Outlook is open."
+  - "Choose names you would not mind others reading. A delegate can see your category list, and recipients might see the categories on mail you send."
 faq:
   - q: "What is the difference between categories and flags in Outlook?"
     a: "A category is a named color label that groups related items, and an email can carry several at once. A flag marks a message for follow-up and can carry a due date and reminder. A workable split is to use categories to describe the email and flags to mark the ones that need action from you."
   - q: "How do I create a color category in Outlook?"
-    a: "In new Outlook and Outlook on the web, select Categorize on the ribbon, then New category, type a name and save. In classic Outlook, go to Tags, Categorize, All Categories, select New, then name it, pick a color and optionally a shortcut key. Microsoft documents both paths on its color categories help page."
+    a: "In new Outlook and Outlook on the web, select Categorize on the ribbon, then New category, type a name and save. In classic Outlook, go to Tags, Categorize, All Categories, select New, then name it, pick a color and optionally a shortcut key. Use a name that says something, such as Waiting on, in place of defaults like Red Category."
   - q: "Can other people see my Outlook categories?"
-    a: "On mail you receive, no. Microsoft's training page says categories are only seen by you. Its best-practices guide adds a warning for mail you send: recipients might be able to see the categories on it. To be safe, label a message you wrote after it has gone, on the copy in Sent Items, and pick names you would not mind a client reading."
+    a: "Mostly no. Microsoft's training page says categories are only seen by you. There are two exceptions. A delegate, such as an assistant, can view your category list in new Outlook. And Microsoft's best-practices guide warns that recipients might see the categories on mail you send, so label those messages afterward, on the copy in Sent Items."
   - q: "Why can't I assign categories in Outlook?"
     a: "Check the account type first. Microsoft says that an IMAP account in Outlook does not support categories. If Categorize works for one of your accounts and is missing for another, look at how the second one was added. In classic Outlook, if a right-click shows only flag options, right-click the blank space beside the sender's name instead."
-  - q: "How many Outlook categories should I have?"
-    a: "Microsoft's pages recommend no particular number. We suggest five or six. The Categorize menu shows only your most recently used categories (ten in classic Outlook), with the others behind a second click. A short list that you apply every time will help you more than twenty names you have to hunt through."
+  - q: "Why does my search for flagged or categorized email find nothing?"
+    a: "In classic Outlook, from Version 2609, the Flagged and Categorized buttons on the Search ribbon could return nothing even though the mail was there. Microsoft's note of December 14, 2026 says it has undone the change behind the category fault and fixed flag searches in Version 2611. Update and restart Outlook. New Outlook and the web version were not affected."
 quote: "In Gmail I used a blue star for urgent replies and a yellow one for the less urgent kind. It looked very organized. But a row of blue stars is still only a row of blue stars. Colors are good at saying what something is and bad at saying what to do next."
 cta:
   heading: "When everything is flagged Today"
   text: "Star an email in BearlyMail and it joins your Action view, which is sorted by priority, so you can see where to begin. It works with Outlook and Microsoft 365 accounts."
-  inline: "To Do shows what you flagged, and you still have to decide what comes first. BearlyMail puts a score from 0 to 100 on every message, and threads where you are waiting on someone get a Follow Up view of their own."
+  inline: "To Do shows what you flagged, and you still have to decide what comes first. BearlyMail puts a priority score on every message, and threads where you are waiting on someone get a Follow Up view of their own."
 ---
 
 Use Outlook categories to say what kind of email something is (a client, a project, a receipt), and flags to say "I owe something on this", ideally with a date. An invoice you have to approve by Friday gets both: the **Receipts and admin** category and a flag for Friday. Once you approve it, the flag is marked complete and the category stays.
@@ -48,18 +49,19 @@ A [flag](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-fol
 | Appears in Microsoft To Do | No | Yes, if Microsoft hosts the mailbox |
 | Works on IMAP accounts | No | Partly (classic Outlook cannot set dates or change flag text) |
 
-If one of your accounts is connected over IMAP, plan around that last row. Microsoft says you cannot assign categories to items in an IMAP account at all.
-
 ## A simple system: categories describe, flags commit
 
-This is our suggestion, so adjust the names to suit your work. Microsoft's own [best-practices guide](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) goes further, with a category for each person you meet regularly.
+Copy these six categories and change the names to suit your work:
 
-**Categories (five or six, no more):**
+| Category | Color | Put it on |
+| --- | --- | --- |
+| **Client: Acme** and **Client: Birch**, your two main clients or projects | Two shades of green | Mail you will want to see together |
+| **1:1 Dana**, your manager or a direct report | Purple | Anything to raise when you next meet |
+| **Waiting on** | Orange | Threads where you have done your part and need something back |
+| **Receipts and admin** | Gray | Invoices, bookings, HR forms |
+| **Read later** | Blue | Long reads with no deadline |
 
-- One per major client or project you search for often, up to three.
-- **Waiting on**: you have done your part and need something back.
-- **Receipts and admin**: invoices, bookings, HR forms.
-- **Read later**: long reads with no deadline.
+The 1:1 category, and similar colors for similar categories, are ideas from Microsoft's [best-practices guide](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook). If you manage a team, make one per direct report in place of the clients.
 
 **Flags:**
 
@@ -74,8 +76,8 @@ Here is the system applied to five ordinary emails:
 | A client asks for a revised quote by Thursday | Client: Acme | Thursday |
 | You have sent the quote and need a yes | Client: Acme, plus Waiting on | None |
 | An invoice is due on the 30th | Receipts and admin | A few working days before the 30th |
-| Your train booking is confirmed | Receipts and admin | None |
-| A 40-page industry report arrives | Read later | None |
+| Your flight to a client workshop is confirmed | Receipts and admin | None |
+| Dana mentions next year's headcount, nothing urgent | 1:1 Dana | None |
 
 Mail in **Waiting on** has no flag to remind you, so look through that category twice a week.
 
@@ -83,11 +85,9 @@ Why cap the list? In classic Outlook the Categorize menu shows the ten most rece
 
 If you find yourself wanting a category called "Urgent" or "To do", that is a flag. If you want to flag something "just so I can find it again", that is a category, or a search. For the wider question of whether to file at all, see [email folders vs search](/blog/email-folders-vs-search/).
 
-<!-- quote -->
-
 ## How to set up color categories in each Outlook version
 
-Not sure which Outlook you have on Windows? Look for **Settings** on the ribbon. If it is there, you have new Outlook. If it is missing, you have classic. The [guide to organizing your Outlook inbox](/blog/how-to-organize-outlook-inbox/) covers the differences in more depth.
+On Windows, a **Settings** button on the ribbon means new Outlook. Without one, follow the classic steps. [Organizing your Outlook inbox](/blog/how-to-organize-outlook-inbox/) covers the other differences.
 
 ### New Outlook for Windows and Outlook on the web
 
@@ -102,21 +102,21 @@ Not sure which Outlook you have on Windows? Look for **Settings** on the ribbon.
 3. **Rename:** **Tags > Categorize > All Categories**, select the category, then **Rename**. Type the new name and select **OK**. Items that already have the category take the new name.
 4. **Quick Click:** **Tags > Categorize > Set Quick Click** lets you choose one default category. Select **OK**. In views that show a category column (turn off the reading pane, or move it below the message list), one click in that column applies it.
 
-Do set a shortcut key. With one on "Waiting on", you can select a message and categorize it without touching the mouse.
+Set a shortcut key for "Waiting on", and you can categorize a message without touching the mouse.
 
 ### Categories on a Mac or a phone
 
-Outlook for Mac lets you set and manage categories, and filter the message list by them, according to Microsoft's [list of Mac features](https://support.microsoft.com/en-us/outlook/outlook-for-mac-features). We found no Microsoft page with the steps.
+Outlook for Mac lets you set and manage categories, and filter the message list by them, according to Microsoft's [list of Mac features](https://support.microsoft.com/en-us/outlook/outlook-for-mac-features).
 
-On a phone, the only documented route we found is [Copilot chat](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), which can set and clear categories, in English only. Without it, plan to do category work on a computer. Flags do work on a phone, and the steps are below.
+On a phone, Microsoft documents one route: [Copilot chat](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), which can set and clear categories, in English only. Without Copilot, plan to do category work on a computer. Flags do work on a phone, and the steps are below.
 
 ### How to see everything in one category
 
-How you call up a category's mail depends on the version:
-
-- **New Outlook:** add the category to [Favorites](https://support.microsoft.com/en-us/outlook/mail/use-favorites-in-outlook), the list of shortcuts at the top of the folder pane. Microsoft's [feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) says classic Outlook cannot do this.
+- **New Outlook:** under **Settings > Accounts > Categories**, select [**Add to Favorites**](https://support.microsoft.com/en-us/outlook/use-categories-in-outlook) for the category. It then sits with your shortcuts at the top of the folder pane. Microsoft's [feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) says classic Outlook cannot do this.
 - **Classic Outlook:** build a [custom Search Folder](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items), which shows matching mail without moving it. Go to **Folder > New Search Folder**, scroll to the bottom, select **Create a custom Search Folder** and then **Choose**. Name it, select **Criteria**, set the category on the **More Choices** tab and select **OK** in each open window.
 - **Outlook on the web:** a Search Folder of the type **Categorized mail** shows all your categories together. It needs a work or school account, or a qualifying Microsoft 365 subscription for Outlook.com.
+
+If a search for categorized or flagged mail finds nothing in classic Outlook, you may have met a [fault that Microsoft has since fixed](https://support.microsoft.com/en-us/support/known-issues/search-returns-no-results-categories-flagged-find-related). Update and restart the app.
 
 A view of your "Waiting on" mail is a simple way to [track emails you are waiting on a reply to](/blog/track-emails-waiting-for-reply/).
 
@@ -126,11 +126,11 @@ A view of your "Waiting on" mail is a simple way to [track emails you are waitin
 
 Select an email, choose **Flag / Unflag** on the message or the ribbon, then choose when you want a reminder. To see every flagged email, select **Filter > Flagged** above the message list. Both steps are on Microsoft's [organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) page.
 
-On Outlook.com, a reminder [needs a Microsoft 365 account](https://support.microsoft.com/en-us/outlook/flag-or-pin-a-message-in-outlook-com). Right-click a flagged message and select **Add reminder**.
-
 ### Flags in classic Outlook
 
 Click the flag column next to a message, or right-click it and choose Today, Tomorrow, This Week, Next Week, No Date or Custom. Each has its own start and due date. "This Week", for example, is due on the last working day of the week.
+
+<!-- quote -->
 
 A due date does not promise a pop-up. If you want one, right-click the flag, select **Add Reminder**, check the **Reminder** box, pick the time and select **OK**. A bell on the message [shows that it is set](https://support.microsoft.com/en-us/outlook/training/set-categories-flags-or-reminders).
 
@@ -145,7 +145,7 @@ Flagged items show up in the To-Do Bar, in Tasks and in the calendar's Daily Tas
 
 ## How flags connect to Microsoft To Do
 
-Your flags also turn up in Microsoft To Do, in a [list called Flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), as long as Microsoft hosts the mailbox. That covers Outlook.com, Hotmail and Live, work and school accounts, and custom domains hosted by Microsoft. Use the same account in To Do as in Outlook. If the list is missing, switch it on in the To Do app under **Settings > Flagged email**.
+Your flags also turn up in Microsoft To Do, in a [list called Flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), as long as Microsoft hosts the mailbox. Work accounts on Microsoft 365 qualify, including those with your company's own domain. Use the same account in To Do as in Outlook. If the list is missing, switch it on in the To Do app under **Settings > Flagged email**.
 
 Each flag becomes a task named after the email subject, with an **Open in Outlook** option that leads back to the original. Rename it as soon as it lands. "RE: RE: Q3 numbers" is a subject line. "Send Dana the corrected Q3 table" is a task.
 
@@ -155,13 +155,13 @@ Flags in shared mailboxes do not come across. For the other limits, and for My D
 
 ## Let Outlook apply categories and flags for you
 
-**Rules.** A rule can assign a category or flag as mail arrives. There is a catch in classic Outlook: Microsoft lists "assign it to the category" and "flag message for follow up at this time" among the actions that make a [rule client-side](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook), which means it only runs while classic Outlook is open on your computer. New Outlook has no client-side rules. There, "Assign to specific category" is listed as partially available and "Flag with specific time" as not supported. The recipes in [the best Outlook rules](/blog/best-outlook-rules/) say which of them wait for the app.
+**Rules.** A rule can assign a category or flag as mail arrives. Classic Outlook has a catch: Microsoft lists "assign it to the category" and "flag message for follow up at this time" among the actions that make a [rule client-side](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook), which means it only runs while classic Outlook is open on your computer. New Outlook has no client-side rules. There, "Assign to specific category" is listed as partially available and "Flag with specific time" as not supported. The recipes in [the best Outlook rules](/blog/best-outlook-rules/) say which of them wait for the app.
 
 **Quick Steps.** One click can categorize a message, mark it read and move it. [Outlook Quick Steps](/blog/outlook-quick-steps/) has five to build, including one for "Waiting on".
 
 ## Where this system falls short
 
-Your "Client: Acme" category is a personal filing choice, so it is no substitute for a shared tracker when a team needs the same picture. Nor is it certain to stay private. Microsoft's [training page](https://support.microsoft.com/en-us/outlook/training/set-categories-flags-or-reminders) says categories are only seen by you, but its best-practices guide warns that recipients might see the ones on mail you send. Avoid names like "Difficult client".
+Your "Client: Acme" category is a personal filing choice, so it is no substitute for a shared tracker when a team needs the same picture. Nor is it certain to stay private. Microsoft's [training page](https://support.microsoft.com/en-us/outlook/training/set-categories-flags-or-reminders) says categories are only seen by you, but its best-practices guide warns that recipients might see the ones on mail you send, and a delegate can [open your category list in new Outlook](https://support.microsoft.com/en-us/outlook/getstarted/what-s-new-in-new-outlook-for-windows). Avoid names like "Difficult client".
 
 Flags have no priority order beyond their dates. If twenty emails are flagged "Today", keep today's date on the three you will really do and give the others a later one. If that is your normal day, the issue is prioritization, and [how to prioritize emails](/blog/how-to-prioritize-emails/) is the better starting point.
 
@@ -169,28 +169,29 @@ Both tools depend on you using them at the moment you read the message. If you k
 
 ## Set it up in ten minutes
 
-1. Rename the default color categories to the five or six names you chose. If you only have five minutes, rename one to **Waiting on**, apply it to three threads where you are owed a reply, and stop there.
+1. Rename the default color categories to the six names you chose. If you only have five minutes, rename one to **Waiting on**, apply it to three threads where you are owed a reply, and stop there.
 2. In classic Outlook, give your most-used category a shortcut key or make it the Quick Click category.
 3. Put **Waiting on** one click away, with Favorites in new Outlook or a custom Search Folder in classic.
 4. Open Microsoft To Do, confirm the Flagged email list is on, and rename the first few tasks into real actions.
 5. For one week, flag only what you owe and mark flags complete when done. Then check whether the flagged list matches reality.
 
-More Outlook guides are on the [Outlook category page](/blog/category/outlook/).
+More guides are on the [Outlook category page](/blog/category/outlook/).
 
 ## Sources
 
 - Microsoft Support (2026). [Create and assign color categories in Outlook](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook).
 - Microsoft Support (2026). [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up).
 - Microsoft Support (2026). [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox).
-- Microsoft Support (2026). [Flag emails for follow up or pin a message in Outlook.com](https://support.microsoft.com/en-us/outlook/flag-or-pin-a-message-in-outlook-com).
 - Microsoft Support (2026). [Set categories, flags, or reminders](https://support.microsoft.com/en-us/outlook/training/set-categories-flags-or-reminders).
 - Microsoft Support (2026). [Best practices for Outlook](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook).
 - Microsoft Support (2026). [Outlook for Mac features](https://support.microsoft.com/en-us/outlook/outlook-for-mac-features).
 - Microsoft Support (2026). [Keyboard shortcuts in Outlook for Mac](https://support.microsoft.com/en-us/accessibility/outlook/mac/keyboard-shortcuts-in-outlook-for-mac).
 - Microsoft Support (2026). [Outlook for iOS and Android Quick Start](https://support.microsoft.com/en-us/outlook/outlook-for-ios-and-android-quick-start).
-- Microsoft Support (2026). [Use Favorites in Outlook](https://support.microsoft.com/en-us/outlook/mail/use-favorites-in-outlook).
+- Microsoft Support (2026). [Use categories in Outlook](https://support.microsoft.com/en-us/outlook/use-categories-in-outlook).
+- Microsoft Support (2026). [What's new in new Outlook for Windows](https://support.microsoft.com/en-us/outlook/getstarted/what-s-new-in-new-outlook-for-windows).
 - Microsoft Support (2026). [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook).
 - Microsoft Support (2026). [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).
 - Microsoft Support (updated October 14, 2026). [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook).
 - Microsoft Support (2026). [Use Search Folders to find messages or other Outlook items](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items).
 - Microsoft Support (2026). [Edit or fix a broken rule in Outlook](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook).
+- Microsoft Support (updated December 14, 2026). [Search returns no results for Categories, Flagged items, or Find Related in classic Outlook](https://support.microsoft.com/en-us/support/known-issues/search-returns-no-results-categories-flagged-find-related).

@@ -1,13 +1,13 @@
 ---
 title: "The Only Email Folders You Need"
-description: "A simple email folder structure with four places: Action, Waiting, Reference and Archive. Includes naming tips, examples by job and setup steps."
+description: "A simple email folder structure for work: Action, Waiting, Reference and Archive. Copy the list, see where common emails go and set it up in minutes."
 date: 2026-12-25
 category: inbox-systems
 keyword: email folder structure
 keywords: [common email folders, email folder management best practices, email organization tips, best email folders for work]
 imageAlt: "A single green plastic report folder lying open on a gray surface"
 takeaways:
-  - "Four places are enough for an ordinary inbox: Action, Waiting, Reference and Archive."
+  - "Four places are enough for an ordinary work inbox: Action, Waiting, Reference and Archive."
   - "Name folders for what you will do with the mail, not for what the mail is about."
   - "Add a folder only if you will work through it as a list, a filter fills it, or a missing message would get you in trouble."
   - "Keep Reference small and flat. If you would search for it anyway, it belongs in Archive."
@@ -31,7 +31,17 @@ cta:
 
 The simplest email folder structure that works has four places: **Action** for mail that needs work from you, **Waiting** for mail where someone else has the next move, **Reference** for the few things you look up often, and **Archive** for everything else. Your inbox holds only what you have not looked at yet.
 
-If four sounds like a lot, make Action and Waiting now. They take two minutes to create and do most of the work, because they show you what happens next. Search can find an old message. It cannot tell you that you owe someone an answer.
+This is the whole structure, ready to copy. The @ keeps the working folders at the top of the list.
+
+```text
+@Action          needs more than two minutes from me
+@Waiting         someone else owes me an answer
+@Reference       things I look up every week
+Archive          everything else, found by search
+Client - Acme    optional: one contract I must keep whole
+```
+
+If that looks like a lot, make Action and Waiting now. They take two minutes to create and do most of the work, because they show you what happens next. Search can find an old message. It cannot tell you that you owe someone an answer.
 
 ## Why so few folders?
 
@@ -39,7 +49,7 @@ Every folder adds a small decision to each message you file. With four, the deci
 
 Microsoft's [Outlook guide](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) makes the same case for a single reference folder. With several, you have to choose every time you file, the choice gets harder when a message fits more than one, and many of the folders end up unused.
 
-The effort also returns little. [IBM researchers](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) recorded how 345 people went back to old messages, and those with complex folders had no better luck finding them. In an older [study of office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html), around 35 percent of a person's folders, on average, held just one or two items. We go through that research, including its limits, in [folders or search](/blog/email-folders-vs-search/).
+The effort also returns little. [IBM researchers](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) recorded how 345 people went back to old messages, and those with complex folders had no better luck finding them. What that study can and cannot tell you is in [folders or search](/blog/email-folders-vs-search/).
 
 ## The four-part email folder structure
 
@@ -56,9 +66,11 @@ A message belongs here if you must write, decide, make or check something and it
 
 Keep it short enough to read in one glance. If Action holds 80 messages, it has become a second inbox. Take out whatever you will realistically never do, and tell the sender if they are still expecting it.
 
+Put it where you cannot miss it. Among [20 office workers interviewed for a 1996 study](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html), five had tried a folder like this and four had given it up, because they had to remember to open it. The one who kept hers had arranged it to sit just above her newest mail. The setup steps below do the same with an inbox section in Gmail and Favorites in Outlook.
+
 ### Waiting
 
-Use this for work you have delegated, questions you have asked, and orders, approvals or refunds on their way. The easiest method is to file your own sent message, since it shows what you asked and when.
+Use this for work you have delegated, questions you have asked, and quotes, approvals or signatures you are expecting. The easiest method is to file your own sent message, since it shows what you asked and when.
 
 This is the folder people skip. Without it, you find out that a supplier never replied on the day you needed the parts. Check it twice a week and send reminders in one go. There is wording in [how to write a gentle reminder email](/blog/gentle-reminder-email/).
 
@@ -66,7 +78,7 @@ This is the folder people skip. Without it, you find out that a supplier never r
 
 ### Reference
 
-Keep this for messages you open repeatedly: travel bookings for an upcoming trip, the instructions for the expense system, the list of brand colors, your insurance details.
+Keep this for messages you open repeatedly: the steps for the expense system, this quarter's price list, the dial-in details for a weekly client call, the bookings for next week's trip.
 
 The test is frequency. If you will look at a message three times this month, put it in Reference. If you might need it once in the next five years, archive it and trust search. Do not use this folder to store passwords or identity documents. A password manager or secure storage is a safer place.
 
@@ -75,6 +87,20 @@ The test is frequency. If you will look at a message three times this month, put
 One folder, no subfolders. [Gmail](https://support.google.com/mail/answer/6576?hl=en) keeps archived mail under All Mail and brings a thread back to the inbox if someone replies. [Outlook](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) moves it to a folder called Archive, where it can still be searched. Microsoft warns that Outlook may become slow when you switch to a folder with 10,000 items or more. If that happens to yours, move older years into a second archive folder.
 
 If you are not sure what to keep, [archive vs delete](/blog/archive-vs-delete-email/) offers a simple rule.
+
+### Where common work emails go
+
+| The email | Where it goes |
+| --- | --- |
+| A customer wants a clause in the contract changed | Action. Write the next step in your calendar or task list: "Mark up clause 6, Wednesday" |
+| The signed contract comes back | Save the PDF to the shared drive, then Archive |
+| You asked a supplier for a delivery date | Waiting. File your own sent message |
+| An invoice you do not approve yourself | Forward it to finance, then Archive |
+| A candidate's test task to review by Friday | Action |
+| A long thread you are only copied on | Read it, then Archive |
+| A tool notification that needs nothing | Archive, and add a filter so the next one skips the inbox |
+| A calendar invitation | Answer it, then Archive. The calendar has the details |
+| A vendor's newsletter | Unsubscribe, or let a filter file it |
 
 ## How to name email folders
 
@@ -90,15 +116,17 @@ The four parts stay the same. Some roles need one or two additions.
 
 | Role | Add | Why it earns a place |
 | --- | --- | --- |
+| Founder | Money and legal, added by a filter while the mail stays in the inbox | The bank, the accountant and the lawyer write rarely, and nobody else will catch what you miss |
+| Product manager | None. Keep feedback in a tracker | Colleagues cannot see a folder in your mailbox |
+| Engineering manager | Dev/FYI, filled by a filter | Catches GitHub and Jira mail that needs nothing from you |
 | Manager | One-on-ones | Collects points to raise with each person at the next meeting |
-| Freelancer | One folder per active client | You may need the whole record in a dispute. Archive it when the job ends |
+| Consultant or freelancer | One folder for any client where you need a full record | You may want it in a dispute. Archive it when the job ends |
 | Salesperson | None, if you use a CRM | Client history belongs in the CRM, where colleagues can see it |
-| Teacher | Parents, for the current year | Keeps a complete record of sensitive conversations |
-| Job seeker | Applications | A short-lived list to review weekly. Archive it once you have a job |
+| Hiring manager | One folder per open role | Keeps candidates together, and is easy to clear when the role is filled |
 | Executive assistant | One folder per executive | Keeps each person's mail and decisions apart |
-| Home account | Receipts, filled by a filter | Useful at tax time, with no effort per message |
+| Anyone with expenses to claim | Receipts, filled by a filter | Ready for the monthly claim. Leave the word "invoice" out of the filter, or bills you still have to pay will hide there |
 
-These are starting points based on how the work tends to go, not on research. If your employer has rules about keeping records, follow those first.
+These are starting points based on how the work tends to go, not on research. If your employer has rules about keeping records, follow those first. The guides for [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/), [engineering managers](/blog/engineering-manager-email/) and [freelancers](/blog/email-management-for-freelancers/) go further into each setup.
 
 ## When to add another folder
 
@@ -110,7 +138,7 @@ Before you create one, ask three questions:
 
 One yes is enough. With three noes, use the archive.
 
-Household records often earn a yes on the third question. In [a survey of 333 people](https://doi.org/10.47989/ir291604) about bills, insurance and similar records, 74 percent of those who sorted them into folders were satisfied with how they managed them, against 54 percent of those who did not. The sample came from social media, so it cannot speak for everyone or prove that the folders made the difference. See [when filing pays off](/blog/email-folders-vs-search/).
+A yes on the third question also means that a mail folder is not enough on its own, because only you can open it. Save the signed contract or the final complaint letter to the shared drive as well, and keep the thread in its folder until the matter is closed.
 
 Give a new folder an end date where you can. Project folders should be archived with the project. Once a quarter, look down your list for folders you have not opened since the last check. Move their messages to the archive before you delete them, because deleting a folder in Outlook deletes what is in it.
 
@@ -130,7 +158,7 @@ Give a new folder an end date where you can. Project folders should be archived 
 1. In the left sidebar, next to Labels, click **Create new label**. ([Google's steps](https://support.google.com/mail/answer/118708?hl=en))
 2. Create `Action`, `Waiting` and `Reference`.
 3. To file a message, apply the label, then click **Archive** so that it leaves the inbox.
-4. Optional: show both lists beside your inbox with [Multiple Inboxes](/blog/gmail-multiple-inboxes/), one section per label. Google [suggests a similar setup](https://support.google.com/a/users/answer/9282734?hl=en) with labels for action, follow-up and later.
+4. Show both lists beside your inbox with [Multiple Inboxes](/blog/gmail-multiple-inboxes/), one section per label, so that you see them every time you read mail. Google [suggests a similar setup](https://support.google.com/a/users/answer/9282734?hl=en) with labels for action, follow-up and later.
 
 Remember that a Gmail label is a tag. A message with the Action label stays in your inbox until you archive it. For nesting, colors and a larger scheme, see [Gmail labels](/blog/gmail-labels/).
 
@@ -147,7 +175,7 @@ Leave them. Search still covers them, and re-sorting years of mail is a poor use
 
 ## When this structure will not suit you
 
-If moving a message out of sight means you will forget it, Action may not work as a folder. Keep those emails starred in the inbox, show Action as a section beside it (the optional Gmail step above), or send them to a task app with reminders. For help choosing, see [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
+If moving a message out of sight means you will forget it, Action may not work as a folder. Keep those emails starred in the inbox, show Action as a section beside it (step 4 for Gmail above), or send them to a task app with reminders. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) compares the options.
 
 Shared mailboxes need agreements about who owns each message, which a personal folder scheme does not provide. And if you enjoy detailed folders and they cost you little time, there is no need to change. The research says elaborate filing is inefficient for finding things. It does not say you are doing something wrong.
 
@@ -159,13 +187,12 @@ Shared mailboxes need agreements about who owns each message, which a personal f
 4. Archive the rest of what you have already read.
 5. Put a 15-minute review on Friday's calendar.
 
-Add Reference only when you catch yourself searching for the same message a third time. For a fuller routine around these folders, read [Getting Things Done for email](/blog/getting-things-done-email/) or browse [inbox systems](/blog/category/inbox-systems/).
+Add Reference only when you catch yourself searching for the same message a third time. For a fuller routine around these folders, read [Getting Things Done for email](/blog/getting-things-done-email/) or [How to Build an Email Workflow](/blog/email-workflow/), which adds the rules that move mail between them.
 
 ## Sources
 
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.
 - Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI '96, 276-283.
-- Balogh, M., Billingsley, W., Paul, D., Kennan, M. A., & Robertson-Dean, M. (2024). [Practices and pain points in personal records](https://doi.org/10.47989/ir291604). Information Research, 29(1), 73-96.
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.
 - Google. [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en), [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en) and [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en).
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8), [Create a folder or subfolder in Outlook](https://support.microsoft.com/en-us/outlook/mail/create-a-folder-or-subfolder-in-outlook), [Use Favorites in Outlook](https://support.microsoft.com/en-us/outlook/mail/use-favorites-in-outlook), [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Automate repetitive tasks with Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook).

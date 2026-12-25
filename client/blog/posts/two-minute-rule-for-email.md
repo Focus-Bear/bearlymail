@@ -1,6 +1,6 @@
 ---
 title: "The 2-Minute Rule for Email: When It Helps and When It Hurts"
-description: "The 2 minute rule for emails says to finish quick messages the first time you read them. Learn when that saves time and when it eats your day."
+description: "The 2 minute rule for emails says to finish quick messages on first reading. See when that saves time, when it eats your day, and which emails never qualify."
 date: 2026-12-25
 category: inbox-systems
 keyword: 2 minute rule for emails
@@ -17,21 +17,21 @@ faq:
     a: "If dealing with an email will take less than two minutes, do it the first time you read it. Reply, confirm, forward or file it, and it is finished. Anything longer goes on a list for later. The rule comes from David Allen's Getting Things Done method, where it applies to any small task."
   - q: "Why two minutes and not five?"
     a: "Two minutes is Allen's rough estimate of the point below which returning to an item takes longer than finishing it. It is a judgment, not a measured threshold. Google's own Gmail tips suggest replying at once to anything under five minutes. With few emails a longer cutoff is fine. With many, use a shorter one."
-  - q: "Does the 2-minute rule work for a very full inbox?"
-    a: "Not on its own. A hundred two-minute emails is more than three hours of work. With a large backlog, sort first: archive what needs nothing, pull out what matters, and only then answer quick messages inside a fixed block of time. For the rest, one short apology or a reset may be kinder than a hundred replies."
+  - q: "Can I approve invoices and access requests in two minutes?"
+    a: "Only the ones you can check from memory. If you recognize the purchase, the amount and the person asking, approve it and move on. If any of those is new to you, it is a longer task: look up the order, or ask the person another way. A request for a password or for new payment details never qualifies, however short the reply would be."
   - q: "Is this the same as James Clear's two-minute rule?"
     a: "No. They share a name and nothing else. James Clear's version is about starting new habits. David Allen's version is about finishing small tasks when they first show up, so that you never have to come back to them. The email rule is Allen's."
 related: [4-ds-of-email-management, getting-things-done-email, only-handle-it-once]
 quote: "There's a small thrill when someone writes back to say, wow, that was fast. I'm a sucker for it, and it's one of the ways whole hours of mine disappear into email. Nobody ever sends a thank-you for the important thing you finished instead."
 cta:
   heading: "Keep two-minute replies inside a session"
-  text: "With BearlyMail, quick questions reach you together. Non-urgent mail waits for the two, three or four delivery times you pick, so one timer covers the lot. Anything that scores 75 or more out of 100 is not held back."
+  text: "With BearlyMail, quick questions reach you together. Non-urgent mail waits for the two, three or four delivery times you pick, so one timer covers the lot. Anything with a priority score of 75 or more is not held back."
   inline: "A quick reply is easier when the thread is already summed up. BearlyMail summarizes threads and drafts replies for you to edit, and the ones that need longer can be starred for its Action view."
 ---
 
-The 2 minute rule for emails is simple: if you can deal with a message in less than two minutes, do it the first time you read it. If it will take longer, put it on a list and move on. Used during a planned email session, it clears small jobs before they pile up. Used all day long, it turns every new message into an interruption.
+The 2 minute rule for emails is simple: if you can deal with a message in less than two minutes ("Can you resend the contract?"), do it the first time you read it. If it will take longer (a client wants to know why the project is late), put it on a list and move on. Used during a planned email session, it clears small jobs before they pile up. Used all day long, it turns every new message into an interruption.
 
-So add two limits. Only use the rule while you are already processing email, and set a timer for 15 minutes of quick replies. When it rings, stop, even if there are easy ones left.
+So add two limits. Use the rule only while you are already processing email, and stop after 15 minutes of quick replies, even if there are easy ones left. And check [the table below](#when-the-2-minute-rule-for-emails-helps) for the messages that look quick and are not.
 
 ## Where the two-minute rule comes from
 
@@ -53,11 +53,12 @@ Use the rule when three things are true: you have already opened the message, yo
 | "Does Tuesday at 2 work?" | Yes | Check the calendar, reply, archive |
 | "Can you resend the contract?" | Yes | Attach and send |
 | "Please approve this invoice" | Yes, if you know the purchase | Approve |
+| "Our bank details have changed" from a supplier | No, however short the reply | Call them on a number you already have |
 | "What do you think of the new design?" | No, it only looks quick | Put it on your action list |
 | "Can you explain the delay?" from a client | No, wording matters | Draft it later with a clear head |
 | Newsletter with an interesting link | No, reading runs over | Send it to a reading folder |
 
-Watch for rows four and five. An email with a short question can need a long answer. Estimate the time for the reply, including the thinking and any looking up.
+The design and delay questions are the ones to watch, because a short question can need a long answer. Estimate the time for the reply, including the thinking and any looking up.
 
 ## How to use the rule in an email session
 
@@ -124,7 +125,7 @@ Microsoft's guidance suggests timing yourself to learn what two minutes feels li
 
 ## Choosing a cutoff that suits you
 
-Two minutes is a convention. We found no research that establishes two minutes as the ideal number. Google's own [Gmail tips for a "zero inbox"](https://support.google.com/a/users/answer/9282734?hl=en) suggest replying at once to anything under five minutes. Adjust it to the time you have.
+Two minutes is a convention. Neither Allen's paper nor Microsoft's guide offers a study behind it. Google's own [Gmail tips for a "zero inbox"](https://support.google.com/a/users/answer/9282734?hl=en) suggest replying at once to anything under five minutes. Adjust it to the time you have.
 
 - **Light inbox, plenty of time:** five minutes.
 - **Normal day:** two minutes.
@@ -136,12 +137,12 @@ Whatever you choose, keep it fixed for the whole session. Renegotiating the cuto
 
 ## Short replies that close the matter
 
-Templates make more emails fit under the limit. Adapt these:
+Saved wording makes more emails fit under the limit. Adapt these:
 
-- **Agreeing:** "Yes, that works. I have added it to my calendar."
-- **Declining:** "Thanks for thinking of me. I cannot take this on this month."
-- **Redirecting:** "Sam handles this now and is copied here. Sam, over to you."
-- **Buying time:** "Got it. This needs some thought, so I will reply by Friday."
+- **Agreeing:** "Yes, Thursday at 10 works. The invitation is on its way."
+- **Declining:** "Thanks for asking me. I cannot take this on before the launch."
+- **Redirecting:** "Sam looks after renewals now and is copied here. Sam, over to you."
+- **Buying time:** "Got the contract. It needs a proper read, so you will have my comments by Friday."
 
 The last one turns a 30-minute email into a two-minute one for now and a planned task for later. There are more in [email templates for common replies](/blog/email-templates-for-common-replies/).
 
@@ -151,15 +152,11 @@ The two-minute rule is a part, not a system. It is the "do" in [the 4 Ds of emai
 
 [Only handle it once](/blog/only-handle-it-once/) is a wider version of the same idea. It asks for a decision on every message at first reading, whatever its size. More options are collected under [inbox systems](/blog/category/inbox-systems/).
 
-## Your next session
+## Check one number after your next session
 
-1. Choose a time today and close email until then.
-2. Archive everything that needs nothing.
-3. Start a 15-minute timer and open the others one by one. Answer what you can finish in two minutes. Write the longer ones on a list, each with a next step and a day.
-4. When the timer rings, add whatever is left to the list as one item, "quick replies", with a time.
-5. Close email.
+Count the replies you sent under the rule, and how many of them were truly quick. If most were, keep the cutoff. If not, lower it and try again tomorrow.
 
-Afterward, check one number: how many of your quick replies were truly quick. If most were, keep the cutoff. If not, lower it and try again tomorrow.
+Then look at the ones that ran over. Did you have to look something up, choose your words with care, or do a job that belonged to somebody else? From now on, put that kind of email on your longer list before you start typing.
 
 ## Sources
 

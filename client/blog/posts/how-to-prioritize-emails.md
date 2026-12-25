@@ -1,6 +1,6 @@
 ---
 title: "How to Prioritize Emails When Everything Looks Urgent"
-description: "How to prioritize emails with four quick questions and a 0-8 score, plus Gmail and Outlook settings that do part of the sorting for you."
+description: "How to prioritize emails at work with four questions and a 0-8 score, seven worked examples, and the Gmail and Outlook settings that help."
 date: 2026-12-25
 category: inbox-systems
 keyword: how to prioritize emails
@@ -26,13 +26,13 @@ faq:
 quote: "I ended up with my own formula: time pressure times opportunity, divided by effort. Effort is in there because I need it. Without it, one enormous important job sits at the top of the list, glaring at me, and the small thing that would really help somebody never gets a look in."
 cta:
   heading: "Open your inbox with the ranking already done"
-  text: "Email that scores 75 or more out of 100 in BearlyMail comes through straight away. Non-urgent mail waits for delivery times you set, two to four a day, so you put a batch in order and not a trickle."
+  text: "Email with a BearlyMail priority score of 75 or more comes through right away. Non-urgent mail waits for delivery times you set, two to four a day, so you put a batch in order and not a trickle."
   inline: "Scoring seven emails by hand is quick. Scoring 70 is a chore. BearlyMail scores each message as it comes in, which leaves you to correct the order using what only you know: your deadlines, and who is stuck."
 ---
 
 How to prioritize emails, in one sentence: ask what happens if each one waits, and work on the ones where waiting does the most damage. Consequence comes first and deadline second. The sender's rank counts for less than it feels like it should, and the size of the job only settles ties.
 
-This is for the moment after sorting, when several emails need you and you have to pick one. If they all look urgent, score each out of eight using the four questions below. It gets quick with practice, and it gives you an order you can defend when somebody asks why theirs is not done.
+So the customer who cannot log in comes before the director's "worth a read", and a contractor who needs a yes from you comes before an hour of your own work. If they all look urgent, score each one out of eight with [the table below](#a-0-8-score-for-email-prioritization). It gets quick with practice, and it gives you an order you can defend when somebody asks why theirs is not done.
 
 ## Why everything in your inbox looks urgent
 
@@ -41,6 +41,8 @@ Your inbox displays a message about a lunch order and a message about a lost con
 Readers add some of the pressure themselves. An evening or weekend message tends to feel more pressing than its sender intended, a gap known as the [email urgency bias](/blog/email-urgency-bias/). A deadline can also pull you toward a task that matters less than the one beside it. The [Eisenhower matrix for email](/blog/eisenhower-matrix-for-email/) has the experiments on that.
 
 Volume makes it harder. You can weigh 20 new messages one by one. With 100, you need a rule that takes seconds.
+
+<!-- quote -->
 
 ## How to prioritize emails with four questions
 
@@ -65,8 +67,6 @@ When somebody cannot continue without you, your delay becomes theirs. A 30-secon
 The sender matters, but ask this last. A customer, your manager or a close collaborator gets extra weight. A senior person's passing thought still ranks below a junior colleague's outage.
 
 Effort is missing from the list on purpose. How long a reply takes affects when you do it, not how much it matters. Rank by effort and a morning can disappear into quick replies that nobody needed.
-
-<!-- quote -->
 
 ## A 0-8 score for email prioritization
 
@@ -130,11 +130,12 @@ No setting knows your deadlines. Several can separate probably-matters from prob
 
 **Outlook Focused Inbox.** It splits mail into Focused and Other based on the people and messages you interact with. If something lands in the wrong tab, right-click it, choose Move, and pick the option to always move that sender ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook)). More in [Outlook Focused Inbox](/blog/outlook-focused-inbox/). To mark mail from named people, such as your manager, use a rule. There is one to copy in our list of [Outlook rules](/blog/best-outlook-rules/).
 
-**AI scoring.** Some newer clients rate each message for you. No automatic ranking is always right, so look through the low end once a day for mistakes. [How AI email prioritization decides](/blog/ai-email-prioritization/) explains what these systems look at.
+**AI scoring.** Some newer clients rate each message for you. No automatic ranking is always right, so look through the low end daily for mistakes. [How AI email prioritization decides](/blog/ai-email-prioritization/) explains what these systems look at.
 
 ## Where scoring does not help
 
 - **Queue-based jobs.** If you work in support and every message is a customer request with a response target, take them in order of that target.
+- **One inbox, several jobs.** A founder's mail mixes customers, payments, buyers, candidates and investors. Rank the kinds of mail once, as in these [six lanes for founder email](/blog/founder-email-management/), and score only inside a lane.
 - **Very low volume.** With eight emails a day, answer them.
 - **Emotionally heavy mail.** An email you dread can score an eight and still not get done, because its rank was never the obstacle. See [why some replies sit for weeks](/blog/email-procrastination/).
 - **Perfectionism about the score.** The difference between a 4 and a 5 is meaningless. If you are debating points, pick one and go.
@@ -143,9 +144,9 @@ No setting knows your deadlines. Several can separate probably-matters from prob
 
 Open your inbox and choose five messages that need action. Score each one on consequence, deadline, blocked and sender. Do the highest one now, before you open anything else. Give the middle ones a date on your task list, and answer the lowest in a line each.
 
-Repeat this at your next email session. After a week or so you will probably stop writing the numbers down, because the first question does most of the work.
+After a week or so of this you will probably stop writing the numbers down, because the first question does most of the work.
 
-A score gives you an order. If your trouble is that quiet, important mail never gets a turn at all, sort into the four boxes of the [Eisenhower matrix](/blog/eisenhower-matrix-for-email/) and give the second box time in your calendar. For whole methods, browse [inbox systems](/blog/category/inbox-systems/).
+If your trouble is that quiet, important mail never gets a turn at all, sort into the four boxes of the [Eisenhower matrix](/blog/eisenhower-matrix-for-email/) and give the second box time in your calendar. For whole methods, browse [inbox systems](/blog/category/inbox-systems/).
 
 ## Sources
 

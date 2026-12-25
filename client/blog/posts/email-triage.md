@@ -17,7 +17,7 @@ faq:
   - q: "What does email triage mean?"
     a: "Email triage means quickly sorting incoming messages by what they need and how soon, before you answer any of them. The word is borrowed from medicine, where triage decides which patients are seen first. In an inbox, it means separating what is urgent, what can wait, what belongs to someone else and what needs nothing."
   - q: "How long should email triage take?"
-    a: "Set a timer for 10 minutes. If 25 messages are left once the obvious mail is archived, that allows about 20 seconds each, enough to read the first lines and choose a category. If a pass regularly runs over, you are probably answering messages along the way, or receiving a lot of mail that should be filtered or unsubscribed from."
+    a: "Plan for about 10 minutes. If 25 messages are left once the obvious mail is archived, that allows about 20 seconds each, enough to read the first lines and choose a category. If a pass regularly runs over, you are probably answering messages along the way, or receiving a lot of mail that should be filtered or unsubscribed from."
   - q: "How often should I triage my inbox?"
     a: "Two or three times a day suits many office jobs, for example mid-morning, after lunch and late afternoon. Roles with urgent requests may need more frequent passes, or a rule that alerts you to a few key senders. The right number is the smallest one that does not cause problems for the people who depend on you."
   - q: "What is the difference between email triage and Inbox Zero?"
@@ -28,13 +28,13 @@ related: [inbox-zero, how-to-prioritize-emails, 4-ds-of-email-management]
 quote: "Flagging emails is the fun part. It's quick, I feel organized, and nothing has actually been asked of me yet. Then I have to sit down with the ones I flagged, all the novelty has gone, and I need a timer to get me through it."
 cta:
   heading: "Let the first sort happen before you arrive"
-  text: "BearlyMail gives new mail its own Triage view, with each message scored from 0 to 100. The emails you star move to Action, and threads waiting on someone else go to Follow Up. You decide what gets an answer."
+  text: "BearlyMail gives new mail its own Triage view, with a priority score on each message. The emails you star move to Action, and threads waiting on someone else go to Follow Up. You decide what gets an answer."
   inline: "A manual pass starts with everything in arrival order. BearlyMail scores each email first and delivers the non-urgent ones in batches at times you choose, so every message already has a number when you sit down to sort."
 ---
 
 Email triage is a fast first pass through your inbox in which you sort every message by what it needs, without answering any of them yet. You read the sender, the subject and the first lines, choose one of a few categories, and move on. When the pass is over, you know what is urgent, what can wait and what you can ignore.
 
-Sorting and answering get in each other's way. You open the top message, spend 15 minutes on a careful reply, and only later find the email that mattered. Triage puts the sorting first. If you want to start now, skip to [the 10-minute pass](#how-to-triage-email-the-10-minute-pass) and come back for the rules.
+Sorting and answering get in each other's way. You open the top message, spend 15 minutes on a careful reply to a colleague, and only later find the client whose login has stopped working. Triage puts the sorting first. If you want to start now, skip to [the 10-minute pass](#how-to-triage-email-the-10-minute-pass) and come back for the rules.
 
 ## What email triage means
 
@@ -50,7 +50,7 @@ It does not answer "what should I say?" That comes later, in time you set aside 
 
 ### Why sort before you answer?
 
-First, much of your email needs nothing. An [analysis of how 2 million people used Yahoo Mail](https://arxiv.org/abs/1504.00704) found that they answered about a quarter of what arrived on a light day, and less than 5 percent at around 100 emails a day. Those were Yahoo Mail accounts, not office inboxes, and newsletters and receipts explain part of the drop. Still, it suggests that the busier an inbox gets, the more triage is about finding the few messages that count.
+First, the easy mail gets your attention either way. In a [2019 study of email triage at one large US technology company](https://www.microsoft.com/en-us/research/uploads/prod/2019/02/Email_Triage_CHIIR19.pdf), staff were asked which emails they handle first. Mail that is easy to delete or archive came top, with 46 percent of answers. Mail that is important to their work got 28 percent. Three in four also said they put off at least one email every day. Only 91 people replied, so read it as a hint. A triage pass sets limits on both habits: the easy mail goes in one move, without replies, and whatever you put off gets a category.
 
 Second, an email can feel more urgent than its sender meant, particularly one that lands in the evening or on a weekend. [Email urgency bias](/blog/email-urgency-bias/) explains why. During triage you check the feeling against the facts: is there a date, and what happens if you miss it?
 
@@ -78,7 +78,7 @@ Decide these once and you can apply them without thinking. Adapt them to your jo
 
 - You are in Cc and nobody asks you anything: archive.
 - It is automated and reports that nothing is wrong: archive, and filter the next one.
-- It is a newsletter or promotion you have ignored three times: unsubscribe.
+- It is a newsletter or sales pitch you have ignored three times: unsubscribe.
 - The thread has moved on without you: read the last message, archive the thread.
 
 **Rules for Now**
@@ -86,6 +86,7 @@ Decide these once and you can apply them without thinking. Adapt them to your jo
 - Something is broken, and people cannot work until you act.
 - Money, safety, security or a customer relationship is at risk in the next few hours.
 - It is due before your next pass.
+- One exception: an urgent request for a password, a payment or new bank details waits until you have called the sender on a number you already have.
 
 **Rules for telling Today from Later**
 
@@ -102,15 +103,15 @@ If you still cannot choose between two categories after about ten seconds, take 
 
 ## How to triage email: the 10-minute pass
 
-### Step 1: Set a timer and hide the distractions
+### Step 1: Take ten minutes and hide the distractions
 
-Ten minutes should cover a normal pass if you are not writing replies. Close chat, and silence new-mail alerts so that fresh messages do not pull you back to the top.
+That should cover a normal pass if you are not writing replies. Close chat, and silence new-mail alerts so that fresh messages do not pull you back to the top.
 
 ### Step 2: Clear the obvious mail in bulk
 
 Do not open anything yet. Scan the senders and subjects, select everything that is clearly Gone, and archive it in one action. Archive instead of deleting, so that a wrong guess costs you nothing.
 
-Promotions and alerts tend to come in clusters from the same senders. In Outlook you can [arrange messages by From](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) to see those clusters. In Gmail, search `from:` and the address of a noisy sender.
+Newsletters and tool alerts tend to come in clusters from the same senders. In Outlook you can [arrange messages by From](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) to see those clusters. In Gmail, search `from:` and the address of a noisy sender.
 
 If 60 messages become 25, the pass is suddenly manageable. Should a subject line look like a Now, open that one first.
 
@@ -126,7 +127,7 @@ If a full answer takes less than two minutes, you may send it. That is [the two-
 
 "Budget" is a topic. "Send Lena the Q1 travel figures" is a next step. Rename the task, add a note, or put it in your task app. You are saving yourself from rereading the whole thread later.
 
-### Step 6: Stop when the timer rings
+### Step 6: Stop when the time is up
 
 Handle the Now messages. Then close the inbox and start on the Today list, earliest deadline first. Whatever arrived during the pass belongs to the next one.
 
@@ -136,17 +137,17 @@ Say you open your inbox at 9:15 on Monday to 12 messages, and your next pass is 
 
 | Message | Outcome | Reasoning |
 | --- | --- | --- |
-| Two retail promotions | Gone | Archive both, unsubscribe from one |
+| Two webinar invitations from vendors | Gone | Archive both, unsubscribe from one |
 | Weekly project newsletter from your company | Gone | Skim the headlines, archive |
 | "Build succeeded" notification | Gone | Nothing wrong. Filter the success notices, not the failures |
-| Cc on a thread about office parking | Gone | No question for you |
+| Cc on a thread about a customer you handed over | Gone | No question for you |
 | Client: "The login page is down for our team" | Now | People cannot work |
 | Manager: "Can you send slides before the 2 pm meeting?" | Today | Due soon after the next pass, so first on the list |
 | Colleague: "Can you review this draft?" with no date | Later | Ask when it is needed |
 | New hire asking where to find the expense form | Today | Two-minute reply, send the link now |
 | Supplier with a quote you asked for | Later | Compare the quotes on Wednesday |
 | Finance asking who approved an invoice | Waiting | Forward to the approver, check on Tuesday |
-| "URGENT: update your profile" from an HR system | Later | The text says the end of the month. Sign in to the HR system yourself, not through the link |
+| "URGENT: offer ends Friday" from a software vendor | Later | Your contract runs until March, so the deadline is theirs |
 
 Of 12 messages, 5 need nothing. One needs you at once, two need you today, and one of those took a single line. The email with "URGENT" in its subject turned out to be one of the least urgent.
 
@@ -156,19 +157,19 @@ Of 12 messages, 5 need nothing. One needs you at once, two need you today, and o
 
 ### In Gmail
 
-- **Turn on keyboard shortcuts.** Go to Settings, then See all settings, select Keyboard shortcuts on and save. In the inbox list, press `x` to select a conversation. Then `e` archives it, `s` stars it, `b` snoozes it and `m` mutes it ([full list](https://support.google.com/mail/answer/6594?hl=en)).
+- **Turn on keyboard shortcuts.** Under Settings, open See all settings, choose Keyboard shortcuts on and save the change. In the inbox list, press `x` to select a conversation. Then `e` archives it, `s` stars it, `b` snoozes it and `m` mutes it ([full list](https://support.google.com/mail/answer/6594?hl=en)).
 - **Let the inbox sort itself.** Under Settings, [Inbox type](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) offers layouts such as Important first and Priority Inbox, which put likely priorities in their own section.
 - **Mute threads you do not need.** Replies to a [muted conversation](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop) skip the inbox. One can still get through if it adds you to To or Cc, goes to you alone, or goes to a Google Group you belong to.
 
 ### In Outlook
 
-- **Use Focused Inbox.** It [splits mail into Focused and Other](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) and adjusts as you move messages between them. Triage Focused first and skim Other once a day.
+- **Use Focused Inbox.** It [splits mail into Focused and Other](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) and adjusts as you move messages between them. Triage Focused first, then skim Other.
 - **Flag what you keep.** With a Microsoft-hosted account, flagged emails [appear as tasks in Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).
-- **Sweep repeat senders.** In new Outlook and on the web, [Sweep](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web) can delete all mail from one sender, or keep only the latest message.
+- **Sweep repeat senders.** In new Outlook and on the web, [Sweep](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web) can delete all mail from one sender, or keep only the latest message. It goes by address, so check first that the same address does not send you invoices or account notices.
 
 ### With an AI tool
 
-Some email apps now do a first sort for you by scoring or labeling new mail. It is one of the jobs [AI handles well in an inbox](/blog/ai-for-email-management/), but not perfectly. Whichever tool you use, look through its low-priority pile once a day. [AI email triage](/blog/ai-email-triage/) turns that into a three-minute check and explains which mistakes to expect. If you would rather write the rules yourself, [an email workflow](/blog/email-workflow/) shows which stages they can handle.
+Some email apps now score or label new mail for you, one of the jobs [AI handles well in an inbox](/blog/ai-for-email-management/), though not perfectly. Whichever tool you use, look through its low-priority pile once a day. [AI email triage](/blog/ai-email-triage/) turns that into a three-minute check and explains which mistakes to expect. If you would rather write the rules yourself, [an email workflow](/blog/email-workflow/) shows which stages they can handle.
 
 ## When and how often to triage
 
@@ -205,20 +206,18 @@ Triage puts messages in rough order of time. It will not write a hard reply or r
 | You sort well, then lose track of the tasks | [A to-do list outside your inbox](/blog/email-to-do-list/) |
 | Tasks reach you from email, meetings and chat | [Getting Things Done](/blog/getting-things-done-email/), with one set of lists for everything |
 
-## Your first pass
+## What to check after your first pass
 
-Try this at your next email session:
+Create the Action and Waiting folders, run one pass, and then look at three numbers.
 
-1. Create an Action folder or label, and a Waiting one.
-2. Set a timer for ten minutes.
-3. Archive everything that is obviously Gone, without opening it.
-4. Give each remaining message one of the five outcomes.
-5. Handle Now, close your inbox and start on Today.
+- **Gone.** If more than half your mail landed here, unsubscribe from or filter the three worst senders, and tomorrow's pass will be shorter.
+- **Now.** If you had more than two, either your bar is too low or the people with real emergencies need your phone number.
+- **Minutes.** If you ran past ten, count the replies you wrote on the way.
 
-Afterward, note which senders filled the Gone pile. Unsubscribe from or filter the three worst, and tomorrow's pass will be shorter. When sorting feels routine, build the rest of the habit with [Inbox Zero](/blog/inbox-zero/) or another of our [inbox systems](/blog/category/inbox-systems/).
+When sorting feels routine, build the rest of the habit with [Inbox Zero](/blog/inbox-zero/) or another of our [inbox systems](/blog/category/inbox-systems/).
 
 ## Sources
 
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW 2015, 603-613.
+- Sarrafzadeh, B., Awadallah, A. H., & Shokouhi, M. (2019). [Exploring email triage: Challenges and opportunities](https://www.microsoft.com/en-us/research/uploads/prod/2019/02/Email_Triage_CHIIR19.pdf). Proceedings of CHIIR 2019.
 - Google. [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) and [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop).
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8), [Focused Inbox for Outlook](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook), [Using Microsoft To Do with flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) and [Archive, Sweep and other tools in Outlook on the web](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web).

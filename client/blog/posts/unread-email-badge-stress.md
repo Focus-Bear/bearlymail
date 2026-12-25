@@ -1,6 +1,6 @@
 ---
 title: "Does Your Unread Email Count Matter?"
-description: "Your unread email count says little about how far behind you are. See what it does measure, why it nags, and when to hide the badge."
+description: "Your unread email count says little about how far behind you are. See what to count instead, and how to hide the badge on phones, computers and in Outlook."
 date: 2026-12-25
 category: email-psychology
 keyword: unread email count
@@ -19,36 +19,36 @@ faq:
     a: "A likely reason is that it looks like a list of things you owe, with no next step attached. It also hides the detail that would reassure you, such as how much of it is marketing. We found no study that tested this directly, so go by what you notice. If the distress is strong or constant, consider talking to a health professional."
   - q: "How do I turn off the unread email badge on my iPhone?"
     a: "Open Settings, tap Notifications, choose your mail app under Notification Style, then turn off Badges. This removes the number from the app icon. Your messages are not affected and stay unread in the app. If you use more than one mail app, repeat the steps for each of them."
-  - q: "Should I mark all my old emails as read?"
-    a: "It can be a sensible reset if the old mail no longer matters. You lose the record of what you never opened, though, and in Outlook there is no undo. So first search for unread messages from people you know and anything recent, and deal with those. After that the count means something again, and nothing has been deleted."
+  - q: "How do I hide the unread count in Outlook?"
+    a: "On a phone, open Outlook's settings, then Notifications and Badge Count, and choose Focused Inbox to count only that mail. To remove the number altogether, turn off badges for Outlook in the phone's own notification settings. On Windows 11, uncheck Show badges on taskbar apps. In new Outlook, a newer option lets you right-click a folder and show its total count."
   - q: "Will hiding the badge make me miss something important?"
     a: "It could, if the badge is your only prompt to look. Set fixed times to check email before you hide it, and give urgent contacts another route, such as a phone call. If you notice you are opening the app more often to make sure, turn the badge back on or add a scheduled check."
 quote: "While I'm clearing a backlog, I go straight to my starred list so I can't see the new mail, and I wrote a browser extension to hide the unread count. Someone else might just not look at the number. I know how I behave when I can see one, so I wrote code."
 cta:
   heading: "Replace the total with a list you can act on"
   text: "BearlyMail separates new mail from the emails you starred for action and the threads where you are waiting on someone. You can see what needs doing in priority order, which one unread total cannot tell you."
-  inline: "A badge counts a coupon and a contract the same way. BearlyMail scores each email from 0 to 100, lets anything at 75 or above in at once, and holds the rest for two, three or four deliveries a day at times you choose."
+  inline: "A badge counts a newsletter and a contract the same way. BearlyMail gives each email a priority score, lets anything at 75 or above in at once, and holds the rest for two, three or four deliveries a day at times you choose."
 ---
 
-Your unread email count matters much less than it feels like it does. It tells you how many messages you have not opened. It does not tell you how many need an answer, how many are important, or how far behind you are. If the number helps you act, keep it. If it only makes you uneasy, you can hide it in under a minute and lose very little.
+Your unread email count matters much less than it feels like it does. In a work inbox it includes every system alert and vendor email you skipped, and it leaves out the client question you read on Tuesday and never answered. The number that shows whether you are behind is [how many people are waiting on you](#better-numbers-to-watch).
 
-Ready to hide it? Go to the [steps for iPhone, Android, Mac and Windows](#how-to-hide-the-unread-badge).
+If the unread count helps you act, keep it. If it only makes you uneasy, you can [hide it in under a minute](#how-to-hide-the-unread-badge) on your phone, your computer or in Outlook.
 
 ## What an unread email count actually measures
 
 A message is "unread" until you open it or mark it as read. That makes the count a poor stand-in for workload, in both directions.
 
 - **It counts things that need nothing from you.** Receipts, newsletters, calendar notices and automated alerts all add one.
-- **It misses things you do owe.** An email you opened on Tuesday and never answered is "read". It has left the count, and somebody is still waiting.
+- **It drops things you still owe.** Glance at a contract query on the way into a meeting and it is "read". It has left the count, and the client is still waiting.
 
 Here are two hypothetical inboxes:
 
 | | Inbox A | Inbox B |
 | --- | --- | --- |
 | Unread count | 4,212 | 0 |
-| What is in it | Four years of store promotions and system alerts | Everything opened, nothing sorted |
+| What is in it | Four years of vendor promotions and system alerts | Everything opened, nothing sorted |
 | People waiting on a reply | 1 | 14 |
-| Who is further behind? | | Inbox B |
+| Further behind? | No | Yes |
 
 Inbox B has the tidy number and the bigger problem.
 
@@ -56,7 +56,7 @@ The mix-up is easy to make if your inbox doubles as your task list. The unread c
 
 ## Why the number nags at you
 
-A badge makes people more likely to open an app, and there is an experiment to show it. Whether an unread count also causes stress has not been measured, as far as we could find. The second and third explanations below are our reading of nearby research and everyday experience.
+A badge can pull people toward an app, and one experiment shows it. Whether an unread count also causes stress has not been measured, as far as we could find. The second and third explanations below are our reading of nearby research and everyday experience.
 
 ### It pulls you in
 
@@ -64,19 +64,19 @@ In a [2022 online experiment](https://doi.org/10.1371/journal.pone.0270888), abo
 
 It was a single click on a picture. It cannot tell you what people do on their own phones, whether a bigger number pulls harder, or how any of it feels. Still, a badge is in front of you each time you pick up your phone for something else, and this suggests it can change where you go next. For the habit side, see [why you keep checking email](/blog/why-you-keep-checking-email/).
 
+<!-- quote -->
+
 ### It looks like a list of unfinished things
 
-A badge says "4,212 things" and gives you no next step. In a set of [lab experiments by E. J. Masicampo and Roy Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/), goals that people had not finished kept coming to mind while they read something unrelated. Making a specific plan for the goal stopped it. Most of those people were students, the tasks had nothing to do with email, and we know of no such test on inboxes.
-
-You may have seen this explained by the "Zeigarnik effect", the idea that we remember unfinished tasks better than finished ones. A [2025 meta-analysis](https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html) found no overall memory advantage of that kind. What it did find was a general tendency to go back to interrupted tasks. That fits a badge fairly well: you may not remember what is in there, and you still feel drawn to open it.
+A badge says "4,212 things" and gives you no next step. You may have seen the discomfort explained by the "Zeigarnik effect", the idea that we remember unfinished tasks better than finished ones. A [2025 meta-analysis](https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html) found no overall memory advantage of that kind. What it did find was a general tendency to go back to interrupted tasks. That fits a badge fairly well: you may not remember what is in there, and you still feel drawn to open it. What helps is to give each email you owe a next step and a time, which [Getting Things Done for email](/blog/getting-things-done-email/) explains.
 
 ### It gives you a total and hides the detail
 
-A badge adds a message from your manager to 30 coupons and shows you 31. The reassuring information, that 30 of them do not matter, is exactly what the number leaves out. You have to open the app to find out, and then you are in your inbox.
+A badge adds a message from your biggest client to 30 automated alerts and shows you 31. The reassuring information, that 30 of them do not matter, is exactly what the number leaves out. You have to open the app to find out, and then you are in your inbox.
 
 ## When to hide your unread email count, and when to keep it
 
-Hiding the number is not right for everyone. When people switch off their email alerts, some focus better and others check more often to make sure. Our guide to [turning off email notifications](/blog/turn-off-email-notifications/) goes through that research. Badges may split people the same way.
+Hiding the number is not right for everyone. When people switch off their email alerts, some focus better and others check more often to make sure. [Turning off email notifications](/blog/turn-off-email-notifications/) goes through that research. Badges may split people the same way.
 
 | Your situation | Suggestion |
 | --- | --- |
@@ -87,13 +87,11 @@ Hiding the number is not right for everyone. When people switch off their email 
 | Your job depends on fast replies | Keep it, on the work account only. |
 | You hide it and find yourself checking more | Turn it back on, or add another scheduled check. |
 
-The cut-off of 20 is a rule of thumb, not a research finding.
-
-<!-- quote -->
+The cut-off of 20 is our rule of thumb. If you are not sure, hide the badge for a week and put two or three email times in your calendar. Then ask whether you missed anything that mattered and whether you checked more or less, and keep whichever setting did better.
 
 ## How to hide the unread badge
 
-These steps come from the official help pages as read in December 2026. They change only what is displayed. Your messages stay as they are.
+These steps come from the official help pages as read in December 2026. They change only what is displayed. On a company laptop or phone some of these switches may be locked, so look at the Outlook settings as well.
 
 ### iPhone
 
@@ -128,6 +126,12 @@ That switch covers every app. To change one app only, touch and hold one of its 
 
 That covers every app on the taskbar. If you only need quiet for an hour, a focus session [turns off badges and flashing by default](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) while it runs. Press **Windows key + N**, choose a duration and select **Focus**.
 
+### Inside Outlook
+
+On an iPhone or Android phone, Outlook can [count only your Focused Inbox](https://support.microsoft.com/en-us/outlook/what-does-the-badge-count-icon-represent-and-how-do-i-change-it) and leave out the rest. Open the app's **Settings**, select **Notifications**, then **Badge Count**, and choose **Focused Inbox**.
+
+New Outlook and Outlook on the web show an unread number beside each folder. Microsoft is [adding a choice](https://www.microsoft.com/en-us/microsoft-365/roadmap?id=563807): right-click a folder and pick its total count or its unread count. The change was listed as rolling out in October 2026, so your company may get it later.
+
 Badges are one kind of alert among several. For sounds, banners and which senders should still reach you, see [email notification settings that protect your attention](/blog/email-notification-best-practices/).
 
 ## Better numbers to watch
@@ -135,47 +139,40 @@ Badges are one kind of alert among several. For sounds, banners and which sender
 If you like having a number, pick one that describes work.
 
 - **People waiting on you.** Star or flag any message that needs a reply, and count the stars. This is the figure that tells you whether you are behind.
+- **What is left in an action folder.** If you move mail that needs work into a folder called @Action, have [Outlook show its total](#inside-outlook). The number beside it is then your real backlog.
 - **The oldest message you owe.** "My oldest unanswered email is three days old" says more than any total.
-- **Recent unread mail that matters.** In Gmail, use the [search operators](https://support.google.com/mail/answer/7190?hl=en) `is:unread newer_than:2d` to see the last two days, or `is:unread is:important` for the messages Gmail thinks matter. There are more of these in [finding and clearing unread email in Gmail](/blog/gmail-unread-emails/).
-
-You can also make the count itself more accurate. If a Gmail filter sends newsletters past the inbox, the inbox number holds fewer things that need nothing from you.
+- **Recent unread mail that matters.** In Gmail, use the [search operators](https://support.google.com/mail/answer/7190?hl=en) `is:unread newer_than:2d` to see the last two days, or `is:unread is:important` for the messages Gmail thinks matter. There are more in [finding and clearing unread email in Gmail](/blog/gmail-unread-emails/).
 
 <!-- cta -->
 
 ## If the count is already huge
 
-You do not have to read your way down from 4,212. Take five minutes to find out what the number contains:
+You do not have to read your way down from 4,212. Take ten minutes to find out what the number contains:
 
 1. Search for unread mail from the last week. Star anything that needs you.
-2. Search for unread mail from your three or four most important contacts, and do the same.
+2. Search for unread mail from your three or four most important contacts, then for the words `invoice` and `contract`, and do the same.
 3. Look at a page of what is left. If it is mostly automated mail, archive it or mark it as read. Archiving is easier to take back: Microsoft says [marking everything as read cannot be undone](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read) in Outlook.
 
 The full process, including how to stop it climbing again, is in [what to do with thousands of unread emails](/blog/too-many-unread-emails/).
 
-If you cannot finish today, write down when you will: "Friday at 2, I'll clear unread mail from before December." Pick a time you mean to keep. In the planning experiments above, the relief went to people who were in earnest about their plan.
+If you cannot finish today, write down when you will: "Friday at 2, I'll clear unread mail from before December." Put it in your calendar.
 
 ## When it is more than a number
 
-Hiding a badge changes a cue. It does not reduce the amount of mail you get or the demands behind it. If the load is the issue, our guide to [email overload](/blog/email-overload/) begins with what can be cut at the source.
+Hiding a badge changes a cue. It does not reduce the amount of mail you get or the demands behind it. If the load is the issue, [email overload](/blog/email-overload/) begins with what can be cut at the source.
 
 If seeing the number brings on real dread, or you have stopped opening your inbox altogether, [email anxiety](/blog/email-anxiety/) covers a gentler, step-by-step way back. A doctor or mental health professional can help if worry is affecting your sleep, work or mood on most days. This article is general information, not medical advice.
-
-## Try it for a week
-
-1. Turn off the badge on your phone today.
-2. Put two or three email times in your calendar so you know when you will look.
-3. Star the messages that need a reply, and use that as your count.
-4. After seven days, ask whether you missed anything that mattered, and whether you checked more or less. Keep whichever setting did better.
 
 For other ways an inbox gets under your skin, browse the [email psychology](/blog/category/email-psychology/) articles.
 
 ## Sources
 
 - Bartoli, L., & Benedetto, S. (2022). [Driven by notifications: Exploring the effects of badge notifications on user experience](https://doi.org/10.1371/journal.pone.0270888). PLOS ONE, 17(6), e0270888.
-- Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
 - Ghibellini, R., & Meier, B. (2025). [Interruption, recall and resumption: A meta-analysis of the Zeigarnik and Ovsiankina effects](https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html). Humanities and Social Sciences Communications, 12, 962.
 - Apple (2026). [Change notification settings on iPhone](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios) and [Change Notifications settings on Mac](https://support.apple.com/guide/mac-help/change-notifications-settings-mh40583/mac).
 - Google (2026). [Control notifications on Android](https://support.google.com/android/answer/9079661).
 - Microsoft (2026). [Customize the taskbar in Windows](https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows) and [Focus: Stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
+- Microsoft (2026). [What does the Badge Count Icon represent, and how do I change it?](https://support.microsoft.com/en-us/outlook/what-does-the-badge-count-icon-represent-and-how-do-i-change-it) Microsoft Support.
+- Microsoft (2026). [Outlook: Choose to Show Unread or Total Count for Each Folder](https://www.microsoft.com/en-us/microsoft-365/roadmap?id=563807). Microsoft 365 roadmap, item 563807.
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en).
 - Microsoft (2026). [You cannot undo the changes if you mark all messages as read](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read). Microsoft Learn.

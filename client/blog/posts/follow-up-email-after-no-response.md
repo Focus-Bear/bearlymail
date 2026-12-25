@@ -1,6 +1,6 @@
 ---
 title: "How to Follow Up After No Response (With Examples)"
-description: "Write a follow up email after no response without groveling or nagging: when to send it, what to say, and five short examples to copy."
+description: "Write a follow up email after no response: when to send it, what to say, and examples to copy for colleagues, clients, quiet prospects and a second follow-up."
 date: 2026-12-25
 category: replies-and-follow-ups
 keyword: follow up email after no response
@@ -35,20 +35,18 @@ Here is the all-purpose version:
 
 > Hi Dana,
 >
-> Could you confirm the headcount for the 14th? The caterer needs a number by Thursday.
+> Could you approve the revised quote by Thursday? The supplier holds this price until Friday.
 >
-> A rough figure is fine, and I can adjust it next week.
+> If something needs to change, tell me which line and I'll send a new version the same day.
 >
 > Thanks,
 > Sam
 
-If that fits, copy it and send it now. Below are five versions for trickier situations, plus what to change if the first follow-up also gets silence.
+If that fits, copy it and send it now. Below are five versions for trickier situations, and a [second follow-up](#a-second-follow-up-one-week-later) for when the first one also gets silence.
 
 ## Why you got no response (it is probably not personal)
 
-You cannot see the other person's inbox, so silence is easy to misread. Volume may be part of it. [Yahoo Mail users in a 2015 study](https://arxiv.org/abs/1504.00704) answered about a quarter of their email on light days, and under 5 percent on days with around 100 messages. Newsletters and receipts account for some of that drop, but the share also fell for mail from people they already wrote to.
-
-It was not office email, so the numbers will not match a work inbox. The pattern still supports a kinder guess than "they are ignoring me."
+You cannot see the other person's inbox, so silence is easy to misread. A kinder guess than "they are ignoring me" is that they put it off. In a [2019 study of email at work](https://doi.org/10.1145/3289600.3291028), people were more likely to do that when dealing with a message meant writing a reply, reading closely, or opening links and attachments. So the follow-up should ask for less: one question, with as little to open as possible.
 
 Before you write, check for the explanations you can do something about:
 
@@ -63,11 +61,11 @@ Before you write, check for the explanations you can do something about:
 
 ## When to send a follow up email after no response
 
-Two to three business days is a reasonable default for a routine request at work. It is a convention. We found no study that establishes the right number of days, so be wary of articles that present one as fact. The deadline matters more than any rule: if you need the answer on Friday, following up on Friday afternoon is too late to help either of you.
+Two to three business days is the usual convention for a routine request at work. The deadline matters more than any rule: if you need the answer on Friday, follow up by Wednesday, while there is still time to act on it.
 
 For job applications, invoices, favors and cold emails, the sensible gap is different. [How long to wait before following up](/blog/how-long-to-wait-before-following-up/) has a table by situation.
 
-Is it worth sending at all? Probably. Surveys and cold outreach get some extra replies after a reminder, though we found no study of everyday work email. [Do follow-up emails work?](/blog/do-follow-up-emails-work/) goes through the evidence and its gaps.
+Is it worth sending at all? Probably. Surveys and cold outreach get some extra replies after a reminder, and [do follow-up emails work?](/blog/do-follow-up-emails-work/) goes through the evidence and its gaps.
 
 ## What to put in the email
 
@@ -92,7 +90,7 @@ If you are weighing softer phrases such as "gentle reminder," there is a separat
 
 ## Five follow-up email examples
 
-Each one is short on purpose. Change the names and details, then send.
+Change the names and details, then send.
 
 ### 1. A colleague who owes you something
 
@@ -120,24 +118,24 @@ The smaller version may be something she can do today. Only offer it if a partia
 
 State the consequence as a fact about the schedule. It is information the client needs, and it only works if it is true.
 
-### 3. After a job interview
+### 3. A prospect who went quiet after a proposal
 
-> Hi Ms. Okafor,
+> Hi Elena,
 >
-> Thank you again for the conversation about the analyst role. You hoped to have a decision by the end of last week, so I wanted to ask whether there is any update on timing.
+> I'm holding two weeks from March 8 for the data migration in our proposal, and I have to confirm the team by Friday. Should I keep them for you?
 >
-> I'm still very interested, and happy to send anything else that would help.
+> If the scope has changed, I can price a smaller first phase. If this is now for later in the year, a rough month is all I need.
 >
-> Kind regards,
-> Jamie Lin
+> Thanks,
+> Jonas
 
-Send it on the next business day after the date they gave you. If they gave none, wait about a week.
+Send it about a week after the proposal. It makes "smaller" and "later" easy to say, and either one tells you more than silence. If you send quotes on your own, chase them together once a week, as our [email guide for freelancers and consultants](/blog/email-management-for-freelancers/#money-one-weekly-session) suggests.
 
 ### 4. Someone you have never met
 
-> Hi Dr. Patel,
+> Hi Mr. Weber,
 >
-> I wrote last week to ask about using your survey questions in a student project. I realize that was a long email, so here is the short version: may we reuse questions 4 to 9, with credit?
+> I wrote last week about connecting our scheduling tool to your booking system. That was a long email, so here is the short version: is an integration something you'd consider this year?
 >
 > If you're not the right person to ask, a name would help just as much.
 >
@@ -157,7 +155,7 @@ A stranger owes you nothing, so make the follow-up smaller than the original and
 > All the best,
 > Kim
 
-This message is useful whether or not Tom answers. You get to stop tracking it, and he gets a clear last chance. Send it only if you mean it. A bluff costs you credibility on the next one.
+Whether or not Tom answers, you get to stop tracking it and he gets a clear last chance. Send it only if you mean it.
 
 <!-- cta -->
 
@@ -166,10 +164,25 @@ This message is useful whether or not Tom answers. You get to stop tracking it, 
 Change something each time. Sending the same sentence three times gives the reader the same reasons not to answer.
 
 1. **First follow-up:** same request, shorter, with a date.
-2. **Second follow-up, about a week later:** a smaller question or a stated default. "Unless I hear otherwise by Monday, I'll go with the blue version."
+2. **Second follow-up, about a week later:** say what has changed since, and ask for something smaller or offer a call.
 3. **After that:** call, send a chat message, ask in person, or go to someone else who can decide.
 
-The default in step 2 is powerful, so use it with care. It suits low-stakes choices that are yours to make. It does not suit spending someone else's money, signing on their behalf, or anything they could reasonably object to later.
+### A second follow-up, one week later
+
+This one goes to the client from example 2:
+
+> Hi Marcus,
+>
+> The launch has moved to March 25, because we don't have an approved design yet. A reply of "approved" by Friday keeps the new date.
+>
+> If something in the design is holding you up, I can call you for ten minutes on Wednesday.
+>
+> Best,
+> Ana
+
+It does what the first message said would happen, so Marcus can believe the next date.
+
+For a small choice that is yours to make, state a default: "Unless I hear otherwise by Monday, I'll go with the blue version." Do not use one to spend someone else's money, sign on their behalf, or settle anything they could reasonably object to later.
 
 Going over someone's head deserves a warning first. "I need a decision by Thursday to keep the booking. If you're swamped, shall I ask Helen?" gives them a chance to answer, or to hand it over without embarrassment.
 
@@ -185,8 +198,8 @@ If you keep following up late, the wording is not the problem. When you send a r
 
 ## Send one now
 
-Pick the oldest request you are still waiting on. Open the thread in your Sent folder, press reply, and check that the To line shows them and not you. Write three lines: the request, the date with its reason, and the easiest acceptable answer. Read it once and delete any apology or complaint. Then put the next chase date in your calendar. For more wording and timing guides, see [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Pick the oldest request you are still waiting on. Open the thread in your Sent folder, press reply, and check that the To line shows them and not you. Send the short version, then put the next chase date in your calendar. For more wording and timing guides, see [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
+- Sarrafzadeh, B., et al. (2019). [Characterizing and Predicting Email Deferral Behavior](https://doi.org/10.1145/3289600.3291028). Proceedings of WSDM '19. (Abstract read.)

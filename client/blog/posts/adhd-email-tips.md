@@ -1,6 +1,6 @@
 ---
 title: "15 ADHD Email Tips That Reduce the Mental Load"
-description: "15 ADHD email tips you can use one at a time, each with the reason it helps. Cut what arrives, make replies easier to start and stop relying on memory."
+description: "15 ADHD email tips for a work inbox, each with the reason it helps. Cut what arrives, make replies easier to start and stop relying on memory for follow-ups."
 date: 2026-12-25
 category: adhd-email
 keyword: adhd email tips
@@ -29,46 +29,46 @@ cta:
   inline: "Tip 7 is the easiest one to forget, because nothing happens when you do. BearlyMail has a Follow Up view that gathers the threads where you are waiting on someone."
 ---
 
-Good ADHD email tips have one thing in common: they take something out of your head. They cut how much arrives, put reminders where you will see them, make the first step smaller, or make it easy to restart after a bad week. Below are fifteen. Choose one or two and use them for a week. If you want a single place to begin, star every message you owe a reply before you close it (tip 5).
+If you want one ADHD email tip to begin with, star every message you owe a reply before you close it, so that no client or colleague depends on your memory (tip 5). The other fourteen do the same kind of job: they cut how much arrives, put reminders where you will see them, make the first step smaller, or make it easy to restart after a bad week. Choose one or two and use them for a week.
 
 These are habits, not treatment, and this is general information, not medical advice. Most of the linked research was not done on email or on adults with ADHD, and the text says so.
 
 ## Which tip fits your problem?
 
-| If your problem is... | Try |
-| --- | --- |
-| Constant interruptions | Tips 1 and 2 |
-| Too much mail to sort | Tips 3, 4 and 8 |
-| Forgetting to reply or follow up | Tips 5, 6 and 7 |
-| Never quite getting started | Tips 9, 12 and 15 |
-| Freezing on one message | Tips 10 and 11 |
-| Systems that collapse after a bad week | Tips 13 and 14 |
+| If your problem is... | Try | What you can do in two minutes |
+| --- | --- | --- |
+| Constant interruptions | Tips 1 and 2 | Turn off the email sound on your phone |
+| Too much mail to sort | Tips 3, 4 and 8 | Unsubscribe from one vendor's newsletter |
+| Forgetting to reply or follow up | Tips 5, 6 and 7 | Star three replies you already know you owe |
+| Never quite getting started | Tips 9, 12 and 15 | Put a 15-minute email slot in tomorrow's calendar |
+| Freezing on one message | Tips 10 and 11 | Type the answer and leave the greeting for later |
+| Systems that collapse after a bad week | Tips 13 and 14 | Write down your five-minute version |
 
 ## Receive less
 
 ### 1. Turn off email alerts for almost everyone
 
-Pick up to five people whose email should interrupt you. Silence the rest. In the Gmail app you can set notifications to [High priority only](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) as a quick version.
+Pick up to five people whose email should interrupt you, such as your manager or the client whose launch is this week. Silence the rest. As a quick version, set the Gmail phone app to [High priority only](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid), or let Outlook's phone app alert you for favorite people only.
 
-**Why it helps:** 221 university students, not chosen for having ADHD, spent one week with phone alerts on and the phone in reach, and another with alerts off and the phone away. They rated themselves slightly less attentive in the week with alerts ([Kushlev et al., 2016](https://www.interruptions.net/literature/Kushlev-CHI16.pdf)). One caution from a workplace study: with email alerts off, some people simply [checked their inbox more often](https://doi.org/10.1145/1718918.1718926). If that sounds like you, pair this with tip 2. The full audit is in [ADHD and email notifications](/blog/adhd-email-notifications/).
+**Why it helps:** in a two-week test, 221 university students, not chosen for having ADHD, rated themselves slightly less attentive in the week their phone was within reach with alerts on ([Kushlev et al., 2016](https://www.interruptions.net/literature/Kushlev-CHI16.pdf)). Some people check more once the alerts are gone, so pair this with tip 2. The settings, and the evidence on both points, are in [ADHD and email notifications](/blog/adhd-email-notifications/).
 
 ### 2. Close the tab between sessions
 
-If the tab is open, you will look at it. Pick two or three times a day, open email then, and close it when you finish.
+If the tab is open, you will look at it. Pick two or three times a day, open email then, and close it when you finish. Keep your calendar in a separate window, so that checking a meeting does not take you past the inbox. If people at work expect faster answers, settle that first: [managing work email with ADHD](/blog/adhd-work-email/) has a message you can send your manager.
 
 **Why it helps:** you decide once when email happens instead of deciding every few minutes. Studies disagree about whether checking less lowers stress, and none we found looked at ADHD, so run your own two-week test. We go through that research in [how often to check email](/blog/how-often-should-you-check-email/).
 
 ### 3. Unsubscribe from one thing per session
 
-Do not schedule a grand clear-out. At the start of each session, unsubscribe from the first newsletter you no longer want. In Gmail on a computer, there is an [Unsubscribe link next to the sender's name](https://support.google.com/mail/answer/15433283?hl=en) on many mailing-list messages. If you do not recognize the sender at all, report it as spam instead.
+Do not schedule a grand clear-out. At the start of each session, unsubscribe from the first newsletter or event invitation you no longer want. In Gmail on a computer, there is an [Unsubscribe link next to the sender's name](https://support.google.com/mail/answer/15433283?hl=en) on many mailing-list messages. If you do not recognize the sender at all, report it as spam instead. Skip any address that also sends you invoices: after you unsubscribe, Gmail puts new mail from that sender [in Spam](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) until they take you off the list.
 
 **Why it helps:** it takes a few clicks, needs no plan and adds up.
 
-### 4. Send receipts and notices past the inbox
+### 4. Send routine notices past the inbox
 
-Set up one filter for order confirmations, shipping updates or app notices. In Gmail on a computer, check the box next to one of those messages, choose More, then [Filter messages like these](https://support.google.com/mail/answer/6579?hl=en). Click Create filter, then choose to skip the inbox and apply a label. In Outlook on the web, right-click the message and choose [Rules, then Create rule](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox).
+Set up one filter for the tool that writes to you most and never needs a reply: calendar acceptances, status updates from Jira, a weekly report from the CRM. In Gmail on a computer, check the box next to one of those messages, choose More, then [Filter messages like these](https://support.google.com/mail/answer/6579?hl=en). Click Create filter, then choose to skip the inbox and apply a label. In Outlook on the web, right-click the message, choose [Rules, then Create rule](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox), and pick a folder.
 
-Leave bills, bank alerts and security notices in the inbox. Once a message is filtered away, nothing will remind you to look for it.
+Leave invoices, bank alerts, security notices and requests for your approval in the inbox. Once a message is filtered away, nothing will remind you to look for it.
 
 **Why it helps:** messages that need nothing from you hide the ones that do. One filter works on your worst days as well as your best.
 
@@ -76,7 +76,7 @@ Leave bills, bank alerts and security notices in the inbox. Once a message is fi
 
 ### 5. Never close a message without a marker
 
-If you read something that needs an answer, reply, star it or snooze it before you leave the screen.
+If you read something that needs an answer, reply, star it or snooze it before you leave the screen. When the full answer will take a while, send one line first, then star it: "Got this. You'll have the numbers by Thursday."
 
 **Why it helps:** an opened message looks finished, and "I'll come back to that" is an easy promise to lose. A star is still there tomorrow, whether or not you remember it. If silence has already set in on some threads, see [how to repair replies that slipped](/blog/adhd-not-responding-to-emails/).
 
@@ -90,13 +90,13 @@ In Gmail on a computer, open Settings and choose [Starred first](https://support
 
 When you send a question, add a calendar reminder for three working days later with the person's name. Do it in the same minute.
 
-**Why it helps:** nothing in a normal inbox tells you that an answer did not arrive. If time itself is slippery for you, [time blindness and email](/blog/adhd-time-blindness-and-email/) goes further.
+**Why it helps:** apart from an occasional nudge in Gmail, nothing in an inbox tells you that an answer did not arrive. If time itself is slippery for you, [time blindness and email](/blog/adhd-time-blindness-and-email/) goes further.
 
 ### 8. Search instead of filing
 
 Archive everything you are done with. Skip the folders.
 
-**Why it helps:** filing asks for a small decision on every message. An IBM study of 345 people found that preparing elaborate folders [did not improve success at finding email again](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Keep any folders your workplace requires.
+**Why it helps:** filing asks for a small decision on every message, and the research on [folders versus search](/blog/email-folders-vs-search/) gives little reason to make it. Keep any folders your workplace requires.
 
 <!-- cta -->
 
@@ -106,11 +106,11 @@ Archive everything you are done with. Skip the folders.
 
 Write one if-then plan: "When I put my coffee down at my desk, I open my starred list."
 
-**Why it helps:** the coffee does the prompting, so you do not have to. Across [642 tests](https://doi.org/10.1080/10463283.2024.2334563), if-then plans helped people do what they had meant to do. We found no good test of them in adults with ADHD.
+**Why it helps:** the coffee does the prompting, so you do not have to. Across [642 tests](https://doi.org/10.1080/10463283.2024.2334563), if-then plans helped people do what they had meant to do, by a small margin on average. We found no good test of them in adults with ADHD.
 
 ### 10. Answer the question in sentence one
 
-Open the reply and type the answer before the greeting, the thanks or the apology. "Yes, Thursday works." Add the rest after.
+Open the reply and type the answer before the greeting, the thanks or the apology. "Yes, Thursday works." If you do not have the answer yet, the first sentence is the date they will get it. Add the rest after.
 
 **Why it helps:** the part you were worrying about is done first, and the reader gets what they need in the first line.
 
@@ -132,7 +132,7 @@ Set 15 or 20 minutes on a kitchen timer or a phone propped on the desk. When it 
 
 ### 13. Plan the bad-week version
 
-Write down what email looks like on your worst week. For example: "One five-minute check for messages from people. Nothing else."
+Write down what email looks like on your worst week. For example: "One five-minute check at 2:00 for my manager and my three biggest clients. Nothing else."
 
 **Why it helps:** you choose the smaller version in advance, so using it counts as following the plan. Without one, a bad Monday can turn into a lost month.
 
@@ -140,13 +140,13 @@ Write down what email looks like on your worst week. For example: "One five-minu
 
 Every Friday, archive everything older than two weeks that is not starred. In Gmail, search `in:inbox older_than:14d -is:starred`, select the results and click Archive. It all stays searchable.
 
-Then take one more minute. Gmail archives whole conversations, so an old thread with a reply from this morning goes too. Search `in:archive newer_than:14d`, select anything still live and click **Move to Inbox**.
+Then take one more minute. Gmail archives whole conversations, so an old thread with a reply from this morning goes too. Search `in:archive newer_than:14d`, select anything still live and click **Move to Inbox**. In Outlook, archive by date with the steps in [how to clean up your Outlook inbox](/blog/clean-up-outlook/).
 
 **Why it helps:** the pile never gets old enough to become frightening. If yours already is, do the [one-hour reset for unread emails](/blog/adhd-unread-emails/) first.
 
 ### 15. Do email alongside someone
 
-Ask a friend to sit nearby or join a video call while you both do admin for 30 minutes. We have a [session plan and invite wording](/blog/body-doubling-for-email/) you can copy.
+Ask a colleague to sit nearby or join a video call while you both do admin for 30 minutes. We have a [session plan and invite wording](/blog/body-doubling-for-email/) you can copy.
 
 **Why it helps:** in a [survey of 220 people](https://doi.org/10.1145/3689648), respondents described using other people's presence to get started and stay on task. The practice is called body doubling. There is little research on whether it works, so judge it by results.
 
@@ -178,10 +178,8 @@ Look back at the table, find your problem and set up one tip before you do anyth
 ## Sources
 
 - Eagle, T., Baltaxe-Admony, L. B., & Ringland, K. E. (2024). ["It was something I naturally found worked and heard about later": An investigation of body doubling with neurodivergent participants](https://doi.org/10.1145/3689648). ACM Transactions on Accessible Computing.
-- Google. [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) (Android), [Unsubscribe from an email](https://support.google.com/mail/answer/15433283?hl=en), [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en) and [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
-- Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
+- Google. [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) (Android), [Unsubscribe from an email](https://support.google.com/mail/answer/15433283?hl=en), [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop), [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en) and [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Kushlev, K., Proulx, J., & Dunn, E. W. (2016). ["Silence your phones": Smartphone notifications increase inattention and hyperactivity symptoms](https://www.interruptions.net/literature/Kushlev-CHI16.pdf). Proceedings of CHI 2016.
 - Microsoft. [Organize your inbox in Outlook on the web](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
-- Whittaker, S., et al. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.

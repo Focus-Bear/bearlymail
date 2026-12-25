@@ -1,6 +1,6 @@
 ---
 title: "Email Digests: Get Fewer, Better Emails"
-description: "An email digest rolls many messages into one. How to get one from Google Groups, Confluence, Teams, LinkedIn or Jira, and which mail to keep out of it."
+description: "An email digest rolls many messages into one. How to get one from Confluence, Jira, Teams or Google Groups, plus a weekly digest email you can send."
 date: 2026-12-25
 category: focus-and-batching
 keyword: email digest
@@ -8,10 +8,10 @@ keywords: [email digest meaning, daily email digest, weekly digest email, reduce
 imageAlt: "Close-up of a tall stack of folded newspapers seen from the side"
 takeaways:
   - "An email digest is one scheduled message that gathers updates you would otherwise get one by one."
-  - "Google Groups can combine up to 25 full messages, or summaries of up to 150, into daily emails."
-  - "Confluence has a daily digest and LinkedIn a weekly setting. In Jira, you make your own by subscribing to a saved search."
+  - "Google Groups and Confluence have a daily digest, and LinkedIn a weekly setting. In Jira, you make your own by subscribing to a saved search."
   - "When a service has no digest, use a filter and a fixed reading time to make your own."
   - "Keep direct mentions, security warnings and deadlines out of digests. They need to arrive on their own."
+  - "If you send the updates, collect them for a week and put anything that needs an answer at the top."
 faq:
   - q: "What does email digest mean?"
     a: "An email digest is a single email that collects several messages or updates and arrives on a schedule, usually daily or weekly. Mailing lists use digests to bundle posts, and apps use them to summarize activity. You get everything in one place at a predictable time. In exchange, you see it later than you would with individual emails, and sometimes in shortened form."
@@ -24,13 +24,13 @@ faq:
 quote: "At one point more than 500 newsletters had my address. I was archiving 50 or more emails a day unopened, and I still had to look at each one to decide that. What I like about getting them in one lot is that I only have to decide once, and the answer can be no."
 cta:
   heading: "For email that has no digest setting"
-  text: "Clients and colleagues don't come with a digest option. BearlyMail sorts their email into categories it learns from your mail, and it can summarize a long thread for you. You keep the address you have now, on Gmail, Outlook, Zoho or another IMAP service."
-  inline: "BearlyMail applies the same idea to ordinary email. It doesn't merge messages into one, but it holds the non-urgent ones and delivers them together two, three or four times a day, while high-priority mail comes straight through."
+  text: "Clients and colleagues don't come with a digest option. BearlyMail sorts their email into categories it learns from your mail, and it can summarize a long thread for you. What can wait arrives at the times of day you set."
+  inline: "BearlyMail applies the same idea to ordinary email. It doesn't merge messages into one, but it holds the non-urgent ones and delivers them together two, three or four times a day, while the most urgent mail comes straight through."
 ---
 
-An email digest is one scheduled message that bundles updates you would otherwise receive separately. Instead of 30 notifications from a mailing list or a work app, you get a single email once a day or once a week. Many services offer a digest option in their notification settings, and where one does not exist you can build something close with a filter.
+An email digest is one scheduled message that bundles updates you would otherwise receive separately. Instead of 30 notifications from Confluence, Jira or a group address, you get a single email once a day or once a week. Many services offer a digest option in their notification settings, and where one does not exist you can build something close with a filter.
 
-Pick your noisiest sender before you read on. The table of common apps shows whether it has a digest, and the section after it covers what to do if it doesn't.
+Pick your noisiest sender before you read on. The [table of common apps](#how-to-turn-on-a-daily-email-digest-in-common-apps) shows whether it has a digest, and [this filter recipe](#how-to-build-your-own-digest-when-there-is-no-setting) covers the ones that don't. If you are the one sending the updates, there is a [weekly digest email to copy](#a-weekly-digest-email-you-can-send).
 
 ## What an email digest is, and what it is not
 
@@ -44,7 +44,9 @@ The word covers three things that work differently.
 
 In all three you learn about things later and with less interruption. That suits routine automated mail and is bad for anything with a short deadline.
 
-A digest also differs from [email batching](/blog/email-batching/). With a digest, the updates are combined before you see them. With batching, every message stays separate and you open your inbox at set times. They work well together, because a digest leaves fewer messages to get through at each check.
+<!-- quote -->
+
+With [email batching](/blog/email-batching/), every message stays separate and you open your inbox at set times. The two work well together, because a digest leaves fewer messages to get through at each check.
 
 ## Which emails should become a digest?
 
@@ -58,12 +60,10 @@ Sort your recurring mail with three questions.
 | --- | --- | --- |
 | Mailing lists and discussion groups | Direct mentions and assigned tasks | Lists you have not opened in a month |
 | Page edits and comments on shared documents | Sign-in warnings and critical security alerts | "Someone viewed your profile" mail |
-| Social network activity | Failed payments, expiring domains | Duplicate alerts you already see in the app |
+| LinkedIn activity | Failed payments, expiring domains | Duplicate alerts you already see in the app |
 | Low-severity alerts from code tools | Production incidents | Product announcements from tools you left |
 
 The last column matters most. Before setting up a digest, spend five minutes on [unsubscribing safely](/blog/how-to-unsubscribe-from-emails/).
-
-<!-- quote -->
 
 ## How to turn on a daily email digest in common apps
 
@@ -74,12 +74,13 @@ We checked these options on each company's own help pages in December 2026.
 | Google Groups | Daily | Full posts or short summaries |
 | Confluence | Daily | Activity on pages and spaces you watch |
 | Jira | On a schedule you set | The results of a saved search |
-| Microsoft Teams | Hourly at first on a work account, daily on a personal one | Activity you missed |
+| Microsoft Teams | Hourly, unless you change it | Activity you missed |
+| Microsoft 365 quarantine | Every four hours, daily or weekly, as your admin decides | Mail your company's filter is holding |
 | LinkedIn | Weekly | Updates in the categories you choose |
 | GitHub | Daily or weekly | Dependabot alerts only |
 | Slack | Every 15 minutes or every hour | Mentions, direct messages and thread replies |
 
-Settings pages get rearranged often, so if a label has moved, look for "Notifications" and then "Email".
+If a label has moved, look for "Notifications" and then "Email".
 
 ### Google Groups
 
@@ -122,12 +123,16 @@ Each email shows 200 results at most. Once the first one has arrived, go to **Se
 
 ### Microsoft Teams
 
-Teams emails you a summary of activity you missed. On a work account that is [once every hour](https://support.microsoft.com/en-us/teams/notifications-settings/change-how-often-you-receive-missed-activity-emails-in-microsoft-teams) by default. On a personal account it is [once a day](https://support.microsoft.com/en-us/teams/personal/get-started/learn-more-about-missed-activity-emails-in-microsoft-teams-personal).
+Teams emails you a summary of activity you missed, by default [once every hour](https://support.microsoft.com/en-us/teams/notifications-settings/change-how-often-you-receive-missed-activity-emails-in-microsoft-teams).
 
 1. In Teams, select **Settings and more**, then **Settings**, then **Notifications and activity**.
 2. Under **Missed activity emails**, choose how often you want the summary.
 
 If you open Teams several times a day anyway, the emails repeat what you have seen. Choose the least frequent option on the list, or turn them off.
+
+### Microsoft 365 quarantine
+
+If your company uses Microsoft 365, this email lists messages its spam filter is holding. Your admin decides [how often it comes](https://learn.microsoft.com/en-us/defender-office-365/quarantine-quarantine-notifications), and whether you can release a message yourself or have to request it. Don't filter it away, because a new customer's first email can end up there. If a notice looks odd, skip its buttons and open security.microsoft.com/quarantine yourself.
 
 ### LinkedIn
 
@@ -173,21 +178,36 @@ These build a digest out of mail you already receive.
 | [SaneBox](https://blog.sanebox.com/2026/11/17/the-power-users-guide-to-getting-more-done-with-sanebox-ai/) | Lower-priority mail it has moved out of your inbox | Daily |
 | [Leave Me Alone](https://leavemealone.com/) | Newsletters and other senders you pick | Daily or weekly |
 | [Clean Email](https://clean.email/) | What its automatic rules did, such as archiving social notifications | Daily or weekly |
-| [Apple Mail on iPhone](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) | Messages from one sender in Transactions, Updates or Promotions | Whenever you open one of them |
 
-The first four are paid services that need access to your mailbox, so read the privacy policy before you connect one. Prices are in our guide to [SaneBox alternatives](/blog/sanebox-alternatives/). Apple's version is free. It is a view inside the Mail app, and it isn't available in every country. Any summary can leave out something you needed, so open a few of the original messages now and then.
+All four are paid services that need access to your mailbox, so read the privacy policy, and get IT's approval before you connect one to a company account. [SaneBox alternatives](/blog/sanebox-alternatives/) has the prices. Any summary can leave out something you needed, so open a few of the original messages now and then.
 
 <!-- cta -->
 
+## A weekly digest email you can send
+
+If you are the one writing "just so you know" emails, collect them for a week and send one. Put anything that needs an answer at the top, with a name and a date:
+
+> **Subject:** Customer digest, week of December 14: 1 decision, 3 updates
+>
+> **Needs an answer**
+> - Priya: approve the new refund wording by Wednesday. (link)
+>
+> **Good to know**
+> - Harbor Foods renewed for a year.
+> - The export bug is fixed. Support has a reply to copy. (link)
+> - Two prospects asked to pay in euros. Finance is looking into it. (link)
+>
+> Anything urgent will still reach you separately.
+
+Keep each item to one line and a link. For the status of a single project, the [weekly update for product managers](/blog/product-manager-email/) fits better. If your product sends the notifications, see [four rules for its emails](/blog/email-notification-best-practices/#if-your-product-sends-the-notifications).
+
 ## Do digests reduce stress?
 
-We found no study of email digests. Two pieces of research come close.
+Nobody seems to have tested email digests. Two studies come close.
 
-The first tested phone notifications. In [an experiment by Fitz and colleagues](https://doi.org/10.1016/j.chb.2019.07.016), some of the 237 people got theirs in three bundles a day. They felt more attentive and more productive than people whose phones worked as usual, and their mood was better. Others got no notifications, and they became more anxious. A digest is closer to the bundles, since the information still comes and you know when.
+In [an experiment with 237 smartphone owners in India](https://doi.org/10.1016/j.chb.2019.07.016), people who got their phone notifications in three bundles a day felt less stressed, more attentive and more productive than people whose phones worked as usual. They also worried more about missing something, and hourly bundles made almost no difference.
 
-The second asked what makes email feel like a burden. In a [2024 survey](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people counted how many messages of each type they had received in a day. Mail that only passed on information or coordinated something went with a heavier feeling of email load, and mail with a task in it did not. The authors' examples of the first kind include newsletters, general notices and scheduling. Digests gather up mail of that kind, but nobody in the survey was testing one, so the link is our reading.
-
-Checking email itself in batches has been tested several times, with mixed results. We go through those studies in [email batching](/blog/email-batching/).
+In a [survey published in 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 working people reported how many emails of each kind they get in a day. Mail that passed on information or coordinated something went with a heavier feeling of email load, and mail with a task in it did not. Digests gather up the first kind, but nobody in the survey was testing one, so the link is our reading.
 
 ## When a digest makes things worse
 
@@ -207,7 +227,6 @@ Newsletters need a slightly different approach, covered in [newsletter overload]
 
 ## Sources
 
-- Apple. [Automatically categorize incoming emails in Mail on iPhone](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios). iPhone User Guide.
 - Atlassian. [Subscribe to email updates](https://support.atlassian.com/confluence-cloud/docs/subscribe-to-email-notifications/) (Confluence Cloud), [Manage your Jira personal settings](https://support.atlassian.com/jira-software-cloud/docs/manage-your-jira-personal-settings/), [Manage filters](https://support.atlassian.com/jira-software-cloud/docs/manage-filters/) and [Configure a filter subscription for recently created work items](https://support.atlassian.com/jira/kb/configure-a-filter-subscription-for-issues-created-in-the-past-week/). Atlassian Support.
 - Clean Email. [Home page](https://clean.email/).
 - Every. [Cora](https://cora.computer/).
@@ -217,6 +236,6 @@ Newsletters need a slightly different approach, covered in [newsletter overload]
 - Kern, M., Ohly, S., Duranova, L., & Friedrichs, J. (2024). [Drowning in emails: Investigating email classes and work stressors as antecedents of high email load and implications for well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/). Frontiers in Psychology, 15, 1439070.
 - Leave Me Alone. [Home page](https://leavemealone.com/).
 - LinkedIn. [Manage emails from LinkedIn](https://www.linkedin.com/help/linkedin/answer/a517979) and [Troubleshoot LinkedIn emails not received](https://www.linkedin.com/help/linkedin/answer/a522629). LinkedIn Help.
-- Microsoft. [Change how often you receive missed activity emails in Microsoft Teams](https://support.microsoft.com/en-us/teams/notifications-settings/change-how-often-you-receive-missed-activity-emails-in-microsoft-teams) and [Learn more about missed activity emails in Microsoft Teams for personal use](https://support.microsoft.com/en-us/teams/personal/get-started/learn-more-about-missed-activity-emails-in-microsoft-teams-personal). Microsoft Support.
+- Microsoft. [Change how often you receive missed activity emails in Microsoft Teams](https://support.microsoft.com/en-us/teams/notifications-settings/change-how-often-you-receive-missed-activity-emails-in-microsoft-teams), Microsoft Support, and [Use quarantine notifications to release and report quarantined messages](https://learn.microsoft.com/en-us/defender-office-365/quarantine-quarantine-notifications), Microsoft Learn.
 - SaneBox (2026). [The power user's guide to getting more done with SaneBox AI](https://blog.sanebox.com/2026/11/17/the-power-users-guide-to-getting-more-done-with-sanebox-ai/).
 - Slack. [Guide to Slack notifications](https://slack.com/help/articles/360025446073-Guide-to-Slack-notifications). Slack Help Center.

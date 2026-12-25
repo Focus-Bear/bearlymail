@@ -1,6 +1,6 @@
 ---
 title: "Email Response Time: What's Reasonable?"
-description: "What counts as a reasonable email response time? See the reply-time data, why senders expect less than you think, and a norms table you can adopt."
+description: "A reasonable email response time at work, in a table of reply windows for clients, managers and colleagues, with the data and wording you can copy."
 date: 2026-12-25
 category: email-at-work
 keyword: email response time
@@ -11,7 +11,7 @@ takeaways:
   - "If the full answer will take longer, send two lines that name the day it will come."
   - "Averages mislead: in a study of Yahoo Mail users the median reply took 47 minutes and the mean about 19 hours, and email that never got a reply was not counted."
   - "People who get non-urgent email outside working hours tend to think the sender is in more of a hurry than the sender is."
-  - "Say when you need an answer, and tell people how quickly you usually reply."
+  - "Say when you need an answer, and tell people how quickly you usually reply. Your last 11 client replies will show you the real number."
 faq:
   - q: "What is a reasonable email response time at work?"
     a: "For routine, non-urgent work email, replying within one business day is a sensible default. It is a convention, and no research sets a correct number. Shorter windows make sense for customer-facing roles, and longer ones are fine for low-stakes requests, as long as the people you work with know what to expect."
@@ -27,12 +27,12 @@ quote: "I still get a thrill when someone writes back to say how quick I was. Th
 cta:
   heading: "Keep a one-day window without constant checking"
   text: "BearlyMail drafts replies, which helps with the two-line \"you will have it by Thursday\" note. You read it, change the date and press send. Star the thread, and it joins your Action view, sorted by priority, for when you write the full answer."
-  inline: "If you answer within a day, you can stop watching for new mail. BearlyMail holds non-urgent email and delivers it at the two, three or four times a day you set. Anything scoring 75 or more out of 100 still comes straight through."
+  inline: "If you answer within a day, you can stop watching for new mail. BearlyMail holds non-urgent email and delivers it at the two, three or four times a day you set. Anything with a priority score of 75 or more still comes straight through."
 ---
 
-A reasonable email response time for routine, non-urgent work email is within one business day. That is a convention: we found no study that establishes a correct reply speed. Customers, managers and real deadlines often need something faster, and the table below suggests a window for each.
+A reasonable email response time for routine, non-urgent work email is within one business day. That is a convention, since no study we read establishes a correct reply speed. Customers, managers and real deadlines often need something faster, and the table below suggests a window for each.
 
-When you cannot meet a window, two lines that name a date will usually do. After the table comes what the research says about how fast people reply, and wording you can use to tell others what to expect from you.
+When you cannot meet a window, send [a holding reply that names a date](#when-you-receive): "Got this. You will have the figures by Thursday."
 
 ## What is an appropriate email response time? A suggested table
 
@@ -59,15 +59,12 @@ There is no trustworthy average for workplace email. The best public data is a [
 | Median (half of replies were faster) | 47 minutes |
 | Mean (all the times added up and divided) | About 19 hours |
 | Replies sent within a day | More than 90 percent |
-| Median for replies sent from a phone | 28 minutes |
-| Median for replies sent from a tablet | 57 minutes |
-| Median for replies sent from a desktop computer | 62 minutes |
-| Median when the original email had an attachment | 56 minutes |
-| Median when it had no attachment | 32 minutes |
+| Median for replies sent from a phone | 28 minutes, against 62 from a desktop computer |
+| Median when the original email had an attachment | 56 minutes, against 32 without one |
 
 The 47 minutes and the 19 hours describe the same set of replies. A small share of very late answers drags the mean far above what was typical. So when someone quotes an average response time at you, ask which kind it is.
 
-The spread tells you more than either figure. About a third of replies came within 15 minutes, a third took up to two and three-quarter hours, and a third took longer. Email that arrived at night or on a weekend was answered more slowly.
+About a third of replies came within 15 minutes, a third took up to two and three-quarter hours, and a third took longer.
 
 ### Why 47 minutes is not a target
 
@@ -79,7 +76,9 @@ The spread tells you more than either figure. About a third of replies came with
 
 The researchers also tried to predict how long a reply would take. The best clue was how long the same person had usually taken before.
 
-That helps in both directions. If a colleague normally answers in two days, day two is not a snub. And people have learned your pattern too. If you have always replied within minutes and want to stop, tell them before you slow down.
+If a colleague normally answers in two days, day two is not a snub. People have learned your pattern too. If you have always replied within minutes and want to stop, tell them before you slow down.
+
+To find your own number, take your last 11 replies to clients from your sent folder, and note how many working hours each one took. Put them in order. The sixth is your median, the wait people have learned to expect. The largest is what happens when something slips. If the median is four hours and the largest is six days, you need [a weekly check for forgotten replies](/blog/how-to-stay-on-top-of-emails/) more than faster ones. BearlyMail, our own email client, shows how fast you reply on its Stats page.
 
 ## Senders often expect less speed than you think
 
@@ -87,7 +86,7 @@ Reply-time data shows what people do. What senders want is a separate question, 
 
 One line from the sender, saying the message was not urgent and could wait, made the gap smaller.
 
-Most of the participants were imagining or remembering an email. So this is no reason to sit on something your manager sent on Tuesday morning. It is more use on Sunday night, when a message feels urgent and nothing in it says so. The article on [email urgency bias](/blog/email-urgency-bias/) has more on telling the two apart.
+Everyone in these experiments was imagining or remembering an email. So this is no reason to sit on something your manager sent on Tuesday morning. It is more use on Sunday night, when a message feels urgent and nothing in it says so. The article on [email urgency bias](/blog/email-urgency-bias/) has more on telling the two apart.
 
 If you answer at once even when nobody has asked you to, [workplace telepressure](/blog/workplace-telepressure/) explains that pull and what helps with it.
 
@@ -124,7 +123,7 @@ Reply anyway, briefly, without a paragraph of apology. One line of acknowledgmen
 
 ## How to hold a one-day window without living in your inbox
 
-A one-business-day window does not need constant checking. Two or three email sessions a day cover it comfortably. Agree the window with your manager or team before you cut back, because it is hard to check less while people still expect an answer within minutes.
+A one-business-day window does not need constant checking. Two or three email sessions a day cover it. Agree the window with your manager or team before you cut back, because it is hard to check less while people still expect an answer within minutes.
 
 A simple routine:
 
@@ -144,10 +143,10 @@ Some roles cannot use these defaults.
 - **Support and service desks** work to contractual response times, often measured in hours or minutes.
 - **Executive assistants, on-call staff and anyone covering live operations** may be the urgent channel.
 - **Teachers** are in front of a class for most of the day, so one to two school days is a fair promise to families. [Email management for teachers](/blog/email-management-for-teachers/) has wording for it.
-- **New client relationships** sometimes need a faster first week while trust is built.
+- **New client relationships** sometimes need a faster first week while trust is built. If you work for yourself, [email management for freelancers](/blog/email-management-for-freelancers/) has a welcome note that sets reply times from the start.
 - **Job offers and anything with a deadline** deserve a same-day reply, because the cost of delay falls on you.
 
-In the other direction, some teams agree on 48 hours for internal email and move anything faster to chat. That is fine too. The number matters less than everyone knowing it. If your team has never discussed it, the article on [team email norms](/blog/team-email-norms/) has an agreement you can paste into a document and edit.
+In the other direction, some teams agree on 48 hours for internal email and move anything faster to chat. That is fine too. The number matters less than everyone knowing it. If your team has never discussed it, [team email norms](/blog/team-email-norms/) has an agreement you can paste into a document and edit. If you run the team, state your own window first, with the wording in [email management for managers](/blog/email-management-for-managers/).
 
 If you are the one waiting, [how long to wait before following up](/blog/how-long-to-wait-before-following-up/) covers timing by context.
 

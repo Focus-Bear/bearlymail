@@ -1,6 +1,6 @@
 ---
 title: "Only Handle It Once (OHIO): Does the One-Touch Rule Work?"
-description: "The only handle it once email rule works if once means one decision per message. See where OHIO comes from, when to break it, and real examples."
+description: "The only handle it once email rule works if once means one decision per message. Get the five decisions with lines to send, and when to break the rule."
 date: 2026-12-25
 category: inbox-systems
 keyword: only handle it once email
@@ -10,13 +10,13 @@ takeaways:
   - "Taken literally, OHIO fails: some emails need information, time or a calmer reply than you can give on first read."
   - "The version that works is decide once. Each email gets one decision about its next step, then leaves the inbox."
   - "Nobody is confirmed as the inventor. Robert Pozen popularized the rule, and he meant it for the most important emails."
-  - "Open email when you have time to decide. Reading on your phone in a queue builds in a second touch."
+  - "Open email when you have time to decide. Reading on your phone between meetings builds in a second touch."
   - "A message you have opened three times without deciding is telling you what is missing: information, time or nerve."
 faq:
   - q: "What does OHIO stand for in email?"
     a: "It stands for only handle it once. When you open an email you deal with it then, so you do not have to read it again later. The version that works in practice is to decide once. You settle what the message needs while it is open, even if the work itself happens on another day."
-  - q: "Who came up with the only handle it once rule?"
-    a: "Nobody is confirmed as the inventor. It is most often linked to Robert Pozen, a former investment executive and MIT lecturer who wrote Extreme Productivity. In an interview published in 2012 he described OHIO as a rule for the most important emails, without claiming to have created it."
+  - q: "Does marking an email as unread break the rule?"
+    a: "Usually, yes. Unread shows that you have been here before and says nothing about what you decided, so you read the whole message again. If it needs work, write the task with a date and archive it. The exception is a message you opened by accident and have not read. Marking that one unread skips no decision."
   - q: "Is the one-touch rule the same as the two-minute rule?"
     a: "They are related. The two-minute rule from Getting Things Done says to finish anything that takes less than two minutes when it first shows up. The one-touch rule is broader: every email gets a decision on first reading, whatever its size. The two-minute rule is a good way to decide which emails to finish on the spot."
   - q: "Does OHIO work for people who get a lot of email?"
@@ -32,7 +32,7 @@ cta:
 
 "Only handle it once" email advice, often shortened to OHIO, says that when you open a message you should deal with it then and there, so you never reread it. As a literal instruction it does not work, because plenty of emails cannot be finished on first read. It holds up much better as a rule about decisions: decide once what the message needs, move it out of the inbox, and do the work when it is due.
 
-So "I need to check with the warehouse, asked them today" counts as handled. "I'll come back to this" does not. The five decisions you are allowed to make are in [the table below](#the-version-that-works-decide-once).
+So "I need to check with the warehouse, asked them today" counts as handled. "I'll come back to this" does not. The five decisions you are allowed to make, with lines to copy, are in [the table below](#the-version-that-works-decide-once).
 
 ## Where "only handle it once" comes from
 
@@ -44,11 +44,11 @@ The popular version drops half of that. Pozen was talking about important mail, 
 
 ## Does "only handle it once" work for email?
 
-We found no study that tested OHIO, so what follows is mostly reasoning.
+OHIO has not been tested in any study we could find, so this is mostly reasoning.
 
 **The case for it is the cost of rereading.** If you open an email, think "I'll come back to this," and close it, you pay for the reading again next time. David Allen makes this argument for small jobs in his [guide to email](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). For anything that takes under two minutes, he says, reading the message, closing it, opening it and reading it again uses up more time than finishing it would.
 
-**Deciding may be enough.** There is lab research on what stops an unfinished task from nagging at you. A specific plan did it, before anything was finished. The tasks were not emails, but the finding sits better with "decide once" than with "finish at once". We describe it in [Getting Things Done for email](/blog/getting-things-done-email/).
+**Deciding may be enough.** In lab research, a specific plan was enough to stop an unfinished task from nagging, before any of the work was done. The tasks were not emails, but that fits "decide once" better than "finish at once". The study is described in [Getting Things Done for email](/blog/getting-things-done-email/).
 
 **The case against the literal rule is practical.** It fails for four kinds of message:
 
@@ -63,13 +63,13 @@ Tiago Forte's essay [One-Touch to Inbox Zero](https://fortelabs.com/blog/one-tou
 
 You do not need four apps. Before you close a message, make one of these five decisions:
 
-| Decision | What you do before closing it |
-| --- | --- |
-| Nothing needed | Archive or delete |
-| Quick answer | Reply now, archive |
-| Real work | Write the task and a date in your task list, archive |
-| Someone else's job | Forward with a clear ask, note it as waiting if you need the outcome, archive |
-| Cannot decide yet | Ask for the missing piece, note it as waiting, archive |
+| Decision | What you do before closing it | A line to send |
+| --- | --- | --- |
+| Nothing needed | Archive or delete | None |
+| Quick answer | Reply now, archive | "Approved. Tuesday delivery is fine." |
+| Real work | Write the task and a date in your task list, archive | "This needs an hour. You will have the revised quote on Thursday." |
+| Someone else's job | Forward with a clear ask, note it as waiting if you need the outcome, archive | "Dana, can you answer this by Friday and copy me?" |
+| Cannot decide yet | Ask for the missing piece, note it as waiting, archive | "Is this for the pilot or the full rollout? I can price it once I know." |
 
 The fifth row matters because "I can't decide" is allowed, as long as you ask for what is missing and write down that you asked.
 
@@ -79,7 +79,7 @@ The fifth row matters because "I can't decide" is allowed, as long as you ask fo
 
 ### Only open email when you can decide
 
-Glancing at your phone in a supermarket line means reading messages you cannot act on, which builds in a second touch. If you have to look, scan the senders and subjects for anything that cannot wait, delete the junk and leave the others unopened. Forte makes the same exception for what he calls "quick emergency scans". Do your real reading in set sessions, as described in [email batching](/blog/email-batching/).
+Reading on your phone between two meetings means opening messages you cannot act on, which builds in a second touch. If you have to look, scan the senders and subjects for anything that cannot wait, delete the junk and leave the others unopened. Forte makes the same exception for what he calls "quick emergency scans". Do your real reading in set sessions, as described in [email batching](/blog/email-batching/).
 
 ### Set a limit per message
 
@@ -87,11 +87,11 @@ Two minutes is the usual cutoff for finishing something on the spot. Past that, 
 
 ### Write the task so you do not need to reread the email
 
-"Reply to Priya" forces you to open the message again to remember why. "Send Priya the March attendance numbers and confirm the room" does not. For where that task should live, see [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
+"Reply to Priya" forces you to open the message again to remember why. "Send Priya the March sales figures and confirm the room" does not. Keep the task [outside the inbox](/blog/email-to-do-list/), with its date.
 
 ### Read the newest message in a thread first
 
-Someone may already have answered. Gmail and Outlook can group messages into conversations, so scroll to the latest one before you start composing.
+Someone may already have answered, so scroll to the latest one before you start writing.
 
 ### Watch for the third open
 
@@ -112,7 +112,7 @@ If you are looking at a message for the third time, stop and ask what is missing
 | "Please review the attached 30-page contract" | Stop everything and read 30 pages | Task: review the contract, Wednesday 10 to 11:30. Reply with that time. Archive |
 | "Why wasn't I told about this?" from an upset client | Fire back an answer | Reply that you are looking into it and will call by 4 p.m. Add the call to your calendar |
 | "What do you think of this idea?" | Write an essay | Decide if you have a view. If not, "Interesting. What decision do you need from me?" |
-| Newsletter you mean to read | Read it now | Move it to a reading folder or app, or archive it |
+| Industry newsletter you mean to read | Read it now | Move it to a reading folder or app, or archive it |
 | Request you suspect is not yours | Do it anyway | Forward to the owner, copy the sender so they know who has it, archive |
 
 The two versions match on the first row, and they will on most short emails. The difference shows on the long, vague and upsetting ones.
@@ -131,7 +131,7 @@ Also accept a miss rate. You will reread some emails. The aim is that it happens
 
 ## Try it on your next ten emails
 
-Open your inbox at a time when you have 15 minutes. Take the top ten messages one by one, and do not close any of them until you have made one of the five decisions in the table. Write tasks in full sentences. Then look at what is left in the inbox, which should be nothing from those ten.
+Open your inbox at a time when you have 15 minutes. Take the top ten messages one by one, and do not close any of them until you have made one of the five decisions in the table. Write tasks in full sentences. By the end, none of those ten should still be in the inbox.
 
 If two or three of them were hard to decide, note why. Those are the types of message that need their own rule. Other ways to run an inbox are collected under [inbox systems](/blog/category/inbox-systems/).
 

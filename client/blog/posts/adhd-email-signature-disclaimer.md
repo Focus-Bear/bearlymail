@@ -30,15 +30,15 @@ cta:
   inline: "A line about reading email at set times is easier to keep when email also arrives at set times. BearlyMail delivers non-urgent mail in batches, two to four times a day, at hours you pick."
 ---
 
-You can put an ADHD disclaimer in your email signature, but you may not need one. A line about how you work, such as "I check email twice a day, so please call if it's urgent", tells people what to expect without sharing a diagnosis. Mention ADHD if you want to be open about it and would be comfortable with anyone reading it, including people you have never met.
+You can put an ADHD disclaimer in your email signature, but you may not need one. A line about how you work, such as "I check email twice a day, so please call if it's urgent", tells people what to expect without sharing a diagnosis. Mention ADHD if you want to be open about it and would be comfortable with anyone reading it, including clients and people you have never met.
 
-**Want something you can use today?** Copy one line from the first table into your signature. It takes a couple of minutes and shares nothing private. You can still add ADHD later. Taking it back is harder.
+**Want something you can use today?** Copy one line from the first table into your signature. It shares nothing private, and you can still add ADHD later. Taking it back is harder. If you have already decided, go straight to the [ADHD wording](#adhd-email-disclaimer-wording-you-can-copy).
 
 This is general information, and it is neither medical nor legal advice.
 
 ## Signature lines that work without mentioning ADHD
 
-Each of these says what to expect or what to do. Pick one, because a signature with four instructions is easy to skip.
+Pick one, because a signature with four instructions is easy to skip.
 
 | What you want | Signature line |
 | --- | --- |
@@ -49,12 +49,20 @@ Each of these says what to expect or what to do. Pick one, because a signature w
 | Leeway for brief replies | "I keep replies short so you get them sooner." |
 | Relief for the reader | "I sometimes write outside office hours. No need to reply outside yours." |
 
-Two checks before you paste it in:
+Under your name, it looks like this:
 
-- **Is it true?** Look at your sent folder. If you read email at 10:00 and 3:00 on only two of the last five workdays, use the reminder line instead. [How to build a routine that holds up at work](/blog/adhd-work-email/) can help you find times you will stick to, and [what counts as a reasonable reply time](/blog/email-response-time-expectations/) can help you decide what to promise.
-- **Is it allowed?** If your company sets everyone's signature, ask before you add a line of your own.
+> Sam Rivera
+> Account Manager, Riverside Studio
+> I read email at 10:00 and 3:00 on weekdays. For anything urgent, please call 555-0100.
 
-The last line in the table is close to something researchers have tested. In one of [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/) on non-urgent work email, people imagined getting a message from a colleague in the evening. A sentence at the end, saying it was not urgent, closed the gap between how soon they thought an answer was expected and how soon the sender expected it. The researchers did not try it in a signature, so if a particular email can wait, say so in the message as well. Our article on the [email urgency bias](/blog/email-urgency-bias/) has wording for it.
+Before you paste it in, check four things:
+
+- **Is it true?** Look at your sent folder. If you read email at 10:00 and 3:00 on only two of the last five workdays, use the reminder line instead, or [build a routine](/blog/adhd-work-email/) first. If you are unsure what to promise, see [what counts as a reasonable reply time](/blog/email-response-time-expectations/).
+- **Is it allowed?** If your company sets everyone's signature, ask before you add a line of your own. If the answer is no, put the line in your chat status, or type it into the messages where it matters.
+- **Should everyone have that number?** A signature hands it to every person you write to. The office number may be enough.
+- **Will it show on replies?** In [Outlook](https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook), new messages and replies have separate settings, and classic Outlook leaves replies without a signature until you choose one. Send yourself a test of each.
+
+The line about office hours is easy to miss at the bottom of an email. When a message sent in the evening can wait, say so in the message as well, because readers tend to take it as [more urgent than you meant](/blog/email-urgency-bias/).
 
 <!-- cta -->
 
@@ -75,9 +83,11 @@ Keep it short and neutral. State the fact, then say what helps.
 
 - "I have ADHD. Clear subject lines and one request per email help me help you."
 - "I have ADHD, so I may follow up our calls with a written summary. Please correct anything I've missed."
+- "I have ADHD and sometimes miss a message. If you've waited three days, please send it again."
+- "I have ADHD and my replies are short. If one sounds abrupt, it isn't meant that way."
 - "I'm neurodivergent and prefer written instructions. Thank you for putting details in email."
 
-The third one shares a little less, because "neurodivergent" does not name a diagnosis.
+The last one shares a little less, because "neurodivergent" does not name a diagnosis.
 
 Leave these out:
 
@@ -86,7 +96,7 @@ Leave these out:
 - **Claims about everyone.** "People with ADHD can't do long emails" is untrue as a general rule. Speak for yourself.
 - **Medical detail.** Treatment and history do not belong in a signature.
 
-If only some people should see the line, keep two signatures and make the plain one your default. Then, on the day you forget to check, nothing private goes out.
+If only some people should see the line, save two signatures and make the plain one your default. On the day you forget to check, nothing private goes out.
 
 ## Reasons to mention ADHD, and reasons not to
 
@@ -95,28 +105,24 @@ What do you want the line to do? If you want to explain something, such as late 
 **In favor:**
 
 - **It gives context.** People who know may read a blunt two-line reply more generously.
-- **It can invite useful changes.** Some colleagues may start putting the deadline first.
 - **It can help others.** A senior person being open may make it easier for someone else.
 - **It can take less effort than hiding.** If you spend energy covering up how you work, openness may be a relief.
 
 **Against:**
 
-- **You cannot choose who reads it.** A signature goes to clients, recruiters, suppliers and anyone your message is forwarded to.
-- **You cannot take it back.** Old emails stay in other people's inboxes after you change the signature.
+- **You cannot choose who reads it, or take it back.** A signature reaches clients, recruiters and anyone your message is forwarded to, and it stays in their inboxes after you change it.
 - **It does not get you support.** If you need something to change at work, you still have to ask for it.
-
-<!-- quote -->
 
 ## What research says about telling people
 
 We found no study of what an ADHD line in an email signature does to replies, relationships or careers. The nearest research is about stigma and about telling people at work.
 
 - **Expectations are low.** In a German survey of 104 adults with ADHD, covered in a [2026 review of 17 studies](https://doi.org/10.3389/fpsyt.2026.1783271), more than 70% expected discrimination from employers and more than 60% expected it from colleagues.
-- **Reactions are mixed.** Another German study in the review showed people an example of an adult with ADHD. The idea of working with that person was fine with 74% of them. When it came to recommending the person for a job, 34% would and about 25% would not.
+- **Reactions are mixed.** When another German study in the review showed people an example of an adult with ADHD, 74% were fine with working with that person. Fewer, 34%, would recommend them for a job, and about 25% would not.
 - **Behavior may matter more than the word.** In a US study in the review, college students rated a person lower for showing ADHD behaviors. Adding the label made no difference.
 - **Telling people goes with feeling safe.** In a [survey of 166 working adults with ADHD](https://doi.org/10.1108/EDI-02-2022-0033), those who felt psychologically safe at work were more likely to disclose before any problem came up, and disclosing went with thriving at work. A survey cannot show which caused which.
 
-So look around before you decide, because the same sentence carries a different risk on a different team. The third finding was not about email. If it holds there too, answering on the day you promised does more for you than any label.
+So the same sentence carries a different risk on a different team. The third finding was not about email. If it holds there too, answering on the day you promised does more for you than any label.
 
 ## Better options than a signature line
 
@@ -128,9 +134,11 @@ A short message to the people you work with most gives you control over who know
 
 Delete "I have ADHD, and" and the message still works.
 
+<!-- quote -->
+
 ### Ask for an accommodation if you need one
 
-If you need a real change, such as written instructions or uninterrupted time, ask your manager or HR. In the United States, [EEOC guidance](https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada) says you can ask in plain English, as long as your employer learns that you need a change at work for a reason related to a medical condition. Medical information must be kept confidential, with limited exceptions, and an employer may not tell coworkers that you are receiving an accommodation. A line in your signature gives up some of that privacy. Other countries have their own rules.
+If you need a real change, such as written instructions or uninterrupted time, ask your manager or HR. In the United States, [EEOC guidance](https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada) says you can ask in plain English, as long as your employer learns that you need a change at work for a reason related to a medical condition. Medical information must be kept confidential, with limited exceptions, and an employer may not tell coworkers that you are receiving an accommodation. A line in your signature gives up some of that privacy. Other countries have their own rules. The work email guide has [a request you can adapt](/blog/adhd-work-email/#an-accommodation-request-you-can-adapt).
 
 ### Fix the thing you were going to apologize for
 
@@ -142,14 +150,14 @@ If you hesitate between "Best", "Kind regards" and "Thanks", choose one and put 
 
 ## Where this advice may not fit
 
-If you run your own business, work in disability advocacy or belong to an openly neurodivergent team, the risks may be lower. If your job is insecure, or you have seen others treated badly after disclosing, take advice before you put anything in writing. If you are unsure whether you have ADHD, see a clinician before you tell colleagues. The [CDC](https://www.cdc.gov/adhd/about/adhd-in-adults.html) explains what diagnosis involves.
+If you work in disability advocacy or belong to an openly neurodivergent team, the risks may be lower. If you run your own business, you have no manager to worry about, but clients read signatures too. If your job is insecure, or you have seen others treated badly after disclosing, take advice before you put anything in writing. If you are unsure whether you have ADHD, see a clinician before you tell colleagues. The [US National Institute of Mental Health](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) explains how adults are diagnosed.
 
-More on communicating and coping with the inbox is in the [ADHD and email guides](/blog/category/adhd-email/).
+The [ADHD and email guides](/blog/category/adhd-email/) cover the rest of the inbox.
 
 ## Sources
 
 - Krishnamoorthy, T., Das, S., & Thomas, N. (2026). [Stigma in adults with ADHD: A systematic review of types, experiences, and potential implications for quality of life](https://doi.org/10.3389/fpsyt.2026.1783271). Frontiers in Psychiatry.
 - McIntosh, C. K., Hyde, S. A., Bell, M. P., & Yeatts, P. E. (2023). [Thriving at work with ADHD: Antecedents and outcomes of proactive disclosure](https://doi.org/10.1108/EDI-02-2022-0033). Equality, Diversity and Inclusion.
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
 - US Equal Employment Opportunity Commission. [Enforcement guidance on reasonable accommodation and undue hardship under the ADA](https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada).
-- Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/about/adhd-in-adults.html).
+- National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
+- Microsoft Support. [How to add and change an email signature in Outlook](https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook).

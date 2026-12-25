@@ -9,12 +9,12 @@ imageAlt: "A shiny chrome service bell on a dark counter in sunlight"
 takeaways:
   - "Let an email interrupt you only if it needs action within the hour and email is how you would hear about it."
   - "Decide per layer: sound, banner, badge and summary each cost a different amount of attention."
-  - "In one experiment with 237 people, three notification batches a day went with lower stress, while no notifications at all raised anxiety."
+  - "In one experiment with 237 smartphone owners in India, getting phone notifications in three batches a day went with lower stress, while getting none raised anxiety."
   - "Name VIPs by role and keep the list to about five. Then switch off alerts for everyone else, or the list changes nothing."
   - "One device should be allowed to interrupt you. Everything else stays silent."
 faq:
   - q: "Which email notifications should I keep on?"
-    a: "Keep alerts for messages that need action within about an hour and would not reach you any other way. That might be your manager, one or two key clients, and a school or caregiver. Everything else, including newsletters, receipts, tool notifications and cc'd threads, can wait until you next open your inbox on purpose."
+    a: "Keep alerts for messages that need action within about an hour and would not reach you any other way. That might be your manager, one or two key clients, and whoever reports outages while you are on call. Everything else, including vendor newsletters, receipts, tool notifications and cc'd threads, can wait until you next open your inbox on purpose."
   - q: "Should I turn off the unread badge on my email app?"
     a: "Turn it off if seeing the number makes you open the app when you did not plan to. A badge makes no noise, but you see it whenever you unlock your phone to do something else. If the count helps you remember to check and does not bother you, it is reasonable to leave it on."
   - q: "What is the difference between High priority only and VIP alerts?"
@@ -25,12 +25,12 @@ quote: "Slack was my version of this. I loved getting that badge to zero, and it
 cta:
   heading: "Let priority decide what has to wait"
   text: "BearlyMail holds non-urgent email and brings it to you at two, three or four set times a day. You pick the times, so fewer messages turn up while you are doing something else."
-  inline: "A VIP list only covers people you thought to add. BearlyMail scores every email from 0 to 100, and one from a stranger skips the wait if it reaches 75. It sends no alerts, though, so keep the VIP list for anything that has to make a noise."
+  inline: "A VIP list only covers people you thought to add. BearlyMail gives every email a priority score, and one from a stranger skips the wait if it reaches 75. It sends no alerts, though, so keep the VIP list for anything that has to make a noise."
 ---
 
 Email notification best practices come down to one rule: let a message interrupt you only if it needs action within the hour and email is the way you would hear about it. Give that small group of senders a sound or a banner on one device. Move everything else to a badge, a scheduled summary, or nothing at all.
 
-This guide helps you decide what stays and what goes. If you already know you want silence and just need the menus, use the device-by-device steps in [turn off email notifications](/blog/turn-off-email-notifications/).
+To skip the reasoning, copy one of [three setups](#three-setups-to-copy). If you want every alert off, [turn off email notifications](/blog/turn-off-email-notifications/) has the menus for each device. And if you are deciding what your own product should send, there is [a list for senders](#if-your-product-sends-the-notifications) at the end.
 
 ## The two-question test for any email alert
 
@@ -46,21 +46,19 @@ Here is how common mail does on that test.
 | Type of email | Act within the hour? | Only route? | Setting |
 | --- | --- | --- | --- |
 | Your manager or a key client, direct to you | Sometimes | Often | Banner, maybe sound |
-| School, caregiver, family | Yes | Sometimes | Banner and sound |
+| An outage or security report, while you are on call | Yes | Sometimes | Banner and sound |
 | Calendar changes for today | Yes | No, the calendar alerts you | Off in mail, on in calendar |
 | Threads where you are cc'd | Rarely | Yes | Off |
 | GitHub, Jira, Slack or Teams emails | Rarely | No | Off, or a [digest](/blog/email-digest/) |
 | Security codes and sign-in alerts | Yes | Yes | On for unexpected sign-in warnings. Codes need no alert, since you are already looking |
-| Receipts and shipping updates | No | Yes | Off |
-| Newsletters and promotions | No | Yes | Off |
+| Supplier invoices and receipts | No | Yes | Off |
+| Vendor newsletters and cold sales email | No | Yes | Off |
 
-Your own table will differ, so fill one in. If you have never done this, your alerts are probably still whatever each app switched on when you installed it.
+Your own table will differ, so fill one in. Add a row for a school or a caregiver only if email is how they would reach you in an emergency. If GitHub and Jira send most of your mail, [trim them at the source](/blog/engineering-manager-email/) before you touch the alerts.
 
 ## What the research supports
 
-**A buzz you ignore can still cost you.** In a [lab experiment](https://www.eurekalert.org/news-releases/595284), people got more wrong on an attention task when their own phone signaled a call or a text, and none of them picked it up. The study can't say what that adds up to in a working day.
-
-**Batches did better than silence.** A [randomized experiment](https://doi.org/10.1016/j.chb.2019.07.016) divided 237 people between normal phone notifications, hourly batches, three batches a day, and none. Hourly batches changed almost nothing. The three-batch group reported less stress, better concentration and more control over their phones, though also more worry about missing a notification. Those with nothing coming in saw little of that benefit, and felt more anxious about what they might be missing. The study covered every kind of notification and relied on people's own reports.
+**Batches did better than silence.** A [randomized experiment](https://doi.org/10.1016/j.chb.2019.07.016) divided 237 smartphone owners in India between normal phone notifications, hourly batches, three batches a day, and none. Hourly batches changed almost nothing. The three-batch group reported less stress, better concentration and more control over their phones, though also more worry about missing a notification. Those with nothing coming in saw little of that benefit, and felt more anxious about what they might be missing. The study covered every kind of notification and relied on people's own reports.
 
 **Total silence may change less than you expect.** In a [2025 trial with 205 young Android users](https://doi.org/10.1080/15213269.2024.2334025), people who turned off every app's notifications for a week checked their phones about as often as before.
 
@@ -82,7 +80,7 @@ A notification is several separate things. You can keep one and drop another.
 
 ### Sounds
 
-Reserve sound for people, never for volume. If ten kinds of email make the same noise, the noise carries no information and you have to look every time. When only your VIPs make a sound, silence tells you that none of them has written. In the Gmail app, look for **Notification sounds** under **Email notifications**. In Apple Mail, sounds are part of the alert settings for each account.
+Keep sound for a few named people. If ten kinds of email make the same noise, it tells you nothing and you have to look every time. When only your VIPs make a sound, silence tells you that none of them has written. In the Gmail app, look for **Notification sounds** under **Email notifications**. In Apple Mail, sounds are part of the alert settings for each account.
 
 ### Banners
 
@@ -104,7 +102,7 @@ There is a catch. You choose between immediate delivery and the summary for a wh
 
 A VIP list is the most useful setting in this guide. It fails when it grows, so give it rules.
 
-**Name roles before people.** Write "my manager, the client whose project ships this month, my child's school", then add the addresses. Roles make it obvious when someone should come off.
+**Name roles before people.** Write "my manager, the client whose project ships this month, the lawyer on the open contract", then add the addresses. Roles make it obvious when someone should come off.
 
 **Cap it at five or so.** The cap is a judgment call, not a research finding. Its purpose is to force a choice.
 
@@ -117,10 +115,11 @@ A VIP list is the most useful setting in this guide. It fails when it grows, so 
 How to build it depends on your app:
 
 - **Apple Mail on iPhone or iPad:** Open an email from the person, tap their name, then **View Contact Card** and **Add to VIP**. In your list of mailboxes, tap the Info button next to **VIP** and set the [**VIP Alerts**](https://support.apple.com/en-us/104971). To quiet everyone else, go to **Settings > Apps > Mail > Notifications > Customize Notifications**, tap the account and turn off **Alerts**.
-- **Outlook app on iPhone or Android:** Star the person on their profile card to make them a favorite, then set the account to notify you about favorite people only. Our guide to [Outlook notifications](/blog/outlook-notifications/) has the steps, and the options for Outlook on a computer.
+- **Outlook app on iPhone or Android:** Star the person on their profile card to make them a favorite, then set the account to notify you about favorite people only. [Outlook notifications](/blog/outlook-notifications/) has the steps, and the options for Outlook on a computer.
 - **Gmail app on Android:** Have a filter put your VIPs' mail in a label, then turn on [**Label notifications**](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) for it. On its own this quiets nothing, because all your other mail in Primary still sets off alerts. The full recipe is in [Gmail notifications](/blog/gmail-notifications/), including a last step that Google's help page doesn't mention and that you should test.
-- **Gmail app on iPhone:** Google describes no way to choose the senders. Pick **High priority only**, or add the account to Apple Mail and use VIPs there.
+- **Gmail app on iPhone:** Google describes no way to choose the senders. Pick **High priority only**, or add the account to Apple Mail and use VIPs there. A work account may need your IT team's approval for that.
 - **Gmail on a computer:** Choose [**Important mail notifications on**](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop) under **Settings > See all settings**, then click **Save Changes**. It follows Gmail's own importance markers, so it only approximates a VIP list, and it works only while Gmail is open in your browser.
+- **Zoho Mail on a computer:** Under **Settings > Notification > Mail Notifications**, mute your folders, then check **Enable sender-based notifications** and add your VIPs. The list [takes colleagues and outside addresses](https://www.zoho.com/mail/help/notifications.html), and their mail still alerts you when its folder is muted.
 
 A hand-built list gives you direct control and costs only the setup time. Its weak spot is the urgent message from someone who isn't on it, so people should still know they can call you.
 
@@ -154,9 +153,9 @@ Then add time limits. An iPhone [Focus can run on a schedule](https://support.ap
 
 ## When these settings are the wrong answer
 
-- **You feel worse with less.** If a quiet phone makes you tense, bring back one layer, such as a banner without sound. The aim is fewer pointless interruptions, not a purity test.
-- **Your team uses email for emergencies.** Agree on a different channel before you go quiet. Settings cannot repair a missing agreement. [Team email norms](/blog/team-email-norms/) has wording you can borrow.
-- **The alerts were never the cause.** Some people open the inbox dozens of times a day with every alert off. That is a habit, and it needs [a different approach](/blog/how-to-stop-checking-email-constantly/).
+- **You feel worse with less.** If a quiet phone makes you tense, bring back one layer, such as a banner without sound.
+- **Your team uses email for emergencies.** Agree on a different channel before you go quiet. [Team email norms](/blog/team-email-norms/) has wording you can borrow.
+- **The alerts were never the cause.** If you open the inbox dozens of times a day with every alert off, no alert setting will fix it. [How to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) deals with the habit.
 
 If you have ADHD and find alerts especially hard to ignore, start with [what to turn off first](/blog/adhd-email-notifications/).
 
@@ -171,13 +170,23 @@ If you have ADHD and find alerts especially hard to ignore, start with [what to 
 
 More ways to defend your working hours are in [focus and batching](/blog/category/focus-and-batching/).
 
+## If your product sends the notifications
+
+The same two questions work from the sender's side. Email someone straight away only if they have to act soon and may not have your app open. Everything else can wait for a digest or stay in the app. From the receiving end, we would ask four things of every template:
+
+1. **The subject line says what happened and what to do.** "Payment failed for invoice 1182: update the card by Friday" lets someone decide from the lock screen. "Action required" makes them open it.
+2. **The reader can see why they got it.** GitHub [adds a Cc address that names the reason](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers), such as `review_requested@noreply.github.com`, and people can filter on it.
+3. **Each type of event can be set to immediate, daily digest or off.** A single switch leaves people choosing between all of it and none.
+4. **Promotions go out separately,** so that someone can unsubscribe from them and still hear that a payment failed.
+
 ## Sources
 
 - Apple. [Change notification settings on iPhone](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios) and [Set up a Focus on iPhone](https://support.apple.com/guide/iphone/set-up-a-focus-iphd6288a67f/ios). iPhone User Guide.
 - Apple. [Customize your Mail notifications on your iPhone or iPad](https://support.apple.com/en-us/108412) and [Use mailboxes to organize email messages](https://support.apple.com/en-us/104971). Apple Support.
 - Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). [Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being](https://doi.org/10.1080/15213269.2024.2334025). Media Psychology, 28(1), 162-188.
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
+- GitHub. [Email notification headers](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers). GitHub Docs.
 - Google. [Turn Gmail notifications on or off: Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) and [computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010, 27-30.
 - Microsoft. [Turn new message alert pop-up on or off in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook), [Manage your notifications in Outlook mobile](https://support.microsoft.com/en-us/outlook/training/manage-your-notifications-in-outlook-mobile) and [Notifications and Do Not Disturb in Windows](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows). Microsoft Support.
-- Stothart, C., Mitchum, A., & Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. Journal of Experimental Psychology: Human Perception and Performance, 41(4), 893-897. Summarized in the [Florida State University release](https://www.eurekalert.org/news-releases/595284).
+- Zoho. [Notifications](https://www.zoho.com/mail/help/notifications.html). Zoho Mail Help.

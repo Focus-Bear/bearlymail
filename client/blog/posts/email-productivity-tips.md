@@ -25,7 +25,7 @@ quote: "There's always a blank sheet of paper on my desk, for stray thoughts. It
 cta:
   heading: "Keep track of replies without a separate list"
   text: "BearlyMail keeps your starred to-dos in one view, in order of priority. Threads that still need an answer from someone else have a view of their own. It can draft replies too, for you to edit and send."
-  inline: "Tips 10 to 13 are mostly sorting, and BearlyMail can do the first pass. Every email gets a score out of 100 and a category learned from your own mail, which gives you a head start on each decision. The decisions themselves stay with you."
+  inline: "Tips 10 to 13 are mostly sorting, and BearlyMail can do the first pass. Every email gets a priority score and a category learned from your own mail, which gives you a head start on each decision. The decisions themselves stay with you."
 ---
 
 The most useful email productivity tips do one of three things: they reduce how much mail reaches you, they cut the number of times you open the inbox, or they save a round of back-and-forth. Typing faster matters less. You don't need all 21 tips below. Find your main problem in this table, pick three, and use them for two weeks.
@@ -41,11 +41,11 @@ The most useful email productivity tips do one of three things: they reduce how 
 
 ## Get less email
 
-**1. Unsubscribe from three senders a day.** Three takes a minute or two, and in a month you will have dealt with up to 90. In Gmail on a computer, **More > Manage subscriptions** [lists your senders by how often they write](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/), so you can begin with the noisiest.
+**1. Unsubscribe from three senders a day.** Three takes a minute or two, and in a month of workdays you will have dealt with about 60. Start with vendor newsletters and event invitations. In Gmail on a computer, **More > Manage subscriptions** [lists your senders by how often they write](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/), so you can begin with the noisiest.
 
 **2. Mute conversations you no longer need.** In Gmail, select the conversation and choose **More > Mute**. [Replies then skip your inbox](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop), with three exceptions. You will still see a message that is sent only to you, one that goes to a Google Group you belong to, and one where someone adds you to To or Cc. Outlook's version, **Ignore**, is harsher: it [moves the whole thread, and any replies still to come, to Deleted Items](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation). Keep it for threads you are sure about.
 
-**3. Send fewer emails.** Each one you send can come back as a reply. Before you hit send, ask whether the message needs an answer, a decision or a record. If it needs none of those, skip it. Ask quick questions in person when the other person is nearby.
+**3. Send fewer emails.** Each one you send can come back as a reply. Before you hit send, ask whether the message needs an answer, a decision or a record. If it needs none of those, skip it. Ask quick questions in chat, or in person if the other person is nearby.
 
 **4. Filter mail you never act on.** Reports, tool notifications and newsletters follow patterns, so a [Gmail filter](/blog/best-gmail-filters/) or an [Outlook rule](/blog/best-outlook-rules/) can move them to a folder. Build one each time you delete the same kind of message twice in a week. Leave bills, security alerts and anything with a due date in the inbox, because a filter hides those just as well. Many apps can also bundle their mail into a [digest](/blog/email-digest/).
 
@@ -73,7 +73,7 @@ The most useful email productivity tips do one of three things: they reduce how 
 
 **13. Turn big emails into tasks with a time.** "Reply to Dana's contract questions, Thursday 10:00" beats a star, because it says what you will do and when. Put it on your calendar or your task list, then archive the email. Gmail and Outlook can both [make a task from a message](/blog/email-to-do-list/).
 
-**14. Search instead of filing.** IBM researchers [logged how 345 people found old messages](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Building elaborate folders did not make people more successful, while search and threaded conversations worked better. Archive everything into one place and use the search box. In Gmail, `from:dana has:attachment` finds every message with a file that Dana sent you.
+**14. Search instead of filing.** IBM researchers [logged how 345 people found old messages](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Building elaborate folders did not make people more successful, while search and threaded conversations worked better. Archive everything into one place and use the search box. In Gmail, `from:dana has:attachment` finds every message with a file that Dana sent you. In Outlook, type [`from:dana hasattachment:yes`](https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook). If your company makes you file by client or project, [folders or search](/blog/email-folders-vs-search/) covers when folders still earn their place.
 
 <!-- cta -->
 
@@ -104,7 +104,7 @@ The most useful email productivity tips do one of three things: they reduce how 
 | **b** | Snooze |
 | **r** | Reply, with the message open |
 
-In the inbox list, press **x** before **e**, **s** or **b**, so that Gmail knows which conversation you mean. With a message open, you can skip the **x**. In Outlook, [Quick Steps](/blog/outlook-quick-steps/) do a similar job by combining several actions into one click.
+In the inbox list, press **x** before **e**, **s** or **b**, so that Gmail knows which conversation you mean. With a message open, you can skip the **x**. If you use Outlook in a browser, you can [switch it to Gmail's shortcuts](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook) under **Settings > General > Accessibility**, or keep Outlook's own, where **e** also archives and **r** replies. Press **Shift+?** to see the keys in the set you chose. [Quick Steps](/blog/outlook-quick-steps/) go further and combine several actions into one click.
 
 **21. Keep one list of what you are waiting for.** When you send something that needs an answer, record it: a label, a line in your task app, or a flag. Check the list once a week. Gmail's **Nudges** can also [suggest sent emails that may need a follow-up](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), though you cannot count on it to catch everything. There is more in [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 
@@ -116,14 +116,13 @@ Some do, and few have been tested directly. Here is how the 21 divide.
 - **Mixed evidence:** checking in sessions (tip 6) and turning off alerts (tip 7). Some studies found less stress or better focus, and others found no difference. The articles linked in those tips go through the findings.
 - **Common sense, not research:** the others, from shortcuts and templates to unsubscribing three at a time. They are cheap to try, and you can tell within a week or two if they help.
 
-One study may help if you feel guilty about inbox time. Among high-tech professionals, [more time on email went with feeling overloaded, but getting through more of it went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). The study shows a link and cannot prove a cause, but it does suggest that clearing mail is not wasted effort.
-
 ## Which tips to skip
 
 - **If fast replies are your job,** skip 6 and 8. Put your effort into templates, shortcuts and filters.
 - **If you only get a handful of emails a day,** skip filters. Setting them up could take longer than it saves.
 - **If you are new in a role,** hold off on muting and leaving threads for a month or so. You are still learning which ones matter.
 - **If you share a mailbox,** agree on any filters or archiving habits with the other people first.
+- **If the app itself slows you down,** don't work around it with more tips. Compare [email clients for productivity](/blog/best-email-client-for-productivity/) first, or look at [email management software](/blog/best-email-management-software/) that adds to the one you have.
 
 ## Pick your three
 
@@ -131,15 +130,14 @@ Write your three tips on a sticky note where you do email. In two weeks, keep wh
 
 If you have five minutes now, use them on tips 1 and 7: unsubscribe from the last three newsletters you ignored, then turn off mail alerts on your phone for everyone but a few people.
 
-If your problem is total hours more than technique, go to [email time management](/blog/email-time-management/) next. If you would like to build the habits one week at a time, our guide to [email management skills](/blog/email-management-skills/) has a four-week practice plan. You can find more on this subject in [focus and batching](/blog/category/focus-and-batching/).
+If your problem is total hours more than technique, go to [email time management](/blog/email-time-management/) next. If you would like to build the habits one week at a time, [email management skills](/blog/email-management-skills/) has a four-week practice plan. You can find more on this subject in [focus and batching](/blog/category/focus-and-batching/).
 
 ## Sources
 
 - Allen, D. (2020). [The two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
 - Davidson, M. (2007). [A Low-Fi Solution to E-Mail Overload: Sentenc.es](https://mikeindustries.com/blog/archive/2007/07/fight-email-overload-with-sentences). Mike Industries.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Google. Gmail Help: [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop), [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en), [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges).
 - Google. (2025). [Manage subscriptions in Gmail](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). The Keyword.
-- Microsoft. [Ignore all email messages in a conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation) and [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
+- Microsoft. [Ignore all email messages in a conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation), [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook), [How to search in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook) and [Keyboard shortcuts for Outlook](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook). Microsoft Support.
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.

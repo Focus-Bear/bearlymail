@@ -27,12 +27,12 @@ quote: "Honestly, the few shortcuts I've learned don't save me that much time. T
 cta:
   heading: "Fast keys, and fewer interruptions"
   text: "Shortcuts speed up a triage session. BearlyMail helps you have fewer of them: non-urgent mail waits and arrives in two, three or four batches a day, while urgent mail still comes through. It is a separate client that works with your Gmail account."
-  inline: "Keys do the pressing, and you still do the judging. BearlyMail helps with that half by rating each email's priority out of 100, so you have a suggested order to work from before you decide what a message needs."
+  inline: "Keys do the pressing, and you still do the judging. BearlyMail helps with that half by giving each email a priority score, so you have a suggested order to work from before you decide what a message needs."
 ---
 
 The Gmail keyboard shortcuts to learn for triage are few: `j` and `k` to move between emails, `x` to select one, `e` to archive, `#` to delete, `s` to star, `b` to snooze, `r` to reply and `z` to undo. Turn them on in Settings first, because most of them do nothing until you do. In the inbox list, press `x` before the action keys, or Gmail has nothing to act on.
 
-This guide covers how to switch shortcuts on, the dozen that earn their place, and a triage routine that uses them. The keys come from [Google's shortcut reference](https://support.google.com/mail/answer/6594?hl=en), which lists many more than you need.
+If shortcuts are already on, go straight to the [two-pass routine](#a-triage-flow-you-can-run-without-the-mouse), with a worked example for 60 emails. The keys come from [Google's shortcut reference](https://support.google.com/mail/answer/6594?hl=en), which lists many more than you need.
 
 ## How to turn on Gmail keyboard shortcuts
 
@@ -74,6 +74,7 @@ Learn those twelve first. A few more will help once they are automatic:
 - **`Shift + u`** marks a message unread and **`Shift + i`** marks it read.
 - **`!`** reports spam.
 - **`c`** starts a new message and **`/`** puts your cursor in search.
+- While you write, **`⌘/Ctrl + Shift + c`** adds someone in Cc, **`⌘/Ctrl + Shift + b`** adds someone in Bcc and **`⌘/Ctrl + k`** inserts a link. Google does not list these three among the keys that need the setting.
 - **`g` then `i`** jumps to the inbox. The same pattern reaches Starred (`g` then `s`), Snoozed (`g` then `b`), Sent (`g` then `t`), Drafts (`g` then `d`), All mail (`g` then `a`) and any label (`g` then `l`, then type its name). Press the second key [within three seconds](https://support.google.com/mail/answer/90559?hl=en) of the first.
 
 ### Archive and move on in one key
@@ -90,7 +91,7 @@ Moving to an email with `j` highlights it but does not select it. In the list, G
 
 1. Press `g` then `i` to land in the inbox.
 2. Press `j` to move down one conversation. Read only the sender and subject.
-3. If it needs nothing from you, press `x` to select it. If you are not sure, leave it.
+3. If it needs nothing from you (a build notice, an accepted invitation, a vendor newsletter), press `x` to select it. If you are not sure, leave it.
 4. At the bottom of the screen, press `e` to archive everything you selected.
 5. Do the same for mail you will never need again, and finish with `#`.
 
@@ -108,9 +109,9 @@ Press `j` to reach an email and `o` to open it. Then pick one outcome:
 
 If you are still inside the conversation afterward, press `u` to return to the list, then carry on with `j`.
 
-Say you sit down to 60 new emails. The first pass takes out the newsletters, receipts and notifications with a run of `j` and `x` and one press of `e`. The second handles the short replies and stars the real work. Those stars are your list for the day, and `g` then `s` opens it.
+Say you sit down to 60 new emails on a Monday. The first pass finds 24 tool notifications, nine vendor newsletters and seven calendar replies. That takes 40 presses of `x` and one of `e`, and 20 emails are left. Five of those are threads you are only copied on, which get a look and an `e`. The other 15 were written to you: eight take a short reply, five are real work and get a star, and two cannot be done until a later date, so they get `b`. The five stars are your list for the day, and `g` then `s` opens it.
 
-The two-minute cut-off in the table comes from [David Allen's Getting Things Done](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). If you want the reasoning and the trap in it, read [the 2-minute rule for email](/blog/two-minute-rule-for-email/). The sorting logic itself is covered in depth in our guide to [email triage](/blog/email-triage/), which works in any mail client.
+The two-minute cut-off in the table comes from [David Allen's Getting Things Done](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). For the reasoning and the trap in it, read [the 2-minute rule for email](/blog/two-minute-rule-for-email/). If you are unsure which emails deserve a star, [email triage](/blog/email-triage/) has decision rules that work in any mail client.
 
 <!-- cta -->
 
@@ -118,7 +119,7 @@ The two-minute cut-off in the table comes from [David Allen's Getting Things Don
 
 Google's list also includes select-all combinations. `*` then `a` selects every conversation on the page, `*` then `u` the unread ones, `*` then `r` the read ones, and `*` then `n` clears the selection.
 
-Two uses for them: `*` `r` then `e` archives everything on the page that you have already read, and `*` `u` then `Shift + i` marks a page of unread mail as read. Look down the page first, since both act on every match.
+Two uses for them: `*` `r` then `e` archives everything on the page that you have already read, and `*` `u` then `Shift + i` marks a page of unread mail as read. Both act on every match. The first one also files the customer question you opened yesterday and have not answered, so go down the page and star what you still owe people before you press it.
 
 ### If you use inbox sections
 
@@ -128,10 +129,9 @@ With Priority Inbox or [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/), 
 
 Add a few keys at a time:
 
-- **Day one:** `j`, `k`, `x`, `e` and `z`. Archive everything you can with only those keys.
-- **Day two:** add `#` and `s`.
-- **Day three:** add `o`, `u`, `r` and `⌘/Ctrl + Enter`.
-- **Later in the week:** add `b` and `m`.
+- **Day one:** `j`, `x`, `e`, `#` and `s`, plus `z` for mistakes. Practice on tool notifications and calendar replies, where a slip costs little.
+- **Day two:** `o`, `u`, `r` and `⌘/Ctrl + Enter`, so that you can do the second pass.
+- **Later in the week:** `k` to go back up the list, `b` to snooze and `m` to mute.
 
 Whenever you catch yourself reaching for the mouse, press `?` and look up the key for what you were about to click. That teaches you the shortcuts you personally use.
 
@@ -139,29 +139,23 @@ Whenever you catch yourself reaching for the mouse, press `?` and look up the ke
 
 ## Customizing shortcuts
 
-If a default key is awkward on your keyboard layout, you can remap it:
-
-1. Click **Settings**, then **See all settings**.
-2. Open **Advanced**.
-3. Next to "Custom keyboard shortcuts", click **Enable**, then **Save Changes**.
-4. Go back to **Settings** > **See all settings** and open the new **Keyboard Shortcuts** tab.
-5. Type the new key next to the action, then click **Save Changes**.
+If a default key is awkward on your keyboard layout, you can remap it. Enable **Custom keyboard shortcuts** under **Settings** > **See all settings** > **Advanced** and save, then set your keys in the **Keyboard Shortcuts** tab that appears.
 
 One key can refer to only one action, so check that the key you want is not already in use. Unless a default is truly awkward for you, leave it alone, because every guide you look up (including this one) assumes it.
 
 ## Where shortcuts do not help
 
-**They are for the computer.** The keys above are for Gmail in a browser. In the Gmail app for [Android](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) and [iPhone](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DiOS), the equivalent speed-up is swipe actions, set under **Menu** > **Settings** > **Inbox customizations** > **Mail swipe actions**. You can assign archive, delete, mark as read or unread, snooze or move to.
+**They are for the computer.** The keys above are for Gmail in a browser. In the Gmail app for [Android](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) and [iPhone](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DiOS), the equivalent speed-up is swipe actions, set under **Menu** > **Settings** > **Inbox customizations** > **Mail swipe actions**.
 
 **They do not decide for you.** If you open each email and feel stuck on what it needs, faster keys will not fix that. A decision rule will, and a short one is enough: delete, archive, reply now, star for later, or snooze to a date.
 
-**Single keys can misfire.** With shortcuts on, a stray keypress while an email is open can archive, mute or delete it. Press `z` straight away to reverse it. If you notice later, look in All Mail or Trash. If accidental presses bother you more than the mouse does, it is reasonable to leave shortcuts off.
+**Single keys can misfire.** With shortcuts on, a stray keypress while an email is open can archive, mute or delete it. Press `z` straight away to reverse it. If you notice later, look in All Mail or Trash. Take care with `a` as well. It addresses everyone on the thread, so check the To line before you press the send keys. If accidental presses bother you more than the mouse does, it is reasonable to leave shortcuts off.
 
-Shortcuts also sit alongside other settings that reduce clicks, such as the Send & Archive button. Our guide to [inbox zero in Gmail](/blog/gmail-inbox-zero/) covers those settings, and [how to organize Gmail](/blog/how-to-organize-gmail/) shows where shortcuts fit in a full setup.
+Other settings reduce clicks too, such as the Send & Archive button. [Inbox zero in Gmail](/blog/gmail-inbox-zero/) covers those, and [how to organize Gmail](/blog/how-to-organize-gmail/) shows where shortcuts fit in a full setup.
 
 ## Five keys to try today
 
-Turn shortcuts on, then sweep your inbox once with `j`, `x`, `e`, `#` and `s`, keeping `z` in reserve for mistakes. Add `o` and `r` when those feel natural, and press `?` whenever you forget one. For more Gmail setup guides, see the [Gmail category](/blog/category/gmail/).
+Turn shortcuts on and run one first pass with the day-one keys before you open anything. Tomorrow, add the second pass. For changes that save more than keystrokes, see [21 email productivity tips](/blog/email-productivity-tips/). Other setup guides are in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 

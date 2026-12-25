@@ -24,13 +24,24 @@ faq:
 quote: "Three hours of my workday are meant to be blank. It looks like slacking on a calendar, but something always comes up, and the blank space is where it goes. Fill every slot and the first surprise wrecks the whole plan."
 cta:
   heading: "Have routine email arrive in time for your block"
-  text: "Set BearlyMail's two, three or four daily deliveries to match your email blocks. Routine mail then comes in when you have time set aside for it, and high-priority mail still comes in right away."
-  inline: "The sorting quarter is the part software can help with. BearlyMail scores each email from 0 to 100, and its Action view lists the messages you starred in priority order, so you know which reply to start with."
+  text: "Set BearlyMail's two, three or four daily deliveries to match your email blocks. Routine mail then comes in when you have time set aside for it, and the most urgent mail still comes in right away."
+  inline: "The sorting quarter is the part software can help with. BearlyMail gives each email a priority score, and its Action view lists the messages you starred in priority order, so you know which reply to start with."
 ---
 
 Email time blocking means giving your inbox set slots on your calendar, usually two to four a day, and keeping it closed in between. To set it up, measure how long you spend on email now, divide that by the number of blocks you want, add about a quarter for surprises, and place the blocks where your energy is lowest or your day already has a break. For example, 60 minutes a day in three blocks comes to 25 minutes each.
 
-If you would rather start than measure, book one 30-minute block late morning and one late afternoon, and correct the size on Friday.
+## The calendar entry to copy
+
+If you would rather start than measure, put these two half hours on your work calendar today. They suit about 50 minutes of email a day, and you can correct the size on Friday.
+
+> **Email and admin**
+> Every weekday, 11:30 to 12:00 and 4:00 to 4:30
+> Show the first as busy and the second as free
+> Notes: Sort first. Reply where a delay hurts most. Anything over ten minutes gets its own entry. Done early? File expenses.
+
+Then tell the people who expect fast answers:
+
+> I read email at 11:30 and 4:00. If something can't wait, message me or call.
 
 ## Why put email on a calendar at all?
 
@@ -38,7 +49,7 @@ Email takes time whether you plan for it or not. When researchers [tracked 40 wo
 
 Blocking fixes the record. It also gives each session an end. The author Cal Newport, who has described [planning every hour of his workday](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/) this way, says that open-ended, reactive work can have blocks of its own like any other job. He sets that against using your inbox to drive the day.
 
-The closest research we have comes from a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). For one month, some teams were encouraged to put up to three email blocks in their online calendars and to swap live alerts for batched ones. They reported less emotional exhaustion right after the month ended than teams who carried on as usual, and slightly fewer email interruptions, an effect the authors call marginal. It helped most where inboxes were full, and where people felt no pressure to answer at once. Two weeks later the benefit had faded. Teams were also assigned by location, with no random draw, so the result is encouraging but far from proof. Our guide to [email batching](/blog/email-batching/) covers the wider evidence, including studies that found no effect on stress.
+The closest research we have comes from a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). For one month, some teams were encouraged to put up to three email blocks in their online calendars and to swap live alerts for batched ones. Right after the month ended, they reported less emotional exhaustion than teams who carried on as usual. It helped most where inboxes were full, and where people felt no pressure to answer at once. Two weeks later the benefit had faded, and teams had been assigned by location, with no random draw. [Email batching](/blog/email-batching/) covers the wider evidence, including studies that found no effect on stress.
 
 ## Step 1: Find your daily number
 
@@ -71,7 +82,7 @@ Two cautions about these numbers. A block longer than an hour is hard to protect
 
 ### How many blocks?
 
-Look at the longest gap between two blocks. That is how long a new message can sit before you see it, so match it to the wait people would accept for an ordinary answer:
+Look at the longest gap between two blocks. A new message can sit that long before you see it, so match the gap to the wait people would accept for an ordinary answer:
 
 - **Until the end of the day:** two blocks.
 - **About half a day:** three blocks.
@@ -84,11 +95,11 @@ There is a role-by-role table in [how often should you check email](/blog/how-of
 
 Four rules will settle most of it.
 
-**Keep email out of your best hour.** Notice when you do your clearest thinking and give that time to your hardest work. Put email in the slot where you usually fade.
+**Keep email out of your best hour.** Notice when you do your clearest thinking and give that time to your hardest work. Put email in the slot where you usually fade. [Email and deep work](/blog/email-and-deep-work/) shows how to guard the good hour.
 
 **Use the breaks that already exist.** Before lunch, after a standing meeting, or in the last hour of the day. You are switching tasks at those points anyway, so email adds less disruption.
 
-**Put a hard stop behind each block.** A meeting, lunch, or the school run will end a session far more reliably than good intentions.
+**Put a hard stop behind each block.** A client call, a standup or lunch will end a session far more reliably than good intentions.
 
 **Leave a gap before you finish work.** End the last block at least 15 minutes before you leave, so a surprise at 4:45 has somewhere to go.
 
@@ -130,6 +141,8 @@ Copy the closest one and move it around. The first three set aside 85 to 90 minu
 | 2:00 to 2:20 | Email block 3 |
 | 4:20 to 4:45 | Longer replies and delegation |
 
+If someone else can do the first sort for you, [email management for executives](/blog/email-management-for-executives/) shows how to divide the work.
+
 ### The part-time or split day
 
 | Time | Block |
@@ -168,7 +181,7 @@ If you write replies outside working hours, use your email program's schedule-se
 
 ## Who should skip this
 
-Time blocking suits people who control at least some of their day. It is a poor match if your job is to respond quickly, such as support, reception or dispatch. It can also frustrate people whose days are rearranged by others every hour. In that case, try a looser rule tied to events: check email after each patient, class or site visit, and skip the clock times.
+Time blocking suits people who control at least some of their day. It is a poor match if your job is to respond quickly, such as support, reception or dispatch. It can also frustrate people whose days are rearranged by others every hour. In that case, try a looser rule tied to events: check email after each client visit, interview or workshop, and skip the clock times.
 
 If people need you within an hour or two but not within minutes, try a ten-minute look once an hour and block only your one best hour as closed.
 
@@ -176,7 +189,7 @@ Some people also find a tightly packed calendar stressful. If you do, block only
 
 ## Set it up now
 
-Open your calendar and create two repeating 30-minute entries, one late morning and one late afternoon. Name them "Email". Close your inbox until the first one starts. On Friday, compare how long you needed with how long you booked, and adjust from there.
+Copy [the calendar entry](#the-calendar-entry-to-copy) into your work calendar, send the short message under it to your team, and close your inbox until the first block starts. On Friday, compare how long you needed with how long you booked. If they differ, use the sum in [step 2](#step-2-size-the-blocks) to set a new length.
 
 You can find more ways to structure your day in our [focus and batching guides](/blog/category/focus-and-batching/).
 

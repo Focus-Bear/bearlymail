@@ -15,9 +15,9 @@ takeaways:
   - "Your own number takes three ordinary days to get. Write down when you open email, when you close it and whether you meant to."
 faq:
   - q: "How much time does the average person spend on email per day?"
-    a: "For office workers, software logs give averages from about 35 minutes to 2 hours 20 minutes a day, depending on the workplace and on how gaps are counted. The best-known study, of 40 people in one company, found 1 hour 23 minutes. In a 2019 Adobe survey, US adults put it at more than three hours for work email and more than two for personal email."
+    a: "For office workers, software logs give averages from about 35 minutes to 2 hours 20 minutes a day, depending on the workplace and on how gaps are counted. The best-known study, of 40 people in one company, found 1 hour 23 minutes, or nearly seven hours in a five-day week. In a 2019 Adobe survey, US adults put it at more than three hours for work email alone."
   - q: "How many emails does the average person get per day?"
-    a: "Microsoft's 2025 report puts it at 117 a day for people who use Microsoft 365 at work. The older figure of about 120 matches a 2015 Radicati estimate, which added sent and received mail together. For received mail alone, Radicati had 88. We have not found a trustworthy number for personal inboxes."
+    a: "Microsoft's 2025 report puts it at 117 a day for people who use Microsoft 365 at work, most of them skimmed in under a minute. The older figure of about 120 matches a 2015 Radicati estimate, which added sent and received mail together. For received mail alone, Radicati had 88."
   - q: "Is it true that people spend 28% of their day on email?"
     a: "No. McKinsey's 2012 estimate was about 28 percent of the workweek, and it covered only \"interaction workers\", the report's name for high-skill knowledge workers. In a 40-hour week it comes to about 11 hours. It is an estimate from more than a decade ago, not a measurement of everyone's day."
   - q: "How often do people check their email?"
@@ -27,13 +27,13 @@ faq:
 quote: "I've usually been the one answering support email in my own businesses, so I know how hours disappear. The awkward part is that I enjoy it. A customer says that was a fast reply, and I get a little thrill. No statistic about minutes per day captures how rewarding it is to be interrupted."
 cta:
   heading: "Spend your email time on what needs you"
-  text: "BearlyMail scores every email from 0 to 100 and sums up long threads, so more of your minutes go to the messages that need you. You keep your address, which means you can repeat the three-day log and see whether your number moved."
+  text: "BearlyMail gives every email a priority score and sums up long threads, so more of your minutes go to the messages that need you. You keep your address, which means you can repeat the three-day log and see whether your number moved."
   inline: "If your log shows far more visits than replies, BearlyMail takes away the reason for some of them. Non-urgent email stays out of the way until the next of two, three or four daily deliveries, at times you pick."
 ---
 
-Time spent on email depends on who holds the stopwatch. When software logged 40 office workers, they averaged 1 hour 23 minutes a day. A newer and much larger set of logs, with a looser way of counting, comes to about 2 hours 20 minutes. US adults asked to guess in a 2019 survey said more than three hours, for work email alone.
+Time spent on email depends on who holds the stopwatch. When software logged 40 office workers, they averaged 1 hour 23 minutes a day, or nearly seven hours a week. A newer and much larger set of logs, with a looser way of counting, comes to about 2 hours 20 minutes. US adults asked to guess in a 2019 survey said more than three hours, for work email alone.
 
-This guide puts the main figures side by side, says where each one comes from, and shows you how to get a number for your own job.
+This guide puts the main figures side by side, says where each one comes from, and shows you how to [get a number for your own job](#how-to-measure-your-own-email-time) or your team.
 
 ## Time spent on email: the key figures
 
@@ -63,27 +63,42 @@ These figures do not average out to a true answer, because they count different 
 
 Gloria Mark and colleagues tracked 40 information workers in the research division of a large corporation. They averaged 1 hour 23 minutes a day in email, which was about 30% of the four and a half hours they spent at the computer. The median, meaning the person in the middle, was about 1 hour 6 minutes. The average is higher because some people spent far longer.
 
-An earlier study by four of the same researchers logged 32 employees and found 34.5 minutes a day, a figure we take from the 2016 paper. Two small groups, and one average is more than double the other. That should make anyone careful about "the average worker".
+An earlier study by four of the same researchers logged 32 employees and found 34.5 minutes a day, a figure we take from the 2016 paper. Two small groups, and one average is more than double the other.
 
 ### What Microsoft's own data shows
 
 Microsoft can see how its business customers use email, meetings and chat. Its 2023 Work Trend Index said the heaviest quarter of email users spent 8.8 hours a week on email. If you see that quoted as an average, it is not one.
 
-A higher number comes from a 2025 paper, most of whose authors work at Microsoft. Before a trial of the company's AI assistant, Copilot, the participants spent 11.7 hours a week on email. About 2.2 of those hours fell outside each person's eight busiest hours for email. Roughly half of the participants, picked at random, then got Copilot. In months four to six they spent 1.4 fewer hours a week in Outlook than the others, about 12% less.
+A higher number comes from a 2025 paper, most of whose authors work at Microsoft. Before a trial of the company's AI assistant, Copilot, the participants spent 11.7 hours a week on email. About 2.2 of those hours fell outside each person's eight busiest hours for email. In that same average week they opened about 160 emails and replied in 14 or 15 of the threads that reached them. Roughly half of the participants, picked at random, then got Copilot. In months four to six they spent 1.4 fewer hours a week in Outlook than the others, about 12% less.
 
 Both counts date mostly from 2023, so how can this average be higher than the top quarter's figure? The Work Trend Index counts all of Microsoft's commercial customers, and it does not say what jobs they do. The trial was mostly people with desk jobs, and its clock kept running through short gaps.
+
+### Which jobs spend the most time on email?
+
+The same trial gives a hint. The researchers could work out the kind of job for 2,073 participants, and [an appendix](https://arxiv.org/abs/2504.11436) shows how many in each group used Outlook more than the median participant did:
+
+| Kind of job | Share above the median |
+| --- | --- |
+| Sales | 58% |
+| Management | 54% |
+| Business and finance | 53% |
+| Office and administrative support | 49% |
+| Software and mathematics | 36% |
+| Engineering and architecture | 36% |
+
+Legal staff came out highest, at 79%, but there were fewer than 40 of them. The job groups were worked out from titles with the help of AI, and the authors call them too small for a proper comparison.
 
 ### What people say when you ask them
 
 In Adobe's survey, US adults put their email time at about five hours a day: more than three on work email and more than two on personal. Read that as a measure of how big email feels. If your inbox is open all day, the whole day can feel like email time. The authors of the 2016 logging study point to earlier research in which people overestimated their computer time by a wide margin.
+
+<!-- quote -->
 
 ## How many emails do people get per day?
 
 The most recent large figure is in Microsoft's 2025 report: [117 emails received a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) by the average worker, most of them skimmed in under a minute. It comes from Microsoft 365 usage data, without schools and universities or customers in the EU.
 
 You will also see "about 120 emails a day". That matches a [2015 Radicati Group report](https://web.archive.org/web/2020id_/https://www.radicati.com/wp/wp-content/uploads/2015/02/Email-Statistics-Report-2015-2019-Executive-Summary.pdf), which put business users at 122. The count adds the mail they sent to the mail they received. Received mail alone was 88, and 12 of those were spam or newsletters people no longer wanted.
-
-For the whole world, Radicati later [forecast about 392 billion emails a day in 2026](https://web.archive.org/web/2025id_/https://www.radicati.com/wp/wp-content/uploads/2024/10/Email-Statistics-Report-2024-2028-Executive-Summary.pdf). Business and consumer mail are mixed together in that, so dividing it by the number of email users will not tell you what a normal inbox looks like.
 
 ## How often do people check email?
 
@@ -93,15 +108,9 @@ RescueTime, which makes time-tracking software, [looked at more than 50,000 of i
 
 Some of the checking happens at odd hours. In Microsoft's 2025 data, 40% of the people online at 6 am were reviewing email, and 29% of active workers were back in their inboxes by 10 pm. The first is a share of people who were already online at that hour, and neither is a share of all employees.
 
-## How long do replies take?
-
-One large source is [a 2015 analysis of Yahoo Mail](https://arxiv.org/abs/1504.00704), with about 2 million users. It timed the replies between pairs of people who had each answered the other at least five times. Half came within 47 minutes and over 90% within a day. The median reply was 43 words long. These people already wrote back and forth, on consumer accounts, so the numbers say little about your office. For that, see [what counts as a reasonable email response time](/blog/email-response-time-expectations/).
-
-<!-- quote -->
+How fast people answer is a separate question, covered in [what counts as a reasonable email response time](/blog/email-response-time-expectations/).
 
 ## Email statistics to stop repeating
-
-Some numbers have drifted a long way from their source.
 
 | Common claim | What the source supports |
 | --- | --- |
@@ -131,7 +140,9 @@ Published averages will not tell you much about your job. Three ordinary days of
 3. **Count what arrived.** At the end of each day, note how many new emails came in and how many needed a reply or an action from you.
 4. **Work out three numbers.** You want minutes a day, visits a day, and the share of emails that needed you.
 
-If you would rather not write anything down, use a time tracker or your device's screen time report, as long as it shows time per app. Either may miss email that you read in a browser tab.
+If you would rather not write anything down, use a time tracker (ask IT before you install one on a work computer) or your device's screen time report, as long as it shows time per app. Either may miss email that you read in a browser tab.
+
+If you want a number for your team, ask everyone to keep the sheet for the same three days and send you only their three totals.
 
 An invented morning on the sheet might look like this:
 
@@ -159,7 +170,7 @@ What to do next depends on which number surprised you:
 
 When you quote an email statistic, include three things: the year, who was measured, and whether anyone measured at all. "In a 2016 study of 40 office workers, software recorded 1 hour 23 minutes of email a day" is less dramatic than "email eats a third of your day", and it will survive a question from the back of the room.
 
-For your own planning, put the sheet of paper by your keyboard tonight and log your next three ordinary days. Once you know your numbers, the [email overload guides](/blog/category/email-overload/) can help with the one you want to change.
+Once you know your own numbers, the [email overload guides](/blog/category/email-overload/) can help with the one you want to change.
 
 ## Sources
 
@@ -171,6 +182,4 @@ For your own planning, put the sheet of paper by your keyboard tonight and log y
 - Adobe (2019). [If You Think Email Is Dead, Think Again](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again).
 - Chui, M., Manyika, J., Bughin, J., et al. (2012). [The social economy: Unlocking value and productivity through social technologies](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-social-economy). McKinsey Global Institute.
 - Radicati Group (2015). [Email Statistics Report, 2015-2019, Executive Summary](https://web.archive.org/web/2020id_/https://www.radicati.com/wp/wp-content/uploads/2015/02/Email-Statistics-Report-2015-2019-Executive-Summary.pdf).
-- Radicati Group (2024). [Email Statistics Report, 2024-2028, Executive Summary](https://web.archive.org/web/2025id_/https://www.radicati.com/wp/wp-content/uploads/2024/10/Email-Statistics-Report-2024-2028-Executive-Summary.pdf).
 - MacKay, J. (2018). [Communication Overload: Our research shows most workers can't go 6 minutes without checking email or IM](https://blog.rescuetime.com/communication-multitasking-switches/). RescueTime.
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.

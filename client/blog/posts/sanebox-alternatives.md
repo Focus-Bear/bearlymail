@@ -24,19 +24,21 @@ faq:
 quote: "Putting email off only works if you think about where it lands. Mine all used to land on Monday, and I'd be flooded. Now I spread it over the week. So whichever tool you choose, ask when you're going to look at \"later\", and whether that day can take it."
 cta:
   heading: "Filtered mail still needs a time to be read"
-  text: "BearlyMail puts urgent mail in your inbox within minutes and brings the others in together, 2, 3 or 4 times a day, at hours you choose. You read it in a browser with the address you have now, on Gmail, Microsoft 365, Zoho Mail or another IMAP account."
+  text: "BearlyMail puts urgent mail in your inbox within minutes and brings the others in together, 2, 3 or 4 times a day, at hours you choose. You read it in a browser, with the address you have now."
   inline: "If group 2 was your biggest, your problem is timing, and timing is what BearlyMail, our own app, was built around. The trial runs for 7 days and asks for no card."
 ---
 
 Of all the SaneBox alternatives, the one to try first is free: the sorting already built into Gmail (Priority Inbox) and Outlook (Focused Inbox). After that, choose by what should happen to the mail you do not need yet. Clean Email clears it out in bulk, Leave Me Alone bundles or screens it, Inbox Zero labels it by rules you write, and Cora turns it into a summary. Boomerang and BearlyMail, which is our own product, hold it back until later.
 
-SaneBox works behind the email app you already have, and you may want its replacement to do the same. Six of these seven do. BearlyMail is the exception, because it is an email client of its own. We took prices and features from each vendor's pages in December 2026 and did not test the products.
+SaneBox works behind the email app you already have, and you may want its replacement to do the same. Six of these seven do. BearlyMail is the exception, because it is an email client of its own. We took prices and features from each vendor's pages in December 2026 and did not test the products. If you are not sure which type you need, [sort your last 30 messages](#how-to-pick-between-apps-like-sanebox) into three groups first.
 
 ## What SaneBox does well
 
 [SaneBox](https://www.sanebox.com/) connects to your mailbox and sorts new mail by importance. What matters stays in the inbox, and everything else waits in a folder called SaneLater. Other features include a folder for newsletters (SaneNews), one for senders you never want to hear from again (SaneBlackHole), snoozing, and reminders when nobody replies.
 
-Two things are hard to replace. The first is reach: any IMAP, Exchange or ActiveSync server will do, so Gmail, Microsoft 365, iCloud, Yahoo and Fastmail are all covered. The second is how little it looks at. SaneBox says its filtering uses only the sender address, subject line and time of a message. It says it [reads the text](https://www.sanebox.com/help/466-sanebox-ai-bundle-ai-email-drafts-summaries-follow-ups) only if you turn on its optional AI features, and never shares it with outside AI providers.
+<!-- quote -->
+
+Two things are hard to replace. The first is reach: any IMAP, Exchange or ActiveSync server will do, so a company's own mail server is covered as well as Gmail and Microsoft 365. The second is how little it looks at. SaneBox says its filtering uses only the sender address, subject line and time of a message. It says it [reads the text](https://www.sanebox.com/help/466-sanebox-ai-bundle-ai-email-drafts-summaries-follow-ups) only if you turn on its optional AI features, and never shares it with outside AI providers.
 
 It is not expensive either:
 
@@ -46,24 +48,22 @@ It is not expensive either:
 
 You get a [7-day trial](https://www.sanebox.com/help/201-which-subscription-plans-can-i-choose-from) of everything, and schools, nonprofits and government agencies can ask for 25% off.
 
-If price is why you are leaving, the paid plans below will not save you much. The only ones we can confirm as cheaper than Snack are Boomerang's Personal plan, at $59.76 a year for a personal Gmail address, and our own Starter plan, at $60. The free sorting in Gmail and Outlook is the real saving.
-
-<!-- quote -->
+If price is why you are leaving, the paid plans below will not save you much. For a work address, the only one we can confirm as cheaper than Snack is our own Starter plan, at $60 a year. The free sorting in Gmail and Outlook is the real saving.
 
 ## SaneBox alternatives compared
 
 | Tool | Best for | Works with | Keep your mail app? | Price (December 2026) |
 | --- | --- | --- | --- | --- |
-| SaneBox, for comparison | Filing less important mail into folders | Gmail, Microsoft 365, iCloud, Yahoo, Fastmail, IMAP, Exchange | Yes | $5.42 a month billed annually, or $9.49 |
+| SaneBox, for comparison | Filing less important mail into folders | Gmail, Microsoft 365, Exchange, IMAP | Yes | $5.42 a month billed annually, or $9.49 |
 | Gmail or Outlook sorting | Free importance sorting | Its own service | Yes, if it is Gmail or Outlook | Included |
-| Clean Email | Clearing a backlog | Gmail, Outlook, iCloud, Yahoo, AOL, IMAP | Yes | Free up to 1,000 messages; paid prices on its site |
-| Leave Me Alone | Newsletters and unknown senders | Gmail, Outlook, iCloud, Yahoo, AOL, Fastmail, IMAP | Yes | A$230 a year for one inbox |
+| Clean Email | Clearing a backlog | Gmail, Outlook, IMAP | Yes | Free up to 1,000 messages; paid prices on its site |
+| Leave Me Alone | Newsletters and unknown senders | Gmail, Outlook, IMAP | Yes | First 10 unsubscribes free; paid prices on its site |
 | Inbox Zero | Sorting by rules you write | Gmail, Outlook | Yes, Gmail or Outlook | $20 a month billed annually, or $25 |
 | Cora | A summary in place of the mail | Gmail, Google Workspace | Yes, Gmail | $20 a month billed annually |
-| Boomerang | Pausing new mail | Gmail, Google Workspace; separate Outlook add-in | Yes, Gmail in a browser | Free tier; from $4.98 a month (personal Gmail) or $14.98 (Workspace), billed annually |
-| BearlyMail (our product) | Priority scores and timed delivery | Gmail, Microsoft 365, Zoho Mail, other IMAP accounts | No, it is a separate client | $5 a month; 7-day trial, then AI on 100 emails a month |
+| Boomerang | Pausing new mail | Gmail, Google Workspace; separate Outlook add-in | Yes, Gmail in a browser | Free tier; $14.98 a month on Google Workspace, billed annually |
+| BearlyMail (our product) | Priority scores and timed delivery | Gmail, Microsoft 365, Zoho Mail | No, it is a separate client | $5 a month; 7-day trial, then AI on 100 emails a month |
 
-A plain "$" is what the vendor's page displayed. Leave Me Alone's page showed us Australian dollars, with a selector for US dollars and other currencies.
+A plain "$" is what the vendor's page displayed, so check the currency and the tax before you pay.
 
 ## The 7 alternatives in detail
 
@@ -74,7 +74,7 @@ Both set important mail apart without deleting anything, which is the main thing
 - **Gmail on a computer:** click **Settings**, find "Inbox type" and select **Priority Inbox**. In the phone app, tap **Menu** > **Settings** > **Inbox type**. The sorting [learns from](https://support.google.com/mail/answer/186543?hl=en) who you email, what you open and what you reply to.
 - **Outlook on the web:** open **Settings** > **Mail** > **Message List**, check **Sort messages into Focused and Other** and select **Save**. New Outlook has the same box under **View** > **View Settings** > **Mail** > **Message List**. In classic Outlook, select **View** > **Show Focused Inbox**. Microsoft has [the steps for each version](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook).
 
-Both learn from your corrections. Our guides to [Priority Inbox](/blog/gmail-priority-inbox/) and [Focused Inbox](/blog/outlook-focused-inbox/) show how to make them.
+Both learn from your corrections, and we show how to make them in [Priority Inbox](/blog/gmail-priority-inbox/) and [Focused Inbox](/blog/outlook-focused-inbox/).
 
 **Stay with SaneBox if** you want one filter across accounts on different services, or you read your mail in another app. These settings belong to Gmail's and Outlook's own apps.
 
@@ -82,7 +82,7 @@ Both learn from your corrections. Our guides to [Priority Inbox](/blog/gmail-pri
 
 [Clean Email](https://clean.email/) gathers the mail you already have into bundles, such as old messages or everything from social networks, and lets you archive, label or remove a whole bundle at once. SaneBox can clear old mail too, with a tool called [Deep Clean](https://www.sanebox.com/help/419-email-deep-clean-sanebox-can-help-clear-out-old-unnecessary-emails). Clean Email adds Auto Clean rules, which act on new mail as it arrives and can send you a daily summary of what they did.
 
-It also unsubscribes you from lists. When a list ignores the request, Clean Email moves its later messages to the trash, so check that the same address does not send your receipts or bills.
+It also unsubscribes you from lists. When a list ignores the request, Clean Email moves its later messages to the trash, so check that the same address does not also send you invoices.
 
 You can clean up to 1,000 messages without paying. A [14-day trial](https://clean.email/help/accounts/free-trial-and-subscriptions) opens the paid features, with 25 unsubscribes, and does not ask for a card. The [paid prices](https://clean.email/plans) did not load when we looked.
 
@@ -94,7 +94,7 @@ You can clean up to 1,000 messages without paying. A [14-day trial](https://clea
 
 It will not empty a full mailbox. The company says it [cannot delete mail](https://leavemealone.com/security/) from a Gmail account.
 
-[Plans](https://leavemealone.com/pricing/) cost A$230 a year for one inbox and A$360 for three, and each includes every feature. For a single clear-out, the Seven Day Pass is a one-time A$29. Your first 10 unsubscribes are free.
+[Plans](https://leavemealone.com/pricing/) cover one inbox, three or any number, and each includes every feature. The page shows prices in the currency you select, so look there before you compare. For a single clear-out, you can buy a seven-day pass instead of a subscription, and your first 10 unsubscribes are free.
 
 **Stay with SaneBox if** most of your noise comes from colleagues and tools. Unsubscribing will not touch that.
 
@@ -126,11 +126,11 @@ Read the [plans page](https://www.boomeranggmail.com/subscriptions.html) closely
 
 ### 7. BearlyMail: best for scoring and batching together
 
-We make BearlyMail, and it asks for a bigger change than the other six. You read your mail in it, in a browser, instead of in your current app. Every message gets a score from 0 to 100, and the non-urgent ones arrive in groups, 2, 3 or 4 times a day. Anything scoring 75 or more goes into your inbox within minutes, along with time-critical mail and new replies on threads you starred.
+We make BearlyMail, and it asks for a bigger change than the other six. You read your mail in it, in a browser, instead of in your current app. Every message gets a priority score, and the non-urgent ones arrive in groups, 2, 3 or 4 times a day. Anything scoring 75 or more goes into your inbox within minutes, along with time-critical mail.
 
-It only helps if you change two habits. BearlyMail sends no alerts, so you have to open it to find out that something urgent has come. Your old app also goes on showing every message as it lands, held or not, so close it and switch off its notifications. You also need a Google, Microsoft or Zoho account to sign up, even if the mailbox you want to connect is somewhere else. If you would rather have mail held back inside Gmail itself, Boomerang does that.
+It only helps if you change two habits. BearlyMail sends no alerts, so you have to open it to find out that something urgent has come. Your old app also goes on showing every message as it lands, held or not, so close it and switch off its notifications. If you would rather have mail held back inside Gmail itself, Boomerang does that.
 
-You can connect Gmail, Microsoft 365, Zoho Mail or any other account that supports IMAP. Starter is $5 a month for 3,000 AI-processed emails, and Growth is $15 for 10,000. After the 7-day trial you can stay on without paying, with AI on 100 emails a month. There is no phone app yet, and scoring makes mistakes, so an email you needed can end up in the next batch.
+It works with Gmail, Microsoft 365 and Zoho Mail, and once you have signed up with one of those you can add a mailbox on another provider over IMAP. Starter is $5 a month for 3,000 AI-processed emails, and Growth is $15 for 10,000. After the 7-day trial you can stay on without paying, with AI on 100 emails a month. There is no phone app yet, and scoring makes mistakes, so an email you needed can end up in the next batch.
 
 **Stay with SaneBox if** you like the email app you have now. With SaneBox, you never have to leave it.
 
@@ -146,7 +146,7 @@ If you already know which SaneBox features you use, look them up here. Try the f
 | SaneDoNotDisturb, for quiet time | Boomerang's Inbox Pause, for Gmail | Boomerang Pro, Leave Me Alone, BearlyMail |
 | SaneReminders, for missing replies | Gmail's nudges (you cannot pick the date) | Boomerang, BearlyMail |
 | Snooze folders | **Snooze** in Gmail, new Outlook and Outlook on the web | Boomerang |
-| Daily digest | A label or folder you [read once a day](/blog/email-digest/) | Cora, Leave Me Alone |
+| Daily digest | A label or folder you [read at a set time](/blog/email-digest/) | Cora, Leave Me Alone |
 
 There are two catches. The Promotions tab belongs to Gmail's Default layout, so you cannot use it together with Priority Inbox. And whatever unsubscribes from or blocks a sender can hide later receipts and bills from the same address, so look through that sender's recent mail first.
 
@@ -154,24 +154,25 @@ There are two catches. The Promotions tab belongs to Gmail's Default layout, so 
 
 Not sure which of those you need? Look at the last 30 messages in your inbox, put each one in a group and keep a tally. It takes about five minutes, and the biggest group decides the type of tool.
 
-1. **Subscriptions and marketing you no longer want.** A cleaner beats a filter here. Use the unsubscribe tools in your own mail app, then try Clean Email or Leave Me Alone. We compare more of them in [the best apps to unsubscribe from emails](/blog/best-app-to-unsubscribe-from-emails/).
-2. **Real mail that could wait until later.** This is a timing problem. SaneDoNotDisturb, SaneBox's own [quiet-time feature](https://www.sanebox.com/help/207-what-do-i-get-with-the-lunch-subscription), delivers mail later, so swap it in before you pay for something new. If that is not enough, look at Boomerang, Cora or BearlyMail, or set fixed times yourself with [email batching](/blog/email-batching/).
-3. **A mix of important and trivial mail from the same kinds of sender.** This is what importance filters are for. Compare the built-in sorting with SaneBox, then try Inbox Zero.
+1. **Subscriptions and marketing you no longer want:** vendor newsletters, webinar invitations, product updates. A cleaner beats a filter here. Use the unsubscribe tools in your own mail app, then try Clean Email or Leave Me Alone. We compare more of them in [the best apps to unsubscribe from emails](/blog/best-app-to-unsubscribe-from-emails/).
+2. **Real mail that could wait until later:** threads you are copied on, weekly reports, meeting notes. This is a timing problem. SaneDoNotDisturb, SaneBox's own [quiet-time feature](https://www.sanebox.com/help/207-what-do-i-get-with-the-lunch-subscription), delivers mail later, so swap it in before you pay for something new. If that is not enough, look at Boomerang, Cora or BearlyMail, or set fixed times yourself with [email batching](/blog/email-batching/).
+3. **A mix of important and trivial mail from the same kinds of sender:** the supplier you are negotiating with, and ten who only send price lists. This is what importance filters are for. Compare the built-in sorting with SaneBox, then try Inbox Zero.
 
-Then check what the tool reads, because a switch can mean sharing more than you do now. Cora says it shares your email with AI models, though not to train them. BearlyMail uses outside AI providers too, and [our privacy page](/privacy) lists them. If you turn on Leave Me Alone's Spam Blocker, the company reads incoming messages and [keeps some of the text](https://leavemealone.com/security/) to train its own filters. Our guide on [letting AI read your email](/blog/ai-email-privacy/) has a checklist.
+Then check what the tool reads, because a switch can mean sharing more than you do now. Cora says it shares your email with AI models, though not to train them. BearlyMail uses outside AI providers too, and [our privacy page](/privacy) lists them. If you turn on Leave Me Alone's Spam Blocker, the company reads incoming messages and [keeps some of the text](https://leavemealone.com/security/) to train its own filters. For a work mailbox, put the ten questions from [letting AI read your email](/blog/ai-email-privacy/) to any of them.
 
 <!-- cta -->
 
 ## Switching from SaneBox without losing mail
 
-1. **Look up your renewal date.** Canceling partway through a paid period [does not refund](https://www.sanebox.com/help/233-how-do-i-cancel-sanebox) the unused part automatically. There is a 30-day money-back guarantee, but you have to ask support for it.
-2. **Go through your Sane folders** and deal with anything you still need. A new tool may not look inside them.
-3. **Press [Pause](https://www.sanebox.com/help/98-how-do-i-pause-my-account)** in your SaneBox dashboard. While two systems move the same messages, you cannot judge either one. Do not switch the folders off instead, because [that sends their mail back](https://www.sanebox.com/help/180-how-do-i-add-remove-sane-folders) to your inbox. A paused account still renews, so turn off Auto Renew if the date is close.
-4. **Start the new trial the same day,** on one account if you have several. Inbox Zero, Cora and BearlyMail give you only 7 days.
-5. **Open the "later" pile once a day,** whether it is a label, a summary or the next batch, and correct the mistakes. Count them on day one and again on day seven.
-6. **Decide before the trial ends.** To go back, resume SaneBox. To leave, open **Settings** for that account, find **Account changes**, click **View** and follow the prompts. When you are asked about your folders, keep them.
+1. **Get the new tool approved.** If your IT team let you connect SaneBox, that approval does not cover its replacement, and a 7-day trial can run out while you wait for an answer.
+2. **Look up your renewal date.** Canceling partway through a paid period [does not refund](https://www.sanebox.com/help/233-how-do-i-cancel-sanebox) the unused part automatically. There is a 30-day money-back guarantee, but you have to ask support for it.
+3. **Go through your Sane folders** and deal with anything you still need. A new tool may not look inside them.
+4. **Press [Pause](https://www.sanebox.com/help/98-how-do-i-pause-my-account)** in your SaneBox dashboard. While two systems move the same messages, you cannot judge either one. Do not switch the folders off instead, because [that sends their mail back](https://www.sanebox.com/help/180-how-do-i-add-remove-sane-folders) to your inbox. A paused account still renews, so turn off Auto Renew if the date is close.
+5. **Start the new trial the same day,** on one account if you have several. Inbox Zero, Cora and BearlyMail give you only 7 days.
+6. **Open the "later" pile every day,** whether it is a label, a summary or the next batch, and correct the mistakes. Count them on day one and again on day seven.
+7. **Decide before the trial ends.** To go back, resume SaneBox. To leave, open **Settings** for that account, find **Account changes**, click **View** and follow the prompts. When you are asked about your folders, keep them.
 
-If day seven looks no better than day one, try the free sorting in Gmail or Outlook before you pay for another tool. If you have decided you want more than a filter, [the best email management software for individuals](/blog/best-email-management-software/) covers full email apps as well, and our [email tools category](/blog/category/email-tools/) has more comparisons.
+If day seven looks no better than day one, try the free sorting in Gmail or Outlook before you pay for another tool. If you want more than a filter, we compare full email apps in [the best email management software](/blog/best-email-management-software/), and our [email tools category](/blog/category/email-tools/) has more comparisons.
 
 ## Sources
 

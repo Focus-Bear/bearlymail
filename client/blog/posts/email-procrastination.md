@@ -1,6 +1,6 @@
 ---
 title: "Email Procrastination: Why Replies Sit for Weeks"
-description: "Email procrastination hits certain messages, not all of them. Find out which of three snags is stalling your reply and use the matching fix to send it."
+description: "Email procrastination stalls a few replies for weeks. Find which of three snags is holding up yours, and copy wording for a client, a boss or a vague request."
 date: 2026-12-25
 category: email-psychology
 keyword: email procrastination
@@ -10,7 +10,7 @@ takeaways:
   - "We sort stalled replies into three snags: the request is unclear, the answer takes real work, or the message brings up a feeling."
   - "Name the snag before you try to write. Each one needs a different first move."
   - "Split work from reply: the reply can go today even when the work cannot."
-  - "A late reply can be short. In a large study of Yahoo Mail, half of the replies people sent ran to 43 words or fewer."
+  - "A late reply can be as short as an on-time one. Write what you would have written on day one, in about 40 words."
   - "On first read, decide whether to answer, decline, schedule or let it go. Rereading without deciding gets you no closer."
 faq:
   - q: "Why do I procrastinate on replying to emails?"
@@ -28,9 +28,9 @@ cta:
   inline: "Star a reply you owe, and BearlyMail puts it in an Action view that holds only your starred mail, sorted by priority. New mail arrives in a different view, so it does not push your reply down the list."
 ---
 
-Email procrastination tends to hit particular messages. You answer dozens of emails without a thought while three or four sit there for weeks. We sort those few by what is holding them up: the request is unclear, the answer takes real work, or the message brings up an unpleasant feeling. Work out which it is, make the matching first move below, and you may be able to send something today, even if it is only a question or a date.
+Email procrastination tends to hit particular messages. You answer dozens of work emails without a thought while three or four sit there for weeks: a partner's "any thoughts?", the forecast finance asked for, the no you owe a vendor. We sort them by what is holding them up: the request is unclear, the answer takes real work, or the message brings up an unpleasant feeling. Work out which it is, make the [matching first move](#how-to-stop-procrastinating-on-emails-match-the-fix-to-the-snag), and you may be able to send something today, even if it is only a question or a date.
 
-If one of them carries a bill, a legal notice or a deadline, do not stop to sort it. Answer that one now, or pick up the phone if the date is close or already gone.
+If one of them carries a client's deadline, an unpaid invoice or a legal notice, do not stop to sort it. Answer that one now, or pick up the phone if the date is close or already gone.
 
 This article is about single messages that get stuck. If you are dodging the entire inbox, read [why we avoid email](/blog/email-avoidance/) first.
 
@@ -40,7 +40,7 @@ Researcher Piers Steel [pulled together 691 correlations](https://pubmed.ncbi.nl
 
 One small study looked at email itself. When [39 employees kept a five-day diary](https://doi.org/10.1080/00140139.2011.609283) of what they did with incoming messages, the ones who tend to put off decisions, or to leave them to other people, were more likely to delay.
 
-This is useful background, but it does not tell you what to do with a particular message. For that we use three snags. The sorting is ours, not Steel's.
+Neither study tells you what to do with a particular message. For that we use three snags, and the sorting is ours.
 
 ### Snag 1: the request is unclear
 
@@ -64,9 +64,7 @@ Signs of this snag: you know exactly what to say, you have the information, and 
 
 ### What lateness adds
 
-Replies that go out at all tend to go out early. When researchers timed [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), half of the replies were on their way within 47 minutes and more than 90% within a day. By day two, newer mail has landed on top, and nothing brings the old message back unless you do. (Those were pairs who kept writing to each other, not office email, and messages that never got an answer were not counted. For work, see [how fast people expect a reply](/blog/email-response-time-expectations/).)
-
-After a week or so, any of the three snags can pick up a second problem. The reply now seems to need an explanation as well as an answer, and the bar goes up: "If I'm this late, it had better be good." So it waits longer still. Lower the bar on purpose. Half of those Yahoo replies ran to 43 words or fewer, so aim for about 40 and stop there.
+By day two, newer mail has landed on top, and nothing brings the old message back unless you do. After a week or so, any of the three snags can pick up a second problem. You have to reread the thread to remember where it stood, and the reply now seems to need an explanation as well as an answer. The bar goes up: "If I'm this late, it had better be good." So it waits longer still. Lower the bar on purpose. Write what you would have written on day one, in about 40 words, and stop there.
 
 <!-- quote -->
 
@@ -93,7 +91,7 @@ If you often get vague requests from the same person, tell them what helps: "If 
 
 ### Fixing a reply that needs work
 
-Treat it as two items. The reply is a 30-second message with a date in it. The work is a task, and it belongs on your calendar or task list under a name that starts with a verb: "Pull Q3 numbers for Dana." If it stays in the inbox, you have to reread Dana's email every time to remember what the job is. We cover the move in [how to turn emails into a to-do list](/blog/email-to-do-list/).
+Treat it as two items. The reply is a 30-second message with a date in it. The work is a task, and it belongs on your calendar or task list under a name that starts with a verb: "Pull Q3 numbers for finance." If it stays in the inbox, you have to reread the email every time to remember what the job is. We cover the move in [how to turn emails into a to-do list](/blog/email-to-do-list/).
 
 Pick a date you can keep, with some slack in it. If you see that you will miss it, write before it passes and give a new one.
 
@@ -103,12 +101,13 @@ Pick a date you can keep, with some slack in it. If you see that you will miss i
 
 Write the hard sentence first, on its own. The greeting and the softer lines can come after it.
 
+- To tell a client you will miss a date: "The export will not be ready by the 14th. The earliest date I can stand behind is the 28th."
 - To decline: "I'm going to pass on this one."
 - To admit a mistake: "The error in the report was mine. The corrected version is attached."
-- To disagree: "I see this differently. My concern is the timeline."
+- To disagree with your boss: "I see this differently. My concern is the timeline."
 - To respond to criticism: "Thanks for telling me. I agree about the missed handover, and here is what I have changed."
 
-Draft it in a notes app so there is no send button nearby. Then ask one question of each remaining sentence: does the reader need this? A long explanation may be doing more for your nerves than for theirs. If the hard part is a no, copy one of the 12 examples in [how to say no by email](/blog/how-to-say-no-by-email/).
+Draft it in a notes app so there is no send button nearby. Then ask one question of each remaining sentence: does the reader need this? A long explanation may be doing more for your nerves than for theirs. If the hard part is a no, copy one of the 12 examples in [how to say no by email](/blog/how-to-say-no-by-email/). For a feature request you cannot promise, product managers have [a reply that closes it without a date](/blog/product-manager-email/).
 
 If you are angry and nothing is due today, write the draft and leave it overnight. Put a time on it, so that one night does not become three weeks. If something is due, send the facts now and keep the argument for tomorrow.
 
@@ -117,7 +116,7 @@ If you are angry and nothing is due today, write the draft and leave it overnigh
 Once a week, give 25 minutes to whatever has gone stale.
 
 1. **Minutes 0 to 3: list.** Scroll back a month and write down up to five people you still owe an answer. If one of them involves money or a deadline, make that your whole session and do the sorting another day.
-2. **Minutes 3 to 5: label.** Next to each, write U (unclear), W (work) or F (feeling).
+2. **Minutes 3 to 5: label.** Next to each, write U (unclear), W (work) or F (feeling): "Wei, thoughts on the proposal: U. Finance, travel costs by team: W. Former colleague, wants a referral: F."
 3. **Minutes 5 to 10: clear the U's and W's.** Send the question. Send the date. Two lines each will do.
 4. **Minutes 10 to 22: write one F.** One is enough. Hard sentence first.
 5. **Minutes 22 to 25: close out.** Put every date you promised on your calendar, and choose the F for next week.
@@ -132,12 +131,12 @@ If a message on the list no longer matters, archive it. Deciding not to answer i
 
 **Set a length limit.** Try five sentences. If it needs more, a call or a document may suit it better.
 
-**Send the holding reply on day one.** "Seen this, answer by Thursday" is a complete email. It is easy to send today and awkward on day ten.
+**Send the holding reply on day one.** "Seen this, answer by Thursday" is a complete email. It is easy to send today and awkward on day ten. For what counts as slow at work, see [how fast people expect a reply](/blog/email-response-time-expectations/).
 
 ## Where these fixes fall short
 
 - **The volume is impossible.** If you owe replies to 60 people and gain ten more each day, no method for single messages will keep up. Talk to whoever assigns your work about fewer requests, or help.
-- **You disagree with the request itself.** If you keep stalling on one kind of request, it may not be yours to do. Say so directly.
+- **You disagree with the request itself.** If you keep stalling on one kind of request, it may not be yours to do. Say so: "This one belongs with support. I've copied Aisha, who can pick it up."
 - **You freeze whatever the message says.** If you cannot begin even the easy ones, read [why people freeze over email and how to start](/blog/email-paralysis/).
 - **You have ADHD, or think you might.** Some late replies were never put off. They were read and then forgotten. [ADHD and not responding to emails](/blog/adhd-not-responding-to-emails/) covers both kinds.
 - **Delay is causing serious harm.** If putting things off is costing you work, money or relationships, or it comes with low mood or worry that does not lift, talk to a doctor or a licensed therapist. This article is general information, not medical advice, and cannot stand in for that conversation.
@@ -148,7 +147,6 @@ Open one reply you still owe. If any of them has a date on it, choose that one. 
 
 ## Sources
 
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW 2015, 603-613.
 - Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin, 133(1), 65-94.
 - Shirren, S., & Phillips, J. G. (2011). [Decisional style, mood and work communication: Email diaries](https://doi.org/10.1080/00140139.2011.609283). Ergonomics, 54(10), 891-903. Abstract.
 - Sirois, F. M., & Pychyl, T. A. (2013). [Procrastination and the priority of short-term mood regulation: Consequences for future self](https://eprints.whiterose.ac.uk/id/eprint/91793/). Social and Personality Psychology Compass, 7(2), 115-127.

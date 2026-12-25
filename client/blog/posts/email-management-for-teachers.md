@@ -26,38 +26,32 @@ faq:
 quote: "Willpower never worked for me in the evening. I'd see one work email and get sucked back in. What works is not being able to look, so my work apps are blocked after 6 pm."
 cta:
   heading: "Make a 15-minute email session count"
-  text: "BearlyMail scores each message from 0 to 100, so you can open the most pressing ones first in a 15-minute planning period. It drafts replies for you to check and personalize, and sends one only when you press send. Get your school's approval first."
+  text: "BearlyMail gives each message a priority score, so you can open the most pressing ones first in a 15-minute planning period. It drafts replies for you to check and personalize, and sends one only when you press send. Get your school's approval first."
   inline: "BearlyMail can hold non-urgent mail and deliver it around your lessons, at two to four times a day you choose. It works with Google Workspace and Microsoft 365. Ask your school before you connect a school account."
 ---
 
-Email management for teachers has to start from the school day, because you cannot answer messages while you are teaching. Pick two fixed points in your schedule, tell families when to expect replies, and keep saved responses for the questions that repeat.
+Email management for teachers has to start from the school day, because you cannot answer messages while you are teaching. Read email twice, for 15 minutes in a planning period and for 20 minutes before you leave. Tell families when to expect replies, and keep saved responses for the questions that repeat.
 
-If you have five minutes before the bell, add the two-line signature below with the office number in it, so families know where to turn when you are not reading email. Your school's own policies take priority over anything here.
+If you have five minutes before the bell, add [the two-line signature](#set-your-email-hours-once-publicly) with the office number in it, so families know where to turn when you are not reading email. Your school's own policies take priority over anything here.
 
 ## When should teachers check email?
 
 Two working sessions suit many schedules, plus a three-minute look at office messages before the first bell.
 
-**Session 1: a planning period, 15 minutes.** Look for anything that affects today, such as absences, substitute coverage, a change to dismissal or a message from the office. Answer quick questions and leave everything else for later.
-
-**Session 2: before you leave, 20 minutes.** Work through parent messages and admin requests. Send holding replies for anything you cannot finish. Then close it.
-
-What to avoid is the glance between classes. You have three minutes, you see a difficult message, and you cannot do anything about it until 3:15 pm. You then teach two lessons with it on your mind. In Sophie Leroy's [research on switching between tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html), people found it hard to stop thinking about something unfinished, and did worse at whatever came next. Those were experiments and not classrooms, but a complaint read at 11:55 is about as unfinished as email gets.
-
-A sample day:
-
 | Time | Email | What you do |
 | --- | --- | --- |
 | Before first bell | Office messages only, 3 minutes | Absences, coverage, schedule changes |
 | Lessons | Closed, notifications off | Teach |
-| Planning period | 15 minutes | Today's items and quick answers |
+| Planning period | 15 minutes | Anything that affects today, such as a change to dismissal, then quick answers |
 | Lunch | Closed | Eat |
-| After school | 20 minutes | Parents, admin, holding replies |
+| After school | 20 minutes | Parents and admin, with holding replies for what you cannot finish |
 | Evening | Closed | Schedule anything you write for the morning |
+
+What to avoid is the glance between classes. You have three minutes, you see a difficult message, and you cannot do anything about it until 3:15 pm. You then teach two lessons with it on your mind. In Sophie Leroy's [research on switching between tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html), people found it hard to stop thinking about something unfinished, and did worse at whatever came next. Those were experiments, but a complaint read at 11:55 is about as unfinished as email gets.
 
 If your phone shows school email, switch those alerts off during lessons at least. The steps are in [turn off email notifications](/blog/turn-off-email-notifications/). For real emergencies, the office should call the room or send someone. Confirm with them that they will before you switch anything off.
 
-Do not expect two sessions to make the job calmer by themselves. Studies of checking email less often disagree about stress, and we found none done with teachers. The case for it is practical: these are the only times in the day when you can finish what you open. [Email batching](/blog/email-batching/) covers the method and the evidence.
+Do not expect two sessions to make the job calmer by themselves. They are simply the times when you can finish what you open. Studies of checking less often disagree about stress, and none we read followed teachers. [Email batching](/blog/email-batching/) goes through them.
 
 ## Sort by who is writing
 
@@ -75,6 +69,15 @@ You can triage a school inbox quickly by sender.
 | All-staff threads | Last | Read the first message, archive the replies |
 | Learning platform alerts | Last | Switch off the ones you already see inside the platform |
 | Vendors and newsletters | Last | Archive or unsubscribe |
+
+Here is a hypothetical planning period, 10:40 on a Tuesday, with 14 new messages and 15 minutes:
+
+- **The office** has moved dismissal to 1:30. Change the afternoon plan now.
+- **The support plan team** wants a form by Friday. It goes in the calendar.
+- **Three parents.** One asks about missed work and gets saved reply 3. One asks how her son is doing, which waits for the after-school session. One is upset about a grade and gets reply 5, with two times for a call.
+- **Two students** ask when the lab report is due. Answer in class.
+- **Four replies to an all-staff thread.** Read the first and archive the others.
+- **Three vendor emails and platform alerts.** Archive.
 
 Two or three labels or folders are enough to support this. "Parents", "Admin deadlines" and "Waiting" cover most of it. If you want help with the decisions, [how to prioritize emails](/blog/how-to-prioritize-emails/) goes further.
 
@@ -167,7 +170,7 @@ If you are doing all this and still answering email at 10 pm, the volume of work
 2. Ask the office how they will reach you in an emergency, then switch off email alerts during lessons.
 3. Save the holding reply.
 
-You can add the other templates as the questions come up. More guides by role are in the [email at work](/blog/category/email-at-work/) section.
+More guides by role are in the [email at work](/blog/category/email-at-work/) section.
 
 ## Sources
 

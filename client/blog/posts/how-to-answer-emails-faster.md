@@ -22,7 +22,7 @@ faq:
   - q: "What is the fastest way to get through a backlog of replies?"
     a: "Sort before you write. Go through the backlog once and mark each email as answer now, needs a decision, or needs work. Send all the quick answers in one sitting, then make the decisions, then book time for the two or three that need real work."
   - q: "Should I reply to every email right away?"
-    a: "Usually not. In a set of experiments, people who got non-urgent work email in the evening or on a weekend thought the sender wanted an answer sooner than the sender really did. One or two planned reply sessions a day suit many jobs. Give anything truly urgent its own route, such as a call."
+    a: "No. Reply at once when a colleague is stuck without you or a customer's problem is getting worse. Let the rest wait for one or two planned reply sessions a day, and send the quick answers first. Tell people how to reach you when something cannot wait, such as a call, so that nothing urgent depends on your inbox."
 quote: "When a customer tells me that was quick, I get a thrill, and whole hours of mine have gone into chasing it. So speed isn't the part I have to work on. It's noticing which emails deserve it. The ones that need a considered reply get a flag in the morning and a proper look later."
 cta:
   heading: "Start from a draft, not a blank reply"
@@ -32,7 +32,7 @@ cta:
 
 To answer emails faster, decide what each email needs before you type, write a three-line reply (the answer, one line of context, the next step), reuse templates for the replies you send every week, and dictate the long ones. A short reply still reads as warm when it uses the person's name, answers the question they asked, and includes one line that could only have been written to them.
 
-Try it on one email before you read further: write the answer as your first sentence, then a date, then stop.
+Try it on one email before you read further: copy a first line from [the table in step 1](#step-1-decide-before-you-type), put in the name and the date, and stop there.
 
 ## Why answering email takes so long
 
@@ -40,23 +40,23 @@ Typing is often not the slow part. In a [study of 2 million Yahoo Mail users](ht
 
 The replies that sit for days are different. They need a decision you have not made, a fact you do not have, or a sentence you do not want to write. A [large review of procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) found that unpleasant tasks, distant payoffs and doubt about doing them well were among the strongest predictors of putting things off. That was about tasks in general, but a hard reply can check all three boxes. [Email procrastination](/blog/email-procrastination/) goes further into it.
 
-So work on the deciding first. Typing speed comes a long way second.
-
 ## Step 1: Decide before you type
 
-Read the email once and pick one of five outcomes. Each has a ready first line, so you never start from a blank reply.
+First, check that it needs a reply at all. An automatic notice, an FYI or the last "thanks" in a thread does not. If you were only copied, look for your name in the text, and archive it if nobody asks you for anything.
+
+For everything else, read the email once and pick one of five outcomes. Each has a ready first line, so you never start from a blank reply.
 
 | Your decision | First line of the reply |
 | --- | --- |
 | Yes | "Yes, happy to. I'll have it to you by Thursday." |
 | No | "I can't take this on this month. Priya's team may be able to help." |
-| I need something first | "Before I can answer, I need one thing from you: the final headcount." |
+| I need something first | "Before I can answer, I need one thing from you: the number of seats." |
 | Not me | "This one belongs with Sam (copied). Sam, the question is below." |
 | Not yet | "Got this. I need to check with finance and will reply properly by Wednesday." |
 
-If you cannot pick a row, that is the real task. Write the open question on your to-do list ("Decide whether we can afford the second venue") and send the "not yet" line so the other person is not left guessing.
+If you cannot pick a row, that is the real task. Write the open question on your to-do list ("Decide whether Harbor Foods gets the discount") and send the "not yet" line so the other person is not left guessing.
 
-David Allen's [two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) is the natural partner here: if the reply takes less than two minutes, send it when you first read the email, because finding it again and thinking it through a second time would take longer. [The two-minute rule for email](/blog/two-minute-rule-for-email/) covers when that helps and when it backfires. If you have heard the stricter version, [only handle it once](/blog/only-handle-it-once/), it holds up better as "decide once" than as "finish everything on the spot".
+David Allen's [two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) fits here: if the reply takes less than two minutes, send it when you first read the email, because finding it again and thinking it through a second time would take longer. Some short replies should still wait, and [the two-minute rule for email](/blog/two-minute-rule-for-email/) shows which. If you have heard the stricter version, [only handle it once](/blog/only-handle-it-once/), it holds up better as "decide once" than as "finish everything on the spot."
 
 ## Step 2: Use a three-line reply
 
@@ -87,11 +87,9 @@ The second one is easier to write because the structure makes the choices for yo
 Short and curt are different things. A curt reply leaves something out that the reader needed: the answer, an acknowledgment, or any sign that a person wrote it. You can fix that in a few words.
 
 - **Use their name.** "Hi Dana," costs two words and changes the tone of everything after it.
-- **Answer the question they asked first.** A fast answer is the most considerate thing in the email.
 - **Add one specific line.** "Thanks for catching the date error" is warm. "Thanks so much for your email" is filler, because it could be sent to anyone.
 - **Give a reason with any no.** "I can't make Tuesday; I'm at a client site all day" lands better than "Tuesday doesn't work."
-- **Offer the next step.** It shows you are still engaged after a brief answer.
-- **Match their effort roughly.** A one-word reply to a careful ten-paragraph email stings. Two sentences that show you read it are enough.
+- **Match their effort roughly.** A one-word reply to a careful ten-paragraph email stings. Two sentences that show you read it will do.
 
 Compare these two replies to a colleague who sent a draft report:
 
@@ -130,13 +128,15 @@ A routine that works:
 3. Read it once and delete every sentence that repeats another.
 4. Check names, numbers and dates against the original email, since a misheard one is easy to miss.
 
-It is easy to say more than you would have typed, and the cutting pass in step 3 is what keeps the reply short.
+It is easy to say more than you would have typed, so do not skip the cutting.
 
 ## Step 5: Write replies in a batch
 
-Answering in a run keeps you in writing mode. One at a time, between other tasks, you start cold for every reply. Set aside one or two reply sessions a day, sort the inbox first, and answer the quick ones back to back. [Email batching](/blog/email-batching/) covers how to set that up without missing anything urgent.
+Answering in a run keeps you in writing mode. One at a time, between other tasks, you start cold for every reply. Set aside one or two reply sessions a day. Start with the replies someone is waiting on to do their own work, then clear the quick ones back to back. [Email batching](/blog/email-batching/) covers how to set that up without missing anything urgent.
 
 A few keys help. In Gmail, with [keyboard shortcuts turned on](https://support.google.com/mail/answer/6594?hl=en), **r** replies, **a** replies to all and **Ctrl + Enter** (⌘ + Enter on a Mac) sends. Gmail also has a [Send & Archive button](https://support.google.com/a/users/answer/9282734?hl=en), which you switch on in settings. It sends your reply and archives the thread in one click.
+
+In Outlook on Windows and the web, [**Ctrl + R** replies and **Ctrl + Shift + R** replies to all](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook). To send, press **Ctrl + Enter** in new Outlook and on the web, or **Alt + S** in classic Outlook.
 
 If an AI tool writes the first pass, check three things before you send: the facts are right, the answer is in the first line, and one line sounds like you.
 
@@ -152,11 +152,11 @@ In those cases a holding reply buys time and still counts as responsive:
 
 > Hi Tom, I've read this and I want to give it a proper answer. I'll come back to you by end of day Thursday.
 
-Senders may also be more patient than you think. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people overestimated how fast the sender wanted an answer to a non-urgent work email that came in after hours. [The email urgency bias](/blog/email-urgency-bias/) explains how far that finding goes.
+Senders may also be more patient than you think. In [eight studies of recalled or imagined emails](https://lbsresearch.london.edu/id/eprint/1928/), people overestimated how fast the sender wanted an answer when non-urgent work email arrived on an evening or a weekend. [The email urgency bias](/blog/email-urgency-bias/) explains how far that finding goes.
 
 <!-- quote -->
 
-If replies stall for you even when you know what to say, speed tips may not be the missing piece. [Replying to emails with ADHD](/blog/adhd-replying-to-emails/) has scripts for getting started, and it is worth talking to a clinician if avoidance is affecting your work or health.
+If replies stall for you even when you know what to say, speed tips may not be the missing piece. [Replying to emails with ADHD](/blog/adhd-replying-to-emails/) has scripts for getting started. If avoidance is affecting your work or health, talk to a clinician.
 
 ## How to answer emails faster today: a five-minute start
 
@@ -177,4 +177,4 @@ Then do the next two the same way. For habits beyond replying, choose three of o
 - Google (2026). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en) (Send & Archive). Google Workspace Learning Center.
-- Microsoft (2026). [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
+- Microsoft (2026). [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) and [Keyboard shortcuts for Outlook](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook). Microsoft Support.

@@ -1,6 +1,6 @@
 ---
 title: "Gmail Labels: A Simple System That Scales"
-description: "The best Gmail labels are few and tied to an action. Copy a seven-label scheme, see when to nest and color them, and let filters do most of the filing."
+description: "The best Gmail labels for a work inbox: seven to copy, one to swap in for your job, when to nest and color them, and filters that apply most of them."
 date: 2026-12-25
 category: gmail
 keyword: best gmail labels
@@ -9,20 +9,20 @@ imageAlt: "Two open wooden drawers divided into compartments, each holding bundl
 takeaways:
   - "Use two kinds of label: a few for mail you still have to act on, and a few that filters fill for you."
   - "Create a label only if you will open it on purpose. If you would just search for the mail, skip it."
-  - "One message can carry several labels, which is the main difference from folders."
+  - "Swap in one label for your own job, such as `review-requests` if you manage engineers or `feedback` if you own a product."
   - "Give your action label a strong color, waiting a pale one, and leave the others plain, so color always means something."
   - "If the list has already grown too long, hide what you have not opened in three months before you delete anything."
 faq:
   - q: "What is the difference between labels and folders in Gmail?"
     a: "In a folder system, each message sits in one folder. In Gmail you can put several labels on the same message, and there is still only one copy of it in your account. Moving a message to a label adds that label and takes the message out of the inbox. Deleting the message removes it from every label it had."
-  - q: "What labels should I create in Gmail?"
-    a: "Three action labels (action, waiting, read-later) and up to four reference labels that filters can fill, such as receipts, travel, a current project and a mailing list. Add another only when you can say when you will open it, and no short search gives you the same list of messages."
+  - q: "What labels should I create in Gmail for work?"
+    a: "Three action labels (action, waiting, read-later) and up to four reference labels that filters can fill: receipts, tools for automatic notifications, one live project and one busy mailing list. Add another only when you can say when you will open it, and no short search gives you the same list of messages."
   - q: "How many labels can you have in Gmail?"
     a: "Google allows up to 5,000 labels and up to 100 custom label colors. The practical limit is far lower. A long list is slower to scan, and every extra label adds a choice each time you file something, so stop at the number you can remember without looking."
   - q: "Does deleting a Gmail label delete the emails?"
     a: "No. The messages lose that label but stay in your account, where you can find them in All mail or through search. Deleting a message is different: it goes to Trash, disappears from all of its labels, and is permanently removed after 30 days. Before you remove a label, check whether a filter still uses it."
-  - q: "Can Gmail apply labels automatically?"
-    a: "Yes, with a filter, which you build on a computer. Describe the mail in the search options, for example by sender, and choose Apply the label as the action. Each new message that matches then gets the label. A reply to one of those messages is labeled only if it matches the filter too."
+  - q: "Can my coworkers see my Gmail labels?"
+    a: "No. Google says only you can access your labels, and the people you email do not get them. So a label cannot tell a colleague that you are dealing with something. If several people answer one address, such as support@, ask your IT team about a Google group used as a shared inbox, where members can assign conversations and mark them complete."
 quote: "Blue star for urgent, yellow star for whenever. That was my Gmail color code, and it only half worked. I could see that something mattered, but not which blue one to do first. If you color things, keep it to one color that means do this."
 cta:
   heading: "Give action and waiting mail its own views"
@@ -30,30 +30,9 @@ cta:
   inline: "Filters only catch the senders you list. BearlyMail takes another route for reference mail: it learns categories from the email you already receive and sorts new messages into them, without a filter for each sender."
 ---
 
-The best Gmail labels are the few you will open on purpose. We suggest three for mail that still needs something (`action`, `waiting`, `read-later`) and up to four that filters fill automatically, such as `receipts` or `travel`. Everything else can be archived without a label and found with search.
+The best Gmail labels are the few you will open on purpose. For a work inbox we suggest three for mail that still needs something (`action`, `waiting`, `read-later`) and up to four that filters fill for you: `receipts`, `tools` for notifications from Jira or your CRM, one live project and one busy mailing list. Archive everything else without a label and find it with search.
 
 Every label you apply by hand costs you a decision, and the evidence that detailed filing pays you back is weak. So the list is short.
-
-## Gmail labels vs folders: what is different?
-
-In a folder system, a message lives in one place. In Gmail, a label is a tag. [Google's documentation](https://support.google.com/mail/answer/90559?hl=en) describes the behavior this way:
-
-- One message can carry several labels. Labeling does not make a copy.
-- Removing a label leaves the message in your account.
-- Deleting a message removes it from all of its labels.
-- "Moving" a message to a label adds that label and removes others, such as Inbox.
-
-The inbox itself is a label. Archiving takes the Inbox label off, which is why archived mail still appears in All mail and under any other label it has.
-
-A hotel receipt from a client trip can therefore be `receipts` and `client-acme` at once. You never have to choose the one correct home.
-
-## Do you need labels at all?
-
-For finding old mail, probably less than you think. Researchers at IBM followed 345 long-term users of an email program through more than 85,000 attempts to find messages again. The ones with complicated folders did use them, but the study called that preparation [inefficient and found that it did not improve success](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Search and threaded conversations worked better.
-
-An older and much smaller study shows what tends to happen to big filing systems. At one software company, an average of [about 35% of each person's folders](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) held only one or two messages. The authors named these "failed folders", and people with more folders had more of them. The count covers just 18 mailboxes and was published in 1996.
-
-Neither study tested Gmail, and they do not show that labels are useless for reminding you what is unfinished, which is the job this system gives them. For the full evidence, see [folders or search](/blog/email-folders-vs-search/).
 
 ## The best Gmail labels to start with
 
@@ -61,11 +40,11 @@ Split your labels by who applies them.
 
 ### Action labels (you apply these by hand)
 
-| Label | Meaning | Clear it when |
-| --- | --- | --- |
-| `action` | I have to do something that takes more than a few minutes | It is done |
-| `waiting` | Someone else owes me a reply or a file | They deliver, or you let it go |
-| `read-later` | Worth reading, no deadline | You read it, or a week passes |
+| Label | Meaning | For example | Clear it when |
+| --- | --- | --- | --- |
+| `action` | I have to do something that takes more than a few minutes | Comments on a contract, a quote to write | It is done |
+| `waiting` | Someone else owes me a reply or a file | Legal's answer, a supplier's price | They deliver, or you let it go |
+| `read-later` | Worth reading, no deadline | An industry newsletter, another team's report | You read it, or a week passes |
 
 These are temporary. A message should wear one for days, not months. Google's inbox tips use [a similar set: action, follow-up and later](https://support.google.com/a/users/answer/9282734?hl=en).
 
@@ -73,12 +52,24 @@ These are temporary. A message should wear one for days, not months. Google's in
 
 | Label | What fills it | Why it earns a label |
 | --- | --- | --- |
-| `receipts` | A filter on subject words or store addresses | You need the whole group at tax or expense time |
-| `travel` | A filter on airline and hotel senders | You want it all on the day you leave |
+| `receipts` | A filter on subject words or supplier addresses | You need the whole group at tax or expense time |
+| `tools` | A filter on the addresses that Jira, your CRM or your monitoring service write from | Too many to read one by one, and a few still matter |
 | `project-name` | A filter on several people, across companies | It is active now and you review it as a set |
-| `team-list` | A filter on a mailing list address | High volume, skimmed once a day |
+| `team-list` | A filter on a mailing list address | High volume, skimmed in one go |
 
-These mostly run themselves, though you will need to add a sender to a filter now and then. For queries to paste, see [our 12 Gmail filter recipes](/blog/best-gmail-filters/).
+These mostly run themselves, though you will need to add a sender to a filter now and then. For queries to paste, see [our 12 Gmail filter recipes](/blog/best-gmail-filters/). Recipe 4 fills `tools` and leaves a message that mentions you, or assigns you something, in the inbox.
+
+### One more label for your job
+
+Your job probably has a stream of mail that this list misses. Swap its label in for whichever of the four you would open least, and you still have seven.
+
+| Your job | Label | What fills it | When you open it |
+| --- | --- | --- | --- |
+| Consultant or account manager | `client-acme`, if people from several companies write about one job | A filter on all their addresses | Before each call with the client |
+| Founder | `money` | A filter on your bank, payment processor and accountant. Keep this mail in the inbox as well | Every day, as part of [a founder's six lanes](/blog/founder-email-management/) |
+| Engineering manager | `review-requests` | A filter on [the address GitHub adds to review requests](/blog/engineering-manager-email/) | Twice a day |
+| Product manager | `feedback` | You, when a customer's own words arrive through support or sales | At the end of the day, to copy them into [a feedback tracker](/blog/product-manager-email/) |
+| Anyone who is hiring | `hiring` | A filter on the recruiter and your applicant tracking system | Daily, until the role is filled |
 
 ### The test for a new label
 
@@ -88,7 +79,27 @@ Before you add one, ask:
 2. Do I need these messages as a group, not one at a time?
 3. Is there no short search, such as `from:acme.com`, that gives me the same list?
 
-Three yeses earn a label. A label per person almost always fails on the third question, because `from:` already does the job. Bulk mail that you want out of the inbox, such as a busy mailing list, is the exception. It gets a label even if a search would find it, because the filter needs somewhere visible to put it.
+Three yeses earn a label. A label per person, or per client with a single domain, almost always fails on the third question, because `from:` already does the job. Bulk mail that you want out of the inbox, such as a busy mailing list, is the exception. It gets a label even if a search would find it, because the filter needs somewhere visible to put it.
+
+## Gmail labels vs folders: what is different?
+
+In a folder system, a message lives in one place. In Gmail, a label is a tag. [Google's documentation](https://support.google.com/mail/answer/90559?hl=en) describes the behavior this way:
+
+- One message can carry several labels. Labeling does not make a copy.
+- Removing a label leaves the message in your account.
+- Deleting a message removes it from all of its labels.
+- "Moving" a message to a label adds that label and removes others, such as Inbox.
+- Only you can see your labels. The people you email [do not get them](https://support.google.com/mail/answer/118708?hl=en).
+
+The inbox itself is a label. Archiving takes the Inbox label off, which is why archived mail still appears in All mail and under any other label it has.
+
+A hotel receipt from a client trip can therefore be `receipts` and `client-acme` at once. You never have to choose the one correct home.
+
+## Do you need labels at all?
+
+For finding old mail, probably not. When researchers at IBM followed 345 long-term users of one email program, those with complicated folders did use them, yet all that preparation proved [inefficient and brought them no more success](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Search and threaded conversations worked better. Big filing systems also tend to fill with near-empty folders: in a 1996 count of 18 mailboxes at one software company, [about 35% of each person's folders](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) held only one or two messages.
+
+Neither study tested Gmail, or whether a label helps you remember unfinished work, which is the job this system gives them. The evidence is set out in [folders or search](/blog/email-folders-vs-search/).
 
 ## How to use labels in Gmail
 
@@ -96,7 +107,7 @@ Three yeses earn a label. A label per person almost always fails on the third qu
 
 [On a computer](https://support.google.com/mail/answer/118708?hl=en):
 
-1. In the left sidebar, next to "Labels", click **Create new label**.
+1. Find "Labels" in the left sidebar and click **Create new label** beside it.
 2. Enter a name.
 3. To put it under another label, check **Nest label under** and choose the parent.
 4. Click **Create**.
@@ -105,7 +116,7 @@ On a phone, open the **Menu**. In the Android app, tap **Create label** under "A
 
 ### Apply a label
 
-Check the box next to a message, click the **Labels** icon at the top and pick one. If you have [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en) on, select or open the message, press `l`, type the first letters and press Enter. Our guide to [Gmail shortcuts](/blog/gmail-keyboard-shortcuts/) shows how to turn them on.
+Check the box next to a message, click the **Labels** icon at the top and pick one. If you have [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en) on, select or open the message, press `l`, type the first letters and press Enter. To turn them on, see [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/).
 
 To take the message out of the inbox as well, label it and then click **Archive** (`e`), or use "Move to" (`v`), which does both at once. For action labels, this matters. A message that is labeled `action` and still sitting in the inbox is being tracked in two places.
 
@@ -116,11 +127,13 @@ In the mobile apps, touch and hold a message and tap **More**. On Android, choos
 Filters are [made on a computer](https://support.google.com/mail/answer/6579?hl=en):
 
 1. In the search box, click **Show search options**.
-2. Describe the mail, for example with a store's address in the "From" field. Click **Search** to check what it finds.
+2. Describe the mail, for example with a supplier's address in the "From" field. Click **Search** to check what it finds.
 3. Open the search options again and click **Create filter**.
 4. Check **Apply the label** and choose the label.
-5. If you do not need to see the mail arrive, also check **Skip the Inbox (Archive it)**. Leave this off for `travel`, so that news of a delay still reaches you. If you use it for `receipts`, keep the word `invoice` out of that filter, or an unpaid bill will disappear from view.
+5. If you do not need to see the mail arrive, also check **Skip the Inbox (Archive it)**. Leave this off for `project-name`, where a client's question could be waiting. If you use it for `receipts`, keep the word `invoice` out of that filter, or an unpaid bill will disappear from view.
 6. Click **Create filter**.
+
+A reply to a labeled message gets the label only if the reply matches the filter too.
 
 ### See what is under a label
 
@@ -140,7 +153,7 @@ Expect to do this for `waiting` in particular. When someone replies, [the archiv
 
 Nesting puts one label under another, like `clients/acme`. It is useful when you have several labels of the same type and want to collapse them.
 
-- **Nest** when there are four or more siblings: clients, courses, properties.
+- **Nest** when there are four or more siblings: clients, products, open roles.
 - **Keep one level.** `clients/acme/2026/invoices` asks for four decisions per message.
 - **Keep action labels at the top level.** They are the ones you open daily.
 - **Do not nest by year.** `label:receipts after:2026/01/01 before:2027/01/01` pulls out one year for you.
@@ -189,7 +202,7 @@ If you dislike filing altogether, drop to a single label, `action`, and archive 
 ## Build it in ten minutes
 
 1. Create `action`, `waiting` and `read-later`. Color the first one.
-2. Create `receipts` and add one filter to fill it.
+2. Create `tools` and add one filter to fill it, starting with whichever system emails you most.
 3. Take the 20 newest messages in your inbox. Label the ones that still need something, then archive all 20.
 4. Pick a time to open `action` every working day. Archived mail will not remind you by itself.
 5. Put a weekly reminder in your calendar to go through `waiting` and `read-later`.

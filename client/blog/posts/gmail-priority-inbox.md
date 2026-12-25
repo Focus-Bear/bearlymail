@@ -1,6 +1,6 @@
 ---
 title: "Gmail Priority Inbox: How It Works and How to Tune It"
-description: "Gmail Priority Inbox puts important unread mail on top. See how Gmail decides what is important, how to set up the sections and how to train it."
+description: "How Gmail Priority Inbox picks important mail in a work account, which sections to set up, and how to train it when it misses a client or your manager."
 date: 2026-12-25
 category: gmail
 keyword: gmail priority inbox
@@ -11,7 +11,7 @@ takeaways:
   - "Gmail predicts importance from who you email, what you open and reply to, keywords, and what you star, archive or delete."
   - "Click the importance marker on wrong guesses. That corrects the message and teaches Gmail."
   - "Use filters for people who must always be marked important, and let Gmail guess about everyone else."
-  - "Check Everything else once a day. New senders have no history with you, and mail you have opened drops down there too."
+  - "Open Everything else every working day. New prospects and candidates have no history with you, and mail you have opened drops down there too."
 faq:
   - q: "How do I turn on Priority Inbox in Gmail?"
     a: "Open Settings on a computer and select Priority Inbox under Inbox type. To choose the sections, click Customize, make your picks and click Save Changes. In the Gmail app on Android or iPhone, tap Menu, then Settings, then Inbox type, and choose Priority Inbox. Your messages stay where they are. Only the way the inbox is arranged changes."
@@ -27,12 +27,12 @@ quote: "At one point I built a spreadsheet that pulled in my flagged emails and 
 cta:
   heading: "When yes or no is not enough"
   text: "BearlyMail runs on top of Gmail and uses its score for timing too. Email scoring 75 or more comes in straight away, and anything that can wait is held for the delivery times you pick. Your starred to-dos are listed in order of priority."
-  inline: "BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a score from 0 to 100 instead of a yes or no, so a borderline email can look borderline."
+  inline: "BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a priority score instead of a yes or no, so a borderline email can look borderline."
 ---
 
 Gmail Priority Inbox divides your inbox into sections so that important unread mail sits at the top, starred mail comes next, and everything else goes below. Gmail decides what counts as important from your past behavior, and you improve it by correcting its mistakes.
 
-To turn it on, open **Settings** on a computer or in the Gmail app and choose **Priority Inbox** as your inbox type. It works best if most of your mail comes from people you already deal with. It works less well if you hear from strangers who matter, such as new customers.
+To turn it on, open **Settings** on a computer or in the Gmail app and choose **Priority Inbox** as your inbox type. It suits a job where most mail comes from colleagues and clients you already know. It suits [founders](/blog/founder-email-management/) and recruiters less, because the email that matters most may come from a stranger, and Gmail has no history to judge it by.
 
 ## How does Gmail Priority Inbox work?
 
@@ -50,7 +50,7 @@ According to Google, the [signals behind the markers](https://support.google.com
 - Keywords in emails you usually read
 - Which emails you star, archive or delete
 
-Look at what those have in common. They describe your habits. Gmail is estimating how you will probably treat a message, based on how you treated similar ones. Nothing on that list tells it that a contract is due on Friday or that an unknown sender is your new landlord.
+Look at what those have in common. They describe your habits. Gmail is estimating how you will probably treat a message, based on how you treated similar ones. Nothing on that list tells it that a contract is due on Friday or that an unknown sender is your newest customer.
 
 You can see its reasoning. Hover over any marker and Gmail shows why it was applied.
 
@@ -76,7 +76,7 @@ The three standard sections are a starting point. To edit them on a computer:
 
 1. Go to **Settings** > **See all settings** > **Inbox**.
 2. Under "Inbox sections", click **Options** next to a section and pick a different one. "Everything else" always stays last.
-3. Click **Save Changes** at the bottom of the page.
+3. Click **Save Changes**.
 
 You can also use a label as a section. Create the label first. Then, on the same page, click **Options** or **Add section**, then **More options**, choose the label and click **Save Changes**.
 
@@ -85,9 +85,10 @@ You can also use a label as a section. Create the label first. Then, on the same
 | Want the simplest version | Important and unread, Everything else |
 | Use stars as a to-do list | Important and unread, Starred, Everything else |
 | Track replies you are owed | Important and unread, a `waiting` label, Everything else |
+| Look after a few large clients | A `clients` label, Important and unread, Everything else |
 | Work for one main person | A label for that person, Important and unread, Everything else |
 
-A label section shows only mail that carries the label. You add `waiting` by hand, but for one main person, make a filter that labels their email as it arrives.
+A label section shows only mail that carries the label. You add `waiting` by hand. For clients or one main person, make a filter on their addresses or domains that labels their email as it arrives.
 
 Two or three sections above "Everything else" is enough. More than that and you are back to scanning a long page.
 
@@ -107,7 +108,7 @@ If it still needs work, star it before you move on, and it will show under Starr
 
 Important first and Priority Inbox use the same predictions. If you never use stars or label sections, [Important first](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) gives you the same benefit with less on screen.
 
-Default solves a different problem. Its tabs sort by the kind of message, so a coupon goes to Promotions whether or not you would open it. If you want sections based on your own searches, look at [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/). The full comparison of layouts is in [how to organize Gmail](/blog/how-to-organize-gmail/).
+Default solves a different problem. Its tabs sort by the kind of message, so a vendor's offer goes to Promotions whether or not you would open it. If you want sections based on your own searches, look at [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/). The full comparison of layouts is in [how to organize Gmail](/blog/how-to-organize-gmail/).
 
 ## How to train Gmail Priority Inbox
 
@@ -134,9 +135,9 @@ Some mail should not be left to prediction. [Filters](https://support.google.com
 3. Check the action named below.
 4. Click **Create filter** again.
 
-**Always important.** Search `from:(manager@example.com OR client@example.com)` and check **Always mark it as important**.
+**Always important.** Search `from:(manager@example.com OR bigclient.com OR accountant@example.org)` and check **Always mark it as important**.
 
-**Never important.** Search `from:alerts@example.com` and check **Never mark it as important**. This suits automated mail you open often, because opening it is one of the signals Gmail reads.
+**Never important.** Search `from:(jira@example.com OR crm@example.com)` and check **Never mark it as important**. This suits notifications you open out of habit, because opening mail is one of the signals Gmail reads.
 
 Gmail's [other filter actions](https://support.google.com/mail/answer/90559?hl=en) can label or archive mail too. There are more searches to copy in [12 Gmail filters](/blog/best-gmail-filters/).
 
@@ -151,15 +152,17 @@ The second search can include threads where only one message was unmarked, becau
 
 ## Where Priority Inbox gets it wrong
 
-**New senders.** The main signals depend on history. A first message from a recruiter, a new client or a hospital has none.
+These are the weak spots we would expect from the signals Google lists. Your own account may do better.
 
-**Mail you open but do not need.** If you read every shipping update out of curiosity, that looks like interest.
+| Email | What Gmail has to go on | What to do |
+| --- | --- | --- |
+| A first message from a prospect, a candidate or a hospital | No history with the sender | Look for unfamiliar names in "Everything else" |
+| A supplier or accountant who writes twice a year | Very little history | Filter: **Always mark it as important** |
+| Jira or CRM notifications you open out of habit | You open them, which looks like interest | Filter: **Never mark it as important** |
+| A long thread between colleagues that you are only copied on | You email those people all the time | Click the yellow marker to clear it |
+| A question from your manager that needs an answer by noon | It looks important, and nothing says when it is due | Check the deadline yourself, since the markers do not measure urgency |
 
-**Important people who write rarely.** An accountant who emails twice a year gives Gmail little to learn from. Use a filter.
-
-**Urgency.** Important and urgent are different things. The markers do not claim to tell you what is due today. For that decision, see [how to prioritize emails](/blog/how-to-prioritize-emails/).
-
-These gaps lead to one firm rule: open "Everything else" at least once a day. Let Priority Inbox decide what you read first, not what you never see.
+The last row needs a different method, and [how to prioritize emails](/blog/how-to-prioritize-emails/) has one. For the rest, keep one firm rule: open "Everything else" every working day. Let Priority Inbox decide what you read first, not what you never see.
 
 <!-- cta -->
 
@@ -167,7 +170,7 @@ These gaps lead to one firm rule: open "Everything else" at least once a day. Le
 
 On a computer, the markers can also decide which emails alert you. Open **Settings** > **See all settings**, find "Desktop notifications", choose [**Important mail notifications on**](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop) and click **Save Changes**. Do this after your two weeks of training, or you will be interrupted by its early mistakes.
 
-Do not count on that training on your phone. The nearest setting in the app is **High priority only**, and Google's [Android page](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) says it overrides your settings for Important mail and that you cannot control which emails qualify. Our guide to [Gmail notifications](/blog/gmail-notifications/) has other ways to do it.
+Do not count on that training on your phone. The nearest setting in the app is **High priority only**, and Google's [Android page](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) says it overrides your settings for Important mail and that you cannot control which emails qualify. For ways around that, see [Gmail notifications](/blog/gmail-notifications/).
 
 ## How to turn off importance markers
 
@@ -191,7 +194,7 @@ Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach
 ## Set it up in five minutes
 
 1. Switch the inbox type to **Priority Inbox** and keep the standard three sections.
-2. Create one filter that always marks your three to five key people as important.
+2. Create one filter that always marks three to five key people as important, such as your manager and your largest clients.
 3. Correct wrong markers for two minutes a day.
 4. Judge it after two weeks, with a calendar reminder so that you do. If "Important and unread" is mostly right, keep it. If not, try Default or Unread first.
 

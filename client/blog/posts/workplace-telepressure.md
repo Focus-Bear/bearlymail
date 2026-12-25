@@ -1,6 +1,6 @@
 ---
 title: "Workplace Telepressure: The Urge to Reply Instantly"
-description: "Workplace telepressure is the urge to answer work messages at once, even when nobody asked. Learn the signs, the research and what eases it."
+description: "Workplace telepressure is the urge to answer work messages at once, even when nobody asked. See the signs, the research and a five-day plan to try."
 date: 2026-12-25
 category: email-psychology
 keyword: workplace telepressure
@@ -21,27 +21,27 @@ faq:
     a: "That has not been proven. Survey studies link higher telepressure with more burnout symptoms and poorer sleep, but most rely on people describing their own experience. Burnout could also make messages feel more pressing, or a heavy workload could drive both. If you think you may be burning out, speak to a doctor or mental health professional."
   - q: "How do I stop feeling pressure to respond to emails immediately?"
     a: "Find out what is needed first: ask your manager how fast ordinary email should be answered. Then practice waiting. Leave one ordinary email for 30 minutes, then another for an hour, and notice what happens. Set times for checking, and agree on a separate route for urgent matters so you can trust that silence means nothing is on fire."
-  - q: "What can managers do about telepressure?"
-    a: "State a normal response window in plain numbers, name one channel for real emergencies, and add timing to your own requests. Schedule evening messages to arrive in the morning. Then check that rewards match the rule: if the fastest replier gets the praise, people will keep treating speed as the job."
+  - q: "Does telepressure apply to Slack and Teams as well as email?"
+    a: "Yes. The original paper is about message-based tools in general, with email as its example. Chat can feel stronger, since people may see that you are online. Agree on a normal reply time for chat separately from email, and set a status that says when you will be back, such as \"Heads down until 2. Call if it can't wait.\""
 quote: "When I answered support email for my own businesses, no manager was timing me. The pressure to be fast came from me, because I get such a kick out of hearing that I was quick. It's nice to be told. It's also how a day goes by without the boring, important thing getting done."
 cta:
   heading: "Leave ordinary messages until the next delivery"
   text: "BearlyMail holds non-urgent email and brings it to you two, three or four times a day, at times you choose. Leaving a message for an hour takes less resolve when it has not landed in front of you yet."
-  inline: "The worry behind constant checking is often the one message that cannot wait. BearlyMail scores each email out of 100 and keeps the non-urgent ones for your planned checks. It sends no alerts, so the urgent route you agreed on still does that job."
+  inline: "The worry behind constant checking is often the one message that cannot wait. BearlyMail gives each email a priority score and keeps the non-urgent ones for your planned checks. It sends no alerts, so the urgent route you agreed on still does that job."
 ---
 
-Workplace telepressure is the urge to answer work messages immediately, together with the mental space those messages take up while you are not answering them. You can feel it when nobody has asked for a fast reply. It eases when two things change: you find out what response time is really expected, and you get used to leaving ordinary messages for a while. You can start on both today: ask one colleague what reply time they need, and leave one non-urgent message for 30 minutes.
+Workplace telepressure is the urge to answer work messages immediately, together with the mental space those messages take up while you are not answering them. You can feel it when nobody has asked for a fast reply. Work on it from both ends: ask your manager or your main client what reply time they really need, and get used to leaving ordinary messages for a while. The [five-day plan](#2-practice-waiting-in-small-steps) below starts with one message and 30 minutes.
 
 ## What is workplace telepressure?
 
-The term comes from psychologists Larissa Barber and Alecia Santuzzi. In [a 2015 paper](https://pubmed.ncbi.nlm.nih.gov/25365629/) they described it as a preoccupation with, and an urge to respond quickly to, messages from clients, coworkers or supervisors. They also built a survey scale to measure it. In its six-item form, [three items cover preoccupation and three cover the urge](https://pmc.ncbi.nlm.nih.gov/articles/PMC11966854/).
+The term comes from psychologists Larissa Barber and Alecia Santuzzi. In [a 2015 paper](https://pubmed.ncbi.nlm.nih.gov/25365629/) they described it as a preoccupation with, and an urge to respond quickly to, messages from clients, coworkers or supervisors. They also built a survey scale to measure it. In its six-item form, [three items cover preoccupation and three cover the urge](https://pmc.ncbi.nlm.nih.gov/articles/PMC11966854/), and the two go closely together.
 
 The two parts feel different:
 
 - **Preoccupation** is thinking about messages when you are doing something else. You are in a meeting, half-composing a reply.
 - **Urge** is the pull to answer the moment something lands, whatever it is.
 
-You can have one without much of the other. Someone may answer promptly and forget about it. Someone else may resist replying all evening and think about nothing else.
+You may notice one more than the other. Some people answer promptly and forget about it. Others resist replying all evening and think about nothing else.
 
 ### How it differs from related ideas
 
@@ -56,16 +56,16 @@ Barber and Santuzzi found telepressure to be distinct from job involvement, comm
 
 ## Signs you may be feeling it
 
-These are everyday descriptions, not a test. The research scale is for studies, and telepressure is not a medical diagnosis.
+These are everyday descriptions. Telepressure is not a medical diagnosis.
 
 - You answer easy messages at once and leave the work you had planned.
 - You keep your inbox or chat window visible "just in case".
 - You apologize for replies that took two hours.
 - You reach for your phone during dinner to see whether someone wrote back.
-- You send "Got it, will look" to stop the feeling, not because the sender needs it.
-- An unanswered message sits in your mind through a conversation or a film.
+- You send "Got it, will look" to quiet the feeling, though nobody asked for a receipt.
+- An unanswered message stays in your head through the next two meetings.
 
-Occasional moments like these are ordinary. They are worth attention when they regularly break your concentration or follow you home.
+Occasional moments like these are ordinary. Pay attention when they regularly break your concentration or follow you home. If the list does not fit, the two-minute check in [email stress](/blog/email-stress/) covers other causes, such as too much work.
 
 ## Where does the pressure to respond immediately come from?
 
@@ -96,7 +96,7 @@ Researchers studying professionals with mobile email described an ["autonomy par
 | [Cambier and colleagues (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6625542/) | 80 employees, five-workday diary | No direct daily effect on switching off from work, but an indirect one: more telepressure went with more work phone use after hours, and that went with switching off less |
 | [Semaan and colleagues (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11966854/) | 347 French-speaking employees in Switzerland | Workplace telepressure predicted stress, anxiety, depression and how well people switched off from work |
 
-Read these with care. All of them rely on people describing their own experience. "Predicted" is a statistical word here and does not mean "caused". A demanding job or a worried temperament could raise both telepressure and strain. The findings point the same general way, but they do not show that answering email quickly will make you ill.
+All of these rely on people describing their own experience, and "predicted" is a statistical word that does not mean "caused". A demanding job or a worried temperament could raise both telepressure and strain.
 
 Quick replies are not all bad, either. In a [daily survey of 174 employees](https://doi.org/10.1002/job.2239), interruptions from messages went with more time pressure and a worse mood. They also went with a better one, by another route: people who responded felt they had got something done. That good feeling may be one reason the habit is hard to give up.
 
@@ -116,21 +116,29 @@ Pick ordinary, low-stakes messages.
 2. **Days 3 and 4:** leave two messages for an hour each.
 3. **Day 5:** leave all non-urgent mail until your next planned check.
 
-Each time, write down what you expected to happen and what did. After a week you have your own evidence about what waiting costs. This plan is our suggestion and has not been tested in a study.
+Each time, write down what you expected to happen and what did. A made-up week might look like this:
+
+| Message | Left for | What I expected | What happened |
+| --- | --- | --- | --- |
+| Priya: where is the Q1 deck? | 30 minutes | She asks again | She found it herself |
+| Client: can we move Thursday's call? | 1 hour | He is annoyed | He thanked me and picked a new time |
+| Finance: approve this invoice | Until the 4 pm check | Nothing | A reminder at 3. I now do approvals before lunch |
+
+After a week you have your own evidence about what waiting costs. This plan is our suggestion and has not been tested in a study.
 
 ### 3. Give the urge a plan
 
-When a message keeps circling in your head, decide when you will handle it and write that down: "Answer Priya at 2, after the budget call." An open question ("when will I get to this?") is what keeps coming back. A time closes it, and it costs you ten seconds. If you have several of these, [move them out of your inbox and onto a list](/blog/email-to-do-list/).
+When a message keeps circling in your head, decide when you will handle it and write that down: "Answer Priya at 2, after the budget call." That settles the question of when, and it costs you ten seconds. If you have several of these, [move them out of your inbox and onto a list](/blog/email-to-do-list/).
 
 ### 4. Check at set times
 
-Two to four planned checks a day replace a constant question ("should I look?") with a settled answer ("at 1 pm"). Do step 1 first, though. When teams at a Dutch company [tried batching for a month](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), it eased exhaustion more for people who believed they were free to answer later, and two weeks after the month ended the gain had gone. So expect to renew the habit. [Email batching](/blog/email-batching/) covers schedules.
+Two to four planned checks a day replace a constant question ("should I look?") with a settled answer ("at 1 pm"). Do step 1 first, though. When teams at a Dutch company [tried batching for a month](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), it eased exhaustion more for people who believed they were free to answer later, and two weeks after the month ended the gain had gone. So expect to renew the habit. [Email batching](/blog/email-batching/) covers schedules. For chat, set a status that says when you will be back.
 
 <!-- cta -->
 
 ### 5. Close the door in the evening
 
-After-hours phone use was the link between telepressure and trouble switching off in the 2019 diary study. That makes the evening a good place to begin. The article on [email after hours](/blog/email-after-hours/) has a routine for it, including how to stay reachable in a real emergency.
+In the 2019 diary study, after-hours phone use was what linked telepressure to trouble switching off. [Email after hours](/blog/email-after-hours/) has a routine for the evening, including how to stay reachable in an emergency.
 
 ## What managers can do
 
@@ -146,18 +154,15 @@ Here is a message you could send your team today:
 
 > A quick note on response times. For email, a reply by the end of the next working day is fine. If something can't wait, call me and I'll do the same with you. If I write to you in the evening, please leave it until morning.
 
-For a fuller agreement, use the template in [team email norms](/blog/team-email-norms/).
+For a fuller agreement, use the template in [team email norms](/blog/team-email-norms/). The [guide for managers](/blog/email-management-for-managers/) shows how to move your own questions out of email and into one-on-ones.
 
 ## Where this advice does not fit
 
 - **Your job has a response target.** In support, dispatch or on-call work, speed is a requirement. Look at shift schedules, handovers and protected breaks instead of delay.
 - **The expectation is real and unreasonable.** Personal techniques will not solve a staffing or management problem. Keep a note of what is asked and when, and raise it with your manager or HR.
+- **Clients set your pace.** If you run the company or consult, ask your two or three largest clients what reply time they need, and put the answer in your next proposal.
 - **You are new.** Faster replies in the first weeks can be a fair choice while you learn the norms. Set a date to revisit it.
 - **It is part of something bigger.** If worry about messages is disturbing your sleep, or you feel exhausted on most days, see a doctor or a therapist about it. This article is general information, not medical advice.
-
-## Start with one question and one delay
-
-Ask your manager or closest colleague what response time they really need for ordinary email. Then choose one non-urgent message today and leave it for an hour. Note what happened. Repeat tomorrow with two.
 
 There is more on the feelings around email in the [email psychology](/blog/category/email-psychology/) category.
 

@@ -14,9 +14,9 @@ takeaways:
   - "Ten entries in a simple log will tell you more about your own cost than any published average."
 faq:
   - q: "Does it really take 23 minutes to refocus after an interruption?"
-    a: "No study we found shows that. The figure traces back to research by Gloria Mark, who watched 24 office workers. When interrupted work was picked up again the same day, people returned to it after about 25 minutes on average, having worked on roughly two other things in between. That is time spent elsewhere, and it varied widely."
+    a: "No study we found shows that. The figure traces back to research by Gloria Mark, who watched 24 office workers. When interrupted work was picked up again the same day, people returned to it after about 25 minutes on average, having worked on roughly two other things in between. The time went on other work, and it varied widely."
   - q: "How much time do email interruptions waste?"
-    a: "There is no reliable universal figure. One two-week logging study of 27 office workers found nearly 10 minutes on average spent on the diversion after responding to an email alert, and about 16 more before the original task was back on track. A small 2001 study put recovery at 64 seconds. Logging your own detours for a couple of days will tell you more than either."
+    a: "No single figure holds for everyone. One two-week logging study of 27 office workers found nearly 10 minutes on average spent on the diversion after responding to an email alert, and about 16 more before the original task was back on track. A small 2001 study put recovery at 64 seconds. Logging your own detours for a couple of days will tell you more than either."
   - q: "Do interruptions make you less productive?"
     a: "The evidence is mixed. In one lab experiment with 48 people, interruptions by phone or chat left an email task slightly faster, with no clear rise in errors, at the price of more stress and effort. In other experiments, switching away from unfinished work hurt performance on the next task. The felt cost is better supported than a fixed loss of output."
   - q: "How do I reduce email interruptions at work?"
@@ -24,13 +24,13 @@ faq:
 quote: "I used to work with a podcast on, or something playing on a second screen. I've stopped, because I now think it was training my brain to want something extra all the time. Email is very good at being something extra. I'd rather let the work be a bit boring than keep feeding that habit."
 cta:
   heading: "Have fewer emails arrive mid-task"
-  text: "BearlyMail sits on top of Gmail, Outlook or any other IMAP mailbox and saves routine email for delivery times you pick: two, three or four a day. Read your mail there, and less of it turns up while you are in the middle of something else."
-  inline: "If your log shows detours that began with mail that could have waited, change what gets through. BearlyMail gives each email a priority score. The ones scoring 75 or more out of 100 arrive straight away, and mail that can wait is held for set times."
+  text: "BearlyMail sits on top of your work mailbox and saves routine email for delivery times you pick: two, three or four a day. Read your mail there, and less of it turns up while you are in the middle of something else."
+  inline: "If your log shows detours that began with mail that could have waited, change what gets through. BearlyMail gives each email a priority score. The ones at 75 or more arrive straight away, and mail that can wait is held for set times."
 ---
 
 Email interruptions have a real cost, but it isn't the "23 minutes each" you have probably read. In the most useful study of email alerts, 27 office workers spent nearly 10 minutes on the diversion on average, then about 16 more before the original task was back on track. In a lab experiment, interruptions also brought more stress and effort, even though people worked slightly faster.
 
-Here is what the best-known studies measured, which numbers get misquoted, how to put a figure on your own day, and six changes that make sense given the evidence.
+For a figure you can defend at work, [log ten detours and do a five-line sum](#work-out-the-cost-for-your-own-day). If you came to check a statistic before it goes on a slide, see [what each source supports](#other-numbers-to-handle-with-care). If you only want fewer interruptions, start with [the six changes](#how-to-cut-the-cost-of-email-interruptions).
 
 ## Where the 23 minutes came from
 
@@ -38,7 +38,7 @@ The claim goes like this: "It takes 23 minutes and 15 seconds to refocus after a
 
 The first is a [2005 paper by Gloria Mark, Victor Gonzalez and Justin Harris](https://ics.uci.edu/~gmark/CHI2005.pdf). Researchers shadowed 24 information workers at one company for three days each and timed what they did. When interrupted work was resumed on the same day, it took an average of **25 minutes and 26 seconds** to get back to it.
 
-The second is a [2008 Fast Company interview](https://web.archive.org/web/2022/https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching) in which Mark says it takes an average of 23 minutes and 15 seconds to get back to the task. That is where the exact number comes from.
+The second is a [2008 Fast Company interview](https://web.archive.org/web/2022/https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching) in which Mark says it takes an average of 23 minutes and 15 seconds to get back to the task. The exact number comes from there.
 
 Look at what was measured. The clock ran from the moment someone left a piece of work until they came back to it. During that time they worked on about two other things on average. It was time spent elsewhere, and the study did not measure how long concentration took to return.
 
@@ -48,7 +48,7 @@ Three more details tend to get lost:
 - **It covered all kinds of interruptions.** Email was only part of the picture.
 - **Most work did get picked up again.** About 77 percent of interrupted work was resumed the same day.
 
-A fair version is: "In a study of 24 office workers, people returned to interrupted work about 25 minutes later on average, after doing other things in between." It is less quotable, but a long detour through two other jobs is a real disruption.
+A fair version for your slide is: "In a study of 24 office workers, people returned to interrupted work about 25 minutes later on average, after doing other things in between."
 
 ## What email interruptions cost, study by study
 
@@ -79,7 +79,7 @@ What went up was the strain. People reported significantly more stress, frustrat
 
 Most of the participants were students doing a short, artificial task, and the interruptions were not emails. Even so, you may recognize the result: a day that got everything done and still left you wrung out.
 
-Being interrupted isn't purely bad, either. When researchers [surveyed 174 employees every day](https://doi.org/10.1002/job.2239), feeling interrupted by messages was linked to time pressure, and through that to a worse mood. The same interruptions also went with being responsive to others, which was tied to a feeling of accomplishment and a better mood.
+Being interrupted isn't purely bad, either. In another study, [174 employees filled in daily surveys](https://doi.org/10.1002/job.2239) about the online messages that broke into their work. The interruptions came with time pressure and more negative feelings. They also meant that people were being responsive, and that side of it went with feeling better.
 
 ### Quality: the open question
 
@@ -87,7 +87,7 @@ Sophie Leroy's [attention residue experiments](https://ideas.repec.org/a/eee/job
 
 A [lab study with 63 participants](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), mostly students, points the other way. They wrote an essay while eight emails came in, either one at a time or all together. How the emails arrived had no significant effect on the rate of writing errors, which is all the study checked about the quality of the essays.
 
-The likeliest answer is that it depends on the work. If your job involves holding a lot in your head at once, [email and deep work](/blog/email-and-deep-work/) covers how to protect it.
+Our reading is that it depends on the work. If you debug code, build financial models or draft contracts, you hold a lot in your head at once, and [email and deep work](/blog/email-and-deep-work/) covers how to protect those hours.
 
 ## Other numbers to handle with care
 
@@ -104,7 +104,16 @@ These turn up in articles and slide decks about email distractions at work. Each
 
 Multiplying published averages doesn't work. Take "77 checks a day × 23 minutes", where the 77 is the average in [one study of 40 office workers](/blog/time-spent-on-email/). That comes to over 29 hours. People don't pay the full cost each time, some checks happen at natural breaks, and detours overlap.
 
-Your own numbers will serve you better. Each time email pulls you away, write down three things: when you left, when you were properly back, and whether the message could have waited until your next planned check. Stop when you have about ten entries, then do this sum.
+Your own log gives you a number you can use. Each time email pulls you away, write down when you left, when you were properly back, what pulled you away, and whether it could have waited until your next planned check. Here are four entries from the made-up log of a product manager:
+
+| Left | Properly back | What pulled you away | Could it have waited? |
+| --- | --- | --- | --- |
+| 9:40 | 9:46 | Jira email: a ticket moved to Done | Yes |
+| 10:15 | 10:29 | Your largest customer says the export is failing | No |
+| 11:05 | 11:10 | A pricing thread you are copied on | Yes |
+| 2:20 | 2:27 | Nothing new, you just looked | Yes |
+
+Keep going until you have about ten, then do this sum.
 
 | Line | How to get it | Made-up example |
 | --- | --- | --- |
@@ -112,11 +121,13 @@ Your own numbers will serve you better. Each time email pulls you away, write do
 | Average length | Total minutes away ÷ entries | 96 ÷ 12 = 8 minutes |
 | Time a day | Detours a day × average length | 6 × 8 = 48 minutes |
 | Time a week | Time a day × 5 workdays | 48 × 5 = 240 minutes, or 4 hours |
-| Money a week | Hours a week × your hourly rate | 4 × $40 = $160 |
+| Money a week | Hours a week × your hourly rate, or your billing rate | 4 × $40 = $160 |
 
-Now run it again with only the detours that could have waited. If that is four of the six, the example drops to 32 minutes a day, or 2 hours 40 minutes a week (about $107). That smaller figure is the one the changes below can work on.
+Now run it again with only the detours that could have waited. If four of the six could have, the example drops to 32 minutes a day, or 2 hours 40 minutes a week (about $107). That smaller figure is the one the changes below can work on.
 
-Even that is a ceiling. Part of each detour went on an email you would have had to answer at some point anyway. Look at the longest detours first and note what you did after the email, since that is often where the minutes went.
+Even that is a ceiling. Part of each detour went on an email you would have had to deal with at some point anyway. Look at your longest detours first and note what you did after the email. If that is where the minutes went, try change 3 below before you try to reply faster.
+
+For a team figure, ask three or four people to keep the log for two days, then add up their results. Multiplying your own number by headcount repeats the mistake in that 29-hour sum.
 
 <!-- cta -->
 
@@ -130,7 +141,7 @@ In the 2007 study, about two in five email alerts pulled people into their inbox
 
 ### 2. Watch the interruptions you start yourself
 
-Alerts are only half the story. In the 2005 study, about half of the interruptions were ones people started themselves. They also took longer to return to that work, about 29 minutes compared with about 23, though the gap fell just short of the usual test for statistical significance. A [later field study](https://doi.org/10.1145/1718918.1718926) found that with email alerts off, some people simply checked more. If that sounds familiar, [how to check email less](/blog/how-to-check-email-less/) covers ways to add friction.
+Alerts are only half the story. In the 2005 study, about half of the interruptions were ones people started themselves. A [later field study](https://doi.org/10.1145/1718918.1718926) found that with email alerts off, some people simply checked more. If that sounds familiar, [how to check email less](/blog/how-to-check-email-less/) covers ways to add friction.
 
 <!-- quote -->
 
@@ -146,17 +157,15 @@ With a half-read email you have paid for the switch and still have the task. If 
 
 ### 5. Group the rest
 
-Handling email in a few sessions turns dozens of possible detours into a handful. Give people a number to call when something truly can't wait, so that a closed inbox can't hide it. The evidence on whether grouping lowers stress is mixed, and [email batching](/blog/email-batching/) lays it out. Fewer switches is still a sound reason to try it.
+Handling email in a few sessions turns dozens of possible detours into a handful. First settle with your team [what goes in email, what goes in chat and what gets a phone call](/blog/email-vs-slack/), so that a closed inbox can't hide an emergency. The evidence on whether grouping lowers stress is mixed, and [email batching](/blog/email-batching/) lays it out.
 
 ### 6. Send fewer interruptions
 
-Every email you send is someone else's alert. Before you hit send, check whether it needs to go to everyone, and whether three quick messages could be one.
+Every email you send is someone else's alert. Keep a running note for each person you write to most, so that three questions for your designer go out as one numbered email at 4:00. Take people off cc once their part is done.
 
-## What to take from all this
+## Start in the next five minutes
 
-The cost of an interruption shows up more reliably in detours and strain than in a neat number of lost minutes. You can start on both in the next five minutes:
-
-1. Draw three columns on a sheet of paper, "left", "properly back" and "could it have waited?", and keep it by your keyboard until you have ten entries.
+1. Copy the four headings of the sample log onto a sheet of paper and keep it by your keyboard until you have ten entries.
 2. Turn off one alert you already know you don't need.
 3. Write one line about the next step on whatever you were doing before you opened this page.
 

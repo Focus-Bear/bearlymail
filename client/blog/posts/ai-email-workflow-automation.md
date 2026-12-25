@@ -1,6 +1,6 @@
 ---
 title: "AI Email Workflow Automation: Rules, Labels and Agents"
-description: "Plan AI email workflow automation that stays under control: when a plain rule is enough, when to add AI, and four worked examples for Gmail and Outlook."
+description: "Plan AI email workflow automation that stays under control: when a rule is enough, when to add AI, a card to fill in, and four examples for Gmail and Outlook."
 date: 2026-12-25
 category: ai-email
 keyword: ai email workflow automation
@@ -8,7 +8,7 @@ keywords: [ai email workflow, email workflow automation tools, automate email wi
 imageAlt: "Red, blue and yellow signal levers and brass dials inside a restored railway signal box"
 takeaways:
   - "Use the simplest tool that works: a rule for fixed conditions, AI for judgment calls, an agent for multi-step goals."
-  - "Every email workflow has three parts: a trigger, a decision and an action. Write down all three, plus the exception, before you choose a tool."
+  - "Every email workflow has three parts: a trigger, a decision and an action. Fill in the card below, with the exception and who approves, before you choose a tool."
   - "Let AI choose from a short list of labels, always including one for unsure."
   - "Google Workspace Studio and Microsoft Power Automate can run AI steps when an email arrives, where your account includes them."
   - "Let a workflow label, draft or ask. Put your approval in front of anything that leaves your mailbox, and check that the approval is switched on."
@@ -26,13 +26,13 @@ faq:
 quote: "Automation can be a trap, and it's a fun one. Building the robot feels so much better than doing the boring thing, even when the boring thing takes a minute and the robot takes all afternoon. If it's a minute a day, you're allowed to just do it by hand."
 cta:
   heading: "Skip building the sorting workflow"
-  text: "When you want a rule of your own, BearlyMail has workflows: if an email matches, archive it, reply from your template or call a webhook. The auto-responder is off until you switch it on. Connect Gmail, Microsoft 365, Zoho Mail or another IMAP account."
+  text: "When you want a rule of your own, BearlyMail has workflows: if an email matches, archive it, reply from your template or call a webhook. A workflow runs from the moment you save it, so start with one that only archives."
   inline: "Is your sentence \"sort my mail and stop interrupting me\"? Then there may be nothing to build. BearlyMail, our own app, files each new email into a category and holds back what is not urgent until the times you chose."
 ---
 
 AI email workflow automation means letting software handle the repeated steps between an email arriving and the work being done: sorting it, pulling out details, preparing a reply, creating a task. The approach that holds up is to use plain rules wherever a fixed condition will do, add AI only where the message has to be understood, and keep a person in front of anything that gets sent.
 
-Before you open any tool, write one sentence on paper: *when this arrives, if this is true, then do this, unless that.* If you can fill it in without reading the body of the email, you need a rule and no AI at all. Product details were checked in December 2026. One of the tools named below, BearlyMail, is our own.
+Before you open any tool, write one sentence on paper: *when this arrives, if this is true, then do this, unless that.* If you can fill it in without reading the body of the email, you need a rule and no AI at all. For anything more, [the workflow card](#fill-in-this-card-before-you-build) also asks who approves and what happens when it fails. Product details were checked in December 2026. One of the tools named below, BearlyMail, is our own.
 
 ## Rules, AI labels and agents: which one do you need?
 
@@ -56,11 +56,25 @@ Every email automation has three parts.
 2. **Decision:** what has to be worked out. "Is this an invoice?"
 3. **Action:** what happens. "Add the label Invoice and save the attachment."
 
-Write yours as one sentence: *When [trigger], if [decision], then [action], unless [exception].* Do not leave out the exception. "Unless it is from my manager" costs six words, and it protects the mail you can least afford to misfile.
+Then add the exception. "Unless it is from my manager" costs six words, and it protects the mail you can least afford to misfile.
 
-Then ask what happens if the decision is wrong. If the answer is "I find a message in the wrong label", go ahead. If it is "a customer gets the wrong information", add an approval step.
+Ask what happens if the decision is wrong. If the answer is "I find a message in the wrong label", go ahead. If it is "a customer gets the wrong information", add an approval step.
 
 Ask the same about a step that fails. If the AI gives no answer, or one outside your list, the message should stay in the inbox as if the workflow did not exist.
+
+### Fill in this card before you build
+
+The answers here belong to an invented support address. Copy the left column, write your own, and send the card with your request if IT has to approve the tool.
+
+| Card | Example: customer questions |
+| --- | --- |
+| **When** | An email arrives at support@ |
+| **If** | The AI answers QUESTION |
+| **Then** | Add the label Question and save a draft |
+| **Unless** | It mentions a refund or a complaint |
+| **If the AI is unsure or fails** | Leave it in the inbox, unlabeled |
+| **Who approves** | Whoever is on support that day checks each fact, then sends |
+| **Who looks after it** | One name, and the date of the next check |
 
 ### Give AI a short list to choose from
 
@@ -88,9 +102,9 @@ On a work or school account, Copilot chat in Outlook can [create a rule from a p
 
 ### Google Workspace Studio
 
-Workspace Studio builds multi-step flows around Gmail and other Google apps. It comes with the [business, enterprise and education editions of Google Workspace](https://workspaceupdates.googleblog.com/2025/12/workspace-studio.html), and your administrator can switch it on or off. On school accounts, people under 18 cannot use the AI steps. You build flows on a computer, with Google's smart features turned on.
+Workspace Studio builds multi-step flows around Gmail and other Google apps. It comes with the [business, enterprise and education editions of Google Workspace](https://workspaceupdates.googleblog.com/2025/12/workspace-studio.html), and your administrator can switch it on or off. You build flows on a computer, with Google's smart features turned on.
 
-With a personal account, you first have to [join Workspace Experiments](https://support.google.com/workspace-studio/answer/16782648?hl=en), an early-access program for adults in some countries. Read [its terms](https://support.google.com/mail/answer/13447401?hl=en) before you point it at real mail. Google uses what you give those features to develop its products and machine learning, and human reviewers may read it.
+A personal account has to [join an early-access program](https://support.google.com/workspace-studio/answer/16782648?hl=en) first. Keep client mail out of it: under [the terms](https://support.google.com/mail/answer/13447401?hl=en), Google uses what you give those features to develop its products, and human reviewers may read it.
 
 A flow can start when you get an email. Google's [list of steps](https://support.google.com/workspace-studio/table/17176961?hl=en) then offers Gmail actions, such as labeling, drafting, replying and archiving, and Gemini steps:
 
@@ -126,12 +140,12 @@ For the decision, [AI Builder](https://learn.microsoft.com/en-us/ai-builder/use-
 
 Some email products build the AI step in, so there is no flow to maintain. As of December 2026:
 
-- [Shortwave](https://www.shortwave.com/) has AI filters written in plain English that label, star or archive. It works with Gmail and Google Workspace only, and the filters need the Business plan, at [$30 per seat a month](https://www.shortwave.com/pricing/).
+- [Shortwave](https://www.shortwave.com/) has AI filters written in plain English that label, star or archive. It works with Gmail and Google Workspace only, and the filters need the Business plan, which costs [$30 per seat a month](https://www.shortwave.com/pricing/) and includes three of them.
 - [Inbox Zero](https://www.getinboxzero.com/) is an open-source assistant for Gmail and Outlook that labels mail using plain-English rules.
 - [Jace](https://jace.ai/) has "Flows" that draft a reply or create an event when a certain kind of email arrives. Its page says they leave drafts for you to review unless you change that.
-- BearlyMail, our own product, sorts mail into categories learned from yours. Its workflows can archive a matching email, call a webhook (pass the details to another service) or reply from your template. That reply goes out without asking you, so leave it off unless a standard answer can do no harm. It connects to Gmail, Microsoft 365, Zoho Mail and other IMAP accounts. Without a paid plan, its AI handles 100 emails a month once the 7-day trial is over.
+- BearlyMail, our own product, sorts mail into categories learned from yours. Its workflows can archive a matching email, call a webhook (pass the details to another service) or reply from your template. That reply goes out without asking you, from the moment you save the workflow, so use it only where a standard answer can do no harm. It connects to Gmail, Microsoft 365 and Zoho Mail. Without a paid plan, its AI handles 100 emails a month once the 7-day trial is over.
 
-More are compared in [the best AI email assistants](/blog/best-ai-email-assistants/). Before connecting any of them, run through [the privacy checklist](/blog/ai-email-privacy/).
+More are compared in [the best AI email assistants](/blog/best-ai-email-assistants/). Before you connect one to a work account, run through [the privacy checklist](/blog/ai-email-privacy/) and send IT [this request](/blog/ai-email-assistant/#a-message-to-it-you-can-copy).
 
 ## Four worked examples
 
@@ -147,12 +161,7 @@ Let it label and nothing more for the first few weeks. If no surprises turn up u
 
 ### 2. Customer questions: AI label, human reply
 
-*When an email arrives at our support address, if it asks a question, then label it Question and draft a reply, unless it mentions a refund or a complaint.*
-
-- **Trigger:** new email to that address.
-- **Decision:** AI chooses QUESTION, COMPLAINT (including refund requests), OTHER or UNSURE.
-- **Action:** label it, and prepare a draft for QUESTION only.
-- **Human step:** a person checks each fact in the draft and sends it. Everything else goes straight to a person with no draft.
+This is the workflow on [the card above](#fill-in-this-card-before-you-build). The AI chooses QUESTION, COMPLAINT (including refund requests), OTHER or UNSURE, and only QUESTION gets a draft. Everything else goes straight to a person.
 
 ### 3. Meeting requests: AI extracts, you confirm
 
@@ -183,7 +192,7 @@ Then set a monthly reminder to look at ten recent results, because senders chang
 
 - **Two automations collide.** A rule archives a message before the AI step reads it. Keep a list of everything that acts on your mail.
 - **Loops.** Your automatic reply sets off the other side's automatic reply, and so on. A workflow that only drafts cannot do this.
-- **A silent stop.** A workflow that has stopped looks the same as a quiet day, so never make one the only way that urgent mail reaches you. If the original email stays in the inbox, you lose the help but not the message.
+- **A silent stop.** A workflow that has stopped looks the same as a quiet day, so never make one the only way that urgent mail reaches you. System alerts need [a named owner and a paging tool](/blog/engineering-manager-email/) as well. If the original email stays in the inbox, you lose the help but not the message.
 
 ## When to keep doing it by hand
 
@@ -197,7 +206,7 @@ If you cannot state the rule in one sentence, you may not have settled the proce
 
 ## Build one this week
 
-Look at your last 50 emails and tally what you did with each: filed, answered, forwarded, ignored. Take the most common one, write it as a *when, if, then, unless* sentence, and ask whether the "if" needs any understanding. If it does not, make a filter today. If it does, try the one-word classification prompt above on ten of those messages, by hand, before you connect anything. Use an AI tool you are allowed to use for that mail, and remove names and account numbers first. The other guides in [AI and email](/blog/category/ai-email/) can help with the next step.
+Look at your last 50 emails and tally what you did with each: filed, answered, forwarded, ignored. Take the most common one, write it as a *when, if, then, unless* sentence, and ask whether the "if" needs any understanding. If it does not, make a filter today. If it does, try the one-word classification prompt above on ten of those messages, by hand, before you connect anything. Use an AI tool you are allowed to use for that mail, and remove names and account numbers first.
 
 ## Sources
 

@@ -32,17 +32,15 @@ cta:
 
 ADHD and Inbox Zero can be a poor match, because the method depends on steady, daily upkeep and treats anything short of empty as unfinished. You clear the inbox in one heroic session, miss a few days, and the pile that returns looks like proof that you failed. A more forgiving target is "nobody who needs me is wondering whether I saw their message". You can hit that in five minutes on a bad day, with 300 unread newsletters still on the screen.
 
-To try it now, open your inbox and read only the sender names. Send one person a short "got this, you'll hear from me by Friday", star the message, and close the inbox.
+To try it now, open your inbox and read only the sender names. Send one person a short "got this, you'll hear from me by Friday", star the message, and close the inbox. The full routine, with a Friday sweep, is [further down](#what-to-try-instead-nobody-waiting-in-the-dark).
 
 This is general information, not medical advice.
 
 ## What Inbox Zero asks of you
 
-The name comes from articles that Merlin Mann wrote in 2006, with titles such as "Schedule Email Dashes" and "Processing to Zero" ([Ed Batista copied out parts of them](https://edbatista.com/2006/04/inbox_zero.html) at the time). A year later the writer John Gruber [described trying the method](https://daringfireball.net/2007/08/rethinking_email). He agreed that a system which rarely gets you to zero has something wrong with it. Mann's standard was every day, though, and Gruber settled for every week.
+As most people practice it, Inbox Zero demands four things: process every message, decide on each one, do it most days, and keep at it indefinitely. The original was looser, and [our guide to Inbox Zero](/blog/inbox-zero/) has the full method and its history.
 
-The man who named it does not live by the number either. According to [Wikipedia](https://en.wikipedia.org/wiki/Merlin_Mann), Mann said in 2020 that he does not keep his inbox empty and that the term has been misunderstood. The same entry says he sometimes talks about his own ADHD on a podcast. The popular version kept the number and lost the nuance. The guide to [Inbox Zero](/blog/inbox-zero/) has the full method and its history.
-
-In practice the popular version demands four things: process every message, decide on each one, do it most days, and keep at it indefinitely.
+The man who named it does not live by the number. According to [Wikipedia](https://en.wikipedia.org/wiki/Merlin_Mann), Merlin Mann coined the term in 2006, and in 2020 he said that he does not keep his inbox empty and that the idea has been misunderstood. The same entry says he sometimes talks about his own ADHD on a podcast.
 
 ## Why can Inbox Zero fall apart with ADHD?
 
@@ -52,17 +50,17 @@ No study we could find has tested Inbox Zero in adults with ADHD. The reasons be
 
 Inbox Zero is never finished. You reach empty at 4:00 and by 4:10 it is wrong again. Success means repeating a low-interest task every day with no lasting result to show for it.
 
-The US National Institute of Mental Health lists organization, keeping appointments and finishing large projects among the things adults with ADHD may struggle with ([NIMH, 2024](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know)). A maintenance job with no end date asks for the same kind of consistency. This link is our reasoning, not a tested finding.
+The US National Institute of Mental Health lists staying organized, keeping appointments and performing daily tasks among the things adults with ADHD may find challenging ([NIMH, 2024](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know)). An inbox that has to be emptied every day is one more daily task. That link is our reasoning, and nobody has tested it.
 
 ### It is all or nothing
 
 Zero is a binary target. Forty emails left is a miss, and so is four thousand. If both count as failing, there is no reason to stop at forty.
 
-Research gives one hint about why this stings. When [adults diagnosed with ADHD](https://pubmed.ncbi.nlm.nih.gov/33528652/) filled in questionnaires about their work, falling short of what they expected of themselves stood out. Bad evaluations and lost jobs came up less. A target that you miss by default every morning gives that feeling a daily appointment.
+It also gives you no credit for the replies that mattered. A day when you answered two clients and your manager, and left 40 newsletters alone, goes down as a failure.
 
 ### It asks for a decision on everything
 
-Processing to zero means that a shoe sale and a note from your boss each get a verdict. Sorting and ranking take planning, which is harder on average for people with ADHD (our [main guide](/blog/adhd-email-management/) covers the research). Effort spent on the shoe sale is not there for your boss.
+Processing to zero means that a webinar invitation and a note from your boss each get a verdict. Sorting and ranking take planning, which is harder on average for people with ADHD (our [main guide](/blog/adhd-email-management/) covers the research). Effort spent on the webinar is not there for your boss.
 
 ### It rewards the marathon
 
@@ -70,7 +68,7 @@ A three-hour purge can feel wonderful. It has a clear start, visible progress an
 
 ### It rewards tidiness over replies
 
-You can reach zero by filing everything and answering nobody. The screen is spotless, and your sister still does not know if you are coming on Saturday. Careful filing may not even help you find things later, as [folders vs. search](/blog/email-folders-vs-search/) explains.
+You can reach zero by filing everything and answering nobody. The screen is spotless, and your client still does not know if you can make Thursday's call. Careful filing may not even help you find things later, as [folders vs. search](/blog/email-folders-vs-search/) explains.
 
 ## The case for Inbox Zero, fairly stated
 
@@ -96,16 +94,17 @@ A holding reply meets that goal, so you can succeed without finishing the work. 
 
 ### Step 1: look for people first
 
-Open the inbox and scan the sender column only. Skip anything sent by a company or a system. If your inbox is mostly newsletters, receipts and alerts, you have just passed over most of it without a single decision about content.
+Open the inbox and scan the sender column only. Skip mailing lists and anything sent by a tool. If your inbox is mostly newsletters, ticket updates and receipts, you have just passed over most of it without a single decision about content.
 
-A few machines count as people. Your bank, your child's school and anything that sends security alerts all belong on the list of senders you look for.
+A few machines count as people: your bank, whoever runs payroll or takes your payments, the tax office, anything that sends security alerts, and any tool that passes on a colleague's request, such as an approval or a contract to sign.
 
-### Step 2: give each person one of three answers
+### Step 2: give each person one of four answers
 
 | Situation | What you do | Example |
 | --- | --- | --- |
 | Quick to answer | Reply now | "Yes, that works. See you Tuesday." |
 | Needs work | Holding reply, then star | "Got this. You'll have it by Friday." |
+| Belongs to someone else | Pass it on and tell both people | "Sam looks after renewals, so I've copied her in. Sam, could you answer by Thursday?" |
 | Needs nothing from you | Leave it or archive it | A "thanks" or an FYI |
 
 ### Step 3: let the rest sit
@@ -116,7 +115,7 @@ This is the uncomfortable part. Close the inbox with things still in it. No ship
 
 On Friday, run three searches. These are the Gmail versions.
 
-1. **Catch what costs you money or access if you miss it.** Search `in:inbox (invoice OR "payment failed" OR "due date" OR renewal)` and star what is still open.
+1. **Catch what costs you money or access if you miss it.** Search `in:inbox (invoice OR contract OR renewal OR "due date" OR "payment failed")` and star what is still open.
 2. **Archive the old mail.** Search `in:inbox older_than:14d -is:starred`, glance at the first page, then select the results and click Archive. Everything stays searchable.
 3. **Rescue anything live.** Archiving takes the whole conversation, even if someone replied this morning. Search `in:archive newer_than:14d`, select any thread that is still going and click **Move to Inbox**.
 
@@ -136,17 +135,17 @@ All-or-nothing habits swing between zero effort and too much. Limits at both end
 
 The floor keeps the habit alive. The ceiling is for the night you feel the urge to reorganize all your labels at 11:00.
 
-To make the floor stick, write it as an if-then plan: "If I have not opened email by 3:00, I do the five-minute version." Plans with this shape have a good record. A [2024 review](https://doi.org/10.1080/10463283.2024.2334563) pooled 642 tests and found that they help people do what they meant to do. We found none about email, and no good one in adults with ADHD.
+To make the floor stick, write it as an if-then plan: "If I have not opened email by 3:00, I do the five-minute version." Our [15 ADHD email tips](/blog/adhd-email-tips/) say what is known about plans like this. They help a little on average, and nobody seems to have tested them on email.
 
 ## A week with the forgiving version
 
-Here is how it might go. The example is invented, but the shape will be familiar.
+Here is how it might go for an account manager. The example is invented, but the shape will be familiar.
 
-- **Monday:** two sessions. Four replies, three stars, 90 messages left in the inbox. That passes.
-- **Tuesday:** one session. One holding reply. Passes.
-- **Wednesday:** nothing. A miss, and nothing to repair.
+- **Monday:** two sessions. Three clients and a colleague answered, three stars, 90 messages left in the inbox. That passes.
+- **Tuesday:** one session between calls. One holding reply about a contract question. Passes.
+- **Wednesday:** a client workshop all day and no email. A miss, with nothing to repair.
 - **Thursday:** the floor. Five minutes, two people answered. Passes.
-- **Friday:** one session plus the sweep. The inbox drops to 60. Passes.
+- **Friday:** one session plus the sweep, which turns up an invoice query. The inbox drops to 60. Passes.
 
 Under Inbox Zero, that week is five failures out of five. Under this goal it is four good days and one gap. The same person did the same work.
 
@@ -175,10 +174,6 @@ Write the new goal on a sticky note: "Nobody waiting in the dark." Set a five-mi
 ## Sources
 
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
-- Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html). Blog post with excerpts from the original 43 Folders series.
-- Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
 - Google. [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
-- Gruber, J. (2007). [Rethinking email](https://daringfireball.net/2007/08/rethinking_email). Daring Fireball.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
-- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Wikipedia. [Merlin Mann](https://en.wikipedia.org/wiki/Merlin_Mann).

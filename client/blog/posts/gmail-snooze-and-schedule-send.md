@@ -8,7 +8,7 @@ keywords: [snooze email gmail, schedule send gmail, gmail snoozed emails, schedu
 imageAlt: "Clock on the facade of the General Post Office in Dublin"
 takeaways:
   - "Snooze controls when an email comes back to you. Schedule send controls when your email reaches someone else."
-  - "Snooze only for a reason tied to a date, such as an event, a delivery or an answer you are waiting for."
+  - "Snooze only for a reason tied to a date, such as a meeting, a contract renewal or an answer you are waiting for."
   - "If you have snoozed the same email twice, stop and decide: do it, shrink it, hand it over, say no, or book time for it."
   - "Schedule send holds up to 100 emails. It uses the time zone you schedule in, so convert the time for anyone abroad."
   - "Find snoozed mail under **Snoozed** in the menu, or search `in:snoozed`."
@@ -32,7 +32,7 @@ cta:
 
 Gmail snooze removes an email from your inbox and brings it back to the top at a time you pick. Schedule send does the opposite job: it holds an email you have written and delivers it to someone else later. Use snooze when you cannot act on a message until a certain date. Use Schedule send when you have finished your part but now is the wrong moment for it to arrive.
 
-The steps for both are below, along with the harder part: using snooze without turning it into a way to dodge email.
+The steps for both are below, then a table that says which one fits which work email. If you already know the steps, go to the [two-snooze rule](#a-two-snooze-rule), which keeps snooze from becoming a way to dodge email.
 
 ## How to snooze an email in Gmail
 
@@ -56,7 +56,7 @@ On a phone, you are only alerted to a returning email if Gmail notifications are
 
 ### Where to find snoozed emails in Gmail
 
-Open **Snoozed** in the left menu, or search `in:snoozed`. You can add words, so `in:snoozed invoice` finds the bill you put off until payday.
+Open **Snoozed** in the left menu, or search `in:snoozed`. You can add words, so `in:snoozed invoice` finds the supplier's bill you held back for the next payment run.
 
 ## How to use Schedule send in Gmail
 
@@ -88,14 +88,15 @@ The last point also means you have to do the sum for other people. To land at 9 
 
 | Situation | Use | Why |
 | --- | --- | --- |
-| Concert tickets for next month | Snooze to the morning of the show | Nothing to do until then |
+| A software contract that renews on March 31 and needs 30 days' notice to cancel | Snooze to the middle of February | March 1 is the last day to cancel, so you get two weeks to decide |
+| Conference tickets for next month | Snooze to the morning of the event | Nothing to do until then |
 | A colleague's question you can answer after Thursday's meeting | Snooze to Thursday afternoon | You lack the answer today |
 | A reply you finished at 10 p.m. | Schedule send for the morning | Your part is done, the timing is off |
 | A note to a client in another time zone | Schedule send for their morning, converted to your time | It arrives when they are working |
-| A birthday or anniversary message | Schedule send | You can write it now and stop holding it in mind |
+| A note for a colleague's work anniversary | Schedule send | You can write it now and stop holding it in mind |
 | You sent something and need a reply by Friday | Snooze the sent thread to Friday | It comes back when it is time to chase |
 
-For that last case, Gmail also has a feature called [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), which can suggest sent emails to follow up on. Our guide to [email follow-up reminders](/blog/email-follow-up-reminders/) compares the options.
+For that last case, Gmail also has a feature called [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), which can suggest sent emails to follow up on. The article on [email follow-up reminders](/blog/email-follow-up-reminders/) compares the two, and has a check to make when you snooze something you have only sent. Google's instructions do not say what happens if the answer arrives before your snooze ends. Try it once with a colleague, so you know whether an early reply brings the thread back.
 
 ### The two together
 
@@ -122,12 +123,12 @@ The difference comes down to one question: **what will be different when this em
 Let yourself snooze any email twice. When it comes back after the second snooze, snoozing is off the table and you pick one of these:
 
 1. **Do it now**, badly if need be. A three-line reply beats a perfect one that never goes.
-2. **Shrink it.** Write down the smallest next step and do only that. "Reply to the landlord" becomes "find the lease".
+2. **Shrink it.** Write down the smallest next step and do only that. "Reply to the supplier" becomes "find the contract".
 3. **Hand it over** to someone better placed, and tell the sender you have.
 4. **Say no.** A short, polite refusal closes it for both of you.
 5. **Put it on your calendar** if it is real work. An hour-long job needs an hour, and an inbox cannot give you one. Write down the task as well as the time: "Friday at 2, draft the budget reply".
 
-If the same few emails keep bouncing back whatever you do, the problem is probably in the emails themselves. Our article on [email procrastination](/blog/email-procrastination/) looks at why certain replies stall.
+If the same few emails keep bouncing back whatever you do, the problem is probably in the emails themselves. [Email procrastination](/blog/email-procrastination/) looks at why certain replies stall.
 
 ### Signs you are over-snoozing
 
@@ -144,7 +145,7 @@ Two of those together is a cue to spend 15 minutes in the Snoozed list, applying
 
 The strongest case for Schedule send is after-hours email. When a non-urgent work message arrives after hours, the person who gets it tends to think a reply is wanted sooner than the sender does. [The research behind that](https://lbsresearch.london.edu/id/eprint/1928/) relied on imagined or recalled emails, not real inboxes, and we go through it in [email urgency bias](/blog/email-urgency-bias/). A message written at 10 p.m. and delivered at 8:30 a.m. asks nothing of anyone's evening.
 
-The same research found that a short note from the sender closed the gap. So if you would rather send it now, say when you need the answer: "This can wait until Thursday."
+In one experiment from the same paper, a line from the sender saying the matter was not urgent and could wait nearly closed the gap. So if you would rather send it now, add one: "Not urgent, this can wait until Thursday."
 
 Skip scheduling when:
 

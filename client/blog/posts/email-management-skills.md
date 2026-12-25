@@ -23,13 +23,13 @@ faq:
 quote: "For a while I had around 20 people reporting to me. That's too many to manage well, however tidy your inbox is. What helped was appointing people to share the managing. If email keeps beating you, check that it really is an email problem before you go and work on your email skills."
 cta:
   heading: "Practice the judgment, hand off some sorting"
-  text: "BearlyMail does a first sort: a priority score from 0 to 100 for every email, and categories it learns from your mail. You still decide what to answer, what to drop and what deserves a phone call."
+  text: "BearlyMail does a first sort: a priority score for every email, and categories it learns from your mail. You still decide what to answer, what to drop and what deserves a phone call."
   inline: "If follow-up is your weak spot, BearlyMail keeps the waiting list for you. Its Follow Up view shows threads where someone owes you a reply, and its Action view lists the emails you starred, by priority."
 ---
 
 Email management skills are the abilities that let you handle a steady flow of email without missing important messages or spending the day in your inbox. Six of them matter most: triage, clear writing, follow-up, organizing, time control and judgment. All six can be learned.
 
-If you have five minutes, take the seven-question check below and pick one skill to practice this week. If you came for resume wording, skip to [the examples](#how-to-describe-email-management-skills-on-a-resume). The six-part breakdown is our own way of organizing the subject, not an official framework.
+If you have five minutes, take [the seven-question check](#how-good-are-your-email-skills-now) and pick one skill to practice this week. If you came for resume wording, skip to [the examples](#how-to-describe-email-management-skills-on-a-resume). The six-part breakdown is our own way of organizing the subject, not an official framework.
 
 ## The six email management skills
 
@@ -52,15 +52,15 @@ If you like a method with a name, use [the four Ds](/blog/4-ds-of-email-manageme
 
 ### 2. Clear writing
 
-A clear email puts the request first, keeps to one topic, and says when an answer is needed. Putting the main point first has its own name, [BLUF, for "bottom line up front"](https://en.wikipedia.org/wiki/BLUF_(communication)), which comes from US Army writing standards.
+A clear email puts the request first, keeps to one topic, and says when an answer is needed. Putting the main point first has its own name, BLUF, for "bottom line up front". The US Army asks for it in [its rules for correspondence](https://www.maine.gov/dvem/policies/documents/AR%2025-50%20%2810%20October%202020%29.pdf).
 
 Before:
 
-> Hi Jo, hope you're well. I've been looking at the venue and there are a few things to consider, as the first place came back with a new price and the second one isn't sure about the date...
+> Hi Jo, hope you're well. I've been looking at suppliers for the new headsets and there are a few things to consider, as the first one came back with a new price and the second isn't sure about the delivery date...
 
 After:
 
-> Hi Jo, can you choose a venue by Wednesday? Option A is $1,200 and confirmed. Option B is $900, date not confirmed. I'd pick A.
+> Hi Jo, can you choose a headset supplier by Wednesday? Option A is $1,200, delivered by the 14th. Option B is $900, delivery date not confirmed. I'd pick A.
 
 **Practice:** before sending, move your question to the first line and delete whatever it no longer needs. More examples are in [how to write shorter emails](/blog/how-to-write-shorter-emails/).
 
@@ -74,19 +74,19 @@ Follow-up means knowing what you have promised and what you are waiting for, wit
 
 This skill is mostly about retrieval, and it takes less filing than people expect. For most mail, one archive and a confident search will serve you at least as well as a detailed folder tree. The evidence is in [email folders vs search](/blog/email-folders-vs-search/).
 
-**Practice:** learn four Gmail search operators: `from:`, `subject:`, `has:attachment` and `older_than:`. For example, `from:amy has:attachment` finds the emails from Amy that have files attached. The [official list](https://support.google.com/mail/answer/7190?hl=en) has many more. In Outlook, get used to the search box and keep a small set of folders.
+**Practice:** learn four Gmail search operators: `from:`, `subject:`, `has:attachment` and `older_than:`. For example, `from:amy has:attachment` finds the emails from Amy that have files attached. The [official list](https://support.google.com/mail/answer/7190?hl=en) has many more. In Outlook, the same search is [`from:amy hasattachment:yes`](https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook).
 
 ### 5. Time control
 
 Time control means deciding when email gets your attention. Turn off the alerts you do not need, and give email two or three set times a day if your job allows it.
 
-Be realistic about what this buys you. You should be interrupted less, which is reason enough to try it. Whether you will also feel less stressed is unclear, because the studies disagree. [Email batching](/blog/email-batching/) goes through them and has schedules to copy.
+You should be interrupted less, which is reason enough to try it. Whether you will also feel less stressed is unclear, because the studies disagree. [Email batching](/blog/email-batching/) goes through them and has schedules to copy.
 
 **Practice:** close your inbox for one 60-minute block tomorrow, then check whether anything went wrong while it was shut.
 
 ### 6. Judgment
 
-Judgment covers who to include, what not to put in writing, when to call, and when to wait an hour before pressing send.
+Judgment covers who to include, what to keep out of writing (a password, a salary, a complaint about a colleague), when to call, and when to wait an hour before pressing send.
 
 **Practice:** for one week, before each message to more than three people, ask who needs to act. Move everyone else to cc or take them off. The rules are in [CC and reply all etiquette](/blog/reply-all-and-cc-etiquette/).
 
@@ -106,6 +106,8 @@ Answer yes or no, thinking about the past two weeks.
 
 If statement 1 is a no, begin with triage whatever else you answered, because most of the other skills work on mail you have already sorted. Otherwise pick the no that causes you the most trouble. This is a prompt for reflection and has not been tested as an assessment.
 
+If you lead a team, ask everyone to take it and count the noes for each statement. One that most people fail points to a habit the team should agree on, and [team email norms](/blog/team-email-norms/) has wording for that.
+
 <!-- cta -->
 
 ## A four-week plan to build email management skills
@@ -120,13 +122,13 @@ Take one theme a week, so you can tell what helped. The order suits someone star
 
 **Week 4: time control.** Set your checking times, then turn off email notifications on your phone and computer, or limit them to the people who matter. If your job involves urgent email, first agree with your manager how those messages will reach you.
 
-Pin each practice to a moment that already exists in your day, in the form "when this happens, I do that". For example: "When I open my laptop after lunch, I triage for 15 minutes." In a [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563), people who made plans in this form were more likely to do what they intended, by a small margin on average. We did not find a test that involved email.
+Pin each practice to a moment that already exists in your day, in the form "when this happens, I do that". For example: "When I open my laptop after lunch, I triage for 15 minutes." Plans in this form [help a little on average](/blog/email-management-strategies/), though none of the tests we found involved email.
 
 If you miss a few days, pick up at the same week.
 
 ## How to describe email management skills on a resume
 
-"Email management" in a skills list tells an employer very little. Name the inbox, the method and the result instead:
+"Email management" in a skills list tells an employer very little, and it is easily confused with email marketing, which is about campaigns and subscriber lists. Name the inbox, the method and the result instead:
 
 > [Verb] + [what kind of inbox] + [method or tool] + [result you can explain]
 
@@ -137,9 +139,10 @@ These are invented examples to show the shape. Replace every detail with your ow
 | Administrative assistant | Good at email | Managed a director's inbox in Outlook, sorting messages by urgency and drafting routine replies for approval |
 | Customer service | Handled customer emails | Answered customer inquiries from a shared inbox using reply templates, and escalated billing issues the same day |
 | Project coordinator | Strong communicator | Tracked supplier replies with a weekly waiting list and followed up on late items before deadlines |
+| Product manager | Managed stakeholder email | Replaced status replies to 12 stakeholders with one weekly update and a shared decision log |
 | Recent graduate | Organized and reliable | Ran the email account for a 60-member student club, including event inquiries and a monthly newsletter |
 
-Three cautions. Only include a number you could explain if someone asks. Name the tools you have used, such as Gmail filters, Outlook rules or a shared mailbox, since those can be checked. And leave out email altogether if the job would assume it. For a senior role, "managed stakeholder communication across four departments" says more.
+Three cautions. Only include a number you could explain if someone asks. Name the tools you have used, such as Gmail filters, Outlook rules or a shared mailbox, since those can be checked. And leave out email altogether if the job would assume it.
 
 ### How to answer "How do you manage a busy inbox?"
 
@@ -161,13 +164,13 @@ And if email causes you real dread, or you avoid it for days, that is a differen
 
 ## Your first practice session
 
-Set a timer for 15 minutes and triage your newest 20 emails. Give each one an outcome, answer only what takes two minutes, and put a date on anything bigger. Do the same tomorrow, and you have started week 1. When you want a full day planned around these skills, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) lays one out hour by hour.
+Take 15 minutes and triage your newest 20 emails. Give each one an outcome, answer only what takes two minutes, and put a date on anything bigger. Do the same tomorrow, and you have started week 1. When you want a full day planned around these skills, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) lays one out hour by hour.
 
 More practical guides are in the [email at work](/blog/category/email-at-work/) section.
 
 ## Sources
 
 - Microsoft. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8). Microsoft Support.
-- Wikipedia. [BLUF (communication)](https://en.wikipedia.org/wiki/BLUF_(communication)).
+- US Department of the Army (2020). [Army Regulation 25-50: Preparing and managing correspondence](https://www.maine.gov/dvem/policies/documents/AR%2025-50%20%2810%20October%202020%29.pdf), section 1-38. Copy on the State of Maine website.
 - Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
-- Sheeran, P., Listrom, O., and Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
+- Microsoft. [How to search in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook). Microsoft Support.

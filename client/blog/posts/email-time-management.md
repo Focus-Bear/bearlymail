@@ -30,7 +30,7 @@ cta:
 
 Good email time management has four steps: measure how long you spend now, set a daily cap, fit that cap into two to four sessions, and shorten the replies you write most. Whether you can cut your inbox time in half depends on where it goes today. If much of it is unplanned checking and mail you never needed, half is a realistic target. If most of it is necessary conversation, aim lower.
 
-Allow three days of light tracking and then about 20 minutes to set up. Expect the last saving, faster replies, to take longer than the others.
+Allow three days of light tracking and then about 20 minutes to set up. [The worked example](#a-worked-example) shows the sum for someone going from 120 minutes a day to 60. Expect the last part of that saving, faster replies, to take the longest.
 
 ## Step 1: Measure your real email time
 
@@ -50,9 +50,9 @@ At the end, add up the minutes and divide by three. The result is your baseline,
 ### What to look for
 
 - **A lot of drifting** means the inbox is too easy to open. Sessions and a closed inbox will help most.
-- **A lot of reading** means too much is arriving. [Unsubscribe](/blog/how-to-unsubscribe-from-emails/) from what you always skip, and filter what you only look up now and then.
+- **A lot of reading** means too much is arriving: vendor newsletters, tool notifications, threads you are only copied on. [Unsubscribe](/blog/how-to-unsubscribe-from-emails/) from what you always skip, and filter what you only look up now and then.
 - **A lot of replying** may mean that your messages are long, or that threads take too many rounds. Go to step 4.
-- **A lot of hunting** means your filing isn't helping you. In an [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), those who built complex folders were no more successful at finding old mail. Search and conversation threads worked better. Learn [a few search operators](/blog/email-folders-vs-search/) and file only what you have to keep as a record.
+- **A lot of hunting** means your filing isn't helping you. Learn [a few search operators](/blog/email-folders-vs-search/), such as searching by sender plus attachment for the contract Dana sent in March, and file only what you have to keep as a record.
 
 <!-- quote -->
 
@@ -99,15 +99,16 @@ A cap needs a place in the day. Divide it into two, three or four sessions and p
 | 75 minutes | 35 + 40 | 25 + 25 + 25 | 20 + 20 + 20 + 15 |
 | 90 minutes | 45 + 45 | 30 + 30 + 30 | 25 + 20 + 20 + 25 |
 
-Don't add spare time to these. Our guide to [email time blocking](/blog/email-time-blocking/) adds a quarter to each block, because it works from the time you spend today. A cap is a limit, so everything has to fit inside it.
+Don't add spare time to these. The article on [email time blocking](/blog/email-time-blocking/) adds a quarter to each block, because it works from the time you spend today. A cap is a limit, so everything has to fit inside it.
 
-Choose the number of sessions by the longest wait your colleagues would accept, not by what looks most disciplined. The time blocking guide shows where to place them around meetings and focus work. If you would rather copy a finished day, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) lays out a routine with three sessions and a ten-minute close.
+Choose the number of sessions by the longest wait your colleagues and clients would accept. The same article shows where to place them around meetings and focus work. If you would rather copy a finished day, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) lays out a routine with three sessions and a ten-minute close.
 
 Do fewer sessions mean less total time? The evidence is thin. A [small study of seven academics](https://doi.org/10.14236/ewic/hci2013.29) suggested that a once-a-day approach may reduce total time on email, but seven people can't settle the question. The practical argument is stronger: a session with an end time leaves less room for drift. For the research on batching and stress, which is mixed, see [email batching](/blog/email-batching/).
 
 ### How to keep to the cap
 
-- **Set a timer** for each session, and stop when it goes. Unfinished mail rolls over to the next one.
+- **Stop when the calendar entry ends.** Unfinished mail rolls over to the next session.
+- **Tell people the times.** Anyone who expects fast answers should know when you read email and how to reach you sooner. There is [a message to copy](/blog/email-time-blocking/#the-calendar-entry-to-copy).
 - **Answer in order of consequence.** If time runs out, the least important messages are the ones left.
 - **Give long jobs their own time.** If a message needs more than ten minutes, put the work on your calendar and send a short note: "Got this. I'll have a proper answer for you by Thursday." It is project work that happened to arrive by email, so don't count it toward the cap.
 - **Plan for the heavy day.** If Monday always brings more, give it its own cap. One 90-minute day and four 70-minute days still average about 75.
@@ -121,7 +122,7 @@ Filters in Gmail or rules in Outlook can do part of the sorting before you arriv
 
 If replying is your biggest category, the saving is in writing less and answering once.
 
-**Save your repeats.** Look through your last 30 sent messages and mark any that answer a question you get often. Turn the top three into templates in [Gmail](https://support.google.com/mail/answer/14864208?hl=en) or [Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Gmail's templates work only on a computer and have to be switched on first: **Settings > See all settings > Advanced**, then **Enable** next to **Templates**, then **Save Changes**.
+**Save your repeats.** Look through your last 30 sent messages and mark any that answer a question you get often, such as prices, access requests or where a project stands. Turn the top three into templates in [Gmail](https://support.google.com/mail/answer/14864208?hl=en) or [Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Gmail's templates work only on a computer and have to be switched on first: **Settings > See all settings > Advanced**, then **Enable** next to **Templates**, then **Save Changes**.
 
 **Use one shape for most replies:** the answer, then the reason if it is needed, then the next step.
 
@@ -156,7 +157,7 @@ If you went over the cap on most days, raise it. A 75-minute cap you keep does m
 
 **When the volume comes from the team.** One person can't fix a group that copies everyone on everything. Take your log to the team and agree on [email norms](/blog/team-email-norms/).
 
-**When email gets blamed for a bigger workload.** [One study of email and stress](https://doi.org/10.1287/orsc.1100.0573) found that people singled out email as a symbol of how overloaded they felt, and that this kept them from noticing where else the load came from. If your log says 50 minutes a day and you still feel buried, the inbox probably isn't the main problem.
+**When email gets blamed for a bigger workload.** [One study of email and stress](https://doi.org/10.1287/orsc.1100.0573) found that people singled out email as a symbol of how overloaded they felt, and that this kept them from noticing where else the load came from. If your log says 50 minutes a day and you still feel buried, the inbox probably isn't the main problem. Our article on [email stress](/blog/email-stress/) has a short check for telling the two apart.
 
 **When cutting back makes you anxious.** Some people feel worse with mail waiting out of sight. Lower the cap gradually, by ten minutes a week.
 
@@ -177,4 +178,3 @@ Hold off on new habits until the three days are over, or your baseline will come
 - Google. [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
 - Microsoft. [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
-- Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.

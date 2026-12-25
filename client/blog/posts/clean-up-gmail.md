@@ -1,6 +1,6 @@
 ---
 title: "How to Clean Up Your Gmail Inbox Fast"
-description: "Clean up your Gmail inbox in about 30 minutes with copy-paste searches and bulk actions. Clear thousands of old emails without losing what matters."
+description: "Clean up your Gmail inbox in 30 minutes with searches to paste for tool alerts, calendar replies and old threads, plus a check that saves live conversations."
 date: 2026-12-25
 category: gmail
 keyword: clean up gmail inbox
@@ -11,7 +11,7 @@ takeaways:
   - "Rescue live mail first: star anything you still owe someone, then archive it, so the bulk searches cannot reach it."
   - "Archive when unsure. Archived mail stays searchable, while deleted mail is gone for good after 30 days in Trash."
   - "The checkbox covers one page, and the link beside it covers every match. Read the first page before you click it, because whole threads go, new replies included."
-  - "Unsubscribe from your busiest senders at the end, or the inbox will refill."
+  - "Finish by unsubscribing from your ten busiest senders and filtering tool notifications, because a cleanup does not change what arrives."
 faq:
   - q: "How do I clean up thousands of emails in Gmail at once?"
     a: "Search for one group at a time, on a computer. For example, category:promotions older_than:6m lists old promotions. Read the first page, then check the Select box and follow the link that extends the selection from the page to the whole search. Choose Archive or Delete. If you skip the link, only the page you can see is cleared."
@@ -30,7 +30,7 @@ cta:
   inline: "A cleanup shows you which mail still needs you. BearlyMail keeps that mail apart from then on. What you star goes to an Action view, highest priority first, and threads still waiting on somebody else go to Follow Up."
 ---
 
-The fastest way to clean up a Gmail inbox is to search for a whole group of messages, select every match, and archive or delete them in one action. Do that for promotions, social mail, notifications and anything older than three months, and most of a backlog can be gone in about half an hour.
+The fastest way to clean up a Gmail inbox is to search for a whole group of messages, select every match, and archive or delete them in one action. Do that for tool notifications, newsletters, calendar replies and anything older than three months, and most of a backlog can be gone in about half an hour.
 
 You need a computer, because the bulk steps below are Google's instructions for the desktop version. Do them in order. The early steps protect mail you care about.
 
@@ -39,7 +39,7 @@ You need a computer, because the bulk steps below are Google's instructions for 
 Five minutes here prevents the usual regrets.
 
 1. **Decide your default.** If you are unsure about a group, archive it. [Archived mail](https://support.google.com/mail/answer/6576?hl=en) leaves the inbox and stays in All Mail. [Deleted mail](https://support.google.com/mail/answer/7401?hl=en) goes to Trash, where you can recover it for up to 30 days. After that it is gone.
-2. **Rescue what is live.** Search `in:inbox is:important older_than:1m` and skim the subjects. Star anything you still owe someone, then archive it. The five main searches below only look in the inbox, so they cannot reach it, and it waits for you under `is:starred`.
+2. **Rescue what is live.** Search `in:inbox is:important older_than:1m` and skim the subjects. Star anything you still owe someone, then archive it. The main searches below only look in the inbox, so they cannot reach it, and it waits for you under `is:starred`. The important mark is Gmail's guess, so also search `in:inbox from:` for your manager and your two biggest clients.
 3. **Check for obligations.** On a work account, ask whether you must keep certain email before you delete in bulk. Archiving is the safe choice until you know.
 
 ## How to select every matching email in Gmail
@@ -62,17 +62,17 @@ If something looks wrong, stop and check Trash or All Mail before you run anothe
 
 Run these one at a time, using the select-all method above.
 
-The `category:` searches work [if you use Gmail's inbox categories](https://support.google.com/mail/answer/7190?hl=en). If you do not, go straight to search 5. `in:inbox` limits each search to [messages in the inbox folder](https://knowledge.workspace.google.com/vault/search/use-operators-to-refine-a-search-in-vault).
+The `category:` searches work [if you use Gmail's inbox categories](https://support.google.com/mail/answer/7190?hl=en), the tabs named Promotions, Social and so on. Without them, go straight to search 5 and then to the [four extra searches for work](#four-more-searches-for-a-work-inbox). `in:inbox` limits each search to [messages in the inbox folder](https://knowledge.workspace.google.com/vault/search/use-operators-to-refine-a-search-in-vault).
 
 | Order | Search | Action | What it clears |
 | --- | --- | --- | --- |
-| 1 | `in:inbox category:promotions older_than:1m -is:starred` | Delete | Expired offers |
+| 1 | `in:inbox category:promotions older_than:1m -is:starred` | Delete | Expired offers and event invitations |
 | 2 | `in:inbox category:social older_than:1m -is:starred` | Delete | Old social alerts |
 | 3 | `in:inbox category:forums older_than:3m -is:starred` | Archive | Old list discussions |
 | 4 | `in:inbox category:updates older_than:3m -is:starred` | Archive | Old confirmations and statements |
 | 5 | `in:inbox older_than:3m -is:starred` | Archive | Everything else that has gone quiet |
 
-Searches 1 and 2 are the only deletions. Gmail puts [deals and marketing](https://support.google.com/mail/answer/3094499?hl=en) in Promotions and social network mail in Social, so little there matters a month later. Tickets, vouchers and refunds are the usual exceptions, and they can end up in Promotions. Look for them before you run search 1, with `in:inbox category:promotions older_than:1m (ticket OR voucher OR "gift card" OR booking OR refund)`. Archive any you want to keep. Search 1 only looks in the inbox, so it cannot touch them after that.
+Searches 1 and 2 are the only deletions. Gmail puts [deals and marketing](https://support.google.com/mail/answer/3094499?hl=en) in Promotions and social network mail in Social, so little there matters a month later. Conference tickets, renewal notices and account credits are the exceptions, and they can end up in Promotions. Look for them before you run search 1, with `in:inbox category:promotions older_than:1m (ticket OR renewal OR invoice OR credit OR refund)`. Archive any you want to keep. Search 1 only looks in the inbox, so it cannot touch them after that. If you hire or sell through a network such as LinkedIn, skim search 2 as well, because a candidate's message may be sitting among the alerts.
 
 Updates holds confirmations, statements and reminders. Archive those, because you may need a receipt next year.
 
@@ -92,6 +92,19 @@ A reply that comes later will bring an archived thread back to the inbox. One th
 
 Begin search 5 at `older_than:1y` and check for live threads. Then repeat it with `older_than:6m` and `older_than:3m`, and stop at the age where the results still look current.
 
+### Four more searches for a work inbox
+
+What is left is under three months old, and at work a good part of that is still noise. These archive the kinds that rarely need a second look:
+
+| What piles up | Search | Action |
+| --- | --- | --- |
+| Notifications from one tool | `in:inbox from:notifications@github.com older_than:14d -is:starred` | Archive |
+| Accepted meeting invitations | `in:inbox header:X-Google-Calendar-Notification:rsvpAccepted -header:X-Google-Calendar-Notification:rsvpWithNote` | Archive |
+| Mail to a team list | `in:inbox list:team@example.com older_than:14d -is:starred` | Archive |
+| Threads you are only copied on | `in:inbox cc:you@example.com older_than:14d -is:starred` | Archive |
+
+Swap in your own tools and addresses. Look down the first set for review requests you still owe someone. The second finds replies [sent by Google Calendar](https://support.google.com/calendar/answer/17366804?hl=en) and leaves out any that carry a note. To keep those out for good, save it as [a filter](/blog/best-gmail-filters/#7-routine-rsvps). Then run `in:archive newer_than:14d` again, because these take whole threads too.
+
 ## Clear out your noisiest senders
 
 Next, go after senders one at a time. You probably know the top five without looking.
@@ -101,19 +114,19 @@ Next, go after senders one at a time. You probably know the top five without loo
 3. If not, select all and delete.
 4. If some of it matters, delete only the old part: `from:sender@example.com older_than:6m`.
 
-For automated senders whose address varies, use the domain: `from:example.com`. Be careful with shops, banks and airlines, because a domain also catches their receipts and support replies. For messages with a repeated phrase, search the phrase in quotation marks, such as `"your weekly report"`.
+For automated senders whose address varies, use the domain: `from:example.com`. Be careful with suppliers, banks and airlines, because a domain also catches their receipts and support replies. For messages with a repeated phrase, search the phrase in quotation marks, such as `"your weekly report"`.
 
 Some subject lines tell you exactly what the email is. These are usually safe to delete once you have read the first page:
 
 - `subject:"verification code" older_than:1m` for expired login codes
 - `subject:"password reset" older_than:1m` for reset links you have already used
-- `subject:"out for delivery" older_than:3m` for parcels that arrived long ago
+- `subject:"weekly digest" older_than:1m` for tool summaries you skipped at the time
 - `subject:"automatic reply" older_than:1m` for out-of-office messages
 
 Three that look just as safe are not:
 
-- `subject:reminder` also finds payment reminders and lease renewals.
-- `filename:ics` finds bookings and appointments that are still ahead of you, because `older_than:` goes by when the email arrived.
+- `subject:reminder` also finds payment reminders and contract renewals.
+- `filename:ics` finds invitations to meetings that are still ahead of you, because `older_than:` goes by when the email arrived.
 - `"out of office"` without `subject:` finds every email in which someone mentions being away.
 
 More combinations are in the guide to [Gmail search operators](/blog/gmail-search-operators/).
@@ -130,15 +143,13 @@ Senders can take a few days to act on the request. Until then, Gmail sends their
 
 Work down the top ten and stop. Those senders fill your inbox fastest, so everyone below them can wait. If you suspect a message is a scam, do not use links inside it. Report it as spam. The guide to [unsubscribing safely](/blog/how-to-unsubscribe-from-emails/) covers the difference.
 
-<!-- quote -->
-
 ### Add two filters
 
 Filters deal with mail you want to keep but do not want to see arrive. Receipts and tool notifications are good first choices, as long as unpaid invoices still reach your inbox. You can copy both from [our list of Gmail filters](/blog/best-gmail-filters/).
 
 ### Mute threads that no longer concern you
 
-For a group conversation you were pulled into, select it and choose **More** > **Mute**. [New replies skip the inbox](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop) from then on. The exceptions are a message sent only to you, one sent to a Google Group you belong to, and one where somebody adds you to To or Cc.
+For a group conversation you were pulled into, select it and choose **More** > **Mute**. [New replies skip the inbox](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop) from then on. Three kinds of reply still get through: one addressed to you alone, one where somebody puts you in To or Cc, and one that comes through a Google Group you are in.
 
 ## What to do with the emails that are left
 
@@ -153,27 +164,28 @@ Do not try to answer everything in the same session. Cleaning and replying are d
 
 <!-- cta -->
 
-## Should you clean up Gmail at all?
+## When a cleanup will not help
 
-It depends on what bothers you.
+**You find everything through search.** If the number does not trouble you either, you can leave the inbox alone. We look at the evidence on that in [email folders vs search](/blog/email-folders-vs-search/).
 
-If you find what you need through search and the number does not trouble you, an untidy inbox is not a fault. We look at the evidence on that in [email folders vs search](/blog/email-folders-vs-search/).
+**You are out of storage.** Archived mail [still counts](https://support.google.com/mail/answer/6374270?hl=en), so you have to delete large messages and empty Trash. [How to free up Gmail space](/blog/clean-up-gmail-storage/) goes through that job.
 
-Cleaning up helps when live messages are buried, when you keep rereading the same dead threads, or when storage is running out. For storage, archiving will not help at all, because archived mail [still counts](https://support.google.com/mail/answer/6374270?hl=en). You have to delete large messages and empty Trash. That job has its own guide: [how to free up Gmail space](/blog/clean-up-gmail-storage/).
-
-A cleanup also does not change how much arrives. If your inbox is back to 500 in two weeks, the fix is upstream, in subscriptions, notification settings and team habits.
+**It fills up again in two weeks.** Then the fix is upstream: notification settings in each tool, subscriptions, and a word with whoever copies you on everything.
 
 ## A 30-minute cleanup plan
 
 | Minutes | Task |
 | --- | --- |
 | 0-5 | Safety check: rescue live mail older than a month |
-| 5-15 | Run the five searches in order, checking for live threads after each stage |
-| 15-20 | Delete mail from your three noisiest senders |
-| 20-27 | Unsubscribe from the top ten in Manage subscriptions |
-| 27-30 | Add the receipts filter, and book a ten-minute repeat for next week |
+| 5-13 | Run the five searches in order, checking for live threads after each stage |
+| 13-18 | Run the four work searches, then check for live threads once more |
+| 18-22 | Delete old mail from your two noisiest senders |
+| 22-27 | Unsubscribe from the top ten in Manage subscriptions |
+| 27-30 | Add a filter for tool notifications, and book a ten-minute repeat for next week |
 
-If you only have five minutes, clear the old promotions, looking for tickets and vouchers first, and unsubscribe from three senders. More guides are in the [Gmail category](/blog/category/gmail/).
+<!-- quote -->
+
+If you only have five minutes, archive tool notifications more than two weeks old and unsubscribe from three senders. More guides are in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 
@@ -186,4 +198,5 @@ If you only have five minutes, clear the old promotions, looking for tickets and
 - Google (2026). [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2025). [Gmail launches new "Manage subscriptions" view](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). The Keyword.
 - Google (2026). [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (2026). [Filter & organize Calendar notifications in Gmail](https://support.google.com/calendar/answer/17366804?hl=en). Google Calendar Help.
 - Google (2026). [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en). Gmail Help.

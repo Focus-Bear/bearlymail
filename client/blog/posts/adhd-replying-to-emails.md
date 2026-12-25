@@ -1,6 +1,6 @@
 ---
 title: "Replying to Emails With ADHD: Scripts for Faster Replies"
-description: "Replying to emails with ADHD gets faster when you stop composing from scratch. Copy these scripts, a three-question send test and a dictation routine."
+description: "Replying to emails with ADHD is faster when you stop composing from scratch. Copy seven scripts for work, a three-question send test and a dictation routine."
 date: 2026-12-25
 category: adhd-email
 keyword: adhd replying to emails
@@ -8,7 +8,7 @@ keywords: [adhd email writing, adhd emails take forever, adhd email reply templa
 imageAlt: "Close-up of a hand typing on a black laptop keyboard in low light"
 takeaways:
   - "Decide your answer in one spoken sentence before you type anything."
-  - "Keep seven reusable scripts where you can paste them in seconds."
+  - "Keep seven reusable scripts where you can paste them in seconds, and answer a long email by numbering its questions."
   - "A reply is good enough when it answers the question, says what happens next and gives a date for anything still open."
   - "If typing is the sticking point, dictate a rough version and cut it down."
   - "AI can word a reply for you, but you check facts, dates and promises before sending."
@@ -64,6 +64,7 @@ A few notes on using them:
 
 - **One apology, then the content.** Script 6 has a single "sorry". A paragraph explaining the delay makes the reply harder to write and harder to read. There is more on this in [getting past email guilt](/blog/sorry-for-the-late-reply/).
 - **A clear no is a kindness.** It frees the other person to ask someone else. [How to say no by email](/blog/how-to-say-no-by-email/) has more wording for awkward cases.
+- **"Any update?" has three parts.** Say what is done, what is next and when, and what you need from them: "The contract is with legal. You'll have it by Tuesday. Nothing needed from you until then."
 - **Build your own set.** After a week, look at your sent folder for replies you wrote more than twice and add them. A broader starter set is in [15 email reply templates](/blog/email-templates-for-common-replies/).
 
 <!-- quote -->
@@ -73,7 +74,7 @@ A few notes on using them:
 You need no setup to begin. Today, copy one script from the table. When you have ten minutes, save the set somewhere you can paste from in seconds: a notes file, a text expander, or your email app.
 
 - **Gmail (on a computer):** go to **Settings > See all settings > Advanced**, click **Enable** next to **Templates**, then **Save Changes**. Write the script in a new message and choose **More options > Templates > Save draft as template > Save as new template**. To use it later, open **More options > Templates** in a reply and pick it. Google's [templates page](https://support.google.com/mail/answer/14864208?hl=en) has the full steps.
-- **Outlook:** the **My Templates** add-in keeps short snippets for you. In a new message, go to the **Message** tab, choose **My Templates** (**View Templates** in classic Outlook) and select **+Template**. In new Outlook and on the web, your account needs a qualifying Microsoft 365 subscription. Microsoft's [template guide](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) covers each version.
+- **Outlook:** the **My Templates** add-in keeps short snippets for you. In a new message, go to the **Message** tab, choose **My Templates** (**View Templates** in classic Outlook) and select **+Template**. In new Outlook and on the web, your account needs a qualifying Microsoft 365 subscription. If My Templates is missing, your company may have add-ins turned off, so ask your administrator. Microsoft's [template guide](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) covers each version.
 
 ## Step three: ask three questions, then send
 
@@ -81,21 +82,21 @@ You need no setup to begin. Today, copy one script from the table. When you have
 2. **Does it say what happens next?** Who does what.
 3. **Does it give a date?** If anything is still open.
 
-If all three are covered, send it.
+If all three are covered, send it. If it looks too short, open the last two emails you had from that person. When theirs run to two lines, yours can too.
 
-Short is normal. When researchers looked at [two million Yahoo Mail users](https://arxiv.org/abs/1504.00704) and the people they regularly wrote back and forth with, half of the replies had fewer than 43 words. It was not office email and it is more than ten years old, so check what is usual where you work. It may still be a comfort when you are three paragraphs in.
+### A worked example with three questions in it
 
-### A worked example
+Say a client sends four paragraphs asking whether the launch can move to March 10, whether that changes the price, and who will run the training.
 
-Say a colleague writes four paragraphs asking whether you can present at next month's team meeting, what you would cover, and whether you need equipment.
+Decision sentence: "Yes to the date, the price stays, and I'll know the trainer by Friday."
 
-Decision sentence: "The answer is yes, and the next thing is I send a title by Friday."
+Number your answers in the order the questions came:
 
-Reply, built on script 1:
+> 1. Yes, March 10 works.
+> 2. The price stays the same.
+> 3. I don't know yet who will run the training. You'll have a name by Friday.
 
-> Yes, happy to present. I'll send you a title and a two-line summary by Friday. No special equipment needed.
-
-It has 19 words and passes all three questions.
+Those 24 words pass the test, even though one answer is still open. The numbers also show you when you have skipped a question.
 
 ## If typing is the hard part, dictate
 
@@ -115,7 +116,7 @@ Step 3 matters, because spoken drafts can come out long and loose. Dictation is 
 
 An AI assistant can turn your decision sentence into a polite, complete reply in seconds. The risk is that it also makes decisions you did not make.
 
-- **You decide, it words.** Give it your decision sentence: "Reply yes, I'll send a title by Friday, no equipment needed." Do not ask it what you should say.
+- **You decide, it words.** Give it your decision sentence: "Reply yes to March 10, same price, trainer confirmed by Friday." Do not ask it what you should say.
 - **Check four things in every draft:** names, dates and numbers, anything that reads as a promise, and whether a no has been softened into a maybe.
 - **Cut the padding.** Delete the opening pleasantry and the closing offer if they add nothing.
 - **Mind the data.** Do not paste confidential or personal information into a tool your employer has not approved. Our article on [AI email privacy](/blog/ai-email-privacy/) has the questions to ask first.
@@ -125,21 +126,16 @@ An AI assistant can turn your decision sentence into a polite, complete reply in
 
 A reply looks like one task. It is closer to five: read and understand the request, decide the answer, hold that answer in mind, find words, and judge the tone. Trouble at any step stalls the lot.
 
-Two findings about adults with ADHD may help explain it.
-
-- **Working memory.** A [meta-analysis of 38 studies](https://pubmed.ncbi.nlm.nih.gov/23688211/) found that adults with ADHD score moderately lower, on average, on working memory tasks. Composing a reply while you are still deciding what it should say asks a lot of working memory.
-- **Your own standards.** In a [study of ADHD at work](https://pubmed.ncbi.nlm.nih.gov/33528652/), adults with ADHD reported problems above all in falling short of their own standards and of what they felt capable of. Bad evaluations and losing a job were less common. You may recognize that in a reply you have rewritten six times.
-
-No study we know of has measured how long adults with ADHD take to write emails, so the link to your inbox is our inference. The study of ADHD at work also found that scores on tests of attention and executive function said little about how people managed their jobs, so lab results only explain so much.
+A [meta-analysis of 38 studies](https://pubmed.ncbi.nlm.nih.gov/23688211/) found that adults with ADHD score moderately lower, on average, on working memory tasks. Composing a reply while you are still deciding what it should say asks a lot of working memory, which is why the decision comes first in this method. No study we know of has measured how long adults with ADHD take to write emails, so the link to your inbox is our inference.
 
 ## Where these scripts fall short
 
 - **Sensitive conversations.** Bad news, conflict, complaints and anything legal deserve more than a script. Draft, wait an hour, reread, and consider a call instead.
 - **Complex questions.** If the honest answer needs a document or a meeting, say so in two lines and book it.
-- **Workplaces with formal norms.** Some fields expect longer, more formal replies. Watch what respected colleagues send and match that length.
+- **Workplaces with formal norms.** Some fields expect longer replies. Write the decision sentence first anyway, then add the courtesies around it.
 - **When wording is not the problem.** If replies keep vanishing before you get to them, see [how to break the not-responding cycle](/blog/adhd-not-responding-to-emails/). If you freeze over a single message, try [ADHD email paralysis](/blog/adhd-email-paralysis/). If you know exactly what to say and dread sending it, [ADHD and email anxiety](/blog/adhd-email-anxiety/) is the better guide.
 
-If slow replies are affecting your job despite your best efforts, it is reasonable to raise it with a clinician who knows adult ADHD. The [US National Institute of Mental Health](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) notes that options for adults include therapy, medication, coaching and workplace accommodations.
+If slow replies are affecting your job, find out how fast people need them. [Managing work email with ADHD](/blog/adhd-work-email/) has a script for asking your manager and a line for clients. It is also reasonable to raise it with a clinician who knows adult ADHD. The [US National Institute of Mental Health](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) notes that options for adults include therapy, medication, coaching and workplace accommodations.
 
 ## Try it on one email now
 
@@ -150,8 +146,6 @@ More on the routine around replying is in the [ADHD and email guides](/blog/cate
 ## Sources
 
 - Alderson, R. M., Kasper, L. J., Hudec, K. L., & Patros, C. H. G. (2013). [Attention-deficit/hyperactivity disorder (ADHD) and working memory in adults: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/23688211/). Neuropsychology.
-- Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
 - Google. [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Microsoft. [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook).
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).

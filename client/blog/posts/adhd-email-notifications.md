@@ -1,6 +1,6 @@
 ---
 title: "ADHD and Email Notifications: What to Turn Off First"
-description: "ADHD email notifications, sorted: what to switch off first, how to run a 15-minute alert audit, and how to let only a few people through."
+description: "ADHD email notifications at work: what to switch off first, a 15-minute alert audit, and how to let through only your manager, key clients and outages."
 date: 2026-12-25
 category: adhd-email
 keyword: adhd email notifications
@@ -26,36 +26,13 @@ faq:
 quote: "I used to take real pride in clearing the Slack badge, which tells you how well those little numbers work on me. Email is the same loop. When I'm clearing a backlog I don't want to see the count at all, so I wrote a browser extension to hide it."
 cta:
   heading: "Quiet by default, with a way in for what matters"
-  text: "With BearlyMail, an email has to earn its way in. Each one gets a score out of 100. Those at 75 or more skip the wait, and the others come at your next delivery time. BearlyMail has no alerts at all, so the people on your list should still call."
+  text: "With BearlyMail, an email has to earn its way in. Each one gets a priority score. Those at 75 or more skip the wait, and the others come at your next delivery time. BearlyMail has no alerts at all, so the people on your list should still call."
   inline: "Turning off an alert does not stop the mail landing. BearlyMail keeps non-urgent email out of sight until the next of your two to four daily deliveries, so if you do peek, there is less to find."
 ---
 
-If ADHD and email notifications are a bad mix for you, turn things off in this order: sound and vibration, then pop-up banners, then the unread badge. Leave alerts on for a handful of people who truly cannot wait, and check everything else at set times. That takes about 15 minutes to set up. If you only have one minute, turn off the sound. The [steps for each app](#the-settings-app-by-app) are further down.
+If ADHD and email notifications are a bad mix for you, turn things off in this order: sound and vibration, then pop-up banners, then the unread badge. Leave alerts on for a handful of people who truly cannot wait, such as a client in the middle of a launch, and check everything else at set times. That takes about 15 minutes to set up. If you only have one minute, turn off the sound. The [steps for each app](#the-settings-app-by-app) are further down.
 
-This is general information, not medical advice.
-
-## What does the research say about alerts and attention?
-
-The study most often linked to this topic is by [Kushlev, Proulx and Dunn (2016)](https://www.interruptions.net/literature/Kushlev-CHI16.pdf). It had 221 undergraduates live both ways: one week with alerts on and the phone close by, one week with alerts off and the phone out of reach. They reported more inattention and more hyperactivity in the week with alerts on.
-
-Read past the headline and there are four limits:
-
-- **The students came from a general participant pool.** They were not recruited for having ADHD, so the study is about symptoms anyone can have to some degree.
-- **The raw differences were small.** On a scale from 1 to 4, average inattention was 2.38 with alerts on and 2.27 with alerts off.
-- **Two things changed at once.** The phone was also out of reach in the quiet week, so the alerts may not explain all of the difference.
-- **The authors rule out the big claim.** They say the results do not suggest that notifications cause ADHD or that cutting them treats it.
-
-An alert can cost you something even if you never look. In a [Florida State University experiment](https://www.eurekalert.org/news-releases/595284), people doing a demanding attention task made more mistakes when their phone signaled a call or a text, although they did not pick it up. That was a lab task, again not a study of ADHD.
-
-We found no trial that tested email notification settings in adults with diagnosed ADHD. Adults with ADHD do score [moderately lower on average on working memory tasks](https://pubmed.ncbi.nlm.nih.gov/23688211/), and picking up your place after an alert asks you to remember where you were. That is a sensible reason to try fewer alerts. How much it helps you is something only a trial week will show.
-
-### Why silence is only half the job
-
-Three studies explain why this article also asks you to keep a way in and to set check times. None of them was about ADHD, and only the last one was about email.
-
-- **Silence did not cut checking.** In a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), 205 Android users (average age 24) who wanted less screen time either turned off all app notifications for a week or carried on as normal. The quiet group did not check their phones less often or for less time, although checking felt less automatic and they had more fear of missing out. If you still want everything silent, our guide to [turning off email notifications](/blog/turn-off-email-notifications/) goes through each device.
-- **Bundles did better than nothing.** In [an experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), getting phone notifications three times a day went with less stress and a better mood than the usual stream. A group that got none at all saw few of those gains and felt more anxious.
-- **People differ.** When [20 office workers lost their email alerts](https://doi.org/10.1145/1718918.1718926) for a week, 12 opened their inbox less often and 8 opened it more often. The one-week test at the end of this article is how you find out which group you are in.
+This is general information, not medical advice. [The research on alerts](#what-does-the-research-say-about-alerts-and-attention) is thinner than its headlines, so we have put it after the settings.
 
 ## Run a 15-minute notification audit
 
@@ -66,6 +43,18 @@ Do this once, on every device that shows you email. Phones, laptops, tablets and
 3. **Name the exceptions (3 minutes).** Write down the people or systems behind any "yes". Aim for five or fewer.
 4. **Switch off the rest (5 minutes).** Use the order in the table below.
 5. **Set the replacement (2 minutes).** Put two to four email check times in your calendar, with a reminder on each.
+
+Here is what step 2 might turn up for a product manager on the morning of a client demo. The numbers are invented.
+
+| What rang | Alerts | Needed within the hour? |
+| --- | --- | --- |
+| Calendar acceptances | 3 | No |
+| Jira updates and document comments | 3 | No |
+| A newsletter and a webinar invitation | 2 | No |
+| A thread they were copied on | 1 | No |
+| The client, about the 2:00 demo | 1 | Yes |
+
+One alert in ten was worth the interruption. The client goes on the exception list, and the other nine can wait for the next check. If chat pings you more than email does, run the same count there.
 
 Do not skip step 5. Quiet alone may change how checking feels without changing how often you do it. A set time gives you an answer when the urge comes: "next look at 1:00". If you are unsure how many checks to choose, [how often to check email](/blog/how-often-should-you-check-email/) compares the options.
 
@@ -81,15 +70,17 @@ Do not skip step 5. Quiet alone may change how checking feels without changing h
 
 The order is our judgment, loudest first. If five changes feel like too many, do the first one today and stop there.
 
-<!-- quote -->
-
 ## Let only a few people through
 
 A good exception passes two tests. The message would cause a real problem if you saw it three hours late, and the sender has no faster way to reach you. A manager who would phone in an emergency does not need an email alert as well.
 
-Typical exceptions are your child's school, one key client during a launch, or an automated outage alert. Newsletters, shipping updates and "you were mentioned" messages do not pass.
+Typical exceptions are one key client during a launch, your manager on the day something is due, or an automated outage alert. If personal mail reaches the same phone, your child's school belongs there too. Calendar acceptances, ticket updates and "you were mentioned" messages do not pass.
 
-Then tell the people on the list: "I check email mid-morning, after lunch and before I finish. If something can't wait, call me." Anyone who is happy to call can come off the list. For the few who are left you keep the alert, and nothing else has to ring.
+Then tell the people on the list:
+
+> I check email mid-morning, after lunch and before I finish. If something can't wait, please call me.
+
+Anyone who is happy to call can come off the list. For the few who are left you keep the alert, and nothing else has to ring.
 
 <!-- cta -->
 
@@ -111,7 +102,7 @@ Menu names were checked in December 2026 and can change.
 
 - **New Outlook:** go to **View > View Settings > General > Notifications** and turn off **Mail** under "Notify me about".
 - **Classic Outlook:** go to **File > Options > Mail** and clear **Display a Desktop Alert** under "Message arrival". The sound has its own check box there.
-- **Phone:** open the side panel, then **Settings > Notifications & Sounds > Mail**. Choose **Favorite People** to hear only from contacts whose profile card you have starred.
+- **Phone:** open the side panel, then **Settings > Notifications & Sounds > Mail**. Choose **Favorite People** to hear only from contacts whose profile card you have starred. If you use Focused Inbox, alerts [follow it](https://support.microsoft.com/en-us/outlook/what-is-focused-inbox), so a message that lands in **Other** can arrive in silence.
 
 Microsoft's [alerts page](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook) covers both desktop versions, and [Outlook notifications](/blog/outlook-notifications/) goes further.
 
@@ -129,14 +120,37 @@ On a managed work computer some options may be locked. A device-wide quiet mode 
 
 You can also change the environment. Close the email tab between checks. Put the phone in a drawer or another room while you do the task that matters most. Wear headphones if a colleague's pings carry.
 
+## What does the research say about alerts and attention?
+
+The study most often linked to this topic is by [Kushlev, Proulx and Dunn (2016)](https://www.interruptions.net/literature/Kushlev-CHI16.pdf). It had 221 undergraduates live both ways: one week with alerts on and the phone close by, one week with alerts off and the phone out of reach. They reported more inattention and more hyperactivity in the week with alerts on.
+
+Read past the headline and there are four limits:
+
+- **The students came from a general participant pool.** They were not recruited for having ADHD, so the study is about symptoms anyone can have to some degree.
+- **The raw differences were small.** On a scale from 1 to 4, average inattention was 2.38 with alerts on and 2.27 with alerts off.
+- **Two things changed at once.** The phone was also out of reach in the quiet week, so the alerts may not explain all of the difference.
+- **The authors rule out the big claim.** They say the results do not suggest that notifications cause ADHD or that cutting them treats it.
+
+Nobody seems to have tested email alerts in adults with diagnosed ADHD. Our case for turning them off is simpler: picking up your place after an alert means remembering where you were, and [working memory is one of the harder things](/blog/adhd-email-management/) for many people with ADHD.
+
+### Why silence is only half the job
+
+Three studies explain why this article also asks you to keep a way in and to set check times. None of them was about ADHD, and only the last one was about email.
+
+- **Silence did not cut checking.** In a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), 205 Android users (average age 24) who wanted less screen time either turned off all app notifications for a week or carried on as normal. The quiet group did not check their phones less often or for less time, although checking felt less automatic and they had more fear of missing out. If you still want everything silent, [turning off email notifications](/blog/turn-off-email-notifications/) goes through each device.
+- **A few bundles did better than none or many.** In [an experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), getting phone notifications three times a day went with less stress and a better mood than the usual stream, though also with more fear of missing out. Hourly bundles changed almost nothing. A group that got no notifications felt more anxious.
+- **People differ.** When [20 office workers lost their email alerts](https://doi.org/10.1145/1718918.1718926) for a week, 12 of them looked at their inbox less and 8 looked more. The one-week test at the end of this article is how you find out which group you are in.
+
+If distraction is causing serious trouble at work or home, alerts are a small part of the picture. A clinician who knows adult ADHD can talk through assessment and treatment. Your employer may be able to help too. The [Job Accommodation Network](https://askjan.org/disabilities/Attention-Deficit-Hyperactivity-Disorder-AD-HD.cfm), a US advice service, lists uninterrupted work time among its ideas for ADHD, and [managing work email with ADHD](/blog/adhd-work-email/) has a request you can adapt.
+
 ## Where this advice does not fit
 
 - **On-call and support work.** If email is your live queue, alerts are part of the job. Silence other apps instead, and protect a block outside your shift.
-- **If you forget the inbox exists.** For some people with ADHD, no alert means no email for a week. Keep one reminder, such as a calendar alert at each check time.
 - **If silence makes you uneasy.** Go one step at a time. Take away sound this week and banners next week.
 - **If the pull comes from you.** Settings cannot stop a habit of opening the app. [How to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) deals with that.
+- **If you forget the inbox exists.** For some people with ADHD, no alert means no email for a week. Keep one reminder, such as a calendar alert at each check time.
 
-If distraction is causing serious trouble at work or home, alerts are a small part of the picture. A clinician who knows adult ADHD can talk through assessment and treatment. The [CDC](https://www.cdc.gov/adhd/about/adhd-in-adults.html) also notes that people with ADHD can ask employers for accommodations such as fewer distractions, and [managing work email with ADHD](/blog/adhd-work-email/) covers how to raise it.
+<!-- quote -->
 
 ## Your one-week test
 
@@ -146,14 +160,12 @@ There are more guides like this one in the [ADHD and email collection](/blog/cat
 
 ## Sources
 
-- Alderson, R. M., Kasper, L. J., Hudec, K. L., & Patros, C. H. G. (2013). [Attention-deficit/hyperactivity disorder (ADHD) and working memory in adults: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/23688211/). Neuropsychology.
 - Apple. [Use mailboxes to organize email messages](https://support.apple.com/en-us/104971) and [Customize your Mail notifications](https://support.apple.com/en-us/108412).
-- Centers for Disease Control and Prevention. [ADHD in Adults](https://www.cdc.gov/adhd/about/adhd-in-adults.html).
 - Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). [Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being](https://doi.org/10.1080/15213269.2024.2334025). Media Psychology, 28(1), 162-188.
 - Fitz, N., et al. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior.
 - Google. [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) (Android). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
+- Job Accommodation Network. [Attention Deficit/Hyperactivity Disorder (AD/HD)](https://askjan.org/disabilities/Attention-Deficit-Hyperactivity-Disorder-AD-HD.cfm).
 - Kushlev, K., Proulx, J., & Dunn, E. W. (2016). ["Silence your phones": Smartphone notifications increase inattention and hyperactivity symptoms](https://www.interruptions.net/literature/Kushlev-CHI16.pdf). Proceedings of CHI 2016.
 - Microsoft. [Focus: stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
-- Microsoft. [Turn new message alerts on or off in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook).
-- Stothart, C., Mitchum, A., & Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. Journal of Experimental Psychology: Human Perception and Performance, 41(4), 893-897. Summarized in the [Florida State University release](https://www.eurekalert.org/news-releases/595284).
+- Microsoft. [Turn new message alerts on or off in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook) and [Learn about Focused Inbox](https://support.microsoft.com/en-us/outlook/what-is-focused-inbox) (phone app).

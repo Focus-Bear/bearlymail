@@ -14,25 +14,25 @@ takeaways:
   - "Do each device separately. Turning alerts off on your computer does not cover the app on your phone."
 faq:
   - q: "How do I turn off Outlook email notifications but keep calendar reminders?"
-    a: "In new Outlook, go to View, View Settings, General, Notifications. Turn Mail off under Notify me about, leave Calendar on, and select Save. Outlook.com has the same two switches under Settings, General, Notifications. In classic Outlook, go to File, Options, Mail and clear the boxes under Message arrival, which deal with new messages as they come in."
+    a: "In new Outlook, go to View, View Settings, General, Notifications. Turn Mail off under Notify me about, leave Calendar on, and select Save. In a browser, the same two switches are under Settings, General, Notifications. Classic Outlook keeps its boxes for new mail under File, Options, Mail, in the part called Message arrival. Clear the ones you do not want."
   - q: "Can I get Outlook notifications only from certain people?"
     a: "Yes, on your phone. In Outlook for iOS and Android, open Settings, then Notifications, and choose Favorite People for the account. Mark contacts as favorites by selecting the star on their profile card. On a computer, classic Outlook can do something similar with a rule that displays an alert for mail from a chosen sender, as long as Outlook is open."
   - q: "Why am I not getting Outlook notifications?"
     a: "Check Windows first. Under Settings, System, Notifications, make sure notifications are on for Outlook and Do not disturb is off. A focus session, battery saver, or a Do not disturb status in Teams can also block alerts. On your phone, remember that by default Outlook only alerts you about Focused Inbox mail."
   - q: "Do Outlook rules affect notifications?"
     a: "They can. Microsoft notes that in classic Outlook, if a rule moves a new message out of the default Inbox, you might not get a Desktop Alert for it. In new Outlook, people with a work or school account can turn on notifications for mail that a rule moves to another folder."
-  - q: "How do I silence Outlook on my phone in the evening?"
-    a: "Open the menu in Outlook mobile, then go to Settings, Notifications, Do not disturb, and choose the options you want. It is set per account, so repeat it for each one. Work accounts on Microsoft 365 enterprise can also use Quiet Time to mute Outlook and Teams across mobile devices on a schedule."
+  - q: "Why do I get no alerts for a shared mailbox in Outlook?"
+    a: "In new Outlook, a shared mailbox that appeared in your folder list by itself does not sync new mail automatically, so nothing arrives to alert you about. To fetch its mail once, select Sync on the View tab or open the folder. To get alerts, Microsoft suggests adding the shared mailbox as an account."
 quote: "I'm time blind, and an ordinary calendar alert slides straight past me, so mine are loud. That's why I'd never tell anyone to silence everything. Save the noise for things that happen at a set time. An email can sit there quietly until you get to it."
 cta:
   heading: "Quiet without having to list every urgent sender"
-  text: "BearlyMail gives each new message a score out of 100. Those at 75 and up skip the wait, even from a sender you never thought to list. It has no alerts, so keep Outlook's for the few people whose mail has to make a sound."
+  text: "BearlyMail gives each new message a priority score. Those at 75 and up skip the wait, even from a sender you never thought to list. It has no alerts, so keep Outlook's for the few people whose mail has to make a sound."
   inline: "Outlook can mute the alert, but the mail still lands one message at a time. BearlyMail connects to Outlook and Microsoft 365 accounts and shows you what is not urgent in two to four batches a day. For that to work, read your mail there and not in Outlook."
 ---
 
 To turn off Outlook notifications for new email in the new Windows app, go to **View > View Settings > General > Notifications**, switch **Mail** off, leave **Calendar** on and select **Save**. In classic Outlook, the boxes to clear are in **File > Options > Mail**, under **Message arrival**. Then set the app on your phone to alert you for favorite people only, so a short list of senders can still reach you.
 
-To tell which Outlook you have on Windows, look for **Settings** on the ribbon. New Outlook has it there and classic does not.
+To tell which Outlook you have on Windows, look for **Settings** on the ribbon. New Outlook has it there and classic does not. For the setting we suggest for each kind of alert, go to [which alerts to keep](#which-alerts-to-keep).
 
 Alerts only decide whether you hear about an email. To change where it lands, use [Outlook rules](/blog/best-outlook-rules/). For other mail apps and devices, see [how to turn off email notifications](/blog/turn-off-email-notifications/).
 
@@ -44,7 +44,7 @@ This is what Microsoft's help pages said in December 2026:
 | --- | --- | --- |
 | New Outlook for Windows | Yes | Still arriving |
 | Classic Outlook for Windows | Yes | Yes, with a rule, while Outlook is running |
-| Outlook.com in a browser | Yes | No setting for it on Microsoft's page |
+| Outlook in a browser | Yes | No setting for it on Microsoft's page |
 | Outlook for Mac | Yes | None that we could find |
 | iPhone and Android app | Yes | Yes, through favorite people |
 
@@ -56,7 +56,7 @@ This is what Microsoft's help pages said in December 2026:
 2. Under **Notify me about**, switch **Mail** off and leave **Calendar** on. **Documents** is a third switch. Turn it off too if you do not need it.
 3. Select **Save**.
 
-These steps come from Microsoft's [new message alert page](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook). The sounds have settings of their own on the same screen. Look for **Play Sound** in the **Mail** section, under **New Email and Reactions**, and in the **Calendar** section, under **Event reminders**. If you keep both, give meetings a sound you will not confuse with email.
+Sounds have their own settings on [the same screen](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook). Look for **Play Sound** under **Mail > New Email and Reactions** and under **Calendar > Event reminders**. If you keep both, give meetings a sound you will not confuse with email.
 
 ### Classic Outlook for Windows
 
@@ -65,13 +65,13 @@ These steps come from Microsoft's [new message alert page](https://support.micro
 3. Clear the boxes for the sound, the mouse pointer change and the envelope icon in the taskbar as well.
 4. Select **OK**.
 
-Step 3 is easy to miss. With only the pop-up turned off, the sound and the envelope can still announce every message.
+Step 3 is easy to miss, and without it the sound and the envelope still announce every message.
 
-A Desktop Alert also announces new meeting requests and task requests, so invitations will arrive quietly too. Microsoft does not list calendar reminders among the things it covers.
+A Desktop Alert also announces new meeting requests and task requests, so invitations will arrive quietly too. Calendar reminders are not on Microsoft's list of what it covers.
 
 ### Outlook on the web and Outlook.com
 
-For Outlook.com, go to **Settings > General > Notifications**. Under **Notify me about**, set **Mail** to off and leave **Calendar** on. Microsoft documents this path for [Outlook.com](https://support.microsoft.com/en-us/outlook/mail-and-calendar-notifications-in-outlook-com). We found no page of its own for work accounts in a browser, so your menu may differ.
+Go to **Settings > General > Notifications**. Under **Notify me about**, set **Mail** to off and leave **Calendar** on. [Microsoft's page](https://support.microsoft.com/en-us/outlook/mail-and-calendar-notifications-in-outlook-com) describes Outlook.com, so the menu on a work account may look a little different.
 
 ### Outlook for Mac
 
@@ -104,11 +104,11 @@ Try favorite people first. If you would rather hear about everything in Focused,
 
 For no mail alerts at all, turn **Allow notifications** off instead. The number on an iPhone's app icon has its own setting, under **Settings > Badge count**.
 
-You can also switch Outlook alerts off completely in your phone's own settings, under **Settings > Notifications > Outlook**. That silences the calendar as well, so use the setting inside the app if you rely on meeting reminders.
+Switching Outlook off in your phone's own settings silences the calendar as well, so use the setting inside the app if you rely on meeting reminders.
 
 ## Keep the urgent: alerts for the people who matter
 
-Write your list before touching the settings, and try to keep it under ten names. Ask of each one: when did they last email something that could not wait until lunch? The list might include your manager, one or two clients, your child's school and an on-call address.
+Write your list before touching the settings, and try to keep it under ten names. Ask of each one: when did they last email something that could not wait until lunch? The list might include your manager, a client whose contract is up for renewal, and the address your outage alerts come from.
 
 ### On your phone: favorite people
 
@@ -116,7 +116,7 @@ Write your list before touching the settings, and try to keep it under ten names
 2. Go to **Settings > Notifications** and [choose **Favorite People Only**](https://support.microsoft.com/en-us/outlook/how-can-i-only-receive-notifications-from-my-favorite-people) for the account.
 3. Test it. Ask one person on the list and one who is not to send you an email. Only the first should alert you.
 
-This is the simplest VIP system in Outlook, and it does not need your computer to be on.
+This works even when your computer is off.
 
 ### In classic Outlook: an alert rule
 
@@ -134,11 +134,15 @@ Do you already have a rule that colors mail from these people? Add the alert to 
 
 ### In new Outlook: support is still arriving
 
-New Outlook handles this less neatly. The table of rule features on that same Microsoft page lists the desktop alert as "Rolling out" and the sound as "Upcoming", so you may or may not see them when you build a rule.
+The table of rule features on that same Microsoft page lists the desktop alert as "Rolling out" and the sound as "Upcoming", so you may or may not see them when you build a rule.
 
-There is a workaround for work and school accounts, which can [turn on notifications for mail that a rule moves to another folder](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). A rule could move mail from your key senders to a folder called Priority, and you would allow alerts for it.
+Work and school accounts have a workaround: they can [turn on notifications for mail that a rule moves to another folder](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). A rule could move mail from your key senders to a folder called Priority, and you would allow alerts for it.
 
-We would use the phone before trying that. Mail from the people you care about most would leave your inbox, so you would have to open the Priority folder every time you check email. Microsoft also does not say whether folder alerts appear when general **Mail** alerts are off, so send yourself a test before you rely on it.
+We would use the phone first, because this rule takes mail from the people you care about most out of your inbox. Microsoft also does not say whether folder alerts appear when general **Mail** alerts are off, so send yourself a test.
+
+### For a shared mailbox
+
+If you answer support@ or invoices@, add that mailbox to new Outlook as an account. [Microsoft suggests this](https://support.microsoft.com/en-us/outlook/sharing/sync-a-shared-mailbox-in-new-outlook), because a shared mailbox that your administrator added for you does not sync by itself, so it cannot alert you. Then, under **Settings > General > Notifications**, [choose which accounts may alert you](https://support.microsoft.com/en-us/outlook/getstarted/what-s-new-in-new-outlook-for-windows). Leave on only the ones where somebody is waiting for an answer.
 
 ## Which alerts to keep
 
@@ -147,18 +151,21 @@ We would use the phone before trying that. Mail from the people you care about m
 | Pop-up for every email | Off | You will see the email at your next check |
 | New mail sound | Off | You hear it even when you are not looking |
 | Taskbar envelope (classic) | Off | A standing invitation to check |
-| Number on the taskbar icon | Off, if it pulls you in | It is a Windows switch, covered in [our guide to the unread count](/blog/unread-email-badge-stress/) |
+| Number on the taskbar icon | Off, if it pulls you in | It is a [Windows switch](/blog/unread-email-badge-stress/) |
 | Calendar reminders | On | Tied to a time, and useless if late |
 | Mail from favorite people | On, phone only | One channel is enough |
+| A shared mailbox you answer | On, as its own account | Somebody is waiting |
 | Focused Inbox alerts on phone | Off, once favorites work | Being in Focused does not make an email urgent |
 
 These are suggestions. If your job is to answer a support queue as it arrives, keep that mailbox loud and quiet the others. Silence does not suit everyone either, and [the studies on turning alerts off](/blog/turn-off-email-notifications/) point both ways.
 
 <!-- quote -->
 
+The heads-up can be one line, in chat or by email: "I've turned off email alerts, and I look at my inbox at 9:30, 1 and 4:30. For anything faster, please call."
+
 ## Mute Outlook for part of the day
 
-If you would rather keep alerts and silence them for an hour or an evening, there are three ways.
+To keep alerts and silence them for an hour or an evening, use one of these:
 
 - **Windows 11 focus session.** Press **Windows key + N**, choose a length and select **Focus**. Unless you have changed the defaults, [notifications go quiet and the taskbar shows no badges or flashing](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) until the time is up. What you missed is in the notification center.
 - **Do not disturb in Outlook mobile.** Open the menu at the upper left, go to **Settings > Notifications > Do not disturb** and [pick the options you want](https://support.microsoft.com/en-us/outlook/training/manage-your-notifications-in-outlook-mobile). It is [set per account](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working), so a work account can go quiet while a personal one stays on.
@@ -192,8 +199,8 @@ If the notification control in Windows is grayed out, your administrator may hav
 1. Turn off **Mail** alerts on your main computer. Leave **Calendar** on.
 2. On your phone, star the people on your list and switch the account to favorite people.
 3. Ask one of them to send you a test email.
-4. Tell everyone else who may need you in a hurry: "I've turned off email alerts, and I look at my inbox at 9:30, 1 and 4:30. For anything faster, please call."
-5. Put those checks on your calendar. [Email batching](/blog/email-batching/) can help you choose the times.
+4. Send the one-line heads-up above to anyone else who may need you in a hurry.
+5. Put your check times on your calendar. [Email batching](/blog/email-batching/) can help you choose the times.
 6. After a week, look at what you actually missed, and add or remove a favorite accordingly.
 
 More settings worth changing are in the [Outlook guides](/blog/category/outlook/).
@@ -215,3 +222,5 @@ More settings worth changing are in the [Outlook guides](/blog/category/outlook/
 - Microsoft Support (2026). [Outlook notifications aren't working](https://support.microsoft.com/en-us/outlook/getstarted/outlook-notifications-aren-t-working).
 - Microsoft Support (2026). [Focus: Stay on Task Without Distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
 - Microsoft Support (2026). [Notifications and Do Not Disturb in Windows](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows).
+- Microsoft Support (2026). [Sync a shared mailbox in new Outlook](https://support.microsoft.com/en-us/outlook/sharing/sync-a-shared-mailbox-in-new-outlook).
+- Microsoft Support (2026). [What's new in new Outlook for Windows](https://support.microsoft.com/en-us/outlook/getstarted/what-s-new-in-new-outlook-for-windows).

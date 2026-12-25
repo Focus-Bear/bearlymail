@@ -1,6 +1,6 @@
 ---
 title: "Gmail Multiple Inboxes: Build an Action Dashboard"
-description: "Set up Gmail multiple inboxes as a dashboard with Action, Waiting and Read later panels. Includes copy-paste searches and a daily routine."
+description: "Set up Gmail multiple inboxes as a work dashboard: Action, Waiting and Read later panels, more searches to paste for your job, and a daily routine."
 date: 2026-12-25
 category: gmail
 keyword: gmail multiple inboxes
@@ -8,13 +8,13 @@ keywords: [multiple inboxes gmail setup, gmail multiple inboxes search query, gm
 imageAlt: "A row of white mailboxes beside a road, with one green mailbox at the end"
 takeaways:
   - "Multiple inboxes adds panels to your Gmail inbox, and each panel shows the results of a search you write."
-  - "Three panels are enough to start: Action (`is:starred`), Waiting (`label:waiting`) and Read later (`label:read-later`)."
+  - "Gmail allows up to five panels. Three are enough to start: Action (`is:starred`), Waiting (`label:waiting`) and Read later (`label:read-later`)."
   - "You can only set it up on a computer. It is not among the inbox types in the Gmail phone apps."
   - "Panels only work if you archive. Once an email is starred or labeled, take it out of the main inbox."
   - "If you need sections on a phone, use Priority Inbox, which the Gmail app does offer."
 faq:
   - q: "What is Multiple inboxes in Gmail?"
-    a: "Multiple inboxes is a Gmail inbox type that adds extra sections to your inbox page. Each section shows the emails that match a search you choose, such as is:starred or label:waiting. It does not create new email addresses or move any mail. You are looking at the same mailbox through several saved searches at once."
+    a: "Multiple inboxes is a Gmail inbox type that adds up to five extra sections to your inbox page. Each section shows the emails that match a search you choose, such as is:starred or label:waiting. It does not create new email addresses or move any mail. You are looking at the same mailbox through several saved searches at once."
   - q: "How do I set up multiple inboxes in Gmail?"
     a: "On a computer, open Gmail and click Settings. Next to Inbox type, choose Multiple inboxes, then click Customize. For each section, enter a search and a section name. Set the maximum page size, which is how many emails each section shows, choose a position for the sections, and click Save Changes. You cannot do this setup in the phone app."
   - q: "Can I use multiple inboxes in the Gmail app?"
@@ -26,11 +26,11 @@ faq:
 quote: "When I'm clearing a backlog I skip the inbox and go through a link straight to my starred mail. If I can see new messages landing, I'll read those instead. New email is shiny. The one I starred last week is just work."
 cta:
   heading: "The same dashboard, already built"
-  text: "BearlyMail works on top of Gmail and scores each email from 0 to 100, so its Action view is a list in priority order. It is a paid app and Multiple inboxes comes free with Gmail, so try the panels first if you are happy to do the sorting."
+  text: "BearlyMail works on top of Gmail and gives each email a priority score, so its Action view is a list in priority order. It is a paid app and Multiple inboxes comes free with Gmail, so try the panels first if you are happy to do the sorting."
   inline: "In BearlyMail the three panels come ready made: Triage for new mail, Action for starred to-dos, and Follow Up for people who owe you an answer. There are no searches to write."
 ---
 
-Gmail multiple inboxes is an inbox type that puts extra panels on your inbox page, each showing the results of a search you write. Set up three of them (what you need to do, what you are waiting for, and what you want to read) and your inbox page becomes a dashboard. To turn it on, open Gmail on a computer, click **Settings**, choose **Multiple inboxes** next to "Inbox type", then click **Customize**.
+Gmail multiple inboxes is an inbox type that puts extra panels on your inbox page, each showing the results of a search you write. Set up three of them (what you need to do, what you are waiting for, and what you want to read) and a busy work inbox opens as a dashboard. To turn it on, open Gmail on a computer, click **Settings**, choose **Multiple inboxes** next to "Inbox type", then click **Customize**.
 
 The name misleads people. This feature has nothing to do with adding a second email account. It shows one mailbox through several windows.
 
@@ -52,15 +52,15 @@ Go back to your inbox to see the new panels. If one is empty, the likely reason 
 
 This version takes about five minutes to build.
 
-| Panel name | Search to paste | What belongs there |
-| --- | --- | --- |
-| Action | `is:starred` | Emails only you can deal with |
-| Waiting | `label:waiting` | Threads where someone owes you an answer |
-| Read later | `label:read-later` | Newsletters and long reads |
+| Panel name | Search to paste | What belongs there | An account manager might see |
+| --- | --- | --- | --- |
+| Action | `is:starred` | Emails only you can deal with | A client's contract changes, a refund to approve |
+| Waiting | `label:waiting` | Threads where someone owes you an answer | Legal's view on clause 4, a supplier's quote |
+| Read later | `label:read-later` | Newsletters and long reads | A vendor's product update, an industry report |
 
 **Action** needs no preparation, because every Gmail account already has stars.
 
-**Waiting** and **Read later** each need [a label](https://support.google.com/mail/answer/118708?hl=en) before their searches can find anything. In the left sidebar, next to "Labels", click **Create new label**, name it, and click **Create**. Make one called `waiting` and one called `read-later`.
+**Waiting** and **Read later** each need [a label](https://support.google.com/mail/answer/118708?hl=en) before their searches can find anything. Click **Create new label** beside "Labels" in the sidebar, name it, and click **Create**. Make one called `waiting` and one called `read-later`.
 
 Google suggests something close to this itself. Its [Learning Center](https://support.google.com/a/users/answer/9282734?hl=en) describes labels called action, follow-up and later, with an inbox section for each, and a 30-minute triage session every morning.
 
@@ -68,11 +68,9 @@ Google suggests something close to this itself. Its [Learning Center](https://su
 
 You could use an `action` label instead, and Google's version does. Stars are quicker: one click on the message, or `s` on the keyboard, and it shows up in the panel. The Starred view is also easy to reach on your phone, where the panels do not exist. If you already use stars for something else, or you have set up [our label system](/blog/gmail-labels/), make the search `label:action` instead.
 
-<!-- quote -->
-
 ## Using the dashboard every day
 
-A dashboard only helps if mail moves through it. The key habit is archiving. When an email has a star or a label, it appears in its panel, so it no longer needs to sit in the main inbox as well. Try it on one message first: star it, archive it, and check that it still shows under Action.
+A dashboard only helps if mail moves through it, and the key habit is archiving. Once an email has a star or a label, it appears in its panel and has no reason to stay in the main inbox as well. Google's own guide to this layout confirms that [an archived email stays in its panel](https://workspace.google.com/blog/productivity-collaboration/because-you-asked-how-create-workflow-dashboard-gmail) for as long as it matches that panel's search.
 
 For each new email, make one move:
 
@@ -104,18 +102,24 @@ Once the basic three are part of your day, you can swap in others. Each of these
 
 | Panel | Search | Good for |
 | --- | --- | --- |
-| New from people | `is:unread category:primary` | Seeing personal mail apart from marketing (test this one, see below) |
-| Key people | `is:unread {from:amy@example.com from:sam@example.com}` | A manager, a big client, a co-founder |
-| This week's files | `has:attachment newer_than:7d` | Reviewing documents |
+| Outside the company | `is:unread from:(-@example.com) -unsubscribe` | Customers, suppliers and candidates, who may have no other way to reach you. Put your own domain in |
+| Key people | `is:unread {from:amy@example.com from:sam@example.com}` | Your manager, your largest client, a cofounder |
+| This week's files | `has:attachment newer_than:7d` | Contracts, decks and spreadsheets to review |
+| Review requests | `label:review-requests is:unread` | Work that is stuck until you approve it, once [a filter labels it](/blog/engineering-manager-email/) |
 | One project | `label:website-relaunch is:unread` | A project with heavy traffic |
 | Coming back soon | `in:snoozed` | Checking what you have snoozed |
-| One address | `deliveredto:username@example.com` | Mail that reaches you through a particular address |
+| A shared address | `deliveredto:billing@example.com` | Mail sent to an address that forwards to you |
 | Old starred mail | `is:starred older_than:14d` | Finding tasks you are avoiding, in email that is over two weeks old |
 
-Before you save one:
+Your job may also suit different names. A product manager could split Action into [Decide and Input](/blog/product-manager-email/), so that a choice only they can make is not buried among requests for facts.
 
-- **Test it in the search box.** If the results look right there, they should look right in the panel. Take extra care with `category:primary`. Google describes the `category:` searches for people who use inbox categories, and this layout replaces the tabs.
-- **Watch for aliases.** Google notes that searching for a person's address also finds their aliases. Put the search in double quotes, as in `"from:john.doe@gmail.com"`, to match only that address.
+<!-- quote -->
+
+Before you save a search:
+
+- **Test it in the search box.** If the results look right there, they should look right in the panel.
+- **Check what it hides.** `-unsubscribe` keeps bulk mail out. It can also drop an invoice that a supplier's billing software sends with an unsubscribe link at the bottom, so keep reading the main inbox too.
+- **Watch for aliases.** Google notes that searching for a person's address also finds their aliases. Put the search in double quotes, as in `"from:john.doe@example.com"`, to match only that address.
 - **Expect some Drive mail.** A `from:` search also returns Drive sharing notifications from that person.
 
 For more ways to combine terms, see [Gmail search operators](/blog/gmail-search-operators/).
@@ -140,7 +144,7 @@ Work you owe other people tends to come back to you, because they ask for it. No
 Two habits keep it useful:
 
 1. **Label as you send.** In a new email, click **More options** at the bottom right of the compose window, then **Label**, and pick `waiting`. If you are replying, label the thread straight after you send, because you will not remember to do it later.
-2. **Remove the label when the answer arrives.** Select the thread, click the **Labels** icon at the top and uncheck `waiting`. Otherwise the panel fills with finished threads and you stop trusting it.
+2. **Remove the label when the answer arrives.** Open the thread's list of labels (`l`, or the **Labels** icon) and clear `waiting`. Otherwise the panel fills with finished threads and you stop trusting it.
 
 The label stays until you take it off, even after the person replies. For other approaches, see [how to track emails you are waiting on](/blog/track-emails-waiting-for-reply/).
 
@@ -152,9 +156,9 @@ The label stays until you take it off, even after the person replies. For other 
 
 **It takes the place of your tabs.** You choose [one inbox type at a time](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Moving to Multiple inboxes means leaving the Default layout with its Promotions and Social tabs. If the tabs are what keeps marketing out of your way, the page may feel busier than before.
 
-**Panels are easy to add and easy to ignore.** Five panels on one page is a wall of email. If you have not acted on a panel in two weeks, remove it.
+**Panels are easy to add and easy to ignore.** Google [allows up to five](https://blog.google/products-and-platforms/products/gmail/gmail-inbox-types/), which on one page is a wall of email. If you have not acted on a panel in two weeks, remove it.
 
-**You do the sorting.** The panels show what you have starred and labeled, and nothing decides that for you. If the sorting is the part that wears you out, another panel will not fix it. Send more of the predictable mail to filters, or look at a tool that ranks mail for you.
+**You do the sorting.** The panels show what you have starred and labeled, and nothing decides that for you. If the sorting is the part that wears you out, another panel will not fix it. Send more of the predictable mail to filters, or look at a tool that ranks mail for you. On a work account, your IT team may have to approve that tool first.
 
 ## Set it up now, judge it in two weeks
 
@@ -174,4 +178,6 @@ If the Action panel keeps growing, the layout is not the problem: you are taking
 - Google (2026). [Manage your emails with multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en). Gmail Help.
 - Google (2026). [Change your Gmail inbox layout: computer](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) and [Android](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (2023). [How to choose the best Gmail inbox type for your needs](https://blog.google/products-and-platforms/products/gmail/gmail-inbox-types/) (the limit of five panels). The Keyword.
+- Martin, L. M. (2024). [Because you asked: How to create a workflow dashboard with Gmail](https://workspace.google.com/blog/productivity-collaboration/because-you-asked-how-create-workflow-dashboard-gmail). Google Workspace blog.
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en), [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en), [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en) and [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.

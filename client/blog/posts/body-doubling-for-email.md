@@ -1,6 +1,6 @@
 ---
 title: "Body Doubling for Email: Clear Your Inbox With Company"
-description: "Body doubling for email means doing your inbox while someone works beside you. Get a 45-minute session plan, invite wording and an honest look at evidence."
+description: "Body doubling for email means doing your inbox while a colleague works beside you. Get a 45-minute session plan and a calendar invitation to copy."
 date: 2026-12-25
 category: adhd-email
 keyword: body doubling email
@@ -10,19 +10,19 @@ takeaways:
   - "Body doubling means doing a task in the presence of someone else, in person or by video."
   - "People who use it value it, but the two small lab studies we found came out differently and neither used email. Give it three sessions and judge for yourself."
   - "Run it in three parts: say your goal, work in silence, report back."
-  - "Your partner does not need to read, sort or comment on your email."
-  - "Protect privacy: do not share your screen, and take work email to a private spot."
+  - "The other person does not read or sort your email, and you do not have to explain why company helps."
+  - "Protect privacy: keep your screen to yourself, unless the email is one you both own."
 faq:
   - q: "What is body doubling for ADHD?"
     a: "It is working on a task while another person is present, to help you start, stay focused or finish. The other person can be in the room or on a video call, and usually does their own work. The idea comes from the ADHD and neurodivergent community. It is a self-help habit and does not treat ADHD."
   - q: "Does body doubling actually work?"
     a: "Nobody knows yet. People who use it say it helps. Two small lab studies came out differently: one with 26 people is reported to have found no significant difference on reading tests, while the 18 people in the other worked faster on a virtual building task. Neither used email. Try it three times and go by your own results."
   - q: "Can I body double online?"
-    a: "Yes. In the survey research, people described body doubles who were in person or remote, live or recorded, and known or unknown to them. For email, a video call with cameras on and microphones off is a simple setup. Say your goal at the start, mute, and unmute at the end to report what you did."
+    a: "Yes. In the survey research, people described body doubles who were in person or remote, live or recorded, and known or unknown to them. For email, use the video tool your company already has, with cameras on and microphones off. Say your goal at the start, mute, and unmute at the end to report what you did."
   - q: "What does the body double have to do?"
     a: "Very little. They show up on time, hear your goal, do their own quiet task, and ask how it went at the end. They should not coach you, check your progress every few minutes or look at your inbox. If you want help deciding what to answer, that is a different kind of session, so agree on it beforehand."
   - q: "What is an admin hour?"
-    a: "It is a set time when two or more people do their own dull admin together: email, bills, forms, bookings. It works like body doubling with a regular slot and a shared theme. Keep the group small, open with one sentence each about your goal, and finish on time so people are willing to come back."
+    a: "It is a set time when two or more people do their own dull admin together: email, expense claims, invoices, forms. It works like body doubling with a regular slot and a shared theme. Keep the group small, open with one sentence each about your goal, and finish on time so people are willing to come back."
 quote: "When a timer isn't enough to get me moving, another person usually is. Often I just tell someone I'm doing this one thing for 20 minutes, then report back. It's a slightly ridiculous amount of ceremony for a task that size, but it usually works, so I've stopped arguing with it."
 cta:
   heading: "Come to the session with your list ready"
@@ -30,29 +30,19 @@ cta:
   inline: "Flagging emails before a session is the step that is easy to skip. In BearlyMail, anything you star goes to an Action view sorted by priority, so your list for the first quiet block is already there."
 ---
 
-Body doubling for email means working through your inbox while someone else is present, in the room or on a video call, doing their own thing. You tell them what you plan to do, you both work quietly, and you report back at the end. Many people with ADHD say it helps them start tasks they would otherwise put off. **To try it, text one person now:** "Can we get on a call at 4:00 for 45 minutes? I need to do my email, and you can do whatever you've been putting off."
+Body doubling for email means working through your inbox while someone else is present, in the room or on a video call, doing their own work. You tell them what you plan to do, you both work quietly, and you report back at the end. Many people with ADHD use it to start tasks they would otherwise put off. **To try it, message one colleague now:** "Are you free for 45 minutes at 4:00? I need to clear some email, and you can do whatever you've been putting off. We'd be on a call, but on mute."
 
-Once they say yes, all you need is [the session plan](#how-to-run-a-45-minute-email-body-doubling-session). This is general information, not medical advice.
+Once they say yes, all you need is [the session plan](#how-to-run-a-45-minute-email-body-doubling-session). The [research is thin](#how-strong-is-the-evidence), and neither of the two lab tests we know of used email, so give it three sessions before you decide. This is general information, not medical advice.
 
 ## What is body doubling?
 
-A body double is a person whose presence helps you do something. They do not help with the task itself. If you have ever cleaned the kitchen only because a friend was sitting at the table, you have used one.
+A body double is a person whose presence helps you do something. They do not help with the task itself. If you have ever finished a report only because a colleague was still working at the next desk, you have used one.
 
-In a [2024 survey of 220 people](https://doi.org/10.1145/3689648), respondents described using the presence of others to start, stay focused on or accomplish a task. The double could be in person or remote, live or recorded, a friend or a stranger. People used it for studying, work, dishes, cleaning and exercise. Many had done it for years before hearing the term.
-
-### How strong is the evidence?
-
-Thin, and the few results point in different directions.
-
-**What people say.** The survey tells us how and why people do this, and stops there. A [2026 study](https://arxiv.org/abs/2603.17258) adds interviews with 22 adults who identify as having ADHD, 16 of them diagnosed. Many of them said they borrow structure from others, by working beside someone, keeping a shared routine or having a friend check in. That shows how much the people interviewed value company. It did not test whether any of this works, and it was not about email.
-
-**What happened in the lab.** A [2025 study](https://doi.org/10.1145/3663547.3759743) gave 26 people, with and without ADHD, reading tests with and without a body double. We could not open the paper itself. A [psychologist's review of the research](https://drlouiselegg.com/learn/does-body-doubling-work.html) says it found no statistically significant difference. A [second small experiment](https://arxiv.org/abs/2509.12153) came out the other way: 18 adults with diagnosed or self-identified ADHD laid virtual bricks faster with a double than alone, though they were not clearly more accurate. Laying virtual bricks is a long way from answering your landlord.
-
-So nobody can tell you in advance whether this will work for you. Finding out costs a few 45-minute sessions, and you can drop it if nothing changes.
+In a [2024 survey of 220 people](https://doi.org/10.1145/3689648), respondents described using the presence of others to start, stay focused on or accomplish a task. The double could be in person or remote, live or recorded, a friend or a stranger.
 
 ## Why might body doubling suit email?
 
-This part is our own reasoning. Email has a few features that company could plausibly help with.
+This part is our own reasoning.
 
 - **It has no natural start.** Nothing forces you to open the inbox at 2:00. A person waiting for you at 2:00 does.
 - **It is easy to drift away from.** One link leads to another. Having said your goal out loud gives you something to come back to.
@@ -71,15 +61,15 @@ Pick your goal before you meet. "Do my email" is too big. "Reply to the four peo
 | 0:05 to 0:20 | First quiet block | Nothing. Microphones off if you are on a call |
 | 0:20 to 0:25 | Break. Stand up, get water | "Two done. The third one is harder than I thought." |
 | 0:25 to 0:40 | Second quiet block | Nothing |
-| 0:40 to 0:45 | Report and book the next one | "Three sent, one needs a phone call. Same time next Tuesday?" |
+| 0:40 to 0:45 | Report and book the next one | "Three sent, one needs a phone call. Same time next Thursday?" |
 
-These timings are a suggestion. If 15 minutes is too long to sit with your inbox, use ten.
+If 15 minutes is too long to sit with your inbox, use ten.
 
 ### Before the session
 
 1. Flag the emails you plan to handle, so you do not spend the first block searching.
-2. Close other tabs and silence notifications.
-3. Keep paper beside you for stray thoughts. Write "book dentist" down and stay in the inbox.
+2. Close other tabs and silence notifications, chat included. Leave phone calls on, so an emergency can still reach you.
+3. Keep paper beside you for stray thoughts. Write "renew the design software" down and stay in the inbox.
 
 ### During the session
 
@@ -87,59 +77,75 @@ Do the easiest reply first to get moving. Then do the one you have been dreading
 
 ### At the end
 
-Report what happened, including "I opened it and couldn't answer it". That counts as information. Write down the first email for next time, then close the inbox while the other person is still there.
+Report what happened, including "I opened it and couldn't answer it". Write down the first email for next time, then close the inbox while the other person is still there.
 
 <!-- cta -->
 
 ## Who to ask, and what to say
 
-A good double is reliable and quiet, and will not judge the state of your inbox. That may not be your closest friend, if the two of you always end up talking.
+A good double is reliable and quiet, and will not judge the state of your inbox. That may not be the colleague you like best, if the two of you always end up talking.
 
-**To a friend:**
-
-> Want to do some boring admin together on Sunday at 4:00? We get on a call, say what we're each doing, mute while we work and check in at the end. 45 minutes and we're done. I've got emails to answer. Bring whatever you've been putting off.
+You do not have to say why you want company. "I get through email faster when someone else is working too" is enough, and [whether to mention ADHD](/blog/adhd-email-signature-disclaimer/) can stay a separate decision.
 
 **To a colleague:**
 
 > I'm blocking 2:00 to 2:45 on Thursdays to clear email. Would you like to do yours at the same time? No talking, we just keep each other company.
 
-**To a partner or roommate:**
+**The calendar invitation, once they say yes:**
 
-> Could you sit in here with your book for half an hour while I do my inbox? You don't need to help. It's easier for me to start if someone's around.
+> **Admin hour (45 minutes, mostly quiet)**
+> Thursdays, 2:00 to 2:45
+> Bring one dull job: email, expenses, a form you've been avoiding. At 2:00 we each say what we'll finish, then mute and work. Quick check-in at 2:20. At 2:40 we say how it went. Skip a week whenever you need to.
 
-If there is nobody to ask, work near other people in a library or a quiet cafe. Some people in the 2024 survey used YouTube videos, so a recording counts if it gets you going. There are online coworking groups too, where strangers work together on camera. We have not reviewed any of them, so check the cost, the rules and the privacy terms first.
+**To your manager, if the slot needs protecting:**
+
+> I'd like to keep 2:00 to 2:45 on Thursdays for email and admin, alongside Sam. I won't be watching chat, so please call if something can't wait. Does that work for you?
+
+**To someone in another company, if you work for yourself:**
+
+> Want to do some boring admin together on Friday at 4:00? We'd get on a call, say what we're each doing, and mute. I've got client emails to answer. Bring your invoices.
+
+If there is nobody to ask, work near other people in a library or a quiet cafe. Some people in the 2024 survey used YouTube videos, so a recording counts if it gets you going. There are online coworking groups too, where strangers work together on camera. We have not reviewed any of them, so check the cost and the privacy terms, and ask your employer before you join one from a work computer.
 
 ## Turn it into a weekly admin hour
 
 A regular slot means you do not have to organize each session from scratch.
 
-- **Fix the day and time.** Send a repeating calendar invitation.
+- **Fix the day and time.** Make the invitation above a repeating one.
 - **Keep it to two to four people.** Beyond that, the check-in uses up the session.
-- **Allow any dull task.** Bills, forms and bookings are all welcome.
-- **Agree on what happens when someone misses.** One option: the session goes ahead anyway and no one has to apologize.
 - **Finish on time.** People come back to things that end when they said they would.
 
-You still need a way to handle the days in between. The daily sessions in the [ADHD email management guide](/blog/adhd-email-management/) cover new mail, and the weekly hour can take on the awkward replies.
+For the days in between, the daily sessions in the [ADHD email management guide](/blog/adhd-email-management/) cover new mail. The weekly hour suits replies that are awkward but can wait a few days.
 
 ## Keep your inbox private
 
 Email is full of other people's information, so set some limits.
 
-- Do not share your screen. Company is the point, and nobody needs to see your messages.
-- In a cafe or library, sit with your back to a wall, or leave confidential mail for another time.
+- Do not share your screen. The exception is an email you both own, such as a joint answer to a client.
+- Even a colleague may not be allowed to see pay, hiring or contract details. Leave those emails for time alone.
+- In a cafe or library, sit with your back to a wall, and follow your employer's rules on where you can open work email.
 - On video, check that your screen is not reflected in a window or a pair of glasses.
-- For work email, follow your employer's rules on where you can open it.
 - When you report back, describe the task without naming people: "one tricky client reply" is enough.
+
+## How strong is the evidence?
+
+Thin, and the few results point in different directions.
+
+**What people say.** The 2024 survey tells us how and why people do this, and stops there. A [2026 study](https://arxiv.org/abs/2603.17258) adds interviews with 22 adults who identify as having ADHD, 16 of them diagnosed. Many of them said they borrow structure from others, by working beside someone, keeping a shared routine or having a friend check in. It did not test whether any of this works, and it was not about email.
+
+**What happened in the lab.** A [2025 study](https://doi.org/10.1145/3663547.3759743) gave 26 people, with and without ADHD, reading tests with and without a body double. We could not open the paper itself. A [psychologist's review of the research](https://drlouiselegg.com/learn/does-body-doubling-work.html) says it found no statistically significant difference. A [second small experiment](https://arxiv.org/abs/2509.12153) came out the other way: 18 adults with diagnosed or self-identified ADHD laid virtual bricks faster with a double than alone, though they were not clearly more accurate. Laying virtual bricks is a long way from answering a client.
+
+So nobody can tell you in advance whether this will work for you.
 
 ## When body doubling does not help
 
 **You feel watched.** Some people freeze when others are around. Try someone who is present but facing away, or a video call with your camera pointed at your hands.
 
-**You end up chatting.** Move the conversation to a fixed ten minutes after the session. If that fails, choose a double you know less well.
+**You end up chatting.** Move the conversation to a fixed ten minutes after the session.
 
-**The reply needs hard thinking.** The psychologist's review above points to older research on people in general, in which company slightly sped up simple, familiar tasks and got in the way of complex ones. Bring routine replies to the session, and book time alone for the email that needs a careful argument.
+**The reply needs hard thinking.** The psychologist's review above points to older research on people in general, in which company slightly sped up simple, familiar tasks and got in the way of complex ones. Bring routine replies to the session. For the email that needs a careful argument, book time alone, or write it together with someone who knows the subject.
 
-**You start relying on it.** If email only gets done with company, one cancellation can derail the week. Practice short solo sessions too. The first steps in [ADHD email paralysis](/blog/adhd-email-paralysis/) are designed for working alone.
+**You start relying on it.** If email only gets done with company, one cancellation can derail the week. Practice short solo sessions too, using the first steps in [ADHD email paralysis](/blog/adhd-email-paralysis/).
 
 **The problem is volume.** Company will not reduce the number of messages arriving. The [20-minute rescue plan for email overwhelm](/blog/adhd-email-overwhelm/) deals with the pile itself.
 
@@ -147,9 +153,9 @@ Email is full of other people's information, so set some limits.
 
 ## Try one session this week
 
-Send one of the messages above to one person, with a specific day and time. Flag three or four emails beforehand. After the session, ask yourself whether you started sooner or finished more than you would have alone. Try it three times before you decide, since the first one can be awkward.
+Flag three or four emails, then send one of the messages above with a specific day and time. After each session, ask yourself whether you started sooner or finished more than you would have alone. The first one can be awkward, so decide after the third.
 
-You will find more strategies to test in the [ADHD and email collection](/blog/category/adhd-email/).
+The [ADHD and email collection](/blog/category/adhd-email/) has more to test.
 
 ## Sources
 

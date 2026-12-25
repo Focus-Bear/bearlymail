@@ -1,16 +1,16 @@
 ---
-title: "How to Delegate Your Email (Gmail and Outlook)"
-description: "Delegate email the safe way: exact steps for Gmail and Outlook, what your delegate can and cannot see, and which messages to hand over first."
+title: "How to Delegate Your Email in Gmail, Outlook and Zoho Mail"
+description: "Delegate email the safe way: exact steps for Gmail, Outlook and Zoho Mail, what your delegate can see, and which messages to hand over first."
 date: 2026-12-25
 category: email-at-work
 keyword: delegate email
 keywords: [delegate email access outlook, delegate email gmail, email delegation vs forwarding, shared mailbox vs delegate access]
 imageAlt: "An old metal key in the round lock of a warm orange wooden door"
 takeaways:
-  - "Gmail and work or school Outlook accounts have built-in delegate access, so you never need to share a password."
+  - "Gmail, Zoho Mail and work or school Outlook accounts have built-in delegate access, so you never need to share a password."
   - "In Gmail, a delegate can read, send and delete all your mail. Google's help page lists no read-only option."
   - "In Outlook, you choose a level for each folder, and a new delegate cannot read your ordinary mail until you set one for the inbox."
-  - "On Google Workspace and Microsoft 365, delegates must belong to your organization, which matters if you hire an outside assistant."
+  - "On Google Workspace, Microsoft 365 and Zoho Mail, delegates must belong to your organization, which matters if you hire an outside assistant."
   - "Hand over low-risk mail such as scheduling first, and keep payments, HR, legal and personal matters out of the arrangement."
 faq:
   - q: "How do I delegate email access in Gmail?"
@@ -24,28 +24,26 @@ faq:
 quote: "Paying someone to do a job I could do myself still feels like a luxury. I pay for podcast editing anyway, because I dislike it and it eats time I need for better work. Email is the same. If you dread sorting it, that's a good enough reason to hand the sorting over."
 cta:
   heading: "Shrink the inbox before you share it"
-  text: "BearlyMail sorts your email into categories it learns, scores each message from 0 to 100 and drafts replies for you to check. If volume is the problem more than judgment, try that first and see how much is left for a person to do."
-  inline: "Access settles who can open the mailbox. It does nothing about how much arrives. With BearlyMail, mail that can wait comes in two, three or four deliveries a day, and new replies on threads you have starred are not held back."
+  text: "BearlyMail sorts your email into categories it learns, gives each message a priority score and drafts replies for you to check. If volume is the problem more than judgment, try that first and see how much is left for a person to do."
+  inline: "Access settles who can open the mailbox. It does nothing about how much arrives. With BearlyMail, mail that can wait comes in two, three or four deliveries a day, and the most urgent mail is not held back."
 ---
 
-To delegate email, use the delegate access built into Gmail or Outlook. It lets another person read and answer mail in your mailbox while signed in as themselves, so you never share a password and can remove them at any time. In Gmail you set it up under Settings, on the Accounts and Import tab. In Outlook you need a work or school account and the classic desktop app.
+To delegate email, use the delegate access built into Gmail, Outlook or Zoho Mail. It lets another person read and answer mail in your mailbox while signed in as themselves, so you never share a password and can remove them at any time. In Gmail you set it up under Settings, on the Accounts and Import tab. In Outlook you need a work or school account and the classic desktop app.
 
 Before you grant anything, spend five minutes on the [handover note](#a-handover-note-you-can-copy) further down. If you cannot fill it in, you are not ready to share the mailbox yet.
 
 ## Before you start: what will the delegate see?
 
-Gmail and Outlook differ more here than anywhere else.
-
 | | Gmail | Outlook |
 | --- | --- | --- |
-| Which accounts have it? | Personal, and Google Workspace if the administrator allows it | Microsoft 365 work or school accounts, not personal Outlook.com |
+| Which accounts have it? | Google Workspace if the administrator allows it, and personal Gmail | Microsoft 365 work or school accounts, not personal Outlook.com |
 | Can they read everything? | Yes, the whole mailbox | Depends on the folders you share and the level you set |
 | Can you give read-only access? | Not offered on Google's help page | Yes, with the Reviewer level |
 | Can they delete mail? | Yes | Editors can. Authors only what they created |
 | How does sent mail look? | The delegate's address is shown, unless an administrator has chosen otherwise | "Delegate on behalf of Owner" |
 | Can they use the built-in AI on your mail? | No, Gemini is not available to delegates | Yes, on anything they can open, if Copilot is switched on for their account |
 
-If your mailbox holds things a delegate must not see, sort that out before you click anything. Moving a message to a label in Gmail does not hide it from a delegate. The practical answer is a second address for sensitive matters, covered below.
+If your mailbox holds things a delegate must not see, sort that out first. Moving a message to a label in Gmail does not hide it from a delegate. The practical answer is a second address for sensitive matters, covered below.
 
 ## How to delegate email in Gmail
 
@@ -61,7 +59,7 @@ Your delegate then opens the invitation and clicks the confirmation link. The in
 
 ### Gmail's limits
 
-- **Numbers.** You can add up to 10 delegates on a personal account and up to 1,000 on a work or school account. About 40 can use a mailbox at once under typical use.
+- **Numbers.** Up to 1,000 delegates on a work or school account, of whom about 40 can be in the mailbox at once, and up to 10 on a personal account.
 - **Same organization only.** On a work or school account, delegates must be people in your organization, and an administrator must have [delegation switched on](https://knowledge.workspace.google.com/admin/gmail/let-users-delegate-access-to-a-gmail-account?hl=en). An outside virtual assistant will need an account there.
 - **Missing features.** Delegates cannot change your password, open your Google Account settings or chat as you. They also cannot attach files from Drive, or use Tasks, mail merge, spelling and grammar checks or Smart Compose in your mailbox.
 - **Phones.** A delegated mailbox has no background sync or notification settings on mobile, so do not count on your delegate seeing something urgent there.
@@ -84,7 +82,7 @@ If you only want help with meetings, new Outlook is enough. Open **Calendar**, s
 4. If you want them to have a record, select **Automatically send a message to delegate summarizing these permissions**.
 5. Select **OK**.
 
-Look at all five levels before you leave the window, because the defaults may surprise you. A new delegate [can edit your calendar but not read your mail](https://support.microsoft.com/en-us/office/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook-532e6410-ee80-42b5-9b1b-a09345ccef1b), apart from meeting requests and responses. The [levels](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook) are:
+Check all five levels before you leave the window. A new delegate [can edit your calendar but not read your mail](https://support.microsoft.com/en-us/office/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook-532e6410-ee80-42b5-9b1b-a09345ccef1b), apart from meeting requests and responses. The [levels](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook) are:
 
 - **Reviewer:** can read.
 - **Author:** can read and create, and can change or delete only what they created.
@@ -107,6 +105,12 @@ The permissions window also has a **Delegate can see my private items** box. It 
 
 To change or end the arrangement, open **Delegate Access** again, select the person, and choose **Permissions** or **Remove**.
 
+## How to delegate email in Zoho Mail
+
+Go to **Settings > Mail > Sharing and delegation > Mailbox delegation > Delegate**, enter the person's address and choose **Read** or **Write**. Read suits someone who covers for you, and your unread mail stays marked as unread. With Write they can also reply, tag and delete, and you choose the sender people see: their address, both names (**Send On Behalf**) or your address (**Send As**).
+
+[Zoho's help page](https://www.zoho.com/mail/help/mailbox-delegation.html) sets three limits: a paid plan, ten delegates at most, and only people in your organization.
+
 ## Email delegation vs forwarding vs a shared mailbox
 
 | Option | Good for | Drawbacks |
@@ -118,7 +122,7 @@ To change or end the arrangement, open **Delegate Access** again, select the per
 
 For a single category, a filter is the lighter choice. In Gmail, [add the forwarding address](https://support.google.com/mail/answer/10957?hl=en) first. Its owner has to confirm before anything is sent. Then create a filter that forwards the matching messages. It [works on new mail only](https://support.google.com/mail/answer/6579?hl=en), so send older messages yourself. Check your employer's policy before you forward work mail outside the company.
 
-If people write to a role and only reach you by accident, fix the address. A [shared mailbox in Microsoft 365](https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook) or a Google group lets several people answer as the team, and your own inbox then needs less delegating.
+If people write to a role and only reach you by accident, fix the address. A [shared mailbox in Microsoft 365](https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook) or a Google group lets several people answer as the team.
 
 <!-- cta -->
 
@@ -157,7 +161,7 @@ For handing over single messages instead of the whole inbox, see the [4 Ds of em
 - **Give sensitive mail another route.** Ask HR, your lawyer and your doctor to use an address that is not delegated, or to call.
 - **Agree on how payments are approved.** Nobody pays an invoice or changes a supplier's bank details because an email from your address said so. They call you on a number they already have.
 - **Secure your delegate's account.** Your mailbox is now only as safe as theirs, so ask them to turn on two-step verification.
-- **Watch for password-reset emails.** Anyone who can read your mail may be able to see reset links for other services. Use two-step verification on accounts that matter, with codes that do not arrive in this inbox.
+- **Watch for password-reset emails.** Anyone who can read your mail can see reset links for other services. Use two-step verification on accounts that matter, with codes that do not arrive in this inbox.
 - **Tell your correspondents.** A line in your signature such as "My assistant Sam helps manage this inbox" is fair to people who write in confidence.
 - **Check the rules.** Healthcare, legal, finance and education often have policies on who may read certain messages. Ask before granting access.
 - **Review access every quarter.** Remove anyone who has changed roles. When someone leaves, remove them the same day.
@@ -170,13 +174,14 @@ Once access is working, the daily routine matters more than the settings. The [s
 
 ## Set it up today
 
-Finish the handover note, move any sensitive correspondence to another address, then follow the steps for Gmail or Outlook. Book ten minutes on Friday to go through what your delegate was unsure about. You will find related guides in [email at work](/blog/category/email-at-work/).
+Finish the handover note, move any sensitive correspondence to another address, then follow the steps for your mail app. Book ten minutes on Friday to go through what your delegate was unsure about.
 
 ## Sources
 
 - Google. [Delegate & collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Google. [Let users delegate access to a Gmail account](https://knowledge.workspace.google.com/admin/gmail/let-users-delegate-access-to-a-gmail-account?hl=en). Google Workspace administrator help.
 - Google. [Automatically forward Gmail messages to another account](https://support.google.com/mail/answer/10957?hl=en) and [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
+- Zoho. [Mailbox delegation](https://www.zoho.com/mail/help/mailbox-delegation.html). Zoho Mail help.
 - Microsoft. [About delegates: allow someone to manage your mail and calendar](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook). Microsoft Support.
 - Microsoft. [Allow messages to be sent on your behalf when sharing a folder or mailbox](https://support.microsoft.com/en-us/outlook/sharing/allow-messages-to-be-sent-on-your-behalf-when-sharing-a-folder-or-mailbox). Microsoft Support.
 - Microsoft. [Share and access a calendar with edit or delegate permissions](https://support.microsoft.com/en-us/office/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook-532e6410-ee80-42b5-9b1b-a09345ccef1b). Microsoft Support.

@@ -1,6 +1,6 @@
 ---
 title: "Email Fatigue: Signs, Causes and What Helps"
-description: "Email fatigue is the worn-out feeling a constant inbox leaves behind. Learn the signs, what research links it to, and which fixes are worth trying."
+description: "Email fatigue at work is the worn-out feeling a constant inbox leaves behind. Learn the signs, find your cause with a one-day log, and fix that first."
 date: 2026-12-25
 category: email-overload
 keyword: email fatigue
@@ -25,12 +25,12 @@ quote: "I used to work until 9 pm, seven days a week. Now my work apps are block
 cta:
   heading: "Make email less tiring to get through"
   text: "BearlyMail takes some of the effort out of each message. It summarizes long threads, drafts replies that go out only when you press send, and keeps new mail, to-dos and threads you are waiting on in separate views."
-  inline: "BearlyMail does the holding back for you. Non-urgent email is grouped into two, three or four deliveries a day, so the middle of a task stays quiet. A message that scores 75 or more out of 100 still gets through."
+  inline: "BearlyMail does the holding back for you. Non-urgent email is grouped into two, three or four deliveries a day, so the middle of a task stays quiet. A message with a priority score of 75 or more still gets through."
 ---
 
 Email fatigue is the worn-out feeling that comes from handling a constant stream of messages. You reread the same email three times, put off easy replies and feel irritated by ordinary requests. To get past it, work out which part is tiring you (the volume, the interruptions, the pressure to respond, the lack of time off or the job itself) and fix that part first.
 
-One day of notes is enough to find your main cause. The fixes below are grouped by cause, so you only need to read the one that applies.
+[One day of notes](#find-your-cause-in-one-day) is enough to find your main cause. The fixes below are grouped by cause, so you only need to read the one that applies.
 
 ## What does email fatigue mean?
 
@@ -39,13 +39,13 @@ The phrase has two meanings, and search results mix them together.
 - **Workplace email fatigue** is what employees feel: tiredness from reading, sorting and answering messages all day.
 - **Marketing email fatigue** is what mailing lists suffer from: subscribers stop opening messages because there are too many.
 
-This article is about the first. It is an everyday phrase and not a diagnosis, and we found no agreed scale for measuring it. Researchers study close relatives of it instead, such as email load, emotional exhaustion and the urge to respond. Those are the studies used here.
+This article is about the first. It is an everyday phrase and not a diagnosis, and we found no agreed scale for measuring it. Researchers study close relatives of it instead, such as email load, emotional exhaustion and the urge to respond. Those are the studies used here, and [email stress at work](/blog/email-stress/) compares more of them.
 
 Email fatigue also differs from its neighbors. [Email overload](/blog/email-overload/) describes the inbox: more mail and more jobs than it can handle. [Email anxiety](/blog/email-anxiety/) describes dread about what is in it. Fatigue describes what is left of you afterward. You can have a tidy inbox, no particular dread, and still be tired of the whole thing.
 
 ## Signs of email fatigue at work
 
-There is no official checklist. These are patterns to look for, grouped by where they show up.
+No official checklist exists. These are patterns to look for.
 
 **In how you read**
 
@@ -72,13 +72,13 @@ We found no study of email fatigue itself, so this is pieced together from studi
 
 ### Volume, above all of one kind
 
-In [a 2024 paper on email load](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 444 people answered the same questions twice, two weeks apart. Those who felt more burdened by email the first time were a little more irritable the second time, for example when they came home tired. Time pressure and interruptions did not explain it away.
+In [a 2024 paper on email load](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 444 employees answered the same questions twice, two weeks apart. Those who felt more burdened by email the first time were a little more irritable the second time, for example when they came home tired. Time pressure and interruptions did not explain it away.
 
-In the paper's second survey, 257 people counted what was in their inboxes. Emails that handed over a task did not add to the burden. Emails that passed on information or arranged something did. So a day of forty updates and scheduling threads may wear you out more than a day with two large pieces of work in it.
+In the paper's second survey, 257 working people reported how many emails of each kind they get in a day. The number that handed over a task had no link with feeling burdened. The number that passed on information or arranged something did. So a day of forty status updates and scheduling threads may wear you out more than a day with two large pieces of work in it.
 
 ### The urge to answer right away
 
-Some people feel that a work message needs a reply at once, and it stays on their mind until they have sent one. The research name for this is [workplace telepressure](https://pubmed.ncbi.nlm.nih.gov/25365629/). In the surveys that first measured it, people who felt it more strongly also reported more burnout, more absence from work and poorer sleep. [Our guide to telepressure](/blog/workplace-telepressure/) covers where it comes from and what eases it.
+Some people feel that a work message needs a reply at once, and it stays on their mind until they have sent one. The research name for this is [workplace telepressure](https://pubmed.ncbi.nlm.nih.gov/25365629/). In the surveys that first measured it, people who felt it more strongly also reported more burnout, more absence from work and poorer sleep. [The telepressure article](/blog/workplace-telepressure/) covers where it comes from and what eases it.
 
 ### Evenings that never quite end
 
@@ -88,7 +88,7 @@ So "I only looked at my phone twice last night" may not be the reassurance it so
 
 ### Constant switching
 
-For a [2008 lab experiment](https://ics.uci.edu/~gmark/chi08-mark.pdf), 48 people, mostly students, answered sets of emails with and without interruptions. When they were interrupted they finished slightly sooner. They also felt more stress, frustration and time pressure, and the work took more effort. The emails got answered, but the answering cost more.
+For a [2008 lab experiment](https://ics.uci.edu/~gmark/chi08-mark.pdf), 48 people, mostly students, answered sets of emails with and without interruptions by phone or instant message. When they were interrupted they finished slightly sooner. They also felt more stress, frustration and time pressure, and the work took more effort.
 
 ### The job behind the email
 
@@ -108,10 +108,11 @@ Before you choose a fix, spend one normal workday collecting evidence. Keep a no
 
 An invented example:
 
-> 9:10 am, V. Eleven alerts from the project tool
+> 9:10 am, V. Eleven Jira notifications, one of them for me
 > 10:25 am, I. Lost my place in the budget when an alert popped up
-> 11:40 am, I. Same again, for a newsletter
-> 3:05 pm, P. Answered a question that could have waited
+> 11:40 am, I. Same again, for a vendor's newsletter
+> 3:05 pm, P. Left the proposal to answer a question that could have waited
+> 4:30 pm, J. Client wants two extra reports by Friday
 > 9:30 pm, E. Checked my phone during a movie, nothing new
 
 The next morning, count the codes. In the example, interruptions come first with two, so that is where this person should begin.
@@ -122,7 +123,7 @@ Want a head start? Take five minutes now, look at the last ten emails you opened
 
 ### Mostly V: cut the updates first
 
-Go for the mail that only informs you: newsletters, status reports, tool notifications. Unsubscribe from what you never read, and filter what you want to keep into a folder that you open once a day. Leave bills out of the filter, because an unpaid invoice is easy to forget once it is out of sight.
+Go for the mail that only informs you: newsletters, status reports, tool notifications. Unsubscribe from what you never read, and filter what you want to keep into a folder that you open at one set time. Leave bills and tool notices that name you out of the filter, because an unpaid invoice or a waiting review is easy to forget once it is out of sight.
 
 If a colleague sends you every small change, ask for fewer, bigger updates:
 
@@ -144,11 +145,9 @@ Not every study finds that checking less often helps. [Email batching](/blog/ema
 
 ### Mostly P: agree on reply times
 
-You may be hurrying for nobody. People tend to overestimate how soon a sender wants an answer, above all in the evening and on weekends, a pattern called [the email urgency bias](/blog/email-urgency-bias/). You can check your own guess by asking the two or three people you worry about most:
+You may be hurrying for nobody. People tend to overestimate how soon a sender wants an answer, more often in the evening and on weekends, a pattern called [the email urgency bias](/blog/email-urgency-bias/). You can check your own guess by asking the two or three people you worry about most:
 
 > When I get a non-urgent email from you, is a reply by the next working day all right? If something is quicker than that, please call me.
-
-If the answer is no, you at least know which emails are the quick ones.
 
 ### Mostly E: protect some time off
 
@@ -164,7 +163,7 @@ People who mentally switch off from work in their free time tend to report less 
 
 ### Mostly J: talk about the work
 
-No inbox habit creates more hours. Take your list of open requests to your manager and ask which should wait. Your one-day log is useful here, because "I had 14 new requests on Monday" is easier to act on than "I'm tired of email".
+No inbox habit creates more hours. Take your list of open requests to your manager and ask which should wait. Your one-day log is useful here, because "I had 14 new requests on Monday" is easier to act on than "I'm tired of email". If you run the business, use the same list to decide what to hand over or decline.
 
 ## What managers can do about email fatigue in the workplace
 
@@ -175,7 +174,7 @@ If several people on a team are worn out by email, individual fixes can only do 
 3. **Stop sending at night, or schedule it.** If you must send, add "for Monday, no need to look at this now".
 4. **Cc only people who need to act.**
 
-[Team email norms](/blog/team-email-norms/) has a version you can adapt and share.
+[Team email norms](/blog/team-email-norms/) has a version you can adapt and share, and [email management for managers](/blog/email-management-for-managers/) covers your own inbox.
 
 ## When it is more than email
 

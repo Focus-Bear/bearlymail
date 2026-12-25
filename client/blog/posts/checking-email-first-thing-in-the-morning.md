@@ -9,7 +9,7 @@ imageAlt: "A white cup of black coffee on a saucer, on a marble table"
 takeaways:
   - "If your work needs concentration and nobody is waiting on you, do one important task first and open email around 10:00."
   - "If overnight email can stop someone's work, look first for 10 minutes: emergencies, short answers to people who are stuck, then close it."
-  - "We found no experiment comparing morning email with later email, so be wary of anyone who calls it settled."
+  - "No experiment we know of compares morning email with later email, so be wary of anyone who calls it settled."
   - "Checking in bed is a separate habit from checking at your desk. You can read about a problem there, but you can rarely fix it."
   - "Choose your first task the evening before. Without one, the inbox will choose for you."
 faq:
@@ -24,13 +24,13 @@ faq:
 quote: "Nobody decides to spend a whole morning on email. During a stressful patch I'd open it as soon as I woke up, get absorbed, and suddenly it was midday. Part of the reason I built Focus Bear, my other app, was to keep me out of my inbox until I'd exercised and journaled. Good intentions weren't doing it."
 cta:
   heading: "Start with the overnight email that matters"
-  text: "Look at the high scores and stop there. BearlyMail rates every email from 0 to 100, so the urgent ones are easy to find. Star anything that needs a proper answer, and it waits in your Action view until your mid-morning session."
-  inline: "A 10-minute scan is easier to keep to when the routine mail hasn't landed yet. BearlyMail holds non-urgent email for the delivery times you choose and lets high-priority messages through immediately."
+  text: "Look at the high scores and stop there. BearlyMail gives every email a priority score, so the urgent ones are easy to find. Star anything that needs a proper answer, and it waits in your Action view until your mid-morning session."
+  inline: "A 10-minute scan is easier to keep to when the routine mail hasn't landed yet. BearlyMail holds non-urgent email for the delivery times you choose and lets the most urgent messages through right away."
 ---
 
-Skip checking email first thing in the morning if your work needs concentration and nobody is waiting on you: do one important task, then open the inbox around 10:00. If an overnight email could stop someone's work, look first, but only for 10 minutes. Deal with emergencies, send short answers to people who are stuck, and close it.
+Skip checking email first thing in the morning if your work needs concentration and nobody is waiting on you: do one important task, then open the inbox around 10:00. If overnight email can stop someone's work, such as a colleague abroad who needs your approval or a client whose system is down, look first, but only for 10 minutes. Deal with emergencies, send short answers to people who are stuck, and close it.
 
-We found no study that compares the two directly, so this is a judgment about your job. Four questions about your last two weeks will help you make it.
+Nobody seems to have tested the two side by side, so this is a judgment about your job. [Four questions](#how-to-decide-for-your-job) about your last two weeks will help you make it. If you know your answer, go straight to the [10-minute scan](#a-compromise-the-10-minute-morning-scan) or the [9:00 routine](#a-morning-email-routine-to-copy).
 
 ## Reasons not to check email first thing in the morning
 
@@ -52,9 +52,9 @@ We found no study that compares the two directly, so this is a judgment about yo
 
 **Not knowing can be distracting too.** If you can't settle until you have looked, two minutes of looking may cost less than an hour of wondering.
 
-**A later start is hard to keep up.** After a [month-long email challenge](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) at a Dutch financial firm, workers were asked which parts of it they wanted to keep. Two thirds chose leaving their notifications off. Only 13% chose starting the day without email, and the researchers took that to mean most people saw it as unworkable. Everyone was working from home at the time, and clients were the main reason they gave for breaking the rules, so your job may be different.
+**A later start is hard to keep up.** After a [month-long email challenge](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) at a Dutch financial firm, workers were asked which parts of it they wanted to keep. Two thirds chose leaving their notifications off. Only 13% chose starting the day without email, and the researchers took that to mean most people saw it as unworkable. Only about 30 people answered, all of them working mostly from home, and clients were the main reason they gave for breaking the rules.
 
-**Early email can be a method.** Tony Hsieh, the late Zappos CEO, [generally used the morning](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html) for his "Yesterbox" approach: work through yesterday's messages, and leave today's for tomorrow unless they can't wait. Yesterday's list has an end, which an open inbox never does. [Yesterbox](/blog/yesterbox/) explains how to run it. Google also [suggests a 30-minute morning triage](https://support.google.com/a/users/answer/9282734?hl=en) in its advice on keeping an empty Gmail inbox.
+**Early email can be a method.** Tony Hsieh, the late Zappos CEO, [generally used the morning](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html) for his ["Yesterbox" approach](/blog/yesterbox/): work through yesterday's messages, and leave today's for tomorrow unless they can't wait. Yesterday's list has an end, which an open inbox never does. Our guides for [founders](/blog/founder-email-management/) and [executives](/blog/email-management-for-executives/) also open the day with a short session, because a customer in trouble or a decision that holds up a team can't wait until 10:00.
 
 Neither side defends an open-ended morning scroll. The argument is over a limited look at 9:00 or a limited look at 10:00.
 
@@ -74,8 +74,9 @@ Answer these four questions about the last two weeks.
 | Someone was waiting on you most mornings | A full email session first, with an end time, then focused work |
 | It rarely mattered, but you can't settle without looking | The 10-minute scan. Move it 15 minutes later each week |
 | You do your best thinking in the afternoon | Email first is fine. Protect the afternoon |
+| Your first meeting starts at 9:00 | The scan before it. Your own work goes in the first gap |
 
-If the honest answer to question four is no, the trouble is how long you stay, more than when you look. Set a timer, whichever row you picked.
+If the honest answer to question four is no, the trouble is how long you stay, more than when you look. Give the session an end time, whichever row you picked.
 
 ## A compromise: the 10-minute morning scan
 
@@ -97,6 +98,8 @@ Star or flag that message so you find it again.
 
 Write down anything still on your mind, with a time: "Supplier complaint, 11:15." Then close the inbox. If the timer goes off mid-reply, save the draft and stop.
 
+Take a hypothetical product manager who finds 31 emails at 8:55. Two need her now: a customer can't log in and has a board demo at noon, and a designer in Lisbon is waiting for a yes on two screens. She passes the first to whoever is on call and tells the customer so, then answers the designer. A renewal quote gets a star and a note, "10:20". The other 28, mostly Jira and GitHub notices and threads she is copied on, stay unopened until 10:00.
+
 The scan doesn't replace your planned email sessions, and it does count as one more check. [How often should you check email](/blog/how-often-should-you-check-email/) will help you decide how many the day needs.
 
 To make it shorter still, put mail from key people in a VIP mailbox or a label and look there first. If it's empty, and your emergencies only ever come from those people, you are done.
@@ -111,12 +114,12 @@ Here is the "work first" version for a 9:00 start. Shift the times to fit your d
 | --- | --- |
 | Evening before, 5 minutes | Write down tomorrow's first task and its first step. Leave the file open |
 | Wake up to 9:00 | No work email. Phone alerts off, or limited to a few key people |
-| 9:00 to 9:55 | First task, inbox closed |
-| 9:55 to 10:00 | Stand up, get a drink |
+| 9:00 to 9:55 | First task, with email and chat closed |
+| 9:55 to 10:00 | Write down where you stopped, then stand up |
 | 10:00 to 10:40 | First email session: sort, reply, and give a time to anything longer |
 | Later | Two more sessions, around 1:00 and 4:00 |
 
-Don't skip the evening step. In the essay above, Newport says he spends ten to twenty minutes every evening planning the next day. Five is enough to choose one task, and without that choice the inbox will make one for you.
+Don't skip the evening step. In the essay above, Newport says he spends ten to twenty minutes every evening planning the next day. Five is enough to choose one task.
 
 A 10:00 session also gets you out before the crowd. Microsoft's [2025 workday report](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) calls 11 a.m. the most overloaded hour of the day, when messages, meetings and app switching pile up together.
 
@@ -125,8 +128,6 @@ If your hand reaches for the phone anyway, decide now what it will do instead: "
 ## What about checking email in bed?
 
 Treat this as a separate habit. A look at your desk can lead to action. A look under the covers mostly can't: you find out about the problem, then shower, eat breakfast and travel with it.
-
-If you do it, you have company. In the same Microsoft report, 40% of the people online in its workplace apps at 6 a.m. are reviewing email. (It's a share of the people already online at that hour, not of all workers.)
 
 To make it easier to skip:
 
@@ -142,7 +143,7 @@ If you often wake up dreading your inbox, [email anxiety](/blog/email-anxiety/) 
 
 Alternate, so that one quiet Friday doesn't decide it. Work first on Monday, Wednesday and Friday. Do the 10-minute scan first on Tuesday and Thursday. At noon each day, write down two things: whether your main task moved forward, and whether the timing of your first check caused anyone a problem.
 
-Five days won't prove anything, but they can show you enough to act on. If your main task moved on the work-first days and nobody was stuck, work first. If someone was stuck, note who it was, give them a faster way to reach you, and try another week.
+If your main task moved on the work-first days and nobody was stuck, work first. If someone was stuck, note who it was, give them a faster way to reach you, and try another week.
 
 ## Do this tonight
 
@@ -154,7 +155,6 @@ You can find more routines like this in our [focus and batching guides](/blog/ca
 
 - British Psychological Society (2016). [Release on the Future Work Centre email survey](https://www.sciencedaily.com/releases/2016/01/160104081249.htm). ScienceDaily.
 - Dwyer, L. (2017). [Why this CEO says you shouldn't check your email today](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html). CNBC Make It.
-- Google. [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.
 - Microsoft (2025). [Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Work Trend Index Special Report.
 - Newport, C. (2013). [Deep Habits: The Importance of Planning Every Minute of Your Work Day](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/).

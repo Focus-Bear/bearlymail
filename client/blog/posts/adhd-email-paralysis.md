@@ -14,7 +14,7 @@ takeaways:
   - "A rough reply today is more use to the reader than a polished one next month."
 faq:
   - q: "What is ADHD email paralysis?"
-    a: "It is an informal name for freezing in front of an email that you fully intend to deal with. You know what needs doing, you want to do it, and you still cannot begin. It is not a diagnosis, and people without ADHD know the feeling too. Small studies of students link inattention with putting things off, which may be part of the picture."
+    a: "It is an informal name for freezing in front of an email that you fully intend to deal with. You want to answer, and you still cannot begin. It is not a diagnosis, and people without ADHD know the feeling too. The US National Institute of Mental Health names procrastination among the things ADHD symptoms can lead to in adults, which may be part of the picture."
   - q: "Why can't I just reply to an email?"
     a: "Because a reply is rarely one step. You have to work out what is being asked, find information, decide, pick a tone and tolerate whatever feeling the message brings up. If any one of those is unclear or unpleasant, starting can stall. Look for the one part that is stuck and make that part smaller."
   - q: "How do I start an email when I feel frozen?"
@@ -44,17 +44,17 @@ You are not short of time, at least not at first. The email is open, and nothing
 
 | What it feels like | The real blocker | First step (two minutes or less) |
 | --- | --- | --- |
-| "I don't know what they want." | The ask is unclear | Write one line: "They want ___ by ___." If you cannot fill it in, reply with a question |
-| "I need to find something first." | Missing information | Write down the one thing you need and where it lives. Go and get only that |
-| "I don't know what to decide." | A decision, disguised as an email | Write the two options. Pick one, or ask the one person whose answer would settle it |
-| "I feel sick thinking about it." | Guilt, fear or anger | Type the greeting and the first plain sentence. Nothing else |
-| "There are too many." | Volume | Close the inbox view. Search for one sender and deal with that one message |
+| "I don't know what they want." (A forwarded thread with "Thoughts?" on top) | The ask is unclear | Write one line: "They want ___ by ___." If you cannot fill it in, reply with a question |
+| "I need to find something first." (Finance wants the number of a March invoice) | Missing information | Write down the one thing you need and where it lives. Go and get only that |
+| "I don't know what to decide." (A client asks you to move a deadline) | A decision, disguised as an email | Write the two options. Pick one, or ask the one person whose answer would settle it |
+| "I feel sick thinking about it." (A complaint you have left for two weeks) | Guilt, fear or anger | Type the greeting and the first plain sentence. Nothing else |
+| "There are too many." (Sixty unread after a day of meetings) | Volume | Close the inbox view. Search for one sender and deal with that one message |
 
 Naming the blocker helps because a vague task gives you nowhere to begin. "Reply to Priya" is vague. "Find the March invoice number" is something you can do on a bad day.
 
-This article stays with the single stuck email. If your row is the fourth, [ADHD and email anxiety](/blog/adhd-email-anxiety/) goes further into the feeling. If it is the fifth, use the [20-minute rescue plan for email overwhelm](/blog/adhd-email-overwhelm/). And if you cannot open the inbox at all, [ADHD email avoidance](/blog/adhd-email-avoidance/) begins there.
-
 <!-- quote -->
+
+This article stays with the single stuck email. If your row is the fourth, [ADHD and email anxiety](/blog/adhd-email-anxiety/) goes further into the feeling. If it is the fifth, use the [20-minute rescue plan for email overwhelm](/blog/adhd-email-overwhelm/). And if you cannot open the inbox at all, [ADHD email avoidance](/blog/adhd-email-avoidance/) begins there.
 
 ## How to get unstuck: the smallest possible start
 
@@ -98,15 +98,19 @@ Copy one, then change the details.
 
 One apology, one clause, then the content. For complete templates covering common situations, see [scripts for replying to emails with ADHD](/blog/adhd-replying-to-emails/).
 
+### If you have to write the first email
+
+A new message has no question to answer, so write the subject line first and put your request in it: "Approval needed by Friday: trade show budget". Then finish one sentence: "I'm writing because ___, and I need ___ by ___." Filled in, it might read: "I'm writing because invoice 1042 was due on December 1, and I need to know by Friday when it will be paid." Add a greeting and your name, and you can send it.
+
 <!-- cta -->
 
 ### If the steps do not move you, change the setting
 
+- **If it is due today, say you are stuck.** "I'm struggling to put this in writing. The short answer is yes. Can I call you for five minutes?" Then send a one-line email confirming what you agreed, so there is a record.
 - **Say it instead of typing it.** Use your phone's dictation and talk the reply as if leaving a voicemail. Tidy it afterward. The page is no longer blank by the time you edit.
-- **Pick the moment in advance.** "When I close my lunch container, I open the email from Priya and type her name." Across 642 tests, plans that tie an action to a cue helped people do what they intended ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)). We found none about email, and no good evidence in adults with ADHD, so see whether it works for you.
+- **Pick the moment in advance.** "When I close my lunch container, I open the email from Priya and type her name." [If-then plans](/blog/email-management-strategies/) like this one help people a little on average. We have not seen them tested well in adults with ADHD, so go by your own results.
 - **Lower the stakes of the draft.** Write the reply in a notes app first. A reply box with a send button feels final. A note does not.
-- **Switch channels.** If a two-minute phone call would settle it, call. Then send a one-line email confirming what you agreed, so there is a record.
-- **Get company.** Some people find it easier to begin with someone else in the room or on a call. [Body doubling for email](/blog/body-doubling-for-email/) has a session plan.
+- **Get company.** Some people start more easily with a colleague alongside, in person or on a call. [Body doubling for email](/blog/body-doubling-for-email/) has a session plan.
 
 ## A worked example
 
@@ -125,7 +129,7 @@ We found no study of people freezing in front of an email, with or without ADHD.
 
 **Some tasks are harder for anyone to start.** A large meta-analysis found that people delay most when a task is unpleasant, when its payoff is far off and when they doubt they can do it well ([Steel, 2007](https://pubmed.ncbi.nlm.nih.gov/17201571/)). A difficult email can be all three. Writing it is unpleasant. The reward for sending it is at best a quiet absence of trouble. And if it is already late, you may doubt that anything you write will make up for the delay.
 
-**Inattention and putting things off seem to go together.** Procrastination is not a diagnostic criterion for ADHD, but the US National Institute of Mental Health names it as something [ADHD symptoms can lead to](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know). Among 54 students, inattention went with more procrastination, while hyperactivity and impulsivity did not ([Niermann & Scheres, 2014](https://pubmed.ncbi.nlm.nih.gov/24992694/)). In 114 undergraduates, the link between ADHD symptoms and procrastination ran mainly through managing time and through organizing and problem-solving ([Bolden & Fillauer, 2020](https://pubmed.ncbi.nlm.nih.gov/31241415/)). These were students filling in symptom questionnaires, not adults with a diagnosis, so the findings are only suggestive.
+**ADHD symptoms and putting things off seem to go together.** Procrastination is not a diagnostic criterion for ADHD, but the US National Institute of Mental Health names it as something [ADHD symptoms can lead to](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know). In a study of 114 undergraduates, the link between ADHD symptoms and procrastination ran mainly through managing time and through organizing and problem-solving ([Bolden & Fillauer, 2020](https://pubmed.ncbi.nlm.nih.gov/31241415/)). These were students filling in questionnaires, not adults with a diagnosis, so the finding is only suggestive.
 
 A reply leans on exactly those skills. You have to organize a small problem and then begin on it, often with no outside deadline to push you.
 
@@ -155,7 +159,5 @@ Pick one stuck email and find its row in the table. Do the first step in that ro
 
 - Bolden, J., & Fillauer, J. P. (2020). ["Tomorrow is the busiest day of the week": Executive functions mediate the relation between procrastination and attention problems](https://pubmed.ncbi.nlm.nih.gov/31241415/). Journal of American College Health.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
-- Niermann, H. C. M., & Scheres, A. (2014). [The relation between procrastination and symptoms of ADHD in undergraduate students](https://pubmed.ncbi.nlm.nih.gov/24992694/). International Journal of Methods in Psychiatric Research.
-- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Solanto, M. V., et al. (2010). [Efficacy of meta-cognitive therapy for adult ADHD](https://pubmed.ncbi.nlm.nih.gov/20231319/). American Journal of Psychiatry.
 - Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin.

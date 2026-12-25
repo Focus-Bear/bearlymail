@@ -1,6 +1,6 @@
 ---
-title: "Sorry for the Late Reply: Getting Past Email Guilt"
-description: "Writing a \"sorry for the late reply\" email? Copy short, honest wording for replies that are days, weeks or months late, or that caused a problem."
+title: "Sorry for the Late Reply: Email Examples to Copy"
+description: "Writing a \"sorry for the late reply\" email? Copy short wording for a client, a colleague or your manager, from two days late to a delay that did damage."
 date: 2026-12-25
 category: email-psychology
 keyword: sorry for the late reply
@@ -21,28 +21,30 @@ faq:
     a: "Not if the question is still open. Check what has happened since, because the answer may have changed, then reply with one line of apology and the answer. If it was settled without you, a short note is still kind. Say that you are sorry you missed it and mention anything you can do now."
   - q: "What can I say instead of sorry for the delayed response?"
     a: "Try \"Thanks for bearing with me\" or \"Coming back to this now\", or begin with the answer. For a long gap, \"I didn't want to leave this unanswered\" is honest without being heavy. Choose one and keep it where you can copy it. If the delay caused trouble, though, say sorry."
+  - q: "How do I respond when someone apologizes for a late reply?"
+    a: "Accept it in a few words and carry on: \"No problem, thanks for coming back to me. Friday works.\" If the wait caused trouble, say so once and name what you need now: \"We've lost the Thursday print slot, so I need your approval by noon tomorrow.\" You do not have to lecture them, or pretend that it cost you nothing."
   - q: "Why do I feel so guilty about replying late?"
     a: "Perhaps because you care about the person, and perhaps because you assume they wanted an answer sooner than they did. Ask what the wait cost them. If it was little, one line of apology covers it. If it was a lot, a fuller apology is something you can act on. When guilt is there most days, talk to a doctor or therapist."
 quote: "My default answer to everything used to be \"Sure\", which is a very efficient way to end up owing people things. These days, if I'm late and the answer is no, I say no. It's more use to them than another \"leave it with me\" that goes nowhere."
 cta:
   heading: "Fewer newsletters between you and the people waiting"
-  text: "Newsletters and other non-urgent mail wait in BearlyMail for the delivery times you pick, two, three or four a day. A message that scores 75 or more out of 100 is let through at once, and so is a new reply on a thread you starred."
+  text: "Newsletters and other non-urgent mail wait in BearlyMail for the delivery times you pick, two, three or four a day. A message with a priority score of 75 or more is let through at once."
   inline: "When you know the answer but cannot face the wording, BearlyMail can summarize the thread and draft a reply. Cut the draft down and put the apology in your own words. It goes only when you press send."
 ---
 
 To write a "sorry for the late reply" email, apologize once in a few words, give the answer, and say what happens next:
 
-> Sorry for the slow reply. Yes, please order the blue ones. I'll send you the delivery address tomorrow.
+> Sorry for the slow reply. Yes, Tuesday works for the demo. I'll send the agenda tomorrow.
 
-Then stop. An ordinary late reply needs nothing more. If the wait cost the other person money, work or a deadline, you owe them a [fuller apology, with an example below](#when-your-delay-caused-a-problem).
+Then stop. An ordinary late reply needs nothing more. There are [seven more to copy](#examples-you-can-copy) below, for a client, a supplier, your manager and others. If the wait cost the other person money, work or a deadline, you owe them a [fuller apology](#when-your-delay-caused-a-problem).
 
-Is the message about a bill, a legal letter or something with a closing date? Call first, today if you can. Use the email to confirm what you agreed.
+Is the message about a contract, an overdue invoice, a legal letter or anything else with a closing date? Call first, today if you can. Use the email to confirm what you agreed.
 
 ## What to write when your reply is late
 
 ### The four parts
 
-1. **One line of apology.** "Sorry for the slow reply" will do.
+1. **One line of apology.** "Sorry for the slow reply" will do. For a new client or someone senior, the formal version is "I apologize for the delayed response."
 2. **The answer.** It is what they wrote to you for.
 3. **What happens next.** A date, an attachment or a question, such as "I'll send the figures by Wednesday."
 4. **Nothing else.** No second apology at the end.
@@ -56,13 +58,13 @@ Look for anything that has arrived since the first message: a follow-up, a chang
 | A day or two, not urgent | Nothing | None. Begin with the answer |
 | A week or two | A wait | "Sorry for the slow reply." |
 | A month or more | They may have worked around you | "I'm sorry this took me so long." |
-| Any length, with real damage | A missed deadline, extra work, a lost booking | A full apology |
+| Any length, with real damage | A missed deadline, extra work, a lost sale | A full apology |
 
-These windows are our own rule of thumb. On some threads a week is nothing. On others, such as a job application, two days is already long. Go by what your silence cost the other person, or could cost you.
+These windows are our own rule of thumb. On some threads a week is nothing. On others, such as a candidate with a second offer, two days is already long. Go by what your silence cost the other person, or could cost you.
 
 ### Examples you can copy
 
-**A day or two late:**
+**To a colleague, a day or two late:**
 
 > Hi Dana,
 >
@@ -72,25 +74,25 @@ These windows are our own rule of thumb. On some threads a week is nothing. On o
 
 There is no apology here. Adding one would only point at a gap Dana may not have noticed.
 
-**A week or two late:**
+**To a client, a week or two late:**
 
-> Hi Dana,
+> Hi Elena,
 >
 > Sorry for the slow reply. Yes, we can take on the March project. I'll send a draft scope on Friday, and you can tell me what's missing.
 >
 > Sam
 
-**A month or more late:**
+**To a partner, a month or more late:**
 
 > Hi Marcus,
 >
-> I'm sorry this took me so long. Yes, you can use the photos, as long as you credit the museum. The full-size files are attached.
+> I'm sorry this took me so long. Yes, you can use our logo and the quote in your case study. The logo files are attached, and I'd like to see the page before it goes live.
 >
-> If you've gone with other pictures in the meantime, that's fine. Just tell me, and I'll close the request.
+> If it has already gone out without us, that's fine. Just tell me, and I'll close the request.
 >
 > Sam
 
-**They had to remind you:**
+**To a supplier who had to remind you:**
 
 > Hi Luis,
 >
@@ -98,27 +100,27 @@ There is no apology here. Adding one would only point at a gap Dana may not have
 >
 > Sam
 
-**It is late, and the answer is no:**
+**To an event organizer, when the answer is no:**
 
-> Hi Priya,
+> Hi Aisha,
 >
 > I left this far too long, and I'm sorry. I can't join the panel. My colleague Nadia knows the subject well and is free that week. Shall I put you in touch?
 >
 > Sam
 
-**The moment has passed:**
+**To a former colleague, when the moment has passed:**
 
 > Hi Tom,
 >
-> In May you asked me for a reference, and I didn't answer in time. I'm sorry. I hope you got the place anyway. If you're applying for anything else, send me the form and the closing date, and you'll have it back within a week.
+> In May you asked me for a reference, and I didn't answer in time. I'm sorry. I hope you got the job anyway. If you're applying for anything else, send me the form and the closing date, and you'll have it back within a week.
 >
 > Sam
 
-**You still don't have the answer:**
+**To your manager, when you still don't have the answer:**
 
-> Hi Dana,
+> Hi Wei,
 >
-> Sorry I've kept you waiting. I need to check the dates with my manager, who is back on Tuesday. You'll hear from me on Wednesday, whatever she says.
+> Sorry I've kept you waiting for the budget number. Finance is checking one last line and will confirm it on Tuesday. You'll hear from me on Wednesday, with the final figure or our best estimate.
 >
 > Sam
 
@@ -126,17 +128,17 @@ There is no apology here. Adding one would only point at a gap Dana may not have
 
 One line is too thin here. Say what the delay cost them, in plain words and without defending it. Then offer the repair, say what will be different, and leave room for a call. If the damage is serious, call before you write.
 
-> Hi Dana,
+> Hi Petra,
 >
-> I'm sorry. You asked for our numbers last Monday and I didn't send them, so you had to book the room without them. Now it's too small, and you're the one left to sort it out.
+> I'm sorry. You asked me to approve the brochure last Monday and I didn't answer, so you lost the print slot, and you're the one who had to explain that to the printer.
 >
-> There will be 14 of us. I've called the venue, and they can move us to the larger room for another $80, which we'll pay. Is it OK with you if I confirm that today?
+> It's approved as it stands. I've called the printer, and they can run it on Thursday for another $180, which we'll pay. The brochures would still arrive before the trade show. Is it OK with you if I confirm that today?
 >
-> For the rest of this project, I'll answer anything about logistics by the end of the next working day. If you'd rather talk, I'm free after 3 this afternoon.
+> For the rest of this project, I'll answer anything that needs approval by the end of the next working day. If you'd rather talk, I'm free after 3 this afternoon.
 >
 > Sam
 
-If nothing can be repaired, say so and ask what would help now. At work, check with your manager before you offer to pay for anything, and before you put anything in writing about a contract or a legal deadline.
+If nothing can be repaired, say so and ask what would help now. Check with your manager before you offer to pay for anything, and before you put anything in writing about a contract or a legal deadline.
 
 ### If you would rather not say sorry
 
@@ -161,9 +163,9 @@ So shrink the reply to its original size and answer the question in the number o
 
 ## Do senders mind as much as you think?
 
-Sometimes they expect less speed than you assume. In [experiments by Laura Giurge and Vanessa Bohns](https://lbsresearch.london.edu/id/eprint/1928/), people imagined or recalled a non-urgent work email that reached them in the evening or on a weekend, and guessed that the sender was in more of a hurry than senders said they were. With messages like those, you may be starting the clock too early.
+Sometimes they expect less speed than you assume. When researchers asked about non-urgent work email that arrived in the evening or on a weekend, receivers [pictured more of a rush than senders reported](/blog/email-urgency-bias/). With messages like those, you may be starting the clock too early.
 
-The research has limits. During working hours the results were mixed, and the question was about expected speed, not about how a sender feels when the answer comes three weeks late. A long silence can count against you. When [managers rated job candidates](https://doi.org/10.1177/0093650210378229) who had answered an email after a day, after two weeks or not within a month, the delay affected how the candidates were judged, and how much it mattered depended on how strong they were otherwise. Our article on [email urgency bias](/blog/email-urgency-bias/) has the details.
+Three weeks is another matter, and a long silence can count against you. When [managers rated job candidates](https://doi.org/10.1177/0093650210378229) who had answered an email after a day, after two weeks or not within a month, the delay affected how the candidates were judged, and how much it mattered depended on how strong they were otherwise.
 
 A better question is what the sender could do without you. If they could carry on, your silence was probably a small thing in their week. If they were stuck, it was not, and the fuller apology is the right one. How bad you feel does not tell you which of the two it was.
 
@@ -186,9 +188,10 @@ There are more ready-made lines in our [email reply templates](/blog/email-templ
 
 - **Email was the wrong channel.** If someone needed an answer the same day and you were slow, agree on a faster route for next time.
 - **It keeps happening with the same person.** Another apology will wear thin. Tell them your normal reply window ("I answer email within two working days, so call if it's sooner"), or suggest a weekly call that replaces the thread.
+- **The people waiting report to you.** Give their routine questions [a place in your one-on-ones](/blog/email-management-for-managers/), so that fewer of them depend on your inbox.
 - **The backlog is too big to answer.** With hundreds of overdue messages, separate apologies are not realistic. [Email bankruptcy](/blog/email-bankruptcy/) explains how to clear the pile and what to tell people.
 - **You have ADHD, or wonder whether you do.** [ADHD and not responding to emails](/blog/adhd-not-responding-to-emails/) shows where replies get lost and how to stop the next one from slipping.
-- **Guilt or dread is there on most days.** If it affects your sleep, your work or the people around you, talk to a doctor or a mental health professional. This article is general information, not medical advice.
+- **Guilt or dread is there on most days.** If it affects your sleep, your work or the people around you, see a doctor or a therapist. What you read here is general information, not medical advice.
 
 ## How to need the apology less often
 
@@ -203,6 +206,5 @@ Pick one overdue email. Write the line of apology, the answer and the next step,
 
 ## Sources
 
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Kalman, Y. M., & Rafaeli, S. (2011). [Online pauses and silence: Chronemic expectancy violations in written computer-mediated communication](https://doi.org/10.1177/0093650210378229). Communication Research, 38(1), 54-69. Abstract.
 - You, Y., Yang, X., Wang, L., & Deng, X. (2020). [When and why saying "thank you" is better than saying "sorry" in redressing service failures: The role of self-esteem](https://doi.org/10.1177/0022242919889894). Journal of Marketing, 84(2), 133-150. Abstract.

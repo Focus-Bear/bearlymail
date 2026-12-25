@@ -27,7 +27,7 @@ quote: "A pile of flagged email is where my enthusiasm runs out. Finding them wa
 cta:
   heading: "Give each email session a clear pile to work through"
   text: "BearlyMail runs on top of your Outlook or Microsoft 365 account. New mail waits in a Triage view, and the emails you star move to a separate Action view sorted by priority, so undecided mail and owed work stay apart."
-  inline: "The awkward part of two or three passes a day is the mail that lands between them. BearlyMail holds non-urgent email until your next chosen delivery time and lets through high scorers and new replies on threads you starred."
+  inline: "The awkward part of two or three passes a day is the mail that lands between them. BearlyMail holds non-urgent email until your next chosen delivery time and lets the high scorers through."
 ---
 
 To reach inbox zero in Outlook, archive the backlog in one move, then give every recent message one decision: delete it, answer it, pass it on, or flag it for later. After the decision, archive it. The inbox then holds only mail you have not looked at yet, and the work you still owe lives on a task list.
@@ -36,23 +36,35 @@ Two Outlook features make this quick: Quick Steps, which bundle several actions 
 
 ## What inbox zero in Outlook means
 
-Merlin Mann coined the term in 2006. In [the excerpts that survive](https://edbatista.com/2006/04/inbox_zero.html), he tells readers to check mail in short scheduled "dashes" and to give each message a decision. It has since been read as a demand to answer everything all day long, which is a much more tiring idea. [Inbox Zero](/blog/inbox-zero/) covers the history and the method in general.
+For Outlook, a practical definition is: **no message stays in the inbox after you have read it.** A message you flagged and archived counts as processed. So does one you deleted without replying. Here is one pass through a made-up work inbox:
 
-For Outlook, a practical definition is: **no message stays in the inbox after you have read it.** A message you flagged and archived counts as processed. So does one you deleted without replying.
+| What arrived | Decision | Where it ends up |
+| --- | --- | --- |
+| A team newsletter | Delete | Deleted Items |
+| "Can you confirm Thursday at 2?" | Reply, which takes a minute | Archive |
+| An invitation to a project review | Accept it | Your calendar |
+| Six updates on tickets you follow | Skim the subjects and archive them together | Archive |
+| A CC on a thread that is already settled | None needed | Archive |
+| A supplier's question that belongs to finance | Forward it with one clear request | Archive |
+| A candidate's work sample to review by Friday | Flag it, due Friday | Archive, and your task list |
+| A customer wants a quote for 40 more seats | Say when they will have it, then flag it for today | Archive, and your task list |
 
-Microsoft's own advice is close to this. Its [best practices guide for Outlook](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) recommends the four Ds for every message in the inbox (delete, do, delegate, defer), with the aim of touching each message as few times as possible.
+Thirteen messages leave two tasks and an empty inbox. Nobody had to write the quote or read the work sample on the spot.
+
+Microsoft's own advice is close to this. Its [best practices guide for Outlook](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) recommends the four Ds for every message in the inbox (delete, do, delegate, defer), with the aim of touching each message as few times as possible. Where the idea began, and how it came to be read as a demand to answer everything, is in [Inbox Zero](/blog/inbox-zero/).
 
 ## Step 1: Clear the backlog in one move
 
 Do not process 4,000 old messages one by one. Microsoft's guide tells anyone with more than 20 messages in the inbox to [process the last week and move all the rest](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) to a single folder. "Yes, you can do this," it adds, "and it will feel great."
 
 1. Pick a cutoff. We suggest two weeks, which leaves a little more room for slow threads.
-2. Search the older mail for what may still be open: your manager, your most important contacts, and words such as "invoice" and "due". Flag what you find.
+2. Search the older mail for what may still be open: your manager, your biggest customers, and words such as "invoice", "contract" and "overdue". Flag what you find.
 3. Sort the inbox by date, select everything older than the cutoff (click the first message, hold **Shift**, click the last) and choose **Archive**.
+4. If you have **Focused** and **Other** tabs, repeat step 3 in the second one.
 
-Every account [has an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) or can be given one, and what you put there still turns up in search.
+Every account [has an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) or can be given one, and what you put there still turns up in search. At work, a retention policy can apply to that folder too, so ask IT whether old mail is deleted from it.
 
-If you would like to delete some of the pile, or you are low on storage, [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/) explains the tools for that.
+For searches you can paste in, or if you want to delete part of the pile to save space, see [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/).
 
 ## Step 2: Set up two Quick Steps
 
@@ -74,6 +86,8 @@ If you would like to delete some of the pile, or you are low on storage, [How to
 
 1. In **Mail**, on the **Home** tab, select **Create New** in the **Quick Steps** gallery.
 2. Name it, choose the actions with **Add Action**, and pick a **Shortcut key**.
+
+Classic Outlook has a head start: its gallery already contains **Done**, which marks a message complete, marks it as read and moves it to a folder. Outlook asks which folder the first time you use it. Choose Archive, use Done wherever this guide says Finished, and you only have Later to build.
 
 Three cautions. Microsoft [lists Quick Steps as only partially available](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) in new Outlook, so the action menu may be shorter than in classic. If you cannot find a flag action, flag the message by hand and use Finished. Personal Outlook.com accounts need a Microsoft 365 subscription for the feature. And a Quick Step cannot be undone with Ctrl+Z, so leave permanent deletion out of them.
 
@@ -101,33 +115,21 @@ Open the first message and ask one question: what does this need from me?
 
 1. **Nothing.** Delete it, or use Finished if you might want it again.
 2. **Under two minutes.** Do it now, then Finished. Microsoft's guide uses the same limit.
-3. **Someone else.** Forward it with a clear request, then Finished. Flag your sent message if you need to chase it.
+3. **Someone else.** Forward it with a clear request, then Finished. If you need an answer back, flag your sent message and [keep a list of what you are waiting for](/blog/track-emails-waiting-for-reply/).
 4. **More than two minutes.** Use Later.
 5. **Nothing until a date.** In new Outlook and on the web, [snooze it](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and it returns as new mail at the time you choose. Classic Outlook has no snooze for mail, so flag it with a date.
 
-Then take the next message, in order. If you are tempted to skip one because it is awkward, that is a Later: flag it and move on.
-
-Here is a made-up run of five messages:
-
-- A team newsletter: delete.
-- "Can you confirm Thursday at 2?": reply, Finished.
-- A contract to review by Friday: Later, then set the due date to Friday.
-- A CC on a thread that is already settled: Finished.
-- A supplier question that belongs to finance: forward, Finished.
-
-Five messages, one real task. [The 4 Ds of Email Management](/blog/4-ds-of-email-management/) goes further into the hard cases.
+Then take the next message, in order. If you are tempted to skip one because it is awkward, that is a Later: flag it and move on. [The 4 Ds of Email Management](/blog/4-ds-of-email-management/) works through the hard cases.
 
 ## Step 5: Work from the flag list
 
 If you archive flagged messages and never open the flag list, you have only hidden the work. So give the list its own slot, separate from processing. Try a 25-minute block straight after your first email pass.
 
-<!-- quote -->
-
 With an account hosted by Microsoft, flagged messages appear in the [**Flagged email** list in Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). Each one can be renamed, given a due date and added to My Day, and **Open in Outlook** takes you back to the message. In new Outlook and on the web, select **To Do** to see your lists without leaving the app.
 
 Set it up so that you will trust it:
 
-- **Rename the task to the next action.** "Re: Re: Q1 numbers" becomes "Send Priya the Q1 total".
+- **Rename the task to the next action.** "Re: Re: Q1 numbers" becomes "Send Priya the Q1 total by noon".
 - **Give it a date you mean.** A list where everything is due today tells you nothing.
 - **Look at it for a minute before you open the inbox.** Choose the one item that has to happen today, so that new mail does not choose for you. The work itself waits for its block.
 - **Review it weekly.** Clear flags for anything finished or no longer needed.
@@ -138,7 +140,9 @@ There are two limits: only flags in your primary mailbox sync, so shared mailbox
 
 You do not need to be at zero all day. Microsoft's guide suggests putting time for messages on your calendar like any other appointment. Try two or three passes a day, at times your colleagues can live with. Whether fewer checks also lower stress is less settled, and [Email Batching](/blog/email-batching/) goes through the studies.
 
-If your days are unpredictable, aim for zero once a week, on Friday afternoon for example, and let the inbox fill in between.
+<!-- quote -->
+
+If your days are unpredictable, aim for zero once a week, on Friday afternoon for example. In between, skim for anything that cannot wait and leave the rest.
 
 <!-- cta -->
 
@@ -146,13 +150,19 @@ If your days are unpredictable, aim for zero once a week, on Friday afternoon fo
 
 - **Too many folders.** If Finished asks you to choose among twenty folders, you will stop using it. One Archive folder and search is enough for most mail.
 - **Using read and unread as a to-do list.** Microsoft's guide calls the unread state unreliable, because moving to the next message, or a glance on your phone, marks mail as read. Use flags.
-- **Sorting in place of working.** If the inbox is empty and the flag list has not moved in three days, skip processing today and do two flagged items first.
+- **Sorting in place of working.** If the inbox is empty and the flag list has not moved in three days, do two flagged items before you process any more mail.
 - **Too much mail that should never arrive.** If most of a session goes on newsletters and notifications, fix that first with [Outlook rules](/blog/best-outlook-rules/).
 - **It makes you anxious.** The count can become one more thing to fail at. If that happens, one of the [alternatives to inbox zero](/blog/inbox-zero-alternatives/) may suit you better.
 
 ## Your first session
 
-Set a timer for 30 minutes. Do the quick search from step 1, archive everything older than two weeks, create the Finished and Later Quick Steps, and process from the top until the timer ends. If you do not reach zero, stop there and pick up at the same place tomorrow. Then open the flag list and choose the one item you will do first.
+Block 30 minutes and divide them like this:
+
+- **5 minutes:** search the old mail and flag what is still open.
+- **5 minutes:** archive everything older than two weeks.
+- **8 minutes:** build Finished and Later, and give each a shortcut.
+- **10 minutes:** process from the top. If you do not reach zero, pick up at the same place tomorrow.
+- **2 minutes:** open the flag list and choose the one item you will do first.
 
 Once the method feels normal, our [14 Outlook tips](/blog/outlook-email-management-tips/) cover the smaller things around it, such as search folders and delayed sending.
 
@@ -165,4 +175,3 @@ Once the method feels normal, our [14 Outlook tips](/blog/outlook-email-manageme
 - Microsoft Support. [Organize your inbox (quick start)](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox).
 - Microsoft Support. [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).
 - Microsoft Support (2026). [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook).
-- Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html).

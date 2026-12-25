@@ -1,6 +1,6 @@
 ---
 title: "ADHD Email Overwhelm: A 20-Minute Rescue Plan"
-description: "A timed plan for ADHD email overwhelm: set a 20-minute timer, sort by sender, make three piles, and stop when it rings. No inbox zero required."
+description: "A timed plan for ADHD email overwhelm at work: 20 minutes, three piles, three next steps on paper and one holding reply. No inbox zero required."
 date: 2026-12-25
 category: adhd-email
 keyword: adhd email overwhelm
@@ -8,7 +8,7 @@ keywords: [adhd and email overwhelm, adhd email overload, overwhelmed by email a
 imageAlt: "A white kitchen timer shaped like a chef with a mustache, standing on a ledge outdoors"
 takeaways:
   - "The goal of a rescue session is to find what needs you this week. The inbox can stay full."
-  - "Archive newsletters and promotions in groups, so one decision covers many emails. Leave banks, doctors, schools and employers for the next step."
+  - "Archive newsletters, promotions and tool alerts in groups, so one decision covers many emails. Leave customers, banks and anything official for the next step."
   - "Use three piles: needs me this week, can wait, never needed me."
   - "Give each of your top three emails a next step with a day and time attached."
   - "Stop when the timer rings, even if you are on a roll. A plan you can repeat beats a heroic afternoon."
@@ -26,11 +26,11 @@ faq:
 quote: "When it all gets too much, I start switching tasks every five minutes and finish none of them. It feels busy, which is the trap. Pushing on doesn't fix it. A short walk around the block with a piece of paper does, or ten minutes on a timer with exactly one job."
 cta:
   heading: "Start tomorrow with the sorting already done"
-  text: "BearlyMail gives every email a priority score from 0 to 100, sorts mail into categories it learns from your inbox, and shows what is new in one Triage view. The hunt for people who need you starts from a ranked list."
+  text: "BearlyMail gives every email a priority score, sorts mail into categories it learns from your inbox, and shows what is new in one Triage view. The hunt for people who need you starts from a ranked list."
   inline: "The rescue gets you through today. To slow the refill, BearlyMail holds non-urgent email and brings it in as a batch at two to four set times a day, instead of one message at a time."
 ---
 
-When ADHD email overwhelm has you staring at a full inbox and doing nothing, the way out is to stop trying to clear it. Set a timer for 20 minutes, sort by sender, and put what you find into three piles: needs me this week, can wait, and never needed me. Then stop when the timer rings.
+When ADHD email overwhelm has you staring at a full work inbox and doing nothing, the way out is to stop trying to clear it. Take 20 minutes, sort by sender, and put what you find into three piles: needs me this week, can wait, and never needed me. Stop when the timer rings.
 
 **If even that sounds like a lot, take one minute:** search for a newsletter you never read, select everything from it and archive it. You will have started the plan.
 
@@ -40,7 +40,7 @@ This is general information, not medical advice. If you have questions about ADH
 
 Make these decisions before you open your inbox, so there are fewer to make inside it.
 
-1. **Pick the stop time.** Twenty minutes, on a timer you can see. Judging time by feel can be harder with ADHD, which our guide to [time blindness and email](/blog/adhd-time-blindness-and-email/) looks at.
+1. **Pick the stop time.** Twenty minutes, on a timer you can see. Judging time by feel can be harder with ADHD, as [time blindness and email](/blog/adhd-time-blindness-and-email/) explains.
 2. **Pick the question.** For this session the only question is: "Who needs something from me this week?" Apart from one holding reply at the end, you are not replying, filing or unsubscribing.
 3. **Get paper and a pen.** You will write down three things at the end. Paper keeps you out of another app.
 4. **Close everything else.** One window, one inbox.
@@ -51,18 +51,18 @@ Make these decisions before you open your inbox, so there are fewer to make insi
 
 ### Minutes 0 to 5: sweep out what never needed you
 
-Go for newsletters, shop promotions and social network alerts. Nobody is waiting for you in there, and one decision can cover a whole group. This part is easiest on a computer. If you only have your phone, skip to minute 5.
+Go for newsletters, vendor promotions and alerts from tools you no longer check. Nobody is waiting for you in there, and one decision can cover a whole group. This part is easiest on a computer. If you only have your phone, skip to minute 5.
 
 **In Gmail:**
 
 1. Type `in:inbox category:promotions` in the search box and press Enter. If you spot something real on the first page, star it so you can find it again.
 2. Check the Select box above the list. If there is more than one page, Gmail offers a [link to select every match](https://support.google.com/mail/answer/7401?hl=en). Click it.
 3. Click Archive.
-4. Do the same with `in:inbox category:social`. If your Gmail does not sort mail into categories, search for one newsletter at a time by its sender's name.
+4. Take the tools that email you most, one at a time, such as `in:inbox from:notifications@github.com`. Star anything that asks you for something, so you can find it again, and archive the lot. If your Gmail does not sort mail into categories, do the same with each newsletter's name.
 
 **In the new Outlook or Outlook on the web:** open [Filter > Sort by](https://support.microsoft.com/en-us/outlook/mailbox-storage-limits-in-outlook-1) at the top of the message list and sort by sender. Click the first message in a group, hold Shift, click the last one, then right-click and choose Archive. When you finish, set the sort back to date, because the next step goes by date.
 
-Archived mail stays searchable, so you can get it back if you guess wrong. Leave anything from a bank, doctor, school, employer or government office where it is, even when it looks automated. You will look at those next.
+Archived mail stays searchable, so you can get it back if you guess wrong. Leave anything from a customer, a bank, a doctor, a government office or your own company where it is, even when it looks automated. You will look at those next.
 
 Do not unsubscribe now. That job suits a calmer day, and [the safe way to unsubscribe](/blog/how-to-unsubscribe-from-emails/) has its own steps. Today each click away from the inbox is a chance to lose the thread.
 
@@ -72,9 +72,9 @@ Go back two weeks, or a month if you have been away for longer. Read sender name
 
 - Your manager, your direct reports and your closest collaborators
 - Clients or customers
-- Anyone connected to money: payroll, invoices, bank, tax, landlord
-- Anyone connected to health, school or legal matters
-- Family and close friends
+- Anyone connected to money: a supplier's invoice, payroll, the bank, the tax office
+- Anyone connected to a contract, a legal matter or your health
+- Candidates, and anyone else waiting for a decision from you
 
 For each of these senders, open the most recent message, and an older one only if its subject line mentions money or a date. If it asks something of you with a deadline or a consequence, star or flag it. Those emails are your "needs me this week" pile. If you feel pulled to answer one, write the sender's name on your paper and keep going.
 
@@ -84,7 +84,9 @@ Everything you did not flag and did not archive is the "can wait" pile. Leave it
 
 Look at what you flagged. Choose the three with the nearest deadline or the highest cost if ignored. For each, write one line on paper:
 
-> Dana, budget numbers: reply with the Q1 figures, Tuesday 10:00.
+> Dana, budget: reply with the Q1 figures. Tuesday 10:00.
+> Riverside, contract: call Omar about clause 4. Tuesday 2:00.
+> Candidate with another offer: decide with Lee. Wednesday 9:30.
 
 Put the three times in your calendar before the session ends. Without a slot, a next step goes back to being something you hope to remember. If one of the three is due today, it becomes your first job after the timer. Anything else you flagged stays flagged for the next session.
 
@@ -106,7 +108,7 @@ When the timer rings, stop. Close the inbox.
 | --- | --- | --- | --- |
 | Needs me this week | A person or official sender asking for something with a deadline or consequence | Star or flag it; write a next step for the top three | A client asking for a quote by Friday |
 | Can wait | Mail with no near deadline, FYI threads, things you are copied on | Nothing. Leave it in the inbox | A colleague sharing meeting notes |
-| Never needed me | Newsletters, promotions, social alerts, expired invitations | Archive in groups | Forty sale emails from one shop |
+| Never needed me | Newsletters, promotions, tool alerts, expired invitations | Archive in groups | Forty promotions from one vendor |
 
 If you are unsure which pile a message belongs in, put it in "can wait". The rescue only has to catch the costly items. A fuller sorting method is in the guide to [email triage](/blog/email-triage/).
 
@@ -120,8 +122,6 @@ Before you close the inbox, decide when the next one is and tie it to something 
 
 An inbox is a list of other people's requests in the order they happened to arrive. To do anything with it, you have to keep several items in mind, rank them and pick one. That leans on working memory and planning. Across [83 studies](https://pubmed.ncbi.nlm.nih.gov/15950006/), groups with ADHD scored moderately lower on tests of both. The people tested were largely children and teenagers, and the authors stress that not everyone with ADHD has these weaknesses.
 
-There is a reason to aim small, too. In a [study of high-tech professionals](https://doi.org/10.1287/orsc.1100.0573), those who spent more time on email felt more overloaded, while those who got through more of it felt better able to cope. It is a correlation, and the study was not about ADHD. Still, a cleared group of promotions and one sent reply are progress you can see.
-
 A full inbox can also set off dread, or stop you cold in front of one message. [ADHD and email anxiety](/blog/adhd-email-anxiety/) covers the first and [ADHD email paralysis](/blog/adhd-email-paralysis/) the second.
 
 ## Where this plan does not work
@@ -129,7 +129,14 @@ A full inbox can also set off dread, or stop you cold in front of one message. [
 - **Shared or support inboxes.** If other people work from the same mailbox, archiving in groups can hide mail from them. Agree on the approach first.
 - **Legal, tax and medical mail.** Sender names can be unfamiliar and the cost of a miss is high. Search for those specific senders before you archive anything in bulk.
 - **Very large backlogs.** Twenty minutes finds this week's fires in an inbox of 10,000. It does not reset the inbox. For that, see the [shame-free reset for unread email](/blog/adhd-unread-emails/).
-- **Too much real work.** If the flagged pile is bigger than your week, sorting it better will not help. Take the list to your manager and ask what can wait, then look at [cutting what arrives](/blog/email-overload/).
+
+### If the flagged pile is bigger than your week
+
+Sorting it better will not help. Count the open requests, pick the ones you can finish, and send the choice to your manager:
+
+> I have nine open requests and time for five this week. I'd do these five: [list]. The other four would move to next week. Is there anything you would swap?
+
+Your manager only has to correct a ranking, which is quicker than making one. If you have no manager, rank the pile by [what two days of silence would cost](/blog/founder-email-management/). After that, look at [cutting what arrives](/blog/email-overload/).
 
 ## When to get more help
 
@@ -140,7 +147,6 @@ For the days that are not an emergency, the wider system in [ADHD email manageme
 ## Sources
 
 - Willcutt, E. G., Doyle, A. E., Nigg, J. T., Faraone, S. V., & Pennington, B. F. (2005). [Validity of the executive function theory of attention-deficit/hyperactivity disorder: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.
 - Microsoft. [Mailbox storage limits in Outlook](https://support.microsoft.com/en-us/outlook/mailbox-storage-limits-in-outlook-1). Microsoft Support.

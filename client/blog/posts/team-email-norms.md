@@ -26,7 +26,7 @@ faq:
 quote: "I don't answer everything the same day, and I had to learn to sit with that. What helps is knowing that if it were really urgent, they'd call. That only works if people know they're allowed to, so tell them. Out loud, more than once."
 cta:
   heading: "For the email your agreement can't reach"
-  text: "Clients and vendors never signed your team's page. BearlyMail works on each person's own account, on Gmail, Outlook, Zoho or another IMAP service, and gives every message a score from 0 to 100, so everyone can see which outside requests rank highest."
+  text: "Clients and vendors never signed your team's page. BearlyMail works on each person's own work account and gives every message a priority score, so each of you can see which outside requests to answer first. Nobody sees a colleague's mail."
   inline: "Once urgent things have their own channel, email can wait. BearlyMail delivers non-urgent email two, three or four times a day, at times each person chooses, and lets anything it scores 75 or more through immediately."
 ---
 
@@ -36,7 +36,7 @@ Below is a one-page agreement to copy, a note on each clause, the research you c
 
 ## A team email agreement you can copy
 
-Everything here is a suggested convention. None of the time windows come from research, so change the numbers to fit your work, and keep it to one page.
+Everything here is a suggestion. None of the time windows come from research, so change the numbers to fit your work, and keep it to one page. If your company has an official email policy, on security or how long mail is kept, that comes first.
 
 > **Our team email agreement**
 >
@@ -70,7 +70,7 @@ There is a decision table for the cases in between in [email vs Slack](/blog/ema
 
 ### Clause 3: cc and reply all
 
-The useful part is that a cc never requires a reply. Someone who is only copied can skim those messages once a day, because anyone who needs something from them has to move them to the To line first. The longer version, with wording for leaving a thread and for asking people to stop replying all, is in [CC and reply all etiquette](/blog/reply-all-and-cc-etiquette/).
+The useful part is that a cc never requires a reply. Someone who is only copied can skim those messages in one go, because anyone who needs something from them has to move them to the To line first. The longer version, with wording for leaving a thread and for asking people to stop replying all, is in [CC and reply all etiquette](/blog/reply-all-and-cc-etiquette/).
 
 ### Clause 4: subject tags
 
@@ -90,25 +90,23 @@ Two habits make tags work. Put the request in the first sentence of the body, an
 
 ### Clause 5: after hours
 
-People can write when it suits them, and nobody has to read it until they are back at work. That matters for anyone with flexible hours or colleagues in other time zones. Gmail and Outlook can both send a message at a later time you choose, which keeps evening work from landing in other people's evenings. In classic Outlook, the app has to stay open until the message goes.
+The wording leaves room for flexible hours and colleagues in other time zones. Gmail and Outlook can both send a message at a later time you choose. In classic Outlook, the app has to stay open until the message goes.
 
 Some countries have rules on this. In Australia, employees [can refuse out-of-hours work contact](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect) unless refusing would be unreasonable, and Ireland has a [code of practice](https://www.workplacerelations.ie/media/ck1pycc1/wrc-code-of-practice-right-to-disconnect.pdf) on the right to disconnect. Neither makes it unlawful to send the email. [Email after hours](/blog/email-after-hours/) compares the rules in more places. This is general information, not legal advice.
 
 ### Clause 6: status updates
 
-Status threads generate replies, and replies generate more replies. Moving status to a shared document, a project board or a single weekly summary email removes a whole category of internal email. It is easy to let slip, so name one person who keeps it up to date.
+Status threads generate replies, and replies generate more replies. Moving status to a shared document, a project board or a single weekly summary email removes a whole category of internal email. It is easy to let slip, so name one person who keeps it up to date. If you choose the weekly email, [email for product managers](/blog/product-manager-email/) has a four-line format to copy.
 
 ## Why do team email norms matter?
 
 If someone asks why this needs writing down, three findings help.
 
-**After hours, people guess wrong about speed.** In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people on the receiving end of a non-urgent evening or weekend email thought the sender was in more of a hurry than the sender was. One line saying it could wait narrowed the gap. An agreement says that line once, for everybody. Most participants were imagining or recalling an email, so nobody can say how big the gap is on your team.
+**After hours, people guess wrong about speed.** In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people on the receiving end of a non-urgent evening or weekend email thought the sender was in more of a hurry than the sender was. One line saying it could wait narrowed the gap. An agreement says that line once, for everybody. Everyone in the experiments was imagining or recalling an email, so nobody can say how big the gap is on your team.
 
 **Feeling on call is tiring, whatever the hours.** A [survey of 570 working adults](https://doi.org/10.1177/1059601120933143) linked an employer's expectation of after-hours monitoring with exhaustion and a worse balance between work and home. The time people put into that email was not the main driver. These are people's own reports, so they show a link and cannot prove a cause.
 
-**One person's new habit struggles on its own.** Several teams in a Dutch financial firm [were asked to handle email in no more than three batches a day for a month](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). They finished it less exhausted, but the gain was gone two weeks later. People who thought their workplace expected instant answers got the least from it, and the researchers' advice is to deal with that expectation first.
-
-A study of professionals with email on their phones called the wider pattern the ["autonomy paradox"](https://doi.org/10.1287/orsc.1120.0806). Being reachable anywhere gives each person more freedom at first. It also raises what everybody expects of everybody, and one person cannot lower that alone.
+**One person's new habit struggles on its own.** Four teams in a Dutch financial firm [were encouraged to handle email in no more than three batches a day for a month](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). At the end they described themselves as less worn out than the teams that had kept their usual habits. Two weeks later the difference had gone. People who thought their workplace expected instant answers got the least from it, and the researchers' advice is to deal with that expectation first.
 
 ## How to introduce the agreement
 
@@ -121,7 +119,11 @@ Do not just email it around. Book 30 minutes to talk it through.
 5. **Set a one-month trial** and put the review date in the calendar.
 6. **Managers go first.** If the manager sends [FYI] emails at 10 pm and praises instant replies, the written agreement loses.
 
-If you are not the manager, ask yours for clauses 1 and 2 as a one-month trial. They cost nothing and are easy to undo. If you do manage people, [email management for managers](/blog/email-management-for-managers/) covers your side of it.
+If you are not the manager, ask yours for clauses 1 and 2 as a one-month trial. They are easy to undo. If you do manage people, [email management for managers](/blog/email-management-for-managers/) covers your side of it.
+
+### What a one-month review might change
+
+Take a hypothetical consulting team of nine. After a month, clauses 3, 5 and 6 stay as written. Clause 1 has failed for client email, so they split it: four working hours for clients, one business day for each other. Nobody has used [DECISION], so it goes. Direct messages have turned into a second inbox, so clause 2 gains a line: "If tomorrow is soon enough, send an email."
 
 ## Where team email norms fall short
 
@@ -133,7 +135,7 @@ If you are not the manager, ask yours for clauses 1 and 2 as a one-month trial. 
 
 ## Start this week
 
-Paste the agreement into a shared document, change the numbers to something you believe, and bring it to your next team meeting as a draft. If you run out of time, agree on clauses 1 and 2 and leave the others for next month. Those two are what let people close their inbox for an hour.
+Paste the agreement into a shared document, change the numbers to something you believe, and bring it to your next team meeting as a draft. If you run out of time, agree on clauses 1 and 2, because those two are what let people close their inbox for an hour.
 
 More articles on working with colleagues over email are in the [email at work](/blog/category/email-at-work/) section.
 
@@ -142,6 +144,5 @@ More articles on working with colleagues over email are in the [email at work](/
 - Giurge, L. M., and Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Belkin, L. Y., Becker, W. J., and Conroy, S. A. (2020). [The invisible leash: The impact of organizational expectations for email monitoring after-hours on employee resources, well-being, and turnover intentions](https://doi.org/10.1177/1059601120933143). Group and Organization Management, 45(5), 709-740.
 - Wijngaards, I., Pronk, F. R., and Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions, 27, 100494.
-- Mazmanian, M., Orlikowski, W. J., and Yates, J. (2013). [The Autonomy Paradox: The Implications of Mobile Email Devices for Knowledge Professionals](https://doi.org/10.1287/orsc.1120.0806). Organization Science, 24(5), 1337-1357.
 - Fair Work Ombudsman, Australian Government. [Right to disconnect](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect).
 - Workplace Relations Commission, Ireland (2021). [Code of Practice for Employers and Employees on the Right to Disconnect](https://www.workplacerelations.ie/media/ck1pycc1/wrc-code-of-practice-right-to-disconnect.pdf).

@@ -25,7 +25,7 @@ quote: "I've found people much prefer clarity to empty promises. \"Not this quar
 cta:
   heading: "Keep the threads that need a decision in view"
   text: "BearlyMail summarizes long threads, so you can see what a 19-message debate wants from you. Star the ones that need your call and they wait in the Action view, sorted by priority."
-  inline: "BearlyMail keeps part of this list for you. Its Follow Up view shows the email threads where you are waiting on someone, so an unanswered question to Legal or Design stays visible after you have sent it."
+  inline: "BearlyMail keeps part of this list for you. Its Follow Up view shows the email threads where you are waiting on someone, so an unanswered question to Legal or Design comes back once the reply time you set has passed."
 ---
 
 The way to stay on top of product manager email is to stop using the inbox as the place where product information lives. Put decisions in a log, customer feedback in a tracker, open questions on a waiting-for list, and progress in one weekly update. What stays in the inbox is new mail and the few threads that need your answer today.
@@ -59,6 +59,8 @@ Sorting by sender is tempting, but for a PM the request tells you more than the 
 | Capture | Nothing back except thanks | Move to the tracker | Address form complaints |
 
 Everything else gets archived. In Gmail, labels plus the [multiple inboxes layout](/blog/gmail-multiple-inboxes/) will show Decide and Input in their own sections on one screen. In Outlook, [color categories](/blog/outlook-categories-and-flags/) do a similar job.
+
+Mail from your tools needs a setting more than a label. You will answer a comment on a ticket, a design file or a shared document in the tool, so have each one email you only when you are mentioned or assigned. The steps for Jira are in the [engineering manager guide](/blog/engineering-manager-email/#trim-jira-email).
 
 Work through Decide first. An unmade product decision tends to hold up several people, while an unanswered update request holds up nobody.
 
@@ -146,7 +148,7 @@ The head of marketing asks a third time because there is no reliable place to lo
 
 Put any request on its own line with a name and a date, since a request buried in a paragraph is easily missed. Keep past updates in one shared folder. When someone asks midweek, send a link to the latest one and a sentence about what has changed since.
 
-There is some support for cutting this kind of mail first. In a [2024 survey of 257 people](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), only the number of communication-related emails received went with feeling a high email load. The number of task-related emails did not. The survey was not about product managers, but status questions look to us like the first kind.
+There is some support for cutting this kind of mail first. In a [2024 survey of 257 people](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), only the number of emails that coordinate or pass on information went with feeling a high email load. The number of emails carrying tasks did not. The survey was not about product managers, but status questions look to us like the first kind.
 
 Expect a few weeks before the habit takes. If one senior person never reads the update, ask them what format they would read.
 
@@ -158,7 +160,7 @@ Expect a few weeks before the habit takes. If one senior person never reads the 
 | After lunch | 20 minutes | New Decide threads, Input, Update, then Capture |
 | Late afternoon | 15 minutes | Decide again, log the day's decisions, archive |
 
-Between sessions, make sure engineering and support know how to reach you for something that is on fire. If three sessions sound too few for your company, try five and close the inbox in between. [Email batching](/blog/email-batching/) covers the evidence, which is mixed. There is also a page on how BearlyMail applies to [product managers](https://app.bearlymail.com/for/product-managers).
+Between sessions, make sure engineering and support know how to reach you for something that is on fire. If three sessions sound too few for your company, try five and close the inbox in between. [Email batching](/blog/email-batching/) covers the evidence, which is mixed. BearlyMail, our own email client, has a page for [product managers](https://app.bearlymail.com/for/product-managers).
 
 ## When this approach is a poor fit
 
@@ -169,7 +171,7 @@ Between sessions, make sure engineering and support know how to reach you for so
 
 ## Close one thread today
 
-Find the longest thread in your inbox that argues about something already decided. Write the log entry, reply with the link, and archive it. Do the same with the next one that comes back, and the log will build itself from real questions. For other roles, browse [email at work](/blog/category/email-at-work/).
+Find the longest thread in your inbox that argues about something already decided. Write the log entry, reply with the link, and archive it. Do the same with the next one, and the log will build itself from real questions. For other roles, browse [email at work](/blog/category/email-at-work/).
 
 ## Sources
 

@@ -20,7 +20,7 @@ faq:
   - q: "How do I remember to follow up on emails I sent?"
     a: "Decide on a chase date at the moment you send. Then record it where it will alert you: a calendar entry, a snoozed copy of the message, or a waiting-for list you check every week. Include the person's name and what you need, so that future you can act on the reminder without rereading the whole thread."
   - q: "How do I stop losing track of time in my inbox?"
-    a: "Decide on the length before you open it and let a timer keep count, because an inbox has no natural end. Name the alarm after whatever comes next, such as 'leave for school'. If you keep running over, the plan is too tight. Time a few replies, then give yourself the minutes they really take."
+    a: "Decide on the length before you open it and let a timer keep count, because an inbox has no natural end. Name the alarm after whatever comes next, such as 'join the client call'. If you keep running over, the plan is too tight. Time a few replies, then give yourself the minutes they really take."
   - q: "What kind of reminder works for time blindness?"
     a: "One that interrupts you when you are free to act and names the action, such as 'send Priya the figures'. No reminder changes how you sense time. It only spares you from having to notice it for that one email. If you have swiped the same alert away twice, change its sound, its time or the place it appears."
 quote: "I once kept coding through a hissing pressure cooker until it blew lentil stew on the ceiling. So a polite little calendar pop-up was never going to be enough for me. I'm time blind, and standard alerts are too easy to ignore. I use louder ones and add big buffers."
@@ -30,28 +30,11 @@ cta:
   inline: "If keeping a list by hand is the part that slips, look at BearlyMail's Follow Up view. It collects the threads that are waiting on somebody else's answer, and you still choose when to chase."
 ---
 
-If ADHD time blindness makes you miss email follow-ups, stop relying on the feeling that it has been a while. Give every open email a date and a reminder outside your head: snooze the ones you owe, and put the ones you are waiting on in a list you check weekly. No system catches everything, but this one does not depend on you noticing that two weeks have gone by.
+If ADHD time blindness makes you miss email follow-ups, stop relying on the feeling that it has been a while. Give every open email a date and a reminder outside your head: snooze the ones you owe, and put the ones you are waiting on in a list you check weekly. No system catches everything, but this one does not depend on you noticing that the client's contract is two weeks late.
 
 It takes about 15 minutes to set up. If you have five, open your sent folder and write down three things you are still waiting for.
 
-This is general information, not medical advice.
-
-## What is time blindness, and is it real?
-
-"Time blindness" is everyday language for losing track of how much time has passed or misjudging how long things take. Many adults with ADHD use it about themselves. It is not a diagnosis, and it is not one of the official criteria for ADHD.
-
-The research nearby is about timing. A [meta-analysis of 55 studies](https://pubmed.ncbi.nlm.nih.gov/34923055/) found that people with ADHD had more trouble telling very short durations apart and were less accurate at estimating and producing short intervals. It has two limits:
-
-- **The tasks were tiny.** They covered milliseconds to several seconds. They do not measure whether "I'll reply this afternoon" turns into Thursday.
-- **Adult evidence is scarce.** A [review of a decade of adult studies](https://pubmed.ncbi.nlm.nih.gov/36833791/) turned up very few. Some showed a clear difficulty with estimating or managing time. Others could not confirm the link with estimating it.
-
-The lab findings fit what people describe, then, without fully explaining it.
-
-### Forgetting to reply is a memory problem too
-
-Psychologists have a name for remembering to do something later: prospective memory. One [small study](https://pubmed.ncbi.nlm.nih.gov/30927231/) gave 29 adults with ADHD and 24 adults without it a set of these tasks, in the lab and in daily life. When it came to plans people had made for themselves, the ADHD group remembered fewer and finished fewer.
-
-That fits the way a reply goes missing. You read the email, you mean to answer, and nothing brings it back. The message is marked as read, newer ones push it down, and the next time you think of it is when the other person writes again.
+This is general information, not medical advice. If you came for the science, [what research says about time blindness](#what-is-time-blindness-and-is-it-real) is near the end.
 
 ## Two kinds of dropped email
 
@@ -68,9 +51,9 @@ The second type is harder to notice. If you are late, the other person may nudge
 
 When you read something you cannot answer now, do not leave it sitting there as a reminder. Choose when it comes back.
 
-**In Gmail on a computer:** hover over the email, click [**Snooze**](https://support.google.com/mail/answer/7622010?hl=en) and choose when you want it back. Until then it is out of the inbox, and you can find it under **Snoozed**. At the time you chose, it reappears at the top. In the phone app, open the email and tap **More**, then **Snooze**.
+**In Gmail on a computer:** point to the email in the list, click [**Snooze**](https://support.google.com/mail/answer/7622010?hl=en) and choose when it should return. Until then it is out of the inbox and sits under **Snoozed**. At the time you chose, it reappears at the top. In the phone app, open the email and tap **More**, then **Snooze**.
 
-**In new Outlook and on the web:** right-click the message, select [**Snooze**](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and pick a time. Classic Outlook has no snooze, so use a [follow-up flag with a reminder](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up).
+**In Outlook on the web and new Outlook:** [**Snooze**](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) is on the right-click menu. Choose it and pick a time. Classic Outlook has no snooze, so use a [follow-up flag with a reminder](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up).
 
 Three habits make this work better:
 
@@ -80,9 +63,15 @@ Three habits make this work better:
 
 ## Fix 2: keep a waiting-for list
 
-A waiting-for list holds everything you need from other people. Paper, a notes app or a spreadsheet will do. Each line has four parts:
+A waiting-for list holds everything you need from other people. Paper, a notes app or a spreadsheet will do. Four columns are enough, and these three lines are made up:
 
-> **Who:** Marcus. **What:** signed contract. **Sent:** Dec 8. **Chase:** Dec 15.
+| Who | What I need | Sent | Chase |
+| --- | --- | --- | --- |
+| Marcus (client) | Signed contract, needed by Dec 18 | Dec 8 | Dec 15, with a calendar alert |
+| Finance | Approval for the trade show budget | Dec 9 | Dec 18, at the Friday check |
+| Print supplier | Quote for the brochures | Dec 10 | Dec 18, at the Friday check |
+
+If your team already tracks requests in a project tool or a CRM, put the chase date there and go through your own items every week. A second list is a second place to forget.
 
 The chase date does the work here, because it replaces the feeling that enough time has passed. Set it when you send, while you still remember how urgent it is.
 
@@ -100,7 +89,7 @@ Asking for a date makes your chase easier: "Could you send this by Friday? I'll 
 
 ### Let software hold part of it
 
-Gmail has [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), which bring some of your sent emails back up when they may need another message. Turn them on under **Settings > See all settings > General > Nudges** by checking **Suggest emails to follow up on**, then save your changes. Gmail decides what to bring back, so they are a safety net. Anything important still goes on your own list.
+Gmail has [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), which bring some of your sent emails back up when they may need another message. Turn them on under **Settings > See all settings > General > Nudges** by checking **Suggest emails to follow up on**, then save your changes. Gmail decides what to bring back, so they are a safety net. In Outlook you can [flag a message you sent](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and add a reminder, which puts the chase date on the email itself. Anything important still goes on your own list.
 
 For a comparison of approaches, see [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 
@@ -129,9 +118,9 @@ For other tones and situations, use these [gentle reminder emails](/blog/gentle-
 Follow-ups are one half of the problem. The other is opening email for five minutes and looking up an hour later.
 
 - **Use a timer you can see or hear.** Start it before you open the inbox.
-- **Set an alarm for the thing after email.** "Leave for the school run" is a better alarm label than "stop".
+- **Set an alarm for the thing after email.** "Join the 3:00 client call" is a better alarm label than "stop".
 - **Guess, then check.** Write down how long you think a reply will take, then note how long it took. After a week you will have real numbers to plan with.
-- **Do not open email in the ten minutes before you have to leave.** The message that needs twenty will be sitting there.
+- **Do not open email in the ten minutes before a meeting or a train.** The message that needs twenty will be sitting there.
 
 These are practical habits, not tested treatments. If email regularly swallows your workday, the session structure in [managing work email with ADHD](/blog/adhd-work-email/) may help.
 
@@ -148,6 +137,23 @@ These are practical habits, not tested treatments. If email regularly swallows y
 **You see the reminder and still cannot reply.** That is about starting or dread, not time. [Getting unstuck from email paralysis](/blog/adhd-email-paralysis/) is a better place to look.
 
 If losing track of time is affecting your job, money or relationships, raise it with a clinician who knows adult ADHD. Skills training is one of the things to ask about. [In a trial with 88 adults who had ADHD](https://pubmed.ncbi.nlm.nih.gov/20231319/), some spent 12 weeks in group sessions on managing time, getting organized and planning. Their attention problems eased more than those of people in a supportive therapy group.
+
+## What is time blindness, and is it real?
+
+"Time blindness" is everyday language for losing track of how much time has passed or misjudging how long things take. Many adults with ADHD use it about themselves. It is not a diagnosis, and it is not one of the official criteria for ADHD.
+
+The research nearby is about timing. A [meta-analysis of 55 studies](https://pubmed.ncbi.nlm.nih.gov/34923055/) found that people with ADHD had more trouble telling very short durations apart and were less accurate at estimating and producing short intervals. It has two limits:
+
+- **The tasks were tiny.** They covered milliseconds to several seconds. They do not measure whether "I'll reply this afternoon" turns into Thursday.
+- **Adult evidence is scarce.** A [review of a decade of adult studies](https://pubmed.ncbi.nlm.nih.gov/36833791/) turned up very few. Some showed a clear difficulty with estimating or managing time. Others could not confirm the link with estimating it.
+
+The lab findings fit what people describe, then, without fully explaining it.
+
+### Forgetting to reply is a memory problem too
+
+Psychologists have a name for remembering to do something later: prospective memory. One [small study](https://pubmed.ncbi.nlm.nih.gov/30927231/) gave 29 adults with ADHD and 24 adults without it a set of these tasks, in the lab and in daily life. When it came to plans people had made for themselves, the ADHD group remembered fewer and finished fewer.
+
+That fits the way a reply goes missing. You read the email, you mean to answer, and nothing brings it back. The message is marked as read, newer ones push it down, and the next time you think of it is when the other person writes again.
 
 ## Set it up in 15 minutes
 

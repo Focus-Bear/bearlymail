@@ -24,19 +24,13 @@ faq:
 quote: "During one stressful stretch I went straight to email when I woke up. I got into hyperfocus, looked up, and it was midday. Other people had planned my morning for me. If your first hour is the good one, spend it on something you picked."
 cta:
   heading: "Give your three sessions less to sort"
-  text: "BearlyMail works on top of Gmail, Outlook, Zoho Mail or another IMAP account. It scores each email from 0 to 100 and sorts it into categories, so you can start each session with the highest-scoring messages instead of the newest ones."
+  text: "BearlyMail works on top of your work mailbox, and your address stays the same. It gives each email a priority score and sorts it into categories, so you can start each session with the highest-scoring messages instead of the newest ones."
   inline: "Staying out of the inbox between sessions is the hard part. BearlyMail can deliver non-urgent email at the two, three or four session times you pick, and let anything it scores 75 or more through straight away."
 ---
 
 The best way to manage work emails is a routine you repeat every workday: open the inbox at planned times, sort everything before you answer anything, move real work onto your calendar, and spend the last ten minutes checking your promises. For a typical desk job, that means three sessions and roughly an hour and a quarter in total.
 
 If you have five minutes now, put those sessions in tomorrow's calendar and send your manager [the short note below](#agree-response-times-first) about how to reach you in between. Then read on for the routine hour by hour, the sorting rule, and how to adapt both if your job runs faster or slower. For folders, tools and long-term follow-up, see [how to manage email](/blog/how-to-manage-email/).
-
-## How much time on work email is normal?
-
-For an office job, an hour or more a day is nothing unusual. When researchers [logged the computers of 40 people](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one large company for about two weeks, email took an average of 1 hour 23 minutes a day. What stands out is how thinly it was spread. The median was 58 checks a day, and some very high counts pulled the average up to 77.
-
-So the routine below does not ask for much less email. It puts roughly the same time into three pieces instead of sixty. For more figures, including how many messages people get, see [time spent on email](/blog/time-spent-on-email/).
 
 ## The best way to manage work emails, hour by hour
 
@@ -53,6 +47,10 @@ This is an example for someone with a nine-to-five desk job, some meetings and n
 | 4:20 | **Session 3:** sort, answer, tidy | 20 min |
 | 4:40 | **Close:** promises, replies owed, tomorrow's first task | 10 min |
 
+### Is an hour and a quarter enough?
+
+It is close to what one group of office workers already spent. Researchers [logged the computers of 40 people](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) in the research division of a large company for about two weeks. Email took an average of 1 hour 23 minutes a day, broken into a median of 58 checks. The routine puts roughly the same time into three pieces instead of sixty. If you get far more mail than your colleagues do, compare your day with the figures in [time spent on email](/blog/time-spent-on-email/).
+
 ### Why not start the day with email?
 
 You can, if overnight messages often change your plans. In that case, scan for five minutes and then close it. The reason to begin with your own work is simple: the inbox is a list of what other people want, and it is easy to give it your best hour. The arguments on both sides are in [checking email first thing in the morning](/blog/checking-email-first-thing-in-the-morning/).
@@ -65,7 +63,7 @@ Close the tab or the app, and turn off email alerts on your computer and phone. 
 
 Some people find that with the alerts gone they check even more, just in case. If that happens to you, put a note with your next session time where you can see it. The settings for each device are in [turn off email notifications](/blog/turn-off-email-notifications/).
 
-Do not count on feeling calmer straight away. Studies of checking less often disagree about stress, and [email batching](/blog/email-batching/) goes through them.
+Do not count on feeling calmer straight away. The studies on stress disagree, and [email batching](/blog/email-batching/) goes through them.
 
 ## Sort first, answer second
 
@@ -119,7 +117,7 @@ If evenings are a struggle, [email after hours](/blog/email-after-hours/) covers
 
 ## Cut what arrives
 
-Every message that never arrives is one you do not have to sort. Make one of these changes each week:
+Make one of these changes each week:
 
 - **Filter the automatic mail.** Send newsletters and routine system notices to a "Read later" folder and skim it on Fridays. Leave out any alert you are expected to act on.
 - **Label cc mail.** If you are only copied, it can usually wait for one look a day. Keep it where you can see it, because people do put questions to someone in cc. [CC and reply all etiquette](/blog/reply-all-and-cc-etiquette/) has ways to get copied less.
@@ -148,6 +146,8 @@ The offer includes a way to reach you, which makes it easy to agree to. If the a
 | Deep work such as writing, coding or analysis | Two sessions, at 11:30 and 4:00. |
 | Shift or field work | One session at the start and one at the end, with a phone number for emergencies. |
 | Across time zones | Put a longer session where your hours overlap, and a sort at the start of your day. |
+
+Some inboxes need rules of their own before a routine helps. We have written up [lanes for founders](/blog/founder-email-management/), who get customers, investors and candidates in one list, [a decision log for product managers](/blog/product-manager-email/), [GitHub and Jira filters for engineering managers](/blog/engineering-manager-email/), and [a workday schedule for people with ADHD](/blog/adhd-work-email/) that includes a version for bad days.
 
 The routine will not fix a workload that is too big. If you sort well, close the inbox between sessions and still end most days with real requests unanswered, show your manager the list and ask which ones to drop.
 

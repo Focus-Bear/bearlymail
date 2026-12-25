@@ -24,13 +24,13 @@ faq:
 quote: "I've been the executive in this arrangement, and I was the weak link. There were people looking after our support inbox, and the deal was that they'd phone me about anything serious. I still went and looked, compulsively, for quite a while. If yours does the same, it probably isn't about you."
 cta:
   heading: "A first sort for someone else's inbox"
-  text: "BearlyMail learns categories from the mailbox and gives each email a score from 0 to 100, so the brief starts from a ranked list. It can summarize long threads and draft replies too. A draft goes out only when a person presses send."
+  text: "BearlyMail learns categories from the mailbox and gives each email a priority score, so the brief starts from a ranked list. It can summarize long threads and draft replies too. A draft goes out only when a person presses send."
   inline: "BearlyMail has a Follow Up view for threads where someone owes the mailbox a reply, and an Action view for starred mail. Ask your executive and your IT team before connecting any tool to a mailbox that is not yours."
 ---
 
 Email management for executive assistants depends on three things: labels that show who acts next, a one-page rulebook that says what you may answer or escalate, and a daily brief that lets your executive decide without opening the inbox. Set those up in the first week and refine them every Friday.
 
-All three are below, ready to copy, along with the harder parts: writing in another person's voice, keeping what you read to yourself, and spotting a request that is not from your boss at all. If you have five minutes now, send your executive the seven questions and ask for half an hour to go through them.
+All three are below, ready to copy, along with the harder parts: writing in another person's voice, keeping what you read to yourself, and spotting a request that is not from your boss. If you have five minutes now, send your executive the seven questions and ask for half an hour to go through them.
 
 ## Hold a 30-minute setup conversation first
 
@@ -66,7 +66,7 @@ Everything else is answered and archived, or just archived. The numbers keep the
 Three rules make the protocol work:
 
 - **One label per thread.** If two seem right, pick the one that names the next person to act.
-- **The inbox means "not sorted yet".** After each session it should be empty, or close to it.
+- **The inbox means "not sorted yet".** Label a thread and archive it in one go, so the inbox is close to empty after each session. Outlook categories leave the mail where it is, so there "no color" means not sorted.
 - **Your executive does not file.** They answer, decide or leave it, so you always know where a thread is.
 
 Filters can do the first cut on newsletters, system notices and calendar replies. In new Outlook, Microsoft [points assistants to two tools](https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook): a "has calendar invites" filter that finds meeting requests, and a rule for email received for others, which can move your executive's mail into its own folder. Agree on each rule with your executive, because one that hides the wrong sender is hard to notice.
@@ -85,8 +85,8 @@ The rulebook is one page, and it settles in advance what happens when you are un
 | Flight, hotel or car change | Fix it now, update the calendar, then tell her. |
 | Invitation to speak | 1-Decide, with the date, the audience and a suggestion. |
 | Document to sign | 1-Decide, with one line on what it commits her to. Never sign for her. |
-| Client complaint, or a journalist | Holding reply within the hour, then phone her. |
-| Invoice | Forward to Finance, archive. |
+| Client complaint, or a journalist | Holding reply as soon as you see it, then phone her. |
+| Invoice | Forward to Finance marked "not yet approved", then archive. |
 | New bank details, or a rush to pay | Do not act on the email. Phone the sender on a number you already have. |
 | HR, legal, medical, family | Leave unopened. Tell her it arrived. |
 
@@ -106,7 +106,7 @@ If you draft in your executive's voice, they should press send. Collect ten of t
 
 ### Keep what you read to yourself
 
-You will see things that most of the company never will. Settle three points early:
+Settle three points early:
 
 - **What should skip you.** Staff cases and pay, legal advice, board-only papers, unannounced deals and family matters need a second address or a phone call. "Leave unopened" is a weak barrier: in Gmail nothing stops you opening a message, and the subject line gives plenty away.
 - **Where mail may go.** Do not forward it to your own account, and ask IT before you paste any of it into an AI tool.
@@ -114,7 +114,7 @@ You will see things that most of the company never will. Settle three points ear
 
 ## Send a daily brief
 
-The brief is what lets your executive stay out of the inbox. Send it at the same time each day, before their first email session, and keep it to one screen:
+The brief is what lets your executive stay out of the inbox. Send it at the same time each day, before their first email session. Include requests that reached you by chat or in your own inbox, and keep it to one screen:
 
 > **Brief, Tuesday, December 8**
 >
@@ -153,13 +153,17 @@ Give each item in 4-Waiting a date when you add it, because a missed one embarra
 
 ## Scripts for awkward moments
 
+**A client is angry, and your executive is in a meeting:**
+
+> Thank you for telling us. Elena is in a meeting, and I will speak to her as soon as she is out. You will hear from one of us by 3 pm, even if we are still looking into it.
+
 **A meeting request gives no reason:**
 
 > Happy to find a time. So that I can book the right length, what would you like to come away with, and who else needs to be there?
 
 **A senior person demands to go around you:**
 
-> I will make sure Elena sees this today. If it cannot wait until 4 pm, please call me on the number below and I will interrupt her.
+> I will make sure Elena sees this today. If it cannot wait until 5 pm, please call me on the number below and I will interrupt her.
 
 **A reply is overdue and it is your executive's fault:**
 
@@ -179,7 +183,7 @@ Give each item in 4-Waiting a date when you add it, because a missed one embarra
 
 - **The executive keeps doing it themselves.** If they answer from their phone before you sort, some people will get two replies. Ask them to begin with the brief.
 - **You become the bottleneck.** When you are on leave, the inbox needs a named backup who has the rulebook and has practiced once.
-- **You are always on.** Someone else's important inbox can feel as if it needs watching all evening. Settle your hours in the setup meeting, and who people should call outside them. [Email after hours](/blog/email-after-hours/) has the evidence if you need to make the case, and the [guide for executives](/blog/email-management-for-executives/) covers their side.
+- **You are always on.** Settle your hours in the setup meeting, and who people should call outside them. [Email after hours](/blog/email-after-hours/) has the evidence if you need to make the case, and the [guide for executives](/blog/email-management-for-executives/) covers their side.
 
 ## Your first week
 
@@ -189,7 +193,7 @@ Give each item in 4-Waiting a date when you add it, because a missed one embarra
 - **Thursday:** draft three replies in their voice and compare them with what they would have written.
 - **Friday:** add the week's questions to the rulebook.
 
-Leave the old backlog alone until this is running. More guides for particular roles are in [email at work](/blog/category/email-at-work/).
+Leave the old backlog alone until this is running.
 
 ## Sources
 

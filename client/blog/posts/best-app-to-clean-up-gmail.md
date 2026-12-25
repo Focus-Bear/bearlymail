@@ -1,6 +1,6 @@
 ---
 title: "The Best Apps to Clean Up Gmail (and Free Built-in Options)"
-description: "The best app to clean up Gmail may be Gmail itself. See the free built-in tools first, then how Clean Email, Mailstrom and others compare on price and privacy."
+description: "The best app to clean up Gmail may be Gmail itself. Clear a work inbox with its free tools first, then compare Clean Email, Mailstrom and three others."
 date: 2026-12-25
 category: email-tools
 keyword: best app to clean up gmail
@@ -11,12 +11,12 @@ takeaways:
   - "Read the first results before you select everything. Gmail deletes whole conversations, so an old thread with a new reply goes too."
   - "Pay for a clean-up app when you want mail grouped for you, rules that keep running, or several accounts handled together."
   - "Clean Email keeps working on new mail, on phone and computer. Mailstrom is built for clearing big groups of old mail in a browser."
-  - "Any clean-up app needs access to your mailbox. Read how it uses data first, and remove its access when you finish."
+  - "Any clean-up app needs access to your mailbox. At work, get approval before you connect one, and remove its access when you finish."
 faq:
   - q: "What is the best free way to clean up Gmail?"
     a: "Gmail's own tools, on a computer. Bulk select deletes every email that matches a search, Manage subscriptions stops senders you never read, and a search for large attachments frees storage. None of them costs anything or gives another company access to your mail. A paid app mainly adds automatic grouping, ongoing rules and several accounts at once."
   - q: "Are Gmail clean-up apps safe?"
-    a: "It depends on the app and on what you are comfortable sharing. A clean-up app needs permission to read and change your mail. Look for a clear privacy policy, a business model you understand, and sign-in through Google instead of a password request. When you are done, remove the app's access from your Google Account."
+    a: "It depends on the app and on what you are comfortable sharing. A clean-up app needs permission to read and change your mail. Look for a clear privacy policy, a business model you understand, and sign-in through Google instead of a password request. On a work account, get your company's approval first. When you are done, remove the app's access from your Google Account."
   - q: "How do I delete thousands of emails in Gmail at once?"
     a: "Use a computer. Open a category or run a search, read the first page, then check the Select box above your messages. A link appears that extends the selection from that page to every match. Click it, then click Delete. The mail waits in Trash for up to 30 days, in case you need something back."
   - q: "Will cleaning up Gmail free storage space?"
@@ -28,7 +28,7 @@ cta:
   inline: "All of these tools deal with mail you already have or never wanted. For the legitimate email that keeps landing all day, BearlyMail does a different job: it ranks each message and keeps the non-urgent ones back until the times you choose."
 ---
 
-The best app to clean up Gmail, for most people, is Gmail itself. One search, `category:promotions older_than:1y`, plus bulk select can clear years of marketing mail in a few minutes, free and with no outside access to your account. If that is not enough, Clean Email is the broadest paid option, Mailstrom suits one very large backlog, and Leave Me Alone focuses on subscriptions.
+The best app to clean up Gmail, for most people, is Gmail itself. One search, `category:promotions older_than:1y`, plus bulk select can clear years of vendor newsletters and webinar invitations in a few minutes, free and without letting another company into your work mail. If that is not enough, Clean Email is the broadest paid option, Mailstrom suits one very large backlog, and Leave Me Alone focuses on subscriptions.
 
 We compared the apps by their published features and prices on December 25, 2026, and have not tested them. We also make an email client, BearlyMail, which sorts and holds new mail and can unsubscribe you from lists. It does not clear old mail, so it is not in the comparison.
 
@@ -36,10 +36,12 @@ We compared the apps by their published features and prices on December 25, 2026
 
 Set aside 20 minutes on a computer, or five if you only do the first step. The part that is easy to miss is the [link that extends your selection](https://support.google.com/mail/answer/7401?hl=en) from the page you can see to every match.
 
+On a company account, find out first what you have to keep, such as customer or finance mail. You can copy [a short message to IT](/blog/archive-vs-delete-email/#on-a-work-account-deleted-does-not-always-mean-gone). Until you have the answer, click **Archive** wherever a step below says **Delete**.
+
 ### 1. Delete old mail in bulk
 
-1. Type a search in the Gmail search bar. A good first one is `category:promotions older_than:1y`.
-2. Read the first two pages of results. If you see something you need, such as a gift card or a store's receipts, exclude that sender by adding `-from:store@example.com`.
+1. Type a search in the Gmail search bar. A good first one is `category:promotions older_than:1y`. It relies on [Gmail's inbox categories](https://support.google.com/mail/answer/7190?hl=en), so if you have no Promotions tab, start with the table below.
+2. Read the first two pages of results. If you see something you need, such as an invoice or a supplier's receipts, exclude that sender by adding `-from:supplier@example.com`.
 3. Check the **Select** box above your messages. This covers only the page in front of you.
 4. Click the link that appears, offering to select every match.
 5. Click **Delete**.
@@ -47,43 +49,44 @@ Set aside 20 minutes on a computer, or five if you only do the first step. The p
 
 Trash keeps deleted mail for [up to 30 days](https://support.google.com/mail/answer/7401?hl=en), and then Gmail removes it permanently.
 
-Repeat with other groups, and slow down for the ones that can hold something you need:
+Next, take mail whose original lives in another tool, such as GitHub, Jira or your CRM. Deleting the email changes nothing there. Slow down for the other groups:
 
 | What to clear | Search | Look out for |
 | --- | --- | --- |
-| Old social notifications | `category:social older_than:6m` | Messages from people you know |
-| One sender's backlog | `from:store@example.com` | Receipts, warranties and gift cards |
+| Notifications from one tool | `from:notifications@github.com older_than:3m` | Replies you sent by email, which go too |
+| LinkedIn and other social updates | `category:social older_than:6m` | Messages from clients or candidates |
+| One sender's backlog | `from:supplier@example.com` | Receipts, invoices and renewal notices |
 | Large attachments | `has:attachment larger:10M` | Files you have not saved elsewhere |
-| Old mail with attachments | `older_than:2y has:attachment` | Contracts, tax papers and photos |
+| Old mail with attachments | `older_than:2y has:attachment` | Contracts, signed forms and tax papers |
 
 Not sure you want to delete? Click **Archive** instead. The mail leaves the inbox and stays searchable, though it still counts toward storage. Archiving takes whole conversations as well, so search `in:archive newer_than:14d` afterward, select any live thread and click **Move to Inbox**.
-
-<!-- quote -->
 
 ### 2. Stop the senders you never read
 
 On a computer, click **More** in the left menu, then **Manage subscriptions**. Gmail [lists your senders by how often they write](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). Click **Unsubscribe** beside each one you do not want. If a sender shows **Go to website**, you finish on their site.
 
-Until a sender takes you off its list, Gmail [puts its new mail in Spam](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). If you are waiting for a receipt or a delivery notice, let it arrive before you unsubscribe.
+Until a sender takes you off its list, Gmail [puts its new mail in Spam](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). If you are waiting for an invoice from that sender, let it arrive before you unsubscribe.
 
 If the page is missing from your menu, open a message and click **Unsubscribe** next to the sender's name.
 
 ### 3. Free up storage
 
-Search for `has:attachment larger:10M` and delete what you do not need. Trash and Spam [count toward your storage](https://support.google.com/mail/answer/6374270?hl=en) until they are emptied. To empty Trash, click **More**, then **Trash**, then **Empty Trash now**. You cannot recover anything after that, so look through it first. Spam opens the same way and has its own **Delete all spam messages now** link. If you are not short of space, let the 30 days run instead.
+Search for `has:attachment larger:10M` and delete what you do not need. Trash and Spam [count toward your storage](https://support.google.com/mail/answer/6374270?hl=en) until they are emptied. To empty Trash, click **More**, then **Trash**, then **Empty Trash now**. You cannot recover anything after that, so look through it first.
 
-Our guide to [freeing up Gmail space](/blog/clean-up-gmail-storage/) covers storage in order. For more searches, see [how to clean up your Gmail inbox](/blog/clean-up-gmail/).
+[Freeing up Gmail space](/blog/clean-up-gmail-storage/) covers storage in order. For accepted invitations, team lists and threads you are only copied on, there are [four more searches](/blog/clean-up-gmail/#four-more-searches-for-a-work-inbox).
 
 ## When is a clean-up app worth paying for?
 
-The free route has gaps. Consider an app if:
+Consider an app if:
 
 - you want mail grouped automatically, without thinking up searches
-- you want ongoing rules, such as keeping only the newest email from a store
+- you want ongoing rules, such as keeping only the newest email from a vendor
 - you have several accounts, especially with different providers
 - your backlog is so mixed that search terms do not separate it well
 
 If none of those apply, save your money. If you are unsure, do the free steps first and check the inbox again in two weeks. A backlog that stays gone does not need a subscription.
+
+<!-- quote -->
 
 ## The best apps to clean up Gmail compared
 
@@ -100,7 +103,7 @@ Prices with a plain "$" did not name a currency. For Clean Email and Leave Me Al
 
 ### Clean Email: best for ongoing cleaning
 
-[Clean Email](https://clean.email/) sits beside your normal mail app. It bundles messages into Smart Folders, such as old mail or social notifications, so you can act on each group at once. Auto Clean rules keep working on new mail, and the Unsubscriber can also pause a sender or keep only their newest message. Pausing [moves the sender's mail to the trash](https://clean.email/help/tools/unsubscriber) and keeping the newest deletes the rest, so use neither on a sender of bills or receipts. It has web, iPhone, iPad, Android and Mac apps, and handles Outlook, iCloud, Yahoo and other IMAP accounts alongside Gmail.
+[Clean Email](https://clean.email/) sits beside your normal mail app. It bundles messages into Smart Folders, such as old mail or social notifications, so you can act on each group at once. Auto Clean rules keep working on new mail, and the Unsubscriber can also pause a sender or keep only their newest message. Pausing [moves the sender's mail to the trash](https://clean.email/help/tools/unsubscriber) and keeping the newest deletes the rest, so use neither on a sender of bills or receipts. It has web, iPhone, iPad, Android and Mac apps, and handles Outlook and IMAP accounts alongside Gmail.
 
 The company says it sorts by details such as sender, subject, date and size, loads a message's content only when you open it, and never sells user data. If you have no subscription, it deletes its index of your mail 45 days after your last login.
 
@@ -134,13 +137,13 @@ You can unsubscribe from 10 emails free. The [pricing page](https://leavemealone
 
 [Inbox Zero](https://www.getinboxzero.com/) is an AI assistant for Gmail and Outlook with bulk unsubscribe and bulk archive tools, plus labeling rules you write in plain English. [Hosted plans](https://www.getinboxzero.com/pricing) start at $20 per user a month billed annually, or $25 paid monthly.
 
-**Pick it if** you want sorting and reply drafts as well as cleaning. For cleaning alone, it is more than you need.
+**Pick it if** you want sorting and reply drafts as well as cleaning.
 
 <!-- cta -->
 
 ## Privacy: what you trade for convenience
 
-A clean-up app cannot work without access to your mailbox, and mailboxes hold receipts, health messages and password resets. Some free apps are paid for with what they find there. Unroll.Me, for example, uses data from people's commercial email in [products sold by its owner, NielsenIQ](https://unroll.me/your-data). In 2019 it [settled US Federal Trade Commission claims](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) that it had misled people about its access to their mail.
+A clean-up app cannot work without access to your mailbox, and a work mailbox holds contracts, customer details and password resets. Some free apps are paid for with what they find there. Unroll.Me, for example, uses data from people's commercial email in [products sold by its owner, NielsenIQ](https://unroll.me/your-data). In 2019 it [settled US Federal Trade Commission claims](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) that it had misled people about its access to their mail.
 
 Before you connect any app, take five minutes to check it:
 
@@ -150,17 +153,17 @@ Before you connect any app, take five minutes to check it:
 4. **Remove access when you finish.** Find the app among the [linked apps in your Google Account](https://support.google.com/accounts/answer/13533235?hl=en), choose **See details**, then click **Remove access**.
 5. **Delete your account with the app too.** Removing access stops new collection. It may not erase what is already stored.
 
-If the mailbox belongs to your employer, ask IT before connecting anything.
+If your company runs the mailbox, adapt [this request to a Workspace administrator](/blog/best-email-client-for-gmail/#four-things-to-check-before-you-switch) and wait for the answer.
 
 ## Which one should you choose?
 
 Run the promotions search today and see how much is left. For one account with a messy past, that may be the end of the project. If clutter keeps coming back, trial Clean Email. If tens of thousands of old emails remain, a month of Mailstrom's $14 plan covers up to 250,000. If it is all newsletters, use Manage subscriptions, then Leave Me Alone if you need more.
 
-After the clean-up, spend five minutes on two or three [Gmail filters](/blog/best-gmail-filters/) so the same senders do not pile up again. More comparisons are in our [email tools section](/blog/category/email-tools/).
+After the clean-up, spend five minutes on two or three [Gmail filters](/blog/best-gmail-filters/) so the same senders do not pile up again.
 
 ## Sources
 
-- Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en), [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en), [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
+- Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en), [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en), [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en), [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
 - Google (2025). [Gmail launches new "Manage Subscriptions" view](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).
 - Clean Email (2026). [Clean Email](https://clean.email/), [plans](https://clean.email/plans), [Unsubscriber](https://clean.email/help/tools/unsubscriber) and [free trial and subscriptions](https://clean.email/help/accounts/free-trial-and-subscriptions).
 - Mailstrom (2026). [Mailstrom](https://mailstrom.co/) and [pricing](https://mailstrom.co/pricing/).

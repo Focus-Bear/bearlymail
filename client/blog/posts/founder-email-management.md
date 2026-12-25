@@ -25,7 +25,7 @@ quote: "Every new email used to give me a small buzz, because it might be a cust
 cta:
   heading: "Six lanes, and one founder to read them all"
   text: "BearlyMail learns categories from your mail and drafts replies to the messages that repeat, and you press send on each one. The Follow Up view keeps track of who still owes you an answer, from lawyers to candidates."
-  inline: "BearlyMail gives each email a priority score from 0 to 100, holds the non-urgent ones for two to four deliveries a day, and lets anything at 75 or more straight through. It runs on Gmail, Microsoft 365 and Zoho Mail."
+  inline: "BearlyMail gives each email a priority score, holds the non-urgent ones for two to four deliveries a day, and lets anything at 75 or more straight through. It runs on Gmail, Microsoft 365 and Zoho Mail."
 ---
 
 Founder email works best as a set of lanes with a fixed order: customers in trouble and money first, then buyers, then hiring and your team, then current investors and partners, with cold inbound left for one session a week. Each lane gets a reply target and a stock response. Once a lane's rules fit on a page, you can hand it to someone else.
@@ -58,9 +58,11 @@ The messages look alike in a list, so rank them by what it would cost to leave e
 | 5. Investors, partners, press | Current investors, live partnerships, journalists | One working day, or by the journalist's deadline | Short answer, or a copy of the last update |
 | 6. Cold inbound | Sales pitches, new investors, students, event invitations | Weekly | A saved reply, or none |
 
-The targets are starting points, so change them to suit your company.
+Two choices in the table may look odd. Hiring sits above investors because a candidate with a deadline may be gone by Monday, while a current investor asking for a number will still be your investor. Money and legal sits near the top because so much of it is automated and easy to skip past.
 
-Two choices in the table may look odd. Hiring sits above investors because a candidate with a deadline may be gone by Monday, while a current investor asking for a number will still be your investor. Money and legal sits near the top because those messages are often automated, boring and easily missed.
+A lane 1 reply can go out before anyone knows the answer. It needs a name, a next step and a time:
+
+> I am sorry about the export. Dana is on it now, and will first get your data to you by hand. You will hear from me by 4 pm, fixed or not.
 
 Lane 2 also needs one safety rule. Never act on new bank details, or on a rushed request to pay, from the email alone. Call the sender on a number you already have.
 
@@ -68,7 +70,7 @@ Until you hire a product manager, feature requests land on you as well. Keep the
 
 ### Make the lanes visible
 
-In Gmail, create one label per lane and use filters for the predictable senders: your bank, payment processor, accountant, applicant tracking system and each current investor. In Outlook, use categories and rules. Let them add the label or category and leave the message in your inbox, so a notice from the bank cannot disappear into a folder. Everything else you sort by hand in the first five minutes of a session. The method is in [email triage](/blog/email-triage/), and the thinking behind it is in [how to prioritize emails](/blog/how-to-prioritize-emails/).
+In Gmail, create one label per lane and use filters for the predictable senders: your bank, payment processor, accountant, applicant tracking system and each current investor. In Outlook, use categories and rules. Let them add the label or category and leave the message in your inbox, so a notice from the bank cannot disappear into a folder. Everything else you sort by hand in the first five minutes of a session: see [email triage](/blog/email-triage/) for the method and [how to prioritize emails](/blog/how-to-prioritize-emails/) for the thinking.
 
 ### Beware the urge to answer the easy ones
 
@@ -78,7 +80,7 @@ Vendors and well-wishers are pleasant to answer. The customer who cannot export 
 
 ## Take shared addresses out of your inbox early
 
-Do this in the first month, even if you are the only person reading every address. Set up support@, billing@ and jobs@ separately from your own mailbox. You will read all of them for now, but each can be handed over later without changing what customers see.
+Do this in the first month. Set up support@, billing@ and jobs@ separately from your own mailbox. You will read all of them for now, but each can be handed over later without changing what customers see.
 
 - **Google Workspace:** a Google group can act as a shared inbox. [Google's guide](https://support.google.com/a/users/answer/9282734?hl=en) says members can assign conversations to themselves or each other and mark them complete.
 - **Microsoft 365:** an admin can create a [shared mailbox](https://learn.microsoft.com/en-us/microsoft-365/admin/email/create-a-shared-mailbox?view=o365-worldwide). The mailbox needs no license of its own [up to 50 GB](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits), though everyone who opens it needs one. Replies come from the shared address.
@@ -116,7 +118,7 @@ Run this lane once a week, on a day when your energy is low anyway. Thirty minut
 
 Every lane with a same-day target comes up at least twice a day. If you drop a session, loosen the targets to match.
 
-Give customers a way to raise a true emergency that is not your email, such as a phone number for large accounts. Without that, you will feel you have to watch the inbox. Research on set checking times is mixed, as the [email batching guide](/blog/email-batching/) explains, so try this for two weeks and judge for yourself.
+Give customers a way to raise a true emergency that is not your email, such as a phone number for large accounts. Research on set checking times is mixed, as the [email batching guide](/blog/email-batching/) explains, so try this for two weeks and judge for yourself.
 
 <!-- cta -->
 
@@ -140,15 +142,17 @@ Include the bad news. It is easier to explain a problem once, in context, than i
 
 ## When to delegate, and what to hand over first
 
-Delegating too early costs time, because you answer the email and explain the answer. Use this test for each lane:
+If you have a cofounder, split the lanes before you hire anyone. With one name on each lane, a payment notice never waits because each of you thought the other had it.
 
-1. **Can you write its rules on one page?** If you decide by feel, you are not ready.
+Delegating to an assistant too early costs time, because you answer the email and explain the answer. Use this test for each lane:
+
+1. **Can you write its rules on one page?** If you decide by feel, you are not ready. This [handover note](/blog/how-to-delegate-email/#a-handover-note-you-can-copy) shows the format.
 2. **Would a mistake be cheap?** A clumsy reply to a vendor is cheap. A clumsy reply to a customer about lost data is not.
 3. **Does it come up every week?** A handover takes time to set up, and a lane that is empty most weeks will not repay it.
 
 Lane 6 usually passes first, then scheduling, then the routine half of support. Lanes 1 and 2 stay with you longest. Keep complaints from people on your team, legal disputes and fundraising terms with you.
 
-Use the delegate access built into Gmail or Outlook, and never share your password. Decide first where private mail about fundraising, legal and people matters will go, because a Gmail delegate can read the whole mailbox. Setup, limits and privacy are covered in [how to delegate your email](/blog/how-to-delegate-email/). If you hire an assistant, give them the [working system for executive assistants](/blog/email-management-for-executive-assistants/) as a starting point.
+Use the delegate access built into Gmail or Outlook, and never share your password. Decide first where private mail about fundraising, legal and people matters will go, because a Gmail delegate can read the whole mailbox. Setup and limits are in [how to delegate your email](/blog/how-to-delegate-email/). If you hire an assistant, give them the [working system for executive assistants](/blog/email-management-for-executive-assistants/).
 
 ## Where lanes will not save you
 

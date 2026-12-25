@@ -1,6 +1,6 @@
 ---
 title: "How to Find, Filter and Clear Unread Emails in Gmail"
-description: "Filter unread emails in Gmail with one search, keep them at the top of your inbox on any device, and mark thousands as read at once on a computer."
+description: "Filter unread emails in Gmail with one search, keep them on top on any device, and mark thousands as read without burying a client or an invoice."
 date: 2026-12-25
 category: gmail
 keyword: filter unread emails in gmail
@@ -14,7 +14,7 @@ takeaways:
   - "Unread is a weak to-do marker, because opening a message removes it. Use a star instead."
 faq:
   - q: "Can you filter unread emails in Gmail?"
-    a: "Yes. Type is:unread in the search box and press Enter to list every unread message. Combine it with other operators to narrow the list, for example is:unread category:primary or is:unread from:amy@example.com. If you want the view all the time, change your inbox type to Unread first in Settings, on a computer or in the app."
+    a: "Yes. Type is:unread in the search box and press Enter to list every unread message. Combine it with other operators to narrow the list, for example is:unread to:me or is:unread from:amy@example.com. If you want the view all the time, change your inbox type to Unread first in Settings, on a computer or in the app."
   - q: "How do I mark all emails as read in Gmail?"
     a: "On a computer, search is:unread and check the box above the list. A link then appears that extends the selection from this page to every match. Click it, then click Mark as read. Without that link, you only change the conversations on the page. In the app, use Select all and then Mark as read, repeating as you scroll."
   - q: "How do I keep unread emails at the top in Gmail?"
@@ -26,13 +26,13 @@ faq:
 quote: "I wrote a browser extension whose whole job is to hide my unread count. The number never told me what to do next. It only made me want to go and look, usually while I was meant to be clearing something older."
 cta:
   heading: "Give unread mail a time to arrive"
-  text: "BearlyMail lets you decide when unread mail appears. Set two, three or four delivery times a day for the non-urgent kind. Anything that scores 75 or more out of 100 arrives straight away, and so do new replies on threads you starred."
+  text: "BearlyMail lets you decide when unread mail appears. Set two, three or four delivery times a day for the non-urgent kind. Anything with a priority score of 75 or more arrives straight away."
   inline: "BearlyMail makes the same split on top of Gmail. New mail goes to a Triage view, and the emails you star go to Action, where your to-dos are sorted by priority."
 ---
 
 To filter unread emails in Gmail, type `is:unread` in the search box and press Enter. To keep them at the top all the time, set your inbox type to **Unread first** in Settings, on a computer or in the app. To clear them in bulk, run the same search on a computer, select every matching conversation, and click **Mark as read**.
 
-Below are the exact steps for each device, the searches that find the unread emails worth opening, and a safe order for clearing a large backlog.
+If you came here because something important may be buried, start with `is:unread to:me -unsubscribe newer_than:30d`. It lists a month of unopened mail addressed to you and leaves out most newsletters and marketing. The steps for each device are below, with more searches and a safe order for clearing a large backlog.
 
 ## How to filter unread emails in Gmail with search
 
@@ -42,21 +42,26 @@ Below are the exact steps for each device, the searches that find the unread ema
 | --- | --- |
 | Every unread email | `is:unread` |
 | Only what is unread in your inbox | `is:unread in:inbox` |
-| Unread mail in the Primary category | `is:unread category:primary` |
+| Unread mail addressed to you | `is:unread to:me` |
 | Unread mail from one person | `is:unread from:amy@example.com` |
-| Unread mail Gmail marked important | `is:unread is:important` |
+| Unread mail from one client company | `is:unread from:example.com` |
+| Unread mail from outside your own company | `is:unread from:(-@example.com)` |
+| Unread mail sent to a team list | `is:unread list:team@example.com` |
+| Unread notifications from one tool | `is:unread from:notifications@github.com` |
+| Unread mail under one label | `is:unread label:clients` |
+| Unread mail in the Primary category | `is:unread category:primary` |
 | Anything unread that came in the last seven days | `is:unread newer_than:7d` |
 | Unread mail more than a year old | `is:unread older_than:1y` |
-| Unread promotions | `is:unread category:promotions` |
-| Unread mail with an attachment | `is:unread has:attachment` |
 | Unread mail you have archived | `is:unread in:archive` |
 | Unread mail anywhere, with Spam and Trash | `is:unread in:anywhere` |
 
-You can stack as many terms as you like. `is:unread category:primary newer_than:7d` is a good Monday morning search: recent, personal and not yet opened. The `category:` searches are meant for accounts that use Gmail's inbox categories, so if they do not work for you, leave that term out.
+Swap `example.com` for the client's domain, or for your own in the outside-the-company search, which uses [Google's pattern for external mail](https://support.google.com/a/users/answer/9300019?hl=en).
+
+You can stack as many terms as you like. For Monday morning, try `is:unread to:me -unsubscribe newer_than:7d`. The minus sign drops any message containing the word "unsubscribe", which clears out most bulk mail along with the odd newsletter a colleague forwarded. The `category:` searches need Gmail's category tabs (Primary, Promotions and so on). If your work inbox does not have them, leave those searches out.
 
 One quirk to expect: Gmail matches individual messages, then shows you the whole conversation. A thread can appear in your results because one message in it is unread, even if you have read every other message.
 
-For the full operator list and how to combine terms, see our guide to [Gmail search operators](/blog/gmail-search-operators/).
+The full operator list, with the rules for combining terms, is in [Gmail search operators](/blog/gmail-search-operators/).
 
 ### Can you make a Gmail filter for unread mail?
 
@@ -78,7 +83,7 @@ Gmail has an inbox layout for this. It [splits the inbox in two](https://support
 2. Under "Inbox", tap **Inbox type**.
 3. Choose **Unread first**.
 
-There is a trade-off. Unread first replaces the Default layout, so you give up the Primary, Social and Promotions tabs, and a new sale email sits in the same section as a note from your manager. It suits people who get a modest amount of mail and open most of it. If your unread pile is mostly marketing, stay on the Default tabs and use the search instead.
+There is a trade-off. Unread first replaces the Default layout, so you give up the Primary, Social and Promotions tabs, and a new vendor promotion sits in the same section as a note from your manager. It suits people who get a modest amount of mail and open most of it. If your unread pile is mostly marketing, stay on the Default tabs and use the search instead.
 
 On a computer you can also build your own unread panel. [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/) lets you add a section with a search of your choice, such as `is:unread is:important`, beside your inbox. That layout replaces the tabs too.
 
@@ -88,7 +93,7 @@ Marking as read changes nothing except the status. The messages stay where they 
 
 ### On a computer
 
-1. In the search box, type `is:unread` and press Enter. Add a term if you only want part of the pile, such as `category:promotions`.
+1. In the search box, type `is:unread` and press Enter. Add a term if you only want part of the pile, such as `from:notifications@github.com` or `category:promotions`.
 2. Look down the results. If nothing matches, [Gmail shows related emails instead](https://support.google.com/mail/answer/6593?hl=en), and you do not want to act on those.
 3. Check the box above the first message. Every conversation on the page is now selected.
 4. Click the link that appears above the list to select every match as well. Google documents this link in its steps for [deleting in bulk](https://support.google.com/mail/answer/7401?hl=en), and it is the step people miss.
@@ -117,12 +122,12 @@ You can also make a swipe toggle read status. In the app, go to **Menu** > **Set
 
 Marking thousands of emails as read takes a handful of clicks. The worry is the one message in there you needed. This order deals with that first.
 
-1. **Check the recent personal mail.** Search `is:unread category:primary newer_than:30d`. Skim senders and subjects only. Star anything that still needs you.
-2. **Check your key people.** Search `is:unread from:` followed by the address of your manager, your biggest client, your child's school. Do this for the five or so people whose mail you would hate to miss.
-3. **Check for things with a date on them.** Try `is:unread subject:(invoice OR renewal OR appointment)`, and swap in the words that fit your life.
-4. **Clear the obvious bulk.** Search `is:unread category:promotions`, select every match and mark as read. Repeat with `category:social`, and with `category:forums` unless it holds a school or work group you need to follow. Leave `category:updates` out, because [Google files statements and reminders there](https://support.google.com/mail/answer/3094499?hl=en&co=GENIE.Platform%3DDesktop).
+1. **Check the recent mail from people.** Search `is:unread to:me -unsubscribe newer_than:30d`. If you have tabs, `is:unread category:primary newer_than:30d` does a similar job. Skim senders and subjects only. Star anything that still needs you.
+2. **Check your key people.** Search `is:unread from:` followed by the address of your manager, your biggest client, your accountant. Do this for the five or so people whose mail you would hate to miss.
+3. **Check for things with a date on them.** Try `is:unread subject:(invoice OR contract OR renewal OR deadline)`, and swap in the words your job runs on.
+4. **Clear the obvious bulk.** Search `is:unread category:promotions`, select every match and mark as read. Repeat with `category:social`, and with `category:forums` unless it holds a team or client list you need to follow. Leave `category:updates` out, because [Google files statements and reminders there](https://support.google.com/mail/answer/3094499?hl=en&co=GENIE.Platform%3DDesktop). If you have no tabs, take your three noisiest tools instead, one search each, such as `is:unread from:notifications@github.com older_than:7d`.
 5. **Clear by age.** Search `is:unread older_than:1m`. Read the first page before you select every match, because an old thread with a new reply can show up here too, and the reply would be marked as read with it. Star the live ones, then mark the lot as read.
-6. **Go through what is left by hand.** It is one month of mail with the promotions already gone.
+6. **Go through what is left by hand.** It is one month of mail with the bulk already gone.
 
 If a month feels too recent for step 5, use `older_than:6m` first and work down.
 
@@ -130,9 +135,7 @@ Say you have 6,000 unread emails. Steps 1 to 3 need the most attention, and a qu
 
 Marking as read has one catch: afterward, no search will tell you which emails used to be unread. If you want a way back, give the selected conversations a [label](/blog/gmail-labels/) such as `was-unread` before you click **Mark as read**.
 
-To move the old mail out of the inbox as well, run the same searches and click **Archive**. Be slower to delete, since a search for unread mail also finds bills and tickets you never opened. Our guide to [cleaning up a Gmail inbox](/blog/clean-up-gmail/) covers what is safe to remove. If the count keeps climbing back, [thousands of unread emails](/blog/too-many-unread-emails/) looks at why.
-
-<!-- quote -->
+To move the old mail out of the inbox as well, open the `was-unread` label, select everything and click **Archive**. (The unread searches no longer find it.) Archiving takes whole conversations, so look for recent mail in the archive afterward with `in:archive newer_than:14d`. If a thread is still live, select it and click **Move to Inbox**. Be slower to delete, since a pile of unread mail also holds invoices and contracts you never opened. [Cleaning up a Gmail inbox](/blog/clean-up-gmail/) covers what is safe to remove. If the count keeps climbing back, [thousands of unread emails](/blog/too-many-unread-emails/) looks at why.
 
 ## Stop using "unread" as your to-do list
 
@@ -144,14 +147,16 @@ A star keeps them apart:
 - **Starred** means you have seen it and it needs you.
 - **Neither** means it is finished, so archive it.
 
+<!-- quote -->
+
 Then `is:starred` is your task list, and `is:unread` is only ever new mail. Click the star next to a message to add one, or open the message and press `s` if you have shortcuts switched on.
 
 <!-- cta -->
 
 ## A five-minute version for today
 
-1. Search `is:unread category:primary newer_than:7d` and star the emails that need a reply.
-2. Search `is:unread category:promotions`, select every match, and mark as read.
+1. Search `is:unread to:me -unsubscribe newer_than:7d` and star the emails that need a reply.
+2. Search `is:unread category:promotions`, or your noisiest tool's address if you have no tabs. Look down the first page, select every match, and mark as read.
 3. Decide whether **Unread first** suits you. Try it for a week, and switch back in Settings if promotions crowd out the mail you care about.
 
 If the promotions pile fills up again within days, stop it at the source: see [the best way to unsubscribe from emails](/blog/how-to-unsubscribe-from-emails/). More setup guides are in the [Gmail category](/blog/category/gmail/).
@@ -164,3 +169,4 @@ If the promotions pile fills up again within days, stop it at the source: see [t
 - Google (2026). [Organize your emails into categories](https://support.google.com/mail/answer/3094499?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Mark messages as read or unread: computer](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DAndroid), [iPhone and iPad](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DiOS). Gmail Help.
 - Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.
+- Google (2026). [Advanced Gmail filters for work or school](https://support.google.com/a/users/answer/9300019?hl=en). Google Workspace Learning Center.

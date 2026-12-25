@@ -1,5 +1,5 @@
 ---
-title: "Using ChatGPT or Claude for Email: Prompts and Limits"
+title: "Email Triage With ChatGPT or Claude: Prompts to Copy"
 description: "Try email triage with ChatGPT or Claude using copy-ready prompts for sorting, summarizing and replying, plus what to redact and when to stop pasting."
 date: 2026-12-25
 category: ai-email
@@ -18,7 +18,7 @@ faq:
   - q: "Can Claude clean up my Gmail?"
     a: "It can help. Anthropic's Gmail connector lets Claude search and label email, and move messages to Trash. First ask for a search and a list of proposed actions. Review that list, then approve changes in small groups. If you are unsure about a group, have Claude label it instead of deleting it. Choose Manual mode and keep the tools that make changes at Needs approval."
   - q: "Is it safe to paste emails into ChatGPT or Claude?"
-    a: "It depends on the content and your settings. Consumer plans have a setting that controls whether chats may be used to improve models. Check it first. Remove names, contact details, account numbers and anything confidential. Do not paste work email into a personal account unless your employer allows it."
+    a: "It depends on the account and the content. Business plans, such as ChatGPT Business or Claude for Work, are not used for training by default. On a personal plan, check the training setting first. Remove names, contact details, account numbers and anything confidential. Do not paste work email into a personal account unless your employer allows it."
   - q: "What is the best prompt for email triage?"
     a: "One that includes your role, what counts as urgent this week, a short list of allowed categories, and an instruction to flag uncertainty. Ask for a table with the sender, category, reason and next step. Asking for the reason matters, because it lets you spot a wrong decision quickly."
   - q: "Should I use ChatGPT or Claude for email?"
@@ -26,22 +26,24 @@ faq:
 quote: "The text I reuse most is tiny: a link, or a couple of lines I'd otherwise lose my flow hunting for. Whole emails almost never fit the next person. I'd treat prompts the same way. Save the small pieces that always apply, and write the part about this email, to this person, fresh."
 cta:
   heading: "Retire the copy-and-paste routine"
-  text: "BearlyMail works on top of the account you already have, on Gmail, Outlook, Zoho Mail or another IMAP service. It summarizes threads and drafts replies there, and you review each draft and press send yourself."
+  text: "BearlyMail works on top of the account you already have. It summarizes threads and drafts replies in the window where you read them, so there is nothing to paste, and you review each draft and press send yourself."
   inline: "If you are pasting most days, our own product, BearlyMail, sorts mail as it arrives. Each email gets a priority score and a category learned from your mail. Anything that can wait arrives in batches, two to four times a day."
 ---
 
 Email triage with ChatGPT or Claude works like this: paste a batch of messages, tell the assistant your role and what matters this week, and ask it to sort them into fixed categories with a reason for each. It takes a few minutes and suits a backlog, a long thread or a reply you keep putting off.
 
-A chatbot sees only what you give it, it can state wrong details with confidence, and pasting sends other people's words to another company. So do the two-minute safety check first, then copy [the triage prompt](#email-triage-with-chatgpt-or-claude-the-prompt).
+A chatbot sees only what you give it, it can state wrong details with confidence, and pasting sends other people's words to another company. So do the two-minute safety check first, then copy [the triage prompt](#email-triage-with-chatgpt-or-claude-the-prompt). Both can also [connect to your mailbox](#connecting-your-mailbox-instead-of-pasting), which takes more care.
 
 ## Before you paste: a two-minute safety check
 
 **1. Are you allowed to?** For work mail, use the assistant your employer has approved, signed in with your work account. A personal account is a different agreement.
 
-**2. Is training on or off?** Both companies have a setting on consumer plans:
+**2. Is training on or off?** On business plans it is off by default. That covers [ChatGPT Business, Enterprise and Edu](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) and [Claude for Work](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), meaning the Team and Enterprise plans. On a personal plan, free or paid, check the setting:
 
-- **ChatGPT:** Settings, then **Data controls**, then [**Improve the model for everyone**](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt). It starts switched on for Free, Plus and Pro. OpenAI says temporary chats are not used to improve its models, though it may keep them for up to 30 days for safety purposes. Leave the thumbs up and down buttons alone in a chat that holds someone's email, because rating a reply [can send the whole conversation for training](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) even with the setting off.
+- **ChatGPT:** Settings, then **Data controls**, then **Improve the model for everyone**. It starts switched on for Free, Plus and Pro. OpenAI says temporary chats are not used to improve its models, though it may keep them for up to 30 days for safety purposes.
 - **Claude:** Settings, then **Privacy**, then [**Help Improve our AI models**](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings). Anthropic lists exceptions, including conversations flagged for safety review.
+
+Leave the thumbs up and down buttons alone in a chat that holds someone's email. A rating can hand over the whole conversation for training, [even with ChatGPT's setting off](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) and [even on a Claude business plan](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training).
 
 **3. What should come out?** Replace details before you paste:
 
@@ -51,7 +53,7 @@ A chatbot sees only what you give it, it can state wrong details with confidence
 | Email addresses, phone numbers, street addresses | Delete them |
 | Account, invoice and reference numbers | "[number]" |
 | Prices and contract terms, if confidential | "[amount]" |
-| Health, legal, disciplinary or family matters | Leave the message out |
+| Health, legal, disciplinary or pay matters | Leave the message out |
 
 Never paste passwords, one-time codes or payment details. If a message makes no sense once redacted, it is probably too sensitive to paste. [Is it safe to let AI read your email?](/blog/ai-email-privacy/) goes deeper.
 
@@ -70,16 +72,28 @@ Collect 20 to 30 messages. The sender, subject and first two lines will do for a
 >
 > [paste the numbered emails]
 
-Each part does a job. Your priorities supply what the tool cannot know. Fixed categories stop it from inventing its own. The reason column lets you catch a bad call at a glance. The rule about instructions helps a little against messages written to manipulate AI tools, but do not treat it as protection you can depend on.
+Fixed categories stop the tool from inventing its own, and the reason column lets you catch a bad call at a glance. The rule about instructions helps a little against messages written to manipulate AI tools, but do not depend on it.
+
+### The prompt filled in
+
+Here is an invented example. A product manager writes: "I am a product manager. This week my priorities are the April release and Client A, who may cancel. People whose messages matter most: Client A, my engineering lead, my manager." She pastes 25 messages. Three of the rows that come back:
+
+| Number | Sender | Category | Reason | Next step |
+| --- | --- | --- | --- | --- |
+| 4 | Client A | REPLY TODAY | Asks how to export their data | Call them |
+| 11 | Engineering lead | NO ACTION | Shares draft release notes | None |
+| 19 | Software vendor | READ LATER | Webinar invitation | Skim or delete |
+
+Row 11 is wrong. Below the two lines she pasted, the email asks her to approve a change by Thursday. She finds it because she reads every NO ACTION row, and adds to the prompt: "Anything from my engineering lead is at least REPLY THIS WEEK."
 
 ### Check the result in one minute
 
 1. Count the rows. Do they match the number you pasted?
 2. Read every NO ACTION row. This is where a mistake costs you.
 3. Read the UNSURE rows yourself.
-4. Correct it in plain words: "Number 7 is urgent because that client renews on Friday. Re-sort with that in mind."
+4. Correct it in plain words, such as "Number 7 is urgent because that client renews on Friday". Then save the improved prompt.
 
-Save the corrected prompt. The next time, you begin from a version that already knows about renewals. For the decision rules behind the categories, see [email triage: how to sort your inbox in minutes](/blog/email-triage/).
+For the decision rules behind the categories, see [email triage: how to sort your inbox in minutes](/blog/email-triage/).
 
 ## More prompts worth keeping
 
@@ -99,6 +113,8 @@ Asking for the exact sentence gives you something to search for in the original.
 
 This one earns its place if starting is the difficult part. Answering a small question is easier than facing a blank reply.
 
+<!-- quote -->
+
 ### Make a draft shorter
 
 > Cut this email to half its length. Put the request in the first sentence. Keep every date and number exactly as written.
@@ -106,8 +122,6 @@ This one earns its place if starting is the difficult part. Answering a small qu
 ### Turn a backlog into a plan
 
 > Here are the subjects and senders of my 40 oldest unread emails. Group them by the kind of work they need, and tell me which group to do first if I have 20 minutes. Do not summarize content you cannot see.
-
-<!-- quote -->
 
 ## Connecting your mailbox instead of pasting
 
@@ -120,24 +134,22 @@ Both assistants can now link to a mailbox. These are the companies' own descript
 | Can it send? | Yes, [on the web for Plus, Pro, Business and Enterprise](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), per OpenAI's note of June 8, 2026 | Yes. It can also label Gmail messages or move them to Trash. In work Outlook accounts, administrators decide whether it may change anything |
 | Does it ask first? | It starts at [Allow low-risk actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt). You can choose **Always ask** | Gmail tools that make changes start at [Needs approval](https://claude.com/docs/connectors/google/gmail). Auto mode can still act without asking, and new conversations can start in Auto |
 
-ChatGPT can also [connect to iCloud Mail](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) on every plan. Anthropic's list of built-in connectors does not include it.
-
 Connecting removes the copying, and it lets the assistant search for messages you had forgotten. It also gives it standing access to far more than one thread. Three habits keep that manageable:
 
 - **Keep approval on.** In ChatGPT, open **Settings**, then **Plugins**, and choose **Always ask**. In Claude, select **Manual** if your message box shows a mode, and set every tool that makes changes to **Needs approval**, for Outlook as well as Gmail. Anthropic warns that the automated check used in Auto mode can miss risky actions.
 - **Ask narrow questions.** "Find unanswered emails from my three clients since Monday" beats "handle my inbox".
 - **Disconnect when you finish** if you needed it only once, and check at the mailbox end too. Disconnecting a personal Microsoft account in Claude [does not cancel the permission at Microsoft](https://claude.com/docs/connectors/microsoft/365.md). You have to remove it there as well.
 
-Connected mail and pasted text can fall under different training rules. Anthropic says it [does not train on Gmail connector data](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). If you have allowed training, though, text you copy into a chat may be used, and so may answers that quote your mail. OpenAI makes [a similar promise for Google apps](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), with similar exceptions. We found no such promise for its Outlook app. Our [privacy guide](/blog/ai-email-privacy/) sets the plans side by side.
+On a personal plan, connected mail and pasted text can fall under different training rules. Our [privacy article](/blog/ai-email-privacy/) sets them side by side.
 
 ### A middle way: forward one thread
 
-In December 2026 OpenAI began giving [email addresses to "dots"](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), the always-on agents in ChatGPT. If you have one, you can forward it a single thread or copy it in on a conversation, and you do not need to connect your inbox. Plus, Pro and Business users aged 18 and over are getting this in supported regions. The forwarded text still leaves your mailbox, so apply the same checks as you would before pasting.
+In December 2026 OpenAI began giving [email addresses to "dots"](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), the always-on agents in ChatGPT, on Plus, Pro and Business plans in supported regions. You can forward one a single thread without connecting your inbox. The text still leaves your mailbox, so run the safety check first.
 
 ### Cleaning up Gmail with Claude or ChatGPT, step by step
 
 1. Connect Gmail and check that approval is required.
-2. Ask: "Find newsletters and promotions older than six months. Do not change anything. List the senders and how many messages each has."
+2. Ask: "Find vendor newsletters, webinar invitations and promotions older than six months. Do not change anything. List the senders and how many messages each has."
 3. Go through the list and name the senders you want to keep.
 4. Ask it to label the rest "Review", then look at that label in Gmail.
 5. Approve removal in small groups. OpenAI's own [inbox guide](https://learn.chatgpt.com/use-cases/manage-your-inbox) recommends asking separately before anything goes to Trash, and archiving when you are unsure.
@@ -146,7 +158,6 @@ For a large, simple purge, Gmail search and bulk select may be quicker. See [how
 
 ## Where chatbots fall short for email
 
-- **They start cold.** Unless you explain, the tool does not know that a two-word message from one person outranks a page from another.
 - **They make things up.** A fluent answer can still contain a wrong detail. In email, check dates, sums and who agreed to what.
 - **Large requests can be incomplete.** OpenAI notes that a broad Outlook search or summary [may return incomplete results](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt). Split requests by date.
 - **You still have to begin.** Pasting is a task you must remember to do. Once connected, either assistant can check your mail on a schedule, depending on your plan. On Plus and Pro, ChatGPT can also [respond when a new Gmail message arrives](https://help.openai.com/en/articles/6825453-chatgpt-release-notes). We found no feature in either that holds mail back, so new messages still interrupt you.
@@ -163,15 +174,15 @@ Use this rule: if you have pasted email into a chatbot on three separate days in
 | Same sorting decision every time | A filter or rule |
 | Sorting that needs judgment, every day | A dedicated [AI email assistant](/blog/ai-email-assistant/) |
 
-For one awkward reply a month, stay with the chatbot. It is the simpler choice, and there is nothing to set up.
+For one awkward reply a month, stay with the chatbot.
 
 <!-- cta -->
 
 ## Try it now
 
-Pick ten unread emails. Copy only the sender and subject of each, remove any names you would not share, and run the triage prompt. Compare its categories with your own. Where you disagree, add one line to the prompt explaining why, and save it. Two or three rounds should give you a prompt that fits your job. There is more in the [AI and email](/blog/category/ai-email/) section.
+Pick ten unread emails. Copy only the sender and subject of each, remove any names you would not share, and run the triage prompt. Where you disagree with a category, add one line to the prompt explaining why, and save it. Two or three rounds should give you a prompt that fits your job. There is more in the [AI and email](/blog/category/ai-email/) section.
 
 ## Sources
 
-- OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Google app data controls FAQ](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), [Outlook Email and Calendar apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), [Get your email to inbox zero](https://learn.chatgpt.com/use-cases/manage-your-inbox).
-- Anthropic (2026). [Gmail connector](https://claude.com/docs/connectors/google/gmail), [Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365.md), [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [How do I change my model improvement privacy settings?](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings).
+- OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Outlook Email and Calendar apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), [Get your email to inbox zero](https://learn.chatgpt.com/use-cases/manage-your-inbox).
+- Anthropic (2026). [Gmail connector](https://claude.com/docs/connectors/google/gmail), [Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365.md), [How do I change my model improvement privacy settings?](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings) (consumer plans), [Is my data used for model training?](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) (business plans).

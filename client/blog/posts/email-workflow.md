@@ -27,12 +27,14 @@ quote: "Whole-email templates sound great, and I can hardly ever use one as writ
 cta:
   heading: "Automate the sorting and keep the decisions"
   text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and a draft waits until you press send."
-  inline: "Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail scores each email from 0 to 100, lets anything at 75 or above through at once, and delivers the rest in batches two to four times a day."
+  inline: "Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail gives each email a priority score, lets anything at 75 or above through at once, and delivers the rest in batches two to four times a day."
 ---
 
 An email workflow is the fixed path every message takes from arriving to being archived. A good one has five stages: capture, triage, act, wait and archive. The first and last can run almost entirely on rules you set once. The middle three can be sped up, though they still need your judgment. "Autopilot" here means rules deal with the routine mail and you deal with the rest.
 
-If you only have five minutes, build one rule for your noisiest newsletter using the steps in stage 1. Everything after that can be added one piece at a time.
+If you only have five minutes, build one rule for your noisiest sender, such as a project tool or a newsletter, using the steps in stage 1. Everything after that can be added one piece at a time.
+
+Marketers use the same term for a series of automatic emails to customers. This article is about the mail that lands on you.
 
 ## The five stages of an email workflow
 
@@ -46,7 +48,21 @@ If you only have five minutes, build one rule for your noisiest newsletter using
 
 The rule that holds it together: **every message is in one stage at a time.** In a messy inbox all five stages sit in one pile, and you reread everything because nothing tells you which stage a message has reached.
 
-If you would rather choose a method first, see [how to choose an email management system](/blog/email-management-system/). What follows works with most of them.
+If you would rather choose a method first, see [how to choose an email management system](/blog/email-management-system/). The five stages work with most of them.
+
+### One client request, start to finish
+
+Take a hypothetical consultant whose client asks for a change to a report. The last column shows what was set up once, before the message arrived.
+
+| Stage | What happens | Set up once |
+| --- | --- | --- |
+| Capture | The message arrives already labeled Clients | A filter or rule on the client's domain, in Gmail `from:(*@example.com)` |
+| Triage | At 10 a.m. the consultant reads it: about an hour of work | Two sorting times in the calendar |
+| Act | The reply says "Got it, you will have this by Thursday", and the job goes on the action list | A template for the reply, and one list |
+| Wait | On Thursday the new version goes out, and the thread is labeled Waiting | The Waiting label |
+| Archive | The client approves. One click sends the thank-you and archives the thread | The Send & Archive button in Gmail |
+
+Only two things needed thought: how long the work would take and which day to promise. If most of your mail comes from clients, [email management for freelancers](/blog/email-management-for-freelancers/) has a sample day and reply templates for it.
 
 ## Stage 1: Capture. Keep routine mail out of the inbox
 
@@ -61,7 +77,7 @@ The cheapest email to process is one that never reaches your inbox. Look at your
 
 These steps are for Gmail on a computer ([Gmail Help](https://support.google.com/mail/answer/6579?hl=en)).
 
-**In new Outlook,** right-click a message, hover over "Rules", select "Create rule" and choose a folder. "More options" lets you add conditions and exceptions ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook)). One limit to know: if you read Gmail, Yahoo or iCloud mail in new Outlook, its rules do not cover that account. Use the provider's own filters instead. For ready-made recipes, see [12 Gmail filters](/blog/best-gmail-filters/) and [10 Outlook rules](/blog/best-outlook-rules/).
+**In new Outlook,** right-click a message, hover over "Rules", select "Create rule" and choose a folder. "More options" lets you add conditions and exceptions ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook)). One limit to know: if you read a Gmail account in new Outlook, its rules do not cover that account, so build the filter in Gmail. For ready-made recipes, see [12 Gmail filters](/blog/best-gmail-filters/) and [10 Outlook rules](/blog/best-outlook-rules/).
 
 For mail you never read at all, unsubscribing beats filtering.
 
@@ -81,8 +97,8 @@ Between sessions, close the tab and turn off alerts, so that new mail waits for 
 
 This stage is your work, so automation can only trim the edges.
 
-1. **Templates.** If you have typed the same answer three times, save it. Both Gmail and Outlook have templates. Gmail's work on a computer only, and you have to turn them on under Settings, "See all settings", "Advanced" ([Gmail Help](https://support.google.com/mail/answer/14864208?hl=en)). To find your first one, scan your last 30 sent emails for a sentence that keeps coming back, or borrow from our [templates for common replies](/blog/email-templates-for-common-replies/).
-2. **A single action list.** One label, one folder or one task app. If you are torn between them, read [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
+1. **Templates.** If you have typed the same answer three times, save it. Both Gmail and Outlook have templates. Gmail's work on a computer only, and you have to turn them on under Settings, "See all settings", "Advanced" ([Gmail Help](https://support.google.com/mail/answer/14864208?hl=en)). To find your first one, scan your last 30 sent emails for a sentence that keeps coming back, or borrow from our [templates for common replies](/blog/email-templates-for-common-replies/), which also has the steps for Outlook.
+2. **A single action list.** One label, one folder or one task app. If you are torn between them, [turning emails into tasks](/blog/email-to-do-list/) compares them.
 3. **Send and archive together.** Gmail can show a "Send & Archive" button: Settings, "See all settings", then the "Send and Archive" section ([Google Workspace Learning Center](https://support.google.com/a/users/answer/9282734?hl=en)). One click finishes the reply and moves the thread to stage 5.
 
 Be careful about automatic replies. A canned message triggered by a rule goes out whether or not it fits. Drafts that wait for your approval are a safer use of automation.
@@ -103,21 +119,11 @@ More methods are in [how to track emails you're waiting on](/blog/track-emails-w
 
 Archiving should take one key and no thought. You do not need a tree of 40 folders to find things again. [The research on folders and search](/blog/email-folders-vs-search/) suggests that elaborate filing does not help.
 
-If you do need labels, for shared projects, compliance or records you must keep, let a rule apply them at stage 1, when the criteria are clear, and not by hand at the end.
+If you do need labels, for shared projects, compliance or records you must keep, let a rule apply them at stage 1, when the criteria are clear, and not by hand at the end. A signed contract or a written approval should also go to the shared drive, where a colleague can find it.
 
 <!-- cta -->
 
-## Three email workflow examples
-
-### A freelancer's client request
-
-| Stage | What happens | By whom |
-| --- | --- | --- |
-| Capture | A filter labels mail from current client domains "Clients" and stars it | Filter |
-| Triage | At 10 a.m. you read it: a change request, about an hour of work | You |
-| Act | Send a template ("Got it, you will have this by Thursday") and add a task | You, with a template |
-| Wait | Deliver Thursday, label the thread Waiting for sign-off | You |
-| Archive | Client approves, you reply and archive with one button | You |
+## Two more email workflow examples
 
 ### Invoices and receipts
 
@@ -131,7 +137,7 @@ If you do need labels, for shared projects, compliance or records you must keep,
 
 Only filter senders whose timing you know. An invoice from a new supplier should reach your inbox, and so should anything that says "overdue" or "payment failed", because Friday may be too late. In Gmail, adding `-overdue` to the filter's search [leaves out mail with that word](https://support.google.com/mail/answer/7190?hl=en). In Outlook, add an exception to the rule.
 
-### Tool notifications
+### Alerts from GitHub, Jira and other tools
 
 | Stage | What happens | By whom |
 | --- | --- | --- |
@@ -140,14 +146,16 @@ Only filter senders whose timing you know. An invoice from a new supplier should
 | Act, wait | Rarely needed | You, if at all |
 | Archive | Delete or archive the lot after the skim | You |
 
+There is a GitHub filter to copy, and a list of the Jira settings that stop mail at the source, in [email for engineering managers](/blog/engineering-manager-email/).
+
 ## Where automated workflows go wrong
 
 - **Rules that hide important mail.** A filter on the word "invoice" will also catch "I never received your invoice". Filter by sender first and by keyword only when you must.
 - **Rules that only run sometimes.** In classic Outlook, some conditions and actions make a rule client-side, such as looking for words in the body, marking mail as read or playing a sound. Those rules wait until you sign in to classic Outlook. New Outlook and Outlook on the web make server-side rules only, which run whether or not you are signed in ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook)).
 - **Automating before you have a habit.** If you have not done the step by hand at least five times in the same way, you do not know the rule yet.
-- **Never checking.** Put five minutes on Friday to skim everything your rules moved. Fix or delete any rule that caught something it should not have.
+- **Never checking.** Take five minutes on Friday to skim everything your rules moved. Fix or delete any rule that caught something it should not have.
 
-If the volume itself is the problem, no workflow will fix it. Look at your team's habits with cc and reply all, and at what you subscribe to.
+If the volume itself is the problem, no workflow will fix it. Look at what you subscribe to, and at [how your team uses cc and reply all](/blog/team-email-norms/).
 
 ## Build the first version today
 

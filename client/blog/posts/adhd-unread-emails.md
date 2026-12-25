@@ -26,11 +26,11 @@ faq:
 quote: "At one point I had more than 500 newsletter subscriptions, and I archived at least 50 emails a day unopened. The archiving wasn't the tiring part. It was asking myself the same question every time: do I want to read this? Getting rid of a few subscriptions a day got rid of most of the question."
 cta:
   heading: "Make the next pile easier to face"
-  text: "BearlyMail lets urgent mail in right away and keeps back the rest until the delivery times you choose, two to four a day. It connects to the account you already have, on Gmail, Microsoft 365, Zoho or any IMAP service, so your archive stays where it is."
-  inline: "The reset deals with the old mail. For new mail, BearlyMail gives each email a priority score and a category it has learned from your own inbox, so a note from your sister and a shoe sale no longer look the same."
+  text: "BearlyMail lets urgent mail in right away and keeps back the rest until the delivery times you choose, two to four a day. It works on top of the account you already have, so your archive stays where it is."
+  inline: "The reset deals with the old mail. For new mail, BearlyMail gives each email a priority score and a category it has learned from your own inbox, so a client's question and a webinar invitation no longer look the same."
 ---
 
-If you have ADHD and unread emails in the thousands, you can reset the inbox in about an hour, and you do not have to read the backlog to do it. Pull out the few recent messages that still matter, archive everything older in one move, cut off the senders who fill the inbox fastest, and start again from a small list. The old mail stays searchable, so nothing is destroyed.
+If you have ADHD and unread emails in the thousands, you can reset the inbox in about an hour, and you do not have to read the backlog to do it. Pull out the few recent messages that still matter (a client's contract, your manager's question, an unpaid invoice), archive everything older in one move, cut off the senders who fill the inbox fastest, and start again from a small list. The old mail stays searchable, so nothing is destroyed.
 
 **If an hour is too much today, take two minutes.** Search for the one person you would least like to have ignored, star anything that still needs an answer, and close the inbox. The [one-hour reset](#the-one-hour-reset) will be here when you have more energy.
 
@@ -50,24 +50,26 @@ Feeling worse about the number fixes none of those.
 
 ### What the number does and does not tell you
 
-It tells you how many messages your email app has not marked as opened. It does not tell you how many people are waiting for you. Newsletters, receipts, shipping updates and calendar notices all count the same as a note from your sister.
+It tells you how many messages your email app has not marked as opened. It does not tell you how many people are waiting for you. Newsletters, ticket updates and calendar notices all count the same as a question from a client.
 
 Do the arithmetic once. Ten thousand emails at 30 seconds each is about 83 hours, or two full working weeks of reading mostly expired mail. You are not going to do that, so stop holding it against yourself. The general guide to [thousands of unread emails](/blog/too-many-unread-emails/) looks more closely at when the count matters.
 
 ## The searches to run before you archive
 
-These searches are the first ten minutes of the reset. They catch the exceptions, so archiving the rest in bulk feels less like a gamble. Search for each and star anything still live:
+These searches are the first ten minutes of the reset. They catch the exceptions, so archiving the rest in bulk feels less like a gamble. Star anything still live and move on. Do not answer anything yet.
 
-1. **People.** Your manager, your closest colleagues or clients, family, your child's school. Search each name.
-2. **Money.** Search "invoice", "payment", "overdue" and "refund".
-3. **Dates.** Search "deadline", "expires", "renewal" and "appointment".
-4. **Accounts and official bodies.** Your bank, landlord, tax office, insurer and doctor.
+| What to rescue | Search to paste into Gmail |
+| --- | --- |
+| **People.** Your manager, your direct reports, your main clients and suppliers | `from:dana newer_than:30d`, once for each name |
+| **Money.** Anything you owe or are owed | `newer_than:6m (invoice OR overdue OR refund OR "payment failed")` |
+| **Dates and decisions.** Whatever is waiting for your yes | `newer_than:30d (deadline OR contract OR renewal OR approval)` |
+| **Accounts and official bodies.** Bank, payroll, payment provider, tax office, landlord, insurer | The name of each, plus `newer_than:6m` |
 
-For people and dates, the last 30 days are enough, or 90 if you have been away from your inbox for longer. In Gmail, add the limit to the search, as in `from:dana newer_than:30d`. For money and official mail, go back six months, because an unpaid bill does not expire. Do not answer anything yet. Star and move on.
+If you have been away from your inbox for longer than a month, change `30d` to `90d`. Money and official mail get six months, because an unpaid bill does not expire. If personal mail lands in this account too, search for family, school and your doctor as well. In Outlook, type the same names and words into the search box.
 
 ## The one-hour reset
 
-Set a timer you can see. The times are guides. You can stop after any step and still be better off than when you began.
+Set a timer you can see. The times are guides. You can stop after any step and still be better off than when you began. If your employer has rules about keeping records, or other people use the mailbox, read [when a reset is the wrong tool](#when-a-reset-is-the-wrong-tool) first.
 
 ### Minutes 0 to 10: rescue
 
@@ -103,9 +105,7 @@ Unsubscribe from the ten senders who write most often. Gmail has a page for this
 
 In the new Outlook and on the web, select a message and choose [Sweep](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web) on the ribbon. It can delete everything that comes in from that sender, keep only the latest message, or clear out anything older than 10 days, so save it for mail you will never need.
 
-Ten is enough today. Do not turn this into a research project on every mailing list you ever joined.
-
-<!-- quote -->
+Ten is enough today. Do not turn this into a research project on every mailing list you ever joined. Put the next ten in your calendar for two weeks from now, because nothing in the inbox will tell you that it is time.
 
 ### Minutes 40 to 55: the recent 30 days
 
@@ -113,7 +113,11 @@ What remains is a month of mail or less. Skim senders and subjects, newest first
 
 ### Minutes 55 to 60: one reply
 
-Send one starred reply, the easiest one. Then close the inbox. The remaining stars are your list for tomorrow.
+Send one starred reply, the easiest one. If you work in a team, post one line in the team chat as well. It catches what the searches missed:
+
+> I've just reset a very old inbox. If you're still waiting on me for something, message me one line about it and I'll pick it up this week.
+
+Then close the inbox. The remaining stars are your list for tomorrow.
 
 If an hour feels impossible today, use the [20-minute rescue plan](/blog/adhd-email-overwhelm/) instead and come back for the reset later.
 
@@ -135,17 +139,19 @@ A lot of inbox advice assumes you will do the same thing every day. Plan for thr
 
 | Type of week | What you do | Time |
 | --- | --- | --- |
-| Good week | Two short sessions a day. Star, archive, answer from the starred list | 20 minutes each |
-| Ordinary week | One session a day. People first, everything else if there is time | 15 minutes |
+| Good week | Three short sessions a day. Star, archive, answer from the starred list | 20 minutes each |
+| Ordinary week | Two sessions a day. People first, everything else if there is time | 15 minutes each |
 | Bad week | One check a day for people and bills. Miss a day and nothing breaks | 5 minutes |
 
 After a bad week, do a ten-minute version of the reset: search for people, star what matters, archive everything older than two weeks, and run the same check for live threads. Put it in your calendar for Friday afternoon as a recurring event, so that it happens whether or not you remember the plan.
+
+<!-- quote -->
 
 Three settings make the plan easier to live with:
 
 - **Put starred mail on top.** Gmail's settings have a [Starred first](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) option under "Inbox type". Your list is then the first thing you see, whatever has piled up beneath it.
 - **Hide the count.** Turn off the badge on your phone's email icon ([steps for each phone](/blog/unread-email-badge-stress/)). A number you cannot act on is only a reproach.
-- **Let bulk mail skip the inbox.** A filter for shipping notices or social updates takes a few minutes and works every day after that, including the bad ones. Leave bills and bank mail out of it.
+- **Let bulk mail skip the inbox.** A filter for calendar acceptances or ticket updates takes a few minutes and works every day after that, including the bad ones. Leave invoices and bank mail out of it.
 
 ## Does the unread count need to be zero?
 
@@ -158,7 +164,7 @@ A better measure takes ten seconds: do I know who is waiting for me? If you do, 
 - **Your job requires records.** In legal, medical, finance or public-sector work, check the rules before you move mail in bulk. Archiving is gentler than deleting, but ask.
 - **You are out of storage.** Archived mail still takes up space. You will need to delete large or old messages as well.
 - **You share the mailbox.** Agree on it with the others first.
-- **The pile is one of many.** If post, bills and laundry are in the same state, or you feel low or anxious most days, an inbox reset will bring brief relief at best. Talk to a doctor. The [NIMH overview of ADHD in adults](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) explains how diagnosis and treatment work.
+- **The pile is one of many.** If paper mail, bills and laundry are in the same state, or you feel low or anxious most days, an inbox reset will bring brief relief at best. Talk to a doctor. The [NIMH overview of ADHD in adults](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) explains how diagnosis and treatment work.
 
 ## Book the hour
 

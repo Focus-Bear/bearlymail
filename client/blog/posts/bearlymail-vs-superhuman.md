@@ -27,7 +27,7 @@ cta:
   inline: "Recognize yourself in that list? BearlyMail holds non-urgent mail until the delivery times you set, and lets anything scoring 75 or more through at once."
 ---
 
-Superhuman vs BearlyMail comes down to where your time goes. If each email takes too long, look at Superhuman Mail: a keyboard-driven client with a Split Inbox and AI that labels, archives and helps you write. If you open the inbox too often and cannot tell what matters, look at BearlyMail, our own product: it scores every message from 0 to 100 and keeps the non-urgent ones back for batches at times you pick.
+Superhuman vs BearlyMail comes down to where your time goes. If each email takes too long, look at Superhuman Mail: a keyboard-driven client with a Split Inbox and AI that labels, archives and helps you write. If you open the inbox too often and cannot tell what matters, look at BearlyMail, our own product: it gives every message a priority score and keeps the non-urgent ones back for batches at times you pick.
 
 Not sure which one is you? The [one-day count](#a-one-day-count-before-you-pay) near the end will tell you.
 
@@ -37,25 +37,25 @@ Because we make one of the two, everything about Superhuman below comes from its
 
 | | Superhuman Mail | BearlyMail (our product) |
 | --- | --- | --- |
-| Core idea | Process email faster | Let less email interrupt you |
-| Works with | Gmail and Outlook | Gmail, Microsoft 365, Zoho Mail, other IMAP accounts |
-| How mail is sorted | Split Inbox views, automatic labels, automatic archiving | A score from 0 to 100 on every email, plus categories learned from your mail |
-| When mail arrives | As it is sent. No batched delivery on its product page | Scores of 75 or more, time-critical mail and replies on starred threads, at once. Non-urgent mail in 2, 3 or 4 batches a day |
+| Works with | Gmail and Outlook | Gmail, Microsoft 365, Zoho Mail |
+| How mail is sorted | Split Inbox views, automatic labels, automatic archiving | A priority score on every email, plus categories learned from your mail |
+| When mail arrives | As it is sent. No batched delivery on its product page | Scores of 75 or more and time-critical mail, within minutes. Non-urgent mail in 2, 3 or 4 batches a day |
 | Replies | Snippets and AI writing on every plan, automatic drafts on Business | AI drafts. A draft is only sent when you press send |
 | Can it send without you? | Its product page says the AI will send for you if you want | Only if you switch on the auto-responder or set up a workflow that replies |
 | Chasing replies | A reminder if nobody answers by the time you choose | The same idea. The wait is 48 hours unless you change it |
+| Calendar | Availability, booking links and new events on every plan | Google Calendar only: invitations, clash checks and a booking link. No Outlook calendar |
+| Work tools | HubSpot, Salesforce and Pipedrive on Business | GitHub, HubSpot, Zoho Bigin and Google Drive. No Salesforce, Slack or Jira |
+| What IT will ask | SOC 2 Type 2 on every plan, single sign-on on Enterprise only | You sign in with Google, Microsoft or Zoho. An outside firm, TAC Security, has assessed it under Google's CASA program, which is not the same as a SOC 2 audit. [Our privacy page](/privacy) names each AI company that processes mail |
 | Shows who opened your email | Yes, on every plan | Yes, in the trial, Growth and Enterprise. It is on until you switch it off |
 | Where it runs | Web, Mac, Windows, iOS, Android | The browser, on a computer or phone. No phone app yet, and no new-mail alerts |
 | Cheapest plan | $25 per person a month, billed annually | $5 a month for 3,000 AI-processed emails |
 | Trying it | No trial mentioned on the Mail plans page | 7 days without a card, then AI on 100 emails a month |
 
-Both price in US dollars. Prices change, so open [Superhuman's Mail plans page](https://superhuman.com/plans/mail) before you budget.
+Both price in US dollars. Prices change, so open [Superhuman's Mail plans page](https://superhuman.com/plans/mail) before you budget. Both also need permission to read and change your work mail, so send the IT row to whoever runs your company's Google Workspace or Microsoft 365 before you start a trial.
 
 ## What Superhuman Mail does well
 
 Superhuman Mail is a paid client that sits on top of a Gmail or Outlook account. Its [product page](https://superhuman.com/products/mail) describes an inbox you move through with shortcuts, split into views for your team, your VIPs and notifications from the tools you use. AI sorts mail, clears out the low-value part and writes drafts. If you already work from shortcuts, a client built around them saves you many trips to the mouse.
-
-Two more things may matter to you:
 
 - **Native apps.** Superhuman [lists](https://superhuman.com/apps/mail) apps for Mac, Windows, iOS and Android, plus web access through Chrome.
 - **Team and sales features.** Shared conversations and team comments come with every plan. Business adds HubSpot, Salesforce and Pipedrive connections, Ask AI and Recent Opens, according to the [Mail plans page](https://superhuman.com/plans/mail).
@@ -70,22 +70,21 @@ One naming note, because older reviews will confuse you. The company formerly ca
 
 BearlyMail assumes that the main cost of email is how often it pulls you away. Its features are about timing and ranking.
 
-- **Priority score.** Every email gets a score from 0 to 100, and mail is sorted into categories learned from your own inbox.
-- **Batched delivery.** You set 2, 3 or 4 delivery times a day for non-urgent mail. Anything that scores 75 or more is delivered straight away, and so are time-critical emails and new replies in threads you have starred.
+- **Priority score.** Every email gets a priority score, and mail is sorted into categories learned from your own inbox.
+- **Batched delivery.** You set 2, 3 or 4 delivery times a day for non-urgent mail. Anything that scores 75 or more is delivered within minutes, and so are time-critical emails.
 - **Follow-ups without a list.** As you send an email, you set how long to wait for an answer. No reply by then, and the thread moves into a view called Follow Up. New mail has its own view, Triage, and your starred to-dos are in Action, in order of priority.
 - **Summaries and drafts.** It condenses long threads and writes reply drafts for you to edit.
 
 You keep your address and nothing is migrated. Mail is stored on AWS in Sydney, encrypted at rest, although some of the AI processing happens outside Australia ([our privacy page](/privacy) says where). You can also host BearlyMail yourself, free for personal and other noncommercial use. The founder, Jeremy Nagel, has ADHD and built it because his inbox "was a slot machine".
 
-Batching has some research behind it. In a [two-week study of 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people felt less stressed in the week they were asked to check email at most three times a day than in the week they were told to check as often as they could. They rated their own stress, about two-thirds were students, and many found the limit hard to keep. The study tested checking less by willpower, not software that holds mail back. Our guide to [email batching](/blog/email-batching/) goes through the evidence.
+Whether answering mail in batches helps at all is a fair question to ask first. We go through the studies, and their limits, in our article on [email batching](/blog/email-batching/).
 
 ### Where BearlyMail falls short
 
-- **Extra steps for other providers.** You sign up with a Google, Microsoft or Zoho account. A mailbox on another provider is added after that over IMAP, which usually means creating an app password with that provider first.
-- **No apps to install, and no alerts.** It works in a phone's browser, but that is not the same as an app, and nothing buzzes when an urgent email comes in. Give people a number to call.
+- **A Superhuman user will miss things.** BearlyMail has keyboard shortcuts but is not built around them. It has no snippets or saved templates, no undo send, no shared threads or team comments, and no Outlook calendar.
+- **No apps to install, and no alerts.** It works in a phone's browser, but that is not the same as an app, and nothing buzzes when an urgent email comes in. Give colleagues and key customers a number to call.
 - **You have to read your mail there.** The messages it holds back are still in Gmail or Outlook. If you keep that app open, or leave its notifications on, you will see them anyway.
-- **Scores can be wrong.** An email that matters may score too low and wait for the next batch. Look through the low scores for the first week or two, and star the threads you cannot afford to miss.
-- **Speed is not the point.** If you want the shortest route from keystroke to archive, that is Superhuman's home ground.
+- **Scores can be wrong.** A customer's complaint may score too low and wait for the next batch. For the first two weeks, look through the low scores after each delivery and correct the wrong ones. Marking someone as a VIP raises their score, but their email can still wait.
 
 ## Superhuman pricing vs BearlyMail pricing
 
@@ -105,12 +104,13 @@ The two prices do not buy the same thing, so check these before you compare them
 
 - **What else is included.** Every Superhuman Mail plan comes with Grammarly, Docs and Go. If you already pay for Grammarly, take that off first.
 - **Monthly billing.** Superhuman's [suite page](https://superhuman.com/plans) lists Business at $40 a month if you do not commit to a year. The monthly price of Mail Starter did not load when we checked. The Free and Pro plans on that page leave the Mail app out.
+- **Your headcount.** Five people cost $1,500 a year on Superhuman Mail Starter and $480 on BearlyMail Enterprise, which stops at five and gives them one shared allowance.
 - **Your volume.** BearlyMail's plans are capped: 3,000 emails a month is about 100 a day, so a busy inbox may need Growth. Count everything that arrived on an ordinary weekday, deleted mail included, and multiply by 30.
 - **Offers.** Superhuman's [comparison with Shortwave](https://superhuman.com/products/mail/superhuman-vs-shortwave) carried a "Claim free month" button when we looked, so check for one before you pay.
 
 ## The same morning in each app
 
-Say 40 emails arrive before noon. Two are urgent, 12 need an answer this week, and the other 26 are newsletters, receipts and updates.
+Say 40 emails arrive before noon. Two cannot wait: a customer is threatening to cancel, and a contract needs a signature today. Twelve need an answer this week. The other 26 are vendor newsletters, calendar notices and alerts from GitHub and Jira.
 
 In Superhuman Mail, all 40 arrive as they are sent. Your team and VIPs sit in their own views, automatic archiving takes out some of the 26, and you clear the remainder with shortcuts and snippets. You can still work in batches by closing the app, but you have to be the one who closes it.
 
@@ -137,10 +137,10 @@ For that person, $25 or more a month buys a full client and a bundle of tools, a
 Choose BearlyMail if most of these describe you:
 
 1. You check email far more often than you need to, and it breaks up your focused work.
-2. You struggle to tell what is urgent, so everything feels urgent. (Our guide on [how to prioritize emails](/blog/how-to-prioritize-emails/) explains the manual version.)
+2. You struggle to tell what is urgent, so everything feels urgent. ([How to prioritize emails](/blog/how-to-prioritize-emails/) explains the manual version.)
 3. You have ADHD, or you simply find an always-open inbox hard to resist. See [the best email apps for ADHD](/blog/best-email-app-for-adhd/) for what to look for.
 4. Your company's mail is on Zoho Mail. Superhuman lists Gmail and Outlook only.
-5. You want a lower price, or you would like to host the software yourself for noncommercial use.
+5. You want a lower price, for yourself or for a team of up to five.
 
 Batching has a cost too. A message the scoring takes for non-urgent waits for the next delivery, so if a delay of a few hours on any email would cause trouble in your job, it is a poor fit.
 
@@ -148,7 +148,7 @@ Batching has a cost too. A message the scoring takes for non-urgent waits for th
 
 ## When neither fits
 
-If you want native apps on a mailbox Superhuman does not list, such as iCloud or Yahoo, look at Spark. If you would rather keep the mail app you have, SaneBox filters mail behind the scenes. Our roundups of [Superhuman alternatives](/blog/superhuman-alternatives/) and [SaneBox alternatives](/blog/sanebox-alternatives/) cover both kinds of tool, and the [email tools category](/blog/category/email-tools/) has more comparisons.
+If your company's mail is on another host and you want native apps, look at Spark. If you would rather keep the mail app you have, SaneBox filters mail behind the scenes. Our roundups of [Superhuman alternatives](/blog/superhuman-alternatives/) and [SaneBox alternatives](/blog/sanebox-alternatives/) cover both kinds of tool, and the [email tools category](/blog/category/email-tools/) has more comparisons.
 
 If you do not want to pay at all, try what you already have first. Gmail's Priority Inbox and Outlook's Focused Inbox both sort mail at no extra cost, and [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/) are free to learn.
 
@@ -173,4 +173,3 @@ If you land in the middle, try the cheaper fix first: turn off email notificatio
 - Superhuman (2026). [Email Assistant](https://superhuman.com/agents/email-assistant).
 - Superhuman (2026). [Superhuman Mail vs. Shortwave](https://superhuman.com/products/mail/superhuman-vs-shortwave).
 - Grammarly (2025). [Announcing the company rebrand to Superhuman](https://www.grammarly.com/blog/company/announcing-company-rebrand-to-superhuman/).
-- Kushlev, K., and Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. [University of British Columbia summary](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).

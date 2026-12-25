@@ -1,6 +1,6 @@
 ---
 title: "Turn Off Email Notifications: A Guide for Every Device"
-description: "Turn off email notifications in Gmail and Outlook, or on iPhone, Android, Windows and Mac. Exact steps for each, plus how to keep alerts from a few people."
+description: "Turn off email notifications in Gmail, Outlook and Zoho Mail, or on iPhone, Android, Windows and Mac. Steps for each, plus how to keep alerts from a few people."
 date: 2026-12-25
 category: focus-and-batching
 keyword: turn off email notifications
@@ -30,9 +30,9 @@ cta:
 
 To turn off email notifications quickly, open your device's own settings and switch off notifications for your mail app. Look under **Settings > Notifications** on a phone, **Settings > System > Notifications** on Windows 11, or **System Settings > Notifications** on a Mac. If you want to keep some alerts, such as calendar reminders or mail from a few people, change the setting inside the email app instead.
 
-Exact steps for each app and device are below. We checked them against Google, Microsoft and Apple help pages in December 2026, and the Apple steps follow its guides for iOS 27 and macOS 27. Menu names shift between versions, and Android phones differ by manufacturer, so yours may vary slightly.
+Exact steps for each app and device are below. We checked them against Google, Microsoft, Apple and Zoho help pages in December 2026, and the Apple steps follow its guides for iOS 27 and macOS 27. Menu names shift between versions, and Android phones differ by manufacturer, so yours may vary slightly. On a computer or phone your company manages, some of these switches may be locked. If one is grayed out, ask your IT team.
 
-This guide covers the alerts on your screen. If you want apps and websites to send you fewer emails in the first place, [unsubscribe from them](/blog/how-to-unsubscribe-from-emails/) or switch them to a [digest](/blog/email-digest/).
+This guide covers the alerts on your screen. To get less email in the first place, change what sends it: [Jira, Confluence, Teams and Slack](/blog/email-digest/), [GitHub](/blog/engineering-manager-email/), and the [vendors and newsletters](/blog/how-to-unsubscribe-from-emails/) you can unsubscribe from.
 
 ## Where to turn off email notifications: quick reference
 
@@ -42,8 +42,9 @@ This guide covers the alerts on your screen. If you want apps and websites to se
 | Gmail app on Android | Menu > Settings > Email notifications > Notifications > None |
 | New Outlook on Windows | View > View Settings > General > Notifications > turn Mail off |
 | Classic Outlook on Windows | File > Options > Mail > Message arrival > clear the boxes |
-| Outlook.com in a browser | Settings > General > Notifications > turn Mail off |
+| Outlook in a browser (documented for Outlook.com) | Settings > General > Notifications > turn Mail off |
 | Outlook app on a phone | Settings > Notifications & Sounds > Mail |
+| Zoho Mail in a computer browser | Settings > Notification > Desktop Notifications > clear the box for new emails |
 | Any mail app on iPhone | Settings > Notifications > the app > Allow Notifications off |
 | Any mail app on Android | Settings > Notifications > App notifications > the app |
 | Any mail app on Windows 11 | Settings > System > Notifications > the app |
@@ -53,7 +54,7 @@ Make two decisions before you start.
 
 **Whole app or mail only?** If the app only handles email, turn the whole app off in the device's settings. If it also runs your calendar, as Outlook does, turn off mail inside the app and leave the calendar alone.
 
-**Everything or almost everything?** If silence would worry you, set up exceptions for a few people first. There is a section on that further down.
+**Everything or almost everything?** If silence would worry you, set up [exceptions for a few people](#keep-alerts-for-the-people-who-matter) first.
 
 ## Gmail: turn off notifications on every platform
 
@@ -105,9 +106,9 @@ This one is [set per account](https://support.google.com/mail/answer/1075549?hl=
 
 Both sets of steps come from [Microsoft's page on new message alerts](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook). Its [best-practices guide for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) recommends clearing all of those boxes if you get a lot of mail or the sound distracts you easily. If you have both versions of Outlook installed, change each one.
 
-### Outlook.com
+### Outlook in a browser
 
-Go to **Settings > General > Notifications** and turn off **Mail** under **Notify me about** ([Microsoft's instructions](https://support.microsoft.com/en-us/outlook/mail-and-calendar-notifications-in-outlook-com)). The page is written for personal accounts. If you open a work account in a browser, look for the same menu.
+Go to **Settings > General > Notifications** and turn off **Mail** under **Notify me about** ([Microsoft's instructions](https://support.microsoft.com/en-us/outlook/mail-and-calendar-notifications-in-outlook-com)). Microsoft wrote that page for Outlook.com and has none that we could find for work accounts. Look for the same menu in yours, and expect small differences.
 
 ### Outlook app on iPhone or Android
 
@@ -116,6 +117,13 @@ Go to **Settings > General > Notifications** and turn off **Mail** under **Notif
 3. Choose how you want to be notified. The setting [applies to one account at a time](https://support.microsoft.com/en-us/outlook/optimize-the-outlook-mobile-app-for-your-ios-or-android-phone).
 
 More options, including alerts for one sender, are in the guide to [Outlook notifications](/blog/outlook-notifications/).
+
+## Zoho Mail: turn off email notifications on a computer
+
+1. Go to **Settings > Notification > Desktop Notifications**.
+2. Clear the box for new emails. [Calendar and Tasks have boxes of their own](https://www.zoho.com/mail/help/notifications.html), so those alerts can stay.
+
+If you still hear a sound, look for **Notification Tone** under **Mail Notifications** in the same settings. For the phone app, use your phone's own switch, described next.
 
 ## iPhone and iPad: turn off email notifications for any app
 
@@ -127,8 +135,6 @@ These steps, from [Apple's iPhone guide](https://support.apple.com/guide/iphone/
 
 To keep the alerts but lose the number on the icon, leave **Allow Notifications** on and turn off **Badges** on the same screen.
 
-<!-- quote -->
-
 Apple Mail also lets you treat accounts differently. Go to **Settings > Apps > Mail > Notifications > Customize Notifications**, tap an account, and [turn Alerts or Badges on or off](https://support.apple.com/en-us/108412). That way work mail can go silent on your phone while personal mail stays as it is.
 
 ## Android: turn off email notifications for any app
@@ -138,7 +144,7 @@ Apple Mail also lets you treat accounts differently. Go to **Settings > Apps > M
 3. Find your mail app under "Most recent", or choose **All apps** from the dropdown.
 4. Tap the app and turn its notifications off. Some apps let you switch off individual categories instead.
 
-There is a shortcut. When an email notification appears, touch and hold it, tap **Settings**, and turn off **All notifications**. Google's [Android help page](https://support.google.com/android/answer/9079661?hl=en) warns that settings vary by phone, so on some models the wording will differ.
+Google's [Android help page](https://support.google.com/android/answer/9079661?hl=en) also gives a shortcut. When an email notification appears, touch and hold it, tap **Settings**, and turn off **All notifications**.
 
 To remove the dots on every app icon, go to **Settings > Notifications** and turn off **Notification dot on app icon**.
 
@@ -150,9 +156,9 @@ These steps are for Windows 11:
 2. Under **Notifications from apps and other senders**, find your mail app.
 3. Turn it off, or select it to be more precise. You can disable the banners or the sound and still collect alerts quietly in the notification center.
 
-On Windows 10, which Microsoft stopped supporting in October 2025, the list is under **Settings > System > Notifications & actions**. The same [Windows page](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows) covers both.
+On Windows 10 the list is under **Settings > System > Notifications & actions**. One [Windows page](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows) covers both versions.
 
-If you read webmail in a browser, those alerts come through the browser. Turn them off in Gmail or Outlook.com itself, because switching the browser off in this list would silence every other website too.
+If you read webmail in a browser, those alerts come through the browser. Turn them off in Gmail, Outlook or Zoho Mail itself, because switching the browser off in this list would silence every other website too.
 
 The number on a taskbar icon has its own switch. You will find it in our article on the [unread email count](/blog/unread-email-badge-stress/).
 
@@ -168,11 +174,12 @@ For a lighter change in Apple Mail, choose **Mail > Settings > General**. There 
 
 ## Turn off email alerts for part of the day
 
-Perhaps you only need quiet mornings, evenings or lessons. You can set that up once:
+Perhaps you only need quiet for a morning of focused work, a client workshop or the evening. You can set that up once:
 
 - **iPhone:** Go to **Settings > Focus**, tap a Focus such as **Do Not Disturb** or **Work**, then tap [**Add Schedule**](https://support.apple.com/guide/iphone/set-up-a-focus-iphd6288a67f/ios). Under **People** and **Apps**, choose who and what can still reach you.
 - **Windows 11:** On the **Notifications** page above, expand **Turn on do not disturb automatically** and set the hours.
 - **Outlook app on a phone:** Go to **Settings > Notifications > Do not disturb**. You can [choose it for one account](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working) and leave another alone, which helps if the app holds both work and personal mail.
+- **Zoho Mail on a computer:** Go to **Settings > Notification > Quiet Mode**. You can mute alerts for 15 to 60 minutes, or [set the days and hours](https://www.zoho.com/mail/help/notifications.html) in advance.
 
 ## Keep alerts for the people who matter
 
@@ -180,11 +187,11 @@ You do not have to choose between everything and nothing. For this to work, leav
 
 - **Apple Mail on iPhone or iPad:** Open a message from the person, tap their name, tap **View Contact Card**, then **Add to VIP**. In the mailbox list, tap the Info button next to **VIP** and [set the alerts you want](https://support.apple.com/en-us/104971). This quiets nobody else, so finish by turning off **Alerts** for each account under **Customize Notifications**, as described in the iPhone section.
 - **Outlook app on a phone:** Mark the person as a favorite, then have the account alert you for favorite people only. The steps are in [Outlook notifications](/blog/outlook-notifications/).
-- **Gmail app on Android:** Use a filter to label mail from key people, turn on alerts for that label, and turn them off for **Primary**. Our guide to [Gmail notifications](/blog/gmail-notifications/) has the full recipe, including one step to test yourself.
+- **Gmail app on Android:** Use a filter to label mail from key people, turn on alerts for that label, and turn them off for **Primary**. [Gmail notifications](/blog/gmail-notifications/) has the full recipe, including one step to test yourself.
 - **Gmail on a computer:** Use **Important mail notifications on** instead of off. Gmail decides what counts as important.
 - **Any device:** Tell people to call or text when something cannot wait. This works even when a filter or a setting fails.
 
-Which alerts deserve to stay is a bigger question, covered in [email notification settings that protect your attention](/blog/email-notification-best-practices/).
+For Zoho Mail's version, and for deciding which alerts deserve to stay, see [email notification settings that protect your attention](/blog/email-notification-best-practices/).
 
 <!-- cta -->
 
@@ -192,17 +199,19 @@ Which alerts deserve to stay is a bigger question, covered in [email notificatio
 
 Probably, though the research points both ways. Most of it looked at phone alerts in general, so email is only part of the picture.
 
-**It can make concentrating easier.** At [Florida State University](https://www.eurekalert.org/news-releases/595284), people made more mistakes on a demanding computer task when their phones signaled a call or text, even though they left the phone alone. When [30 volunteers](https://arxiv.org/pdf/1612.02314) went 24 hours with every notification off, they felt less distracted and more productive. And [221 students](https://www.interruptions.net/literature/Kushlev-CHI16.pdf) reported slightly less inattention and restlessness in a week with alerts off than in a week with them on. They also kept the phone out of sight during the quiet week, so the alerts may not deserve all the credit.
+**It can make concentrating easier.** At [Florida State University](https://www.eurekalert.org/news-releases/595284), people made more mistakes on a demanding computer task when their phones signaled a call or text, even though they left the phone alone. When [30 volunteers](https://arxiv.org/pdf/1612.02314) went 24 hours with every notification off, they felt less distracted and more productive, though some were anxious about not answering as fast as people expected. And [221 students](https://www.interruptions.net/literature/Kushlev-CHI16.pdf) reported slightly less inattention and restlessness in a week with alerts off than in a week with them on. They also kept the phone out of sight during the quiet week, so the alerts may not deserve all the credit.
 
 **It may not change how often you look.** The most direct test we found is a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025) with 205 Android users aged 18 to 30 who wanted to cut their screen time. Those picked at random to turn off every app's notifications for a week went from about 154 a day to 8. Compared with the others, they did not check their phones less often or spend less time on them, and they felt no less distracted and no more productive. Checking did feel less automatic to them, but they worried more about missing something. The authors suspect that most phone checking starts with the person and not the alert, and that a week may be too short to change it.
 
-**Some people check more.** In a [Microsoft field study](https://doi.org/10.1145/1718918.1718926), office workers had their email alerts taken away for a time. Some seemed to concentrate better. Others began breaking off from their work more often to look for new mail. People in the study acknowledged that alerts were disruptive, and chose them anyway for the awareness they gave.
+**Some people check more.** In a [Microsoft field study](https://doi.org/10.1145/1718918.1718926), 20 employees worked one week with email alerts and the next without. Once the alerts were gone, 12 of them opened Outlook less often and 8 opened it more, so overall it made no clear difference. Of the 18 who answered a survey afterward, 17 wanted the alerts back, mainly to stay aware of new mail.
 
 So test it for a week and see which group you fall into. If you find yourself opening the inbox more, the problem has moved from the alert to the habit, and [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) is the better place to work.
 
+<!-- quote -->
+
 ### Who should leave some alerts on
 
-Keep at least a narrow alert if you are on call, in a support or dispatch role, waiting on something time-critical this week, or the emergency contact for a child or relative whose school or caregiver uses email.
+Keep at least a narrow alert if you are on call, work in support or dispatch, or are waiting this week for something time-critical, such as a signature or a customer's go-ahead. The same goes if a school or caregiver would only reach you by email.
 
 ## Your five-minute checklist
 
@@ -211,6 +220,7 @@ Keep at least a narrow alert if you are on call, in a support or dispatch role, 
 3. Check for stragglers: a second mail app, a tablet, a watch, an open browser tab.
 4. Send yourself a test email from another account. Nothing should buzz.
 5. Pick two or three times today when you will look at email on purpose. [Email batching](/blog/email-batching/) has schedules to copy.
+6. Tell whoever expects fast answers what those times are, and to call if something can't wait.
 
 You can turn any of these alerts back on in under a minute, which makes this an easy experiment. For what to do with the quiet, see our [focus and batching guides](/blog/category/focus-and-batching/).
 
@@ -233,3 +243,4 @@ You can turn any of these alerts back on in under a minute, which makes this an 
 - Microsoft. [Notifications and Do Not Disturb in Windows](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows). Microsoft Support.
 - Pielot, M., & Rello, L. (2017). [Productive, anxious, lonely: 24 hours without push notifications](https://arxiv.org/pdf/1612.02314). Proceedings of MobileHCI 2017.
 - Stothart, C., Mitchum, A., & Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. Journal of Experimental Psychology: Human Perception and Performance, 41(4), 893-897. Summarized in the [Florida State University release](https://www.eurekalert.org/news-releases/595284).
+- Zoho. [Notifications](https://www.zoho.com/mail/help/notifications.html). Zoho Mail Help.

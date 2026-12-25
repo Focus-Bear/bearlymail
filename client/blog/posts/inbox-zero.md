@@ -1,6 +1,6 @@
 ---
 title: "Inbox Zero: What It Really Means and How to Do It"
-description: "Inbox Zero means deciding what every email needs, at set times, so nothing waits in your inbox undecided. Here is the method, step by step."
+description: "Inbox Zero means giving every work email one decision at set times, so nothing waits undecided. The method step by step, with a 15-minute first pass."
 date: 2026-12-25
 category: inbox-systems
 keyword: inbox zero
@@ -15,26 +15,26 @@ takeaways:
   - "Three habits undo it: checking all day, filing into too many folders and never reviewing the action list."
 faq:
   - q: "What does Inbox Zero actually mean?"
-    a: "Inbox Zero is a way of processing email in which you go through your inbox at set times and decide what each message needs, so nothing is left sitting there undecided. A widely repeated explanation is that the zero refers to the attention your inbox takes up, more than to the number of messages in it."
+    a: "It means that every message has had a decision. You can be at zero with a contract still unread, as long as the contract is on your action list with a date against it. A widely repeated explanation is that the zero refers to the attention your inbox takes up, more than to the number of messages in it."
   - q: "Who invented Inbox Zero?"
     a: "Merlin Mann coined the term in a series of articles on his site 43 Folders in 2006 and gave a Google Tech Talk on it in mid-2007. The site no longer serves those articles, so what we know of them comes from readers who quoted or discussed them at the time, such as Ed Batista and John Gruber."
   - q: "Do I have to empty my inbox every day?"
     a: "No. John Gruber, who took up the method in 2007, described Mann's rule as daily and aimed for weekly himself. David Allen suggests starting from an empty inbox every day or two. Pick a rhythm you can keep, and make sure the emails you put off sit on a list you review."
   - q: "How long does it take to reach Inbox Zero the first time?"
-    a: "The first pass is quick if you separate the backlog from new mail. Move everything older than about two weeks into a single archive folder or label, then process what is left in short passes. How long that takes depends on your volume, but two weeks of mail is a far smaller job than six years of it. The backlog stays searchable if you ever need something from it."
+    a: "Allow about two hours if you get 50 emails a day. Archive everything older than two weeks first, which leaves around 500 messages from ten workdays. Clear the notifications and newsletters in bulk. If 250 are left, half a minute each makes two hours, and you can split that over a few days. The archived backlog stays searchable."
   - q: "Is Inbox Zero the same as replying to every email?"
     a: "No. Processing an email means deciding what it needs: delete or archive it, hand it to someone else, answer it if that is quick, or put it on a list for later. Plenty of email needs no reply at all, and the method works better when you accept that."
 related: [does-inbox-zero-work, email-triage, gmail-inbox-zero, outlook-inbox-zero]
 quote: "Before BearlyMail, inbox zero lasted about as long as it took someone to answer one of the emails I'd just sent. I get there most days now, and I'd put it in the same category as the dishes: worth doing, never done for good, and no measure of whether I'm a decent human being."
 cta:
   heading: "Inbox Zero, without guarding the inbox all day"
-  text: "BearlyMail is laid out the way the method works. New mail waits in Triage, the emails you star go to Action in priority order, and threads where you are waiting on someone sit in Follow Up. It runs on Gmail, Outlook, Zoho Mail and other IMAP accounts."
-  inline: "Passes are easier to keep when mail is not trickling in between them. With BearlyMail, non-urgent email waits for a delivery time you set, up to four times a day. Anything that scores 75 or more out of 100 still comes straight in."
+  text: "BearlyMail is laid out the way the method works. New mail waits in Triage, the emails you star go to Action in priority order, and threads where you are waiting on someone sit in Follow Up."
+  inline: "Passes are easier to keep when mail is not trickling in between them. With BearlyMail, non-urgent email waits for a delivery time you set, up to four times a day. Anything with a priority score of 75 or more still comes straight in."
 ---
 
 Inbox Zero is a method for processing email: at set times you go through your inbox and decide what each message needs, so that nothing stays there as an open question. The widely repeated explanation is that "zero" describes how much of your attention is stuck in the inbox, and the message count comes second. You do not have to reply to everything, or keep the count at zero all day.
 
-In practice it comes down to two to four short passes a day, one decision per message, and a separate list for anything that takes longer than two minutes. If you want to try it before reading about it, go to the [15-minute pass](#start-with-one-15-minute-pass) at the end.
+In practice it comes down to two to four short passes a day, one decision per message, and a separate list for anything that takes longer than two minutes. A billing question goes to finance, a contract goes on your action list with a date, a vendor's newsletter is archived, and your inbox is empty although you have not opened the contract yet. If you want to try it before reading about it, go to the [15-minute pass](#start-with-one-15-minute-pass) at the end.
 
 ## What Inbox Zero really means
 
@@ -48,29 +48,25 @@ Merlin Mann coined the term in 2006, in a series of articles on his productivity
 - **Skip the filing system.** Put what you want to keep in one big archive and search it.
 - **Answer or delete anything more than a week or two old.**
 
-Nothing there asks for an empty inbox all day. One installment is even called "Better Practices for Staying (Near) Zero".
-
-How often to reach zero is less settled. John Gruber, [describing his own switch in 2007](https://daringfireball.net/2007/08/rethinking_email), took Mann's rule to be zero every day and chose weekly for himself. He still agreed with the premise, which is that a system that does not get your inbox to empty very regularly is broken.
+Nothing there asks for an empty inbox all day. One installment is even called "Better Practices for Staying (Near) Zero". Early followers bent the rule too: John Gruber, [describing his own switch in 2007](https://daringfireball.net/2007/08/rethinking_email), read it as zero every day and chose weekly for himself.
 
 The line about "zero" meaning attention and not message count is repeated in many places. We could not open a page with the exact wording, so we paraphrase it. Mann himself has moved on: Wikipedia records that he dropped a planned Inbox Zero book in 2011, and that in 2020 he said he does not keep an empty inbox and that people had misunderstood the term.
-
-David Allen describes much the same idea. His 2008 paper [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf) calls an inbox a processing station. Emptying it, he says, means deciding what each email is and putting it where it belongs. The work inside those emails can still be ahead of you.
 
 ## The five actions of the Inbox Zero method
 
 Inbox Zero is usually taught as five possible actions for each message: delete, delegate, respond, defer, do. That list is not in the 2006 excerpts, so take it as the popular version. It is close to the ["four Ds" in Microsoft's Outlook guidance](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8), which we cover in [the 4 Ds of email management](/blog/4-ds-of-email-management/).
 
-| Action | Use it when | What it looks like today |
+| Action | Use it when | In a work inbox |
 | --- | --- | --- |
-| Delete | You will never need it | Delete, or archive if you are unsure |
-| Delegate | It belongs with somebody else | Forward it, say what you need, and log it under Waiting |
-| Respond | A short reply settles it | Reply now and archive the thread |
-| Defer | It needs real time or information you lack | Move it to an action list with a next step |
-| Do | The email asks for a small task | Do the task, confirm if needed, archive |
+| Delete | You will never need it | A cold sales pitch, or "Accepted" replies to a meeting you set up. Archive if you are unsure |
+| Delegate | It belongs with somebody else | A customer's billing question. Forward it to finance, say what you need by when, and log it under Waiting |
+| Respond | A short reply settles it | "Can we move Thursday to 3?" Answer, then archive the thread |
+| Defer | It needs real time or information you lack | A contract to review. Move it to Action with a next step: "Read clauses 4 to 9, Wednesday at 10" |
+| Do | The email asks for a small task | An expense claim waiting for approval. Deal with it in the expense tool, then archive |
 
 Respond and do overlap. If either one is quick, finish it during the pass. David Allen's [two-minute rule](/blog/two-minute-rule-for-email/) is the usual cutoff.
 
-If the choice between deleting and archiving slows you down, archive. Gmail keeps [archived mail under All Mail](https://support.google.com/mail/answer/6576?hl=en) and brings the conversation back to the inbox when somebody answers. Our guide to [archive vs delete](/blog/archive-vs-delete-email/) covers the edge cases.
+If the choice between deleting and archiving slows you down, archive. Gmail keeps [archived mail under All Mail](https://support.google.com/mail/answer/6576?hl=en) and brings the conversation back to the inbox when somebody answers. The edge cases are in [archive vs delete](/blog/archive-vs-delete-email/).
 
 ## How to do Inbox Zero: a modern version
 
@@ -80,11 +76,15 @@ This version keeps the core of Mann's advice: scheduled passes, a decision on ev
 
 Pick two to four times a day for email. Mid-morning, after lunch and late afternoon is an easy default. If that sounds like too few, Microsoft's Outlook guide suggests trying a full week of reading email twice a day, in the morning and just before you finish.
 
-Tell anyone who might need you in a hurry to call or message instead. Our guide to [email batching](/blog/email-batching/) goes into schedules and urgent mail.
+Then tell the people who might need you in a hurry:
+
+> I now go through email at 9:30, 1:00 and 4:30, and everything gets a decision then. If something cannot wait for the next round, call or message me.
+
+[Email batching](/blog/email-batching/) goes into schedules and urgent mail.
 
 ### Step 2: Move the backlog out of the way
 
-Do not process 6,000 old emails one by one. Skim the last month for anything you still owe someone, then select everything older than about two weeks and archive it in one action. It all stays searchable. Gmail archives whole conversations, so an old thread goes even if a reply came this morning. Afterward, search `in:archive newer_than:14d` and move anything live back to the inbox. If that feels risky, read [how to clean up your inbox in one afternoon](/blog/how-to-clean-up-your-inbox/) first, or consider a formal reset as described in [email bankruptcy](/blog/email-bankruptcy/).
+Do not process 6,000 old emails one by one. Skim the last month for anything you still owe someone, such as a quote, an answer to a customer or a payment, then select everything older than about two weeks and archive it in one action. It all stays searchable. Gmail archives whole conversations, so an old thread goes even if a reply came this morning. Afterward, search `in:archive newer_than:14d` and move anything live back to the inbox. If that feels risky, read [how to clean up your inbox in one afternoon](/blog/how-to-clean-up-your-inbox/) first, or consider a formal reset as described in [email bankruptcy](/blog/email-bankruptcy/).
 
 ### Step 3: Set up three places
 
@@ -94,21 +94,29 @@ You need somewhere for mail to go when it leaves the inbox:
 2. **Waiting.** Emails where the next move belongs to someone else.
 3. **Archive.** Everything you are done with but might want to find again.
 
-Allen's setup is close to this. He puts an Action folder and a Waiting For folder at the top of the list, and keeps reference mail in a flat row of named folders. We swap those for the single archive. [The only email folders you need](/blog/email-folder-structure/) explains why, with examples.
+David Allen's setup, in his 2008 paper [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf), is close to this. He puts an Action folder and a Waiting For folder at the top of the list, and keeps reference mail in a flat row of named folders. We swap those for the single archive. [The only email folders you need](/blog/email-folder-structure/) explains why, with examples.
 
 ### Step 4: Process top to bottom, one decision each
 
-Open the first message. Ask what the next action is, and who owns it. Then pick one of the five actions and move on. Rules that keep the pass moving:
+If a slow reply could cost you a customer or a payment, scan the list for those first. The [lanes for founders](/blog/founder-email-management/) give you an order to scan in. Then open the top message, ask what the next action is and who owns it, pick one of the five actions and move on. Rules that keep the pass moving:
 
 - Do not skip. If you cannot decide, the decision is "defer", with a note on what you need to find out.
 - Do not start long replies. Anything over two minutes goes to Action.
 - Do not leave anything in the inbox "for now". The inbox is where undecided mail lives, and the aim of the pass is to have none.
+- Do not agonize over a request you have sat on for weeks. Mann's trick was to ask the sender, "Do you still need this?" With a customer or your manager, add a date: "Do you still need the usage report? If so, you will have it on Thursday."
 
-Say your pass has 30 emails. You might archive or delete 18 after a glance, answer 6 in a line or two, forward 2 and log them under Waiting, and move 4 to Action. Allow about 15 minutes. At the end the inbox is empty. For the sorting step in detail, see [email triage](/blog/email-triage/).
+Here is how a pass of 30 emails might go in about 15 minutes:
+
+- **18 archived or deleted after a glance:** tool notifications, meeting acceptances, two newsletters, threads you were only copied on.
+- **6 answered** in a line or two.
+- **2 forwarded and logged under Waiting:** a billing question to finance, a bug report to support.
+- **4 moved to Action:** a contract, a candidate's test task, next quarter's budget, and a customer who wants a price for 40 seats.
+
+The inbox is empty and you have four things to do. For the sorting step in detail, see [email triage](/blog/email-triage/).
 
 ### Step 5: Work from the action list, not the inbox
 
-This is the easiest step to skip. Schedule time for the Action list separately from your passes, and work through it like any other task list. Allen is blunt about the risk: once an email that needs action is out of sight it is easy to forget, so the list only works if you keep reviewing it. If you would prefer to track tasks elsewhere, read [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
+This is the easiest step to skip. Schedule time for the Action list separately from your passes, and work through it like any other task list. Allen is blunt about the risk: once an email that needs action is out of sight it is easy to forget, so the list only works if you keep reviewing it. If your tasks already live in an app, add them there and archive the emails. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) shows how to hand them over.
 
 ### Step 6: Do a weekly sweep
 
@@ -128,7 +136,7 @@ You do not need special software. A few built-in settings make the passes faster
 
 **Treating the number as the goal.** If you feel a pull to clear every new message the moment it lands, the method has turned into the thing it was meant to prevent. Mann's series compared an email program that checks constantly to a slot machine, always tempting you into one more pull, and told readers to close it between sessions.
 
-**Filing into many folders.** Sorting processed mail into dozens of topic folders feels tidy. When [IBM researchers followed 345 email users](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), that effort did not pay off in finding old messages. We go through the study in [folders or search](/blog/email-folders-vs-search/).
+**Filing into many folders.** Sorting processed mail into dozens of project folders feels tidy, but the research we go through in [folders or search](/blog/email-folders-vs-search/) suggests it does not help you find a message again. One archive and the search box will do.
 
 **Deferring everything.** If 25 of 30 emails go to Action, you have moved the pile. Check two things: are you finishing the two-minute ones during the pass, and are you keeping mail you could archive?
 
@@ -140,9 +148,13 @@ You do not need special software. A few built-in settings make the passes faster
 
 ## Does it work, and who is it for?
 
-We found no trial of Inbox Zero as a complete method. The evidence is about its parts, and it is mixed. In a [study of high-tech professionals](https://doi.org/10.1287/orsc.1100.0573), those who got through more messages felt more able to cope, and those who spent more hours on email felt more overloaded. That fits short, decisive passes, although a correlation cannot prove it. Studies of checking email in batches disagree with each other about stress. We weigh all of it in [does Inbox Zero work](/blog/does-inbox-zero-work/).
+We know of no trial of Inbox Zero as a complete method, and the evidence on its parts is mixed. We weigh it in [does Inbox Zero work](/blog/does-inbox-zero-work/), which also has a two-week test for your own inbox.
 
-In our view, Inbox Zero suits people who get a moderate volume of mail, control their own schedule and like closure. It is a poorer fit if your job requires near-instant replies, if you receive several hundred messages a day with no filtering, or if an empty inbox becomes a compulsion. Those cases are better served by filtering first, or by a method with a built-in finish line such as [Yesterbox](/blog/yesterbox/).
+In our view, it suits you if you get up to about 100 emails a day, control most of your own schedule and like closing things off. It fits badly in three cases:
+
+- **You work in support or sales and have to answer within minutes.** Set passes will not hold. Sort by urgency all day and use the archive for everything finished.
+- **Your tools send you several hundred notifications a day.** Filter those out of the inbox first, then run passes on what people wrote.
+- **You feel you have to get back to zero after every new message.** A method with a finish line, such as [Yesterbox](/blog/yesterbox/), gives you a point where you are done.
 
 ## Start with one 15-minute pass
 
@@ -165,5 +177,4 @@ Give it a week before judging it. If the passes feel lighter than your old routi
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8).
 - Microsoft Support. [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).
 - Google. [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en), [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en) and [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en).
-- Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
+

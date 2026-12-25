@@ -11,6 +11,7 @@ import { EmailProviderManager } from "../../emails/email-provider-manager.servic
 import { UserEncryptionService } from "../../encryption/user-encryption.service";
 import { LLMCoreService } from "../../llm/llm-core.service";
 import { MCPClientManagerService } from "../../mcp/mcp-client-manager.service";
+import { UsersService } from "../../users/users.service";
 import { WorkflowExecutionService } from "../workflow-execution.service";
 import { WorkflowProcessor } from "../workflow-processor";
 import { WorkflowVariableResolver } from "../workflow-variable-resolver";
@@ -18,6 +19,7 @@ import { WorkflowsService } from "../workflows.service";
 
 const USER_ID = "user-1";
 const THREAD_ID = "thread-1";
+const PROVIDER_THREAD_ID = "provider-thread-1";
 
 const archiveRule: WorkflowRule = {
   id: "rule-archive",
@@ -38,17 +40,21 @@ const archiveRule: WorkflowRule = {
 
 /**
  * Runs the real WorkflowExecutionService behind the processor so the test
- * covers the whole decision: NL condition verdict → whether the archive
- * action reaches the mailbox.
+ * covers the whole decision: NL condition verdict → whether the action
+ * reaches the mailbox.
  */
-describe("WorkflowProcessor — NL condition gate", () => {
+describe("WorkflowProcessor", () => {
   let processor: WorkflowProcessor;
   let generateText: jest.Mock;
   let archiveThreadById: jest.Mock;
+  let findMatchingRule: jest.Mock;
+  let sendReply: jest.Mock;
 
   beforeEach(async () => {
     generateText = jest.fn();
     archiveThreadById = jest.fn().mockResolvedValue(undefined);
+    findMatchingRule = jest.fn().mockResolvedValue(archiveRule);
+    sendReply = jest.fn().mockResolvedValue({ messageId: "sent-1" });
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -59,6 +65,7 @@ describe("WorkflowProcessor — NL condition gate", () => {
           provide: getRepositoryToken(Email),
           useValue: {
             findOne: jest.fn().mockResolvedValue({
+              threadId: PROVIDER_THREAD_ID,
               from: "news@example.com",
               fromName: "Example",
               subject: "This week's deals",
@@ -78,20 +85,31 @@ describe("WorkflowProcessor — NL condition gate", () => {
             create: jest.fn().mockReturnValue({ id: "log-1" }),
             save: jest.fn().mockResolvedValue({ id: "log-1" }),
             update: jest.fn().mockResolvedValue(undefined),
+            find: jest.fn().mockResolvedValue([]),
           },
         },
         {
           provide: WorkflowsService,
-          useValue: {
-            findMatchingRule: jest.fn().mockResolvedValue(archiveRule),
-          },
+          useValue: { findMatchingRule },
         },
         { provide: UserEncryptionService, useValue: {} },
-        { provide: WorkflowVariableResolver, useValue: {} },
+        {
+          provide: WorkflowVariableResolver,
+          useValue: { resolve: jest.fn((params) => Promise.resolve(params)) },
+        },
         { provide: MCPClientManagerService, useValue: {} },
-        { provide: EmailProviderManager, useValue: {} },
+        {
+          provide: EmailProviderManager,
+          useValue: {
+            getPrimaryProvider: jest.fn().mockResolvedValue({ sendReply }),
+          },
+        },
         { provide: EmailArchiveService, useValue: { archiveThreadById } },
         { provide: LLMCoreService, useValue: { generateText } },
+        {
+          provide: UsersService,
+          useValue: { findOneForSummary: jest.fn().mockResolvedValue(null) },
+        },
       ],
     }).compile();
 
@@ -125,5 +143,20 @@ describe("WorkflowProcessor — NL condition gate", () => {
     expect(archiveThreadById).toHaveBeenCalledWith(USER_ID, THREAD_ID, {
       viaWorkflow: true,
     });
+  });
+
+  it("hands the mail provider its own thread id for a reply, not ours", async () => {
+    generateText.mockResolvedValue('{"matches": true}');
+    findMatchingRule.mockResolvedValue({
+      ...archiveRule,
+      actions: [{ type: "reply", templateBody: "Thanks" }],
+    });
+
+    await processThread();
+
+    expect(sendReply).toHaveBeenCalledWith(
+      USER_ID,
+      expect.objectContaining({ threadId: PROVIDER_THREAD_ID }),
+    );
   });
 });

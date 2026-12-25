@@ -134,6 +134,7 @@ export class WorkflowProcessor implements OnModuleInit {
     const context: WorkflowContext = {
       userId,
       emailThreadId,
+      providerThreadId: email.threadId,
       from: email.from ?? "",
       fromName: email.fromName ?? "",
       subject: email.subject ?? "",

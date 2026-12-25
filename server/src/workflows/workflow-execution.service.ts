@@ -3,9 +3,18 @@ import { InjectRepository } from "@nestjs/typeorm";
 import axios from "axios";
 import { Repository } from "typeorm";
 
+import {
+  AUTOMATED_SUBJECT_PATTERNS,
+  matchesAnyPattern,
+} from "../auto-responder/automated-email-patterns";
 import { safeAxiosConfig } from "../common/safe-http/safe-http";
 import { assertSafeOutboundUrl } from "../common/url-validation.utils";
-import { WORKFLOW_RESULT_STATUS } from "../constants/domain-statuses";
+import {
+  WORKFLOW_REPLY_SKIP_REASON,
+  WORKFLOW_RESULT_STATUS,
+  WorkflowReplySkipReason,
+  WorkflowResultStatus,
+} from "../constants/domain-statuses";
 import { WORKFLOW_STEP_TYPES } from "../constants/domain-types";
 import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { SAFE_HTTP } from "../constants/safe-http.constants";
@@ -13,9 +22,13 @@ import { WorkflowExecutionLog } from "../database/entities/workflow-execution-lo
 import { WorkflowRule } from "../database/entities/workflow-rule.entity";
 import { EmailArchiveService } from "../emails/email-archive.service";
 import { EmailProviderManager } from "../emails/email-provider-manager.service";
+import { EncryptionHelper } from "../encryption/encryption.helper";
 import { LLMCoreService } from "../llm/llm-core.service";
 import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "../llm/llm-operations";
 import { MCPClientManagerService } from "../mcp/mcp-client-manager.service";
+import { isEmailFromUser } from "../summarization/summarization.helpers";
+import { UsersService } from "../users/users.service";
+import { buildReplySubject } from "../utils/reply-subject.util";
 import {
   WorkflowAction,
   WorkflowActionMCPTool,
@@ -58,6 +71,25 @@ function parseNaturalLanguageVerdict(response: string): boolean | null {
   return typeof verdict === "boolean" ? verdict : null;
 }
 
+interface ActionOutcome {
+  output: unknown;
+  resolved?: Record<string, string>;
+  /** The step decided to do nothing, which is not a failure. */
+  isSkipped?: boolean;
+}
+
+function summarizeStatus(
+  results: WorkflowActionResult[],
+): WorkflowExecutionStatus {
+  const hasResult = (status: WorkflowResultStatus) =>
+    results.some((result) => result.status === status);
+
+  if (!hasResult(WORKFLOW_RESULT_STATUS.FAILED)) return "success";
+  return hasResult(WORKFLOW_RESULT_STATUS.SUCCESS)
+    ? "partial_failure"
+    : "failed";
+}
+
 /**
  * Executes a matched workflow rule: resolves variables, invokes actions,
  * records the execution log.
@@ -76,6 +108,7 @@ export class WorkflowExecutionService {
     private readonly emailProviderManager: EmailProviderManager,
     private readonly emailArchiveService: EmailArchiveService,
     private readonly llmCoreService: LLMCoreService,
+    private readonly usersService: UsersService,
   ) {}
 
   /**
@@ -106,11 +139,17 @@ export class WorkflowExecutionService {
     for (const [i, action] of rule.actions.entries()) {
       const start = Date.now();
       try {
-        const { output, resolved } = await this.executeAction(action, context);
+        const { output, resolved, isSkipped } = await this.executeAction(
+          action,
+          rule,
+          context,
+        );
         if (resolved) resolvedVariables = { ...resolvedVariables, ...resolved };
         actionResults.push({
           actionIndex: i,
-          status: "success",
+          status: isSkipped
+            ? WORKFLOW_RESULT_STATUS.SKIPPED
+            : WORKFLOW_RESULT_STATUS.SUCCESS,
           output,
           durationMs: Date.now() - start,
         });
@@ -120,7 +159,7 @@ export class WorkflowExecutionService {
         );
         actionResults.push({
           actionIndex: i,
-          status: "failed",
+          status: WORKFLOW_RESULT_STATUS.FAILED,
           error: (err as Error).message,
           durationMs: Date.now() - start,
         });
@@ -128,18 +167,7 @@ export class WorkflowExecutionService {
       }
     }
 
-    const allSucceeded = actionResults.every(
-      (result) => result.status === WORKFLOW_RESULT_STATUS.SUCCESS,
-    );
-    const anySucceeded = actionResults.some(
-      (result) => result.status === WORKFLOW_RESULT_STATUS.SUCCESS,
-    );
-    let status: WorkflowExecutionStatus = "failed";
-    if (allSucceeded) {
-      status = "success";
-    } else if (anySucceeded) {
-      status = "partial_failure";
-    }
+    const status = summarizeStatus(actionResults);
 
     // Persist completed log
     await this.logsRepo.update(log.id, {
@@ -220,11 +248,12 @@ export class WorkflowExecutionService {
 
   private async executeAction(
     action: WorkflowAction,
+    rule: WorkflowRule,
     context: WorkflowContext,
-  ): Promise<{ output: unknown; resolved?: Record<string, string> }> {
+  ): Promise<ActionOutcome> {
     switch (action.type) {
       case WORKFLOW_STEP_TYPES.REPLY:
-        return this.executeReply(action, context);
+        return this.executeReply(action, rule, context);
       case WORKFLOW_STEP_TYPES.MCP_TOOL:
         return this.executeMCPTool(action, context);
       case WORKFLOW_STEP_TYPES.WEBHOOK:
@@ -256,8 +285,17 @@ export class WorkflowExecutionService {
 
   private async executeReply(
     action: WorkflowActionReply,
+    rule: WorkflowRule,
     context: WorkflowContext,
-  ): Promise<{ output: unknown; resolved: Record<string, string> }> {
+  ): Promise<ActionOutcome> {
+    const skipReason = await this.findReplySkipReason(rule, context);
+    if (skipReason) {
+      this.logger.log(
+        `Workflow ${rule.id} sent no reply in thread ${context.emailThreadId}: ${skipReason}`,
+      );
+      return { output: { skipReason }, isSkipped: true };
+    }
+
     const resolved = await this.variableResolver.resolve(
       { body: action.templateBody },
       context,
@@ -272,13 +310,54 @@ export class WorkflowExecutionService {
       throw new Error("No email provider available for reply action");
 
     const result = await provider.sendReply(context.userId, {
-      threadId: context.emailThreadId,
+      threadId: context.providerThreadId,
       to: context.from,
-      subject: `Re: ${context.subject}`,
+      subject: buildReplySubject(context.subject, false),
       body,
     });
 
     return { output: result, resolved };
+  }
+
+  /**
+   * Nobody reads a workflow's reply before it goes out, so it must never be
+   * able to start a loop with another robot: one reply per rule and thread, and
+   * none to an automatic message or to the user's own mail.
+   */
+  private async findReplySkipReason(
+    rule: WorkflowRule,
+    context: WorkflowContext,
+  ): Promise<WorkflowReplySkipReason | null> {
+    if (matchesAnyPattern(context.subject, AUTOMATED_SUBJECT_PATTERNS))
+      return WORKFLOW_REPLY_SKIP_REASON.AUTOMATIC_MESSAGE;
+    if (await this.isFromUser(context))
+      return WORKFLOW_REPLY_SKIP_REASON.OWN_MESSAGE;
+    if (await this.hasRepliedInThread(rule, context))
+      return WORKFLOW_REPLY_SKIP_REASON.ALREADY_REPLIED;
+    return null;
+  }
+
+  private async isFromUser(context: WorkflowContext): Promise<boolean> {
+    const user = await this.usersService.findOneForSummary(context.userId);
+    const userEmail = EncryptionHelper.tryDecrypt(user?.email) ?? "";
+    return isEmailFromUser(context.from, userEmail.toLowerCase());
+  }
+
+  private async hasRepliedInThread(
+    rule: WorkflowRule,
+    context: WorkflowContext,
+  ): Promise<boolean> {
+    const earlierRuns = await this.logsRepo.find({
+      where: { workflowRuleId: rule.id, emailThreadId: context.emailThreadId },
+      select: { id: true, actionResults: true },
+    });
+    return earlierRuns
+      .flatMap((run) => run.actionResults ?? [])
+      .some(
+        (result) =>
+          result.status === WORKFLOW_RESULT_STATUS.SUCCESS &&
+          rule.actions[result.actionIndex]?.type === WORKFLOW_STEP_TYPES.REPLY,
+      );
   }
 
   private async executeMCPTool(

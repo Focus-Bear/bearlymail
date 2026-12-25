@@ -17,6 +17,7 @@ import {
 
 import { LANDING_STYLES } from './Landing.styles';
 import { useLandingFonts } from './useLandingFonts';
+import { useScrollToLinkedSection } from './useScrollToLinkedSection';
 
 /**
  * Role-specific landing page for product managers. Reuses every shared
@@ -26,6 +27,7 @@ import { useLandingFonts } from './useLandingFonts';
  */
 const ProductManagerLanding: React.FC = () => {
   useLandingFonts();
+  useScrollToLinkedSection();
 
   return (
     <div className="bearlymail-landing">

@@ -95,6 +95,21 @@ export const JEV_DECISIONS = {
   // asking for a recalculation Nova would have skipped, which costs one model
   // call rather than a stale score. Below 0.60 agreement falls to 90% and lower.
   INCREMENTAL_PRIORITY_MIN_CONFIDENCE: 0.6,
+  // Priority urgency and goal-alignment Scores are accepted on spread, not
+  // most-probable-level confidence (see JevScoreSpreadGate). Production
+  // [JEV-DECISION-SHADOW] logs (11-25 Dec 2026, 1,521 Gemini fallbacks joined
+  // to what the user then opened, starred or replied to): Gemini agreement is
+  // not ground truth. Jev ranked engagement as well as Gemini at 25 points
+  // (AUC 0.74 vs 0.70) and better in the 25-35 band (0.72 vs 0.61), even
+  // though Gemini's scores set the inbox order. 35 points lets 86% of answers
+  // through (4.6% at 0.8 confidence); goal-alignment spreads top out near 32.
+  PRIORITY_MAX_SCORE_SPREAD_POINTS: 35,
+  // A "newsletter: yes" sets urgency to 0, so it keeps the standard bar: on
+  // the same logs Gemini treated only 21% of Jev's weak "yes" answers as a
+  // newsletter. A wrong "no" just scores the email on urgency and goal
+  // alignment, whose questions already keep mass email low. Accepting "no"
+  // at 0.6 lifts priority acceptance from 86% to 90%.
+  PRIORITY_NOT_NEWSLETTER_MIN_CONFIDENCE: 0.6,
   // A wrong clearance hides a phishing warning, so clearing needs more certainty.
   PHISHING_CLEARANCE_MIN_CONFIDENCE: 0.9,
   MAX_QUESTIONS: 100,

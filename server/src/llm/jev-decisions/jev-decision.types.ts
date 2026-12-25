@@ -10,9 +10,30 @@ export interface JevDecisionOutcome {
   usedKeys: string[];
 }
 
+/**
+ * Accepts the listed Score answers on their spread in points instead of
+ * `minConfidence`. Jev's score is an expected level, so a 50/50 split between
+ * two neighbouring levels is a precise answer that the most-probable-level
+ * confidence reads as weak.
+ */
+export interface JevScoreSpreadGate {
+  /** Point value of each gated Score question's levels, in level order. */
+  levels: Readonly<Record<string, readonly number[]>>;
+  /** Largest standard deviation, in points, accepted without fallback. */
+  maxSpreadPoints: number;
+}
+
 export interface JevDecisionDefinition<Input> {
   /** Lowest per-answer confidence (Jev's documented scale) accepted without fallback. */
   minConfidence: number;
+  /** Score answers judged on spread rather than `minConfidence`. */
+  scoreSpreadGate?: JevScoreSpreadGate;
+  /**
+   * Lower confidence bar for a yes/no answer that says "no", by question key,
+   * where a wrong "no" costs much less than a wrong "yes". A "yes" still needs
+   * `minConfidence`.
+   */
+  noAnswerMinConfidence?: Readonly<Record<string, number>>;
   questions(input: Input): Record<string, JevQuestion>;
   compose(input: Input, answers: Record<string, JevAnswer>): JevDecisionOutcome;
   /** Opt-in calibration logging; never changes what is accepted. */

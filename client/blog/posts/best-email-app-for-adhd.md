@@ -98,7 +98,7 @@ One caution. If the sentence ends "...feel sick about opening it", an app will n
 | Spark | Separate app | Sorts people from newsletters | Sender screening needs a paid plan | Free tier; Plus $10/month or $99/year |
 | HEY | Separate email service | Strong structure by default | New address, not a layer on Gmail | $99/year |
 | Superhuman Mail | Separate app | Speed, reminders, split inbox | Cost, keyboard-first style | From $25/month billed annually |
-| BearlyMail | Separate app, made by us | Priority scores, batched delivery | Gmail, Microsoft 365 and Zoho Mail only; no free plan | From $5/month |
+| BearlyMail | Separate app, made by us | Priority scores, batched delivery | Gmail, Microsoft 365 and Zoho Mail only | From $5/month; without a plan, AI covers 100 emails a month |
 
 ## Free settings you already have
 
@@ -166,7 +166,7 @@ This one is ours, so read it with that in mind. Our founder, Jeremy Nagel, has A
 
 You keep your Gmail, Microsoft 365 or Zoho Mail address. Every email gets a priority score out of 100. Scores of 75 and up are let through at once, and mail that can wait is held for the next of two, three or four deliveries a day. New mail, starred to-dos and threads where you are waiting on someone each have their own view. For $5 a month you get 3,000 emails processed by AI, roughly 100 a day; $15 covers 10,000. You can try it for 7 days without a card.
 
-**Watch for:** it supports those three mail services only, and there is no permanent free plan, though an open-source version can be self-hosted. AI scoring can misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
+**Watch for:** it supports those three mail services only. If you do not pick a plan after the trial, it keeps working, but its AI then handles only the first 100 emails each month. If you are comfortable running a server, you can host it yourself at no charge for noncommercial use. AI scoring can misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
 
 <!-- cta -->
 

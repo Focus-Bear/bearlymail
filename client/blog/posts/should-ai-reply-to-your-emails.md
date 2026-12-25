@@ -209,7 +209,7 @@ When you open or star a thread in BearlyMail, our own product, it drafts a reply
 **Automatic replies.** There are two kinds, and you would have to set up either one:
 
 - **The auto-responder** confirms that an email has arrived, and the wording it comes with says that the reply is automated. You have to switch it on. Even then each reply waits as a draft, unless you choose automatic sending, which is limited to people you already know and to one reply per person in seven days. It can also add an answer from a Q&A list you have saved, if it is at least 70% confident. Keep prices and refunds off that list, or you have built a small Air Canada chatbot of your own.
-- **A workflow with an automatic reply** has no draft stage. It sends the wording you wrote to every email that matches, from the moment you save it. Go through the six conditions above before you build one.
+- **A workflow with an automatic reply** has no draft stage. It sends the wording you wrote to every email that matches, once per thread, from the moment you save it. Go through the six conditions above before you build one.
 
 There is no undo send, so do the 30-second check first. There are no saved templates, so keep your standard weekly reply in Gmail or Outlook.
 

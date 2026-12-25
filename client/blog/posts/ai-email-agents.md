@@ -215,7 +215,7 @@ It doesn't delete mail by itself at any level. Archiving, blocking and auto-arch
 Three things can send without you. You would have to set up each one, and by this article's rule you'd wait until the trial week is over:
 
 - **The auto-responder** tells people that their email arrived. It is off until you switch it on, and then saves drafts. If you choose automatic sending, it writes only to people you already know.
-- **A workflow with an automatic reply** answers every email that matches, about a minute after it arrives, with no draft. It is live as soon as you save it.
+- **A workflow with an automatic reply** answers email that matches, once per thread, about a minute after it arrives, with no draft. It is live as soon as you save it.
 - **An outside AI tool**, such as Claude, can send from your account if you connected it with "read and send" access.
 
 If you want software that takes a goal and works through the steps, choose one of the products above and keep its approvals on. BearlyMail has no alerts either, so you see an urgent email when you next look.

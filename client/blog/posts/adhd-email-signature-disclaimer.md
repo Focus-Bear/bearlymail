@@ -7,7 +7,7 @@ keyword: adhd email signature disclaimer
 keywords: [adhd email disclaimer, adhd in email signature, adhd email sign offs, neurodivergent email signature]
 imageAlt: "A fountain pen lying on a printed contract next to blank signature lines"
 takeaways:
-  - "A line that says how you work can set expectations without naming ADHD."
+  - "A line that says how you work can set expectations without naming ADHD. Try one for a week and count what changes."
   - "A signature goes to everyone you email and can be forwarded. Write it for the least friendly person who might read it."
   - "Telling selected people directly gives you more control than a line under every message."
   - "An ADHD line is not a request for an accommodation. If you need a change at work, you have to ask for it."
@@ -23,18 +23,23 @@ faq:
     a: "Say when you read email and how to reach you if something cannot wait. You do not have to give a reason, and people without ADHD use the same kind of line. If a reply is already late, thank the person for waiting, answer the question, and give a date for anything still open."
   - q: "What is a good email sign-off if I have ADHD?"
     a: "Any polite one that you will use every time, such as 'Thanks' or 'Best'. The aim is to stop choosing. If you like to close with something useful, put the next step and a date above it: 'I'll send the draft Friday. Thanks, Sam.' That reminds you as well as the reader."
-quote: "My ADHD is public, so I've got nothing against the label. It just doesn't tell the other person what to do next. People much prefer clarity to empty promises, in my experience. Given one line, I'd use it to say when I'll reply, and only if I was going to stick to it."
-cta:
-  heading: "Make your signature line easier to live up to"
-  text: "If late replies are what you wanted the line to explain, BearlyMail keeps starred emails in an Action view sorted by priority and drafts replies for you to check. The signature can then say when you read email, and stop there."
-  inline: "A line about reading email at set times is easier to keep when email also arrives at set times. BearlyMail delivers non-urgent mail in batches, two to four times a day, at hours you pick."
 ---
 
 You can put an ADHD disclaimer in your email signature, but you may not need one. A line about how you work, such as "I check email twice a day, so please call if it's urgent", tells people what to expect without sharing a diagnosis. Mention ADHD if you want to be open about it and would be comfortable with anyone reading it, including clients and people you have never met.
 
-**Want something you can use today?** Copy one line from the first table into your signature. It shares nothing private, and you can still add ADHD later. Taking it back is harder. If you have already decided, go straight to the [ADHD wording](#adhd-email-disclaimer-wording-you-can-copy).
+**Want something you can use today?** Copy one line from [the first table](#signature-lines-that-work-without-mentioning-adhd) into your signature. It shares nothing private, and you can still add ADHD later. Taking it back is harder. If you have already decided, go straight to the [ADHD wording](#adhd-email-disclaimer-wording-you-can-copy).
 
 This is general information, and it is neither medical nor legal advice.
+
+## It worked, and she took it off
+
+In 2019 a young freelance journalist, Lydia Wilkins, wrote about an experiment on her own inbox. She had been diagnosed with Asperger's syndrome in 2015. For one week, the signature on her emails said that she was on the autistic spectrum and asked people to be clear and direct in their replies. Autism is not ADHD. The question she was testing is the one you have, though: what happens if you put it under every email?
+
+On the first day she felt vulnerable. Then the replies came in shorter and clearer, and one editor offered her a plain yes-or-no question. She picked up new work that week. "Putting the disclaimer definitely made communication easier," she [wrote for Refinery29](https://www.refinery29.com/en-gb/autism-email-problems). All week, nobody asked her about it.
+
+She decided not to keep it. Her mentor had suggested that the line could show her in a poor light, and proposed wording it as something positive. Wilkins also felt pigeonholed.
+
+Her line had done two jobs. It asked for something, and people did what it asked. It also put a label on her, and that was part of the reason she let it go. One person's week can't tell you what your colleagues will do, but it does suggest an order. Send the request first. Decide about the label later.
 
 ## Signature lines that work without mentioning ADHD
 
@@ -45,11 +50,14 @@ Pick one, because a signature with four instructions is easy to skip.
 | Time to reply | "I read email at 10:00 and 3:00 on weekdays. For anything urgent, please call [your number]." |
 | Shorter emails | "Short emails get my fastest replies. One question per message is ideal." |
 | Clear deadlines | "If you need something by a date, please put the date in the subject line." |
+| Plain questions | "Direct is good. If you can ask it as a yes-or-no question, you'll hear from me sooner." |
 | Permission to nudge | "Haven't heard from me in three days? A quick reminder is welcome." |
 | Leeway for brief replies | "I keep replies short so you get them sooner." |
 | Relief for the reader | "I sometimes write outside office hours. No need to reply outside yours." |
 
-Under your name, it looks like this:
+The "plain questions" line is close to what Wilkins asked for, with the label taken out and her mentor's advice put in.
+
+Under your name, a line looks like this:
 
 > Sam Rivera
 > Account Manager, Riverside Studio
@@ -64,7 +72,17 @@ Before you paste it in, check four things:
 
 The line about office hours is easy to miss at the bottom of an email. When a message sent in the evening can wait, say so in the message as well, because readers tend to take it as [more urgent than you meant](/blog/email-urgency-bias/).
 
-<!-- cta -->
+### Give the line a one-week trial
+
+Whatever you think of the line Wilkins chose, copy her method. She changed one thing, and for a week she watched what came back.
+
+1. **On Monday, write down what you want more of,** in a form you can count: "Requests with a date in them."
+2. **Each evening, count.** "Two people put the date in the subject line. One called. One 'just checking in'." It takes a minute.
+3. **On Friday, keep it, reword it or drop it.** If nothing moved, people may not be reading that far down. Put the request in the message itself, right under your question: "Could you tell me by when? I plan my week around dates."
+
+Don't read too much into silence. Nobody mentioned the line to Wilkins either, and the replies had changed all the same.
+
+> If your signature says 10:00 and 3:00, your inbox can keep the same hours. BearlyMail holds email that can wait and brings it in at two to four set times a day. [Try BearlyMail free](/login)
 
 ## Should you mention ADHD? Ask four questions first
 
@@ -77,9 +95,11 @@ Answer them in order and stop at the first "no".
 
 Four yeses suggest it is a reasonable choice. After a "no", use a line from the table or one of the [options further down](#better-options-than-a-signature-line).
 
+The answers can differ from reader to reader. When Wilkins emailed the students she was interviewing, she took the line off. If only some people should see yours, save two signatures and make the plain one your default. On the day you forget to check, nothing private goes out.
+
 ### ADHD email disclaimer wording you can copy
 
-Keep it short and neutral. State the fact, then say what helps.
+Keep it short and neutral. State the fact, then say what helps. Wilkins's mentor asked for a positive wording, and this is how one works: the reader learns what helps, and you haven't handed out a list of your faults.
 
 - "I have ADHD. Clear subject lines and one request per email help me help you."
 - "I have ADHD, so I may follow up our calls with a written summary. Please correct anything I've missed."
@@ -92,11 +112,20 @@ The last one shares a little less, because "neurodivergent" does not name a diag
 Leave these out:
 
 - **Advance apologies.** "Sorry for any typos, I have ADHD" asks the reader to look for typos.
-- **Jokes at your own expense.** They can land badly with other people who have ADHD, and with clients who do not know you.
+- **Jokes at your own expense.** "Powered by coffee and ADHD" can land badly with other people who have ADHD, and with clients who do not know you.
 - **Claims about everyone.** "People with ADHD can't do long emails" is untrue as a general rule. Speak for yourself.
 - **Medical detail.** Treatment and history do not belong in a signature.
 
-If only some people should see the line, save two signatures and make the plain one your default. On the day you forget to check, nothing private goes out.
+### What to say when somebody brings it up
+
+Nobody asked Wilkins. Somebody may well ask you, so have a sentence ready.
+
+- **A colleague wonders why it's there.** "It saves us both a round of emails. If I can see the date, I can plan for it."
+- **A client asks whether you're all right.** "All good, thank you. It's only there so you know how to get a quick answer out of me."
+- **Your manager would like it gone.** "No problem. Could I send it to the people I work with most instead?"
+- **Someone wants to talk about your ADHD, and you don't.** "I'd rather leave it at that, thanks. The useful part is the bit about deadlines."
+
+You never have to say more than you wrote. If you wish you hadn't written it, take it out today. The old emails will keep it, but you don't owe anyone an announcement that it has gone.
 
 ## Reasons to mention ADHD, and reasons not to
 
@@ -111,11 +140,12 @@ What do you want the line to do? If you want to explain something, such as late 
 **Against:**
 
 - **You cannot choose who reads it, or take it back.** A signature reaches clients, recruiters and anyone your message is forwarded to, and it stays in their inboxes after you change it.
+- **It can stand in front of your work.** Wilkins felt pigeonholed after a week in which the replies had become clearer. A line can do its job and still be more of an introduction than you wanted.
 - **It does not get you support.** If you need something to change at work, you still have to ask for it.
 
 ## What research says about telling people
 
-We found no study of what an ADHD line in an email signature does to replies, relationships or careers. The nearest research is about stigma and about telling people at work.
+The research is about stigma and about telling people at work, not about signatures. It still helps to know what other people expected, and what happened.
 
 - **Expectations are low.** In a German survey of 104 adults with ADHD, covered in a [2026 review of 17 studies](https://doi.org/10.3389/fpsyt.2026.1783271), more than 70% expected discrimination from employers and more than 60% expected it from colleagues.
 - **Reactions are mixed.** When another German study in the review showed people an example of an adult with ADHD, 74% were fine with working with that person. Fewer, 34%, would recommend them for a job, and about 25% would not.
@@ -134,7 +164,13 @@ A short message to the people you work with most gives you control over who know
 
 Delete "I have ADHD, and" and the message still works.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, has done this with something that would look very odd in a signature:
+
+> "In calls where I'm listening the majority of the time, I'll often have my camera off and be doing a workout, going for a walk, cleaning the house or cooking lunch. I've told my team that's what I do to help me listen and they're fine with it. It only works with mindless tasks that I've done hundreds of times before."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+He told the people who would notice, said what it is for, and stopped there. Yours can be as short: "I answer email at 10:00 and 3:00. It's how I get the rest of the work done."
 
 ### Ask for an accommodation if you need one
 
@@ -154,8 +190,31 @@ If you work in disability advocacy or belong to an openly neurodivergent team, t
 
 The [ADHD and email guides](/blog/category/adhd-email/) cover the rest of the inbox.
 
+## How BearlyMail helps you keep the promise in your signature
+
+"I read email at 10:00 and 3:00 on weekdays" is a promise to everyone Sam Rivera writes to. Here is a day of keeping it with BearlyMail. It is our own product, an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+
+**Before the first day.** Sam picks two deliveries, 10:00 and 3:00, Monday to Friday. Email that isn't urgent now waits for one of them.
+
+**10:00.** The first batch is in, highest priority at the top. A client has asked one short question. The suggested reply is nearly right, so Sam cuts it to a line and presses send. A longer request gets a star, which moves it to Action, the list of what Sam still owes.
+
+**11:20.** A customer cancels this afternoon's meeting. Time-critical email isn't held back, so it is there within minutes, marked "Urgent - delivered early". Nothing rings, though. Unless Sam happens to look, it will be read at 3:00, which is why the signature has a phone number in it.
+
+**3:00.** A supplier still hasn't named a date. Sam asks again and sets "Expect a reply within" to 3 days. If no answer has come by then, the thread turns up in Follow Up, and BearlyMail can draft the nudge.
+
+**9:40 in the evening.** Sam finishes one last reply and schedules it for the morning.
+
+A signature only reaches people you have already written to. For those who write first, there is an auto-responder, off until you turn it on. It says that their email has arrived and roughly when you will answer. It saves drafts for you to check, unless you let it send to people you already know.
+
+BearlyMail keeps one signature for every email you send. If you want a plain version and an ADHD version, save the plain one there and type the other where it belongs. Set it on your first day. Until you do, your emails end with "Sent from BearlyMail (anti inbox overwhelm system)", which is a disclosure too.
+
+You can try it for 7 days without giving us a card. Starter is $5 a month after that. With no plan at all, the AI still handles 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Wilkins, L. (2019). [I Used An 'Autism Disclaimer' On Email For A Week. Here's What Happened](https://www.refinery29.com/en-gb/autism-email-problems). Refinery29.
 - Krishnamoorthy, T., Das, S., & Thomas, N. (2026). [Stigma in adults with ADHD: A systematic review of types, experiences, and potential implications for quality of life](https://doi.org/10.3389/fpsyt.2026.1783271). Frontiers in Psychiatry.
 - McIntosh, C. K., Hyde, S. A., Bell, M. P., & Yeatts, P. E. (2023). [Thriving at work with ADHD: Antecedents and outcomes of proactive disclosure](https://doi.org/10.1108/EDI-02-2022-0033). Equality, Diversity and Inclusion.
 - US Equal Employment Opportunity Commission. [Enforcement guidance on reasonable accommodation and undue hardship under the ADA](https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada).

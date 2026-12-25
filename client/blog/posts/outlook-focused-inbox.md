@@ -11,6 +11,7 @@ takeaways:
   - "Train it by moving messages between tabs. Choosing the Always option applies the correction to all future mail from that sender."
   - "It is on by default in the iPhone and Android apps, where alerts follow the Focused tab. Mail sorted into Other can arrive without one."
   - "Turn it off if important mail keeps landing in Other, or if rules already sort your bulk mail."
+  - "When you count what you missed, keep first emails from strangers apart. Training can't fix those, because the next one has a new address."
   - "Each app has its own switch, so Focused Inbox can be off on your computer and still on in your phone app. Change it everywhere you read mail."
 faq:
   - q: "What is Focused Inbox in Outlook?"
@@ -23,14 +24,17 @@ faq:
     a: "Outlook considers the emails and contacts you interact with and filters out mail that looks bulk or automated. New contacts and automated mail you care about can be misjudged. Right-click the message, choose Move, then Always move to Focused inbox, and future mail from that sender will arrive in Focused."
   - q: "Why do I not see Focused Inbox in Outlook?"
     a: "In Outlook for Windows, Focused Inbox is available only for Microsoft 365, Exchange and Outlook.com accounts, so other account types will not show it. It also does not work in shared mailboxes, which is by design. If your account qualifies, your company may have switched it off by default. You can still turn it on yourself in the settings of each app you use."
-quote: "Handing the sorting over, to a person or to software, only helps once you stop looking over its shoulder. I paid people to do it for our support email, then kept going back to look for myself, for quite a while. Check the Other tab once a day, by all means. Then leave it alone. That was the hard part for me."
-cta:
-  heading: "When two tabs are too blunt a split"
-  text: "BearlyMail gives every email in your Outlook or Microsoft 365 account a priority score, so mail is ranked instead of split in two. No scoring is perfect, so keep a daily look at the lower end."
-  inline: "Focused Inbox changes which tab mail lands in, and it still lands all day. BearlyMail holds non-urgent email back and delivers it in batches at two, three or four times a day that you choose."
 ---
 
 Outlook Focused Inbox splits your inbox into two tabs: **Focused** for mail Outlook thinks matters to you, and **Other** for the rest. It decides using the emails and contacts you interact with, and it filters out noisy sources such as automatically generated or bulk mail. Keep it on if newsletters and tool notifications bury the mail you have to answer. Turn it off if you check both tabs every time, or if first emails from strangers matter in your job, because some of those can land in Other.
+
+## The second tab began at another company
+
+In April 2014, Javier Soltero, JJ Zhuang and Kevin Henrikson launched an email app called [Acompli](https://en.wikipedia.org/wiki/Acompli). Soltero had been chief technology officer at VMware. The app gained a Focused Inbox, which split the mail by whether the software thought it was important.
+
+Microsoft bought the company that December. In January 2015, about two months after the deal, it released Outlook for iPhone and Android. Under the new name it was [Acompli, re-skinned and slightly modified](https://www.pcworld.com/article/412321/here-s-how-microsoft-has-rethought-its-approach-to-email.html). Soltero ended up in charge of Outlook's mobile apps, and his co-founders became software architects at Microsoft. When PCWorld told the story in 2017, it said that the Focused Inbox worked shockingly well.
+
+So the two tabs on your phone started as a small company's opinion about which emails matter. It's a well-reviewed opinion. It was formed without seeing your mail, though, and whether it holds up there is something you can find out in five minutes.
 
 ## Should you keep it? A five-minute test
 
@@ -47,7 +51,27 @@ Open **Other** and look at the last seven days. Count the messages you would hav
 | One or two | Use **Always move to Focused** on those senders, then count again in two weeks |
 | Three or more, or still one or two after training | Turn it off, and write a rule for your noisiest bulk sender |
 
-The cutoffs are ours, so lower them if a single missed message is expensive in your job. If what you missed was a first email from a stranger, as it often will be in sales, hiring or support, training cannot help, because the next one comes from somebody else. Check Other every day or turn the feature off.
+Lower the cutoffs if a single missed message is expensive in your job. If what you missed was a first email from a stranger, as it often will be in sales, hiring or support, training cannot help, because the next one comes from somebody else. Check Other every day or turn the feature off.
+
+### The test on one inbox
+
+Picture an operations manager who runs it on a Thursday. Other holds 58 messages from the past seven days. Fifty-five of them are what the tab is for: newsletters, shipping notices, and a survey about how the last survey went. Three are misses.
+
+| What she finds in Other | How long it had waited | Can training fix it? |
+| --- | --- | --- |
+| Wes, who saw her ad for a warehouse supervisor and wants to apply | Four days | No. The next applicant is somebody else |
+| "Your card was declined", from the staff scheduling software | Two days | Yes, with **Always move to Focused** |
+| A question about a delivery, from a customer's accounts@ address | One day | Yes, for that address |
+
+Three misses put her in the bottom row of the first table. She fixes the last two anyway, which takes a minute. Then she writes a rule for the shipping notices, turns Focused Inbox off until the job is filled, and makes a note to run the test again after that. With nobody applying, it might suit her perfectly well.
+
+### What to write when you find one late
+
+Start with the answer, say sorry once, and leave Outlook out of it. For Wes, that could be:
+
+> Hi Wes, thanks for getting in touch, and I'm sorry this took me four days. I'd like to talk about the supervisor job. Would Monday at 10:00 or Tuesday at 2:00 work for you?
+
+Four days is long enough for a good applicant to have written to three other companies. An explanation about tabs won't change that, and a time to talk might.
 
 ## How Outlook Focused Inbox decides what goes where
 
@@ -97,9 +121,15 @@ In step 3, skip any vendor that sends its invoices and its newsletter from one a
 | You work to an empty inbox | Usually turn it off. You would have two tabs to clear. |
 | You work from a shared mailbox | It will not sort that mail. Agree on folders or categories with your team. |
 
-The main risk is half-trust. If you leave Focused Inbox on and still check Other every time, you have added a tab without removing any work. Pick one of two habits: work from Focused during the day and review Other once, at a fixed time such as 4 pm, or switch to a single list.
+The main risk is half-trust. If you leave Focused Inbox on and still check Other every time, you have added a tab without removing any work. You are asking for an opinion and then doing the sorting yourself. Pick one of two habits: work from Focused during the day and review Other once, at a fixed time such as 4 pm, or switch to a single list.
 
-<!-- quote -->
+Even one visit a day can run long, because a list of unread messages has a pull of its own. Jeremy Nagel, who founded BearlyMail, knows it from a different app:
+
+> "I'd go in to Slack to message one person but then see all the unread messages and feel compelled to read all of them even though most of them weren't important."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So take a question into Other with you: is there a person or a bill in here? Read the sender names only, open what fits, and leave the rest unread. It's allowed to stay that way.
 
 Focused Inbox also changes nothing about what arrives. If the real problem is volume, pair it with rules ([10 Best Outlook Rules for a Work Inbox](/blog/best-outlook-rules/)) or with unsubscribing ([The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/)).
 
@@ -133,7 +163,7 @@ On the **View** tab, select [**Turn on Focused Inbox** or **Turn off Focused Inb
 
 ### Outlook for iOS and Android
 
-Focused Inbox is [on by default in the mobile apps](https://support.microsoft.com/en-us/outlook/optimize-the-outlook-mobile-app-for-your-ios-or-android-phone).
+These are the apps that began as Acompli, and Focused Inbox is [on by default](https://support.microsoft.com/en-us/outlook/optimize-the-outlook-mobile-app-for-your-ios-or-android-phone) in them.
 
 1. Tap **Inbox** or your account icon at the top of the screen to open the side panel.
 2. Tap **Settings**, then **Mail**.
@@ -147,7 +177,9 @@ Turning it off on your computer may not turn it off here. Microsoft says the fea
 
 An administrator can [switch Focused Inbox off](https://learn.microsoft.com/en-us/microsoft-365/admin/setup/configure-focused-inbox?view=o365-worldwide) for everyone or for one person. That does not lock it: Microsoft says people can turn it back on in each app.
 
-Your IT team can also do something you cannot. If your whole team keeps losing the same sender in Other, such as payroll or your own billing system, ask for a mail flow rule that sends those messages to Focused for everyone. The page linked above has the command. Once such a rule is running, Outlook on the web disables **Always move to Other** for that mail.
+Your IT team can also do something you cannot. If your whole team keeps losing the same sender in Other, such as payroll or your own billing system, ask for a mail flow rule that sends those messages to Focused for everyone. The page linked above has the command. Once such a rule is running, Outlook on the web disables **Always move to Other** for that mail. Here is a request you can send them:
+
+> Mail from payroll@example.com keeps landing in Other in Focused Inbox, and people here have missed payslips and tax forms. Could you add a mail flow rule that sends it to Focused for everyone? Microsoft explains it on the page called "Configure Focused Inbox for everyone in your organization".
 
 ## What happens to your mail when you turn it off
 
@@ -159,13 +191,31 @@ If you switch it off, give the bulk mail somewhere else to go, or it will all be
 - **Sweep.** In new Outlook and on the web, Sweep clears or redirects everything from one sender in a few clicks. See [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/).
 - **Categories.** Color categories let you scan one list and still tell types of mail apart, as described in [Outlook Categories and Flags](/blog/outlook-categories-and-flags/).
 
-<!-- cta -->
+> Focused Inbox changes which tab mail lands in, and it still lands all day. With BearlyMail, what isn't urgent comes in batches, at the times you pick. [Try BearlyMail free](/login)
 
 ## What Focused Inbox does not do
 
 It does not rank the mail inside Focused, hold anything back, or tell you which message to open first. Inside Outlook, flag what you owe and pin the one or two messages that cannot wait ([classic Outlook has no pin](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook)).
 
 Software that ranks every message is a separate type of tool. [AI Email Prioritization](/blog/ai-email-prioritization/) explains how the scoring works and where it goes wrong. It shares the weakness of the Other tab: now and then something important is rated low, so you still need to look there. If you only want stricter filtering inside the Outlook you have, compare [SaneBox and its alternatives](/blog/sanebox-alternatives/).
+
+## How BearlyMail sorts mail without a second tab
+
+Go back to the operations manager's Thursday. In BearlyMail her 58 messages wouldn't have been in a second tab, because there isn't one. BearlyMail is our own product, and it runs in the browser on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. Every email gets a priority score, and the list runs from the highest down.
+
+**Wes** is the hard one, since he has no history with her here either. But she can describe him before he writes. Under **Settings**, **Guide Our AI**, she lists what she's working on, "hiring a warehouse supervisor until March", and mail that relates to it scores higher. If one still comes out too low, she clicks the score, sees what went into it and corrects it. Focused Inbox lets you correct a result too, but Microsoft's page doesn't say what it went by.
+
+**The declined card** is a matter of urgency. In the same place she describes what counts as urgent: "a payment that fails, an account about to lapse". An email that scores 75 or more is in her list within minutes. The rest waits for the next of two, three or four deliveries a day.
+
+**The customer at accounts@** needs a rule. Hers sends everything from that company's domain to a category called Clients, so it covers accounts@, support@ and whoever joins them next year. She stars the question about the delivery, and it moves to Action, the list of what she owes people.
+
+**The other 55** come sorted into categories, and she empties a category with **Archive All**. She never opens the shipping notices. Once she has cleared them that way a few times, BearlyMail asks whether it should archive them for her.
+
+A score is an opinion too, so the daily look stays. Triage, the list for new mail, opens on the high-priority part ("3 of 58"), and the rest is behind **Show all emails**.
+
+If your five-minute test found nothing, stay where you are. Focused Inbox comes with your Outlook account, and it works in the phone app. BearlyMail has no phone app and no alerts, and it doesn't do shared mailboxes. If the test did find something, ask IT whether you may connect a work mailbox, then try ours for 7 days without a card. After that, Starter is $5 a month, and without a plan the AI still covers 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -176,4 +226,6 @@ Software that ranks every message is a separate type of tool. [AI Email Prioriti
 - Microsoft Learn (2026). [Configure Focused Inbox for everyone in your organization](https://learn.microsoft.com/en-us/microsoft-365/admin/setup/configure-focused-inbox?view=o365-worldwide).
 - Microsoft Support. [Prioritize my inbox](https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox).
 - Microsoft Support (2026). [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook).
+- PCWorld (2017). [Here's how Microsoft has rethought its approach to email](https://www.pcworld.com/article/412321/here-s-how-microsoft-has-rethought-its-approach-to-email.html).
+- Wikipedia. [Acompli](https://en.wikipedia.org/wiki/Acompli).
 - Microsoft 365 Message Center (2026). [MC1519861: Outlook: Copilot Prioritize feature will be retired](https://mc.merill.net/message/MC1519861) (read through a public archive of the Message Center).

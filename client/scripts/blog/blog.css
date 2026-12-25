@@ -78,7 +78,7 @@ header.site .row { display: flex; align-items: center; justify-content: space-be
 .takeaways h2, .toc h2 { font-size: 17px; margin: 0 0 10px; letter-spacing: 0; }
 .takeaways ul { margin: 0; padding-left: 20px; }
 .takeaways li { margin: 6px 0; font-size: 17px; line-height: 1.55; }
-.toc { border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 26px; margin: 0 0 12px; background: var(--surface); }
+.toc { border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 26px; margin: 0 0 28px; background: var(--surface); }
 .toc ol { margin: 0; padding-left: 22px; }
 .toc li { margin: 4px 0; font-size: 16px; }
 .toc a { color: var(--ink-2); }
@@ -91,8 +91,8 @@ header.site .row { display: flex; align-items: center; justify-content: space-be
 .prose blockquote p:last-child { margin-bottom: 0; }
 .founder-quote { margin: 34px 0; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line-2); border-left: 4px solid var(--sun); border-radius: var(--radius); }
 .prose .founder-quote blockquote { margin: 0; padding: 0; border: 0; font-size: 20px; line-height: 1.55; color: var(--ink); }
-.founder-quote blockquote p::before { content: "\201C"; }
-.founder-quote blockquote p::after { content: "\201D"; }
+.founder-quote blockquote p:first-child::before { content: "\201C"; }
+.founder-quote blockquote p:last-child::after { content: "\201D"; }
 .founder-quote figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-3); }
 .cta-inline { margin: 34px 0; padding: 18px 24px; background: var(--sun-pale); border: 1px solid var(--sun-pale-2); border-radius: var(--radius); }
 .prose .cta-inline p { margin: 0; font-size: 17px; line-height: 1.6; }

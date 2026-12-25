@@ -7,7 +7,7 @@ keyword: best email client for productivity
 keywords: [best email app for productivity, best email productivity tools, productive email client]
 imageAlt: "A round mechanical stopwatch lying on a printed German time-study form"
 takeaways:
-  - "Pick a client by your bottleneck. A fast client does little for you if your problem is being interrupted."
+  - "Pick a client by your bottleneck. If your job is to answer quickly, pay for speed. If it is to think, pay for quiet."
   - "Gmail and Outlook already include shortcuts or Quick Steps, snooze, scheduled send and importance sorting. Set those up before you pay."
   - "Superhuman Mail suits keyboard users, Spark suits many accounts, Shortwave suits AI-first Gmail users, and Thunderbird suits a zero budget."
   - "Provider support rules out more options than features do. Check that column first, then ask which apps your company allows."
@@ -21,16 +21,19 @@ faq:
     a: "Gmail and Outlook are the obvious starting points. Thunderbird is a free, open-source desktop client for Windows, macOS and Linux with a unified inbox, filters and tags. Spark has a free plan with its Smart Inbox and unlimited accounts. Apple Mail comes with every iPhone, iPad and Mac and sorts mail into categories."
   - q: "Can a new email client reduce how often I check email?"
     a: "Only if it changes when mail arrives or how loudly it announces itself. Most clients focus on handling mail faster. For fewer checks, look for batched delivery, scheduled notifications or a pause feature, or simply turn off alerts in the client you have and check at set times."
-quote: "I've tried the well-known ways of deciding what to do first. Each one helped, and in the end I made up my own score anyway. So I'm wary of anyone who tells you there's one right setup. Work out what you keep getting stuck on, then pick the app that fixes that, even if nobody else would."
-cta:
-  heading: "If your bottleneck is interruption"
-  text: "BearlyMail brings non-urgent email in at 2, 3 or 4 set times a day, so your inbox has a schedule. When you open it, Triage holds new mail, Action holds starred to-dos in priority order, and Follow Up shows who still owes you a reply."
-  inline: "If the row you picked was timing or sorting, that is the part BearlyMail works on. It scores every message, lets the urgent ones through and holds the others, so there is less to check between batches."
 ---
 
 The best email client for productivity is the one that removes your particular bottleneck. If typing and clicking slow you down, look at Superhuman Mail. If you answer mail for several companies, look at Spark, and if you want AI to organize a Google Workspace inbox, Shortwave. With no budget, stay with Gmail or Outlook, or try Thunderbird. If email keeps breaking your concentration, pick a client that delivers mail in batches. Our own product, BearlyMail, does that for Gmail, Microsoft 365 and Zoho Mail, and Shortwave does it for Gmail.
 
-Everything below comes from the companies' own pages, as they stood on December 25, 2026, and not from hands-on testing.
+## Do you need to be fast, or left alone?
+
+Donald Knuth fixed his email problem on January 1, 1990. He stopped having an email address.
+
+This wasn't a beginner's complaint. Knuth is a computer scientist at Stanford, and he had been using email since about 1975. But he also had *The Art of Computer Programming* to write, a work he began in 1962, and it needs long stretches of study with nobody breaking in. [As he explains it](https://cs.stanford.edu/~knuth/email.html), email suits a job that means staying on top of things, and his job means getting to the bottom of them. So you write him a letter. A secretary picks out the urgent ones, and the rest wait in a pile that he empties from time to time. His verdict on the arrangement: "I have been a happy man ever since January 1, 1990."
+
+You probably need an address, and you may not have a secretary. The line he draws still comes before any comparison of features. Someone in sales or support is on top of things all day, and for them a fast client earns its price. Someone who writes contracts, reports or code spends much of the week at the bottom, where a fast client just delivers the interruption sooner.
+
+What Knuth arranged by hand comes down to two features: something that picks out the urgent mail, and a place where the rest can wait. You can buy both, and parts of them are free.
 
 ## What makes an email client productive
 
@@ -46,9 +49,17 @@ Find the complaint you would make first. The features beside it are the only one
 
 Choose one row, two at most. If you cannot decide, write down the last five times email annoyed you. Say a consultant lists these: a contract buried under Jira notices, a client's question lost among vendor newsletters, an invoice query found two days late, a proposal nobody chased, and a cc'd thread that broke up a workshop. Three of the five are about sorting, so she compares the clients in that row and ignores keyboard speed.
 
-<!-- quote -->
+If two clients are left in your row, let a small table decide. Jeremy Nagel, who founded BearlyMail, has done that with something bigger than an app:
+
+> "I love spreadsheets and for the last few job transitions, I've put together a spreadsheet to help make the decision about which job to go with. At the end, it gives me a number for how likely the job is to be a fit. I've found it to be pretty accurate though it's not really possible to accurately gauge every aspect of the job based on a few conversations with a hiring manager."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Your version takes ten minutes. Put your five emails down the side and the two clients along the top. Give each client 2 points if it would have prevented the annoyance, 1 if it would have helped, and 0 if it would have changed nothing. Leave out any client your IT department won't allow, so that you don't score something you can't have.
 
 ## The best email clients for productivity compared
+
+Everything in this table and in the notes under it comes from the companies' own pages, as they stood on December 25, 2026, and not from hands-on testing.
 
 | Client | Main strength | Works with | Platforms | Starting price (December 2026) |
 | --- | --- | --- | --- | --- |
@@ -75,7 +86,7 @@ Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl
 
 [Superhuman Mail](https://superhuman.com/products/mail) is designed around the keyboard. The $25 Starter plan includes a Split Inbox, Snippets, reminders, snooze, read statuses, and AI that writes, labels and archives. [Business](https://superhuman.com/plans/mail) costs $33 per user a month, also billed annually, and adds replies drafted for you, Ask AI and connections to HubSpot and Salesforce. The plans page does not mention a trial.
 
-**Choose it if** you process a lot of mail that needs real answers and you enjoy shortcuts. **Skip it if** price matters more than speed. We list [Superhuman alternatives](/blog/superhuman-alternatives/) separately.
+**Choose it if** you process a lot of mail that needs real answers and you enjoy shortcuts, which in Knuth's terms means your job is on top of things. **Skip it if** price matters more than speed. We list [Superhuman alternatives](/blog/superhuman-alternatives/) separately.
 
 ### Spark: for several accounts
 
@@ -109,11 +120,13 @@ Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl
 
 ### BearlyMail: for fewer interruptions
 
-This one is ours. BearlyMail is a web app for the Gmail, Microsoft 365 or Zoho Mail account you already have, and it gives each message a priority score. Anything at 75 or above shows up without a wait. Other mail waits for 2, 3 or 4 deliveries a day, at times you choose. Work is split into Triage, Action and Follow Up views, and it can summarize threads and draft replies for you to send. Plans run from $5 to $40 a month, based on how many emails the AI processes. After a 7-day trial, an account without a plan keeps working, with AI on its first 100 emails each month. You need a Google, Microsoft or Zoho account to sign up.
+This one is ours. It runs in the browser on top of a Gmail, Microsoft 365 or Zoho Mail account, puts high-priority mail first, and holds whatever isn't urgent for 2, 3 or 4 deliveries a day. Plans run from $5 to $40 a month, based on how many emails the AI processes, after a 7-day trial.
 
-**Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a desktop app, new-mail alerts or a keyboard-first client, or do a job where every message needs a quick answer. [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) sets it beside a keyboard-first client.
+**Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a desktop app, new-mail alerts or a keyboard-first client, or do a job where every message needs a quick answer. [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) sets it beside a keyboard-first client, and [the last section](#how-bearlymail-deals-with-the-five-emails-that-slow-you-down) shows it at work.
 
 If you would rather add a pause button to the Gmail you have, Boomerang's [Inbox Pause](https://www.boomeranggmail.com/) stops new mail from appearing until you are ready.
+
+If you already know your platform, we have narrower lists for [Windows](/blog/best-email-client-for-windows/), [Mac](/blog/best-email-client-for-mac/) and [Gmail](/blog/best-email-client-for-gmail/). If you would sooner keep your inbox and add a tool to it, see [email management software](/blog/best-email-management-software/). All our comparisons are in the [email tools section](/blog/category/email-tools/).
 
 ## How to test your pick before you pay
 
@@ -123,16 +136,53 @@ If you would rather add a pause button to the Gmail you have, Boomerang's [Inbox
 4. **Try the free version of the fix.** For speed, turn on Gmail shortcuts or build one Outlook Quick Step. For timing, [turn off notifications](/blog/turn-off-email-notifications/) and check three times a day.
 5. **Trial one paid client for a full working week.** Spark and BearlyMail give you 7 days, so begin on a Monday. If your number has not moved by Friday, cancel.
 
-<!-- cta -->
+Say the consultant finds four important emails late in her ordinary week and two in the trial week. One of the two extra emails she caught in time was from a client who would otherwise have waited until Monday, and that is easily worth $5 or $10 a month to her. Had it been four again, the trial would have cost her an hour of setup and nothing else.
+
+Two things can spoil the test. One is a freak week: if your biggest client was on vacation, run it again. The other is doing too much on day one. Set up only what your row needs. For speed, learn the shortcuts for the three things you do most and leave the others until Wednesday. For sorting, write down the ten people whose mail you must not miss, and look on Friday where each of them ended up.
+
+And if a deadline swallows the trial, notice what you did on the worst day. If you went back to your old client as soon as it got busy, you will do it again after you have paid.
+
+> If the row you picked was timing or sorting, put our own client on your shortlist. A 7-day trial covers one working week, which is long enough to get your second number. [Try BearlyMail free](/login)
 
 ## What a new client will not fix
 
 A client cannot make colleagues send less email, and it cannot decide what you should say yes to. If your day is full of long threads that should have been a meeting or a document, the fix is a [shared set of email norms](/blog/team-email-norms/). If you have no routine for deciding what to do with each message, [set up a triage routine](/blog/email-triage/) in the client you have first. A faster app only gets you through the same pile faster.
 
-If you already know your platform, we have narrower lists for [Windows](/blog/best-email-client-for-windows/), [Mac](/blog/best-email-client-for-mac/) and [Gmail](/blog/best-email-client-for-gmail/). If you would sooner keep your inbox and add a tool to it, see [email management software](/blog/best-email-management-software/). All our comparisons are in the [email tools section](/blog/category/email-tools/).
+### When your boss expects an answer in minutes
+
+No client can fix that either, because it isn't about software. Here, borrow the cheapest part of Knuth's arrangement: he tells people on his page how to reach him, and what happens to a letter once it arrives. You can do the same in one message.
+
+> Hi [name],
+>
+> I'd like to try something for two weeks. I'll read email at 9, 1 and 4, and you'll have my answer the same day. If something can't wait that long, call me and I'll pick up.
+>
+> Is there anyone whose emails you'd want me to see sooner?
+
+The question at the end does the most work. It gets you two or three names, while a promise to be always available gets you everybody. If your client lets you mark important senders, start with those names. When the two weeks are over, tell your boss how often the phone rang.
+
+## How BearlyMail deals with the five emails that slow you down
+
+BearlyMail is our own tool, made for two rows of the first table, sorting and timing, with some help on a third, follow-up. You open it in a browser and it works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have. Here is what it would do with the consultant's list.
+
+**The contract buried under ticket notices.** Triage, the view for new mail, opens on the high-priority part and keeps the rest behind "Show all emails". She has described her current projects under Settings, Guide Our AI, so a contract for one of them should score higher than a ticket update. The notices have a category to themselves, and Archive All clears it.
+
+**The client's question among the newsletters.** Newsletters score lower. A client on her VIP list scores higher. If the newsletters still annoy her, one page lists every mailing list that wrote in the last 90 days, and she can tick a dozen and unsubscribe from them together.
+
+**The invoice query she found two days late.** She stars it, and it moves to Action, where the most pressing thread is on top. A summary and a suggested reply are there when she opens it. If the answer depends on her bookkeeper, she snoozes the thread until "Fri 10am".
+
+**The proposal nobody chased.** As she sends it, she sets "Expect a reply within" to 7 days. If the week passes in silence, the proposal turns up in Follow Up, and BearlyMail can draft the polite nudge.
+
+**The cc'd thread that broke up a workshop.** Her deliveries are set for 9:00, 1:00 and 4:00, so a discussion that starts at 10:00 waits for the 1:00 batch. A client who cancels that afternoon's session is another matter. That email is there within minutes, marked "Urgent - delivered early", and she sees it if she opens BearlyMail in the coffee break.
+
+She has to open it, though. Nothing rings or pops up, so if you must hear about an email the moment it lands, this is the wrong client. If your row was clicks, look at Superhuman Mail, and if it was switching between accounts and a calendar, look at Spark.
+
+After the trial, which needs no card, Starter is $5 a month for 3,000 AI-processed emails. You can also stay without a plan, and the AI then handles 100 a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Knuth, D. (2026). [Knuth versus Email](https://cs.stanford.edu/~knuth/email.html). Stanford University.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en) and [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges).
 - Microsoft (2026). [Quick Steps in Outlook](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook).
 - Superhuman (2026). [Superhuman Mail](https://superhuman.com/products/mail) and [Mail plans](https://superhuman.com/plans/mail).

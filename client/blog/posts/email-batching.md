@@ -12,6 +12,7 @@ takeaways:
   - "Studies disagree about stress. Two found some relief, one of them only for a short time, and three found no overall difference."
   - "Batching did more for people with a lot of email, and for people who weren't expected to answer at once."
   - "Choose the schedule whose longest gap matches the slowest reply people around you would accept."
+  - "If you keep peeking at the same hour, or a client is in another time zone, move the sessions before you give up on them."
   - "Before you close the inbox, give urgent messages their own route, such as a phone call or alerts for a few senders."
 faq:
   - q: "What is email batching?"
@@ -22,16 +23,19 @@ faq:
     a: "It may. In a small pilot, seven academics spent about 2.5 hours a week on email while trying to check it once a day, and 4.3 hours in a week of frequent checking. Among 40 logged office workers, those who went to email steadily all day spent longer in it than the others. That study only observed habits, so it can't promise you the same."
   - q: "What if something urgent arrives between batches?"
     a: "Decide how it will reach you before you begin. Tell colleagues and clients to phone or message when something can't wait for your next session, and keep alerts on for a few named senders if your mail app allows it. If your job often brings emergencies by email, batch only part of the day, or have a colleague watch the inbox while yours is closed."
-quote: "These days my morning batch takes about 25 minutes. Getting there was hard because of what I call fires: a server problem could be hurting customers, and the first sign might be sitting in my inbox. You can't discipline your way past that. The bad news needs some other way to find you."
-cta:
-  heading: "Batch your inbox at the times you choose"
-  text: "BearlyMail can do the batching for you. Choose two, three or four delivery times, and non-urgent email stays out of its inbox until then. It works with the address you already have. Read your mail there, and switch off the alerts in your old app."
-  inline: "BearlyMail leaves a gap for mail that can't wait: email with a priority score of 75 or more skips the batch. It won't alert you to it, so keep the phone calls and VIP alerts as your escape hatch."
 ---
 
 Email batching means handling your inbox in a few planned sessions a day and keeping it closed in between. For a desk job, three sessions of 20 to 40 minutes is a sensible first setup, with a separate route for anything urgent, such as an outage or a contract due today. You will break off from other work less often. Whether you will also feel calmer is less certain, because the studies disagree.
 
-To begin straight away, go to the [schedules](#email-batching-schedules-you-can-copy) or the [five-minute setup](#start-today-a-five-minute-setup).
+To begin straight away, go to the [schedules](#email-batching-schedules-you-can-copy) or the [five-minute setup](#start-today-a-five-minute-setup). If you have tried batching before and it didn't last, start with a man who promised it in public.
+
+## A public promise, four months later
+
+Robby Russell, of the software company Planet Argon, once set himself a rule where everyone could see it: email twice a day, at set times. Just over four months later, in October 2009, he [reported back on his blog](https://robbyonrails.com/articles/2009/10/21/email-twice-four-months-later/). He suspected that he kept the rule two or three days a week. He often found himself looking at email at 8:30 in the morning, and quitting in guilt.
+
+Part of the trouble was a clock. A big client had become focused in the United Kingdom, so when he checked at 10 a.m. Pacific time, he was seeing their mail at 6 p.m. their time. He became more flexible, sometimes replying as early as 5 or 6 in the morning, and saw that he was cheating himself of focus time. "Habits are nearly as hard to make as they are to break," he wrote.
+
+What he did next is the part to copy. He kept the two sessions and moved them, to 8:30 a.m. and 2:30 p.m. The first of those is the hour when he had been looking anyway. It is also 4:30 in the afternoon in the UK, when an answer can still be of use that day. So if your own schedule falls over, suspect the times before you blame the idea, or yourself.
 
 ## What email batching means
 
@@ -43,7 +47,7 @@ Batch email checking has three parts:
 
 You need all three. A schedule without a boundary is just normal email with good intentions. A boundary without an escape hatch makes you nervous enough to peek.
 
-To see what batching replaces, look at an unplanned day. Researchers [logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one company for about 12 workdays. The email program came to the front of their screens 77 times a day on average, and they spent about 1 hour 23 minutes a day in it. That count includes the briefest glance, and one company can't stand for every office. It still shows how many small trips an ordinary day can hold.
+To see what batching replaces, look at an unplanned day. Researchers [logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one company for about 12 workdays. The email program came to the front of their screens 77 times a day on average. That count includes the briefest glance, and it was one company, but it shows how many small trips an ordinary day can hold.
 
 ## What the research says about batching email
 
@@ -61,15 +65,15 @@ The five studies below tested or observed batching directly. They meant differen
 
 **Fewer trips into the inbox is the part you can count on.** The seven academics missed their target of one visit a day, and still opened email less than half as often as in their week of frequent checking. Each trip you skip is one less time you have to leave a task and find your place in it again. For what that costs, and what it doesn't, see [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
 
-**On stress, two studies found some relief and three didn't.** Nobody can promise that batching will calm you down.
+**On stress, two studies found some relief and three didn't.**
 
 **People with a lot of email seemed to gain most.** In the Dutch trial, exhaustion fell further for workers who got 25 or more emails a day. Among the 40 logged workers, batchers felt more productive only when they had spent a long time in email.
 
-**Pressure to answer fast works against it.** The Dutch teams' benefit was smaller for people who thought their employer wanted quick replies. Of the 30 or so people who said why they hadn't kept to the three blocks, 72 percent named clients, 31 percent their own temptation to look, and 28 percent colleagues. (They could give more than one reason.)
+**Pressure to answer fast works against it.** The Dutch teams' benefit was smaller for people who thought their employer wanted quick replies. Of the 30 or so people who said why they hadn't kept to the three blocks, 72 percent named clients, so Russell has company. Their own temptation to look came up for 31 percent, and colleagues for 28. (They could give more than one reason.)
 
-**For some people it backfires.** In the lab study, the more prone to worry people were, the more stress they showed when the emails came all at once. If a closed inbox makes you tense, shorten the gap before you drop the idea.
+**For some people it backfires.** In the lab study, the more prone to worry people were, the more stress they showed when the emails came all at once.
 
-**All of them are small or short.** The longest ran for a month, and it was not a random trial, because HR chose the teams by location. People with heavy inboxes, and people expected to reply fast, dropped out more often than others. The authors say the true effect may be smaller than the one they measured.
+**All of them are small or short.** The longest ran for a month, and HR chose its teams by location, so it was not a random trial. The authors say the true effect may be smaller than the one they measured.
 
 ## Who email batching suits, and who it doesn't
 
@@ -88,8 +92,6 @@ It fits poorly, or needs heavy adjustment, when:
 
 In those cases, try a lighter version first. The last two rows of the next table are built for that.
 
-<!-- quote -->
-
 ## Email batching schedules you can copy
 
 Pick the schedule whose longest gap matches the slowest reply people around you would accept. These times assume a nine-to-five day.
@@ -107,7 +109,7 @@ Then adjust it:
 - **Keep the first session out of your best hour.** If you think most clearly at nine, do real work first and open email mid-morning. [Should you check email first thing in the morning?](/blog/checking-email-first-thing-in-the-morning/) sets out both sides.
 - **Don't leave the last session to the last minute.** Finding a problem at 4:00 gives you an hour to do something about it. Finding it at 4:55 gives you a bad evening.
 - **Use the gaps for your main work.** [Email and deep work](/blog/email-and-deep-work/) shows how to leave the inbox cleanly before a long stretch and pick it up again afterward.
-- **Work with other people's hours.** If much of your mail comes from another time zone, put one session where the two working days overlap.
+- **Work with other people's hours.** This is where Russell's first version came apart. Write your session times down next to the same times in your client's city. If they all fall outside the client's working day, move one into it.
 - **Size the sessions from your own numbers.** If email takes you 90 minutes a day now, plan three sessions of about 40 minutes, which leaves some slack. [Email time blocking](/blog/email-time-blocking/) has the sum and shows where to put the blocks.
 
 If you can't tell how many sessions your role can get away with, [how often should you check email](/blog/how-often-should-you-check-email/) works through it by job.
@@ -120,14 +122,20 @@ Sort first and reply second. When you mix the two, the session disappears into t
 2. **Sort.** Go through the new mail once, top to bottom, without replying. Archive or delete what needs nothing. Star or flag what needs an answer. This is [email triage](/blog/email-triage/), and it should take a few minutes.
 3. **Clear the quick replies.** Answer anything that takes under two minutes. ([The two-minute rule](/blog/two-minute-rule-for-email/) is useful inside a batch and a trap outside one.)
 4. **Take the starred messages in order of consequence.** The one where a delay costs somebody most goes first, whenever it arrived.
-5. **Move the big ones out.** A reply that needs an hour of thinking is a task. Give it a day and a time in your calendar or task list, and send a one-line acknowledgment if the sender is waiting.
+5. **Move the big ones out.** A reply that needs an hour of thinking is a task. Give it a day and a time in your calendar or on [a to-do list](/blog/email-to-do-list/), because a star with no date keeps coming back to mind. If the sender is waiting, send one line to say when.
 6. **Close the inbox.** Quit the app or close the tab. Anything that arrived while you were working waits for the next session.
 
-Here is how that could look. Say 24 emails are waiting at 1:00 and you have 40 minutes. Sorting takes five. You archive 13, mostly Jira notices and threads you are only copied on. You find 7 that need a line or two, and star 3 that need a proper answer: a client's question about scope, a candidate's about the start date, and your manager's about the budget. One, a request for comments on a 20-page proposal, needs an hour of work. The quick replies take 12 minutes and the three longer ones 20. The proposal goes in the calendar for Thursday at 10:00, with a one-line reply to say so. You close the inbox with a minute to spare.
-
-The day and time in step 5 matter. A star with no date tends to come back to mind until you deal with it, and [turning email into a to-do list](/blog/email-to-do-list/) explains why a specific plan works better.
+Here is how that could look. Say 24 emails are waiting at 1:00 and you have 40 minutes. Sorting takes five. You archive 13, mostly Jira notices and threads you are only copied on. You find 7 that need a line or two, and star 3 that need a proper answer: a client's question about scope, a candidate's about the start date, and your manager's about the budget. One, a request for comments on a 20-page proposal, needs an hour of work. The quick replies take 12 minutes and the three longer ones 20. The proposal goes in the calendar for Thursday at 10:00, with a one-line reply to say so. By 1:39 the candidate knows the start date, the client knows what's in scope, and you close the inbox with a minute to spare.
 
 ## How to handle urgent email while batching
+
+A closed inbox is hard to trust when there might be a fire in it. Jeremy Nagel, who founded BearlyMail, says that is what stopped him:
+
+> "The conventional advice of 'batching' email processing is valid. I haven't felt able to stick to that in the past due to the threat of 'fires' in my inbox. The solution to this is partly to change my own behaviour but mostly to get other people to help."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So start with the other people. Agree with them on what a fire is, and tell them where to shout.
 
 ### Decide what counts as urgent
 
@@ -161,11 +169,11 @@ Yes, and that helps if closing the tab isn't enough. Set up the urgent route fir
 
 - **Classic Outlook for Windows** can stop fetching mail. Select [**Send / Receive > Work Offline**](https://support.microsoft.com/en-us/outlook/getstarted/how-to-work-offline-in-outlook-for-windows). Nothing comes in or goes out until you select it again, meeting requests included.
 - **Boomerang** adds an [Inbox Pause](https://www.boomeranggmail.com/) to Gmail. It keeps new mail out until you are ready, or lets it in a few batches a day. [The plan you need](https://www.boomeranggmail.com/subscriptions.html) depends on the feature and on whether it is a work account.
-- **BearlyMail,** which we make, holds non-urgent email for two, three or four delivery times a day. It works with Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail. Mail is held only inside BearlyMail, so your usual mail app still shows everything.
+- **BearlyMail,** which we make, holds non-urgent email for two, three or four delivery times a day. [The last section](#how-bearlymail-holds-your-mail-between-batches) shows a batch in it.
 
 On a company account, ask your IT team before you connect an add-on or another email client.
 
-<!-- cta -->
+> A closed tab works until you open it. BearlyMail holds the mail that can wait until your next session, so there is less to find when you peek at 11:15. [Try BearlyMail free](/login)
 
 ## Start today: a five-minute setup
 
@@ -179,25 +187,39 @@ Give it two weeks before you judge it, and expect some discomfort.
 
 ## When batching goes wrong
 
-**You keep peeking.** Put some distance between you and the inbox, for example by signing out of webmail after each session. [How to check email less](/blog/how-to-check-email-less/) has more ideas. If you find yourself in the inbox without having decided to go there, the habit needs its own plan, and [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) has one.
+**You keep peeking.** Write down when. If the peeks cluster around one hour, move a session there, as Russell did with 8:30. If they are spread over the day, put some distance between you and the inbox, for example by signing out of webmail after each session. [How to check email less](/blog/how-to-check-email-less/) has more ideas. If you find yourself in the inbox without having decided to go there, the habit needs its own plan, and [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) has one.
 
 **Sessions overrun.** Measure a normal week before you blame yourself. If 30 minutes is never enough, make the sessions longer, or unsubscribe and filter until less mail reaches you.
 
-**You feel tenser.** Shorten the gap. Four or five brief sessions still spare you many visits. If the worry goes on, batching may simply not suit you, as the lab study suggests for some people.
-
 **It worked, then faded.** The Dutch teams' gain had gone two weeks after their month ended, although about half of those who answered said they were still batching. Put a monthly reminder in your calendar to look at your schedule, and reset it after vacations and busy periods.
 
-**Colleagues complain.** Take it seriously. Ask which messages needed a faster answer, then add those senders to your alerts or agree on a different channel. If it keeps happening, settle [reply times as a team](/blog/team-email-norms/).
+**Colleagues complain.** Take it seriously. Ask which messages needed a faster answer, then add those senders to your alerts or agree on a different channel. If it keeps happening, settle [reply times as a team](/blog/team-email-norms/). When the complaint comes from your manager, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) has wording for proposing a two-week trial.
 
 ## After two weeks: keep, adjust or drop it
 
 Ask three questions. Did your main work move forward? Did anyone have to chase you? Do you feel calmer, tenser or the same?
 
 - **More done, nobody chasing:** keep the schedule, and try one session fewer if you like.
-- **People chasing you:** add one session, or put those senders on your alert list.
-- **Tenser, with nothing more done:** halve the gaps for a week. If that doesn't help, drop batching and keep the alerts off.
+- **People chasing you:** move a session closer to the hours when they write, or add one. For one or two senders, an alert is enough.
+- **Tenser, with nothing more done:** halve the gaps for a week. Four or five brief sessions still spare you many visits. If that doesn't help, you may be one of the people batching doesn't suit, so drop it and keep the alerts off.
 
 You will find related guides under [focus and batching](/blog/category/focus-and-batching/).
+
+## How BearlyMail holds your mail between batches
+
+Keeping a tab closed is a decision you have to make again every time the work gets dull. BearlyMail makes it for you until the next batch. It's our own product, an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. The three parts of batching look like this in it:
+
+1. **The schedule.** Pick two, three or four delivery times (three is the default) and the days you want them. They go in half-hour steps and are the same on every delivery day. The three-a-day schedule above is 10:00, 1:00 and 4:00, Monday to Friday. If your big client moves abroad, you change the times in Settings, and Russell's 8:30 and 2:30 would both fit.
+2. **The boundary.** Mail that can wait stays out of sight until the next delivery, and a bar at the top shows when that is. You can switch batching off, though you have to hold a button down for five seconds to do it.
+3. **The escape hatch.** An email with a priority score of 75 or more doesn't wait, and neither does time-critical mail, such as a same-day cancellation. It's there within minutes, marked "Urgent - delivered early".
+
+Then comes the batch itself. Say it's 1:00 on Tuesday, and the 24 emails from our example have just been delivered. They're grouped by category, so one press of Archive All can clear the tool notices. Star the client, the candidate and your manager, and their threads move to a list called Action, highest priority first, each with a suggested reply for you to edit. Snooze the 20-page proposal by typing "Thu 10am", and it stays away until you have the time to read it.
+
+Plan for two gaps. Nothing rings when an email comes in early, so people with an emergency should still call. And mail is held only inside BearlyMail. Open Gmail or Outlook at 11:00 and everything is there, so that tab has to stay closed.
+
+You can try it for a week without entering a card. Starter is $5 a month after that. If you'd rather not pay, it goes on working, with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -208,4 +230,5 @@ You will find related guides under [focus and batching](/blog/category/focus-and
 - Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Summarized in the [University of British Columbia release](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Microsoft. [How to work offline in Outlook for Windows](https://support.microsoft.com/en-us/outlook/getstarted/how-to-work-offline-in-outlook-for-windows). Microsoft Support.
+- Russell, R. (2009). [Email twice. Four months later.](https://robbyonrails.com/articles/2009/10/21/email-twice-four-months-later/) robbyonrails.com.
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions, 27, 100494.

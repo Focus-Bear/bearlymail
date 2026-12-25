@@ -10,7 +10,7 @@ takeaways:
   - "In a survey of 570 working adults, the expectation of monitoring email after hours, more than the time actually spent on it, went with exhaustion and poorer work-life balance."
   - "Sort an evening email with one question: will something happen before I next open my inbox that a reply tonight would change?"
   - "Australia, Ireland and France recognize some form of right to disconnect, and Ontario requires a written policy. None of them makes an evening email illegal. In the United States, the federal rule is about counting evening work as hours worked."
-  - "Decide a clear stop time, tell people how to reach you in a real emergency, and remove work email alerts from your evening."
+  - "Decide a clear stop time, tell people how to reach you in a real emergency, and remove work email alerts from your evening. Volkswagen did it for some staff in 2011 by stopping the email and leaving the phone working."
   - "If you manage people, say out loud that evening email needs no reply until morning, and schedule your own late messages."
 faq:
   - q: "Is it OK to send work emails after hours?"
@@ -23,18 +23,21 @@ faq:
     a: "It is a legal or policy protection for employees who do not engage with work communication outside working hours. The details differ. Australia gives a right to refuse contact unless the refusal is unreasonable. Ireland sets out a right not to be penalized. Ontario requires a written policy without creating a new right."
   - q: "How do I tell my boss I don't answer email at night?"
     a: "You rarely need to ask them to stop writing. Say what you do with it: \"I leave anything that arrives after seven until the morning, unless it says tonight. If something can't wait, call me.\" Say it in a calm moment, not in reply to a late email. If evenings are part of the job, ask which messages count and until what time."
-quote: "When I was supporting customers in the US, Europe and Australia, I'd check email last thing at night and again as soon as I woke up. My sleep suffered, and willpower was no help. Once I'd seen a work email I was back at work. The only version that holds for me is not seeing it in the first place."
-cta:
-  heading: "Choose when the last email of the day arrives"
-  text: "BearlyMail delivers non-urgent email in batches at two, three or four times a day that you choose. Set the last one before your stop time. Anything with a priority score of 75 or more still comes in, but nothing alerts you to it, so agree on a phone route too."
-  inline: "A stop time is easier to keep when less mail lands after it. BearlyMail can hold non-urgent messages overnight and hand them over in the morning, at a delivery time you set, on top of the email account you already have."
 ---
 
 The tiring part of email after hours seems to be knowing you are expected to watch for it. In a survey of 570 working adults, exhaustion went with that expectation more than with the time people spent answering. So start with one question to your manager or your main client ("is next morning fine unless someone calls?"), then set a stop time and switch off work alerts for the evening. Sending late yourself is usually fine, as long as a line at the top says no reply is needed until morning.
 
+## The server that went home for the night
+
+Thirty minutes after a shift ended, the email stopped. Half an hour before the next working day, it started again. In between, the company BlackBerry could still ring, but its light had no work email to blink about.
+
+This was Volkswagen in 2011. The works council, which speaks for employees, had [struck an agreement with management](https://www.cnbc.com/2011/12/23/vw-gives-blackberrywielding-workers-a-silent-night.html), and it was carried out on the email server itself. It covered staff on collectively bargained pay and left out senior managers. A council member [put the number of them with company smartphones at 1,154](https://www.itnews.com.au/news/vw-workers-offered-blackberry-free-sleep-285424) across the six German plants, so this was a small part of Volkswagen. The council wanted to counter any expectation of being reachable all the time, amid concern about burnout. "The new possibilities of communication also contain inherent dangers," said Heinz-Joachim Thust of the works council. That December the council reported very positive feedback.
+
+Nobody had to find the willpower at nine in the evening, because two sides had sat down beforehand and agreed. You probably can't switch off a server. You can copy both halves of the arrangement, though: [the email stops](#4-remove-the-prompts) and [the phone still rings](#3-give-emergencies-a-different-door).
+
 ## Which email after work hours can wait until morning?
 
-Ask one question: will something happen before I next open my inbox that a reply tonight would change? Here it is applied to six made-up messages, for someone who stops at 6:30 pm and starts again at 8:30 am.
+Ask one question: will something happen before I next open my inbox that a reply tonight would change? Here it is applied to six messages, for someone who stops at 6:30 pm and starts again at 8:30 am.
 
 | What arrived at 8:40 pm | Tonight or morning? | Why |
 | --- | --- | --- |
@@ -51,7 +54,7 @@ If most evenings bring a message like the first one, you are on call. Ask for a 
 
 ### The expectation matters more than the minutes
 
-In a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), Liuba Belkin, William Becker and Samantha Conroy found that organizational expectations to monitor email after hours were associated with lower detachment from work, more emotional exhaustion and lower work-life balance. Through exhaustion, they were also associated with stronger intentions to leave the job. The time employees actually spent on after-hours email was not the main driver. The authors called the expectation an "invisible leash".
+In a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), Liuba Belkin, William Becker and Samantha Conroy found that organizational expectations to monitor email after hours were associated with lower detachment from work, more emotional exhaustion and lower work-life balance. Through exhaustion, they were also associated with stronger intentions to leave the job. The time employees actually spent on after-hours email was not the main driver. The authors called the expectation an "invisible leash". It is the thing Volkswagen's works council had set out to remove.
 
 ### It reaches the people you live with
 
@@ -93,11 +96,11 @@ You may have read that France banned work email after 6 pm. The right described 
 
 ### 1. Find out what is actually expected
 
-Evening checking can rest on an assumption nobody has tested. Ask your manager directly: "For email that arrives after six, is next morning fine unless someone calls?" If the answer is yes, you have permission to stop. If it is no, ask which messages count, until what time, and whether those hours are paid. With a client, write it down before the project starts: "I read email until 6 pm. If something can't wait until morning, call me on [number]."
+Evening checking can rest on a guess about what your manager wants. Replace the guess with a question: "For email that arrives after six, is next morning fine unless someone calls?" If the answer is yes, you have permission to stop. If it is no, ask which messages count, until what time, and whether those hours are paid. With a client, write it down before the project starts: "I read email until 6 pm. If something can't wait until morning, call me on [number]."
 
 ### 2. Pick a stop time and a restart time
 
-Choose a specific time, for example "work email closes at 6:30 pm and opens at 8:30 am", and put it in your calendar for two weeks.
+Choose a specific time, for example "work email closes at 6:30 pm and opens at 8:30 am", and put it in your calendar for two weeks. Volkswagen left half an hour at each end of the day. A margin like that lets you finish the sentence you are in.
 
 ### 3. Give emergencies a different door
 
@@ -107,17 +110,53 @@ You can ignore the inbox calmly only if you trust that a real emergency will rea
 
 Turn off work email alerts for the evening. Most phones have a scheduled do-not-disturb or focus mode that can do this automatically. If you use Outlook on your phone, its Do not disturb setting is [set per account](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working), so you can quiet the work account and leave a personal one alone. The article on [turning off email notifications](/blog/turn-off-email-notifications/) has device-by-device steps.
 
-<!-- quote -->
+If silence isn't enough, block the apps. Jeremy Nagel, who founded BearlyMail, has done to his own devices roughly what Volkswagen did to its server:
+
+> "I've had to put some limits in place. My self discipline is often weak in this area. If I have unfettered access to my computer and phone in the evenings, I tend to go nuts. For that reason, I've got blocks in place on all my devices so I can't use work apps after 6pm."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If your self-discipline also fades in the evening, set the block for your stop time while it's still daylight and you're feeling sensible.
 
 ### 5. Write a shutdown note
 
 Some evening checking is an attempt to quiet a worry about something unfinished. Before you close the laptop, write down tomorrow's first three email tasks and when you will do each one: "9:00 Priya, contract wording. 9:20 renewal quote. 2:00 budget numbers for Sam." The times matter as much as the list, because "later" is the part that nags. [Getting Things Done for email](/blog/getting-things-done-email/) explains the idea and the research behind it.
 
+The note also saves you from the work you would have done tired. Nagel was a programmer long before he ran an email company, and he remembers what his late nights produced:
+
+> "In my teens and early twenties, I followed the flow and got sucked into hours of hyperfocused programming in the evening, crawling into bed at 1 am. I was an utter wreck in the morning and often when I'd look back at the code I'd written in the evening, it was woeful and needed to be re-done. Classic example of negative productivity: I would've been far better writing down the challenge I was facing and letting my unconscious brain stew on it while I slept."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The email version is the reply you write at 11 pm to a client who has annoyed you. Put the problem in the note instead: "Client says the scope changed. Check the March email before answering." Then write the reply at nine.
+
 ### 6. If you do work in the evening, keep it from spreading
 
 Write your replies and schedule them to send in the morning. You clear them tonight, and nobody else gets a late message to wonder about. The steps are in [Gmail snooze and schedule send](/blog/gmail-snooze-and-schedule-send/) and [Outlook tips for busy inboxes](/blog/outlook-email-management-tips/), which also says what classic Outlook needs for this to work. Decide when the session ends before you start it.
 
-<!-- cta -->
+> A closing time is easier to keep when the mail keeps it too. With BearlyMail, our email client, you choose when the last delivery of the day comes, and mail that isn't urgent waits for the next one. [Try BearlyMail free](/login)
+
+### When your boss writes every evening
+
+Some managers empty their heads into email at nine and would be surprised to learn that you are reading. You don't need them to stop. Pick an ordinary afternoon and tell them what you do with it: "Whatever you send in the evening, I read first thing. If it has to be that night, call me." Then expect one of two objections.
+
+The first is "But I like to know you've seen it." Offer a time:
+
+> "Then I'll send you one line by 9:00 each morning, with what I've picked up from the evening before."
+
+The second is "Everyone else answers." Ask for an example:
+
+> "Which of last night's emails needed an answer before this morning? I'd like to be sure I never miss one of those."
+
+If they can name one, you know what to watch for. If they can't, you both know something new.
+
+### What the first week looks like
+
+On Monday, tell two people: your manager, and whoever would call you in an emergency. Then keep a tally for five evenings. Each morning, write down how many work emails came in overnight and how many needed you before 8:30.
+
+By Friday it might say "31 emails, one that should have been a call." That is a two-minute talk with your manager, and it is about facts. If it says "31 emails, nine that couldn't wait," you have a second job in the evenings, and the talk is about rotation and pay.
+
+When a deadline does take over your evenings, give it an end date: "I'm on email until 9 pm through Thursday. From Friday it's back to the morning."
 
 ## Boundaries for teams and managers
 
@@ -143,8 +182,30 @@ For a fuller agreement, with response windows and cc rules, see [team email norm
 
 If work worries regularly keep you awake, or most evenings are anxious ones, talk to your doctor or a therapist. This article is general information, not medical or legal advice. For the daytime side of the problem, read about [email stress at work](/blog/email-stress/) or [email fatigue](/blog/email-fatigue/), both in our [email psychology](/blog/category/email-psychology/) category.
 
+## How BearlyMail gives your work email a closing time
+
+Volkswagen needed an agreement with its works council. For a single mailbox you can set the hours yourself. BearlyMail, our own product, runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Suppose you have it deliver at 8:30 am, 1:00 pm and 5:30 pm, Monday to Friday, and you stop at 6:30. Here is a Thursday evening and the weekend after it.
+
+**5:30 pm.** The last delivery of the day comes in. The renewal quote can wait until tomorrow, so you star it. It goes to Action, where you add a private note, "call Sam about the discount first." That is tomorrow's shutdown note, stuck to the email it belongs to.
+
+**8:40 pm.** Your boss forwards the deck with "Thoughts?" It isn't urgent, so if you do look, you won't see it. A bar at the top tells you when the next mail is due. The client who can't log in before a morning demo is another matter: with a score of 75 or more, that email is there within minutes, under the label "Urgent - delivered early".
+
+**9:30 pm.** You have an idea for Sam and write it down as an email. Schedule it for 8:30 and it goes out in the morning, or cancel it before then if it looks worse at breakfast. If you press send instead and the check finds a sharp sentence, it stops the email, so you can fix it and schedule it for the morning.
+
+**Saturday.** You didn't pick weekends, so there is no delivery. On Monday at 8:30 the whole lot arrives, sorted by priority score.
+
+If clients write in the evening, there is also an auto-responder. Turn it on and it tells people their email arrived and roughly when to expect an answer. It saves drafts for you to check, unless you choose automatic sending, which goes only to people you already know.
+
+Two gaps are yours to close. Held email is still in Gmail, Outlook or Zoho Mail, so silence the mail app on your phone as well. And BearlyMail makes no sound for the urgent ones, which is one more reason to leave the phone line open.
+
+You can try these hours for seven days without giving us a card number. If the evenings improve, Starter is $5 a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Bryant, C. (2011). [VW Gives Blackberry-Wielding Workers a Silent Night](https://www.cnbc.com/2011/12/23/vw-gives-blackberrywielding-workers-a-silent-night.html). Financial Times, via CNBC.
+- iTnews (2011). [VW workers offered BlackBerry-free sleep](https://www.itnews.com.au/news/vw-workers-offered-blackberry-free-sleep-285424).
 - Belkin, L. Y., Becker, W. J., & Conroy, S. A. (2020). [The invisible leash: The impact of organizational expectations for email monitoring after-hours on employee resources, well-being, and turnover intentions](https://doi.org/10.1177/1059601120933143). Group & Organization Management, 45(5), 709-740.
 - Becker, W. J., Belkin, L. Y., Conroy, S. A., & Tuskey, S. (2021). [Killing me softly: Organizational e-mail monitoring expectations' impact on employee and significant other well-being](https://doi.org/10.1177/0149206319890655). Journal of Management, 47(4), 1024-1052.
 - Sonnentag, S. (2012). [Psychological detachment from work during leisure time: The benefits of mentally disengaging from work](https://doi.org/10.1177/0963721411434979). Current Directions in Psychological Science, 21(2), 114-118.

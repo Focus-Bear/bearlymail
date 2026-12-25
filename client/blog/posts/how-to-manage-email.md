@@ -8,11 +8,12 @@ keywords: [email management tips, email management best practices, managing emai
 imageAlt: "Close-up of a wooden library card catalog with rows of small drawers and metal label holders"
 featured: true
 takeaways:
-  - "Manage email with four habits: batch (set check times), triage (sort before you answer), decide (once per message) and follow up (two short lists)."
+  - "Email only delivers messages. Add four habits yourself: batch (set check times), triage (sort before you answer), decide (once per message) and follow up (two short lists)."
   - "Setup takes about 15 minutes: an Action marker, a Waiting marker, the archive, and alerts off. You need no other folders."
   - "Sort all the new mail first. Then answer the messages you marked, most important first."
   - "An email you put off needs a date. Without one, you will reread it every day."
   - "If your job needs quick replies, keep the steps and shorten the gaps, down to ten minutes at the top of each hour."
+  - "In a bad week, keep two things: a ten-minute sort once a day, and a look at who still owes you an answer."
 faq:
   - q: "What is the simplest way to manage email?"
     a: "Open it at two to four set times a day, sort the new mail before you answer any of it, and decide once about each message: drop it, do it, delegate it or give it a date. Keep one list of replies you owe and one of replies you are waiting for. You need no special software for any of this."
@@ -24,16 +25,19 @@ faq:
     a: "Give each one a day. Snooze it until the morning when you can deal with it, or book time for it in your calendar. If you need something from another person first, ask for it now and mark the thread as Waiting. If the sender expects an answer sooner, reply with the date when they will have it."
   - q: "Can I run this system from my phone?"
     a: "Yes, for most of it. In the Gmail app you can star, label, snooze and archive a message, and Outlook's app can flag, snooze and archive. Use the phone for sorting and for two-minute replies, and leave longer answers for a computer. Keep to your session times on the phone as well, or the gaps between them will disappear."
-quote: "Flagging emails is almost fun. There's novelty, you feel organized, and you haven't answered anything. Going back to the flagged ones is the work, and by then the novelty has gone. I set a timer for that part. It's a lot less overwhelming when I know it's going to end."
-cta:
-  heading: "Have both lists set up from day one"
-  text: "BearlyMail also takes care of the batch step. Non-urgent mail is handed over two, three or four times a day, on a schedule you set, and each message carries a priority score that you can triage by. The decisions stay yours."
-  inline: "In BearlyMail you do not have to build these two lists. Star an email and it joins Action, sorted by priority. Follow Up collects the threads that are waiting on another person."
 ---
 
 To manage email at work, give it a routine with four parts. Check it in a few planned sessions, sort the new mail before you answer anything, make one decision about each message, and keep two short lists: replies you owe and replies you are waiting for. It works in the email program you already have and takes about 15 minutes to set up.
 
-Below are the setup, with the clicks for Gmail and Outlook, the decision rules, wording you can copy and a sample day.
+The [setup and the clicks](#before-you-start-a-15-minute-setup) for Gmail and Outlook are further down. First, the reason your inbox doesn't do any of this on its own.
+
+## Email was somebody's side project
+
+In 1971, a young programmer kept wheeling his chair between two keyboards about ten feet apart. At one he typed gibberish, with a few phrases from the Gettysburg Address. Then he rolled over to the other to see what had arrived.
+
+People could already leave messages for other users of the same computer. Ray Tomlinson had worked out how to send one to a user on [a different computer](https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/), and he chose the @ sign to join the name to the destination. It wasn't an assignment. A company spokeswoman later said he was just fooling around with the ARPANET. When he showed it to a colleague, it [reportedly](https://www.csmonitor.com/Technology/2016/0307/Remembering-Ray-Tomlinson-the-man-who-created-e-mail-and) came with a request not to tell anyone, because this wasn't what they were supposed to be working on. What the first message said is lost. He told NPR in 2009 that it was "completely forgettable", so he forgot it.
+
+So email was built to get a note from one computer to another, and it is still good at that. Nobody built it to be your to-do list, your calendar and your record of who owes you an answer, which are the jobs it gets today. The four parts below are the pieces it didn't come with.
 
 ## The system at a glance
 
@@ -44,7 +48,7 @@ Below are the setup, with the clicks for Gmail and Outlook, the decision rules, 
 | Decide | Work through the marked mail: do, delegate, defer or drop | Second part of the session | 15 to 20 minutes |
 | Follow up | Look over what you owe and what you are waiting for | Last session of the day | 5 extra minutes |
 
-The times are a place to begin, not research findings. Adjust them after a week. If you would rather compare this with Inbox Zero, GTD and Yesterbox first, see [how to choose an email management system](/blog/email-management-system/).
+The times are a place to begin. Adjust them after a week. If you would rather compare this with Inbox Zero, GTD and Yesterbox first, see [how to choose an email management system](/blog/email-management-system/).
 
 ## Before you start: a 15-minute setup
 
@@ -61,7 +65,7 @@ If your inbox already holds thousands of messages, deal with those first, so the
 
 ## Step 1: Batch. Decide when email happens
 
-Pick your session times and put them on your calendar.
+Tomlinson had to wheel his chair ten feet to see whether he had mail. You only have to look down at your phone, so the distance has to come from your calendar. Pick your session times and put them on it.
 
 ### Sample schedules
 
@@ -80,7 +84,7 @@ It can take some of the stress out of email. In [one experiment](https://psych.u
 
 ### Handling urgent mail between sessions
 
-You may worry about missing something urgent. Settle that before the first day:
+Settle this before the first day:
 
 - Tell the people who depend on you how to reach you fast: "I check email at 11, 2 and 4:30. For anything that can't wait, call or message me."
 - Keep alerts on for one or two people who cannot wait, such as your manager or a key client. Outlook's phone app can do that for favorite people, and Gmail on Android for one label.
@@ -98,9 +102,13 @@ The two-minute cutoff comes from David Allen, author of Getting Things Done. [Hi
 
 If the session runs out before you reach the bottom, skim the remaining senders and subjects for anything due today. Once the sort is done, you have a handful of marked messages in front of you and can choose the order.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, keeps sorting and answering apart because his mornings won't hold both:
 
-For worked examples and faster sorting rules, see [email triage](/blog/email-triage/).
+> "When I check emails in the morning, I generally don't have time to respond to long emails that require a considered response. Instead I'll flag them for processing later. On super busy days, I'm not going to make it through my flagged emails. Instead I'll 'snooze' them for a later date."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Copy his second move as well as the first. A flag says that an email matters. Only a date says when you will deal with it, and step 3 has three ways to set one. For worked examples and faster sorting rules, see [email triage](/blog/email-triage/).
 
 ## Step 3: Decide. One decision per message
 
@@ -115,7 +123,7 @@ Now work through the marked messages, most important first. Each gets one of fou
 
 ### Give every deferred email a date
 
-A message that you mark and never schedule is a message you will reread every day. Choose one of these:
+A message that you mark and never schedule is a message you will reread every day. It is worse at the other end. The customer who wrote it can't see your star. All she can see is that it's Friday and nobody has answered. Choose one of these:
 
 - Snooze it until the morning when you will deal with it.
 - Put a 30-minute block on your calendar, named after the email.
@@ -133,7 +141,7 @@ If a reply needs more than a few paragraphs, a call may be faster. [How to answe
 
 ## Step 4: Follow up. Track what you owe and what you are owed
 
-This step uses the two markers you set up.
+Tomlinson's invention had done its job once the note arrived. Whether anybody answers it is for you to keep track of, and that is what the two markers are for.
 
 **Action list (what you owe).** These are your starred or flagged messages. In the last session of the day, check that each one has a date, and clear the marker from anything you have finished. If the list is longer than you can handle this week, tell the people who are waiting.
 
@@ -143,7 +151,7 @@ This step uses the two markers you set up.
 
 When the answer arrives, take the Waiting marker off, or the list will fill up with settled questions. [Tracking emails while you wait for a reply](/blog/track-emails-waiting-for-reply/) covers other methods, including reminders.
 
-<!-- cta -->
+> You can skip making the markers. BearlyMail has both lists built in: Action for what you owe, and Follow Up for sent mail that nobody has answered in the time you set. [Try BearlyMail free](/login)
 
 ## How to run the system in Gmail and Outlook
 
@@ -163,11 +171,11 @@ Three details save confusion later:
 - **Classic Outlook for Windows [has no Snooze](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook).** Use a flag with a reminder there, and a search folder to list everything you flagged.
 - **Flags can feed a task list.** If Microsoft hosts your email account, Microsoft To Do collects the messages you flag in a [Flagged email list](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), next to your other tasks.
 
-Gmail can also show both lists beside your inbox on a computer. In **Settings**, set the inbox type to **Multiple inboxes**, click **Customize**, and add one section with the search `is:starred` and another with `label:waiting`. [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/) explains the other fields. Leave this until the habit is in place.
+Once the habit is in place, Gmail can also show both lists beside your inbox on a computer. [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/) has the settings: the two searches to use are `is:starred` and `label:waiting`.
 
 ## A sample day
 
-Say you are a project lead who chose sessions at 11:00, 2:00 and 4:30. This is a hypothetical day, not a case study.
+Say you are a project lead who chose sessions at 11:00, 2:00 and 4:30.
 
 - **9:00 to 11:00.** Email closed. You work on the project plan.
 - **11:00.** 34 new messages. Triage takes ten minutes: 22 archived (Jira updates, two vendor newsletters, threads you were only copied on), 5 answered on the spot, 7 marked. You then reply to four of the seven, starting with the client who cannot log in. One, a disputed invoice, goes to finance and into Waiting. The last two need usage figures, so you tell both people "Thursday" and snooze the emails until that morning.
@@ -175,6 +183,14 @@ Say you are a project lead who chose sessions at 11:00, 2:00 and 4:30. This is a
 - **4:30.** 12 new messages, handled the same way. You scan the Waiting list, send one nudge, and check that every Action item has a date.
 
 You have spent a little over an hour in three sittings, and nothing is left undecided. [The best way to manage work emails](/blog/best-way-to-manage-work-emails/) plans the hours between the sessions as well.
+
+### When the week falls apart
+
+Some weeks the sessions won't happen, because of a launch, a sick child or two days on trains. Keep two parts and let the others go. Once a day, spend ten minutes on sender names and subject lines, and answer only what is due. Then look at the Waiting list, because the supplier who went quiet is still quiet. Tell the two or three people most likely to worry:
+
+> I'm flat out until Friday and only reading urgent email. If something can't wait, please call.
+
+The rest will keep. There is a [ten-minute version of the day](/blog/how-to-stay-on-top-of-emails/) in our guide to keeping up, and the order to catch up in afterward.
 
 ## Email management best practices that support the system
 
@@ -188,7 +204,7 @@ You have spent a little over an hour in three sittings, and nothing is left unde
 
 **Shared or high-volume service inboxes.** A support queue needs ticketing and assignment, which personal habits cannot provide.
 
-**Workplaces that expect instant replies.** If your team treats email like chat, talk to your manager before you change your habits. You could say: "I'd like to check email three times a day so I can finish the project work. I'll keep my phone on for anything urgent. Can we try that for two weeks?" A trial with an end date is easier to agree to than a permanent change.
+**Workplaces that expect instant replies.** If your team treats email like chat, talk to your manager before you change your habits. You could say: "I'd like to check email three times a day so I can finish the project work. I'll keep my phone on for anything urgent. Can we try that for two weeks?" A trial with an end date is easier to agree to than a permanent change. If the answer is still no, ask which hours need a fast reply, and batch your email in the others.
 
 **People who find waiting more stressful than checking.** If closed email makes you tense, keep the triage and decide steps and check more often. [Email batching](/blog/email-batching/) has lighter schedules.
 
@@ -200,8 +216,30 @@ If you have five minutes now, create the Waiting label or folder and switch off 
 
 Run it for a week before you judge it. For related guides on backlogs, unread counts and returning from time off, browse the [email overload category](/blog/category/email-overload/).
 
+## How BearlyMail helps you batch, triage, decide and follow up
+
+BearlyMail is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It comes with the pieces this guide has you add by hand. Here is the project lead's sample day again.
+
+**Setup.** Sign in with the account you have. BearlyMail reads up to 500 of your most recent emails and suggests categories from them, such as Clients and Newsletters. Nothing in that first batch is held back, so you can sort your recent backlog on the first day. For the thousands behind it, use the afternoon cleanup linked above.
+
+**Step 1: Batch.** Set your deliveries to 11:00, 2:00 and 4:30. In between, whatever isn't urgent is held, and the bar at the top says when the next delivery is due. Time-critical mail, such as a client canceling this afternoon's meeting, comes in within minutes, and so does anything that scores 75 or more.
+
+**Step 2: Triage.** At 11:00 the screen shows the high-priority emails. The rest of the 34 are behind "Show all emails", grouped by category. E and then Y archives a single email. Archive All clears a group, so the vendor newsletters and the tool updates go in bulk. They are archived in your mailbox too, and never deleted.
+
+**Step 3: Decide.** Star the seven that need you. They line up in Action with the highest score on top. A suggested reply is drafted when you open one. Edit it, or write your own. For the two that need usage figures, type "Thu 9am" to snooze them, and they are back on Thursday morning.
+
+**Step 4: Follow up.** Forward the disputed invoice to finance and choose 3 days under "Expect a reply within". It is off your list until somebody answers or the time is up. An answer puts it back in Action. Silence puts it in Follow Up, with a count of the days gone by, and BearlyMail will draft a nudge for you to edit.
+
+There is no shared inbox, so a support queue still needs a tool of its own. There are no alerts and no phone app, only the phone's browser, so keep the line that tells people to call you if something can't wait.
+
+The 7-day trial needs no card and covers the week we suggested above. Starter is $5 a month once the week is up. Paying nothing is an option too, with AI limited to 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- The Christian Science Monitor. (2016). [Remembering Ray Tomlinson, the man who created e-mail and @](https://www.csmonitor.com/Technology/2016/0307/Remembering-Ray-Tomlinson-the-man-who-created-e-mail-and).
+- Google. (2021). [Email is 50 years old, and still where it's @](https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/). The Keyword.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior (University of British Columbia summary).
 - Allen, D. (2020). [The Two-Minute Rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast, episode 79.
 - Google. [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.

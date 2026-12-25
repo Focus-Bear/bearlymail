@@ -10,6 +10,7 @@ takeaways:
   - "Pasting suits one-off jobs: a messy thread, a hard reply, a backlog of 20 to 30 messages."
   - "A good triage prompt states your role, your priorities, fixed categories and what to do when the tool is unsure."
   - "Both can also connect to Gmail and Outlook. With either one, some changes may go ahead without asking, so set the approvals first."
+  - "Before you paste, take out the emails that ask for sympathy, thanks or an apology. Answer those yourself."
   - "Remove names, account numbers and confidential details before pasting, and use only tools your employer allows for work mail."
   - "If you paste email every day, use a tool that works inside your mailbox instead."
 faq:
@@ -19,20 +20,27 @@ faq:
     a: "It can help. Anthropic's Gmail connector lets Claude search and label email, and move messages to Trash. First ask for a search and a list of proposed actions. Review that list, then approve changes in small groups. If you are unsure about a group, have Claude label it instead of deleting it. Choose Manual mode and keep the tools that make changes at Needs approval."
   - q: "Is it safe to paste emails into ChatGPT or Claude?"
     a: "It depends on the account and the content. Business plans, such as ChatGPT Business or Claude for Work, are not used for training by default. On a personal plan, check the training setting first. Remove names, contact details, account numbers and anything confidential. Do not paste work email into a personal account unless your employer allows it."
+  - q: "Should I use ChatGPT to write a condolence email?"
+    a: "Write it yourself, even if it is only three plain sentences. In 2023 a college at Vanderbilt University apologized after an email about a shooting carried a note saying it was paraphrased from ChatGPT. If you want a second opinion, take out the names, ask the tool to point out mistakes, and tell it not to rewrite anything."
   - q: "What is the best prompt for email triage?"
     a: "One that includes your role, what counts as urgent this week, a short list of allowed categories, and an instruction to flag uncertainty. Ask for a table with the sender, category, reason and next step. Asking for the reason matters, because it lets you spot a wrong decision quickly."
   - q: "Should I use ChatGPT or Claude for email?"
     a: "Either can handle these tasks, and the prompts in this article work in both. Choose by what your employer approves, which one you already pay for, and whether its connector supports your mailbox. Try the same redacted thread in each and compare how many corrections you need to make."
-quote: "The text I reuse most is tiny: a link, or a couple of lines I'd otherwise lose my flow hunting for. Whole emails almost never fit the next person. I'd treat prompts the same way. Save the small pieces that always apply, and write the part about this email, to this person, fresh."
-cta:
-  heading: "Retire the copy-and-paste routine"
-  text: "BearlyMail works on top of the account you already have. It summarizes threads and drafts replies in the window where you read them, so there is nothing to paste, and you review each draft and press send yourself."
-  inline: "If you are pasting most days, our own product, BearlyMail, sorts mail as it arrives. Each email gets a priority score and a category learned from your mail. Anything that can wait arrives in batches, two to four times a day."
 ---
 
 Email triage with ChatGPT or Claude works like this: paste a batch of messages, tell the assistant your role and what matters this week, and ask it to sort them into fixed categories with a reason for each. It takes a few minutes and suits a backlog, a long thread or a reply you keep putting off.
 
-A chatbot sees only what you give it, it can state wrong details with confidence, and pasting sends other people's words to another company. So do the two-minute safety check first, then copy [the triage prompt](#email-triage-with-chatgpt-or-claude-the-prompt). Both can also [connect to your mailbox](#connecting-your-mailbox-instead-of-pasting), which takes more care.
+## A note in small type
+
+The small type gave it away. On February 16, 2023, an office at Vanderbilt University's Peabody College emailed its community about the shooting at Michigan State University. Near the signature, a note said that the message was a paraphrase from OpenAI's ChatGPT.
+
+The text was generic. It mentioned Peabody only once, and it spoke of "shootings" when there had been one. Among the students who received it was one with a sister at Michigan State.
+
+Students objected, and [the student newspaper](https://vanderbilthustler.com/2023/02/17/peabody-edi-office-responds-to-msu-shooting-with-email-written-using-chatgpt/) broke the story. One of them, Samuel Lu, told the paper that "we need more, not less humanity." The next evening an associate dean apologized, and said that using ChatGPT had been poor judgment. The college's dean said that the email had not gone through the normal layers of review, and her office [opened an investigation](https://www.cbsnews.com/news/vanderbilt-apology-chatgpt-generated-message-msu-shooting/).
+
+A chatbot can sort 25 emails, and it can word a reply once you know what you want to say. It can't take the time for you, and in some messages the time is the whole point. So do one sort by hand before you paste anything. Pull out whatever asks for sympathy, thanks or an apology, and answer those yourself.
+
+For the rest, remember that a chatbot sees only what you give it, that it can state wrong details with confidence, and that pasting sends other people's words to another company. Do the two-minute safety check first, then copy [the triage prompt](#email-triage-with-chatgpt-or-claude-the-prompt). Both can also [connect to your mailbox](#connecting-your-mailbox-instead-of-pasting), which takes more care.
 
 ## Before you paste: a two-minute safety check
 
@@ -54,6 +62,7 @@ Leave the thumbs up and down buttons alone in a chat that holds someone's email.
 | Account, invoice and reference numbers | "[number]" |
 | Prices and contract terms, if confidential | "[amount]" |
 | Health, legal, disciplinary or pay matters | Leave the message out |
+| Anything that asks for sympathy, thanks or an apology | Leave it out, and write the answer yourself |
 
 Never paste passwords, one-time codes or payment details. If a message makes no sense once redacted, it is probably too sensitive to paste. [Is it safe to let AI read your email?](/blog/ai-email-privacy/) goes deeper.
 
@@ -76,7 +85,7 @@ Fixed categories stop the tool from inventing its own, and the reason column let
 
 ### The prompt filled in
 
-Here is an invented example. A product manager writes: "I am a product manager. This week my priorities are the April release and Client A, who may cancel. People whose messages matter most: Client A, my engineering lead, my manager." She pastes 25 messages. Three of the rows that come back:
+Say a product manager writes: "I am a product manager. This week my priorities are the April release and Client A, who may cancel. People whose messages matter most: Client A, my engineering lead, my manager." She pastes 25 messages. Three of the rows that come back:
 
 | Number | Sender | Category | Reason | Next step |
 | --- | --- | --- | --- | --- |
@@ -111,9 +120,29 @@ Asking for the exact sentence gives you something to search for in the original.
 
 > I have been avoiding this email. Ask me up to three short questions, one at a time, to find out what I want to say. Then draft a reply of under 100 words from my answers.
 
-This one earns its place if starting is the difficult part. Answering a small question is easier than facing a blank reply.
+This one earns its place if starting is the difficult part. Answering a small question is easier than facing a blank reply. Jeremy Nagel, who founded BearlyMail, uses an older version of the same trick:
 
-<!-- quote -->
+> "Rubber ducking: this is where you explain the task to another entity (potentially a plastic duck though other animals or even other humans will do in a pinch). Often verbally explaining the task can help me figure out how to get started if I can't get my brain to figure it out on my own."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The duck never writes anything down. A chatbot can ask the question and then draft from your answer, so say it as badly as you like.
+
+### Cool down a reply you wrote in anger
+
+> Here is the reply I want to send and shouldn't. Keep the facts and my request. Take out the blame, the sarcasm and anything about the person. Then list any sentence that could still be read as an accusation.
+>
+> [paste your reply, with the names removed]
+
+Leave the result for an hour before you send it. If you still prefer the first version by then, call them instead.
+
+### Check a message you wrote yourself
+
+This is for the emails you pulled out at the start. Take out the names, and ask for no writing at all:
+
+> I wrote this myself and want it to stay mine. Do not rewrite it. List spelling mistakes, anything that contradicts itself, and any sentence that could hurt the person reading it. Quote the words you mean.
+
+A colleague is better, if you have one to ask. The Peabody email had skipped its normal review.
 
 ### Make a draft shorter
 
@@ -160,7 +189,7 @@ For a large, simple purge, Gmail search and bulk select may be quicker. See [how
 
 - **They make things up.** A fluent answer can still contain a wrong detail. In email, check dates, sums and who agreed to what.
 - **Large requests can be incomplete.** OpenAI notes that a broad Outlook search or summary [may return incomplete results](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt). Split requests by date.
-- **You still have to begin.** Pasting is a task you must remember to do. Once connected, either assistant can check your mail on a schedule, depending on your plan. On Plus and Pro, ChatGPT can also [respond when a new Gmail message arrives](https://help.openai.com/en/articles/6825453-chatgpt-release-notes). We found no feature in either that holds mail back, so new messages still interrupt you.
+- **You still have to begin.** Pasting is a task you must remember to do. Once connected, either assistant can check your mail on a schedule, depending on your plan. On Plus and Pro, ChatGPT can also [respond when a new Gmail message arrives](https://help.openai.com/en/articles/6825453-chatgpt-release-notes). New mail still lands in your inbox the moment it is sent, so it can still interrupt you.
 - **Email can carry hostile instructions.** A message can contain text written to steer an assistant. [AI email agents](/blog/ai-email-agents/) covers that risk and the guardrails.
 
 ## When to stop pasting
@@ -176,13 +205,33 @@ Use this rule: if you have pasted email into a chatbot on three separate days in
 
 For one awkward reply a month, stay with the chatbot.
 
-<!-- cta -->
+> Pasting most mornings? BearlyMail, our own app, sorts mail as it arrives and shows the reasons behind each score. The last section puts three of the product manager's emails through it. [Try BearlyMail free](/login)
 
 ## Try it now
 
 Pick ten unread emails. Copy only the sender and subject of each, remove any names you would not share, and run the triage prompt. Where you disagree with a category, add one line to the prompt explaining why, and save it. Two or three rounds should give you a prompt that fits your job. There is more in the [AI and email](/blog/category/ai-email/) section.
 
+## How BearlyMail does the morning triage, and where Claude still fits
+
+Here is the product manager again, on a morning with nothing to paste. She reads her mail in BearlyMail, our own product. It is an email client that opens in a browser tab, and it works on top of Gmail or Google Workspace, Microsoft 365 and Zoho Mail.
+
+**The day before.** The opening of her prompt goes into the settings once, under Guide Our AI: her role, the April release and what counts as urgent. She adds Client A, her engineering lead and her manager as VIPs, which raises their scores. Then she picks 9:00, 12:30 and 4:00 as her delivery times.
+
+**9:00.** The first delivery is in, and Triage shows her only the high-priority part of it, best score first. Client A's question about exporting data should be near the top. (With a score of 75 or more, it wouldn't have waited for 9:00 at all.) She clicks the score and sees what went into it, which is the reason column from her table. She stars the email, and it moves to Action with a suggested reply. She would rather call, so she leaves the draft alone and adds a private note: "Call before 10." The draft stays a draft unless she presses send.
+
+**9:05.** She wants to see the rest as well, for the same reason she read every NO ACTION row. Client A is still waiting in Action, so BearlyMail makes her press a button 30 times, or say out loud that she wants the distraction, before it shows her the lower-priority mail. (It does that on purpose.) BearlyMail can rank the engineering lead's release notes too low as well. If it does, she corrects the score, and the correction teaches it. The webinar invitation goes when she archives its whole category.
+
+**If you like working in Claude,** you can have both. BearlyMail can be added to Claude as a connector, and you choose between "read only" and "read and send". Start with read only. The other choice lets Claude send email from your account, so keep to the three habits for [a connected mailbox](#connecting-your-mailbox-instead-of-pasting).
+
+Two things don't change. Your mail still goes to AI companies, and our [privacy page](/privacy) names each one and what it receives. You also still have to open the thing: BearlyMail has no phone app, and nothing pops up when an email comes in.
+
+It is free for 7 days, and we don't ask for a card. The smallest plan is $5 a month for 3,000 AI-processed emails. An account without a plan keeps AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- The Vanderbilt Hustler (2023). [Peabody EDI Office responds to MSU shooting with email written using ChatGPT](https://vanderbilthustler.com/2023/02/17/peabody-edi-office-responds-to-msu-shooting-with-email-written-using-chatgpt/).
+- CBS News (2023). [Vanderbilt apologizes for ChatGPT-generated letter on Michigan State shooting](https://www.cbsnews.com/news/vanderbilt-apology-chatgpt-generated-message-msu-shooting/).
 - OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Outlook Email and Calendar apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), [Get your email to inbox zero](https://learn.chatgpt.com/use-cases/manage-your-inbox).
 - Anthropic (2026). [Gmail connector](https://claude.com/docs/connectors/google/gmail), [Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365.md), [How do I change my model improvement privacy settings?](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings) (consumer plans), [Is my data used for model training?](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) (business plans).

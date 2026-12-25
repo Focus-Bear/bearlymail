@@ -10,7 +10,7 @@ takeaways:
   - "Archive in bulk instead of deleting one by one. Archived mail leaves the inbox but stays searchable."
   - "Work in four passes: rescue what is live, clear by sender, clear by age, then hand-sort the small pile that is left."
   - "Go by sender before you go by date. One decision about a noisy vendor can clear hundreds of messages."
-  - "Search the old mail for bills, renewals and key people before the bulk steps. Those are what you would miss."
+  - "Search the old mail for bills, renewals, key people and upcoming trips before the bulk steps. Those are what you would miss."
   - "Finish with fifteen minutes of prevention, or the inbox will refill."
 faq:
   - q: "How do I clean up my inbox quickly?"
@@ -23,16 +23,21 @@ faq:
     a: "No. One archive, plus a star or flag on the handful of emails that still need something, will keep an inbox clear, because search can find the others. Folders do suit some things, such as a busy project or shared records. If you want them, stop at a list short enough to remember."
   - q: "How do I stop my inbox filling up again?"
     a: "Cut what comes in and set a small routine. Unsubscribe from the lists you archived without reading. Use a filter or rule to move automated notifications out of the inbox, but leave bills where you will see them. Then clear new mail at one or two set times a day."
-quote: "When I'm clearing a backlog, new mail is the main hazard. So I skip the inbox and go straight to a link that shows only my starred emails. If I can't see what just arrived, I can't wander off to answer it."
-cta:
-  heading: "After the cleanup, sort new mail as it lands"
-  text: "The cleanup deals with old mail. BearlyMail works on what comes next: each message gets a priority score, and starred to-dos have their own Action view. It works with the account you have now, on Google Workspace, Microsoft 365 or Zoho Mail."
-  inline: "The senders you keep will go on writing. BearlyMail learns categories from the mail you already have, files new messages into them, and saves the non-urgent ones for a few deliveries a day, at hours you pick."
 ---
 
 If "clean up my inbox" has been on your list for months, one afternoon is enough, even with years of work email. Star the customers and colleagues who still need an answer, clear the noisiest senders in bulk, archive everything older than 30 days, and hand-sort only what is left.
 
-The plan has four passes. It is just under three hours of work, or about three and a half with breaks. If you never get a free afternoon, do one pass a day from Monday to Thursday and the prevention steps on Friday. Do it on a computer. The steps cover Gmail, Outlook and Apple Mail on a Mac.
+## What turned up under 23,768 emails
+
+Brigid Schulte came back from two weeks off to 23,768 emails, 14,460 of them unread. She was a reporter at The Washington Post, and she had written a book about being overwhelmed. For more than a year she had been behind, missing things and apologizing. "I was drowning in email," [she wrote](https://www.nzherald.co.nz/business/23768-emails-to-zero-heres-how/KMW6SEFZPDCOTURODBBV3CXTOU/).
+
+She had already tried the heroic fix, which was to work through the night until it was done. It didn't work, and the inbox soon filled up again. She wouldn't delete everything either, because she was sure there were gems in there.
+
+So she asked four productivity experts for help and went at it another way. The junk went in batches, with unsubscribes and rules to thin out what came next. After two manic days she was down to 1,280 unread. Those she worked through in chunks of 30 minutes, and the gems were there. A reader had written to say that her book helped him leave a job with crazy hours. There was a less welcome find as well: she was booked to be in Utah, Princeton and Potomac on the same day.
+
+She did reach zero. The plan below keeps what worked for her, junk by the batch and the rest by hand in short sittings, and it changes the order in one place. You look for your gems, and for your own version of Potomac, before you clear anything.
+
+There are four passes. They come to just under three hours of work, or about three and a half with breaks. If you never get a free afternoon, do one pass a day from Monday to Thursday and the prevention steps on Friday. Do it on a computer. The steps cover Gmail, Outlook and Apple Mail on a Mac.
 
 ## Before you start: three rules that make it fast
 
@@ -61,11 +66,11 @@ Take a ten-minute break between passes, and move on when a pass has had its time
 
 ### Pass 1: Rescue what is still live (25 minutes)
 
-The fear behind a full inbox is that something important is buried in it. Deal with that fear first.
+Schulte was sure that something important was buried in her inbox, and she was right. Something important is probably buried in yours too, so find it first, while everything is still where it was.
 
 1. Go through the last two to three weeks of mail. Scan sender names and subject lines, and do not open anything unless you have to.
 2. Star or flag any message from a real person that still needs a reply or an action from you.
-3. Search the older mail for your manager, your biggest customers, your accountant and your bank, then for the words "invoice", "overdue", "contract", "renewal" and "deadline". Star or flag whatever is still open.
+3. Search the older mail for your manager, your biggest customers, your accountant and your bank, then for the words "invoice", "overdue", "contract", "renewal" and "deadline". Add "confirmed", "agenda" and the names of places you travel to for work, because that is how a double booking shows up. Star or flag whatever is still open.
 
 You are marking, and the replies come later. The star or flag stays on the message through the bulk steps, so you can list the marked ones again:
 
@@ -96,7 +101,7 @@ Two cautions about mail you have not received yet. One Sweep option goes on dele
 
 Ten to fifteen senders is plenty. For detail on each mail program, see [how to clean up your Gmail inbox](/blog/clean-up-gmail/) and [how to clean up your Outlook inbox](/blog/clean-up-outlook/).
 
-<!-- cta -->
+> Unsubscribing one sender at a time gets old around the fourth. BearlyMail puts the mailing lists of the last 90 days on one page, busiest first, and lets you leave several together. [Try BearlyMail free](/login)
 
 ### Pass 3: Cut by date (15 minutes)
 
@@ -117,7 +122,7 @@ If hundreds of people are waiting for an answer, a cleanup is not enough. [Email
 
 ### Pass 4: Hand-sort what is left (60 to 75 minutes)
 
-You should now have a few weeks of mail, minus the noisy senders. Work from the newest down and give each message one of four outcomes:
+You should now have a few weeks of mail, minus the noisy senders. If an hour in one go is too much, do it the way Schulte did, in 30-minute chunks. Work from the newest down and give each message one of four outcomes:
 
 1. **Delete or archive** if it needs nothing from you. This will be most of them.
 2. **Reply now** if it takes under two minutes.
@@ -128,13 +133,25 @@ This is a short version of [email triage](/blog/email-triage/). Read that first 
 
 When the pass ends, your inbox holds only starred items, or nothing. List everything you starred or flagged, including older mail that is now in the archive. Write each item into whatever you use for tasks, with a day next to it.
 
+**When somebody has been waiting since March.** You will probably find one of these. It gets harder to answer every week, so put it at the top of the task list and send something short:
+
+> Hi Dana, I'm clearing a backlog and found your email from March 9. I'm sorry you had to wait. The answer is yes, and I can send the file tomorrow. If you've already sorted this out, tell me and I'll close it.
+
+One apology is enough. She needs the answer more than the reasons. [Sorry for the late reply](/blog/sorry-for-the-late-reply/) has wording for longer gaps and for clients.
+
 ## Fifteen minutes of prevention
 
-A cleanup does not last if the same volume keeps arriving. Before you close the laptop:
+Schulte's all-nighter is the warning here. A cleanup does not last if the same volume keeps arriving. Before you close the laptop:
 
 1. **Finish the unsubscribes.** Go back to any sender from pass 2 that you archived but did not unsubscribe from.
 2. **Create two or three filters or rules.** Good candidates are receipts, calendar responses and tool notifications. Send them to a label or folder and let them skip the inbox. Do not filter on the word "invoice", or a bill you still have to pay will skip it as well.
 3. **Pick your clearing times.** One or two short sessions a day where you run pass 4 on new mail. [How to stay on top of emails](/blog/how-to-stay-on-top-of-emails/) has a minimum routine.
+
+### The morning after
+
+Open the inbox at your first clearing time and run pass 4 on whatever came in overnight. Ten minutes should do it. Then test the archive. Search for something you cleared yesterday, such as last year's insurance renewal or an old project name, and watch it come up. It takes half a minute, and it is a good cure for the urge to start keeping everything in the inbox again.
+
+If you find a mistake, such as a customer's question that went out with the date cut, move it back to the inbox and answer it. One slip out of 9,000 is a good afternoon.
 
 ## When this plan is the wrong tool
 
@@ -148,12 +165,36 @@ A cleanup does not last if the same volume keeps arriving. Before you close the 
 
 Open your inbox and find the single sender with the most messages. Unsubscribe, select everything from them, and archive it. Then block out three and a half hours in your calendar for the full plan.
 
-<!-- quote -->
+Starting is the hard part of any cleaning. BearlyMail's founder, Jeremy Nagel, gets around it with his sheets:
+
+> "On Saturdays, I've added a habit to change the sheets. Often I just need a bit of momentum and then it's easy to keep going with the cleaning. I don't mind doing it once I get started - it becomes an active form of mindfulness and I feel proud of myself."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+That one sender is your sheets. Clear it, and see whether you feel like doing the next.
 
 More guides on digging out are in the [email overload](/blog/category/email-overload/) section.
 
+## How BearlyMail helps with each pass of the cleanup
+
+BearlyMail is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. When you connect your account, it goes through your most recent emails, 500 at most, to work out your categories. They don't count against your plan. The thousands behind them stay in your mailbox, so some of the work belongs there.
+
+1. **Rescue, in both.** BearlyMail shows the high-priority emails first, and the counter might read "3 of 499". Star the ones that need you, and they move to a list called Action. In Gmail the star shows up too, so the date cut will pass over them. For older mail, run the searches from pass 1 in Gmail or Outlook.
+2. **Sender sweep, starting in BearlyMail.** Under Settings, open Newsletter Subscriptions, tick the lists you are done with and unsubscribe from all of them together. Their mail in Triage is archived and the senders are blocked, so leave out any vendor whose receipts you need. For ticket updates and other mail that isn't a list, Archive All clears a category in one go.
+3. **Date cut, in Gmail or Outlook.** The search in pass 3 is the right tool for years of old mail.
+4. **Hand sort, in BearlyMail.** It asks for one decision per email. Star it, snooze it until "next Monday 9am", archive it with E and then Y, or block the sender. J and K move you through the list.
+
+**Prevention** goes on after you have closed the laptop. When you keep archiving a whole category unopened, BearlyMail asks whether it should do that for you from now on. It also suggests rules for busy senders you never open. Nothing is archived automatically until you approve a rule. New mail that isn't urgent comes in two, three or four deliveries a day, at times you set, and those can be the clearing times you picked in the prevention steps.
+
+BearlyMail archives and never deletes, so it won't free up a full mailbox. It has no phone app either, but this is a job for a computer.
+
+The trial is free for 7 days and doesn't ask for a card. That is time for one cleanup and a week of finding out whether it lasts. Starter is $5 a month after that, or you can stay without a plan and have AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Schulte, B. (2014). [23,768 emails to zero: Here's how](https://www.nzherald.co.nz/business/23768-emails-to-zero-heres-how/KMW6SEFZPDCOTURODBBV3CXTOU/). Republished by the NZ Herald.
 - Google. [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help. Accessed December 2026.
 - Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help. Accessed December 2026.
 - Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help. Accessed December 2026.

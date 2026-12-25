@@ -10,23 +10,19 @@ takeaways:
   - "Four places are enough for an ordinary work inbox: Action, Waiting, Reference and Archive."
   - "Name folders for what you will do with the mail, not for what the mail is about."
   - "Add a folder only if you will work through it as a list, a filter fills it, or a missing message would get you in trouble."
+  - "Give project folders an end date. When the project closes, the whole folder goes to the archive."
   - "Keep Reference small and flat. If you would search for it anyway, it belongs in Archive."
   - "Leave old folders alone and start the new structure with today's mail."
 faq:
   - q: "What are the most common email folders?"
     a: "Email apps start you off with Inbox, Sent, Drafts, Junk or Spam, and Trash or Deleted Items, often with an archive as well. The most useful ones to add yourself are Action, for mail that needs work from you, and Waiting, for mail where you are expecting something from someone else. A small Reference folder is optional."
   - q: "How many email folders should I have?"
-    a: "Start with two or three of your own and add more only when you can name the job a new one does. There is no proven ideal number. A practical test is whether you can file any message without stopping to think. If you hesitate between two folders, you have at least one too many."
+    a: "Start with two or three of your own and add more only when you can name the job a new one does. In 2007 Marc Andreessen, busy with two companies, described three standing folders plus temporary ones for current projects. A practical test is whether you can file any message without stopping to think. If you hesitate between two folders, you have at least one too many."
   - q: "Should I organize email folders by sender, project or date?"
     a: "For most mail, none of them, because search already finds messages by sender, word and date. Project folders make sense when you must keep a complete record or hand the work to someone else. If you do need them, use one flat list, and archive the whole folder when the project ends."
   - q: "Do these folders work in both Gmail and Outlook?"
     a: "Yes. In Outlook, create folders called @Action, @Waiting and @Reference, and use the built-in Archive folder. In Gmail, create labels with the same names, with or without the @, and use Archive to take messages out of the inbox. A Gmail message can carry several labels, so something can be both Waiting and Reference."
 related: [email-folders-vs-search, getting-things-done-email, gmail-labels]
-quote: "Once I've asked someone for something, I don't trust myself to remember that I asked. So I snooze my own sent request, and it pops back up if they haven't answered. It's a bit silly, nagging myself about nagging other people, but it beats finding out a month later."
-cta:
-  heading: "Action and Waiting, without the filing"
-  text: "BearlyMail has the two working folders built in as views: Action for emails you star, Follow Up for threads where someone owes you a reply. You keep your current account, and your existing folders stay where they are."
-  inline: "Two folders in the app you already use will do this job, as long as you keep moving mail into them. If the moving is the part that lapses, BearlyMail does the sorting, using categories it learns from your own mail."
 ---
 
 The simplest email folder structure that works has four places: **Action** for mail that needs work from you, **Waiting** for mail where someone else has the next move, **Reference** for the few things you look up often, and **Archive** for everything else. Your inbox holds only what you have not looked at yet.
@@ -42,6 +38,16 @@ Client - Acme    optional: one contract I must keep whole
 ```
 
 If that looks like a lot, make Action and Waiting now. They take two minutes to create and do most of the work, because they show you what happens next. Search can find an old message. It cannot tell you that you owe someone an answer.
+
+## Two companies, three folders
+
+Three. That is how many standing email folders Marc Andreessen said he kept in 2007, when he was busy with two companies and nonprofit boards. The technology entrepreneur had [written up his productivity system](https://pmarchive.com/guide_to_personal_productivity.html) on his blog. The three were called Pending, Review and Vault. There was a fourth folder, Action, for whatever he was working on at the time, with a short-lived subfolder for each project.
+
+The rest of his advice was stricter. Do email exactly twice a day with notifications off, and "always finish each of your two daily email sessions with a completely empty inbox". Then came a confession. He was still trying to get down to checking only half a dozen times a day himself.
+
+That is a good argument for the folders. An email schedule has to be kept every day, and it can fall apart by 10:15 on a Monday. Three folders are still there at 10:16, and you still know what goes in each.
+
+One man's habit proves nothing, and he said himself that his methods wouldn't work for every reader. The research, though, points the same way.
 
 ## Why so few folders?
 
@@ -68,13 +74,19 @@ Keep it short enough to read in one glance. If Action holds 80 messages, it has 
 
 Put it where you cannot miss it. Among [20 office workers interviewed for a 1996 study](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html), five had tried a folder like this and four had given it up, because they had to remember to open it. The one who kept hers had arranged it to sit just above her newest mail. The setup steps below do the same with an inbox section in Gmail and Favorites in Outlook.
 
+Jeremy Nagel, who founded BearlyMail, has the same trouble with his passport. The safest place to put it is also the easiest place to forget it:
+
+> "When I'm staying in one location for a while, the safest place to keep my passport is a safe. The trick with that is to make sure I use my packing checklist when I leave the place so I don't forget it. (And also write the combination in my phone so I can open the safe again!)"
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+A folder is that safe. What you put in it is secure, and you can go home on Friday having forgotten that it's there. His fix works here too: tie the folder to a list you already go through. Write "Open @Action" as the first line of tomorrow's plan, above your first meeting.
+
 ### Waiting
 
 Use this for work you have delegated, questions you have asked, and quotes, approvals or signatures you are expecting. The easiest method is to file your own sent message, since it shows what you asked and when.
 
 This is the folder people skip. Without it, you find out that a supplier never replied on the day you needed the parts. Check it twice a week and send reminders in one go. There is wording in [how to write a gentle reminder email](/blog/gentle-reminder-email/).
-
-<!-- quote -->
 
 ### Reference
 
@@ -126,7 +138,7 @@ The four parts stay the same. Some roles need one or two additions.
 | Executive assistant | One folder per executive | Keeps each person's mail and decisions apart |
 | Anyone with expenses to claim | Receipts, filled by a filter | Ready for the monthly claim. Leave the word "invoice" out of the filter, or bills you still have to pay will hide there |
 
-These are starting points based on how the work tends to go, not on research. If your employer has rules about keeping records, follow those first. The guides for [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/), [engineering managers](/blog/engineering-manager-email/) and [freelancers](/blog/email-management-for-freelancers/) go further into each setup.
+These are starting points, so change the names to fit your work. If your employer has rules about keeping records, follow those first. The guides for [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/), [engineering managers](/blog/engineering-manager-email/) and [freelancers](/blog/email-management-for-freelancers/) go further into each setup.
 
 ## When to add another folder
 
@@ -140,14 +152,23 @@ One yes is enough. With three noes, use the archive.
 
 A yes on the third question also means that a mail folder is not enough on its own, because only you can open it. Save the signed contract or the final complaint letter to the shared drive as well, and keep the thread in its folder until the matter is closed.
 
-Give a new folder an end date where you can. Project folders should be archived with the project. Once a quarter, look down your list for folders you have not opened since the last check. Move their messages to the archive before you delete them, because deleting a folder in Outlook deletes what is in it.
+Give a new folder an end date where you can. This is the part of Andreessen's system to copy: his project folders were temporary. Put the end in the name, such as `Tender - closes March`, and when March is over the whole folder goes to the archive. Once a quarter, look down your list for folders you have not opened since the last check. Move their messages to the archive before you delete them, because deleting a folder in Outlook deletes what is in it.
 
-<!-- cta -->
+### If your manager wants a folder for every project
+
+Ask what the folders are for. If the worry is that nobody can find anything while you're on vacation, a folder in your mailbox won't fix it, because nobody else can open it. Offer something that will:
+
+> Only I can open my mail folders, so I'd like to keep each project's signed documents and decisions on the shared drive, where you can get at them. The emails stay in my archive, and I'll send you any thread the same day you ask. Would that cover it?
+
+If the answer is that a client or an auditor will want the full record, that is the third question above, and the project has earned its folder.
+
+> No time to design a filing scheme? At setup, BearlyMail looks through your recent mail (up to 500 emails) and suggests categories based on it. The folders you already have stay where they are. [Try BearlyMail free](/login)
 
 ## Email folder management best practices
 
 - **Touch folders when you process, not all day.** Move messages during your planned email sessions. [Email triage](/blog/email-triage/) shows how to do it in ten minutes.
 - **Automate the boring part.** Let filters handle anything that arrives in a predictable form. See [the best Gmail filters](/blog/best-gmail-filters/) or [the best Outlook rules](/blog/best-outlook-rules/).
+- **In a bad week, file only Action.** Say two days of meetings have left you 140 new messages. Pull out the ones that need you, send what you have read to the archive, and let Waiting and Reference catch up on Friday.
 - **Review weekly.** Open Action and Waiting from top to bottom, close what is finished and chase what is late.
 - **Never file unread mail you should read.** A folder full of unread messages is a hidden inbox. Decide first, then file.
 
@@ -181,6 +202,8 @@ Shared mailboxes need agreements about who owns each message, which a personal f
 
 ## Make two folders today
 
+Andreessen had three standing folders. You can start with two.
+
 1. Create Action and Waiting.
 2. Move the emails that need real work into Action. Aim for fewer than 15.
 3. Go through your sent mail from the past two weeks for questions nobody has answered, and put those in Waiting. In Gmail, search `in:sent newer_than:14d`.
@@ -189,10 +212,35 @@ Shared mailboxes need agreements about who owns each message, which a personal f
 
 Add Reference only when you catch yourself searching for the same message a third time. For a fuller routine around these folders, read [Getting Things Done for email](/blog/getting-things-done-email/) or [How to Build an Email Workflow](/blog/email-workflow/), which adds the rules that move mail between them.
 
+## How BearlyMail helps you keep the four places without filing
+
+BearlyMail is our own product. It is an email client that runs in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. It has three views and no folders, so there is nothing to drag. An email changes place because of what you decided about it.
+
+| The place | In BearlyMail | How mail gets there |
+| --- | --- | --- |
+| Inbox | Triage, with high-priority mail first, grouped by category | It arrives |
+| Action | Action, in order of priority score | You star it |
+| Waiting | Follow Up, which counts the days | You sent something, set "Expect a reply within", and nobody answered in time |
+| Reference | Search, in plain English: "steps for the expense system" | You leave it where it is |
+| Archive | The archive in your own mailbox | You press E, then Y, or Archive All for a whole category |
+
+Waiting is the one that changes most, because it fills itself. Say you ask a supplier for a delivery date. You set the reply time to 3 days as you send, and the thread leaves your list. If they answer, the thread comes back to Action. If they don't, it is in Follow Up on the third day, where BearlyMail can draft a polite nudge for you to edit.
+
+Action has the weakness we described above: you have to open it. Nothing in BearlyMail pops up or makes a sound. What it does have is a toll. While there is still work in Action, getting to the low-priority mail takes 30 presses of a button, or saying out loud that you'd like to be distracted.
+
+A filter-filled folder, such as Receipts, becomes a category. You describe it in a line ("Receipts - orders, bookings and anything I can claim"), or make a rule that sends one domain's mail there.
+
+What it can't replace is the optional fifth line in the box at the top. `Client - Acme`, the contract you must keep whole, still belongs in a Gmail label or an Outlook folder.
+
+You can run it beside your folders for 7 days, free and without a card. Then give it the test you would give a folder: would you miss it? If so, the Starter plan costs $5 a month for 3,000 AI-processed emails.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.
 - Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI '96, 276-283.
+- Andreessen, M. (2007). [The Pmarca guide to personal productivity](https://pmarchive.com/guide_to_personal_productivity.html). Archived at pmarchive.com.
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.
 - Google. [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en), [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en) and [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en).
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8), [Create a folder or subfolder in Outlook](https://support.microsoft.com/en-us/outlook/mail/create-a-folder-or-subfolder-in-outlook), [Use Favorites in Outlook](https://support.microsoft.com/en-us/outlook/mail/use-favorites-in-outlook), [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Automate repetitive tasks with Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook).

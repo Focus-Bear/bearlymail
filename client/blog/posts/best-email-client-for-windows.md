@@ -11,6 +11,7 @@ takeaways:
   - "On Google Workspace, look at Shortwave for AI help, or at Spark for the same app on your PC and phone."
   - "Thunderbird is the strongest free choice without ads. eM Client's free version is for home use only, and Mailbird's covers one account."
   - "Windows Mail can no longer send or receive. Support ended on December 31, 2024, but mail stored in it can still be exported."
+  - "Mail apps close. Before you settle on one, check that your mail stays on the provider's server, and back up whatever exists only on your PC."
 faq:
   - q: "What replaced Windows Mail?"
     a: "The new Outlook for Windows. Microsoft ended support for the Windows Mail, Calendar and People apps on December 31, 2024, and moved people to new Outlook. You do not have to use it: Thunderbird, Mailbird, eM Client and Spark all run on Windows and connect to common accounts such as Gmail."
@@ -20,20 +21,25 @@ faq:
     a: "Not yet. Microsoft says classic Outlook installations that already exist will be supported until at least 2029. It advises organizations to begin making new Outlook the default from March 2027, when people can still switch back. No date has been given for the final cutover, and administrators are promised at least 12 months' notice."
   - q: "Can I use Google Workspace mail in a Windows email client?"
     a: "Yes, if your administrator allows the app. Both versions of Outlook, Mailbird, eM Client, Spark, Shortwave and Superhuman Mail all list Gmail support. Before you install one, check how it treats Gmail labels, and whether it copies mail to its own servers. New Outlook, for example, can sync a copy of Gmail data to Microsoft's cloud."
-quote: "Having the same inbox on every screen is great until about dinner time. I block work apps after 6 pm, because left to myself I'd have one more look. So when you compare email apps, find out how easily each one shuts up for the night."
-cta:
-  heading: "No install, fewer interruptions"
-  text: "BearlyMail opens in any browser on your Windows PC. It gives every new message a priority score, shows you the urgent ones right away and keeps the others back until the delivery times you set. Your address and mailbox stay where they are."
-  inline: "There is nothing to install on Windows, because BearlyMail is a web app. It sits on your existing Gmail, Microsoft 365 or Zoho Mail account, and mail that can wait arrives in 2, 3 or 4 deliveries a day."
 ---
 
 The best email client for Windows depends on who hosts your work mail. On Microsoft 365, use new Outlook, or classic Outlook if you depend on macros, COM add-ins or an on-premises Exchange server. On Google Workspace, use Shortwave if you want AI to sort and draft, or Spark if you want the same app on your phone. For several mailboxes in one window, look at Mailbird or eM Client, and for something free without ads, Thunderbird.
 
 If Windows Mail has stopped working, that is expected. Microsoft [ended support for Windows Mail, Calendar and People](https://support.microsoft.com/en-us/office/windows-mail-calendar-and-people-become-outlook-773ecb94-5b16-4155-96e1-bc9afdc08e31) on December 31, 2024, and replaced them with the new Outlook. The old app can no longer send or receive, though anything stored in it can still be exported.
 
-We compared what each company says about its own app, as published on December 25, 2026, and did not test them side by side. BearlyMail is our own product. It has no Windows app, so it is not in the table and appears near the end as a browser option.
+## Two designers who bought their mail app to save it
+
+Early in 2020, two software designers heard that a mail app they were fans of was about to close. So they bought it.
+
+The app was Newton, and it had closed once before. It became a paid subscription in 2016. In August 2018 it announced that it would shut down on September 25, and the following February it reopened under a new owner, Essential Products. A year later Essential said that it was closing as well, and that Newton would go with it on April 30. The designers, Maitrik Kataria and Justin Mitchell, put it like this: "we were gutted to learn that Newton was shutting down, yet again." They won the bidding and took over in May ([MacRumors](https://www.macrumors.com/2020/05/11/cross-platform-newton-mail-service-to-continue/)). They weren't a venture-funded company, they said, just big fans.
+
+It would be nice to stop there. According to [Wikipedia](<https://en.wikipedia.org/wiki/Newton_(software)>), another shutdown was announced in July 2024, with users' data to be deleted, and in June 2026 the company's site announced a rebuilt version for Mac and Windows.
+
+If Windows Mail left you without an app, you have seen a quieter version of this. No comparison can tell you which of the clients below will still be here in five years. You can find out in ten minutes how hard each one would be to leave, and [the exit check](#the-exit-check) shows how.
 
 ## The best email clients for Windows compared
+
+We compared what each company says about its own app, as published on December 25, 2026, and did not test them side by side. BearlyMail is our own product. It has no Windows app, so it is not in the table and appears near the end as a browser option.
 
 | Client | Best for | Works with | Price (December 2026) | Main limit |
 | --- | --- | --- | --- | --- |
@@ -119,9 +125,9 @@ For work you need the [Business license](https://www.emclient.com/pricing). It i
 
 Gmail and Outlook both work in a browser, and some tools exist only there. Nothing needs installing, though your IT team may still have to approve a connection to a work mailbox. The cost is weaker offline access. Gmail does offer an [offline mode](https://support.google.com/mail/answer/1306849?hl=en), in Chrome only.
 
-BearlyMail, our own product, belongs to this group. It works with Gmail, Microsoft 365 and Zoho Mail, holds non-urgent mail and delivers it in batches. You sign up with a Google, Microsoft or Zoho account, and can then add a mailbox on another provider over IMAP. Plans start at $5 a month after a 7-day trial. Without one, its AI covers only the first 100 emails each month. It is the wrong choice if you want an installed Windows program, desktop alerts or mail stored on your PC.
+BearlyMail, our own product, is one of those. [The last section](#how-bearlymail-compares-with-an-installed-windows-client) goes through what a Windows user gains and gives up with it.
 
-<!-- cta -->
+> If what you want from a new client is fewer interruptions, you may not need to install anything. BearlyMail opens in the browser you already have, and mail that can wait comes in at the times you set. [Try BearlyMail free](/login)
 
 ## How to choose: match the client to your account
 
@@ -133,9 +139,23 @@ Work down this list and stop at the first line that fits.
 4. **You have mailboxes at several companies.** Trial Mailbird Premium or eM Client.
 5. **You want to spend nothing.** Install Thunderbird.
 
-Run the new client alongside the old one for a week before you delete anything. With IMAP and similar connections, your mail stays on the provider's server, so trying a second client does not move anything. The exception is mail saved only on your PC, such as local folders, .pst files or an old POP account. Back those up first.
+Run the new client alongside the old one for a week before you delete anything.
 
-<!-- quote -->
+### The exit check
+
+Newton's customers had a few weeks' or months' notice each time. Before you settle in, find out what you would need that time for:
+
+1. **Where does the mail live?** With Google, Microsoft 365 or another IMAP account, it stays on the provider's server. Any other client can open it, so trying one moves nothing.
+2. **What exists only on this PC?** Local folders, .pst files and mail from an old POP account. Back those up first. New Outlook handles .pst files only in part, so if yours hold years of mail, keep classic installed as well.
+3. **What have you built inside the app?** Copy your rules, templates and signature into a document. If that takes ten minutes, leaving will be easy. If it takes a day, you have learned what this app really costs.
+
+None of this has to be for life. Jeremy Nagel, who founded BearlyMail, wrote the following about daily routines, and it holds for mail apps:
+
+> "You'll probably gravitate towards a different approach to me. What works for a while may stop working after some time. The key thing is to keep experimenting until you find a structure that works for you in your current circumstances. As your circumstances change, the structure may need to change too."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So give the choice an expiration date. Put a line in your calendar for June: does this client still fit the accounts I have, and would I still pass the exit check?
 
 ## Where to start today
 
@@ -143,8 +163,44 @@ If Windows Mail was your app and it used an IMAP or POP account, some of your ma
 
 Otherwise, open new Outlook, add your work account and use it for a morning. If the comparison above stops you, go back to classic. If you have no Microsoft 365 plan and the ads bother you, install Thunderbird. If all your mail is with Google, [email clients for Gmail](/blog/best-email-client-for-gmail/) is a shorter route, and [the best email clients for productivity](/blog/best-email-client-for-productivity/) compares apps by working style. More comparisons are in the [email tools section](/blog/category/email-tools/).
 
+### If you are moving a whole office
+
+Ask about old mail before you move anybody. The person with the most to lose may not know that their mail exists only on that PC. A week ahead, send this:
+
+> Hi all,
+>
+> On [Monday, January 11] we're moving to new Outlook for work mail. Your address and password stay the same.
+>
+> Please tell me by [Thursday, January 7] if any of your mail is saved only on your PC. That could be an old account that downloads its messages, or a folder you can't find when you open your mail in a browser. I'll back it up before we switch.
+
+Move two people first, in a week when a bad morning would do no harm, and the rest a week later. Leave anyone who depends on macros, COM add-ins or a network share on classic Outlook.
+
+## How BearlyMail compares with an installed Windows client
+
+There is nothing to install. BearlyMail, our own product, opens in the browser on your PC, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and your address stays the same. If you come from Windows Mail or Outlook, this is what changes:
+
+| What you are used to | In BearlyMail |
+| --- | --- |
+| Newest mail at the top | Highest priority at the top, grouped by category. You see the important part first, say "5 of 62", and "Show all emails" has the rest. |
+| A pop-up for every message | No pop-ups. Mail that can wait comes in 2, 3 or 4 times a day. Time-critical mail, and anything that scores 75 or more, is there within minutes, marked "Urgent - delivered early". |
+| Flags | Stars. A starred email moves to Action, your to-do list, with a suggested reply to edit. On Microsoft 365 it also shows up in Outlook, as High importance. |
+| Remembering to chase somebody | "Expect a reply within" on the emails you send. If nobody has answered by then, the thread is in Follow Up. |
+| Rules | A rule can file everything from a customer's domain under one category or, once you approve it, archive mail you never open. Your Outlook rules stay as they are. |
+| Working offline | Not possible. Keep an installed client for trains and planes. |
+| Your calendar beside your mail | Google Calendar invitations only. On Microsoft 365, keep Outlook open for meetings. |
+
+Take a Wednesday with deliveries set for 8:30 and 2:00. At 10:15 a customer writes that your van is on its way to the wrong address. That email isn't held, and it is near the top when you open the tab at 10:30. The webinar invitation from a minute earlier waits until 2:00, and you never had to decide to ignore it.
+
+BearlyMail has to pass the exit check too. Your mail stays with Google, Microsoft or Zoho, and what you archive with us is archived there. If you leave, you lose the priority scores, your private notes and, outside Gmail, your snoozes.
+
+If two or more lines on the right made you wince, choose an installed client from the first table. If not, try it for 7 days without a card. In a new Microsoft 365 organization, an administrator has to approve it first, as with Mailbird. After the trial it is $5 a month, or free with the AI limited to 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- MacRumors (2020). [Cross-Platform Newton Mail Service to Continue Life Under New Ownership](https://www.macrumors.com/2020/05/11/cross-platform-newton-mail-service-to-continue/).
+- Wikipedia (2026). [Newton (software)](<https://en.wikipedia.org/wiki/Newton_(software)>).
 - Microsoft (2026). [Windows Mail, Calendar and People become Outlook](https://support.microsoft.com/en-us/office/windows-mail-calendar-and-people-become-outlook-773ecb94-5b16-4155-96e1-bc9afdc08e31), [Export emails and contacts from Windows Mail or People](https://support.microsoft.com/en-us/outlook/export-emails-and-contacts-from-windows-mail-or-people-and-import-to-new-outlook), [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook), [Stages of migration to new Outlook for Windows](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/guide-product-availability), [Manage email messages by using rules in Outlook](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook), [Compare Microsoft 365 plans](https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products), [About ads in Outlook](https://support.microsoft.com/en-us/outlook/about-ads-in-outlook), [Sync your account in Outlook to the Microsoft cloud](https://support.microsoft.com/en-us/outlook/getstarted/sync-your-account-in-outlook-to-the-microsoft-cloud), [Delay or schedule sending email messages in Outlook](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook), [Keyboard shortcuts for Outlook](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook) and [Manage app consent policies](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies).
 - Thunderbird (2026). [Thunderbird](https://www.thunderbird.net/), [Microsoft Graph API support](https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/) and [iOS roadmap](https://roadmaps.thunderbird.net/en-US/ios/).
 - Mailbird (2026). [Mailbird](https://www.getmailbird.com/) and [pricing](https://www.getmailbird.com/pricing/).

@@ -11,7 +11,8 @@ takeaways:
   - "In a field experiment with 7,002 school board members, a 49-word email drew a 4.8 percent response and a 127-word version drew 2.7 percent."
   - "One email, one ask. Extra questions give the reader more reasons to put it off."
   - "Aim for five sentences or fewer as a habit, and break the rule when the reader would have to write back for a missing fact."
-  - "Cut from the top, because that is where the warm-up sits."
+  - "Cut from the top, because that is where the warm-up sits. Move the detail below your name."
+  - "The habit slips. Churchill asked for shorter papers in 1940 and had to ask again in 1951, so run the five steps on every draft."
 faq:
   - q: "How long should an email be?"
     a: "For a simple request, aim for about 50 to 125 words, or roughly five sentences. That range comes from an analysis by the email company Boomerang of messages its own users sent, so treat it as a guide and not a law. Longer is fine when the reader needs the detail to act."
@@ -23,16 +24,21 @@ faq:
     a: "Keep the greeting, the reader's name, a reason for the request and a thank-you. Cut the throat-clearing, repeated points and background instead. Brief emails sound cold when they drop the courtesy or give an order with no reason, and those take only a few words to include."
   - q: "Can an AI tool shorten my email for me?"
     a: "Yes, and it is quick at it. Paste in the draft and ask for the request first, in five sentences or fewer. Then compare the result with your original. Names, figures and dates must match, the reason must still be there, and no new promise should have crept in. Keep confidential text out of tools your employer has not approved."
-quote: "Early in my career I emailed someone some critical feedback and BCC'd a colleague. It went about as well as you'd imagine. Trimming it wouldn't have helped, and neither would a kinder second paragraph. It needed to be a conversation."
-cta:
-  heading: "Less to read before you write a short reply"
-  text: "BearlyMail summarizes long threads, so you can get to the question sooner. It also drafts replies you can cut down to the ask, the date and a thank-you, and a draft is only sent when you press send."
-  inline: "You can only control the length of the emails you send. For the long ones that land on you, BearlyMail summarizes the thread, so you can find the request without reading the history first."
 ---
 
 Here is how to write shorter emails: put your request in the first sentence, give only the context the reader needs to act on it, and stop. Aim for five sentences or fewer and one ask per message. Then read it once and delete anything the reader would not miss.
 
 The fastest version, for a draft you have open now: find the sentence with your request, move it to the top, and delete whatever came before it. Then check the rest against [the table of phrases to cut](#5-cut-from-the-top-then-the-middle).
+
+## A memo called "Brevity"
+
+On August 9, 1940, with Britain at war, the prime minister stopped to complain about paragraphs.
+
+Winston Churchill's memo to the War Cabinet had a one-word title, "Brevity." Too much energy, he said, was going into looking for the essential points. He wanted reports that set out the main points in short, crisp paragraphs, with the detailed analysis and the statistics in an appendix. Often, he thought, a list of headings to expand on aloud would be better than a full report. He even quoted an offender, "Consideration should be given to the possibility of carrying into effect", and passed sentence: "Most of these woolly phrases are mere padding" ([Open Culture has the text](https://www.openculture.com/2020/08/winston-churchill-praises-the-virtue-of-brevity-in-memos-to-his-staff.html)). He granted that such reports might look rough at first. The time saved would be great, he said, and it would make for clearer thinking.
+
+In 1951 he had to ask again. Official papers were too long, he said, and too diffuse.
+
+Two things in that carry over to email. The layout does: main points first, detail at the back for whoever wants it. And so does 1951. If a prime minister couldn't make brevity stick, a good intention on a Monday morning won't either. What helps is a routine that you can run on every draft, and ours is [five steps long](#how-to-write-shorter-emails-a-five-step-method).
 
 ## Do shorter emails get more replies?
 
@@ -55,9 +61,15 @@ Length costs more as the list grows. Rogers and Lasky-Fink [do the sum for an al
 
 **We write in the order we thought.** The background comes first because that is how we arrived at the question. The reader needs the reverse.
 
-**We add when we should cut.** Rogers and Lasky-Fink describe an experiment by Gabrielle Adams and colleagues in which people were asked to improve their own summary of an article. [83 percent added words](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/). Editing down is a deliberate act, so it helps to have a routine for it.
+**We add when we should cut.** Rogers and Lasky-Fink describe an experiment by Gabrielle Adams and colleagues in which people were asked to improve their own summary of an article. [83 percent added words](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/). Cutting has to be done on purpose.
 
-<!-- quote -->
+**We're afraid of leaving something out.** Jeremy Nagel, who founded BearlyMail, caught himself doing it in job interviews:
+
+> "One reason I have 'cluttered' (sprinkling in irrelevant details when answering a question/going on tangents) is because I'm nervous or worried that if I don't say everything, then I'll fail the interview. I now try to view interviews as a conversation. If they want to hear more about something I mentioned, they'll ask follow up questions. Otherwise I've probably already said enough. Leaving pauses is important so they can get a word in without having to interrupt me."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+In an email, the pause is the place where you stop. If your reader wants the background, asking for it will cost them one line.
 
 ## How to write shorter emails: a five-step method
 
@@ -97,12 +109,21 @@ In 2007 the designer Mike Davidson wrote about a personal policy of [keeping eve
 
 Some emails need nine sentences. The limit is there to make you notice when you have passed it.
 
+Without one, even good material runs on. Nagel has sat on the other side of the interview table as well. The question that day was "tell me about yourself":
+
+> "I was an interviewer once where a candidate spent 20 minutes answering this question. It was interesting hearing him go through his work history and we were able to write down answers for other questions but it was way too much and left me wondering 'Is this person going to be like this in work meetings as well?'."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+He was interested, and it was still way too much. Your nine-paragraph update may be full of good work, too, and leave your manager with a question about you.
+
 ### 5. Cut from the top, then the middle
 
 Reread the draft and look for these:
 
 | In your draft | Send this |
 | --- | --- |
+| "Consideration should be given to the possibility of moving the launch" | "Let's move the launch" |
 | "I hope this finds you well. I'm writing to follow up on..." | The request. One line of real greeting is plenty |
 | "As per our conversation earlier this week regarding the rollout," | "As agreed on Tuesday," |
 | "I was just wondering if it might be possible to" | "Could you" |
@@ -111,7 +132,7 @@ Reread the draft and look for these:
 | "Please don't hesitate to reach out with any questions" | Nothing. Delete it |
 | "Sorry for the long email" | A shorter one |
 
-Then cut the history, unless it changes what they do next, and any sentence that restates the one before it.
+The first row is Churchill's example, with a launch added. Then cut the history, unless it changes what they do next, and any sentence that restates the one before it.
 
 ## Three before-and-after examples
 
@@ -163,7 +184,19 @@ After:
 > - Left: invoices, then a full test on March 16
 > - Problem: 2 percent of the old records have no email address. You'll get the list on Thursday.
 
-<!-- cta -->
+> You can cut your own emails. You can't cut the nine-paragraph ones that other people send you, but BearlyMail can put a summary on top of them. [Try BearlyMail free](/login)
+
+## How long should each kind of email be?
+
+Five sentences is the default. Here is where to start with the emails you send most:
+
+| You're sending | Enough is | Leave out |
+| --- | --- | --- |
+| An answer | One sentence | How you arrived at it |
+| A request | Five sentences | The history of the request |
+| A weekly update | Done, left, problem: a line each | How it got done |
+| A choice for them to make | Your recommendation, and a line for each alternative | The options you've ruled out |
+| Bad news | What changed, what it means for them, when they'll hear more | Whose fault it was |
 
 ## Format it so it can be skimmed
 
@@ -171,7 +204,7 @@ After:
 - **Keep paragraphs to one or two sentences.**
 - **Use bullets for three or more parallel items**, and prose for reasoning.
 - **Bold one thing at most**, usually the date. If everything is bold, nothing is.
-- **Move reference material below your name.** Write "Background below if useful" and paste it under the sign-off.
+- **Move reference material below your name.** Write "Background below if useful" and paste it under the sign-off. That is Churchill's appendix.
 
 ## When a longer email is the right choice
 
@@ -187,6 +220,37 @@ If a message keeps growing because the issue is tangled, a ten-minute call may s
 
 Tone deserves a check too. Brevity goes wrong when it drops the name, the reason and the thank-you. [How to answer emails faster without sounding curt](/blog/how-to-answer-emails-faster/) covers short replies that still sound warm.
 
+### When your boss wants the whole story
+
+Send both versions in one email, the short one on top:
+
+> Hi Ruth,
+>
+> Short version: we passed the audit, with two things to fix. I need your OK on the second by Thursday.
+>
+> 1. Two people who left still had logins. Closed today.
+> 2. We keep backups for 30 days, and the auditor wants 90. That adds $40 a month.
+>
+> The full notes are below my name.
+
+Ruth can answer from the first line, and nobody can say you left anything out. After a few of these, ask her: "Do you use the full notes, or shall I send only the top part?" You may have been writing three paragraphs a week for nobody.
+
+## How to answer a long email with a short one
+
+You don't owe a long email a long reply. Answer the points in order, number them, and say that you've read it all:
+
+> Hi Kemal,
+>
+> Thanks, I've read all of it. Three answers:
+>
+> 1. Yes to the new delivery slot.
+> 2. Dev signs off on the labels.
+> 3. Let's leave the return policy as it is this year.
+>
+> I'd like to think about your idea for the display stands. You'll hear from me on Monday.
+
+The last two sentences matter. The point you skip is the one he'll have been waiting for.
+
 ## Try it on your next email
 
 1. Write the draft as you normally would.
@@ -194,10 +258,35 @@ Tone deserves a check too. Brevity goes wrong when it drops the name, the reason
 3. Count your sentences. If there are more than five, cut one that the reader would not miss.
 4. Read the subject line. Does it say what you want?
 
-If the answer still does not come, [following up after no response](/blog/follow-up-email-after-no-response/) has the next message. For subject lines, deadlines and other ways to make replying easy, see [how to write emails that get replies](/blog/emails-that-get-replies/), or keep a few finished versions as [reply templates](/blog/email-templates-for-common-replies/). Browse the rest in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Then put one line in your calendar for a month from now: "Count the sentences in the last five emails I sent." That will be your 1951.
+
+If you send the short version and hear nothing back, [following up after no response](/blog/follow-up-email-after-no-response/) has the next message. For subject lines, deadlines and other ways to make replying easy, see [how to write emails that get replies](/blog/emails-that-get-replies/), or keep a few finished versions as [reply templates](/blog/email-templates-for-common-replies/). Browse the rest in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+
+## How BearlyMail helps you write shorter emails and read fewer long ones
+
+Length costs you twice, once when you write it and once when it lands on you. BearlyMail, our own product, works on both ends. It is an email client that runs in your browser on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have.
+
+### When you write
+
+Step 1 asks you to finish a sentence: "When they have read this, I want them to ____." In BearlyMail that sentence does most of the work. Open the thread with Helen, describe the reply you want ("ask her to approve the $750 projector by Wednesday, the old one failed twice last week, client visit on the 12th") and press Generate. What comes back is a draft that you didn't sweat over, which makes it easier to cut. Check that the request comes first, count the sentences, and take out whatever Helen wouldn't miss.
+
+Short emails have a problem of their own, which is that they can sound cross. So BearlyMail reads for tone when you press send. If those five sentences might land badly, it stops them, and there is often a rewrite you can use. You can also send them as they are.
+
+### When you read
+
+Threads come with a summary, so you get the main points first and the full text underneath, which is roughly what Churchill wanted from the War Cabinet. The AI can pull out the action items as well. If you still can't find the question, ask for it: "What does Kemal need from me, and by when?" Ask AI answers from the thread. Then send him three numbered lines.
+
+Before you agree to a price or a date, read the original. A summary is allowed to leave things out, and it may leave out the one that matters to you.
+
+Two things it doesn't have: undo send, so do your cutting before you press the button, and saved templates, so keep a short version you're proud of in your notes.
+
+The first 7 days are free, no card needed. After that, Starter is $5 a month. Without a plan, you get AI on 100 emails a month. The long version says the same.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Open Culture (2020). [Winston Churchill Praises the Virtue of "Brevity" in Memos to His Staff](https://www.openculture.com/2020/08/winston-churchill-praises-the-virtue-of-brevity-in-memos-to-his-staff.html).
 - Rogers, T., & Lasky-Fink, J. (2023). [When Writing for Busy Readers, Less Is More](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/). Behavioral Scientist, excerpt from *Writing for Busy Readers*.
 - Edwards, P. J., Roberts, I., Clarke, M. J., DiGuiseppi, C., Woolf, B., & Perkins, C. (2023). [Methods to increase response to postal and electronic questionnaires](https://doi.org/10.1002/14651858.MR000008.pub5). Cochrane Database of Systematic Reviews.
 - Moore, A. (2016). [7 Tips for Getting More Responses to Your Emails (With Data!)](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/). Boomerang blog, vendor data.

@@ -12,6 +12,7 @@ takeaways:
   - "Every rule that matches a message acts on it, from the top down, until one with Stop processing more rules switched on has run. Put the rules that protect mail first."
   - "Rules made in new Outlook, on the web or on a Mac run on the mail server, even with your computer off. Some rules made in classic Outlook wait until you open the app."
   - "New Outlook does not support rules for a Gmail account you added to it. Set up filters in Gmail for that one."
+  - "Four times a year, read your rule list in a browser. If something there forwards your mail and you did not write it, tell IT the same day."
 faq:
   - q: "Do Outlook rules run when my computer is off?"
     a: "Yes, if the mail server can do everything the rule asks. That covers every rule made in new Outlook, Outlook on the web, Outlook.com or Outlook for Mac. Classic Outlook for Windows can also make client-side rules, which wait until you open the app with the account that created them. It warns you when you save one."
@@ -23,18 +24,21 @@ faq:
     a: "In new Outlook, open File, Settings, Mail, Rules and select the run icon next to the rule. In classic Outlook, use Run Rules Now under Manage Rules & Alerts. On a Mac, open the three dots beside the rule and choose Run rule now. In a browser, use Archive, Move to or Sweep for mail that is already there."
   - q: "Why is my Outlook rule not working?"
     a: "Check four things. A client-side rule does nothing while classic Outlook is closed. A rule higher in the list may be set to stop the ones below it. A server-side rule cannot move mail to a folder that exists only on your computer. And rules in new Outlook do not cover a Gmail account that you added to it."
-quote: "I ended up writing my email rules in a spreadsheet: points for certain senders, points for certain words, and more points the longer something had waited. That last one is what ordinary rules don't do. They look at a message once, as it arrives, and never notice it getting old."
-cta:
-  heading: "For the email no rule saw coming"
-  text: "BearlyMail is an email client that works on top of Microsoft 365 and Outlook accounts. It learns categories from your own mail and sorts each new message into one, with no conditions to write. Keep the rules you trust for the senders you already know."
-  inline: "A rule needs a sender or a word to match. BearlyMail gives every message a priority score, including those nobody could have written a rule for, and anything at 75 or more skips the wait."
 ---
 
 The best Outlook rules for a work inbox move the mail you could sort without opening it, and put a color on the mail you may have to answer. If you set up just three, send newsletters to a Reading folder, send routine tool notifications to a Notifications folder, and color the mail you are only copied on. The inbox gets shorter, and a question somebody asked you in CC is still in it.
 
-Nobody needs all ten recipes, so pick the rows that match your clutter and follow the links to the settings. A rule acts by itself as mail arrives. To read a message first and then file it in one click, set up a [Quick Step](/blog/outlook-quick-steps/). To mark a reply you owe, use [a flag](/blog/outlook-categories-and-flags/).
+## Thousands of emails, 66 in the inbox
+
+A consultant at Microsoft once took four weeks off. Thousands of messages arrived while he was away, and in January 2010 he [described on his blog](https://learn.microsoft.com/en-nz/archive/blogs/jjameson/managing-email-effectively) what was waiting for him: "only 66 of them stayed in my Inbox folder."
+
+He had 32 rules. Most moved mail from a distribution list into a folder, unless his name was in the To or Cc box, and one of those had put away 1,837 messages from a single SharePoint discussion list. A rule called High Priority protected mail from his managers from the rules further down. The last one took whatever wasn't addressed to him and dropped it in a folder named Low Priority Items, which, he admitted, he sometimes left for a week or more.
+
+So his rules did three jobs: most filed, one protected, and the last swept up. Most of the ten recipes below file or protect. Sweeping has [a section of its own](#should-you-add-a-catch-all-rule), because a week is a long time for a customer who wrote to your team's shared address and is waiting for an answer.
 
 ## The ten best Outlook rules at a glance
+
+Nobody needs all ten, so pick the rows that match your clutter and follow the links to the settings. A rule acts by itself as mail arrives. To read a message first and then file it in one click, set up a [Quick Step](/blog/outlook-quick-steps/). To mark a reply you owe, use [a flag](/blog/outlook-categories-and-flags/).
 
 | Rule | What happens to the mail | Runs while classic Outlook is closed? |
 | --- | --- | --- |
@@ -99,7 +103,7 @@ Use both conditions. The words alone would also file a client's "Please confirm 
 - **Action:** move to a folder named after the list.
 - **Exceptions:** I'm on the To or CC line, or the message is a meeting invite.
 
-The first exception keeps a message in the inbox when someone adds your name next to the list's. Skip this rule for any list you have to read in full, such as one that customers write to. [Microsoft's best-practices guide](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) also advises against a folder for lists you must read, for major company news and for IT downtime notices.
+This is the consultant's workhorse, the kind of rule that filed 1,837 messages. The first exception was his too: it keeps a message in the inbox when someone adds your name next to the list's. Skip this rule for any list you have to read in full, such as one that customers write to. [Microsoft's best-practices guide](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) also advises against a folder for lists you must read, for major company news and for IT downtime notices.
 
 ### 5. Mail you are only copied on gets a color
 
@@ -113,7 +117,7 @@ Leave this mail in the inbox and read the colored messages together once a day. 
 - **Condition:** from your manager or one of your most important clients. To cover everyone at a client, use **Sender address includes** with their domain, such as "@acme.com".
 - **Action:** categorize, for example as a red "VIP", and turn on **Stop processing more rules**.
 
-Then no rule further down can move the message. If a dozen people are on the list, the color stops telling you anything.
+Then no rule further down can move the message, which is what High Priority did for the consultant's managers. If a dozen people are on the list, the color stops telling you anything.
 
 ### 7. Bills and security notices get a color
 
@@ -150,7 +154,13 @@ This rule works on outgoing mail, and only in classic Outlook for Windows. [Micr
 
 Two minutes is enough to notice a missing attachment. The mail waits in the Outbox and only leaves while Outlook is open and online, so check that the Outbox is empty before you shut down. New Outlook cannot do this by rule, but [Microsoft's comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) lists Undo send there.
 
-<!-- quote -->
+Jeremy Nagel founded BearlyMail. Before that he tried biochemistry, where nothing sits in an Outbox first:
+
+> "I was not a good biochemist. My first experiments involved growing flasks of genetically engineered E-coli to extract protein. Simple enough - after all E-coli is practically indestructible - but I got distracted and forgot to take the bacteria off the shaker after the set time period. The protocol has to be followed exactly so we ended up having to throw out the flasks and start again."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+He could at least start again. You can't with a price list that has gone to the wrong client, so set up the two minutes on a quiet afternoon, before the day you need them.
 
 ## Server-side vs client-side: do Outlook rules run when the computer is off?
 
@@ -183,6 +193,14 @@ Check the setting on every rule, because the default differs. It is on in Outloo
 
 Classic Outlook has a trap here. Rules 6 and 7 assign a category, so they are client-side and do nothing while the app is closed, yet a server-side rule that moves mail keeps running. If classic Outlook is all you have, add the same people and words as exceptions to each rule that moves mail.
 
+### Should you add a catch-all rule?
+
+The consultant's last rule didn't look for a sender or a word. Whatever reached the bottom of his list without his name in the To or Cc box went to Low Priority Items. A rule like that can't tell a mass mailing from a customer who wrote to a shared address.
+
+So wait a month. If the inbox is still full of mail that nobody sent to you in particular, add one as your very last rule, with the two exceptions from rule 4, and book ten minutes every Tuesday and Friday to read the folder. When something in there should have reached you sooner, write a rule for that sender, set it to stop, and move it to the top.
+
+> Not sure which rule to write next? When you keep archiving one kind of mail unopened, BearlyMail offers an auto-archive rule of its own for it. Nothing changes until you approve. [Try BearlyMail free](/login)
+
 ## Run a rule on mail you already have
 
 - **New Outlook:** under **File > Settings > Mail > Rules**, select the run icon next to the rule.
@@ -192,13 +210,17 @@ Classic Outlook has a trap here. Rules 6 and 7 assign a category, so they are cl
 
 Do not run rule 9 on old mail, or your colleague will get every past request at once. A big backlog needs [faster tools](/blog/clean-up-outlook/).
 
+## Look for a rule you didn't write
+
+Thieves like rules too. In November 2020 the [FBI warned](https://www.ic3.gov/CSA/2020/201204.pdf) that criminals were adding forwarding rules to other people's web-based email to hide what they were doing. At one manufacturing company, a rule sent them every email containing "bank", "payment", "invoice", "wire" or "check". At a US medical equipment company, rules like that were one part of a fraud that took $175,000. Rules set in webmail often didn't show up in the desktop program, so administrators could miss them.
+
+Four times a year, open **Settings > Mail > Rules** in a browser and read the whole list, even if you use classic Outlook. If something there forwards or redirects mail and you didn't write it, tell IT the same day, before you delete it. The FBI also advised companies to prohibit automatic forwarding to outside addresses.
+
 ## Where rules stop helping
 
 Rules match patterns: a sender, a word, a recipient line. Cold sales email gets past them, because each message comes from a new address with new wording. They also cannot tell that a short note from a stranger is the most important thing you will receive today. When the decision depends on what a message says, use [an AI step that picks a label](/blog/ai-email-workflow-automation/), or decide yourself with a routine such as [email triage](/blog/email-triage/).
 
-Rules also hide mail. Every folder a rule fills is a folder you have to remember to open, so keep to three or four, and put the checks on your calendar: daily for Notifications, weekly for Receipts.
-
-<!-- cta -->
+Rules also hide mail. Every folder a rule fills is a folder you have to remember to open, and the consultant could leave his for a week or more. Keep to three or four, and put the checks on your calendar: daily for Notifications, weekly for Receipts.
 
 ## Other limits
 
@@ -208,9 +230,27 @@ Rules also hide mail. Every folder a rule fills is a folder you have to remember
 
 ## Make one rule in the next five minutes
 
-Create a Reading folder, right-click the last newsletter in your inbox and make the rule. Do the same for two more senders, then stop. Tomorrow, add rules 7 and 6 and move them to the top. At the end of the week, open each folder and look for anything that should have stayed in the inbox. After that, write a new rule only when you catch yourself filing the same kind of mail by hand for the third time.
+The consultant had 32 rules. You need one today. Create a Reading folder, right-click the last newsletter in your inbox and make the rule. Do the same for two more senders, then stop. Tomorrow, add rules 7 and 6 and move them to the top. At the end of the week, open each folder and look for anything that should have stayed in the inbox. After that, write a new rule only when you catch yourself filing the same kind of mail by hand for the third time.
 
-For jobs that rules cannot do, see these [Outlook email management tips](/blog/outlook-email-management-tips/) on snooze, Search Folders and shortcuts. The [full setup for a work inbox](/blog/how-to-organize-outlook-inbox/) adds folders and a daily routine, and more guides are in the [Outlook category](/blog/category/outlook/).
+For jobs that rules cannot do, see these [Outlook email management tips](/blog/outlook-email-management-tips/). The [full setup for a work inbox](/blog/how-to-organize-outlook-inbox/) adds folders and a daily routine, and more guides are in the [Outlook category](/blog/category/outlook/).
+
+## How BearlyMail helps with the mail no rule can match
+
+If you can describe an email in advance, an Outlook rule is the better tool. It does the same thing every time, it costs nothing extra, and most rules keep working while your computer is off. BearlyMail is for the mail you can't describe in advance. It's our own product, an email client that runs in your browser on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. On a work account, find out first whether you're allowed to connect it.
+
+The consultant's rules did three jobs, and BearlyMail does them like this.
+
+**Filing.** When you connect a mailbox, it reads up to 500 recent emails and suggests categories based on what you receive. New mail is sorted by what it says, so a vendor you signed up with yesterday can land under Newsletters without a rule. Where you want to be certain, set one: everything from acme.com goes under Clients.
+
+**Protecting.** Each email gets a priority score for how urgent it is and how closely it relates to the projects you have described. Put the people from rule 6 on your VIP list and they score higher. Email that scores 75 or more is there within minutes. Click a score you disagree with, and you can see what went into it and put it right.
+
+**Sweeping.** Mail that can wait has no folder of its own to be forgotten in. It is held and then delivered two, three or four times a day, at 9:00 and 2:30 for example. Until then you can still find it in Outlook.
+
+It isn't a place to edit your Outlook rules, so let one of the two look after each kind of mail: if rule 1 already moves a newsletter to Reading, leave that rule alone. It has no undo send either, and rule 10 only covers what you send from classic Outlook.
+
+You can use it for 7 days without giving a card number. Then it's $5 a month for Starter, or nothing if AI on 100 emails a month is enough for you.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -226,4 +266,6 @@ For jobs that rules cannot do, see these [Outlook email management tips](/blog/o
 - Microsoft Support. [Organize your inbox with Archive, Sweep, and other tools in Outlook on the web](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web).
 - Microsoft Learn. [Modify the space used by Inbox rules in Exchange Online](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/increase-the-space-used-by-inbox-rules).
 - Microsoft Learn (2026). [Exchange Online limits](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits).
+- A Microsoft consultant, writing as jjameson (2010). [Managing Email Effectively](https://learn.microsoft.com/en-nz/archive/blogs/jjameson/managing-email-effectively). Microsoft Learn, archived blog.
+- FBI (2020). [Cyber Criminals Exploit Email Rule Vulnerability](https://www.ic3.gov/CSA/2020/201204.pdf). Private Industry Notification 20201125-001.
 - GitHub Docs. [Email notification headers](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers).

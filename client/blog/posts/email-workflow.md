@@ -9,6 +9,7 @@ imageAlt: "A red and yellow railway switch lever beside rusty tracks"
 takeaways:
   - "An email workflow has five stages: capture, triage, act, wait, archive. Every message should be in exactly one of them."
   - "Capture and archive can run almost entirely on rules. Triage can be partly automated. Acting still needs you."
+  - "When you don't know how to handle an email, find out who does. Naming the person is a first step you can take in a minute."
   - "Automate a step only after you have done it by hand the same way at least five times."
   - "Outlook rules that need classic Outlook features only run while classic Outlook is open. Server-side rules run all the time."
   - "Check what your rules moved once a week. A wrong rule fails silently."
@@ -23,18 +24,25 @@ faq:
     a: "Mail that arrives in a predictable form and can wait a day: newsletters, receipts and routine alerts from tools. Make one rule for the noisiest sender, look at what it catches for a week, then add the next. Leave out anything that can carry a deadline, a meeting change, a complaint or a problem with a payment."
   - q: "How many filters or rules should I have?"
     a: "Start with three to five and add one when the same manual step annoys you repeatedly. There is no ideal number. What matters is that you can remember what each rule does. If you find mail in a folder and cannot say how it got there, you have too many."
-quote: "Whole-email templates sound great, and I can hardly ever use one as written. Snippets I use constantly: a link, a line or two of text. The typing was never the slow bit. The slow bit is going off to find a link and coming back with no idea what I was saying."
-cta:
-  heading: "Automate the sorting and keep the decisions"
-  text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and a draft waits until you press send."
-  inline: "Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail gives each email a priority score, lets anything at 75 or above through at once, and delivers the rest in batches two to four times a day."
 ---
 
-An email workflow is the fixed path every message takes from arriving to being archived. A good one has five stages: capture, triage, act, wait and archive. The first and last can run almost entirely on rules you set once. The middle three can be sped up, though they still need your judgment. "Autopilot" here means rules deal with the routine mail and you deal with the rest.
+An email workflow is the fixed path every message takes from arriving to being archived. A good one has five stages: capture, triage, act, wait and archive. The first and last can run almost entirely on rules you set once. The middle three can be sped up, though the deciding stays with you. "Autopilot" here means rules deal with the routine mail and you deal with the rest.
 
 If you only have five minutes, build one rule for your noisiest sender, such as a project tool or a newsletter, using the steps in stage 1. Everything after that can be added one piece at a time.
 
 Marketers use the same term for a series of automatic emails to customers. This article is about the mail that lands on you.
+
+## The job that sat in the dispatch inbox
+
+A dispatcher opens an email about a hard job and has no idea how to arrange it. At McRae's Environmental Services, that no longer matters.
+
+It used to. Six people in the dispatch office shared one Outlook inbox, for a fleet of more than 100 hydrovac and excavation trucks in Western Canada. The quick emails got cleared, and a complicated job could be left sitting. If a request was missed altogether, a truck might never go out on work that somebody was paying for.
+
+Then Kyle Goff, who works in operations, found a tool that let them assign the email itself to a person. An invoice question now goes to the colleague in finance, and a request for a video inspection goes to Goff. Whoever sees a hard job first only has to know who can do it.
+
+(We have this from [a customer story](https://missiveapp.com/customers/mcrae-s-environmental-services) by Missive, the company that sells the tool. It covers little more than the first month, so take it as an idea to try and not as proof, or as praise for the tool. In your own inbox, the forward button is enough.)
+
+That is what a workflow is for. It swaps a big question, "how do I get this done?", for a small one that you can answer on the spot. Each of the five stages below asks one.
 
 ## The five stages of an email workflow
 
@@ -52,7 +60,7 @@ If you would rather choose a method first, see [how to choose an email managemen
 
 ### One client request, start to finish
 
-Take a hypothetical consultant whose client asks for a change to a report. The last column shows what was set up once, before the message arrived.
+Picture a consultant whose client asks for a change to a report. The last column shows what was set up once, before the message arrived.
 
 | Stage | What happens | Set up once |
 | --- | --- | --- |
@@ -93,6 +101,18 @@ You can speed up the pass without automating the decision:
 
 Between sessions, close the tab and turn off alerts, so that new mail waits for the next pass. If a boss or client sometimes needs you within the hour, agree on a phone call or a chat message for that.
 
+### When you open it and don't know where to start
+
+Do what the McRae's dispatchers do, and look for the person instead of the solution. Forward the email with a question that gets you an answer either way:
+
+> Tom, I think this one is yours. Harrow Homes wants its site surveyed before March 6. Can you take it from here? If not, who should have it?
+
+The last sentence does the work. You'll get a yes or a name, and both of them move the email along. Then put the thread in Waiting.
+
+If the job turns out to be yours, write down the first move and nothing more. "Ask Harrow for the site plan" is a step you can take today. "Sort out the survey" is how it ends up sitting there for a week.
+
+If several of you answer the same address, a forward isn't enough, because two people can start on the same job. Look for software in which an email can have an owner. [Our comparison](/blog/best-email-management-software/) starts with that difference.
+
 ## Stage 3: Act. Make the common replies cheap
 
 This stage is your work, so automation can only trim the edges.
@@ -101,9 +121,15 @@ This stage is your work, so automation can only trim the edges.
 2. **A single action list.** One label, one folder or one task app. If you are torn between them, [turning emails into tasks](/blog/email-to-do-list/) compares them.
 3. **Send and archive together.** Gmail can show a "Send & Archive" button: Settings, "See all settings", then the "Send and Archive" section ([Google Workspace Learning Center](https://support.google.com/a/users/answer/9282734?hl=en)). One click finishes the reply and moves the thread to stage 5.
 
-Be careful about automatic replies. A canned message triggered by a rule goes out whether or not it fits. Drafts that wait for your approval are a safer use of automation.
+Jeremy Nagel, who founded BearlyMail, learned the case for templates from a suitcase:
 
-<!-- quote -->
+> "My default approach to packing is to tell myself 'it won't take long. I'll do it the night before'. The result is that I get busy the night before and end up frantically packing 15 minutes before I have to leave. The great thing about making a packing list well in advance is it takes some effort upfront but I can re-use it (with slight modifications) for every subsequent trip."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+A saved reply is a packing list for an email. Write the first one on a quiet afternoon, so that it's there on the day you have 15 minutes and eleven people waiting.
+
+Be careful about automatic replies. A canned message triggered by a rule goes out whether or not it fits. Drafts that wait for your approval are a safer use of automation.
 
 ## Stage 4: Wait. Let reminders do the remembering
 
@@ -121,7 +147,7 @@ Archiving should take one key and no thought. You do not need a tree of 40 folde
 
 If you do need labels, for shared projects, compliance or records you must keep, let a rule apply them at stage 1, when the criteria are clear, and not by hand at the end. A signed contract or a written approval should also go to the shared drive, where a colleague can find it.
 
-<!-- cta -->
+> Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail reads each email, scores it and sorts it into categories learned from your own inbox. [Try BearlyMail free](/login)
 
 ## Two more email workflow examples
 
@@ -154,6 +180,7 @@ There is a GitHub filter to copy, and a list of the Jira settings that stop mail
 - **Rules that only run sometimes.** In classic Outlook, some conditions and actions make a rule client-side, such as looking for words in the body, marking mail as read or playing a sound. Those rules wait until you sign in to classic Outlook. New Outlook and Outlook on the web make server-side rules only, which run whether or not you are signed in ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook)).
 - **Automating before you have a habit.** If you have not done the step by hand at least five times in the same way, you do not know the rule yet.
 - **Never checking.** Take five minutes on Friday to skim everything your rules moved. Fix or delete any rule that caught something it should not have.
+- **A week that breaks it.** After a trip or a launch, everything is back in stage 1. Leave the rules alone and answer nothing yet. Make one triage pass from the newest message to the oldest, and send threads that finished without you straight to stage 5. [Email after a vacation](/blog/email-after-vacation/) has the first morning planned out.
 
 If the volume itself is the problem, no workflow will fix it. Look at what you subscribe to, and at [how your team uses cc and reply all](/blog/team-email-norms/).
 
@@ -168,8 +195,31 @@ Give it 20 minutes and stop there:
 
 Run it for two weeks before adding anything. When a manual step starts to annoy you, automate that one next. Rules based on fixed criteria have a ceiling, and [AI email workflow automation](/blog/ai-email-workflow-automation/) covers what lies beyond it. The other methods on this blog are collected under [inbox systems](/blog/category/inbox-systems/).
 
+## How BearlyMail handles the five stages of your workflow
+
+BearlyMail is our own product. It works in a browser tab on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Here is the consultant's client request again, with the part you set up once and the part that happens every time.
+
+**Capture.** *Once:* choose your delivery times, such as 10:00 and 3:30, and add a category rule that files everything from the client's domain under Clients. *After that:* mail that isn't urgent is held until the next delivery and arrives grouped by category. If one group keeps getting cleared unopened, BearlyMail offers to take over the archiving. It doesn't start until you agree.
+
+**Triage.** *Once:* tell it what you do, what you're working on and what you call urgent. *After that:* the 10:00 batch is ranked by priority score, and each email needs one decision. The client's request gets a star, which sends it to your Action list.
+
+**Act.** Open the thread and there is a suggested reply. If it isn't what you'd say, type "tell her she'll have it by Thursday", press Generate and edit the result. Tick "I still need to take action" before you send. She gets her answer, and the hour of work stays on your list.
+
+**Wait.** On Thursday the new version goes out with "Expect a reply within" set to 3 days, and you stop seeing the thread. The client's answer brings it back to Action. Silence puts it in Follow Up, where you can see how long it has been and have a nudge drafted.
+
+**Archive.** Press E, then Y. The thread is archived in your mailbox too, and in March you can search for "the report we changed in October".
+
+For a rule we haven't thought of, there is a Workflows page in the settings: when an email matches, archive it or send a set reply. Go gently with the second kind. It sends without showing you a draft, about a minute after the email arrives.
+
+Two gaps to know about. There are no saved templates, so keep your packing lists in a notes file. And there is no shared inbox and no way to assign an email to a colleague, so an office like McRae's needs a different sort of tool.
+
+The trial lasts 7 days and asks for no card. After that it's $5 a month, or $15 if more than 3,000 emails a month reach you.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Missive (n.d.). [How a six-person dispatch team handles 600 emails a day](https://missiveapp.com/customers/mcrae-s-environmental-services). A customer story by the software vendor.
 - Google (n.d.). [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Google (n.d.). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
 - Google (n.d.). [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.

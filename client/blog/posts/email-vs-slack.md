@@ -8,6 +8,7 @@ keywords: [slack vs email, when to use email vs chat, async communication norms]
 imageAlt: "A white desk seen from above with a phone, an open blank notebook, a pencil, glasses and a laptop"
 takeaways:
   - "Use email for external people, decisions you need to find later and anything that can wait a day. Use Slack for quick internal questions and live coordination."
+  - "Name the place before you cut the email. Atos, an IT company of about 80,000 people, set out in 2011 to replace its internal email, and in 2014 a trade report still saw a long way to go."
   - "Moving a conversation to chat does not remove the interruption. In one small study people went straight to about 71 percent of chat alerts, against 41 percent of email alerts."
   - "On Slack's free plan you can only see the most recent 90 days of history, so decisions need a home elsewhere."
   - "Agree on a response window for each channel, and one separate route for real emergencies."
@@ -17,23 +18,28 @@ faq:
   - q: "When should you use email instead of Slack?"
     a: "Use email when the recipient is outside your company, when the message needs careful reading, when you will want to find it again in a year, or when no answer is needed today. Contracts, approvals, summaries of decisions and introductions all fit email better than a chat channel."
   - q: "Can Slack replace email completely?"
-    a: "It can replace much of a team's internal email, but clients, suppliers, banks and job applicants will still write to your inbox. You also need somewhere durable for decisions. On Slack's free plan, for example, you can only see the most recent 90 days of messages and files."
+    a: "It can replace much of a team's internal email, but clients, suppliers, banks and job applicants will still write to your inbox. When the IT company Atos set out to end internal email, it built a whole platform to take its place, and three years later a trade report still saw a long way to go. You also need somewhere durable for decisions, because Slack's free plan shows only the most recent 90 days."
   - q: "How quickly should you reply on Slack?"
-    a: "There is no researched standard, so your team has to choose one. A reasonable starting point is half a working day when someone mentions you in a channel or sends you a direct message, with phone calls kept for emergencies. Write it down, because it is easy to assume that chat means now."
-quote: "I used to love Slack, and I was proud of keeping the unread badge at zero. Then I noticed I'd rebuilt the same habit I already had with email. Now I use a stripped-down web version with the channel list hidden, so I can message one person without seeing what everybody else is up to."
-cta:
-  heading: "Make email the calm channel"
-  text: "BearlyMail sorts the client, supplier and formal mail that stays in email. It gives each message a priority score, summarizes long threads, and shows which ones are waiting on somebody else."
-  inline: "If email is the channel for things that can wait a day, it should behave that way. BearlyMail delivers non-urgent email in two, three or four batches a day, at times you pick. A message that scores 75 or more does not wait for the next one."
+    a: "As quickly as your team has agreed. A reasonable starting point is half a working day when someone mentions you in a channel or sends you a direct message, with phone calls kept for emergencies. Write it down, because it is easy to assume that chat means now."
 ---
 
 The short answer to email vs Slack: use email for people outside your company, for decisions and records, and for anything that can wait a day. Use Slack (or Teams, or any chat tool) for quick internal questions and for coordinating something that is happening now. If it is an emergency, use neither and call.
 
 The harder part is getting a team to agree on it, so there is [a channel agreement](#a-channel-agreement-you-can-copy) below that you can paste into a shared document. With only five minutes, settle [one kind of message](#try-this-today).
 
+## The boss who wanted email gone
+
+Thierry Breton used to be France's finance minister. In February 2011 he was running Atos, an IT services company, and he announced that it would replace email with collaboration platforms. He gave himself three years. By the end of that year [the target was being reported as 18 months](https://www.cio.de/article/3668154/atos-will-e-mails-abschaffen.html), for the internal email of about 80,000 people in 42 countries.
+
+He considered 90 percent of work email a waste of time, and the Daily Mail reported that he found only 20 in every 200 emails relevant. "Emails cannot replace the spoken word," he said. So Atos built people somewhere else to talk: a platform with room for discussions, meetings and communities.
+
+In June 2014, more than three years after the announcement, [IT Pro looked at how it was going](https://www.itpro.com/email-clients/22219/email-banned-now-what/4). Atos claimed a faster time to market, more innovation and better wellbeing. The same article said there was still a long way to go before all email was banned.
+
+And that was a company whose trade is IT, with its chief executive behind the plan. Email inside a team shrinks when people have another agreed place to ask, and agreeing takes longer than buying the tool. Until a team has agreed, a new hire may check both tools at 9 pm, because nobody has said which one counts.
+
 ## Email vs Slack: the decision table
 
-These suggestions come from how the tools work, so adjust them to your team.
+Start with this one, and change any line your team disagrees with.
 
 | Situation | Use | Why |
 | --- | --- | --- |
@@ -50,7 +56,7 @@ These suggestions come from how the tools work, so adjust them to your team.
 | Weekly status | Shared document, or one weekly email | It gets read on the reader's schedule |
 | Server down, building locked, client at the door | Phone call | Nobody should have to monitor a tool for this |
 
-Here is how the two fit together on a hypothetical release day at a ten-person software company. A customer emails that their export fails. The reply stays in email, because the customer is outside the company, and support posts a link in #release. The engineers find the cause there in twenty short messages. The product manager decides to ship everything else today and the export on Thursday, writes that in the decision log, and emails the customer the date. A week later, nobody has to search #release to find out what was agreed.
+Picture a release day at a ten-person software company. A customer emails that their export fails. The reply stays in email, because the customer is outside the company, and support posts a link in #release. The engineers find the cause there in twenty short messages. The product manager decides to ship everything else today and the export on Thursday, writes that in the decision log, and emails the customer the date. A week later, nobody has to search #release to find out what was agreed.
 
 If you keep nothing else from the table, ask two questions before you write. **Does it need an answer today?** If no, email is fine. **Will anyone need to find this in six months?** If yes, keep it out of chat, or copy the outcome somewhere durable.
 
@@ -70,21 +76,29 @@ An email usually alerts only the people it is addressed to. In Slack the sender 
 
 ### How fast people expect an answer
 
-Both tools let you reply whenever you like. The difference is social: chat looks like a conversation, so silence can feel like someone ignoring you. We did not find a good study comparing what people expect from Slack and from email, so ask your own team.
+Both tools let you reply whenever you like. The difference is social: chat looks like a conversation, so silence can feel like someone ignoring you.
+
+Ask your own team what they expect from each, and put a number in the question: "If I message you at 10 and you're in a meeting, when do you owe me an answer? What if it's an email?" If three people give three answers, you have found out why somebody is annoyed.
 
 ## Does Slack reduce interruptions?
 
-Probably not by itself. Moving messages to Slack can shrink your inbox while the number of things asking for your attention stays the same. In Microsoft's [2025 figures for its own customers](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday), the average worker gets 117 emails a day, and 153 Teams messages each weekday as well.
+Probably not by itself. Suppose Breton's 90 percent is right for your company too. Move everything to chat and nine messages in ten are still a waste of time, except that now each of them can light up a phone. Your inbox shrinks while the number of things asking for your attention stays the same. In Microsoft's [2025 figures for its own customers](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday), the average worker gets 117 emails a day, and 153 Teams messages each weekday as well.
 
 Chat also seems harder to put off. One older study compared the two side by side, by [logging what 27 people at one software company did for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). When an email alert appeared, they went to it within 15 seconds about 41 percent of the time. For chat alerts it was about 71 percent. The detour was long either way: nine and a half minutes on average for email and eight for chat. These were the chat programs of 2007, so trust the direction more than the exact figures.
 
-There is something on the other side of the scale. In a [diary study of 174 employees](https://doi.org/10.1002/job.2239), feeling interrupted by online messages went with time pressure and a worse mood, but answering them also went with a sense of getting things done. That may be one reason chat is hard to close.
+There is something on the other side of the scale. In a [diary study of 174 employees](https://doi.org/10.1002/job.2239), feeling interrupted by online messages went with time pressure and a worse mood, but answering them also went with a sense of getting things done. That may be one reason chat is hard to close. Jeremy Nagel, who founded BearlyMail, had read the advice and loved it anyway:
 
-<!-- quote -->
+> "I used to love Slack (the instant messaging platform for work). It gives me a buzz seeing new messages come in. The emojis, the GIFs, the #random channel, the other workspaces - what a thrill! Constantly seeking novelty disrupts my ability to stay in flow. I knew this of course - I've read lots of books about productivity - but changing this habit felt hard."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If that sounds familiar, don't count on knowing better. Decide in advance when chat is open, which is what [the four habits](#how-to-use-slack-without-living-in-it) below are for.
 
 Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](https://www.city-journal.org/article/inboxed): work run through a constant flow of unscheduled messages. By that argument, swapping email for Slack changes the tool and keeps the way of working. More on the research is in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
 
 ## A channel agreement you can copy
+
+Atos built a platform for about 80,000 people. A team of eight can do the job with one page:
 
 > **Where we put things**
 >
@@ -102,7 +116,33 @@ Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](h
 
 Change the time windows to ones your team believes. The email half of the agreement, including subject tags and after-hours rules, is covered in [team email norms](/blog/team-email-norms/), and the reasoning behind response windows is in [email response time](/blog/email-response-time-expectations/).
 
-<!-- cta -->
+> Email can only be the channel for things that wait if it stops arriving all day. BearlyMail, our email client, holds mail that isn't urgent and brings it in two, three or four times a day. [Try BearlyMail free](/login)
+
+### The first week
+
+People will forget the page, because their fingers know where they usually type. Expect a week like this:
+
+- **Monday.** Paste the agreement into the main channel, pin it, and give it an end date: "We're trying this until the end of the month. Then we change whatever didn't work."
+- **Tuesday.** Someone asks you to approve a price in a direct message. Answer, then move it: "Yes to $2,000. I'll confirm by email so there's a record."
+- **Wednesday.** Someone emails the whole team to ask what time the release goes out. Reply where the answer helps the others too: "Answering in #release so everyone sees it."
+- **Thursday.** A decision gets made in chat, and by the end of the day it isn't in the project document. Ask the person who made it to add two lines.
+- **Friday.** Spend five minutes in the team meeting on one question: which message went to the wrong place most often? Fix that line of the agreement first.
+
+In a launch week or a crisis, change the page for a few days and say when it goes back: "Until Friday, everything about the launch goes in #launch and we answer within the hour. On Monday the normal rules return."
+
+### When your boss is the one who breaks it
+
+If your manager drops a contract question into #general, don't quote the rules. Answer it in the right place, and say where that is:
+
+> "Good question. I'll answer on the contract email so it stays with the paperwork. You'll have it by noon."
+
+If your boss wants everything in Slack, agree to the easy part and name the part that isn't:
+
+> "Happy to move our internal questions to Slack. Can we keep approvals, and anything a client may ask about later, in email? I'd like us to be able to find them next year."
+
+And if the expectation is an instant answer everywhere, offer times and a way around them:
+
+> "I check Slack at 11, 2 and 4:30. If something can't wait for the next one, call me and I'll pick up."
 
 ## How to use Slack without living in it
 
@@ -147,12 +187,30 @@ If Slack itself is filling your inbox with notification emails, you can have the
 
 ## Try this today
 
-Pick the one kind of message your team argues about most, such as status updates or urgent requests. Post this in your main channel: "Can we agree that [type of message] goes in [place], and that a reply by [time] is fine?" If you do not run the team, check with the person who does first. If nobody objects by tomorrow, add it to the agreement and pick the next one.
+Breton could announce a date for the whole company. You only need one line of the page to start. Pick the kind of message your team argues about most, such as status updates or urgent requests. Post this in your main channel: "Can we agree that [type of message] goes in [place], and that a reply by [time] is fine?" If you do not run the team, check with the person who does first. If nobody objects by tomorrow, add it to the agreement and pick the next one.
 
 More guides on working with colleagues are in the [email at work](/blog/category/email-at-work/) section.
 
+## How BearlyMail helps with the email half of the agreement
+
+BearlyMail is our own product, and it won't do a thing about your chat: it has no connection to Slack or Teams. It works in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and it can make email behave the way the agreement says. Piece by piece:
+
+- **"Anything external."** Add a category for customers and one for suppliers, each with a line of description, and their mail is grouped apart from the internal kind. Then open Settings, Guide Our AI, and write down what counts as urgent for you, such as "a customer can't export their data." Every email gets a priority score. One that scores 75 or more is there within minutes, marked "Urgent - delivered early".
+- **"Internal messages that can wait."** So they wait. The weekly status and the all-company FYI are held until the next of your two, three or four daily deliveries, and a bar at the top shows when that is.
+- **"Reply within one business day."** Star an email that needs an answer and it moves to Action, the list of what you owe people, with a suggested reply for you to edit. If all you can say today is when, tick "I still need to take action" and the thread stays there after you send.
+- **"Whoever makes the decision writes it in the project document."** Still your job. When six people have replied at once, the summary at the top of the thread gives you something to write it from. Months later you can search in plain English for "the email where we moved the export to Thursday."
+- **The people the agreement can't reach.** You can't @mention a supplier. Set "Expect a reply within" to 3 days when you write to one, and if nothing has come by then, the thread shows up in Follow Up with the days counted and a polite nudge you can have drafted.
+
+BearlyMail has no alerts or sounds, so keep the line about phones and emergencies. It has no shared inbox either, and you can't assign a thread to a colleague. If your team does nearly everything in chat and you get ten emails a day, you don't need it.
+
+Trying it takes a week and no credit card. Staying costs $5 a month for one person on the Starter plan, or $40 for up to five people on Enterprise.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- CIO.de (2011). [Zero-Mail-Policy: Atos will E-Mails abschaffen](https://www.cio.de/article/3668154/atos-will-e-mails-abschaffen.html). In German.
+- IT Pro (2014). [Email banned: Now what?](https://www.itpro.com/email-clients/22219/email-banned-now-what/4).
 - Slack Help Center. [Feature limitations on the free version of Slack](https://slack.com/help/articles/27204752526611-Feature-limitations-on-the-free-version-of-Slack).
 - Slack Help Center. [Notify a channel or workspace](https://slack.com/help/articles/202009646-Notify-a-channel-or-workspace).
 - Slack Help Center. [Use threads to organize discussions](https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions).

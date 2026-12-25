@@ -11,7 +11,7 @@ takeaways:
   - "Every Google Workspace Business and Enterprise edition includes the main email features. On Microsoft 365, every subscriber has some Copilot in Outlook, and a paid add-on lets it use files, chats and meetings from across the company."
   - "Copilot chat has the edge for cleaning up on request, because it can also write inbox rules."
   - "Gmail's AI Inbox builds a to-do view, on the Standard and Plus editions, in the US and in English. Outlook's Prioritize my inbox is reported to be going away by the end of March 2027."
-  - "We would not move a company to another email provider for the AI alone. Test the features you already have first."
+  - "Don't move a company to another email provider for the AI alone. Run four jobs on 30 of your own emails first, because the seller's demo is not your inbox."
 faq:
   - q: "Is Gemini or Copilot better for email?"
     a: "It depends on whether your company runs Gmail or Outlook. On work accounts, Copilot does more on request, such as filing mail and creating inbox rules. Gemini's main email features come with every Google Workspace Business and Enterprise edition, while Copilot keeps answers from company files for a paid add-on. Test the one you have first."
@@ -23,16 +23,19 @@ faq:
     a: "Not for the basics. Microsoft says every subscriber on a work account has some access to Copilot in Outlook. The paid license adds answers drawn from company files, chats and meetings, at $30 per user a month for enterprises in December 2026. Look under your name in the Copilot app to see which tier you have."
   - q: "Can Gemini or Copilot prioritize my inbox?"
     a: "Neither ranks every email for you. Gmail's AI Inbox pulls out to-dos and topics, for US accounts in English on an eligible plan. Outlook's Prioritize my inbox marks mail high, normal or low, but a Microsoft notice says it is being removed by the end of March 2027. That notice does not cover Focused Inbox, which splits mail into two tabs."
-quote: "The few keyboard shortcuts I know barely save me any time. I keep using them because email feels quicker and I stay on task. I'd judge an AI button the same way. Forget the feature list, and notice whether you're still pressing it once the novelty has gone."
-cta:
-  heading: "For the interruptions a better draft cannot fix"
-  text: "Keep Gemini or Copilot for the thread in front of you. BearlyMail decides when the rest reaches you: email scoring 75 or more comes straight through, and non-urgent mail waits for the next batch."
-  inline: "If timing is your problem, our own product, BearlyMail, works with Gmail and Outlook accounts. It gives each message a priority score and holds the non-urgent ones for set delivery times, two to four a day."
 ---
 
 The Gemini vs Copilot email question is mostly settled by the mailbox your company already runs: Gemini works inside Gmail, and Copilot works inside Outlook. On Google Workspace, every Business and Enterprise edition includes summaries, drafting and answers in search. On Microsoft 365, every subscriber has some Copilot in Outlook, its chat can file mail and write inbox rules, and a paid add-on draws on company files, chats and meetings.
 
-Neither is a good enough reason on its own to move a company's email. If you are choosing for a new company, or paying for an upgrade, start with [which should you use](#which-should-you-use). Everything below comes from Google's and Microsoft's own pages, read in December 2026, unless noted. Both companies change these features often, so check the linked page before you buy.
+Neither is a good enough reason to move a company's email. Test the one you already have, on your own mail, before anyone pays for more. If you are choosing for a new company, start with [which should you use](#which-should-you-use). Everything below comes from Google's and Microsoft's own pages, read in December 2026, unless noted. Both companies change these features often, so check the linked page before you buy.
+
+## The ad that tested well
+
+Google's Gemini commercial for the 2024 Paris Olympics had done well in testing, the company says. In "Dear Sydney," a father is helping his young daughter with a fan letter to the hurdler Sydney McLaughlin-Levrone. "I'm pretty good with words, but this has to be just right," he says, and asks Gemini.
+
+Then it aired. Alexandra Petri, a Washington Post columnist, wrote that it made her want to throw a sledgehammer at the television. Shelly Palmer, a professor at Syracuse University, called it one of the most disturbing commercials he had seen. Critics said it took a personal moment and made it mechanical. On August 2, 2024, about a week after the first showing, Google [withdrew the ad from its Olympics rotation](https://www.hollywoodreporter.com/business/digital/google-pulls-dear-sydney-gemini-ai-ad-olympics-1235965087/). Not every measure was bad: [Fortune reported](https://fortune.com/2024/08/02/google-chatbot-artificial-intelligence-gemini-advertisement-olympics-dear-sydney/) that it scored fairly well in ad-tracking data.
+
+Take two things from that week into your comparison. The seller's test is not your test, so there is [one for 30 of your own emails](#a-fair-trial-for-a-company-that-is-choosing) below. And some messages shouldn't go to an assistant at all, whichever one your company pays for.
 
 ## Gemini vs Copilot for email at a glance
 
@@ -65,7 +68,7 @@ Those citations are the practical difference, because Google's help page for sum
 
 Copilot's distinctive extra is [Coaching](https://support.microsoft.com/en-us/outlook/copilot-pages/get-email-coaching-with-copilot-in-outlook). You write the email, and it comments on tone, clarity and how the reader may feel. For a delicate message this can be more useful than a generated draft, as long as you make the changes yourself. The **Apply all suggestions** button rewrites the email for you. Gmail's nearest equivalent, Proofread, suggests changes to conciseness, tone and style. It works in English, on the web only.
 
-With either drafting tool, you review the text and send it yourself. For which messages deserve an AI draft at all, see [should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/)
+With either drafting tool, you review the text and send it yourself. Use it for the supplier, the changed meeting and the status update. The goodbye to a colleague who is leaving after nine years is another matter. That one is your letter to Sydney, and your colleague may keep it, so write it yourself even if it takes three tries. For the messages in between, see [should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/)
 
 ## Triage: where they differ most
 
@@ -103,23 +106,33 @@ US list prices at the time of writing (December 2026):
 | Work, paying more | A higher edition, if yours lacks AI Inbox | An add-on: [$30 per user a month, paid yearly](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise) for enterprise, or [normally $21 for the Business version](https://www.microsoft.com/en-us/copilot/pricing/business) |
 | Personal, entry plan | [Google AI Plus, $4.99 a month](https://gemini.google/us/subscriptions/?hl=en) | [Microsoft 365 Personal, $9.99 a month](https://www.microsoft.com/en-us/copilot/pricing/individuals), without chat in Outlook |
 
-We could not confirm US prices for the Workspace editions, so look at your own bill.
+For the price of your Workspace edition, look at your own bill.
 
 Microsoft's add-on comes on top of a Microsoft 365 plan. For a team of 20 it costs $7,200 a year at the enterprise price, or $5,040 at the regular Business price. What it adds for email is answers drawn from your wider work files, chats and meetings. So before you ask for the budget, have three people try the Copilot button they already have, and write down what it could not answer. Your administrator may also have switched features off, on either side.
+
+Then ask for a few licenses, with that list attached:
+
+> Three of us used the Copilot we already have for two weeks. It was good at [summaries and first drafts]. It couldn't answer [11] questions, because the answer was in a file, a chat or a meeting. They're listed below. Could we buy three add-on licenses, $1,080 for the year, and decide about the other 17 once we see how many of these it can answer?
 
 ### Does it save enough time to pay for?
 
 Copilot has been tested, at least in very large companies. In 2023 and 2024 Microsoft ran a trial in which 66 firms gave Copilot to some of their office workers, chosen at random. By months four to six, that group was spending [about 1.4 hours a week less in Outlook](https://arxiv.org/abs/2504.11436) than the group without it, a drop of 12%, and replying to just as many threads. The data could not show whether those replies were any good, and small firms and personal plans were not part of it.
 
-<!-- quote -->
+An average won't tell you about your own day, and neither will the feeling of being helped. Jeremy Nagel, who founded BearlyMail, had a helper of another kind for dull work:
 
-We looked for a similar trial of Gemini in Gmail and did not find one. [What Copilot can do in Outlook](/blog/copilot-in-outlook/) covers the work features in more detail.
+> "For several years, I was listening to podcasts or audiobooks while doing mindless work. It seemed to help me stick to boring tasks but I think it often resulted in the work taking longer and the quality of the work being lower."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+A draft button can fool you the same way. Answer five emails with it and five without, write down the minutes, edits included, and compare the totals. On Gmail those ten emails matter even more, because the trial above was of Copilot and says nothing about Gemini. [What Copilot can do in Outlook](/blog/copilot-in-outlook/) covers the work features in more detail.
 
 ## Privacy: what each company says
 
 The two promises to business customers are close. Google tells Workspace customers on qualifying plans that Gemini [does not use their prompts, content or its own answers to train AI models](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub?hl=en) without permission. Microsoft says the same about [prompts, Copilot's answers and the content behind them](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) for its foundation models. Feedback is optional, and if you send some, Microsoft may use it to improve Copilot.
 
 Personal Gmail has [a promise of its own](https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/): personal emails do not train Google's foundational models.
+
+A promise about training says nothing about what the assistant can open. In January 2026 a bug was detected in Microsoft's Copilot Chat. It was summarizing emails labeled confidential in people's own Sent Items and Drafts, even where a company policy was set to keep it away from them. According to Microsoft, nobody gained access to anything new through the bug, and a fix started rolling out in early February ([BleepingComputer](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)). If your company labels its mail, give whichever assistant you have a labeled test message, and ask for a summary.
 
 If your mail already sits with Google or Microsoft, using the built-in assistant adds fewer new companies than connecting a third-party tool. [Is it safe to let AI read your email?](/blog/ai-email-privacy/) has the questions to ask in either case.
 
@@ -145,11 +158,19 @@ Ask both vendors for a trial, and check that it includes the AI features. Forwar
 
 The most either can score is 8. We would act on a gap of three points or more. With less than that, choose the system whose calendar and documents your team already likes.
 
+### When your boss has seen the demo
+
+A demo is an ad that tested well. The emails in it belong to the seller. If somebody comes back from one ready to move the company, ask for a week:
+
+> It did look good. Those were their emails, though. Before we plan a move, can I run the same four jobs on 30 of ours, in both products? You'll have two scores out of 8 on Friday.
+
+If one side wins by three points or more, you have a case to take further. If it doesn't, you have spared the whole company a migration.
+
 ### When neither one fits
 
 Neither product's feature list includes holding back non-urgent mail so that it arrives at set times. If interruptions are your main problem, change your notification settings and try [email batching](/blog/email-batching/) first. Both are free.
 
-<!-- cta -->
+> Gemini and Copilot help with the email you have open. BearlyMail, our own product, looks after the ones you haven't opened yet: it scores each message and holds back the ones that can wait. [Try BearlyMail free](/login)
 
 ## Test yours in five minutes
 
@@ -161,8 +182,30 @@ Neither product's feature list includes holding back non-urgent mail so that it 
 
 If the summary missed nothing you needed and the draft took three edits or fewer, use both for a week before paying for a higher tier. If not, you have your answer without spending anything. There is more on the Google side in [Gemini in Gmail](/blog/gmail-ai-inbox-and-gemini/), and on both in [AI and email](/blog/category/ai-email/).
 
+## How BearlyMail does the same four jobs, and a fifth
+
+BearlyMail is our own product: an email client that runs in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account your company already has. Put it through the same trial.
+
+| Job from the trial | In BearlyMail |
+| --- | --- |
+| Catch up on a long customer thread | Each thread has a summary. For whatever it skips there is Ask AI: "Did we ever agree to refund the shipping?" |
+| Clear the tool notifications | They arrive together in one category, and Archive All clears it. Keep doing that without opening any, and BearlyMail offers to archive them for you |
+| Find what you promised a customer | Search the way you'd say it: "the delivery date I gave Marta in October" |
+| Answer a supplier about a late payment | Describe the reply ("apologize, we pay on Friday, ask for the invoice again"), press Generate and edit. A tone that might land badly stops the email before it goes, and so does "Friday the 8th" when the 8th is a Thursday. You can overrule it |
+
+The fifth job is deciding when an email may interrupt you. Every message gets a priority score, and the ones that aren't urgent wait for two, three or four deliveries a day, at times you pick. Say 9:00, 1:00 and 4:30. At 10:12 a customer writes that the wrong parts came and their line is standing still. Three minutes later you get a webinar invitation and two build notices. An angry or upset email gains points, so this one should pass 75, and anything that does is on your list within minutes. The other three come at 1:00, so the customer isn't lying underneath them.
+
+Choose something else if you want answers from Teams chats and meetings, which is what Copilot's add-on is for. Stay in Gmail or Outlook if you want the AI inside the window you already use, or an app on your phone. BearlyMail lives in a browser tab, and it makes no sound when something urgent comes in. It is also one more company with access to your mail, so first show IT [our privacy page](/privacy) and its list of AI providers.
+
+You have 7 days to run the four jobs, and we don't ask for a card. Starter is $5 a month after that. Without a plan, the AI still covers 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- The Hollywood Reporter (2024). [Google pulls "Dear Sydney" Gemini AI ad from Olympics coverage after controversy](https://www.hollywoodreporter.com/business/digital/google-pulls-dear-sydney-gemini-ai-ad-olympics-1235965087/).
+- Fortune (2024). [Google scraps its Olympic Gemini ad after viewers revolt against its dystopian theme](https://fortune.com/2024/08/02/google-chatbot-artificial-intelligence-gemini-advertisement-olympics-dear-sydney/).
+- BleepingComputer (2026). [Microsoft says bug causes Copilot to summarize confidential emails](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/).
 - Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.
 - Google (2026). Gmail Help: [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en) (the availability table), [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) (features by edition), [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop), [Draft emails with Gemini in Gmail](https://support.google.com/mail/answer/13955415?hl=en&co=GENIE.Platform%3DDesktop), [Collaborate with Gemini in Gmail](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) (the side panel).
 - Google (2026). [Get more out of Gemini](https://gemini.google/us/subscriptions/?hl=en) (US plans and prices), [Gemini in Gmail: How Google keeps user emails private](https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/), [Generative AI in Google Workspace Privacy Hub](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub?hl=en).

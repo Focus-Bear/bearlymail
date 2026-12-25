@@ -11,6 +11,7 @@ takeaways:
   - "Gmail and Outlook can handle all four steps for free, with some setup and no new app for IT to approve."
   - "Mailstrom and Clean Email help with a backlog, and Superhuman Mail with fast decisions. HEY builds the parking places in, but your company's mail would have to move there."
   - "Hiding, snoozing or auto-archiving mail can empty the screen without a decision being made. Check where the mail went."
+  - "Learn each step in your own mail account before you buy an app for it. Apps close, as Mailbox did in 2016, and your routine should outlast them."
 faq:
   - q: "What is the best free inbox zero app?"
     a: "Whichever of Gmail and Outlook your company already uses. Gmail has keyboard shortcuts, a Send and Archive button and custom inbox sections. Outlook has Quick Steps, Sweep and flags that feed Microsoft To Do. Spark also has a free plan with its Smart Inbox if you want one app for several accounts, though a work account may need approval first."
@@ -20,18 +21,19 @@ faq:
     a: "An app can empty the inbox by archiving or hiding mail, but that is only half the job. Someone still has to decide what needs a reply or an action. Tools that sort, summarize or draft can shorten that work. Check the archive or the low-priority folder daily until you trust the sorting."
   - q: "What is the fastest way to clear thousands of emails?"
     a: "Skim the last two months for unpaid invoices and promises, then archive everything older than about 30 days in one go. Archived mail stays searchable. In Gmail, search in:archive newer_than:14d afterward and move live conversations back, because an old thread is archived even if it has a new reply. Mailstrom or Clean Email can group what is left by sender."
-quote: "I once built a browser extension called SleepOnIt, to help people avoid sending angry emails. It flopped. A clever idea isn't the same as something people will use every day, so judge these apps by whether you're still opening them in a month."
-cta:
-  heading: "Reached zero? Slow down the refill"
-  text: "BearlyMail does not clear an old backlog. It gives you places to park what is left: starred emails join an Action list sorted by priority, and a thread nobody has answered in time turns up under Follow Up. New mail stays apart from both, in Triage."
-  inline: "With BearlyMail, an empty inbox can stay empty until your next session. It holds non-urgent mail for the 2, 3 or 4 delivery times you set, and lets in anything with a priority score of 75 or more. It has no alerts, so keep a phone route for emergencies."
 ---
 
 For most work inboxes, the best inbox zero app is Gmail or Outlook with a few settings changed. Either one can handle all four steps of the method for free, and your IT team has nothing new to approve. Pay for a tool only at the step where you stall: Mailstrom or Clean Email for an old backlog, or Superhuman Mail if each decision takes too long. If you reach zero and the inbox refills an hour later, a batching tool such as BearlyMail, our own product, fits better.
 
-The table below should show you which step that is. If it does not, run the [25-minute session](#your-first-session-step-by-step) at the end, which costs nothing.
+## What happened to Mailbox
 
-Features and prices are as each company published them on December 25, 2026. We did not test the apps.
+In February 2013, hundreds of thousands of people were on a waiting list for an iPhone app that would help them empty their inbox. It was called Mailbox. You swiped an email to archive it, delete it or snooze it, and the pile went down. Dropbox bought it the next month. An Android version and a Mac beta followed in 2014.
+
+On December 7, 2015, Dropbox said it would shut Mailbox down. The app hadn't been updated since July and hadn't stayed popular, [TechCrunch reported](https://techcrunch.com/2015/12/07/failing-to-find-users-dropbox-will-shut-down-mailbox-in-february-2016-and-carousel-in-march/). Dropbox's founders, Drew Houston and Arash Ferdowsi, wrote that the company was focusing on collaboration. They added: "It's also about tough choices." On February 26, 2016, [Mailbox closed](<https://en.wikipedia.org/wiki/Mailbox_(application)>).
+
+Nobody lost an email, because the app sat on top of Gmail. What people lost was the routine they had built around it.
+
+So this guide goes by step, and each step starts with a way to do it in the mail account you have. Learn the step there. If an app then makes it quicker, buy the app. If the app closes, you will still know what to do on Monday morning.
 
 ## What an inbox zero app needs to do
 
@@ -46,7 +48,9 @@ As software jobs, that breaks into four steps.
 | 3. Decide | You open the same customer email three times before you answer it | Shortcuts, one-click actions, drafts | Gmail shortcuts, Outlook Quick Steps | Superhuman Mail, Inbox Zero |
 | 4. Park | Contracts and quotes stay in the inbox so that you do not forget them | Task list, snooze, reply pile | Gmail sections, Microsoft To Do | HEY, Shortwave |
 
-Every tool in the paid column needs access to your mail, so at work settle on one step, and one tool, before you ask IT to approve anything.
+If you can't tell which step is yours, run the [25-minute session](#your-first-session-step-by-step) near the end, which costs nothing.
+
+Every tool in the paid column needs access to your mail, so at work settle on one step, and one tool, before you ask IT to approve anything. Features and prices below are as each company published them on December 25, 2026. We did not test the apps.
 
 ## Step 1: the best apps for clearing a backlog
 
@@ -99,26 +103,51 @@ An inbox stays full when it is also your to-do list. You need one other place fo
 - **[HEY](https://www.hey.com/features/) (from [$10 a month on your own domain](https://www.hey.com/pricing/)).** Reply Later and Set Aside are separate piles for mail to answer and mail to keep handy. HEY is a whole email service, so your company's mail would have to move there.
 - **[Shortwave](https://www.shortwave.com/) (free plan, Gmail only).** It turns emails into to-dos inside the client.
 
-Pick one parking place. Two of them means checking both, and you will stop trusting either.
+Pick one parking place. Two of them means checking both, and you will stop trusting either. If you are torn, take the one that belongs to your mail account. A Gmail label or an Outlook flag is still there on the day the app on top of it is gone.
 
 ## Staying at zero: change when mail arrives
 
 Some people reach zero at 10 a.m. and have 25 new messages by 11. Clearing faster does not help much here. Two changes to timing can:
 
 1. **Check at set times.** Two or three sessions a day gives you a moment when the work is finished. See [email batching](/blog/email-batching/) for schedules.
-2. **Have non-urgent mail held.** [Boomerang](https://www.boomeranggmail.com/) adds an Inbox Pause to Gmail, and lists it on [every plan, the free one included](https://www.boomeranggmail.com/subscriptions.html). BearlyMail, our own app, does this in the browser for Gmail, Microsoft 365 and Zoho Mail. The trial runs for 7 days, and paid plans start at $5 a month. Without one, its AI handles only the first 100 emails of each month. It is not a bulk cleaner, so clear an old backlog first.
+2. **Have non-urgent mail held.** [Boomerang](https://www.boomeranggmail.com/) adds an Inbox Pause to Gmail, and lists it on [every plan, the free one included](https://www.boomeranggmail.com/subscriptions.html). BearlyMail, our own product, does it for Gmail, Microsoft 365 and Zoho Mail, as [the last section](#how-bearlymail-helps-you-stay-at-inbox-zero) shows.
 
-<!-- cta -->
+> You cleared the inbox once this morning. BearlyMail holds the mail that can wait until a time you chose, so there is less to clear at eleven. [Try BearlyMail free](/login)
+
+### A Tuesday at zero
+
+Picture Ines, who looks after customers at a printing company and reads email three times a day.
+
+- **8:30, 25 minutes.** There are 31 new messages. She archives 19 notices and newsletters, answers seven in a line or two, forwards two to the workshop and parks three: a quote, a contract and a complaint.
+- **1:00, 15 minutes.** The complaint goes first, because that customer has been waiting since last night. Then she deals with the nine that came in during the morning.
+- **4:30, 20 minutes.** The quote goes out. The contract gets a slot in her calendar, Thursday at 10:00, and leaves the inbox.
+
+At ten to five the contract is still unread. What has gone is the feeling that something worse might be waiting underneath it.
+
+### After a week away
+
+Forget zero for the first morning, and say so before you leave. Put this in your automatic reply:
+
+> I'm away until [Monday, January 11] and will have read everything by [Wednesday]. If yours can't wait that long, please send it again on [Monday] with "urgent" in the subject, or call [name] at [number].
+
+Then block 90 minutes on the Monday. Search for your five biggest customers by name and answer them. Archive the notices, one sender at a time. Take the rest from the newest down, because the latest message in a thread has often settled the earlier ones.
 
 ## When an app makes inbox zero worse
 
-Watch for three things.
+Watch for four things.
 
 - **Snoozing is not deciding.** If a message has come back three times, reply, delete it or put it on a task list.
 - **Auto-archive can hide a mistake.** For the first two weeks, look through what the tool moved before you stop work each day.
+- **The app can close.** Once a month, open Gmail or Outlook without it. If you can see there what you owe, and to whom, you could lose the app tomorrow and carry on.
 - **Zero can become the goal.** If sorting takes longer than answering, or the count makes you anxious, a different system may suit you better. Start with [alternatives to inbox zero](/blog/inbox-zero-alternatives/).
 
-<!-- quote -->
+The last one is hard to spot from the inside, because sorting feels like work. Jeremy Nagel, who founded BearlyMail, knows the pull from learning a language:
+
+> "Playing language games in Duolingo is easy and fun: there are sound effects, and animations, woohoo. However, it doesn't particularly stretch me. Whereas adding new vocabulary cards to my Anki deck is a lot more impactful yet harder to summon up the effort because it's less dopaminey."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Archiving 40 newsletters is the Duolingo of email. The price a customer is waiting for is the Anki card. Answer one of those before you sort anything, and the session has been worth it even if the phone rings five minutes in.
 
 ## Your first session, step by step
 
@@ -130,8 +159,29 @@ Watch for three things.
 
 Go back to the section for that step and try its free option for a week. Pay only if the free option helped and you hit its limit. For other comparisons, browse the [email tools category](/blog/category/email-tools/).
 
+## How BearlyMail helps you stay at inbox zero
+
+BearlyMail is our own product. It runs in the browser, with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already use. It helps with three of the four steps, and most of all with the refill. Take Ines again:
+
+1. **Clear.** She does this in Gmail or Outlook first, because BearlyMail is not a bulk cleaner. At setup it reads up to 500 recent emails to learn her categories, contacts and projects, and leaves the old pile alone.
+2. **Cut.** The Newsletter Subscriptions page lists every mailing list from the last 90 days, busiest first. She ticks the ones she never opens and unsubscribes in one go, which also archives what they sent and blocks the senders.
+3. **Decide.** Triage opens on what matters most, say "3 of 31". She moves down it with J and K and gives each email one answer: star, snooze, archive or block. Archive All clears a whole category, which takes care of the 19 notices and newsletters.
+4. **Park.** Starred emails go to Action, each with a summary and a suggested reply to edit. Angry mail gains points, so the complaint is likely to sit above the quote. When she sends a proof for approval, she leaves "Expect a reply within" at 48 hours, and if the customer stays silent, the proof turns up in Follow Up. The delivery she has to confirm next week is snoozed until "next Monday 2pm".
+
+Then comes the refill. Her mail is delivered at 8:30, 1:00 and 4:30, when she sits down to read it. In between she would see only time-critical mail, such as a customer stopping a print run, or an email that scores 75 or more. Nothing rings when one comes in, so customers with a job on the press need her phone number.
+
+To open low-priority mail while Action still has work in it, she must press a button 30 times. The other way in is to say aloud, "Please distract me with new emails even though I have existing emails to deal with." In an open-plan office, that tends to settle the matter.
+
+And if we closed, as Mailbox did? What Ines archived is archived in her own mailbox too, and her stars show there as stars in Gmail or as High importance in Microsoft 365. Her scores and notes would be gone. The four steps would not.
+
+The trial is 7 days, with no card. From then on it costs $5 a month, or nothing if AI on 100 emails a month is enough for you.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- TechCrunch (2015). [Failing To Find Users, Dropbox Will Shut Down Mailbox In February 2016 And Carousel In March](https://techcrunch.com/2015/12/07/failing-to-find-users-dropbox-will-shut-down-mailbox-in-february-2016-and-carousel-in-march/).
+- Wikipedia (2016). [Mailbox (application)](<https://en.wikipedia.org/wiki/Mailbox_(application)>).
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html) (a list of Merlin Mann's original 43 Folders articles).
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en) and (2025) [Manage subscriptions announcement](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).
 - Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en) and [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en).

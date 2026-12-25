@@ -23,16 +23,21 @@ faq:
     a: "Yes. Put a minus sign directly before the word or operator, with no space: renewal -newsletter, or from:amy -has:attachment. You may still see a conversation that contains the excluded term. Gmail matches individual messages first and then shows the whole conversation they belong to."
   - q: "Can I save a search in Gmail?"
     a: "Not as a named search in the way some apps offer, but two features do the job. Create a filter from the search to label matching mail, then open that label whenever you like. Or use the search as a section in the Multiple inboxes layout, which keeps the results on screen beside your inbox."
-quote: "When I have to hunt for an old email, the minute it takes is not the problem. I lose the thread of whatever I was doing. That's why the links and bits of text I send often live in snippets, so I have one less reason to go digging in the inbox."
-cta:
-  heading: "Find it with search, track it elsewhere"
-  text: "Search helps when you know what you are looking for. BearlyMail works on top of Gmail and deals with mail you have not seen yet: it scores new messages for priority, sorts them into categories it learns, and delivers the non-urgent ones in batches."
-  inline: "BearlyMail can keep that list for you. The messages you star become to-dos, ordered by priority, and a separate Follow Up view gathers the threads where someone owes you a reply."
 ---
 
 Gmail search operators are short commands, such as `from:`, `older_than:` and `has:attachment`, that you type into the search box to narrow the results. Two or three combined are usually enough to find an old email. For example, `from:dana filename:pdf after:2026/03/01` brings up the PDFs Dana has sent you since the start of March.
 
-The full list comes first. If you would rather paste something and go, skip to [13 searches for work](#gmail-searches-to-copy-for-work), from the email where someone approved a cost to last month's receipts. After those come a method for the message that will not turn up, and ways to stop retyping the searches you use every week.
+If you would rather paste something and go, skip to [13 searches for work](#gmail-searches-to-copy-for-work), from the email where someone approved a cost to last month's receipts. The [full list](#the-gmail-search-operators-that-matter) comes before them. After them come a method for the message that will not turn up, and ways to stop retyping the searches you use every week.
+
+## Gmail started as a search box
+
+Paul Buchheit's email was a mess, [by his own account](https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/). Important messages were buried, conversations were a jumble, and all of it was stuck on one computer.
+
+Buchheit was an engineer at Google, and his previous project had been the Usenet search in Google Groups. He took that code and put his own email into it. "The first version of Gmail was literally written in a day," he [wrote later](https://paulbuchheit.blogspot.com/2009/01/communicating-with-code.html). It wasn't very impressive, he admits. But it was live, and other people could use it, as long as what they wanted to search was Paul Buchheit's mail.
+
+The public had to wait. About two and a half years of work followed, with the front end rewritten about six times and the back end three times, before Gmail launched on April 1, 2004.
+
+Look at what came first, though. The one-day version could do nothing to tidy a messy inbox. All it could do was answer questions about one. That is good news if yours looks the way his did: you don't have to file anything before you can find it. You need a few of the words below.
 
 ## The Gmail search operators that matter
 
@@ -140,6 +145,8 @@ There is a fuller safety check for bulk deletes in [how to clean up your Gmail i
 
 Swap `example.com` for the client's domain in the fourth search and for your own in the fifth. The minus sign there is Google's own way to [catch mail from outside your organization](https://support.google.com/a/users/answer/9300019?hl=en). The last one needs a `waiting` label that you apply yourself. It goes by the age of the email, not the day you added the label. [Gmail labels](/blog/gmail-labels/) covers that small system. For more ways to slice the unread pile, see [how to find and clear unread emails in Gmail](/blog/gmail-unread-emails/).
 
+When the first search turns up the approval you were after, forward that email itself. Your memory of what Dana agreed to in March is open to debate. Her own "go ahead", with the date on it, settles the matter.
+
 ## A method for finding a stubborn email
 
 When a search fails, try giving it less. It is easy to remember a phrase that was never in the message. Work in this order:
@@ -152,6 +159,12 @@ When a search fails, try giving it less. It is easy to remember a phrase that wa
 6. **Try the other direction.** Search `from:me to:amy`. Your own reply often quotes the message you need.
 
 Also check the order of the results. Gmail can sort by **Most relevant** or [**Most recent**](https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop). If you are looking for the latest version of something, switch to most recent above the list.
+
+Here is how that can go. Finance is waiting to hear what Amy quoted for the trade show booth, some time around March. You type `from:amy` and get pages of mail. You add a range from February to April, and the list is short enough to read. You add "booth", and the email you want isn't there. So you do step 4 and take "booth" off again, and there it is, under the subject line "Re: Thursday". Amy had called it a stand.
+
+If all six steps fail, stop searching and ask. It costs Amy a minute, and finance can stop waiting:
+
+> Hi Amy, could you resend the price you gave us for the booth in the spring? I can't find my copy, and I'd like us both to be working from the same number.
 
 ## Gmail advanced search without typing operators
 
@@ -171,9 +184,13 @@ If you run the same search every week, stop typing it.
 
 **Make it an inbox section.** The Multiple inboxes layout shows search results beside your inbox. It handles changing conditions well, so `is:unread is:important` or `label:waiting older_than:7d` stay current. Setup is in [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/).
 
-**Bookmark the page.** Run a search in your browser and bookmark it like any other page. Open the bookmark once to check that it returns you to the results.
+**Bookmark the page.** Run a search in your browser and bookmark it like any other page. Open the bookmark once to check that it returns you to the results. Jeremy Nagel, who founded BearlyMail, once used links like that to stay out of his own inbox:
 
-<!-- quote -->
+> "While processing the backlog, I wanted to avoid looking at new emails because that would be distracting. I used direct links to the starred list (search for is:starred -in:snoozed)."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The part with the minus sign leaves out whatever you have snoozed for later, so the page holds only what you have starred and can work on now. Bookmark the same search, and open the bookmark instead of the inbox whenever you have old mail to get through.
 
 ## Where Gmail search falls short
 
@@ -181,13 +198,13 @@ For finding old mail, search can replace most hand filing. We go through the evi
 
 **You have to remember something.** Search needs a name, a rough date or a word to work with. If you deal with many near-identical messages, such as invoices from dozens of suppliers, give them a label and let a filter apply it.
 
-**It only answers when asked.** Search cannot tell you what you have forgotten to do. For that you need a list, a label or a reminder.
+**It only answers when asked.** That was true of the one-day version, and it still is. Search cannot tell you what you have forgotten to do. For that you need a list, a label or a reminder.
 
-<!-- cta -->
+> BearlyMail keeps that list for you. Star an email and it goes into Action, highest priority score first. A reply that misses the time you set turns up in Follow Up. [Try BearlyMail free](/login)
 
 ## Five to learn first
 
-Use these for a week before you bother with any others:
+The first version of Gmail took a day. Give these five a week before you bother with any others:
 
 1. `from:`
 2. `newer_than:` and `older_than:`
@@ -197,8 +214,36 @@ Use these for a week before you bother with any others:
 
 With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), press `/` to jump to the search box. Try one now: `is:unread older_than:1m` shows the unread mail you have already lived without for a month. More guides like this one are in the [Gmail category](/blog/category/gmail/).
 
+## How BearlyMail helps when you don't know what to search for
+
+BearlyMail is our own product: an email client for the browser, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. What it adds to search depends on how much you remember.
+
+### You remember exactly
+
+Gmail's own operators are hard to beat here. `has:attachment larger:10M older_than:1y` means one thing, and no AI has to guess at what you meant. When you need every match, for a dispute or a clean-out, use them.
+
+### You remember roughly
+
+BearlyMail also takes a search in plain English, so you can describe an email that you can't quote: "the price Amy gave us for the trade show in spring". If you are in the middle of answering her, open Ask AI on the thread. It can search your other mail for the figure while the reply is still on the screen.
+
+### You have forgotten it exists
+
+Nobody searches for a promise they have forgotten making. So when Amy asks for your floor plan, star her email. It moves to a list called Action, where the highest priority score comes first. When the question is yours, choose 3 days under "Expect a reply within" as you send it. If Amy stays quiet, the thread appears in Follow Up with the number of days beside it.
+
+### You are trying not to look
+
+This is what Jeremy's bookmark was for. In BearlyMail, new mail that isn't urgent stays out of sight until the next delivery, two to four times a day. And while there's still work in Action, opening the low-priority pile costs you 30 presses of a button.
+
+That holding back has a side effect you should know about. If a colleague says "I've just sent it" and you can't see it, the email may be waiting for its delivery time. Look in Gmail, where it has been all along. Nothing will pop up when it's delivered either, because BearlyMail has no alerts.
+
+Try it for 7 days, no card required. Staying on Starter is $5 a month. Not paying is fine too, and leaves you with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Buchheit, P. (2009). [Communicating with code](https://paulbuchheit.blogspot.com/2009/01/communicating-with-code.html). Paul Buchheit's blog.
+- Google (2021). [Email is 50 years old, and still where it's @](https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/) (quotes Buchheit's 2005 account). The Keyword.
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
 - Google (2026). [Search in Gmail](https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Organize your emails into categories](https://support.google.com/mail/answer/3094499?hl=en). Gmail Help.

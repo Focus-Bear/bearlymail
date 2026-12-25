@@ -13,6 +13,7 @@ takeaways:
   - "Merlin Mann's 2006 articles are offline, but long excerpts survive. They are looser than the legend: scheduled checks, one big archive, and an installment on staying '(near) zero'."
   - "You need three places besides the inbox: an action list, a waiting list and an archive."
   - "Three habits undo it: checking all day, filing into too many folders and never reviewing the action list."
+  - "Decide what the saved time is for. A last pass that ends at 4:45 pays off only if something better starts at 4:45."
 faq:
   - q: "What does Inbox Zero actually mean?"
     a: "It means that every message has had a decision. You can be at zero with a contract still unread, as long as the contract is on your action list with a date against it. A widely repeated explanation is that the zero refers to the attention your inbox takes up, more than to the number of messages in it."
@@ -25,20 +26,25 @@ faq:
   - q: "Is Inbox Zero the same as replying to every email?"
     a: "No. Processing an email means deciding what it needs: delete or archive it, hand it to someone else, answer it if that is quick, or put it on a list for later. Plenty of email needs no reply at all, and the method works better when you accept that."
 related: [does-inbox-zero-work, email-triage, gmail-inbox-zero, outlook-inbox-zero]
-quote: "Before BearlyMail, inbox zero lasted about as long as it took someone to answer one of the emails I'd just sent. I get there most days now, and I'd put it in the same category as the dishes: worth doing, never done for good, and no measure of whether I'm a decent human being."
-cta:
-  heading: "Inbox Zero, without guarding the inbox all day"
-  text: "BearlyMail is laid out the way the method works. New mail waits in Triage, the emails you star go to Action in priority order, and threads where you are waiting on someone sit in Follow Up."
-  inline: "Passes are easier to keep when mail is not trickling in between them. With BearlyMail, non-urgent email waits for a delivery time you set, up to four times a day. Anything with a priority score of 75 or more still comes straight in."
 ---
 
-Inbox Zero is a method for processing email: at set times you go through your inbox and decide what each message needs, so that nothing stays there as an open question. The widely repeated explanation is that "zero" describes how much of your attention is stuck in the inbox, and the message count comes second. You do not have to reply to everything, or keep the count at zero all day.
+Inbox Zero is a method for processing email: at set times you go through your inbox and decide what each message needs, so that nothing stays there as an open question. You do not have to reply to everything, or keep the count at zero all day. The man who coined the phrase said in 2020 that [he doesn't keep his own inbox empty](https://en.wikipedia.org/wiki/Merlin_Mann).
 
-In practice it comes down to two to four short passes a day, one decision per message, and a separate list for anything that takes longer than two minutes. A billing question goes to finance, a contract goes on your action list with a date, a vendor's newsletter is archived, and your inbox is empty although you have not opened the contract yet. If you want to try it before reading about it, go to the [15-minute pass](#start-with-one-15-minute-pass) at the end.
+In practice it comes down to two to four short passes a day, one decision per message, and a separate list for anything that takes longer than two minutes. A billing question goes to finance, a contract goes on your action list with a date, a vendor's newsletter is archived, and your inbox is empty although you have not opened the contract yet. If you want to try it before reading about it, go to the [15-minute pass](#start-with-one-15-minute-pass) near the end.
+
+## Merlin Mann's deadline day
+
+On April 22, 2011, a writer had one day left to save his book contract. His agent told him that the editor would probably cancel it unless he sent something in, and suggested a chapter of "email stuff". If anyone could produce that by nightfall, he could. He was Merlin Mann, and five years earlier he had coined the phrase Inbox Zero.
+
+He had been working on the book on and off for two years. He also had a three-year-old daughter, who woke at about 6:00 every morning and ran to his bed shouting for him. On many mornings in the past six months he hadn't been there. He was in another building, writing.
+
+What he sent was [a long personal essay](https://web.archive.org/web/20130105012322/http://www.43folders.com/2011/04/22/cranking). It opens with the rented hospital bed that stood in his family's living room when he was seven and his father was dying, and it comes to this: "I'm done cranking. And, I'm ready to make a change." He would still finish the book, he wrote, but it would be his own book, about choosing a hard thing and living with it. That evening was Daddy-Daughter Night, and he refused to miss two in a row.
+
+He had, the essay says, ignored his own advice. So before you clear a single message, decide who gets the rest of the day once the inbox is empty at 4:45. Step 1 has a line for the name.
 
 ## What Inbox Zero really means
 
-Merlin Mann coined the term in 2006, in a series of articles on his productivity site 43 Folders, and presented the method as a Google Tech Talk in mid-2007. According to [Wikipedia's entry on Mann](https://en.wikipedia.org/wiki/Merlin_Mann), the idea grew out of a January 2006 post about an "Email DMZ", a separate folder to park the backlog in while you start fresh.
+The phrase dates from 2006, when Mann ran a series of articles on his productivity site 43 Folders. He presented the method as a Google Tech Talk in mid-2007. According to [Wikipedia's entry on Mann](https://en.wikipedia.org/wiki/Merlin_Mann), the idea grew out of a January 2006 post about an "Email DMZ", a separate folder to park the backlog in while you start fresh.
 
 43 Folders no longer serves those articles. The fullest record we found is a [post by Ed Batista](https://edbatista.com/2006/04/inbox_zero.html), who copied out long passages while the series was running. They are more relaxed than the method's reputation. In 2006, Mann told readers to:
 
@@ -50,7 +56,7 @@ Merlin Mann coined the term in 2006, in a series of articles on his productivity
 
 Nothing there asks for an empty inbox all day. One installment is even called "Better Practices for Staying (Near) Zero". Early followers bent the rule too: John Gruber, [describing his own switch in 2007](https://daringfireball.net/2007/08/rethinking_email), read it as zero every day and chose weekly for himself.
 
-The line about "zero" meaning attention and not message count is repeated in many places. We could not open a page with the exact wording, so we paraphrase it. Mann himself has moved on: Wikipedia records that he dropped a planned Inbox Zero book in 2011, and that in 2020 he said he does not keep an empty inbox and that people had misunderstood the term.
+You will often read that "zero" stands for the attention your inbox takes up, and that the message count comes second. That is a paraphrase, and it fits the excerpts. Wikipedia records that he dropped the planned Inbox Zero book in 2011, and that he said in 2020 that people had misunderstood the term.
 
 ## The five actions of the Inbox Zero method
 
@@ -81,6 +87,8 @@ Then tell the people who might need you in a hurry:
 > I now go through email at 9:30, 1:00 and 4:30, and everything gets a decision then. If something cannot wait for the next round, call or message me.
 
 [Email batching](/blog/email-batching/) goes into schedules and urgent mail.
+
+Now write one more line, for yourself: "Last pass ends at 4:45. After that: [who or what]." On the day of the essay, Mann's would have said Daddy-Daughter Night. Yours might be the school pickup, or the proposal you keep starting at nine in the evening. Leave the line blank and the time goes back to email.
 
 ### Step 2: Move the backlog out of the way
 
@@ -116,13 +124,13 @@ The inbox is empty and you have four things to do. For the sorting step in detai
 
 ### Step 5: Work from the action list, not the inbox
 
-This is the easiest step to skip. Schedule time for the Action list separately from your passes, and work through it like any other task list. Allen is blunt about the risk: once an email that needs action is out of sight it is easy to forget, so the list only works if you keep reviewing it. If your tasks already live in an app, add them there and archive the emails. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) shows how to hand them over.
+This is the easiest step to skip. Schedule time for the Action list separately from your passes, and work through it like any other task list. Allen is blunt about the risk: an email you can't see is easy to forget, so the list only works if you keep reviewing it. If your tasks already live in an app, add them there and archive the emails. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) shows how to hand them over.
 
 ### Step 6: Do a weekly sweep
 
 Once a week, read through Action and Waiting. Chase anything that has stalled, delete what no longer matters, and check that every action item still has a next step. Ten minutes should cover it.
 
-<!-- cta -->
+> An action list is easy to avoid. BearlyMail charges a tap tax for that: while there is still work on the list, opening your low-priority mail means pressing a button 30 times. [Try BearlyMail free](/login)
 
 ## Inbox Zero settings in Gmail and Outlook
 
@@ -130,13 +138,13 @@ You do not need special software. A few built-in settings make the passes faster
 
 **Gmail.** Turn on keyboard shortcuts in settings, then use `j` and `k` to move down and up the list, `x` to select a conversation, `e` to archive it and `r` to reply to one you have open ([Google's shortcut list](https://support.google.com/mail/answer/6594?hl=en)). Google's Workspace Learning Center describes its own ["zero inbox" setup](https://support.google.com/a/users/answer/9282734?hl=en). It gives an inbox section to each of three labels (action, follow-up and later), sets aside 30 minutes every morning for triage, and answers at once anything that takes under five minutes. The same page covers Send & Archive, a button that files the thread as your reply goes out. The full walkthrough is in [how to reach Inbox Zero in Gmail](/blog/gmail-inbox-zero/).
 
-**Outlook.** In new Outlook and Outlook on the web, [Archive moves a message to the Archive folder](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox), where it stays searchable. Flag anything you defer. With a Microsoft-hosted account, [flagged messages appear as tasks in Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). See [how to reach Inbox Zero in Outlook](/blog/outlook-inbox-zero/) for the rest.
+**Outlook.** In new Outlook and Outlook on the web, [Archive moves a message to the Archive folder](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Flag anything you defer. With a Microsoft-hosted account, [flagged messages appear as tasks in Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). See [how to reach Inbox Zero in Outlook](/blog/outlook-inbox-zero/) for the rest.
 
 ## Common Inbox Zero mistakes
 
 **Treating the number as the goal.** If you feel a pull to clear every new message the moment it lands, the method has turned into the thing it was meant to prevent. Mann's series compared an email program that checks constantly to a slot machine, always tempting you into one more pull, and told readers to close it between sessions.
 
-**Filing into many folders.** Sorting processed mail into dozens of project folders feels tidy, but the research we go through in [folders or search](/blog/email-folders-vs-search/) suggests it does not help you find a message again. One archive and the search box will do.
+**Filing into many folders.** Sorting processed mail into dozens of project folders feels tidy, but the research we go through in [folders or search](/blog/email-folders-vs-search/) suggests it does not help you find a message again.
 
 **Deferring everything.** If 25 of 30 emails go to Action, you have moved the pile. Check two things: are you finishing the two-minute ones during the pass, and are you keeping mail you could archive?
 
@@ -144,17 +152,33 @@ You do not need special software. A few built-in settings make the passes faster
 
 **Making it a moral standard.** A full inbox says nothing about your competence. If the idea of zero makes you anxious or sets off all-or-nothing thinking, a looser system may suit you better. See [alternatives to Inbox Zero](/blog/inbox-zero-alternatives/), and if you have ADHD, [why Inbox Zero can fail with ADHD](/blog/adhd-and-inbox-zero/).
 
-<!-- quote -->
-
 ## Does it work, and who is it for?
 
-We know of no trial of Inbox Zero as a complete method, and the evidence on its parts is mixed. We weigh it in [does Inbox Zero work](/blog/does-inbox-zero-work/), which also has a two-week test for your own inbox.
+The evidence on its parts is mixed. Deciding on a next step has some support, set checking times help some people more than others, and sorting mail into folders doesn't make it easier to find. [Does Inbox Zero work](/blog/does-inbox-zero-work/) goes through the studies and has a two-week test for your own inbox.
 
-In our view, it suits you if you get up to about 100 emails a day, control most of your own schedule and like closing things off. It fits badly in three cases:
+Jeremy Nagel founded BearlyMail, so he has a stake in the answer. He also reaches zero more often than not, and this is what he means by it:
+
+> "I do get to inbox zero now most days thanks to BearlyMail. It doesn't mean I reply to everything the same day though. In some cases I'll snooze emails if they don't require an urgent reply."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The snoozing is the part to copy. On Tuesday a customer asks for a price that needs figures from finance. You write "You'll have it on Thursday", snooze the email until then, and get to zero on Tuesday all the same. On Thursday the customer has the price, and nobody had to chase.
+
+It suits you if you get up to about 100 emails a day, control most of your own schedule and like closing things off. It fits badly in three cases:
 
 - **You work in support or sales and have to answer within minutes.** Set passes will not hold. Sort by urgency all day and use the archive for everything finished.
 - **Your tools send you several hundred notifications a day.** Filter those out of the inbox first, then run passes on what people wrote.
 - **You feel you have to get back to zero after every new message.** A method with a finish line, such as [Yesterbox](/blog/yesterbox/), gives you a point where you are done.
+
+## What to do when work pushes back
+
+**Your manager wants you on email.** "I check it three times a day" can sound like "I am harder to reach". Say the other half as well:
+
+> You can reach me faster than before: call or message, and I'll pick up. What I've stopped doing is watching the inbox. Can we try it for two weeks? If anything important waits too long, I'll add a pass.
+
+If the answer is still no, run more passes. Even six a day, at ten minutes each, come to an end.
+
+**You lost the week.** Two days of travel and a launch, and on Thursday there are 140 emails. Don't start at the top. Read the sender names only, and deal with customers, your manager and your team. Archive the notifications in one go, and let the rest go through the normal passes. The method keeps no streak, so there is nothing to win back.
 
 ## Start with one 15-minute pass
 
@@ -165,11 +189,33 @@ You can try Inbox Zero today without committing to it:
 3. Set a 15-minute timer and process what is left, top to bottom, one decision per message.
 4. Put 30 minutes on tomorrow's calendar for the Action list.
 5. Repeat the pass at two set times tomorrow, and keep email closed in between.
+6. Book something after the last one, with a person's name in it if you can.
 
-Give it a week before judging it. If the passes feel lighter than your old routine, keep going. If the empty inbox starts to feel like a score to defend, relax the target to "empty once a day" or "empty on Fridays". More systems like this one are in our [inbox systems](/blog/category/inbox-systems/) section.
+Give it a week before judging it. If the empty inbox starts to feel like a score to defend, relax the target to "empty once a day" or "empty on Fridays". More systems like this one are in our [inbox systems](/blog/category/inbox-systems/) section.
+
+## How BearlyMail helps you get to Inbox Zero
+
+Our founder uses the same picture for the inbox he used to have: "My inbox was a slot machine." BearlyMail is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Here is the pass of 30 emails from step 4 again, as it goes there.
+
+**Before the pass.** You set the delivery times once, say 9:30, 1:00 and 4:30. Mail that isn't urgent is held until then, and a bar at the top shows when the next batch is due. Email that scores 75 or more, and time-critical mail such as a same-day cancellation, comes in between passes.
+
+**18 that need nothing.** New mail lands in Triage, grouped by category, so the tool notifications are one click on Archive All. A stray newsletter takes two keys, E and then Y. Everything you archive leaves your normal inbox too, and nothing is deleted.
+
+**6 quick answers.** Open a thread and you find a reply already drafted. Fix what's wrong with it and press send. If you wrote "attached" and attached nothing, you hear about it before the customer does.
+
+**2 for somebody else.** Forward the billing question to finance and leave "Expect a reply within" at 48 hours. The thread drops out of sight. If finance stays quiet, it turns up in Follow Up with the number of days that have passed, and there is your Waiting list, without the logging.
+
+**4 that are real work.** Star them and they move to Action, highest priority first, which should put the customer who wants a price for 40 seats well above next quarter's budget. The budget can go away for a while: type "next Monday 9am" into snooze, and leave yourself a private note about where to start.
+
+What BearlyMail won't do is tell you that something urgent has come in, because it has no alerts of any kind. Keep the line about calling you in the note from step 1. There is no undo send either, so read the six quick answers once before they go.
+
+You can try it for 7 days without giving a card. Starter is $5 a month after that, and if you don't pay, it goes on working with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Mann, M. (2011). [Cranking](https://web.archive.org/web/20130105012322/http://www.43folders.com/2011/04/22/cranking). 43 Folders, archived copy. Contains some swearing.
 - Wikipedia. [Merlin Mann](https://en.wikipedia.org/wiki/Merlin_Mann). Used for the 2006 origin, the abandoned book and Mann's 2020 remarks to Wired UK.
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html). Long excerpts from the 43 Folders series, posted while it was running.
 - Gruber, J. (2007). [Rethinking Email](https://daringfireball.net/2007/08/rethinking_email). Daring Fireball. Also quotes James Duncan Davidson on moving a backlog to a "DMZ folder".

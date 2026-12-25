@@ -10,7 +10,8 @@ takeaways:
   - "Separate mail written by people from mail written by machines before you do anything else."
   - "GitHub names the reason for each notification in a Cc address, so two filters can split review requests and mentions from the noise."
   - "Turn notifications off at the source first, and filter only what you still want a record of."
-  - "An alert that needs a human belongs in a paging tool with an on-call owner, not in a manager's inbox."
+  - "Knight Capital's system sent 97 emails about an error, and nobody acted. An alert that needs a human belongs in a paging tool, with a named person on call."
+  - "Answer support, candidates and your director before you know everything: say who has it and when they will hear more."
   - "Check email between meetings if that suits you, but do not push that rhythm onto the people writing code."
 faq:
   - q: "How do I stop getting so many GitHub notification emails?"
@@ -21,20 +22,23 @@ faq:
     a: "Only as a record. If an alert needs someone to act soon, send it to a paging tool with a named on-call person, because email gives no sign of whether anyone has picked it up. If nobody needs to act, a weekly summary is enough. A copy of every alert in your inbox mostly teaches you to ignore alerts."
   - q: "How often should an engineering manager check email?"
     a: "Two or three sessions on a normal day is a reasonable start, placed in the gaps between meetings. Give real emergencies a different channel so email never has to be watched. If you still write code, keep one half-day block a week with email closed, and tell your team how to reach you during it."
-quote: "Detailed, neutral comments work fine in writing. That's all a good code review is. The test I use is whether I'm tempted to type \"like I told you last time\". If I am, I close the reply box and we have a call."
-cta:
-  heading: "Get the people out from under the machine mail"
-  text: "BearlyMail works on top of your work mailbox. Connect GitHub, and emails about pull requests and issues show their current status. Its Follow Up view shows where you are still waiting on a candidate, a peer or your director."
-  inline: "These filters cover GitHub and Jira. For the other tools that email you, BearlyMail gives every message a priority score, sorts it into categories it learns, and delivers the ones that can wait two, three or four times a day."
 ---
 
 Engineering manager email gets manageable once you split it into two streams: messages written by people and messages written by machines. Cut machine mail at the source, filter what is left by the reason it was sent, and keep your inbox for your engineers, peers, candidates and stakeholders. Allow about an hour for the setup.
 
 If you have five minutes, unwatch the GitHub repositories you no longer own and turn off email for pushes and your own updates.
 
+## 97 emails before the market opened
+
+On August 1, 2012, a router at the trading firm Knight Capital had 212 small customer orders to fill. It was running old, discontinued code. By the time the market had been open for 45 minutes, it had fired off more than four million orders. The firm ended up trading over 397 million shares, holding several billion dollars of positions it never wanted, and losing more than $460 million.
+
+Its own system had noticed. The warnings went out before trading began: 97 automated emails to some of the staff, pointing to an error. Nobody had built them to be alerts, and according to [a law firm's summary of the case](https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million), "they were generally not reviewed upon receipt." Nobody acted. In October 2013 Knight agreed to pay $12 million to settle charges brought by the Securities and Exchange Commission, which said the emails had been a chance to fix the problem.
+
+The old code did the damage. But the warning had been there 97 times before it started. One email can be overlooked. Ninety-seven went by as well, and every one of them was machine mail. So this guide has two jobs: to clear out the automated email that means nothing, and to find a better home for the few messages that mean something.
+
 ## Why engineering manager email is mostly noise
 
-Picture a hypothetical Tuesday. You manage eight engineers across two services. Between 8 am and noon you receive:
+Picture a Tuesday. You manage eight engineers across two services. Between 8 am and noon you receive:
 
 - 31 GitHub emails: pushes to pull requests, finished CI runs, comments on threads you once replied to, three review requests
 - 14 Jira emails: status changes, two assignments, one mention
@@ -42,7 +46,9 @@ Picture a hypothetical Tuesday. You manage eight engineers across two services. 
 - 4 recruiting messages: a resume, two interview confirmations, a candidate asking about start dates
 - 5 messages from people: your director, a product manager, support escalating a customer bug, and two of your engineers
 
-Of those 63 emails, about 15 need someone to act. The candidate's question and the customer bug cost the most if they wait, and in a list sorted by time they look the same as everything else. Aim for this sort:
+Of those 63 emails, about 15 need someone to act. The candidate may have another offer on the table, and the customer is still stuck. In a list sorted by time, both of them sit between a finished CI run and a ticket that changed status. So do the two alerts that didn't clear on their own. If you had to look back at the list to find those two, you've just seen how 97 emails go unread.
+
+Aim for this sort:
 
 | Stream | Examples | Where it goes | When you read it |
 | --- | --- | --- | --- |
@@ -111,17 +117,47 @@ A sensible manager setting is to keep mentions and assignments and turn off the 
 
 What remains comes from a single address, in the form `jira@yourcompany.atlassian.net`. One more filter can label it Dev/Action and keep it out of the inbox. Your Jira admin's settings also apply, so if a switch seems to do nothing, ask them.
 
-<!-- cta -->
+> Filters can file GitHub and Jira. They can't tell you that a customer bug matters more than an interview confirmation. BearlyMail scores each email and shows the high-priority ones first. The rest can wait for your next delivery. [Try BearlyMail free](/login)
 
 ## Give every alert an owner
 
-Do not solve alerts with a filter. A label called "Alerts" with 2,000 unread messages looks like coverage, and nobody is reading it. Ask three questions of each alert instead:
+Do not solve alerts with a filter. A label called "Alerts" with 2,000 unread messages looks like coverage, and nobody is reading it. That label is where Knight's 97 emails would have gone. Ask three questions of each alert instead:
 
 1. **Does a person need to act within the hour?** Send it to a paging tool, to the on-call engineer, with a runbook link. You get it only in the weeks when that engineer is you.
 2. **Does somebody need to act this week?** Have it open a ticket, so it enters the same queue as other work.
 3. **Neither?** Delete the alert, or roll it into a weekly report.
 
-Take one morning's alerts to your next team meeting and run each through the questions. The seven that cleared on their own in the example are candidates for a higher threshold or removal.
+Put Knight's error through them. The system that places your customers' orders reports a fault before the day begins. That's a yes to question 1, so it should ring one phone, and if nobody picks up, the next one. An email can't even tell you whether anyone has seen it.
+
+Then take one morning's alerts to your next team meeting and do the same. The seven that cleared on their own are candidates for a higher threshold or removal.
+
+### Write the alert for someone who has never seen it
+
+Jeremy Nagel founded BearlyMail. Before that he was a developer, and one of his jobs began like this:
+
+> "I enjoyed the new role. It was pretty chaotic when I started - the last backend developer had left months earlier and the other dev who joined at the same time as me was still figuring things out. The first deployment we did ended up being a disaster - we accidentally deleted crucial database indexes and had to stay late frantically trying to figure out what went wrong. Several other incidents happened in the next few months but we eventually got things under control."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The person who knew the system had gone, and two newcomers had to work out for themselves what normal looked like. One day your on-call engineer will be one of those two. So write each alert as if the only person who understands it has already left:
+
+> **Checkout: card payments failing, over 5% for 10 minutes**
+>
+> **First step:** roll back the last deployment. Runbook: [link]
+>
+> **On call:** Sam, until Monday at 9 am. No answer in 15 minutes: Dana.
+>
+> **Last fixed by:** Priya, in March. What it was: [link]
+
+### When someone wants to keep the email "just in case"
+
+Somebody will object to deleting an alert, perhaps the person who was burned by the last outage. Offer a trial instead of an argument:
+
+> "Let's turn it into a weekly count for a month. If we'd have acted on even one of them, it goes to the on-call phone. If not, we delete it."
+
+If your director objects, the worry may be about hearing last. Answer that:
+
+> "If customers are affected, you'll hear from me within the hour: what's broken, who has it and when I'll write next. The alerts themselves mostly clear before anyone touches them."
 
 ## Answer the people first
 
@@ -136,11 +172,17 @@ What is left is short, and most of it can be answered before you have solved any
 | A team that needs a change from yours | Yes, no, or a link to the ticket | The design discussion |
 | One of your engineers, blocked | A decision, or ten minutes on a call | Whatever is not blocking them |
 
-If the shipping question arrives every week, answer it with [one weekly update](/blog/product-manager-email/) that everyone can see.
+Two replies you can send while you still don't know:
+
+> **To support:** "Sam has this one and can reproduce it. Next update from me by 3:00, even if it's only that we're still looking."
+
+> **To a candidate:** "Good question. I'm checking the start date with HR and will write again by Friday noon."
+
+Each has a name or a time in it, which gives support something true to tell the customer. If the shipping question arrives every week, answer it with [one weekly update](/blog/product-manager-email/) that everyone can see.
 
 ## Maker time, manager time and your inbox
 
-Paul Graham's 2009 essay on the [maker's schedule and the manager's schedule](https://paulgraham.com/makersschedule.html) argues that managers work in one-hour slots, while programmers prefer units of at least half a day, so a single meeting can ruin an afternoon. The essay is about meetings, and applying it to messages is our extension. You live on one schedule and lead people on the other.
+Paul Graham's 2009 essay on the [maker's schedule and the manager's schedule](https://paulgraham.com/makersschedule.html) argues that managers work in one-hour slots, while programmers prefer units of at least half a day, so a single meeting can ruin an afternoon. The essay is about meetings, and messages do the same damage in smaller pieces. You live on one schedule and lead people on the other.
 
 A "quick question" to an engineer at 10:30 may cost more than the minute it takes to answer. A small 2007 study [logged 27 office workers for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), developers among them. Answering an email alert led to a detour of almost 10 minutes on average, and getting back into the work took about 16 more, though times varied widely.
 
@@ -150,7 +192,13 @@ Three habits follow:
 - **Say when you need the answer.** "By end of day tomorrow is fine" lets someone finish what they are doing.
 - **Protect your own maker block.** If you still review designs or write code, close email for one half-day a week. There are ways to defend it in [email and deep work](/blog/email-and-deep-work/).
 
-<!-- quote -->
+Another of Jeremy's developer jobs had a rhythm worth copying:
+
+> "The new company was high performing but relaxed: there was a foosball table (and later a pool table) in the office. We'd write code for a few hours then go have a game of foosball."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Nobody is holding a problem in their head on the way to a foosball table. Find your team's version of that, such as lunch or the end of stand-up, and save your quick questions for it.
 
 ## An example week
 
@@ -162,6 +210,8 @@ Three habits follow:
 | Thursday morning | Maker block, email closed, on-call engineer has your phone number |
 | Friday, 3:30, 10 minutes | Skim Dev/FYI, then mark it all read |
 
+In a week when a release slips, keep the 9:00 session and drop the others: people first, then Dev/Action. On Friday, mark Dev/FYI read without looking. If something in there was meant for you, somebody will have mentioned you by then.
+
 ## Where this breaks down
 
 - **You are on call.** During your rotation, alerts are your job. Use the paging tool, and suspend the schedule for that week.
@@ -170,10 +220,33 @@ Three habits follow:
 
 ## Do this in the next hour
 
-Finish the GitHub settings, create the filters and check them against last week's mail. In Jira, keep mentions and assignments only. If the mail from people still feels out of control, go on to [email triage](/blog/email-triage/). BearlyMail, our own email client, has a short page for [engineering managers](https://app.bearlymail.com/for/engineering-managers).
+1. **Twenty minutes:** the GitHub settings, and the Watch menu on your five noisiest repositories.
+2. **Twenty minutes:** the two filters or rules, checked against last week's mail.
+3. **Ten minutes:** Jira. Keep mentions and assignments only.
+4. **Ten minutes:** one alert from this morning. Give it an owner or delete it.
+
+Tomorrow's inbox should be mostly people. If they feel out of control too, go on to [email triage](/blog/email-triage/).
+
+## How BearlyMail helps you read people before machines
+
+The GitHub filters above sort the mail from one sender. BearlyMail, our own product, sorts the rest as well. It's an email client you open in a browser, with the Google Workspace, Microsoft 365 or Zoho account you have now. Here is what happens to the four streams.
+
+- **People.** Under Guide Our AI, list your engineers, your director and your recruiter as VIPs, name your projects, and describe what's urgent to you, such as "a bug customers can see". Every email gets a priority score with that in mind. Only the high-priority part is on the screen at first, so support's escalation should be in front of you while the interview confirmations wait behind "Show all emails".
+- **Aimed at you by a machine.** Connect GitHub, and an email about a pull request or an issue shows its current status. If the pull request is already merged, archive the review request and move on. An email in which a teammate mentions you is never rated below Urgent, and a failing check on your own pull request adds 20 points to the score. When support describes a bug in prose, you can create the issue from their email.
+- **Ambient machine mail.** It waits for your next delivery. You get two to four a day, so the example week would be 9:00, 1:00 and 4:30. Give the status changes a category of their own, and Archive All gets rid of them together. Do that a few times without opening any, and BearlyMail offers to take the job over.
+- **Alerts.** Leave these in your paging tool. BearlyMail never makes a sound, so an outage would wait in it as politely as Knight's 97 emails did.
+
+When you're the one asking, set "Expect a reply within" as you send. If the platform team has said nothing in three days, you'll find the thread in Follow Up, along with the option of a drafted nudge.
+
+GitHub is the only engineering tool with a connection built in. Email from Jira, GitLab or your monitoring is scored and sorted like any other. On a team account each person sees only their own mail, so there's no shared inbox for the on-call rotation.
+
+There's a short page for [engineering managers](https://app.bearlymail.com/for/engineering-managers), and a 7-day trial that doesn't ask for a card. After that you pay by volume: $5 a month covers 3,000 AI-processed emails, and $15 covers 10,000. Turn GitHub down at the source first, and the smaller plan may be plenty.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- WilmerHale (2013). [Knight Capital Settles Rule 15c3-5 Violations with SEC, Agrees to Pay $12 Million](https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million).
 - GitHub Docs. [Configuring notifications](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications).
 - GitHub Docs. [Managing GitHub Actions notifications](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications).
 - GitHub Docs. [Email notification headers](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers).

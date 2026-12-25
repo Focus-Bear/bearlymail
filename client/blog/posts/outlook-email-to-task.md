@@ -12,27 +12,33 @@ takeaways:
   - "In classic Outlook, drag the message to the To-Do Bar or the Tasks icon to make a separate task."
   - "In classic Outlook, deleting a flagged email removes it from your task list. A task made by dragging stays."
   - "Give the task a name that begins with a verb. A subject line rarely says what you have to do."
+  - "Once the task exists, archive the email. Outlook leaves that half of the job to you."
 faq:
   - q: "How do I add an email to my task list in Outlook?"
     a: "In new Outlook or Outlook on the web, open My Day from the top of the page, then drag the message onto the To Do tab. In classic Outlook, drag it to the To-Do Bar or the Tasks icon. In any of these versions you can also flag the message, which marks it for follow-up."
   - q: "What is the difference between My Day and To Do in Outlook?"
     a: "To Do is the app that holds your task lists. My Day is one of those lists: it shows what you plan to do today, fills up with tasks due that day and clears at midnight, while the tasks stay in their own lists. In new Outlook and on the web, My Day is also the side pane that shows your calendar and tasks."
   - q: "What happens to the task if I delete the email?"
-    a: "In classic Outlook it depends on how you made it. A flagged message disappears from the To-Do List when you delete the message, because flagging does not create a separate task. A task created by dragging the message is independent and keeps a copy of the message text. Microsoft does not say what happens in To Do, so archive the email there."
+    a: "In classic Outlook it depends on how you made it. A flagged message disappears from the To-Do List when you delete the message, because flagging does not create a separate task. A task created by dragging the message is independent and keeps a copy of the message text. Microsoft does not say what happens to the task in To Do, so archive the email instead of deleting it."
   - q: "Can I attach the email to a task in Outlook?"
     a: "Yes, in classic Outlook. Hold the right mouse button while you drag the message to the task list, then choose Copy Here as Task with Attachment. An ordinary drag pastes the message text into the task body instead. In Microsoft To Do, flagged emails have an Open in Outlook option that takes you to the original."
   - q: "Why are my flagged emails not showing in Microsoft To Do?"
     a: "Check three things. The Flagged email list may be off, so look in To Do under Settings. You may be signed in to To Do with a different account from the one you use for mail. Or the message may sit where syncing does not reach: a shared mailbox, a shared folder, or an account that Microsoft does not host, such as Gmail."
-quote: "The wording of a task matters more than I'd like. I had a video job that needed about 20 minutes and took me months, because there was no clear next step. I broke it into steps and it got done. If a task keeps getting put off, try rewriting it before you blame your discipline."
-cta:
-  heading: "Keep what you owe apart from what just arrived"
-  text: "In BearlyMail, emails you star go to an Action view sorted by priority, and new mail stays in Triage. You connect the Outlook or Microsoft 365 account you have now and keep your address."
-  inline: "Outlook tasks cover the work you do yourself and leave the waiting to you. BearlyMail has a view for each: Action for emails you star as to-dos, and Follow Up for threads where someone else owes you a reply."
 ---
 
 The quickest way to add an email to your task list in Outlook is to flag it. If Microsoft hosts your mailbox, the flagged message also becomes a task in Microsoft To Do. To make a separate task, drag the message: onto the **To Do** tab of the My Day pane in new Outlook and on the web, or onto the **To-Do Bar** or **Tasks** icon in classic Outlook.
 
 All of this is for mail that needs work from you. If a message only needs filing, use [a rule](/blog/best-outlook-rules/) or [a Quick Step](/blog/outlook-quick-steps/). If you only want to see which client or project it belongs to, use [a category](/blog/outlook-categories-and-flags/). Whichever method you pick, [rename the task](#write-the-task-so-you-can-start-it), because "RE: RE: Budget" will mean nothing by Friday.
+
+## The empty screen in the middle
+
+When Randy Pausch got testy, his wife would tell him to go and clear his inbox. He slept better with it empty. He said so in November 2007, in a University of Virginia lecture about managing your time, and he showed the audience his own screens. The one in the middle had an inbox with nothing in it.
+
+Pausch, a professor, had more reason than most to care where his hours went. He had pancreatic cancer, and had learned that August that he likely had only three to six months of good health left.
+
+His method fits in a sentence. Read a message now, or file it and add an entry to a to-do list that you keep sorted by priority ([transcript](https://singjupost.com/randy-pausch-lecture-time-management-transcript/), [slides](https://www.cs.virginia.edu/~robins/Randy/RandyPauschTimeManagement2007.pdf)).
+
+He never mentioned Outlook, but look at the second option again, because it is two moves. The task goes on a list, and the email leaves the inbox. Every method below does the first one. None of them does the second for you, and that was the half that let him sleep.
 
 ## Flag, task, My Day or calendar: which one to use
 
@@ -43,7 +49,7 @@ All of this is for mail that needs work from you. If a message only needs filing
 | **My Day** | Today's picks from your tasks | You want a short list for today | It only shows tasks that are stored in other lists |
 | **Calendar event** | Time set aside | The work needs an hour, or other people | The event is separate |
 
-Microsoft does not document what happens in To Do, so archive the message there.
+Microsoft does not say what deleting a flagged email does to the task in To Do, so archive the email instead.
 
 If you are unsure, begin with flags and make tasks only for the bigger pieces of work. In classic Outlook, reverse that if you delete mail freely.
 
@@ -125,7 +131,7 @@ Turning every message into a task gives you a second inbox. These rules keep the
 - **You are waiting for someone:** track it separately, as described in [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 - **You might need it one day:** archive it and rely on search.
 
-<!-- cta -->
+> Some emails need an answer and no task. BearlyMail drafts a reply for each thread you open, so a two-minute email comes down to checking the draft, changing a line and pressing send. [Try BearlyMail free](/login)
 
 ## Write the task so you can start it
 
@@ -144,13 +150,34 @@ If the job will take more than half an hour, name only the first step: "List the
 
 Then pick a day and a rough time, such as "Tuesday after the team call". The research on why a plan like that can take a job off your mind, and its limits, is covered in [Getting Things Done for email](/blog/getting-things-done-email/).
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, goes one step further and plans each task in writing:
+
+> "I write out a plan for how I'll approach each task on the list. I find breaking it down into sub tasks makes it a lot easier for me to get started and it reduces the feeling of overwhelm. If I realise I've got too much to achieve in one day, I recalibrate my to-do list."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+His last sentence is the one to copy. When Wednesday has seven tasks in it and four free hours, move some of them to a day you believe in, and tell whoever is waiting before they ask:
+
+> Hi Noor, my notes on the contract will reach you on Tuesday instead of Thursday. If one clause can't wait that long, tell me which, and I'll read that one today.
+
+### One email, start to finish
+
+An email from Priya arrives on Monday under the subject "RE: RE: Budget". Halfway down, she asks for the travel budget again by Thursday, with two new flights in it. In new Outlook, this is all it takes:
+
+1. Flag the email.
+2. Open the Flagged email list in To Do and rename the task "Send Priya the revised travel budget by Thursday".
+3. Give it Wednesday as the due date, so there is a day to spare.
+4. Go back to the email and archive it.
+
+On Wednesday the task turns up in My Day, because that list fills with whatever is due. If you need her exact words, search for her name. In between, you never have to read "RE: RE: Budget" again and wonder what it wanted.
 
 ## Where this breaks down
 
-**Flags pile up.** A list of 80 flagged emails is an inbox with a different name. Review it once a week. Clear the flag on anything you will realistically never do, and if someone is waiting for it, tell them so.
+**Flags pile up.** A list of 80 flagged emails is an inbox with a different name. Once a week, give it 20 minutes. Open the Flagged email list in To Do and start with the oldest. Will you do this in the next two weeks? If so, name it and date it. If not, open the message, clear the flag, and tell anyone who is still waiting:
 
-**The inbox stays full anyway.** Once the task exists, archive the email. Leaving it in the inbox means deciding about it again every time you scroll past. If you are tempted to keep it there as a reminder, read [why an inbox fails as a to-do list](/blog/email-to-do-list/).
+> Your question about [topic] has been flagged in my mail for six weeks, so I should be honest: I can't look at it before [month]. [Name] may be able to help. If it has sorted itself out by now, no need to reply.
+
+**The inbox stays full anyway.** This is the second move, the one behind Pausch's empty screen. Once the task exists, archive the email. Leaving it in the inbox means deciding about it again every time you scroll past. If you are tempted to keep it there as a reminder, read [why an inbox fails as a to-do list](/blog/email-to-do-list/).
 
 ## Try it on three emails (five minutes)
 
@@ -162,8 +189,27 @@ Then pick a day and a rough time, such as "Tuesday after the team call". The res
 
 More setup help is in our [Outlook guides](/blog/category/outlook/).
 
+## How BearlyMail helps you turn an email into a task
+
+First, who should stay where they are. BearlyMail, our own product, doesn't copy tasks to Microsoft To Do or Planner, so if your team plans its work there, use the methods above. You use BearlyMail in the browser, on top of your Microsoft 365, Gmail or Google Workspace, or Zoho Mail account, and it suits people whose to-do list is mostly email. The same jobs look like this in it:
+
+- **Instead of a flag, a star.** Star "RE: RE: Budget" and it moves out of Triage, where new mail lands, to a list called Action. In Outlook it shows as High importance.
+- **Instead of a new name, a line of your own.** The subject stays as it was. On the thread you add "Send Priya the revised travel budget by Thursday", or let the AI pull out what she asked for. An email with three requests gets three lines, and you don't retype any of them.
+- **Instead of My Day, an order.** The highest priority score is at the top of Action. You tell the AI which people and projects matter and what counts as urgent, and if it scores Priya too low, you click the number and correct it. That is Pausch's list sorted by priority, with the sorting done for you.
+- **Instead of a calendar block, a snooze.** Type "Wed 2pm" and the thread comes back on Wednesday at 2. It doesn't work with Outlook calendars, so if the hour needs protecting, block it there yourself.
+- **Instead of Assign Task, a forward.** Send the contract to Sam and set "Expect a reply within" to 3 days. The thread leaves your list. If Sam answers, it returns to Action, and if he doesn't, you will find it in Follow Up.
+
+When the budget has gone to Priya, press E and then Y. That archives her email in Outlook as well, so both halves are done from one place.
+
+An Outlook flag can have a pop-up reminder. BearlyMail has no pop-ups or sounds, so a hard deadline still belongs on your calendar.
+
+You can use it for 7 days before you pay anything, and we won't ask for a card. After that, Starter is $5 a month for one person.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Pausch, R. (2007). [Time management lecture at the University of Virginia](https://singjupost.com/randy-pausch-lecture-time-management-transcript/) (transcript). The Singju Post. [Slides](https://www.cs.virginia.edu/~robins/Randy/RandyPauschTimeManagement2007.pdf), University of Virginia.
 - Microsoft Support (2026). [Drag a message to create a task](https://support.microsoft.com/en-us/outlook/calendar/drag-a-message-to-create-a-task).
 - Microsoft Support (2026). [Use My Day with To Do in Outlook](https://support.microsoft.com/en-us/outlook/calendar/use-my-day-with-to-do-in-outlook).
 - Microsoft Support (2026). [Create and manage task lists with My Day in Outlook](https://support.microsoft.com/en-us/outlook/create-and-manage-task-lists-with-my-day-in-outlook).

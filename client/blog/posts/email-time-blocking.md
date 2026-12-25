@@ -12,6 +12,7 @@ takeaways:
   - "Protect the hour when you think best, and give email the hours when you don't."
   - "Plan an overflow block, so one heavy day doesn't break the whole system."
   - "If a block overruns three times in a week, make it ten minutes longer or cut the amount of email you get."
+  - "Expect to miss some blocks. Eight kept out of ten is a good week, and the two you missed show you what to change."
 faq:
   - q: "What is email time blocking?"
     a: "Email time blocking means reserving specific slots on your calendar for reading and answering email, and leaving the inbox closed outside them. It applies the wider idea of time blocking, where each part of the workday gets a planned job, to your inbox. The calendar entry protects the time and gives email a clear end point."
@@ -21,14 +22,19 @@ faq:
     a: "Mark at least one as busy if colleagues book meetings straight into your calendar, because an open slot is easy to take. Leave the others as free if you can move them without trouble. A plain title such as 'Email and admin' tells people what the time is for and lets them judge whether to ask for it."
   - q: "What is the difference between time blocking and email batching?"
     a: "Batching is the decision to handle email in groups instead of one message at a time. Time blocking is how you give those groups a place in your day. You can batch without a calendar by checking at lunch and at four, but blocks help when meetings and other work keep crowding email into the evening."
-quote: "Three hours of my workday are meant to be blank. It looks like slacking on a calendar, but something always comes up, and the blank space is where it goes. Fill every slot and the first surprise wrecks the whole plan."
-cta:
-  heading: "Have routine email arrive in time for your block"
-  text: "Set BearlyMail's two, three or four daily deliveries to match your email blocks. Routine mail then comes in when you have time set aside for it, and the most urgent mail still comes in right away."
-  inline: "The sorting quarter is the part software can help with. BearlyMail gives each email a priority score, and its Action view lists the messages you starred in priority order, so you know which reply to start with."
 ---
 
 Email time blocking means giving your inbox set slots on your calendar, usually two to four a day, and keeping it closed in between. To set it up, measure how long you spend on email now, divide that by the number of blocks you want, add about a quarter for surprises, and place the blocks where your energy is lowest or your day already has a break. For example, 60 minutes a day in three blocks comes to 25 minutes each.
+
+In a hurry? [Copy this calendar entry](#the-calendar-entry-to-copy) and correct the size on Friday. If you suspect that you won't stick to it, meet a man who didn't stick to his.
+
+## Benjamin Franklin blocked his day, too
+
+Up at 5 a.m. Wash, and ask what good you will do today. Work from 8 to noon, and again from 2 to 6. In the evening, look back at how it went. As part of a plan to become morally perfect, Benjamin Franklin gave every hour of the 24 a use, and in [his autobiography](https://www.gutenberg.org/cache/epub/20203/pg20203.txt) he wrote down the result: "My scheme of Order gave me the most trouble".
+
+A timetable like his could work for a journeyman printer, he found, but not for a master, who had to receive people at their hours. His relapses vexed him, and he nearly gave up. He compared himself to a man who wanted the whole of his axe ground bright, got tired of turning the grindstone, and decided that he liked a speckled axe best. On the subject of order, he concluded, he was incorrigible. He also thought that he was a better and happier man for having tried.
+
+If other people's work waits on your answers, you are the master printer, and your visitors now come by email. So block the time, expect somebody to walk in on it, and count a partly kept week as a win.
 
 ## The calendar entry to copy
 
@@ -45,7 +51,7 @@ Then tell the people who expect fast answers:
 
 ## Why put email on a calendar at all?
 
-Email takes time whether you plan for it or not. When researchers [tracked 40 workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) in one company's research division, the average came to 1 hour 23 minutes of email a day, spread over dozens of short visits. If your calendar shows a free afternoon but you owe 80 minutes of replies, the calendar is wrong, and you will find out at 5:30.
+Email takes time whether you plan for it or not. When researchers [tracked 40 workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) in one company's research division, the average came to 1 hour 23 minutes of email a day, spread over dozens of short visits. If your calendar shows a free afternoon but you owe 80 minutes of replies, the calendar is wrong. You will find out at 5:30, and so will whoever was expecting you for dinner.
 
 Blocking fixes the record. It also gives each session an end. The author Cal Newport, who has described [planning every hour of his workday](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/) this way, says that open-ended, reactive work can have blocks of its own like any other job. He sets that against using your inbox to drive the day.
 
@@ -103,9 +109,15 @@ Four rules will settle most of it.
 
 **Leave a gap before you finish work.** End the last block at least 15 minutes before you leave, so a surprise at 4:45 has somewhere to go.
 
-Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers prefer units of half a day at least. He was writing about meetings, but the same logic can be applied to email. If you make things, use two blocks and put them where a long stretch ends anyway, such as just before lunch and late in the afternoon. If you manage people, tuck several short ones between meetings.
+Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers prefer units of half a day at least. He was writing about meetings, but the same logic can be applied to email. (It is Franklin's journeyman and master again.) If you make things, use two blocks and put them where a long stretch ends anyway, such as just before lunch and late in the afternoon. If you manage people, tuck several short ones between meetings.
 
-<!-- quote -->
+Leave some of the calendar empty as well. Jeremy Nagel, who founded BearlyMail, has a master printer's sort of day, and he plans for it:
+
+> "A day where I have three hours to work on a task without interruptions is a rare luxury. I'm often squeezing work into 10 minute gaps between meetings. My strategy now is to make sure I leave at least three hours of blank space in my 9-5 schedule each day because I know that emergencies will come up and I'll lose at least another hour."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Three empty hours may be more than your job allows. Start with one, in the afternoon, and mark it as busy. When a meeting pushes an email block out of its slot, the block has somewhere to go.
 
 ## Four sample calendars
 
@@ -163,11 +175,25 @@ The last step is what stops a block from growing. "Compare the two venue quotes 
 
 If you write replies outside working hours, use your email program's schedule-send option so they arrive in the morning. Nobody else gets a 9 p.m. message.
 
-<!-- cta -->
+> A block goes better when the mail is there before you are. BearlyMail delivers the routine mail at times you pick, so you can have a batch waiting when each block begins. [Try BearlyMail free](/login)
+
+## What a first week looks like
+
+Picture a first week with the two half hours from the calendar entry. That's ten blocks.
+
+| Day | What happens | Blocks kept |
+| --- | --- | --- |
+| Monday | The weekend's mail is waiting, and the 11:30 block runs 15 minutes over | 2 |
+| Tuesday | A client call lands on 4:00. You move the block up to 3:30, before the call | 2 |
+| Wednesday | Nothing happens | 2 |
+| Thursday | A system goes down after lunch and takes the afternoon with it | 1 |
+| Friday | You open the inbox at 9:10 without thinking and never get back to the 11:30 block | 1 |
+
+Eight out of ten. That's a speckled axe, and a good week. It also tells you what to change: a longer first block on Mondays, a closed tab on Friday mornings, and nothing at all about Thursday.
 
 ## When a block breaks
 
-**A meeting lands on it.** Move the block, don't delete it. Drag it to the next gap the same day. If blocks get booked over every week, mark one of them as busy.
+**A meeting lands on it.** Move the block, don't delete it. Drag it to the next gap the same day. If blocks get booked over every week, mark one of them as busy and answer the next invitation with a choice: "I have a block at 11:30. Could we do 12:00? If it has to be 11:30, tell me and I'll move it."
 
 **You run out of time.** Stop anyway and note what is left. If this happens three times in a week, increase that block by ten minutes. You measured a real need.
 
@@ -177,7 +203,7 @@ If you write replies outside working hours, use your email program's schedule-se
 
 **You peek between blocks.** The calendar tells you when to look, but it can't stop you from looking. [How to check email less](/blog/how-to-check-email-less/) has ways to make the inbox harder to open and to keep alerts for the few senders who matter.
 
-**The plan slips after a few weeks.** Expect it. In the Dutch project, only about half the group said they kept batching once the month was over. Book ten minutes on the first of each month to look at your blocks and reset them.
+**The plan slips after a few weeks.** Expect it. Franklin relapsed too, and in the Dutch project only about half the group said they kept batching once the month was over. Book ten minutes on the first of each month to look at your blocks and reset them.
 
 ## Who should skip this
 
@@ -193,8 +219,26 @@ Copy [the calendar entry](#the-calendar-entry-to-copy) into your work calendar, 
 
 You can find more ways to structure your day in our [focus and batching guides](/blog/category/focus-and-batching/).
 
+## How BearlyMail gets the mail ready for your block
+
+BearlyMail is our own product: an email client in your browser, on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. It won't put a block on your calendar. It can bring the routine mail in just before each one, and keep it away for the rest of the day. Here is the focused maker's day again, with blocks at 11:45 and 3:45.
+
+- **11:30, first delivery.** The times go in half-hour steps, and this is the last one before your block. There's no sound and no pop-up. You finish the paragraph you're on.
+- **11:45, sort.** The mail is grouped by category, highest scores first. Archive All clears the supplier newsletters. If you do that often enough without opening one, BearlyMail offers to archive that category for you, and waits for your yes. Star whatever needs an answer.
+- **11:55, reply.** What you starred is now under Action, in order of priority, with a suggested reply in each thread for you to edit.
+- **12:20, leftovers.** Sam's venue quotes need half an hour that you don't have. Write "compare price and parking" in a private note and type "Thu 2pm" to snooze the thread. It comes back then, with the note.
+- **3:30, second delivery.** A quarter of an hour later, the same again.
+- **9 p.m., if it comes to that.** Write the reply, then pick a time in the morning for it to go out. If you think better of it overnight, you can cancel it before then.
+
+Two limits, for people who think in blocks. The delivery times are the same on every delivery day, so Monday can't have an extra one. Spend Monday's overflow block on Action instead. And an email that scores 75 or more, or is time-critical, comes in between blocks without a sound, so keep the line about calling you in the message to your team.
+
+There is a 7-day trial, and it doesn't ask for a card. Starter is $5 a month from then on. If you skip the plan, you keep your account, with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Franklin, B. [The Autobiography of Benjamin Franklin](https://www.gutenberg.org/cache/epub/20203/pg20203.txt). Project Gutenberg.
 - Graham, P. (2009). [Maker's Schedule, Manager's Schedule](https://paulgraham.com/makersschedule.html).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Newport, C. (2013). [Deep Habits: The Importance of Planning Every Minute of Your Work Day](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/).

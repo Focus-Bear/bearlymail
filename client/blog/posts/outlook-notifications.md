@@ -12,6 +12,7 @@ takeaways:
   - "The phone's default is Focused Inbox only, so mail that Outlook sorts into Other arrives without an alert."
   - "Classic Outlook can show an alert for one sender through a rule, but only while it is running. New Outlook is still getting that option."
   - "Do each device separately. Turning alerts off on your computer does not cover the app on your phone."
+  - "A pop-up also tells you that nothing is on fire. Once it's gone, let a short list of people and two or three set times do that job."
 faq:
   - q: "How do I turn off Outlook email notifications but keep calendar reminders?"
     a: "In new Outlook, go to View, View Settings, General, Notifications. Turn Mail off under Notify me about, leave Calendar on, and select Save. In a browser, the same two switches are under Settings, General, Notifications. Classic Outlook keeps its boxes for new mail under File, Options, Mail, in the part called Message arrival. Clear the ones you do not want."
@@ -23,20 +24,25 @@ faq:
     a: "They can. Microsoft notes that in classic Outlook, if a rule moves a new message out of the default Inbox, you might not get a Desktop Alert for it. In new Outlook, people with a work or school account can turn on notifications for mail that a rule moves to another folder."
   - q: "Why do I get no alerts for a shared mailbox in Outlook?"
     a: "In new Outlook, a shared mailbox that appeared in your folder list by itself does not sync new mail automatically, so nothing arrives to alert you about. To fetch its mail once, select Sync on the View tab or open the folder. To get alerts, Microsoft suggests adding the shared mailbox as an account."
-quote: "I'm time blind, and an ordinary calendar alert slides straight past me, so mine are loud. That's why I'd never tell anyone to silence everything. Save the noise for things that happen at a set time. An email can sit there quietly until you get to it."
-cta:
-  heading: "Quiet without having to list every urgent sender"
-  text: "BearlyMail gives each new message a priority score. Those at 75 and up skip the wait, even from a sender you never thought to list. It has no alerts, so keep Outlook's for the few people whose mail has to make a sound."
-  inline: "Outlook can mute the alert, but the mail still lands one message at a time. BearlyMail connects to Outlook and Microsoft 365 accounts and shows you what is not urgent in two to four batches a day. For that to work, read your mail there and not in Outlook."
 ---
 
 To turn off Outlook notifications for new email in the new Windows app, go to **View > View Settings > General > Notifications**, switch **Mail** off, leave **Calendar** on and select **Save**. In classic Outlook, the boxes to clear are in **File > Options > Mail**, under **Message arrival**. Then set the app on your phone to alert you for favorite people only, so a short list of senders can still reach you.
 
+## Two Microsoft researchers took the pop-ups away
+
+Take away somebody's email pop-ups, and you'd expect them to look at their email less. Shamsi Iqbal and Eric Horvitz, two researchers at Microsoft, could check. They [recorded what people did on their computers for two weeks](https://www.microsoft.com/en-us/research/publication/notifications-and-awareness-a-field-study-of-alert-usage-and-preferences/), including what they did when the notifications were forcibly absent.
+
+Some people did seem better able to focus. Others interrupted themselves more. Nothing was telling them about new mail, so they went to see for themselves.
+
+They knew what the pop-ups cost them. The people in the study agreed that notifications were disruptive, and they chose to have them anyway, to stay aware of what was coming in. [A later paper by other researchers](https://arxiv.org/pdf/1612.02314) reports participants turning their work email notifications back on once the study was over, many of them for that same reason.
+
+So a pop-up does a small job. It tells you whether anything has happened. Switch it off, and that job is still there, so this article gives it to two other things: a short list of people whose mail can still reach you, and set times for looking at the rest.
+
+## What each version of Outlook can do
+
 To tell which Outlook you have on Windows, look for **Settings** on the ribbon. New Outlook has it there and classic does not. For the setting we suggest for each kind of alert, go to [which alerts to keep](#which-alerts-to-keep).
 
 Alerts only decide whether you hear about an email. To change where it lands, use [Outlook rules](/blog/best-outlook-rules/). For other mail apps and devices, see [how to turn off email notifications](/blog/turn-off-email-notifications/).
-
-## What each version of Outlook can do
 
 This is what Microsoft's help pages said in December 2026:
 
@@ -110,6 +116,8 @@ Switching Outlook off in your phone's own settings silences the calendar as well
 
 Write your list before touching the settings, and try to keep it under ten names. Ask of each one: when did they last email something that could not wait until lunch? The list might include your manager, a client whose contract is up for renewal, and the address your outage alerts come from.
 
+It can also change with the calendar. In the last week of a quarter, a finance manager called Colette might have four entries: the CFO, the external auditor, the payments desk at the bank, which closes at 3:00, and the shared invoices@ mailbox. The sales director writes more often than any of them, and he isn't on the list, because nothing he sends has ever been needed before lunch. On the day she stars the auditor, she also puts a note in her calendar to take him off again when the books are closed.
+
 ### On your phone: favorite people
 
 1. In Outlook mobile, open the person's profile card and [select the star](https://support.microsoft.com/en-us/outlook/optimize-the-outlook-mobile-app-for-your-ios-or-android-phone) at the top.
@@ -159,9 +167,25 @@ If you answer support@ or invoices@, add that mailbox to new Outlook as an accou
 
 These are suggestions. If your job is to answer a support queue as it arrives, keep that mailbox loud and quiet the others. Silence does not suit everyone either, and [the studies on turning alerts off](/blog/turn-off-email-notifications/) point both ways.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, goes quiet on purpose when work piles up, and he attaches one condition:
 
-The heads-up can be one line, in chat or by email: "I've turned off email alerts, and I look at my inbox at 9:30, 1 and 4:30. For anything faster, please call."
+> "Put devices on 'do not disturb': the last thing I need when I'm feeling overwhelmed is more stimulation. Going dark for a while is helpful (but only after I give people a heads up about when they can expect the work to be done)."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So the heads-up comes first and the silence second. One line will do, in chat or by email: "I've turned off email alerts, and I look at my inbox at 9:30, 1 and 4:30. For anything faster, please call."
+
+If your manager isn't sure about it, ask a question with a definite answer: "Which email this month would have been too late at 1:00?" If there was one, star whoever sent it. If neither of you can think of one, that settles it.
+
+### Are you the kind who checks more?
+
+In the Microsoft study, some people focused better without pop-ups and some went looking. Two ordinary days will show you which kind you are. On the first, leave your alerts on and put a mark on a sheet of paper whenever you open the inbox. On the second, switch them off and count again.
+
+| Second day compared with the first | What to do |
+| --- | --- |
+| Fewer marks | Leave the alerts off and keep your set times |
+| About the same | Look at what still sends you there. It may be the taskbar icon, or an open tab |
+| More marks | Next to each mark, write what you hoped to find. If it was a person, star them. If it was nothing in particular, look once an hour this week and every two hours the next |
 
 ## Mute Outlook for part of the day
 
@@ -175,7 +199,7 @@ Do you have a meeting during a focus session? While Do not disturb is on, Window
 
 If evenings are the problem, [email after hours](/blog/email-after-hours/) looks at the effect of being always reachable and how to agree limits with your team.
 
-<!-- cta -->
+> Outlook can mute the alert, and the mail still lands one message at a time. BearlyMail saves up what isn't urgent and brings it in at the times you set, two to four times a day. [Try BearlyMail free](/login)
 
 ## If something still gets through (or nothing does)
 
@@ -192,7 +216,7 @@ If the notification control in Windows is grayed out, your administrator may hav
 
 **One email arrived without an alert.** On your phone, look in the Other tab. In classic Outlook, look at your rules, because you may not get a Desktop Alert for a message that a rule moves out of the inbox. If mail from someone matters, leave it in the inbox and [give it a color](/blog/best-outlook-rules/) instead.
 
-**You check anyway.** Turning off alerts removes the prompt, and the habit can outlast it. Between checks, switch Outlook to the calendar. The inbox is out of sight, and your reminders and alert rules keep working because Outlook is still open. For more, see [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/).
+**You check anyway.** So did some of the people in the Microsoft study. Turning off alerts removes the prompt, and the habit can outlast it. Between checks, switch Outlook to the calendar. The inbox is out of sight, and your reminders and alert rules keep working because Outlook is still open. For more, see [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/).
 
 ## Set it up in ten minutes
 
@@ -204,6 +228,24 @@ If the notification control in Windows is grayed out, your administrator may hav
 6. After a week, look at what you actually missed, and add or remove a favorite accordingly.
 
 More settings worth changing are in the [Outlook guides](/blog/category/outlook/).
+
+## How BearlyMail covers for the pop-ups you switched off
+
+With the pop-ups gone, one question is left: has anything come in that I should know about? BearlyMail answers it without making a sound. It's our own product, an email client that you open in the browser, on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. Here is how a day in Colette's quarter-end week might go, with Outlook's mail alerts off and deliveries set for 9:30, 1:00 and 4:30.
+
+**9:30.** The first delivery is in. Triage, the view for new mail, opens on the most important part and says how much there is behind it: "5 of 44". She stars the auditor's list of questions, which moves it to Action, the list of what she owes people. The system notices and newsletters are grouped by category, so **Archive All** clears each group in one go.
+
+**11:10.** A supplier she has never dealt with writes that a payment has bounced and that today's shipment is on hold. No list of favorites would have had this sender on it. BearlyMail scores every email, whoever sent it. Under **Settings**, **Guide Our AI**, Colette has written that failed payments are urgent, so it should score high, and anything at 75 or more isn't held. It's in Triage within minutes.
+
+**11:30.** Between two calls, she looks. The supplier's email is there, marked "Urgent - delivered early". Nothing else has come in, and the next batch, says the bar at the top, is due at 1:00. That is the pop-up's job done, in one look.
+
+**4:30.** She opens the auditor's questions in Action, where a suggested reply is waiting. She changes two lines. One answer still has to come from the bank, so she ticks "I still need to take action" before she sends it, and the thread stays on her list.
+
+Three things stay in Outlook. Meeting reminders do, because BearlyMail doesn't connect to Outlook's calendar. So do the favorites on her phone, because BearlyMail has no alerts of any kind and couldn't make it buzz for the CFO. And invoices@ stays too, because there's no shared inbox. Held mail is still visible in Outlook as well, so she leaves Outlook open on the calendar and reads her mail in BearlyMail.
+
+Ask IT before you connect a work mailbox. The trial is 7 days without a card, about the length of a quarter-end, and plans start at $5 a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -224,3 +266,5 @@ More settings worth changing are in the [Outlook guides](/blog/category/outlook/
 - Microsoft Support (2026). [Notifications and Do Not Disturb in Windows](https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows).
 - Microsoft Support (2026). [Sync a shared mailbox in new Outlook](https://support.microsoft.com/en-us/outlook/sharing/sync-a-shared-mailbox-in-new-outlook).
 - Microsoft Support (2026). [What's new in new Outlook for Windows](https://support.microsoft.com/en-us/outlook/getstarted/what-s-new-in-new-outlook-for-windows).
+- Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://www.microsoft.com/en-us/research/publication/notifications-and-awareness-a-field-study-of-alert-usage-and-preferences/). Proceedings of CSCW 2010. We read the abstract.
+- Pielot, M., & Rello, L. (2017). [Productive, anxious, lonely: 24 hours without push notifications](https://arxiv.org/pdf/1612.02314). Proceedings of MobileHCI 2017.

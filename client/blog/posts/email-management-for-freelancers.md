@@ -1,6 +1,6 @@
 ---
 title: "Email Management for Freelancers and Consultants"
-description: "Email management for freelancers and consultants: four lanes for clients, inquiries, money and the rest, with reply templates and boundaries to copy."
+description: "Email management for freelancers and consultants: four lanes for clients, inquiries, money and the rest, with reply templates and a Friday routine to copy."
 date: 2026-12-25
 category: email-at-work
 keyword: email management for freelancers
@@ -9,6 +9,7 @@ imageAlt: "A silver laptop on a wooden desk beside a stack of papers, with a sec
 takeaways:
   - "Sort by what the email does for your business: current clients, new inquiries, money, and everything else."
   - "When several clients write at once, start with whoever is stuck and has the least time left."
+  - "Good news is the risky mail. Ask for the scope and check your weeks before you say yes to a referral."
   - "Use a saved template for inquiries so a new lead gets a useful answer the same day, even in a busy week."
   - "Set reply times and an urgent channel in your welcome email, before a client has formed other expectations."
   - "Do invoices, quotes and quiet follow-ups in one short weekly session, but keep bank and tax alerts where you will see them every day."
@@ -23,18 +24,23 @@ faq:
     a: "Yes, in most cases. A separate address keeps client messages away from personal mail, makes records easier to find at tax time, and lets you close work at the end of the day. A custom domain looks more established, but a dedicated free account is still better than mixing everything."
   - q: "How do I follow up on an unpaid invoice by email?"
     a: "Keep it short and factual. Give the invoice number, amount, due date and payment link, attach the invoice again, and ask for a payment date. Send the first note a day or two after it falls due. Assume an oversight at first, and make later messages firmer."
-quote: "\"One small extra\" is rarely one and rarely small. I used to agree on the spot. Now anything bigger than half an hour has to wait until tomorrow before I say yes, and it's surprising how many brilliant ideas look less brilliant by then."
-cta:
-  heading: "Keep track of the quotes you're waiting on"
-  text: "BearlyMail's Follow Up view lists the threads where someone owes you a reply, which covers quotes and late invoices. It can draft the nudge as well, for you to edit and send."
-  inline: "Templates make the reply quick. BearlyMail keeps other mail quiet while you work: it scores each email, lets anything at 75 or above through right away, and holds newsletters and pitches for two to four deliveries a day."
 ---
 
-Email management for freelancers and independent consultants works best when the inbox is sorted by what each message does for the business. Four lanes cover nearly everything: current clients, new inquiries, money, and the rest. Check the first two at two or three set times a day, do the money work once a week, and let everything else wait.
+Good news can sink a freelancer. Happy clients kept recommending Jeremy Nagel, who later founded BearlyMail, until he had fifteen projects at once and some of them were in serious trouble. Email management for freelancers and independent consultants is how you see that coming, and it comes down to four jobs: keep current clients moving, win the next piece of work, get paid, and ignore the rest. Give each job its own lane in your inbox. Check the first two at two or three set times a day, do the money once a week, and let everything else wait.
 
-A solo business has no sales team, accounts department or receptionist. A revision request, a quote inquiry, a card receipt and a tax notice all land in one inbox while you are trying to do the work clients pay for.
+If you have five minutes now, save [the inquiry template](#how-do-you-handle-inquiries-without-losing-the-day) with your own starting price in it. If you have ten, start with what those fifteen projects taught Nagel.
 
-If you have five minutes now, save [the inquiry template](#how-do-you-handle-inquiries-without-losing-the-day) with your own starting price in it.
+## Fifteen projects at once
+
+Before he founded BearlyMail, Jeremy Nagel was a freelance software developer. His clients were happy, and happy clients talk. This is what came of it:
+
+> "I really enjoyed freelancing..at least at first. My initial clients recommended me for other projects and I started getting more interest than I could handle on my own. Some of the projects were also getting pretty complicated. I decided to hire subcontractors to help. At first it went ok but after a year, I had six people working for me and fifteen simultaneous projects. With a smaller workload, I'd been able to jump in and fix things if the subcontractors couldn't do it. Now that was impossible because there were too many plates spinning yet projects were having major issues."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+There is no villain in that story. The trouble arrived as good news, one introduction at a time, and it is easy to see how each yes made sense on its own. His verdict: "I would have been better off saying no to a few of the projects and getting the team right before I expanded."
+
+In a company, three people would have stood between those emails and the work. A salesperson asks what the job involves and what it's worth. A project manager looks at the calendar and says "March". Someone in accounts notices when nobody has paid. A freelancer has an inbox, and answers it between other things. The four lanes put those people back.
 
 ## The four lanes
 
@@ -45,11 +51,11 @@ If you have five minutes now, save [the inquiry template](#how-do-you-handle-inq
 | Money | Invoices, receipts, payment notices, tax | Glance at subject lines daily, do the work once a week | Nothing overdue without a follow-up |
 | Everything else | Newsletters, tool updates, cold pitches | When you feel like it | Unsubscribe or archive |
 
-The targets are suggested conventions, so choose windows you can keep in your worst week.
+Choose windows you can keep in your worst week. A promise of two hours that you keep half the time is worse for a client than a promise of one day that never slips.
 
 ### When several clients write at once
 
-Take a hypothetical Tuesday for a consultant with four clients. Eleven emails are waiting at 9:00:
+Picture a Tuesday for a consultant with four clients. Eleven emails are waiting at 9:00:
 
 - Client A needs a yes on the agenda before an 11:00 workshop.
 - Client B wants "a quick look" at something outside the contract.
@@ -77,7 +83,7 @@ Skip the folder for every project, because [search finds old mail at least as we
 
 ## How do you handle inquiries without losing the day?
 
-Inquiries arrive when you are busy, so the reply sits. Two saved templates turn it into a quick choice: interested or booked.
+Inquiries arrive when you are busy, so the reply sits. Or worse, it goes out in ten seconds: "Sure, happy to help!" Answer the same day, and commit later. Two saved templates make that easy, because the only thing left to decide is whether you are interested or booked.
 
 In Gmail on a computer, [turn on Templates](https://support.google.com/mail/answer/14864208?hl=en) under Settings, See all settings, Advanced. Outlook can [save templates too](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) if your account has a qualifying Microsoft 365 subscription. If yours does not, a notes file you copy from does the job.
 
@@ -95,6 +101,8 @@ In Gmail on a computer, [turn on Templates](https://support.google.com/mail/answ
 
 Stating a starting price early feels uncomfortable. It also ends the conversations that were never going to work before either of you has spent an hour on them.
 
+Notice what the template leaves out. It says "something I can help with" and never "yes". Before you send a quote, look at your calendar for the weeks in question and count the days that are truly empty. If the answer is none, you are not turning down money. You are choosing which client gets your best work.
+
 **The "fully booked" reply:**
 
 > Thanks for thinking of me. I'm booked until [month]. If that timing works, I can pencil in a start date for you. If you need someone sooner, [name] does similar work and may have space.
@@ -103,7 +111,7 @@ Ask the person you name before you send people their way.
 
 For work you do not want, [how to say no by email](/blog/how-to-say-no-by-email/) has wording, and there is a wider set in [email reply templates](/blog/email-templates-for-common-replies/).
 
-<!-- cta -->
+> Templates make the reply quick. BearlyMail keeps other mail quiet while you work: it scores each email, lets anything at 75 or above through within minutes, and brings newsletters and pitches in two to four batches a day. [Try BearlyMail free](/login)
 
 ## Set client boundaries in the first email
 
@@ -137,7 +145,11 @@ Small requests arrive as "one quick thing". Reply with the cost attached:
 
 Wait for a written yes before you start. If the request came up on a call, send the same lines afterward, so that the price, the new date and the approval sit in one thread.
 
-<!-- quote -->
+The client is only half of the problem. The other half is the voice in your own head that has already said yes:
+
+> "'I'll knock that over in an hour', I say to myself without asking sufficient clarifying questions to fully understand the scope. It may actually be true that I could do it in an hour but I've neglected to consider that the other projects and meetings I've already committed to mean that I don't have an hour of spare time for several weeks."
+>
+> Jeremy Nagel, Founder of BearlyMail
 
 ## Money: one weekly session
 
@@ -151,11 +163,28 @@ Pick a fixed slot, such as Friday at 2 pm, and work through the same list.
 6. Look through your sent mail for promises you made and have not kept.
 7. Check your spam folder for stray inquiries.
 
+### What you're waiting for, and when to chase it
+
+A freelancer's money hides in threads where the next move belongs to someone else. Write those down as a list, because an unanswered quote makes no noise.
+
+| You're waiting for | First nudge | What to write |
+| --- | --- | --- |
+| A yes to your quote | After a week | "Is this still on your list for March? If the budget has changed, I can suggest a smaller first step." |
+| Feedback on a draft | The day after the agreed date | "I'm holding Thursday for your changes. If they come later, the launch moves to the 20th." |
+| A login or a file | After two days | "I can start as soon as I have access. Without it, Monday's start moves." |
+| Payment | A day or two after the due date | The note below |
+
+Each of those lines says what happens next if nothing changes. That is what gets a busy client to act, and nobody has to feel told off.
+
 For a late invoice, try this first:
 
 > Hi [name], a quick note that invoice [number] for [amount] was due on [date]. I've attached it again with the payment link. Could you let me know when it will be paid? Thank you.
 
-If that gets no reply, the timing and wording for the next message are in [how to follow up after no response](/blog/follow-up-email-after-no-response/). When you are the one paying and an email brings new bank details, first call the supplier on a number you already have.
+If the polite note doesn't work, be specific, and don't stop at the first no. In May 2019 the freelance journalist Wudan Yan came home from four weeks away to find about $5,000 overdue from three publications, about what she has to bring in each month to cover tax, rent and card bills. She emailed one of them an invoice for a late fee: 20%, or $200. Five days later, with no answer, she wrote again. The publication replied that it didn't pay late fees. So she wrote a third time, pointed to New York City's Freelance Isn't Free Act and attached the invoice once more. Two days later it agreed to pay the fee, as an exception, and the money arrived on June 11 ([her account](http://www.wudanyan.com/late-fee)).
+
+The email that worked named a law and had the invoice attached again. There was nothing in it to apologize for. The law she used is a New York one, so check your contract and your local rules before you quote anything.
+
+If your second message gets no reply either, the timing and wording for the next one are in [how to follow up after no response](/blog/follow-up-email-after-no-response/). When you are the one paying and an email brings new bank details, first call the supplier on a number you already have.
 
 **Keep the records.** Archive invoices and agreements instead of deleting them, and save copies outside your mailbox. In the United States, the [IRS](https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records) generally expects you to keep records that support a tax return for three years after you file it, and longer in some cases. Other countries have their own rules, so check with your tax authority or an accountant.
 
@@ -189,8 +218,24 @@ Little is at risk between sessions: clients with an emergency know to call, and 
 
 For more guides by role, see the [email at work](/blog/category/email-at-work/) section.
 
+## How BearlyMail runs the four lanes for you
+
+BearlyMail is our own product: an email client that runs in your browser on top of the Google Workspace, Microsoft 365 or Zoho Mail account you already use. Your address stays the same. Here is what it does with each lane.
+
+- **Clients.** Add your main contacts as VIPs and list your current projects under Guide Our AI. Every email then gets a priority score with those in mind, so the agenda that needs approval by 11:00 should sit well above the long thread you're only copied on. Email that scores 75 or more, and anything time-critical, comes through between deliveries. You can also set a rule that sends everything from a client's domain to the Clients category.
+- **Inquiries.** A new lead comes from an address you've never seen, which is why filters miss it. BearlyMail sorts by what a message says. Create an Inquiries category described as "new leads, referrals and quote requests", and star the ones you want. A suggested reply is waiting when you open the thread. You can also describe the answer you want in a sentence, such as "thank them, ask for the deadline, the budget and who approves it", then edit the draft and send it.
+- **Money.** When you send a quote, set "Expect a reply within" to 7 days. For an invoice, type a day just after it falls due, such as "the 15th". The thread leaves your list until then. If nobody has answered, it turns up in Follow Up, where you can have a polite nudge drafted. Look at your bank account before you send it, because clients who pay don't always write to say so. The check that runs when you press send looks for a tone that might land badly, and by the third reminder you may be glad of it.
+- **Everything else.** Newsletters, tool updates and cold pitches wait for the next of your two to four deliveries a day, at hours you choose, so your paid hours stay quiet. The Newsletter Subscriptions page lists the mailing lists that wrote to you in the last 90 days, busiest first. Tick the ones you never read and unsubscribe from them together.
+
+A few things it won't do. It has no saved templates, so keep your two inquiry replies in a notes file. There is no phone app, although it works in a phone's browser. Nothing will buzz when an urgent email lands, so give clients your number for real emergencies, as the welcome email above suggests.
+
+You can try all of it for 7 days without a card. After that, the Starter plan is $5 a month, or you can stay on without paying and have the AI look at 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Yan, W. (2019). [The essay on her late fees](http://www.wudanyan.com/late-fee). wudanyan.com.
 - Internal Revenue Service. [How long should I keep records?](https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records)
 - Google. [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en), [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en), [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en) and [Schedule emails to send](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Microsoft. [Manage email messages by using rules](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook), [create email templates](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) and [delay or schedule sending](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook). Microsoft Support.

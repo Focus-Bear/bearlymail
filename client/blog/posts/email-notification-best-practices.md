@@ -8,6 +8,7 @@ keywords: [best email notifications, email alert settings, VIP email alerts, ema
 imageAlt: "A shiny chrome service bell on a dark counter in sunlight"
 takeaways:
   - "Let an email interrupt you only if it needs action within the hour and email is how you would hear about it."
+  - "Before you tune any alert, find the tool that sends you the most mail and turn it down in that tool's own settings."
   - "Decide per layer: sound, banner, badge and summary each cost a different amount of attention."
   - "In one experiment with 237 smartphone owners in India, getting phone notifications in three batches a day went with lower stress, while getting none raised anxiety."
   - "Name VIPs by role and keep the list to about five. Then switch off alerts for everyone else, or the list changes nothing."
@@ -21,16 +22,19 @@ faq:
     a: "High priority only is a setting in the Gmail app. Google decides which messages need immediate attention, and you can't control which ones qualify. With VIP alerts in Apple Mail, you name the senders yourself and turn off the account's other alerts, so only those people get through. Choose VIPs when it matters exactly who can reach you."
   - q: "Is it better to turn off all notifications or batch them?"
     a: "Batching has the better evidence. In a 237-person experiment, people who received their phone notifications three times a day reported less stress and a better mood than people who got them as usual. Those who received none felt more anxious. The study covered every kind of notification, so email alone may differ. Try batches for a week and judge for yourself."
-quote: "Slack was my version of this. I loved getting that badge to zero, and it was the same loop as email. These days I use a cut-down web version with no channel list down the side. I can message one person and leave, and I never find out what I'm missing, which is the idea."
-cta:
-  heading: "Let priority decide what has to wait"
-  text: "BearlyMail holds non-urgent email and brings it to you at two, three or four set times a day. You pick the times, so fewer messages turn up while you are doing something else."
-  inline: "A VIP list only covers people you thought to add. BearlyMail gives every email a priority score, and one from a stranger skips the wait if it reaches 75. It sends no alerts, though, so keep the VIP list for anything that has to make a noise."
 ---
 
 Email notification best practices come down to one rule: let a message interrupt you only if it needs action within the hour and email is the way you would hear about it. Give that small group of senders a sound or a banner on one device. Move everything else to a badge, a scheduled summary, or nothing at all.
 
 To skip the reasoning, copy one of [three setups](#three-setups-to-copy). If you want every alert off, [turn off email notifications](/blog/turn-off-email-notifications/) has the menus for each device. And if you are deciding what your own product should send, there is [a list for senders](#if-your-product-sends-the-notifications) at the end.
+
+## Hundreds of emails a day, from one sender
+
+GitHub was sending Jeff Geerling hundreds of emails a day. Geerling is a software developer and blogger, and when he [wrote about his inbox in 2016](https://www.jeffgeerling.com/blog/2016/i-hit-inbox-zero/), it had gone more than three years without being empty. Every holiday weekend and every new project filled it up a little more.
+
+He set himself a goal of zero by the end of the July 4th weekend, and he made it. It wasn't because people had stopped writing. More email arrived every day as he got closer, and he was getting about 120 a day, not counting spam. What he had done was switch off almost all of those GitHub notifications. He dealt with email in the morning and in the evening, and messages about his projects waited in a folder that he emptied once or twice a day. On notifications in general he wrote: "There's just too much noise."
+
+The part worth copying is where he made the cut. Sounds, badges and VIP lists decide how an email reaches you, and they are no match for a tool that sends hundreds. So before you touch anything on your phone, look through yesterday's mail, find the sender that wrote most often, and turn it down in its own settings. Then put what's left through the two questions below.
 
 ## The two-question test for any email alert
 
@@ -54,7 +58,7 @@ Here is how common mail does on that test.
 | Supplier invoices and receipts | No | Yes | Off |
 | Vendor newsletters and cold sales email | No | Yes | Off |
 
-Your own table will differ, so fill one in. Add a row for a school or a caregiver only if email is how they would reach you in an emergency. If GitHub and Jira send most of your mail, [trim them at the source](/blog/engineering-manager-email/) before you touch the alerts.
+Your own table will differ, so fill one in. Add a row for a school or a caregiver only if email is how they would reach you in an emergency. GitHub mail like Geerling's scores "rarely" and "no", hundreds of times a day. If GitHub or Jira is your noisiest sender too, the guide to [email for engineering managers](/blog/engineering-manager-email/) has the settings to change.
 
 ## What the research supports
 
@@ -90,7 +94,13 @@ A banner shows the sender and often the first lines, which is enough to start yo
 
 A badge has no sound, so it is easy to forget that it is a notification at all. It works as a standing prompt. Apple Mail offers a compromise if you use its categories, which need iOS 18.2 or later: the badge can [count only unread mail in Primary](https://support.apple.com/en-us/108412), leaving promotions out of the number. If the number bothers you even then, turn it off. We look at the psychology of the number in [does your unread count matter](/blog/unread-email-badge-stress/).
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, doesn't trust himself with the number at all:
+
+> "Willpower alone isn't enough for me to resist tech distractions. If I saw work emails come through, I'd get sucked back in. I wrote a browser extension to hide the unread count on the left sidebar so I wasn't tempted."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+You don't have to write software to copy him. Turn the badge off on your phone, and close the mail tab when a session ends, so that there is no number in sight.
 
 ### Summaries
 
@@ -104,11 +114,13 @@ A VIP list is the most useful setting in this guide. It fails when it grows, so 
 
 **Name roles before people.** Write "my manager, the client whose project ships this month, the lawyer on the open contract", then add the addresses. Roles make it obvious when someone should come off.
 
-**Cap it at five or so.** The cap is a judgment call, not a research finding. Its purpose is to force a choice.
+**Cap it at five or so.** The point of a cap is to force a choice. When a sixth person deserves a place, decide who comes off.
 
 **Silence everyone else.** Adding a VIP switches an alert on. It does not switch the others off, so you have to do that separately.
 
 **Test it.** Ask one VIP to send you a message, and confirm that it breaks through while an ordinary email does not.
+
+**Give short-term VIPs an end date.** A launch can earn somebody a place for two weeks. Write the date beside the role, as in "design agency, until the 30th", and take them off when it comes.
 
 **Review it on the first of the month.** Projects end and clients change. Two minutes is plenty.
 
@@ -123,7 +135,21 @@ How to build it depends on your app:
 
 A hand-built list gives you direct control and costs only the setup time. Its weak spot is the urgent message from someone who isn't on it, so people should still know they can call you.
 
-<!-- cta -->
+> A VIP list only covers people you thought to add. BearlyMail scores every email, strangers' included, and lets the urgent ones in ahead of the rest. It makes no noise about it, so keep the list as well. [Try BearlyMail free](/login)
+
+### What to tell people
+
+A VIP list works better when the people on it know they are there:
+
+> You're one of five people whose email still makes a sound on my phone. If something needs me within the hour, write and I'll see it. If I don't answer, call.
+
+Everyone else gets your hours:
+
+> I read email at 11:30 and 4:00. If something can't wait until then, please call me.
+
+And if your manager would rather you kept every alert on, explain what that does to the ones that matter:
+
+> Right now my phone buzzes for a webinar invitation the same way it buzzes for you. I'd like to keep the alerts for you and our two launch customers and turn off the rest, so that when it goes, I know it's one of you. Could we try that until the end of the month?
 
 ## Match your settings to your devices
 
@@ -161,12 +187,13 @@ If you have ADHD and find alerts especially hard to ignore, start with [what to 
 
 ## Set it up in 15 minutes
 
-1. Write down up to five VIPs, by role.
-2. Pick the one device that may interrupt you.
-3. On every other device, turn mail alerts off.
-4. On the chosen device, give VIPs a banner and a sound, and switch off alerts for all other mail.
-5. Ask one VIP to send you a test.
-6. Set a reminder for two weeks from today with one question: did I miss anything that mattered? Adjust the list if you did.
+1. Find the sender that wrote most often yesterday and turn it down in its own settings.
+2. Write down up to five VIPs, by role.
+3. Pick the one device that may interrupt you.
+4. On every other device, turn mail alerts off.
+5. On the chosen device, give VIPs a banner and a sound, and switch off alerts for all other mail.
+6. Ask one VIP to send you a test.
+7. Set a reminder for two weeks from today with one question: did I miss anything that mattered? Adjust the list if you did.
 
 More ways to defend your working hours are in [focus and batching](/blog/category/focus-and-batching/).
 
@@ -176,8 +203,24 @@ The same two questions work from the sender's side. Email someone straight away 
 
 1. **The subject line says what happened and what to do.** "Payment failed for invoice 1182: update the card by Friday" lets someone decide from the lock screen. "Action required" makes them open it.
 2. **The reader can see why they got it.** GitHub [adds a Cc address that names the reason](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers), such as `review_requested@noreply.github.com`, and people can filter on it.
-3. **Each type of event can be set to immediate, daily digest or off.** A single switch leaves people choosing between all of it and none.
+3. **Each type of event can be set to immediate, daily digest or off.** A single switch leaves people choosing between all of it and none, and somebody who gets hundreds a day will choose none. Geerling came close.
 4. **Promotions go out separately,** so that someone can unsubscribe from them and still hear that a payment failed.
+
+## How BearlyMail works alongside your VIP alerts
+
+Sound, banner, preview, badge, summary: BearlyMail, our own product, has none of the five layers. It is an email client you open in the browser, over the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have. That makes it no use for the few emails that must reach you within the hour, and a good home for all the others. Here is how the focused maker from the setups above would use the two together.
+
+1. **Leave the VIP alerts where they are.** The mail app on the phone keeps its banner and sound for five people. BearlyMail doesn't replace that.
+2. **Give BearlyMail the same five names.** They go under Settings, Guide Our AI, along with your current projects and what counts as urgent. VIPs score higher. That is a push and not a pass, so your lawyer's newsletter can still wait.
+3. **Set two deliveries, at 11:30 and 4:00,** to match the maker's two sessions. Mail that isn't urgent is held until then.
+4. **Clear the tool mail in one go.** It arrives grouped by category, so whatever GitHub and your other tools still send sits together, like the folder Geerling cleared once or twice a day. Press Archive All. Do that a few times without opening anything, and BearlyMail offers to archive the category for you from then on.
+5. **Correct it for a week.** Some email won't wait for 11:30. Anything with a score of 75 or more, and anything time-critical, gets in within minutes and is marked "Urgent - delivered early". If something trivial gets that treatment, click its score, look at the reasons and fix it.
+
+Then check your phone. Its mail app gets every email the moment it arrives, whether BearlyMail is holding it or not, so all the alerts except your five have to be off there. BearlyMail itself has no phone app. You can open it in the phone's browser.
+
+The trial is free for 7 days, with no card. For the focused maker that is ten email sessions, which should be enough to judge it by. Starter is $5 a month after that, or carry on without a plan and have the AI read 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -185,6 +228,7 @@ The same two questions work from the sender's side. Email someone straight away 
 - Apple. [Customize your Mail notifications on your iPhone or iPad](https://support.apple.com/en-us/108412) and [Use mailboxes to organize email messages](https://support.apple.com/en-us/104971). Apple Support.
 - Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). [Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being](https://doi.org/10.1080/15213269.2024.2334025). Media Psychology, 28(1), 162-188.
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
+- Geerling, J. (2016). [I hit inbox zero!](https://www.jeffgeerling.com/blog/2016/i-hit-inbox-zero/) jeffgeerling.com.
 - GitHub. [Email notification headers](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers). GitHub Docs.
 - Google. [Turn Gmail notifications on or off: Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) and [computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010, 27-30.

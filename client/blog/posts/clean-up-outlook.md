@@ -9,7 +9,8 @@ imageAlt: "Close-up of a pile of shredded printed paper"
 takeaways:
   - "Decide which problem you have. A crowded inbox needs archiving. A full mailbox needs deleting, because archived mail still takes up space."
   - "In fifteen minutes you can flag what is still open, archive everything older than 30 days and sweep three senders that only advertise."
-  - "Sweep clears one sender at a time in new Outlook and on the web. Do not use it to delete mail from a supplier or bank that also sends you bills."
+  - "Clear bulk mail by sender. Sweep, in new Outlook and on the web, helped one journalist clear 10,767 emails in a week."
+  - "Do not use Sweep to delete mail from a supplier or bank that also sends you bills."
   - "Classic Outlook has two tools of its own: Conversation Clean Up for long threads and Mailbox Cleanup for old or large items."
   - "Deleted mail counts toward your quota until you empty Deleted Items. On a work account you can usually recover it for 14 days after that."
 faq:
@@ -23,14 +24,19 @@ faq:
     a: "Sweep is not supported in classic Outlook for Windows. It is available in new Outlook, Outlook on the web and Outlook.com. Even there, it does not work from Junk Email, Drafts, Sent Items or Deleted Items. If you use classic Outlook with a work account, you can sign in to Outlook on the web and sweep from there."
   - q: "How long does Outlook keep deleted emails?"
     a: "On a Microsoft 365 work account, mail stays in Deleted Items until you or a company policy removes it, because Microsoft sets no time limit by default. Once it has left that folder you can usually recover it for 14 days, or for up to 30 if your administrator has extended the period. Outlook.com clears Deleted Items after 30 days."
-quote: "I keep a blank sheet of paper next to me for stray thoughts, and a big clean-up produces plenty of them. Every old email is an invitation to go and do something else. Write it on the paper and keep clearing."
-cta:
-  heading: "What happens to tomorrow's mail?"
-  text: "BearlyMail works on top of Outlook and Microsoft 365. New mail that can wait is held and delivered in batches, two, three or four times a day at times you pick, instead of trickling in between them."
-  inline: "Sweep and Archive deal with mail that is already here. For what arrives next, BearlyMail sorts each email into categories it learns from your mail and gives it a priority score, so you can start with the real requests."
 ---
 
-To clean up your Outlook inbox quickly, first flag anything that is still open, such as a customer's question or an unpaid invoice. Then archive everything older than 30 days, use Sweep to clear your noisiest bulk senders, and sort the small pile that remains. If you are here because of a "mailbox full" warning, archiving will not help, because archived mail still takes up space. Skip to Part 2, delete the largest messages and empty Deleted Items.
+To clean up your Outlook inbox quickly, first flag anything that is still open, such as a customer's question or an unpaid invoice. Then archive everything older than 30 days, use Sweep to clear your noisiest bulk senders, and sort the small pile that remains. If you are here because of a "mailbox full" warning, archiving will not help, because archived mail still takes up space. Skip to [Part 2](#part-2-clean-up-the-outlook-mailbox-to-free-space), delete the largest messages and empty Deleted Items.
+
+## 10,767 emails, one sender at a time
+
+Sean Endicott is a news writer at Windows Central and coaches American football in Nottingham, England. He had also let more than 10,000 emails pile up in Outlook, and it bothered him.
+
+He didn't go through them one by one. He used Sweep, a button that does the same thing to every email from one sender. By default it moves them all to Deleted Items. For his football team's mail he picked a folder instead. Then he moved on to another sender, and in one week [he cleared 10,767 emails](https://www.windowscentral.com/software-apps/how-i-deleted-10-767-emails-in-one-week-with-outlook). An update dated June 17, 2025 put the count above 14,000.
+
+He also set up rules and unsubscribed from mailing lists, and had a surprise on the way: at one point he had been subscribed to more than 100 websites.
+
+Ten thousand emails sounds like ten thousand decisions. Counted by sender, the job is far smaller, because a webinar company that has written to you 90 times needs only one. That's why the version below spends four of its fifteen minutes on just three senders.
 
 ## The fifteen-minute version
 
@@ -45,6 +51,20 @@ This fits between two meetings. The rest of the article explains each step and c
 
 With years of backlog, four minutes will not archive all of it. Start with last month's mail and work back, and leave the oldest for another day. Classic Outlook has no Sweep, so spend those minutes on one Clean Up Conversation, run on your longest thread, and on one new rule.
 
+### If you have years of mail, take a week
+
+Endicott's first 10,767 took him a week. You can spread yours over five days without giving up a morning for it:
+
+| Day | Spend fifteen minutes on | Stop when |
+| --- | --- | --- |
+| Monday | The table above | One reply has gone out |
+| Tuesday | Sweeping ten more senders | You have to think about whether you want a sender's mail |
+| Wednesday | Archiving by date, a month at a time | You have reached last January |
+| Thursday | [The largest messages](#remove-the-largest-messages-first) | The twenty biggest are saved elsewhere or gone |
+| Friday | Deleted Items: look for mistakes, then empty it. Write [three rules](#keep-outlook-clean-afterward) | The folder is empty and the rules are on |
+
+Friday's step is the hard one to reverse, so ask IT on Monday which mail you have to keep.
+
 ## Which Outlook cleanup tool do you need?
 
 | Tool | What it does | Where it exists |
@@ -57,7 +77,7 @@ With years of backlog, four minutes will not archive all of it. Start with last 
 
 The last column follows [Microsoft's feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) and the help pages linked below. Classic Outlook is the older Windows desktop app, which offers a **Try the new Outlook** switch in its top right corner. With a work or school account you can usually open the same mailbox in a browser and use Sweep there.
 
-**Before you delete anything from a work account,** check whether your organization has a records or retention policy. Archiving is the safer default until you know. If you have been asked to keep documents for a dispute or an audit, delete nothing until your legal or compliance team agrees.
+**Before you delete anything from a work account,** check whether your organization has a records or retention policy. There is [a message you can send IT](/blog/archive-vs-delete-email/) in our guide to archiving and deleting. Archiving is the safer default until you know. If you have been asked to keep documents for a dispute or an audit, delete nothing until your legal or compliance team agrees.
 
 ## Part 1: Clean up the Outlook inbox
 
@@ -74,7 +94,7 @@ Before you move anything, search the old pile for requests that are still open. 
 | `contract OR signature` | Documents that may be waiting for you to sign |
 | `hasflag:true` | Everything you have flagged so far |
 
-Flag whatever still needs you. You can archive a flagged message with the rest, because the last search in the table finds it in any folder. In a Microsoft 365 mailbox it also [shows up as a task in Microsoft To Do](/blog/outlook-email-to-task/). Then:
+Flag whatever still needs you. If that includes a question a customer asked in May, two lines will do, and [the wording is here](/blog/sorry-for-the-late-reply/). You can archive a flagged message with the rest, because the last search in the table finds it in any folder. In a Microsoft 365 mailbox it also [shows up as a task in Microsoft To Do](/blog/outlook-email-to-task/). Then:
 
 1. Sort the inbox by date.
 2. Select the messages older than your cutoff: click the first one, hold **Shift** and click the last. With thousands of messages, work through a month or so at a time.
@@ -87,27 +107,35 @@ If you would rather declare the whole backlog closed and tell people so, read [E
 
 ### Step 2: Sweep bulk senders (new Outlook, web, Outlook.com)
 
-[Sweep](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) works on one sender at a time.
+[Sweep](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) works on one sender at a time, which is how Endicott got to 10,767. If you can't think where to start, look for the software you tried for a week, the conference you went to once, the job board from the last hiring round and whoever sold you the office chairs.
 
 1. Select a message from the sender.
 2. Select **Sweep** on the ribbon.
 3. Choose what to do. Options include deleting all incoming mail from that sender, keeping only the latest message, deleting mail older than 10 days, and moving it all to a folder you pick.
 4. Confirm with **Sweep** or **OK** (the label varies).
 
-**Check what else the sender mails you first.** Sweep goes by sender and does not look at the content. A supplier, bank or airline may send promotions, receipts, bills and booking changes from one address, and Sweep would treat them all alike. For those, unsubscribe from the promotions and leave the address alone.
+**Check what else the sender mails you first.** Sweep goes by sender and does not look at the content. A supplier, bank or airline may send promotions, receipts, bills and booking changes from one address, and Sweep would treat them all alike. For those, unsubscribe from the promotions and leave the address alone. If there is nothing to unsubscribe from, ask:
+
+> Could you take this address off your marketing emails, and keep sending invoices and service notices? If both go out from the same system, which address should I give you for each?
 
 Match the option to the sender:
 
 - **Keep only the latest** suits a nightly build report or a daily dashboard summary, where yesterday's copy is worthless.
 - **Delete older than 10 days** suits webinar invitations and vendor promotions, from an address that sends nothing else.
-- **Move to a folder** suits the vendor newsletter you do read, and anything your company has to keep.
+- **Move to a folder** suits the vendor newsletter you do read, and anything your company has to keep. It's also what Endicott did with his football team's mail.
 - **Delete all incoming** suits a sender you never want again and cannot unsubscribe from.
 
 Mail that Sweep deletes goes to Deleted Items, so you can still fetch a mistake back until that folder is emptied. Ongoing sweeps [run once a day](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web), which means that new mail from the sender can sit in your inbox for some hours. If you want it gone on arrival, use a rule.
 
 For a sender you recognize, unsubscribing is the longer-lasting fix. [The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/) covers when the link is safe to click.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, once did the same thing with people, which is harder:
+
+> "At one point, I had 1500+ 'friends' on Facebook and more than 4000 'connections' on LinkedIn, yet I hadn't actually spoken to most of them in several years. The concept of staying in touch with 1500 people felt overwhelming. I trimmed it down to the 150 people I had been close to in the past."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+About one in ten stayed. Senders are easier, because a webinar company won't take it personally. Go down last month's mail and ask of each name whether you'd notice if it stopped. If you wouldn't, sweep it and unsubscribe.
 
 ### Step 3: Collapse long threads (classic Outlook)
 
@@ -129,7 +157,7 @@ Microsoft's current pages for new Outlook and the web do not document this comma
 
 What remains is mostly recent mail from real people. Go through it once, newest first, and give each message a decision: delete it, archive it, answer it if that takes under two minutes, or flag it. Do not open a message and leave it where it was. [How to Reach Inbox Zero in Outlook](/blog/outlook-inbox-zero/) sets out that process with keyboard shortcuts.
 
-<!-- cta -->
+> Still digging for the real requests? BearlyMail opens on the high-priority part of your mail, with a count such as "3 of 499", and keeps the rest behind a button until you ask for it. [Try BearlyMail free](/login)
 
 ## Part 2: Clean up the Outlook mailbox to free space
 
@@ -166,7 +194,7 @@ In classic Outlook, [Mailbox Cleanup](https://support.microsoft.com/en-us/outloo
 
 ### Empty Deleted Items last
 
-Deleted and swept mail keeps counting toward your quota while it sits in Deleted Items. On work plans Microsoft sets [no time limit on that folder](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits) by default, so it can hold years of mail. Look through it for mistakes, then right-click it and select **Empty** (new Outlook and web), or use the empty option in Mailbox Cleanup (classic).
+Deleted and swept mail keeps counting toward your quota while it sits in Deleted Items. Sweep 10,767 emails out of your inbox, as Endicott did, and your mailbox is as full as it was before until that folder is emptied. On work plans Microsoft sets [no time limit on that folder](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits) by default, so it can hold years of mail. Look through it for mistakes, then right-click it and select **Empty** (new Outlook and web), or use the empty option in Mailbox Cleanup (classic).
 
 If you then miss something, act quickly. By default, a work account can recover mail for 14 days after it leaves that folder. [Microsoft's steps](https://support.microsoft.com/en-us/outlook/mail/recover-and-restore-deleted-items-in-outlook):
 
@@ -182,13 +210,33 @@ Classic Outlook can also move old mail into a separate data file on your compute
 ## Keep Outlook clean afterward
 
 - **Write three rules:** newsletters to one folder, routine tool notifications to another, and a color for mail you are only copied on. You can copy the conditions and actions for all three from [10 Best Outlook Rules for a Work Inbox](/blog/best-outlook-rules/).
-- **Sweep on sight.** When a sender that only advertises annoys you, sweep it then and there.
+- **Sweep on sight.** When a sender that only advertises annoys you, sweep it then and there. Endicott didn't stop after his first week: by the time of his update, the count had passed 14,000.
 - **Book ten minutes a month** to check the Storage page and empty Deleted Items.
 
 If the inbox refills within a week, the problem is the setup and another cleanup will not fix it. [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) covers that part. If your mail is spread over several services, [How to Clean Up Your Inbox in One Afternoon](/blog/how-to-clean-up-your-inbox/) works in any email app.
 
+## How BearlyMail helps you keep Outlook clean
+
+You checked your company's rules on deleting mail. Check its rules on connecting mail tools as well, before you add this one. BearlyMail is our own product, an email client that runs in your browser on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. It looks after new mail. The years of old mail are a job for Outlook, and the main cleanup jobs divide up like this:
+
+| Job | Outlook is better at | BearlyMail is better at |
+| --- | --- | --- |
+| Flag what is open | Finding a contract from two years ago | Keeping this week's: star an email and it moves to Action, sorted by priority. Outlook shows the star as High importance |
+| Archive by date | Clearing a month in one move | Clearing a category in one move with Archive All, which archives it in Outlook too |
+| Clear a sender | Deleting everything from it, or keeping only the latest message | Doing several at once. Newsletter Subscriptions lists the mailing lists of the last 90 days, busiest first. Tick the ones you're done with and unsubscribe |
+| Free up space | All of it | None of it. BearlyMail archives and never deletes |
+
+Unsubscribing there also archives what those lists sent you and blocks the senders. So the caution about Sweep applies here too: leave the supplier who sends your invoices unticked.
+
+The bigger difference comes in the weeks after the cleanup. New mail that isn't urgent is held and delivered in batches, at 10:00 and 3:00 if those hours suit you. It arrives grouped by category, and the category goes by what each email says, which helps with a supplier who sends invoices and promotions from one address. Once you've cleared the same category several times and opened nothing in it, BearlyMail suggests a rule that archives it for you. The rule only starts if you approve it.
+
+It has no phone app, though it works in a phone's browser. The first 7 days are free, which is as long as Endicott's first cleanup took, and there is no card to enter. Starter is $5 a month afterward, and staying without a plan leaves you the AI for 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Endicott, S. (2025). [How I deleted 10,767 emails in one week with Outlook](https://www.windowscentral.com/software-apps/how-i-deleted-10-767-emails-in-one-week-with-outlook). Windows Central.
 - Microsoft Support. [Archive in Outlook for Windows](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows).
 - Microsoft Support. [Organize your inbox with Archive, Sweep, and other tools in Outlook on the web](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web).
 - Microsoft Support. [Organize your inbox (quick start)](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox).

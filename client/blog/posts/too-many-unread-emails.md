@@ -9,6 +9,7 @@ imageAlt: "A neat stack of white window envelopes on a dark surface"
 takeaways:
   - "The number itself is not a task. A few of those emails may matter, and you can find them without reading the rest."
   - "Search the backlog for real people first, then mark everything older than 30 days as read in bulk."
+  - "One writer looked for messages from colleagues and sources, then deleted 1,321 unread emails. Copy the looking, and mark the rest as read instead of deleting it."
   - "Marking as read deletes nothing, but no search will tell you later which emails you had never opened. Label the batch first."
   - "Decide what unread means from now on: not seen yet, or still to do. Using it for both is how the count grows."
   - "Unsubscribe from or filter your five noisiest senders, or the number will climb again."
@@ -17,20 +18,25 @@ faq:
     a: "Not in itself. A large count can be almost all promotions, notifications and newsletters that never needed reading. It becomes a problem when messages from real people get lost in the pile, when your storage fills up, or when the number makes you avoid opening your inbox. Fix those three things and the count matters much less."
   - q: "Should I mark all my emails as read?"
     a: "Yes, once you have checked for messages that still need you. Search the unread mail for people, bills and deadlines, go through the last 30 days, and star what is live. Then mark the others as read. Nothing is deleted, but afterward you cannot tell which ones you had never opened, so give them a label before you do it."
+  - q: "Should I just delete all my unread emails?"
+    a: "Not at work. Deleted mail is gone for good after a time limit, and one of those messages may be a contract or an unpaid bill. Your employer may also have rules about keeping records. Label the batch and mark it as read, or archive it. The count drops just as far, and you can still find a message when somebody asks about it."
   - q: "How do I find important emails among thousands of unread ones?"
     a: "Search instead of scrolling. Combine unread with a person's name, a client's domain, or words such as invoice, overdue, contract and renewal. A search for one person is is:unread from:name in Gmail and read:no from:name in Outlook. Allow a quarter of an hour for about ten searches. They skip the automated mail that you would otherwise have to scroll past."
   - q: "Why do I have so many unread emails?"
     a: "Look at who sent them. Vendors, apps and mailing lists write automatically, you sensibly skip most of it, and each skipped message stays unread. The other common cause is keeping messages unread as reminders. That mixes real tasks in with mail you meant to ignore, and then the count tells you nothing."
-quote: "My answer to the unread count was to write a browser extension that hides it. That's a lot of engineering to avoid looking at a number. But when I'm working through old mail, I don't need a counter in the corner telling me what else has turned up."
-cta:
-  heading: "Keep new mail and to-dos in separate lists"
-  text: "BearlyMail shows new mail in a Triage view and starred to-dos in an Action view sorted by priority, so 'not seen yet' and 'still to do' are two lists instead of one count. You connect the account you already have."
-  inline: "BearlyMail works on the first cause. Each email is scored for urgency, and routine mail stays back until your next delivery (you can set two, three or four a day) instead of trickling in while you do something else."
 ---
 
 If you have too many unread emails, do not start reading them. Search the pile for customers, colleagues and anything about money or contracts, and star the few that still need you. Then label everything older than 30 days and mark it as read in bulk. That takes about half an hour in Gmail or Outlook, deletes nothing, and leaves you with a list short enough to work through.
 
 To stop the count rebuilding, you then need one rule about what "unread" means and five fewer noisy senders.
+
+## What one writer did with 1,321 of them
+
+At the end of summer 2022, L'Oreal Thompson Payton had just taken two vacations back to back. She was a writer at Fortune, she had 1,321 unread emails, and a red bubble on her dock kept saying so. She felt there was no way she would ever catch up.
+
+So she stopped trying to. She scanned the list quickly for important messages from colleagues and sources. Then she deleted every unread email that was left. The red bubble was gone, and she felt her anxiety start to lift. As she [wrote afterward](https://fortune.com/well/2022/11/09/email-anxiety/), "what I won was peace of mind".
+
+She found no real consequences, and she adds that she could have just marked them all as read. At work, marking as read is the version to copy, because a quick scan can miss something and deleting makes the miss permanent. What she got right is the order. She looked for people first and dealt with the number second, and she didn't read 1,321 emails to find out which ones mattered. The plan below keeps her order and swaps the delete button for a step you can undo.
 
 ## Does the number of unread emails matter?
 
@@ -38,13 +44,17 @@ Less than it feels like it does. An unread count adds up everything you have not
 
 There are three cases where a big count does deserve attention:
 
-- **Real messages are hiding in it.** If you have missed a bill, a deadline or a client, the pile is costing you something.
+- **Real messages are hiding in it.** If you have missed a bill, a deadline or a client, the pile is costing you something. The client can't see your 3,000 newsletters. She only sees three weeks without an answer.
 - **You are running out of space.** Unread mail takes up storage like any other mail. See [how to free up Gmail storage](/blog/clean-up-gmail-storage/).
 - **The number puts you off opening the inbox.** If the badge makes you look away, it is getting in the way of the messages you do care about. We look at that effect in [does your unread count matter?](/blog/unread-email-badge-stress/)
 
-<!-- quote -->
+You may feel that the mess doesn't bother you. Jeremy Nagel, who founded BearlyMail, believed that about himself for a long time, and says he doesn't consciously notice it when the place looks like "a teenage pig sty". He has started to have doubts:
 
-If none of those apply, you are allowed to leave it alone.
+> "At a subconscious level, the chaos probably does affect my mental state. I'm starting to think that a disorganised environment is a symptom of my disorganised mind. I also notice how satisfied I feel when I am able to create some order around me."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So use a test that doesn't depend on how you feel about it. Nine thousand unread emails are harmless until you need one of them at short notice, with a client on the phone. If that has happened in the past month, do the reset. If it hasn't, and none of the three cases above applies, you are allowed to leave the number alone.
 
 ## How to deal with thousands of unread emails in 30 minutes
 
@@ -69,7 +79,7 @@ Do not answer anything yet. Replying to the first message you find is how a 30-m
 
 ### Step 2: Mark the old ones as read (5 minutes)
 
-Now clear what is left. In Gmail on a computer:
+This is the point where Payton pressed delete. You'll get the same drop in the number, with every message still there if somebody asks. In Gmail on a computer:
 
 1. Make [a label](https://support.google.com/mail/answer/118708?hl=en) called "Was unread". The **Create new label** button is beside "Labels" on the left of the screen. Enter the name and click **Create**.
 2. Search `is:unread older_than:30d` and look down the first page. A thread from the spring may hold a reply from this week. Star any that do.
@@ -95,7 +105,16 @@ What remains is a month of mail at most. In Gmail, search `is:unread to:me -unsu
 - **Needs me:** star or flag it, and leave it.
 - **Does not need me:** mark it as read, or archive it.
 
-When you finish, next to nothing is unread, and the starred messages are your real backlog. Expect it to be a small fraction of what the badge said.
+When you finish, next to nothing is unread, and the starred messages are your real backlog. Expect it to be a small fraction of what the badge said. For somebody who starts with 3,412 unread emails, the half hour might go like this:
+
+| | Unread | Starred |
+| --- | --- | --- |
+| Before you start | 3,412 | 0 |
+| After ten searches for people, money and contracts | 3,412 | 6 |
+| After marking everything older than 30 days as read | 452 | 6 |
+| After skimming the last 30 days | 0 | 15 |
+
+The badge said 3,412. What this person owes is 15 replies, and those fit into one afternoon.
 
 If the starred set is still far more than you can answer, you have a different problem, and [email bankruptcy](/blog/email-bankruptcy/) covers the honest way out.
 
@@ -104,6 +123,10 @@ If the starred set is still far more than you can answer, you have a different p
 Step 1 may turn up one or two. Check for a newer thread first, because it may have been settled without you. If money or a deadline is involved, call. Otherwise, write the same day:
 
 > Your email of October 14 went past me, and I'm sorry. Do you still need the revised quote? If you do, you'll have it by Thursday.
+
+If the sender is your manager, don't hope that it was forgotten. Name the email and ask whether it still matters:
+
+> I've just found your note of November 3 about the headcount plan in my unread mail. I should have seen it. Do you still need the plan, and by when?
 
 [How to reply late](/blog/sorry-for-the-late-reply/) has wording for worse cases.
 
@@ -125,7 +148,7 @@ Two things will undo your reset.
 
 **"Unread" is doing two jobs.** For some messages it means "I have not seen this". For others it means "I saw this and must come back to it", because you marked it unread again as a reminder. Once those are mixed, you cannot trust the count, so you stop looking at it. An inbox with too many jobs is also what the phrase [email overload](/blog/email-overload/) first described.
 
-<!-- cta -->
+> Sixty automated messages a day is a lot of skipping. BearlyMail scores each email, opens on the ones that look important and leaves the rest behind a button. [Try BearlyMail free](/login)
 
 ## How to stay reset
 
@@ -148,6 +171,10 @@ Look at who sent the mail you just cleared. For the five most frequent names, ch
 
 Gmail has an **Unread first** inbox type, which puts unread mail in its own section above everything else. Go to **Settings** and choose it under "Inbox type" ([Gmail Help](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop)). Do the reset first, since an unread section holding 9,000 messages helps nobody. In Outlook, **Filter** shows unread mail on its own.
 
+### Give email fixed times
+
+Payton also set herself times: after logging on, before lunch and at the end of the day. She had learned that nobody really expected her to keep up. Put three sessions of 20 minutes in your calendar, for example at 9:00, 12:00 and 4:30, and use each one to decide about whatever is unread. If you're worried about somebody who is used to faster answers, tell them once: "I check email at 9, 12 and 4:30. If it can't wait, please call."
+
 ### Do a weekly sweep
 
 On Friday afternoon, repeat step 3 on that week's mail. Allow ten minutes.
@@ -164,8 +191,27 @@ Run one search: unread mail from the person whose message you would most hate to
 
 You will find more ways to dig out in our [email overload](/blog/category/email-overload/) guides.
 
+## How BearlyMail keeps "unread" from meaning two things
+
+Suppose you connect BearlyMail on the Monday after your reset. It is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It can't dig you out from under thousands of old emails, which is why the reset comes first. At setup it reads up to 500 of the most recent emails in your inbox, learns your categories and the people you deal with, and leaves everything older alone.
+
+At 9:00 you open Triage, which starts with the high-priority emails and nothing else. The first is the client with the renewal question. You star it, and it moves to Action. The second is a thread that was settled on Friday, so you press E, then Y, and it's archived. The third is from a supplier who wants an answer by Thursday. You snooze it, type "Wed 9am", and it's out of the way until then.
+
+Next comes the noise. You press "Show all emails", and because there is work waiting in Action, BearlyMail makes you press a button 30 times first. It is a polite way of asking whether you're sure. Behind it are the newsletters and the 40 login alerts, in groups, and Archive All clears a group in one go. If you do that to the same group again and again without opening anything, BearlyMail offers to archive those emails for you in the future. You decide whether it may.
+
+When you're done, "I haven't looked at this yet" is Triage and "I must come back to this" is Action. You no longer have to mark an email as unread to remember it.
+
+To keep it that way, set the deliveries to your three times, 9:00, 12:00 and 4:30. Mail that isn't urgent waits for the next one, and anything that scores 75 or more comes in within minutes. For your five noisy senders, open Newsletter Subscriptions, tick the lists you never read and leave them together.
+
+It won't change the red number on your phone. That belongs to your mail app, and BearlyMail has no phone app and no badge of its own.
+
+You have 7 days to find out whether it suits you, free and without a card. After that, Starter is $5 a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Thompson Payton, L. (November 9, 2022). [I deleted 1,321 unread emails and instantly cured my email anxiety](https://fortune.com/well/2022/11/09/email-anxiety/). Fortune.
 - Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help. Accessed December 2026.
 - Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help. Accessed December 2026.
 - Google. [Mark messages as read or unread](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.

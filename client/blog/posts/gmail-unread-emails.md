@@ -10,7 +10,7 @@ takeaways:
   - "Type `is:unread` in the Gmail search box to see every unread email, then add terms such as `from:` or `older_than:` to narrow it."
   - "Set the inbox type to **Unread first** if you want unread mail to stay on top permanently. It works on the web and in the apps."
   - "On a computer, the select-all link lets you mark every matching conversation as read. Look down the first page before you click it, because a live thread can match too."
-  - "Before you clear a large backlog, check the unread mail from real people and star anything that still needs you."
+  - "The count is not the number of people waiting. One blogger came back from a week away to 728 emails, and eight had been sent to him. Find your eight before you clear the rest."
   - "Unread is a weak to-do marker, because opening a message removes it. Use a star instead."
 faq:
   - q: "Can you filter unread emails in Gmail?"
@@ -23,16 +23,21 @@ faq:
     a: "They may be outside the part of the inbox you are looking at. Unread mail can sit in another category tab, under a label, or in the archive. Search is:unread to list it wherever it is, or in:archive is:unread for archived messages only. To include Spam and Trash as well, use in:anywhere is:unread."
   - q: "Does marking emails as read delete them?"
     a: "No. Marking a message as read only changes its status. It stays exactly where it was, in your inbox, category or label, and you can still find it with search. If you also want it out of the inbox, archive it. If you want it gone, delete it, which moves it to Trash for up to 30 days."
-quote: "I wrote a browser extension whose whole job is to hide my unread count. The number never told me what to do next. It only made me want to go and look, usually while I was meant to be clearing something older."
-cta:
-  heading: "Give unread mail a time to arrive"
-  text: "BearlyMail lets you decide when unread mail appears. Set two, three or four delivery times a day for the non-urgent kind. Anything with a priority score of 75 or more arrives straight away."
-  inline: "BearlyMail makes the same split on top of Gmail. New mail goes to a Triage view, and the emails you star go to Action, where your to-dos are sorted by priority."
 ---
 
 To filter unread emails in Gmail, type `is:unread` in the search box and press Enter. To keep them at the top all the time, set your inbox type to **Unread first** in Settings, on a computer or in the app. To clear them in bulk, run the same search on a computer, select every matching conversation, and click **Mark as read**.
 
 If you came here because something important may be buried, start with `is:unread to:me -unsubscribe newer_than:30d`. It lists a month of unopened mail addressed to you and leaves out most newsletters and marketing. The steps for each device are below, with more searches and a safe order for clearing a large backlog.
+
+## How many of these are for you?
+
+728 emails. That was the count when Scott Hanselman got back from a week away. Just eight of them had been sent to him.
+
+Hanselman is a speaker and blogger who works at Microsoft, and his advice about email comes down to one rule. Only mail with you on the To line stays in the inbox. Everything you were copied on goes to a folder called Inbox - CC. The first gets his attention several times a day, the second every couple of days. Of the copies he says: "They aren't Take Action Now emails" ([his post](https://www.hanselman.com/blog/one-email-rule-have-a-separate-inbox-and-an-inbox-cc-to-reduce-email-stress-guaranteed)).
+
+Not every week away will split like that one, as he says himself. One of his readers also found a hole in the rule: when your boss copies you, you want to see it, whichever line you are on. Hanselman agreed.
+
+Your unread count has the same flaw as his 728. It tells you how much mail arrived, and nothing about how many people are waiting for you. So whatever the number in front of you is, look for your eight first and worry about the number second.
 
 ## How to filter unread emails in Gmail with search
 
@@ -57,6 +62,8 @@ If you came here because something important may be buried, start with `is:unrea
 
 Swap `example.com` for the client's domain, or for your own in the outside-the-company search, which uses [Google's pattern for external mail](https://support.google.com/a/users/answer/9300019?hl=en).
 
+`is:unread to:me` is the closest thing in that table to Hanselman's rule. If you want your copies kept apart for good, our list of [Gmail filters](/blog/best-gmail-filters/) has one for mail where you are only copied.
+
 You can stack as many terms as you like. For Monday morning, try `is:unread to:me -unsubscribe newer_than:7d`. The minus sign drops any message containing the word "unsubscribe", which clears out most bulk mail along with the odd newsletter a colleague forwarded. The `category:` searches need Gmail's category tabs (Primary, Promotions and so on). If your work inbox does not have them, leave those searches out.
 
 One quirk to expect: Gmail matches individual messages, then shows you the whole conversation. A thread can appear in your results because one message in it is unread, even if you have read every other message.
@@ -65,7 +72,7 @@ The full operator list, with the rules for combining terms, is in [Gmail search 
 
 ### Can you make a Gmail filter for unread mail?
 
-A Gmail *filter* is a different tool. It acts on messages as they arrive, and at that moment all of your new mail is unread, so unread status tells a filter nothing. If you want a view of unread mail, use the search above or the inbox layout below. If you want fewer unread emails turning up in the first place, build filters around the sender or subject. Our list of [Gmail filters](/blog/best-gmail-filters/) has ready-made ones.
+A Gmail *filter* is a different tool. It acts on messages as they arrive, and at that moment all of your new mail is unread, so unread status tells a filter nothing. If you want a view of unread mail, use the search above or the inbox layout below. If you want fewer unread emails turning up in the first place, build filters around the sender or subject.
 
 ## How to show unread emails first in Gmail
 
@@ -122,8 +129,8 @@ You can also make a swipe toggle read status. In the app, go to **Menu** > **Set
 
 Marking thousands of emails as read takes a handful of clicks. The worry is the one message in there you needed. This order deals with that first.
 
-1. **Check the recent mail from people.** Search `is:unread to:me -unsubscribe newer_than:30d`. If you have tabs, `is:unread category:primary newer_than:30d` does a similar job. Skim senders and subjects only. Star anything that still needs you.
-2. **Check your key people.** Search `is:unread from:` followed by the address of your manager, your biggest client, your accountant. Do this for the five or so people whose mail you would hate to miss.
+1. **Check the recent mail from people.** Search `is:unread to:me -unsubscribe newer_than:30d`. If you have tabs, `is:unread category:primary newer_than:30d` does a similar job. Skim senders and subjects only. Star anything that still needs you. These are your eight, or your eighty if it has been a while.
+2. **Check your key people.** Search `is:unread from:` followed by the address of your manager, your biggest client, your accountant. Do this for the five or so people whose mail you would hate to miss. It closes the hole that Hanselman's reader found, because it catches your manager's emails even when you were only copied.
 3. **Check for things with a date on them.** Try `is:unread subject:(invoice OR contract OR renewal OR deadline)`, and swap in the words your job runs on.
 4. **Clear the obvious bulk.** Search `is:unread category:promotions`, select every match and mark as read. Repeat with `category:social`, and with `category:forums` unless it holds a team or client list you need to follow. Leave `category:updates` out, because [Google files statements and reminders there](https://support.google.com/mail/answer/3094499?hl=en&co=GENIE.Platform%3DDesktop). If you have no tabs, take your three noisiest tools instead, one search each, such as `is:unread from:notifications@github.com older_than:7d`.
 5. **Clear by age.** Search `is:unread older_than:1m`. Read the first page before you select every match, because an old thread with a new reply can show up here too, and the reply would be marked as read with it. Star the live ones, then mark the lot as read.
@@ -133,9 +140,31 @@ If a month feels too recent for step 5, use `older_than:6m` first and work down.
 
 Say you have 6,000 unread emails. Steps 1 to 3 need the most attention, and a quarter of an hour is a sensible limit for them. Steps 4 and 5 are mostly search, select, click.
 
+### If it is one week of mail and not three years
+
+After a week away the order is the same, but step 5 has nothing to do, because nothing is a month old yet.
+
+Picture coming back to 640. Step 1 turns up nine emails that were sent to you and need something. Step 2 adds three from your manager, who only copied you. Step 3 finds a contract renewal with Friday's date on it. Step 4 clears 380 promotions and social alerts. You have starred 13 emails and there are 247 left, most of them notifications and threads you were copied on. Answer the 13 before lunch. You can skim the 247 by subject afterward, and nobody who wrote to you will be waiting while you do. For the rest of that first morning, there is a 90-minute plan in [email after vacation](/blog/email-after-vacation/).
+
+### Keep a way back
+
 Marking as read has one catch: afterward, no search will tell you which emails used to be unread. If you want a way back, give the selected conversations a [label](/blog/gmail-labels/) such as `was-unread` before you click **Mark as read**.
 
 To move the old mail out of the inbox as well, open the `was-unread` label, select everything and click **Archive**. (The unread searches no longer find it.) Archiving takes whole conversations, so look for recent mail in the archive afterward with `in:archive newer_than:14d`. If a thread is still live, select it and click **Move to Inbox**. Be slower to delete, since a pile of unread mail also holds invoices and contracts you never opened. [Cleaning up a Gmail inbox](/blog/clean-up-gmail/) covers what is safe to remove. If the count keeps climbing back, [thousands of unread emails](/blog/too-many-unread-emails/) looks at why.
+
+### If somebody asks about an email you cleared
+
+Sooner or later someone will write "Did you see my email?" about one you marked as read without opening. Marking as read deletes nothing, so search for their name, answer the question, and leave the story of your backlog out of it:
+
+> Sorry for the wait. Yes, Thursday works, and I've put you down for two seats. If anything else comes up before then, send it to me directly and I'll see it.
+
+### If people copy you when they need an answer
+
+Hanselman's fix for this is to say so in a reply. If a colleague puts a question to you in a thread where you are only copied, answer it and add a line:
+
+> Happy to help with this. I nearly missed it, because I read mail addressed to me first and copies later. If you need something from me next time, could you put me in the To line?
+
+It costs them nothing, and it gets them a faster answer.
 
 ## Stop using "unread" as your to-do list
 
@@ -147,22 +176,47 @@ A star keeps them apart:
 - **Starred** means you have seen it and it needs you.
 - **Neither** means it is finished, so archive it.
 
-<!-- quote -->
-
 Then `is:starred` is your task list, and `is:unread` is only ever new mail. Click the star next to a message to add one, or open the message and press `s` if you have shortcuts switched on.
 
-<!-- cta -->
+Jeremy Nagel, who founded BearlyMail, doesn't keep tomorrow's list on a screen at all:
+
+> "I jot down my schedule and to-do list for the next day in a notepad. Getting it out of my head and onto paper helps me mentally let go. Paper works better for me than digital tools: the limited space forces me to be realistic, and the prospect of having to rewrite tasks I didn't complete the next day on a fresh sheet of paper keeps me from overcommitting."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+You can do both. Before you close Gmail for the day, open `is:starred` and copy tomorrow's three or four onto paper. The star keeps the email easy to find, and the small sheet keeps you honest about how much fits into a day.
+
+> An unread count goes up whether the email matters or not. BearlyMail scores each new email instead, so you can tell a client's deadline from a webinar before you open either. [Try BearlyMail free](/login)
 
 ## A five-minute version for today
 
-1. Search `is:unread to:me -unsubscribe newer_than:7d` and star the emails that need a reply.
+1. Find your eight. Search `is:unread to:me -unsubscribe newer_than:7d` and star the emails that need a reply.
 2. Search `is:unread category:promotions`, or your noisiest tool's address if you have no tabs. Look down the first page, select every match, and mark as read.
 3. Decide whether **Unread first** suits you. Try it for a week, and switch back in Settings if promotions crowd out the mail you care about.
 
 If the promotions pile fills up again within days, stop it at the source: see [the best way to unsubscribe from emails](/blog/how-to-unsubscribe-from-emails/). More setup guides are in the [Gmail category](/blog/category/gmail/).
 
+## How BearlyMail helps you find the eight that matter
+
+This article has answered four questions about unread email with searches and settings. BearlyMail is our own product, an email client for the browser, and it answers the same four without a search box. It sits on top of the mailbox you have, whether that is Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+
+**Which of these are for me?** When you open it, you see the high-priority new emails and nothing else, with a count above them. After the week described earlier it might say "13 of 640". The others wait behind "Show all emails". An email scores higher when it is urgent and when it has to do with the projects you have told BearlyMail about, so a thread you were only copied on can still be among them. Add your manager as a VIP (under Settings, Guide Our AI), and whatever she sends scores higher. If a score looks wrong, click it, see the reasons and correct it.
+
+**How do I keep them on top?** They stay there. The list is sorted by score, and mail that isn't urgent waits for the next delivery instead of pushing in while you work. You choose two, three or four a day, say 9:00, 1:00 and 4:30. An email that scores 75 or more comes through between them.
+
+**How do I clear the rest?** By the group. The tool notifications are together, and so are the promotions. Look down the subjects, press Archive All, and the group leaves your Gmail inbox as well. Nothing is deleted. If somebody asks "Did you see my email?", type what you remember, such as "the seats Dana asked about last week".
+
+**How do I remember the ones I've read?** Star them. That moves them to Action, where the highest score comes first, and Gmail shows the star too, so `is:starred` finds the same emails there. For one that can wait, type "Thu 9am" into snooze.
+
+BearlyMail won't clear years of unread mail for you. On the first day it looks at your 500 most recent emails at most, so do the clear-out above before you connect it. It won't make a sound when an important one arrives, either.
+
+You can find out what your own count looks like without paying. The trial runs for a week and needs no card, and Starter is $5 a month if you keep it.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Hanselman, S. [One email rule: have a separate inbox and an inbox CC](https://www.hanselman.com/blog/one-email-rule-have-a-separate-inbox-and-an-inbox-cc-to-reduce-email-stress-guaranteed). Scott Hanselman's Blog.
 - Google (2026). [Refine searches in Gmail: search operators](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
 - Google (2026). [Search in Gmail](https://support.google.com/mail/answer/6593?hl=en). Gmail Help.
 - Google (2026). [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.

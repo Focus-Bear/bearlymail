@@ -32,11 +32,6 @@ takeaways: # optional: 3-5 bullets shown in a box above the article
 faq: # optional: rendered as a section and as FAQPage structured data
   - q: "What is email triage?"
     a: "A quick first pass that sorts messages by what they need."
-quote: "A founder quote for this topic, without quotation marks." # max 420 characters
-cta: # plain text; the trial link is added automatically
-  heading: "Stop triaging by hand" # max 60 characters, end-of-article box
-  text: "What BearlyMail does about this article's problem." # max 260 characters
-  inline: "A one or two sentence version shown mid-article." # max 260 characters
 related: [inbox-zero, email-batching] # optional: slugs to show first under "Keep reading"
 ---
 ```
@@ -47,9 +42,8 @@ related: [inbox-zero, email-batching] # optional: slugs to show first under "Kee
   use `#`: the title is the page's H1.
 - Link to other posts as `/blog/<slug>/` and to categories as `/blog/category/<slug>/`. The
   build fails on links to posts that do not exist.
-- Put `<!-- quote -->` and `<!-- cta -->` once each on a line of their own, where the founder quote
-  and the mid-article call to action should appear. Quotes are attributed to a real person, who
-  has to approve new ones before they are published.
+- Tell a true story near the top: a named person, what went wrong, what they did, how it ended.
+  Link where it was published. Never invent one.
 - BearlyMail is a business product. Write for someone with a work inbox on Google Workspace,
   Microsoft 365 or Zoho Mail, and take examples from work: customers, colleagues, suppliers, tools
   that send notifications. Do not pitch it to people with consumer mailboxes such as iCloud or Yahoo.
@@ -58,6 +52,38 @@ related: [inbox-zero, email-batching] # optional: slugs to show first under "Kee
 - Keep each paragraph on one line. A line break in the markdown is a line break on the page, so
   that a sign-off in an email template stays on its own line.
 - Write in American English, including dates ("December 25, 2026").
+
+### Quotes and calls to action
+
+These are ordinary markdown, so they can be read and reviewed in the file. The build recognizes them
+and gives them their design.
+
+A founder quote. Quotes are attributed to a real person, who has to approve new ones before they are
+published:
+
+```markdown
+> "The words, in quotation marks. A longer quote can have several paragraphs."
+>
+> Jeremy Nagel, Founder of BearlyMail
+```
+
+One call to action in the middle of the article, in one paragraph of at most 260 characters:
+
+```markdown
+> What BearlyMail does about the problem this section describes. [Try BearlyMail free](/login)
+```
+
+One section at the end, directly above `## Sources`, that explains how BearlyMail helps with this
+article's own steps (at least 200 words, including what it does not do). It ends with the trial link
+on a line of its own, which becomes the button:
+
+```markdown
+## How BearlyMail helps you delete, do, delegate and defer
+
+BearlyMail is our own product. ...
+
+[Try BearlyMail free](/login)
+```
 
 ## Hero images
 
@@ -85,6 +111,8 @@ committing it.
 | `public/blog/images/*.webp` | Hero images |
 | `scripts/blog/config.mjs` | Site URL, categories, limits |
 | `scripts/blog/build-blog.mjs` | Generator entry point |
+| `scripts/blog/posts.mjs` | Reads and checks the articles |
+| `scripts/blog/promotions.mjs` | Finds the quotes and calls to action in an article |
 | `scripts/blog/templates.mjs` | Page HTML and structured data |
 | `scripts/blog/blog.css` | Stylesheet (fonts are copied from `@fontsource`) |
 

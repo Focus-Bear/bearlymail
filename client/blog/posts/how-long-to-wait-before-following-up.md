@@ -10,8 +10,8 @@ takeaways:
   - "Default for routine work email: two to three business days. Shorten it for real deadlines, and allow about a week for quotes, favors and cold emails."
   - "Stop after two follow-ups at work, or after one for a favor or a cold email. Then call, ask someone else or let it go."
   - "Work backward from your deadline and leave the other person at least one full working day to act on the reminder."
-  - "No study we found sets a correct number of days. The best clue is how long this person usually takes to answer you."
-  - "Put a reply-by date in the first email and you no longer have to guess."
+  - "There is no correct number of days. The best clue is how long this person usually takes to answer you."
+  - "Give every wait an end date. Put a reply-by date in the first email, and on that day write, call or drop it."
 faq:
   - q: "Is 2 days too soon to send a follow-up email?"
     a: "Two business days is fine for a routine request to a colleague or an active client, and sooner is fine if a real deadline is close. It is too soon for a favor from a stranger, a job application or a question that needs real work. In those cases, wait at least a week."
@@ -22,15 +22,10 @@ faq:
   - q: "Should I count weekends when deciding when to follow up?"
     a: "No. Count business days, and check for public holidays where the other person lives. An email sent on Friday afternoon has had almost no working time by Monday morning. If you wrote on a Friday and want to allow three business days, follow up on Wednesday."
   - q: "What is the best time of day to send a follow-up?"
-    a: "Send it during the other person's working hours, early enough that they could act on it the same day. We found no independent study showing one best hour. If you write in the evening, schedule the message for the next morning so it does not look like a demand for after-hours work."
-quote: "On my better trips, an auto-responder tells people I'm offline, and they wait a day or two for me. Nothing bad has come of it. That's worth remembering when I'm the one waiting. The other person might be on a train with their phone in their bag, enjoying themselves."
-cta:
-  heading: "Stop keeping the waiting list in your head"
-  text: "Send the request from BearlyMail with a reply time, and the thread stays out of your way until that time has passed. That makes it easier to leave someone alone for three days."
-  inline: "Counting business days is simple for one email and hopeless for twenty. When you send from BearlyMail, you pick the wait (48 hours, 3 days, 7 days, 2 weeks or your own time), and its Follow Up view lists whoever has gone past it."
+    a: "Send it during the other person's working hours, early enough that they could act on it the same day. If you write in the evening, schedule the message for the next morning so it does not look like a demand for after-hours work."
 ---
 
-If you are wondering how long to wait before following up on an email, two to three business days is a sensible default for routine work messages. Follow up sooner when a real deadline is close, and wait about a week when you have sent a quote or asked a favor. These are practical conventions. No study we could find establishes a correct number of days.
+If you are wondering how long to wait before following up on an email, two to three business days is a sensible default for routine work messages. Follow up sooner when a real deadline is close, and wait about a week when you have sent a quote or asked a favor. These are practical conventions, not rules.
 
 For a routine request, that means:
 
@@ -38,7 +33,15 @@ For a routine request, that means:
 | --- | --- | --- | --- | --- | --- |
 | Follow up on | Wed or Thu | Thu or Fri | Fri or Mon | Mon or Tue | Tue or Wed |
 
-If that gets no answer, write once more about a week later. If you have a deadline, count backward from it. For anything else, find your situation below.
+If that gets no answer, write once more about a week later. If you have a deadline, count backward from it. For anything else, find your situation in the table further down.
+
+## The answer that never came
+
+In January 1976 Tizi Hodson applied for a job as a motorcycle stunt rider. She was living in a flat in London, and she looked through the mail every day. Nothing came.
+
+In 2024 the letter came back to her. She was 70 by then, and living in Gedney Hill, Lincolnshire. It was her own application, with a handwritten note saying that it had been found behind a drawer at Staines Post Office. "I always wondered why I never heard back about the job," she said ([LBC](https://www.lbc.co.uk/article/woman-gets-reply-about-dream-job-application-48-years-after-sending-it-5HjcryT_2/) has the story). Nobody had turned her down, because nobody had ever read it. She had gone on to a daredevil career that took her around the world anyway, so this ends better than most lost mail.
+
+Hers was a posted letter. A lost email is more likely to be in a spam folder than behind the furniture. But if you have refreshed your inbox today to see whether somebody has answered, you have done what she did, and looking isn't asking. A wait needs an end date. When the date comes, you write, you call, or you decide you can do without the answer. The rest of this page is about picking the date.
 
 ## How long to wait before following up on an email, by situation
 
@@ -57,6 +60,12 @@ If that gets no answer, write once more about a week later. If you have a deadli
 
 Where the table gives days, count business days and skip public holidays. If you and the other person already have an agreement ("I'll get back to you by the 10th"), the agreement wins.
 
+### Counting across a holiday or a time zone
+
+Say you write to a supplier in the US on Thursday, May 27, 2027. The Monday after that is Memorial Day, so your three business days are Friday, Tuesday and Wednesday, and you follow up on Wednesday, June 2. On the calendar that is six days, and it can feel as if you forgot. You waited exactly three working days.
+
+Time zones take a bite too. Four o'clock on a Friday afternoon in Chicago is already Saturday morning in Sydney. Someone there who keeps office hours will first see your email on Monday, so Monday is day zero.
+
 ## What the reply-time data says
 
 The most useful public figures we know of come from a [2015 study of about 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704). Of the replies people sent, half came within 47 minutes and over 90 percent within a day. So when someone you already write to is going to answer, the answer tends to come soon. After three quiet working days, it is fair to suspect that your message has slipped out of view.
@@ -71,7 +80,7 @@ If you read that one exact number of days wins the most replies, check where it 
 
 ## How to work out your own number
 
-Three questions will get you to a better answer than any table.
+Four questions will get you to a better answer than any table.
 
 ### 1. When do you need the answer?
 
@@ -87,7 +96,13 @@ A yes-or-no question can be chased in two days. "Please review this 30-page cont
 
 That note is easy to answer, and the date you get back is one they chose.
 
-### 3. Who needs this more?
+### 3. How long do they usually take?
+
+This was the most useful clue in the study, and you already have the data. Open the last five threads in which you asked this person for something, and note how long each answer took. Say Nadia took two hours, one day, one day, two days and four days. Her usual is a day. After two days, a short reminder is fair. After four, she is slower than she has ever been with you, so ask by another route.
+
+It's worth doing for the handful of people you wait on every week. For someone new, go back to the table.
+
+### 4. Who needs this more?
 
 If the other person benefits from the answer too, a prompt reminder is a service to them. If only you benefit, wait longer and make the follow-up shorter. When you are the one doing them a favor, you can also decide not to chase at all.
 
@@ -106,14 +121,30 @@ After two unanswered follow-ups, put the effort into a different route instead o
 
 Urgency is the exception. If the date is close, switch to a call or a message straight away.
 
-<!-- cta -->
+> It is easier to leave someone alone when you can't see the thread. BearlyMail takes it off your list when you press send, and brings it back when they have answered or your date has passed. [Try BearlyMail free](/login)
+
+## Two awkward cases
+
+### They gave you a date and missed it
+
+Let the day finish. "Tuesday" can mean Tuesday at 9 pm. Write on the next working morning, and mention their date without comment:
+
+> Hi Nadia, you mentioned Tuesday for the contract comments. Is Thursday more realistic? I can hold the signing until Friday at noon.
+
+If the second date goes by as well, a third one won't help. Ask what is in the way: "Is it the length? I could mark the three clauses that matter most."
+
+### Your boss thinks you should have chased already
+
+It's Tuesday, and your manager wants to know why Nadia hasn't answered. Give the date you chose and the step that comes after it: "I wrote on Monday and asked for Thursday. If it isn't in by 10:00 on Thursday, I'll call her. Do we need it before then?"
+
+If the answer is yes, your deadline has moved, and you have a good reason to write to Nadia today: "The signing has moved up to Wednesday afternoon. Could you send me what you have by noon tomorrow?" If the answer is no, your boss has just agreed to the wait.
 
 ## When to follow up sooner
 
 - **You spotted a mistake.** Correct a wrong date or missing attachment immediately. "Correction: the call is at 3 pm, not 2 pm" is a new email, not a nag.
 - **The situation changed.** New information is a good reason to write. Put it first.
 - **Something expires.** A held price or a candidate's other offer will not wait for etiquette. Say what expires and when.
-- **You suspect it never arrived.** If you usually hear from this person within hours, ask by another channel.
+- **You suspect it never arrived.** If you usually hear from this person within hours, don't give it three days, let alone 48 years. Ask by another channel, since a second email may end up in the same place as the first: "I sent you the lease on Monday. Did it reach you?"
 
 ## When to wait longer
 
@@ -122,7 +153,22 @@ Urgency is the exception. If the date is close, switch to a call or a message st
 - **You know they are dealing with something hard.** Illness, bereavement or a crisis at work deserves more room. If you still need an answer, ask someone else on their team.
 - **You wrote in the evening or on a weekend.** People tend to read after-hours email as [more urgent than the sender meant](/blog/email-urgency-bias/). Treat it as sent on the next working morning and count from there.
 
-<!-- quote -->
+Often you won't know which of these applies. Jeremy Nagel, who founded BearlyMail, has seen that gap from the manager's side:
+
+> "If I don't realise that someone has children, I might inadvertently schedule meetings at a time when they have family responsibilities. If I don't know that someone's grandmother just died or that there's an important cultural festival going on, I might come down harsh on a perceived dip in performance when there's actually a legitimate reason."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+A slow reply is the same kind of blank. Before you settle on "she's ignoring me," send a question that leaves room for the reason: "Is this still a good week for you to look at it, or should I plan around you?"
+
+## What to do while you wait
+
+Hodson fitted a whole career into hers. You have three days, which is enough for this:
+
+- **Write the follow-up now**, while you still remember what you need and why, and keep it as a draft. Don't schedule it. A scheduled email goes out even if they answered an hour earlier.
+- **Do the half that doesn't need them.** Build the report on last month's figures, mark those cells in yellow, and swap in the new ones when they come.
+- **Decide what silence will mean.** "If Nadia hasn't answered by Thursday at 10:00, I'll send the version without her comments and say so."
+- **Look on the date you picked.** Until then, an empty inbox tells you nothing you can use.
 
 ## How to avoid the question next time
 
@@ -140,7 +186,30 @@ Then set a reminder before you close the window. [Email follow-up reminders](/bl
 
 Now pick one email you are waiting on, find its row in the table, and put the chase date in your calendar. More on asking, answering and chasing is in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
+## How BearlyMail counts the days for you
+
+BearlyMail is our own email app. It opens in a browser tab on top of the Google Workspace or Gmail, Microsoft 365 or Zoho Mail account you have, and your mail stays where it is. Every email you write in it has a line that says "Expect a reply within". The number you worked out on this page goes there:
+
+| You are writing to | What to enter |
+| --- | --- |
+| A colleague, a client or a supplier | 48 hours, which is filled in already, or 3 days. On a Friday it suggests next Monday |
+| Someone weighing up a quote or doing you a favor | 7 days |
+| A company you have applied to | 2 weeks |
+| Someone who named a day | The morning after that day: "Wed 9am" if they said Tuesday |
+| Someone who has nothing to answer | Nothing. Clear the line, and the thread is archived when you send |
+
+Once you press send, the thread is off your list and there is nothing left to refresh. If they answer, you'll find it in Action, beside the other things you have to do. If the time runs out first, it moves to Follow Up, which shows how many days have gone by. BearlyMail can write a first draft of the reminder there, for you to change and send.
+
+For Nadia's usual pace, search in plain English ("what I asked Nadia for last month") and compare the dates.
+
+Two limits matter here. BearlyMail counts calendar days, weekends included, and it doesn't know about public holidays. On a Thursday, 48 hours runs out on Saturday, so type "next Monday 9am", or "next Tuesday 9am" if Monday is a holiday. And nothing rings when a wait is over. Open Follow Up at the same point every day, for example after your first delivery of mail.
+
+The first week is free, with no card to hand over. From week two, the Starter plan is $5 a month. If you'd rather not pay, the app keeps working and the AI handles 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- LBC (2024). [Woman gets reply about dream job application 48 years after sending it](https://www.lbc.co.uk/article/woman-gets-reply-about-dream-job-application-48-years-after-sending-it-5HjcryT_2/).
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
 - Edwards, P. J., Roberts, I., Clarke, M. J., DiGuiseppi, C., Woolf, B., & Perkins, C. (2023). [Methods to increase response to postal and electronic questionnaires](https://doi.org/10.1002/14651858.MR000008.pub5). Cochrane Database of Systematic Reviews.

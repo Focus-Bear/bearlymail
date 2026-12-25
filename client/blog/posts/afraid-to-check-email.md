@@ -9,7 +9,7 @@ imageAlt: "Weathered wooden barn doors held shut with a chain and padlock"
 takeaways:
   - "In the first session you only look. Replying is a separate task for a separate time."
   - "Search first for anyone who could have sent a deadline: your manager, a key client, your bank, a court. The slow version is for everything else."
-  - "Write down what you expect to find, set a 10-minute timer and follow a fixed order: look, scan senders, open the one you dread, write down what it asks, choose one next step."
+  - "Write down what you are afraid it will say, set a 10-minute timer and follow a fixed order: look, scan senders, open the one you dread, write down what it asks, choose one next step."
   - "If the news is bad, you need one next step and one person to help. You do not need a full solution today."
   - "If the dread lasts for weeks, spreads beyond email or costs you money or work, see a doctor or therapist."
 faq:
@@ -21,14 +21,9 @@ faq:
     a: "Early on a working day, with half an hour free afterward, so you can answer, ask or call. Avoid the five minutes before a meeting you have to lead, and avoid late at night, when nobody can help. A possible deadline is different: search for that sender now, whatever the hour. If company would help, choose a time when someone can sit with you."
   - q: "What should I do if the email is bad news?"
     a: "Read it once and look for a date: a payment deadline, an appeal period, a meeting. Write the date down and tell one person you trust. If it falls today or tomorrow, call the sender or someone who can advise you right away. If there is no date, the reply can probably wait until you have slept. One next step is enough."
-quote: "Opening the thing and looking at it counts as a win. I used to beat myself up over small failures instead, and I can't recommend it. Giving yourself credit for something that small feels a bit silly. Do it anyway. It works better."
-cta:
-  heading: "Make your next look a planned one"
-  text: "BearlyMail works on top of the work account you already have, on Google Workspace, Microsoft 365 or Zoho Mail. Non-urgent email waits and arrives in two, three or four deliveries a day. You pick the times, so you can plan your 10 minutes for just after one."
-  inline: "When the one you dread is a long thread, BearlyMail can summarize it first, so you can see what is being asked before you read the whole exchange."
 ---
 
-If you are afraid to check your work email, make the task smaller. Give it 10 minutes: open the inbox only to look, read the one message you dread, write down what it asks for, and close the app. You do not have to reply, tidy up or catch up today. Below are a [minute-by-minute version](#the-10-minute-protocol-for-opening-your-email) and [a plan for the day the news really is bad](#what-if-the-email-really-is-bad-news).
+If you are afraid to check your work email, make the task smaller. Give it 10 minutes: open the inbox only to look, read the one message you dread, write down what it asks for, and close the app. Nobody gets a reply in those 10 minutes, and nothing gets tidied. Below are a [minute-by-minute version](#the-10-minute-protocol-for-opening-your-email) and [a plan for the day the news really is bad](#what-if-the-email-really-is-bad-news).
 
 One exception comes first. If a client's deadline, something your manager needs today, a bill or a legal letter could be waiting, [find that before you do anything slowly](#first-rule-out-a-deadline).
 
@@ -50,13 +45,20 @@ For a bill or a legal letter, phone the company or the court office and ask what
 
 ## Why am I afraid to check my email?
 
-Find the closest match and do what the right-hand column says first.
+The writer Rax King lost her father in May 2018. After that there was paperwork to do, there were banks to call, and there were emails and sympathy cards to answer. "I avoided checking emails," she [wrote in an essay about that time](https://www.yahoo.com/lifestyle/dad-died-started-sending-him-140000061.html), and it went on for weeks. Some of them were from lawyers and creditors. She believed that as long as she never looked, what they were asking for wouldn't be real.
+
+One day she opened Gmail anyway and searched for her father's name. There were only about ten emails. She began writing to him, in drafts at first, and later she pressed send. About a year and a half after his death, somebody answered. A former coworker of his had seen her messages arriving and had never read them. The coworker wrote to share memories of the two of them together.
+
+King says that this is not a happy ending, and we won't call it one. What she saw about the lawyers and creditors holds for smaller fears too. Often the thing you are avoiding is what an email would make real. So ask that first. If this message says what I think it says, what becomes true?
+
+Then find the closest match and do what the right-hand column says.
 
 | What the dread says | What may be behind it | What to do first |
 | --- | --- | --- |
 | "My manager is angry with me" | A late reply, or a conflict you already know about | Open that person's most recent message only |
 | "I have missed something" | A deadline, an unpaid invoice or an official letter | Search for that sender before anything else |
 | "I will find out I failed" | A decision about you or your work: a review, a lost deal, a job application | Pick a time when you have company or a free hour afterward |
+| "If I don't look, it isn't real" | Something you already know and would rather not see in writing: a loss, a debt, a contract that is ending | Ask someone to go through it with you and read out the dates first |
 | "There is just too much" | Volume, with no single feared message | Scan senders and open almost nothing |
 | "I don't know, I just can't" | A habit of staying away that now runs by itself | Open the inbox for one minute, click nothing, and stop there |
 
@@ -91,7 +93,25 @@ Read what you wrote before you started. What did you get wrong, and what did you
 
 Keep the paper. If the real inbox was milder than the imagined one, you have your own evidence for next time. If it was as bad as you feared, you now have a defined problem with a date on it. That can be handed to someone, scheduled or answered.
 
-<!-- quote -->
+Here is how the page might look for Nadia, an account manager who hasn't opened her inbox since last Wednesday.
+
+| On paper | What Nadia wrote |
+| --- | --- |
+| Before: what I will find | "Petra is furious and we've lost the account." Dread: 80 |
+| Names that could matter | Petra. Luis in finance. The insurance company |
+| What they ask for | Petra: the figures by Friday. Luis: approve two invoices, no date. Insurance: no action |
+| One next step | Tomorrow at 10, send Petra the figures |
+| After | Dread: 45 |
+
+Nadia was right that Petra was waiting. The fury and the lost account were nowhere in the email. Your number may drop less than hers on the first day, or stay where it was. You still leave with a name, a task and a date, and ten minutes ago you had none of them.
+
+Jeremy Nagel, who founded BearlyMail, found the same gap between the fear and the facts at an airport:
+
+> "The airport can be a frustrating and scary place. When it was my turn, I started feeling anxious because I had to take all my electronic items out of my bag for scanning while I went ahead to be frisked - it would have been easy for someone to grab my phone. I got through security, found a quiet place and it was all ok. My phone didn't get stolen."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Copy his last sentence. It is short and plain, and it says what did not happen. Write yours under the prediction before you put the page away: "We didn't lose the account. Petra wants the figures."
 
 ## Scared to open one particular email?
 
@@ -110,7 +130,7 @@ Holding replies you can copy:
 
 Only name a day you can keep. If your answer is weeks late, one short apology is enough, unless the delay did some harm. There is wording for both cases in [how to get past email guilt](/blog/sorry-for-the-late-reply/).
 
-<!-- cta -->
+> When the one you dread is a long thread, BearlyMail can summarize it first, so you can see what is being asked before you read the whole exchange. [Try BearlyMail free](/login)
 
 ## What if the email really is bad news?
 
@@ -129,11 +149,23 @@ Book the second visit while this one is fresh.
 - **Same time, short visit.** Repeat the 10 minutes tomorrow, at the same time. The NHS advice is to stay with one feared situation until your fear rating has halved, and only then move on to a harder one. With email, that might mean several days of only looking.
 - **Attach it to something you already do.** "After I pour my coffee, I open my inbox for 10 minutes."
 - **Hide the count.** If the red number sets you off, turn off the badge in your phone's notification settings. Whether [the unread count matters](/blog/unread-email-badge-stress/) is a question of its own.
+- **If you miss a day, don't double the next one.** Go back to the size that worked last time, even if that was one minute. Do the deadline search first, because a day has gone by.
+
+### When somebody asks where you've been
+
+That can happen before you have caught up. You can say what you are doing about it and leave the fear out.
+
+- **To a colleague:** "I'm behind on email and working through it this week. What do you need, and by when?"
+- **To a client who has written twice:** "Thank you for writing again. I've read both emails, and you'll have a proper answer by Wednesday at noon."
+- **To your manager:** "I let my inbox get away from me. I've been through it for deadlines now, and there is one: Petra gets her figures by Friday. I'll also approve the two invoices that Luis is waiting for."
+
+The last one is the hardest to send. It also answers your manager's next question before it is asked.
 
 ## When this will not be enough
 
-The protocol is our own. It borrows from the NHS advice above, nobody has tested it in a trial, and it is meant for ordinary dread. These situations need something else.
+The protocol borrows from the NHS advice above, and it is meant for ordinary dread. These situations need something else.
 
+- **You are grieving.** As it did for Rax King, the inbox may hold paperwork about someone you have lost. Ask a friend to sit with you and read out only what has a date. To the offices that write, one line is enough: "My father died last month. Please tell me what you need from me, and your deadline for it." To your own team: "There has been a death in my family and I'm behind on email. Is there anything that can't wait until the 15th?"
 - **The workload is too large.** If 10 minutes shows you 40 people waiting for real work, the next conversation is with your manager.
 - **You have been away for weeks.** The pile needs a plan of its own. The [restart plans for a neglected inbox](/blog/email-avoidance/) are sized to the gap and include a message for your manager.
 - **Someone is threatening or harassing you.** You do not need to read those messages alone. Save them, and involve HR, someone you trust or the police.
@@ -152,7 +184,26 @@ If you are in distress right now, or thinking about hurting yourself, call or te
 
 If something with a date on it might be waiting, do the search first. Otherwise write your prediction and look at the inbox for 60 seconds without clicking. If you can carry on to the sender scan, carry on. If you cannot, close it and book the same minute for tomorrow. When you are ready for the next problem, the other [email psychology articles](/blog/category/email-psychology/) take each one in turn.
 
+## How BearlyMail makes the first look smaller
+
+BearlyMail is our own product. You open it in a browser, and it shows you the work mailbox you already have, on Google Workspace, Microsoft 365 or Zoho Mail. It can't look for you, but it can put less in front of you when you do. Here is how, in the order of the steps above.
+
+1. **The deadline search.** You can search in ordinary words, such as "the letter from the insurance company last month". Do this first, as before.
+2. **The first minute.** You arrive at the high-priority part of your new mail, with a count such as "3 of 499". Three emails are on the screen, and the others stay behind "Show all emails" until you ask for them. Be ready for one thing: angry or upset mail gets a higher score, so the one you dread may be among the three.
+3. **The one you dread.** Read the summary of the thread first. You can also ask the AI a question about it, such as "What does she need from me, and by when?" Then read the email itself. A summary is there to get you through the door.
+4. **The one-line translation.** Type it into the private notes on the thread, where only you can see it: "She wants the figures by Friday."
+5. **The next step.** Star the email and it waits for you in Action, your list of what you owe. Or snooze it by typing "Wed 10am", and it stays out of sight until then. When you are ready to answer, there is a suggested reply to change as you like.
+
+For tomorrow's visit, choose when the mail comes. Email that isn't urgent is held and delivered two, three or four times a day. If one delivery is at 9:30, take your 10 minutes right after it, and you'll know that the pile won't grow much while you look.
+
+Urgent email doesn't wait for a delivery. BearlyMail shows no pop-up and plays no sound when it comes in, which is easier on the nerves and no help at all with a deadline, so keep the search as step 1. And no email program treats fear. If the dread has lasted for weeks, [talk to a professional](#when-to-talk-to-a-professional).
+
+There is nothing to pay for the first 7 days and no card to enter. Then it is $5 a month for the Starter plan, or free with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- King, R. (2020). [After My Dad Died, I Started Sending Him Emails. Months Later, Someone Wrote Back](https://www.yahoo.com/lifestyle/dad-died-started-sending-him-140000061.html). Yahoo.
 - NHS. [Facing your fears](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/facing-your-fears/). Every Mind Matters.
 - National Institute of Mental Health. [I'm So Stressed Out! Fact Sheet](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet). NIH Publication No. 20-MH-8125.

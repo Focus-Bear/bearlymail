@@ -10,31 +10,35 @@ takeaways:
   - "Every email management system answers four questions: when you look, how you decide, where tasks go and how you find old mail."
   - "Choose by constraint. Your reply deadlines, daily volume and tolerance for upkeep matter more than which method is popular."
   - "Inbox Zero suits moderate volume, GTD suits complex work with many open tasks, Yesterbox suits steady non-urgent mail, triage suits high volume."
-  - "We found no head-to-head trial of these systems, so claims that one is proven best have nothing behind them."
+  - "No system has been proven best. Pick by how much upkeep you will really do."
   - "Write your system in one paragraph, test it for two weeks against two numbers, and change one part at a time."
+  - "Write down the number of email checks you can keep. A plan for eight that you follow beats a plan for two that you don't."
 faq:
   - q: "What is an email management system?"
     a: "For one person, it is a fixed set of habits: when you check email, how you decide what each message needs, where unfinished tasks live and how you store the rest. Software makers use the same phrase for shared inboxes that a support team answers together, and for archives that keep a company's email for legal reasons."
   - q: "What is the best email management system?"
-    a: "The one that fits your reply deadlines and that you still follow on a bad week. No research we found compares the well-known systems with each other. If you are unsure, start with triage plus one action list. It takes the least upkeep, and you can grow it into Inbox Zero or GTD later."
+    a: "The one that fits your reply deadlines and that you still follow in a bad week. If you are unsure, start with triage plus one action list. It takes the least upkeep, and you can grow it into Inbox Zero or GTD later."
   - q: "Is Inbox Zero or GTD better for email?"
     a: "They overlap. Both ask you to decide on every message, with an empty inbox as the result. Inbox Zero covers only email. Getting Things Done covers all your commitments, with email as one input, and adds regular reviews. Choose GTD if your tasks come from many places, and Inbox Zero if email is the main one."
   - q: "How long does it take to get used to a new email system?"
-    a: "Plan on two weeks before you judge it. The first few days are slower because you are building lists and clearing leftovers. That period is our suggestion and not a research finding. If it still feels like extra work after two weeks of honest use, remove a step or try a lighter system."
+    a: "Plan on two weeks before you judge it. The first few days are slower because you are building lists and clearing leftovers. If it still feels like extra work after two weeks of honest use, remove a step or try a lighter system."
   - q: "Do I need an app to manage my email?"
     a: "No. All the systems in this article work in standard Gmail or Outlook with two labels or folders and a calendar. An app can help when sorting takes too long or when you cannot resist checking. Pick the method first, then look for a tool that supports it."
-quote: "Before BearlyMail I'd had a go at inbox zero, filters and fancy email clients, and they helped a bit. What they missed is that email turns up when somebody else wants my attention, not when I have any to give. So I'd answer the 'when do you look' question first."
-cta:
-  heading: "Give your email system a schedule it can keep"
-  text: "BearlyMail fits a triage-style system. It settles question one by delivering non-urgent email two, three or four times a day, and it gives new mail, to-dos and follow-ups a view each. If your job means watching every message land, it will help less."
-  inline: "Low upkeep is what gets a system through a bad week. BearlyMail does the first sort itself: it gives each email a priority score and files it into categories learned from your mail, so you start from a ranked list."
 ---
 
 The email management system that sticks is the one that matches three facts about your work: how fast people need replies, how much mail you get, and how much upkeep you will tolerate on a bad day. The main choices are Inbox Zero, Getting Things Done, Yesterbox and simple triage. If you cannot decide, start with triage plus one action list. It needs the least upkeep, and you can build on it later.
 
-This is about your own inbox. If several people answer one address together, such as support@ or sales@, you need team software, and our [software comparison](/blog/best-email-management-software/) starts with the difference.
+This is about your own inbox. If several people answer one address together, such as support@ or sales@, you need team software, and our [software comparison](/blog/best-email-management-software/) starts with the difference. For a ready-made routine without the comparison, go to [how to manage email](/blog/how-to-manage-email/).
 
-Below are a paragraph to copy, the four systems side by side, a table that matches them to jobs, and a two-week test. For a ready-made routine without the comparison, go to [how to manage email](/blog/how-to-manage-email/).
+## Exactly twice a day, he said
+
+In 2007 a busy man was trying to get his email checking down to half a dozen times a day. In the same guide where he said so, he told everyone else to do it exactly twice.
+
+He was Marc Andreessen, a technology entrepreneur with two companies and his nonprofit boards to look after, and the [guide to personal productivity](https://pmarchive.com/guide_to_personal_productivity.html) on his blog was strict. Do email twice, for example first thing and at the end of the workday, with notifications off. Anyone with something truly urgent can phone. And "always finish each of your two daily email sessions with a completely empty inbox", by answering or filing every message. Mail on current projects goes into temporary subfolders of a folder called Action. Beyond those, keep three folders: Pending, Review and Vault.
+
+As a system it has everything. It says when to look, how to decide, where things go and what to do in an emergency. What it didn't have was an author who kept to it. (He does say his techniques may not suit everyone.)
+
+So read this comparison with one question in mind: which of these would you still be doing six weeks from now, on a day that has gone wrong? Below are a paragraph to copy, the four systems side by side, a table that matches them to jobs, and a two-week test.
 
 ## What every email management system has to answer
 
@@ -59,11 +63,23 @@ Everything else goes to ____, and I find it by ____.
 Every ____ I go through ____.
 ```
 
-Two hypothetical examples show how different the answers can be.
+Two examples show how different the answers can be.
 
 > **A consultant with five clients.** I look at email at 8:30, 12:30 and 4:30. If it takes under two minutes, I answer on the spot. If not, it goes on my task list with the client's name and a date. Questions I have sent and need answers to get the Waiting label. Everything else is archived, and I find it by client name. Every Friday at 3 I go through Waiting and chase.
 
 > **An engineering manager.** I look at email at 9:30, 1:30 and 5:00. Mail from people comes first, then review requests and mentions. If a candidate or another team is blocked, I answer on the spot. If it needs thought, it goes on my calendar with a date. Other notifications from GitHub and Jira go under a label, and every Friday I skim it.
+
+### Write the bad-week version too
+
+A system that only exists in its full form disappears the first time you miss a session. So write a short one for the days when everything slips:
+
+```text
+On a bad day I look at email once, at ____.
+I answer anyone who is stuck and star the rest.
+I do not ____.
+```
+
+The consultant's might say: I look once, at 12:30. I answer anyone who is stuck and star the rest. I do not open newsletters. It takes ten minutes, and on Thursday the system is still there to go back to.
 
 ## The main email management systems compared
 
@@ -77,7 +93,7 @@ Two hypothetical examples show how different the answers can be.
 | **Upkeep** | Medium | High | Low | Low |
 | **How it usually fails** | The count becomes a score to defend | The weekly review gets skipped | The daily block gets canceled | Flags pile up and are ignored |
 
-The upkeep and failure rows are our judgment. The sources for the rest are below.
+Read the last row before you fall for a system. It tells you what you'll be guarding against in week three.
 
 ### Inbox Zero
 
@@ -116,17 +132,21 @@ Read from the top and take the first row that describes you.
 | You juggle many projects, and tasks arrive from meetings, chat and email | Founders, product managers | GTD | One list for everything beats a list per source |
 | Your mail is steady and can wait a day | Analysts, writers, developers | Yesterbox | You get a daily finish line |
 | You get a moderate amount and a cluttered inbox bothers you | Consultants, freelancers | Inbox Zero | Closure is the reward, and the volume allows it |
-| You have dropped three systems already | Anyone | Triage, twice a day | Low upkeep survives bad weeks |
+| You have dropped three systems already | Anyone | Triage, with a number of checks you can keep | Low upkeep survives bad weeks |
 
-The examples are guesses about a typical week in each job, so trust the first column over the second. Some of these jobs have a guide of their own, with rules to copy: [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/), [engineering managers](/blog/engineering-manager-email/), [executives](/blog/email-management-for-executives/) and [freelancers](/blog/email-management-for-freelancers/).
+Jobs differ, so trust the first column over the second. Some of these jobs have a guide of their own, with rules to copy: [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/), [engineering managers](/blog/engineering-manager-email/), [executives](/blog/email-management-for-executives/) and [freelancers](/blog/email-management-for-freelancers/).
 
 Two checks before you commit.
 
-**Will it survive your worst week?** Imagine being sick on Monday and traveling on Wednesday. If the system needs perfect days, it will fail by Thursday. Allen makes a similar point in his guide: the process has to be basic enough that you keep it up when you do not feel like it.
+**Will it survive your worst week?** Twice a day didn't survive Andreessen's ordinary ones. Imagine being sick on Monday and traveling on Wednesday. If the system needs perfect days, it will fail by Thursday. Allen makes a similar point in his guide: the process has to be basic enough that you keep it up when you do not feel like it.
 
-**Does it fit the people around you?** A system built on next-day replies will not last if your manager expects answers in 20 minutes. Agree on response times first.
+**Does it fit the people around you?** A system built on next-day replies will not last if your manager expects answers in 20 minutes. Agree on response times first. You aren't asking for permission to have a system. You're asking for the number it has to meet:
 
-<!-- cta -->
+> I'm setting fixed times for email and want to get them right. What's the longest a message from you can wait before it holds something up? And is a phone call fine for anything faster than that?
+
+"Four hours" gives you three sessions a day. "Twenty minutes" puts you in the first row of that table, whatever your job title says, and you'll be glad to have heard it before week two.
+
+> Upkeep is what sinks a system in a bad week. BearlyMail takes on part of it: the first sort, by priority and by category, is done before you open your inbox. [Try BearlyMail free](/login)
 
 ## How to test an email management system in two weeks
 
@@ -137,16 +157,28 @@ Two checks before you commit.
 3. Create at most two labels or folders, Action and Waiting.
 4. Put your email times in the calendar.
 
-<!-- quote -->
+Step 4 matters more than it looks. Jeremy Nagel founded BearlyMail, and this is what he says about running his own days:
+
+> "While it would be nice to intuitively take care of myself, I find that leaving it to my in-the-moment brain simply does not work. Instead, I need to use my planning brain to set up structure. I personally like using apps for creating and following structured routines."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Your planning brain is the one reading this. Let it choose the times now, because the one that opens the inbox at 8:05 tomorrow will have other ideas.
 
 ### During the two weeks
 
 Track two numbers a day, in a notebook or on a sticky note:
 
-- **Misses:** messages that needed you and slipped.
+- **Misses:** messages that needed you and slipped, like the one a client asks about on Thursday because you never answered on Monday.
 - **Rereads:** messages you opened again without having decided anything the first time.
 
 Follow the rules as written, even the ones that annoy you. Note the annoyances and leave them alone for now.
+
+### If you keep breaking your own rule
+
+Say you wrote two sessions and it keeps turning into a dozen. You're in good company. Andreessen's working target was half a dozen, whatever his guide said.
+
+Count your checks for two days without trying to change them. If the number is 12, write "on the hour, from 9 to 4" in your paragraph. That makes eight. Keep to it for a week, and then drop two. A plan that says eight and gets eight is working. A plan that says two and gets twelve is a decoration.
 
 ### At the end
 
@@ -170,8 +202,29 @@ If timing and sorting are both the problem, some email clients handle the two to
 
 Fill in the paragraph for the way you handle email right now. If a line stays blank, fix that first. It takes five minutes and may be all you need. Then choose a row from the matching table, put your email times in tomorrow's calendar and give it two weeks. Once the system holds, [an email workflow](/blog/email-workflow/) can hand some of its steps to Gmail or Outlook. Detailed guides to each method are in the [inbox systems](/blog/category/inbox-systems/) section.
 
+## How BearlyMail helps you keep the system you chose
+
+BearlyMail comes with an answer to each of the four questions. It's our own product, and it opens in your browser on top of a Gmail, Google Workspace, Microsoft 365 or Zoho Mail account. Here is the earlier paragraph, as somebody using it might fill it in:
+
+> I look at email at 9:00, 1:00 and 4:30. If the suggested reply only needs a word changed, I send it on the spot. If not, I star it and it goes on my Action list. Mail I am waiting on lives in Follow Up. Everything else is archived, and I find it by describing it. Every Friday I go through Follow Up and chase.
+
+Question one, when you look, is the one that beat Andreessen, so it gets the most help. Mail comes in batches, two to four a day, at the times you've written in your paragraph. You can still look in between, but there's little to find before the time shown in the bar at the top. The exceptions, which arrive within minutes, are emails with a score of 75 or more and ones that can't wait, such as a same-day cancellation. To switch the batches off you have to hold a button down for five seconds, which is long enough to think about it.
+
+How you decide: one email at a time, highest priority first. Star it, snooze it until "Wed 3pm", archive it or block the sender.
+
+Where unfinished things live: in two lists. Action holds what you owe, which is whatever you've starred. Follow Up holds what others owe you. You put a time limit on the answer when you send something, and if the limit passes in silence, the thread appears there.
+
+How you find old mail: ask for it in plain English, such as "the contract Dana sent in spring".
+
+Of the four systems, it fits triage and Inbox Zero best. If you're in the first row of the matching table, and people need you within the hour all day, held mail will get in your way. It has no alerts, so it can't call you over. And it only sees email, so GTD users need another home for tasks from meetings.
+
+A two-week test is longer than our free trial, which is 7 days with no card. For the second week, pay $5 for a month of Starter, or carry on without a plan, which limits the AI to 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Andreessen, M. (2007). [The Pmarca guide to personal productivity](https://pmarchive.com/guide_to_personal_productivity.html). Archived at pmarchive.com.
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html). Long excerpts from Merlin Mann's 43 Folders series.
 - Getting Things Done (n.d.). [What is GTD?](https://gettingthingsdone.com/what-is-gtd/). David Allen Company.
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.

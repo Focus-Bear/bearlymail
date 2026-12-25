@@ -10,6 +10,7 @@ takeaways:
   - "You do not have to read the backlog. Rescue the few messages that matter and archive the rest."
   - "Archiving is reversible. Old mail stays searchable, so a mistake costs you a search."
   - "At 30 seconds each, 10,000 emails would take about 83 hours. Reading them was never a realistic plan."
+  - "The unread count tells you how many emails you haven't opened. It can't tell you who is waiting for you."
   - "Unsubscribe from the ten senders who write most often before you do anything clever."
   - "Decide your bad-week version now: five minutes a day to look for people and bills, and a repeat reset whenever you need it."
 faq:
@@ -23,11 +24,6 @@ faq:
     a: "It is possible, which is why the reset includes a search for people, money and deadlines before you archive. After that, the messages are still there and a search will bring them up when someone asks. If an old message turns out to matter, reply with a short apology and the answer."
   - q: "How do I stop unread emails from piling up again?"
     a: "Reduce what arrives, then lower the standard for what counts as done. Unsubscribe from frequent senders, look for messages from people first, and archive everything older than two weeks on a set day. Expect gaps. A ten-minute reset after a bad week is part of the plan and does not mean the plan failed."
-quote: "At one point I had more than 500 newsletter subscriptions, and I archived at least 50 emails a day unopened. The archiving wasn't the tiring part. It was asking myself the same question every time: do I want to read this? Getting rid of a few subscriptions a day got rid of most of the question."
-cta:
-  heading: "Make the next pile easier to face"
-  text: "BearlyMail lets urgent mail in right away and keeps back the rest until the delivery times you choose, two to four a day. It works on top of the account you already have, so your archive stays where it is."
-  inline: "The reset deals with the old mail. For new mail, BearlyMail gives each email a priority score and a category it has learned from your own inbox, so a client's question and a webinar invitation no longer look the same."
 ---
 
 If you have ADHD and unread emails in the thousands, you can reset the inbox in about an hour, and you do not have to read the backlog to do it. Pull out the few recent messages that still matter (a client's contract, your manager's question, an unpaid invoice), archive everything older in one move, cut off the senders who fill the inbox fastest, and start again from a small list. The old mail stays searchable, so nothing is destroyed.
@@ -36,11 +32,21 @@ If you have ADHD and unread emails in the thousands, you can reset the inbox in 
 
 This is general information, not medical advice.
 
+## 23,493 unread emails, and she has made peace with them
+
+That was the number in Taylor Trudon's inbox when the Brooklyn journalist [wrote about her ADHD](https://cupofjo.com/2021/01/21/adhd-adult-woman/) for Cup of Jo in 2021.
+
+She had some experience of what people read into a mess. Her school grades were perfect, her bedroom was not, and her parents put that down to laziness. Later she would turn up at work hours early for a head start, and bills still went unpaid and appointments were missed. She was almost 30 when she realized that she had ADHD.
+
+You might expect the number to come with a plan for getting it down. It doesn't. "I'll never be an 'inbox zero' person," she writes. She has accepted that, and she says she is gentler with herself now.
+
+We'd leave her number alone too. In a pile that size there may be twenty emails that still matter. The reset below goes looking for those twenty and lets the other 23,473 go unread.
+
 ## Why ADHD unread emails pile up
 
 A large unread count is what happens when more mail arrives than gets processed. It does not take long. The average worker in [Microsoft's 2025 data](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) received 117 emails a day, so ten workdays without touching the inbox would leave more than 1,100 messages.
 
-ADHD can add to it. We found no study that counted unread emails in people with ADHD, so these are the likely reasons, based on wider ADHD research (our [main guide](/blog/adhd-email-management/) covers it) and on how inboxes work.
+ADHD can add to it, for reasons that show up in wider ADHD research (our [main guide](/blog/adhd-email-management/) covers it) and in how inboxes work.
 
 - **Each message needs a small act of organizing.** You read it, judge it and decide where it goes. Planning and working memory do that job, and both tend to be harder with ADHD. An inbox asks for them dozens of times a day.
 - **"Later" has no hook.** Leaving a message unread as a reminder works for five messages. At 500 the reminder is invisible.
@@ -52,7 +58,7 @@ Feeling worse about the number fixes none of those.
 
 It tells you how many messages your email app has not marked as opened. It does not tell you how many people are waiting for you. Newsletters, ticket updates and calendar notices all count the same as a question from a client.
 
-Do the arithmetic once. Ten thousand emails at 30 seconds each is about 83 hours, or two full working weeks of reading mostly expired mail. You are not going to do that, so stop holding it against yourself. The general guide to [thousands of unread emails](/blog/too-many-unread-emails/) looks more closely at when the count matters.
+Do the arithmetic once. At 30 seconds each, a thousand emails take just over eight hours, so every thousand costs you a working day. Ten thousand take about 83 hours. A pile the size of Trudon's would take nearly five working weeks, most of them spent on expired mail. You are not going to do that, so stop holding it against yourself. The general guide to [thousands of unread emails](/blog/too-many-unread-emails/) looks more closely at when the count matters.
 
 ## The searches to run before you archive
 
@@ -121,15 +127,21 @@ Then close the inbox. The remaining stars are your list for tomorrow.
 
 If an hour feels impossible today, use the [20-minute rescue plan](/blog/adhd-email-overwhelm/) instead and come back for the reset later.
 
-<!-- cta -->
+> The reset deals with the old mail. For new mail, BearlyMail gives each email a priority score and a category it has learned from your own inbox, so a client's question and a webinar invitation no longer look the same. [Try BearlyMail free](/login)
+
+### The morning after
+
+Tomorrow there will be about a day of new mail. Give it 15 minutes. Answer or star whatever came from a person or has a bill in it, archive the rest, then open your starred list and do the top one. If somebody mentions an email you archived, search for it and answer. They don't need to know where it has been. Anyone who takes you up on the team message is somebody the searches missed, so be glad they wrote.
 
 ## What about the guilt?
 
-You may find a message you should have answered in March. Two things help.
+You may find a message you should have answered in March. Three things help.
 
 First, sort it by consequence. If someone is still waiting, send a short apology and an answer. If the moment is long gone, you can archive it with a clear conscience or send one line. The article on [not responding to emails with ADHD](/blog/adhd-not-responding-to-emails/) has wording for each case.
 
 Second, look at what you archived. Much of it is likely to be expired offers, finished threads and questions somebody else has answered. That does not excuse the few that mattered, but it is a truer picture than the number on the badge.
+
+Third, have a line ready for the awkward question. If a client or your manager asks how you came to miss something, try: "I missed it, and I've changed how I handle email since. Is there anything else you're still waiting for from me?" The second sentence is the useful one, because it gets you the rest of the list.
 
 If you would like to tell people that you are starting over, that has a name and a small tradition behind it: see [email bankruptcy](/blog/email-bankruptcy/).
 
@@ -145,7 +157,13 @@ A lot of inbox advice assumes you will do the same thing every day. Plan for thr
 
 After a bad week, do a ten-minute version of the reset: search for people, star what matters, archive everything older than two weeks, and run the same check for live threads. Put it in your calendar for Friday afternoon as a recurring event, so that it happens whether or not you remember the plan.
 
-<!-- quote -->
+The calendar entry is there because you may not notice the pile coming back. BearlyMail's founder, Jeremy Nagel, also has ADHD, and he has the same trouble with his desk:
+
+> "I suppose neurotypical people notice when their desk starts to get messy and clean up as they go. I don't seem to have that awareness so I have had to create more explicit triggers to tidy up. What works for me is to set up daily timed habits in Focus Bear to tidy up. I do 5 minutes in the morning and 5 minutes in the evening. It's not a lot of time but doing it consistently means I make a dent in the mess and after a few weeks I found my work space was actually pretty tidy."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Focus Bear is his habit app, and a recurring calendar entry will do the same job here. An inbox gives you even less warning than a desk, because you can close the laptop on it. His dose is about right as well. When everything else slips, the five-minute check in the last row of the table is the part to protect.
 
 Three settings make the plan easier to live with:
 
@@ -153,9 +171,13 @@ Three settings make the plan easier to live with:
 - **Hide the count.** Turn off the badge on your phone's email icon ([steps for each phone](/blog/unread-email-badge-stress/)). A number you cannot act on is only a reproach.
 - **Let bulk mail skip the inbox.** A filter for calendar acceptances or ticket updates takes a few minutes and works every day after that, including the bad ones. Leave invoices and bank mail out of it.
 
+### When the pile comes back
+
+It may. Two weeks of travel is enough to put you back above a thousand. The second reset should be quicker than the first, because the searches are already written (save them in a note today) and ten of the noisiest senders are gone. Run it in the same order: rescue, archive, unsubscribe, one reply. Two resets a year is two hours.
+
 ## Does the unread count need to be zero?
 
-No. An inbox with 400 unread newsletters and no unanswered people is in good shape. Whether an empty inbox is a helpful goal at all is a separate question. [Why Inbox Zero can fail with ADHD](/blog/adhd-and-inbox-zero/) goes through what can go wrong and suggests a more forgiving target.
+No. Trudon settled that for herself in one sentence, and an inbox with 400 unread newsletters and no unanswered people is in good shape. Whether an empty inbox is a helpful goal at all is a separate question. [Why Inbox Zero can fail with ADHD](/blog/adhd-and-inbox-zero/) goes through what can go wrong and suggests a more forgiving target.
 
 A better measure takes ten seconds: do I know who is waiting for me? If you do, the number can say what it likes.
 
@@ -170,6 +192,24 @@ A better measure takes ten seconds: do I know who is waiting for me? If you do, 
 
 If you did the two-minute search at the top, you have already begun. Now put the reset in your calendar, at a time when you usually have some energy, and paste a link to this page in the entry so that you do not have to remember the steps. The [ADHD email management guide](/blog/adhd-email-management/) covers the daily system to run afterward, and there is more in the [ADHD and email section](/blog/category/adhd-email/).
 
+## How BearlyMail keeps unread emails from piling up again
+
+BearlyMail is our own product, an email client you open in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you've just reset. It isn't the tool for the old backlog. At setup it reads up to 500 of your most recent emails to learn your categories, contacts and projects, and everything older stays where it is. So do the reset first, and give BearlyMail the mail that comes after.
+
+**Turning down the tap.** Open Newsletter Subscriptions and you get every mailing list that has written in the last 90 days, with the busiest at the top. Tick your ten and unsubscribe from them together. What they have already sent is archived at the same time, and the senders are blocked.
+
+**A good week.** Set three deliveries, say 9:00, 1:00 and 4:00, and each of your three sessions has a batch waiting. Mail that isn't urgent doesn't trickle in between them. Star what you owe and it goes to Action, which is the starred list from this article in a view of its own, with the highest score on top.
+
+**An ordinary week.** People first is the default. New mail opens on the high-priority part, and the rest waits behind "Show all emails". When you get to the ticket updates, Archive All clears the whole category. Do that often enough without opening any, and BearlyMail offers to archive them for you from then on. Nothing changes until you say yes.
+
+**A bad week.** Open Action, deal with the top thread and close the tab. Email that scores 75 or more isn't held for the next delivery and is marked "Urgent - delivered early", so a five-minute check has somewhere to start. A bill won't always score that high. Keep the money search from this article for those.
+
+Two limits. Nothing in BearlyMail makes a sound or pops up, so Friday's ten minutes still need their calendar entry. And the mail it holds back is still in Gmail, Outlook or Zoho Mail, where the badge on your phone will go on counting it, which is one more reason to turn the badge off.
+
+You can use it for 7 days without paying or giving a card number. After that it is $5 a month for Starter, or nothing if AI on 100 emails a month is enough for you.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Google (2025). [Manage subscriptions announcement](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). The Keyword.
@@ -177,3 +217,4 @@ If you did the two-minute search at the top, you have already begun. Now put the
 - Microsoft (2025). [Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Work Trend Index Special Report.
 - Microsoft. [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Archive, Sweep and other tools](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
+- Trudon, T. (2021). [What It Feels Like to Have ADHD](https://cupofjo.com/2021/01/21/adhd-adult-woman/). Cup of Jo.

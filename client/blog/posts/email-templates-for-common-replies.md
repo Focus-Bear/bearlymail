@@ -8,9 +8,10 @@ keywords: [canned responses, gmail templates, outlook email templates, email res
 imageAlt: "Old metal stand holding colorful rubber stamps with orange, red, green and blue handles"
 takeaways:
   - "Save a template for any reply you have written three times in the past month. Your Sent folder will show you which ones."
+  - "Give the reply you send most twenty minutes of care. Derek Sivers did that with a shipping notice, and he says it brought in thousands of customers."
   - "Leave one gap in every template for a line that could only be written to this person."
-  - "In Gmail, templates are switched on under Settings, See all settings, Advanced, and only work on a computer."
-  - "In Outlook, save replies in My Templates. A team can share them through a shared mailbox, opened in its own tab on the web."
+  - "Gmail's templates are switched on under Settings, See all settings, Advanced, and only work on a computer. In Outlook, save replies in My Templates."
+  - "Before you share a set with your team, ask who already owns those answers. Then put an owner and a date on each one."
   - "Never use a template for bad news, complaints or condolences. Use a short holding reply and write the real one yourself."
 faq:
   - q: "What is an email reply template?"
@@ -21,16 +22,23 @@ faq:
     a: "Google's help page says templates can only be turned on and used in Gmail on a computer. On a phone, a workaround is to keep your most-used replies in a notes app and paste them in, or to create a text replacement shortcut in your phone's keyboard settings if your phone offers one."
   - q: "Do email templates sound impersonal?"
     a: "They do when nothing in the message shows you read what the person wrote. Fix that by editing the first line every time: mention their question, their project or something they sent. Standard information, such as directions, forms or business hours, can stay word for word."
-quote: "Whole-email templates rarely survive contact with a real email, in my experience. Snippets do. Mine are links and small bits of text, and I use them all the time. What they save me is the hunting, because once I go off to hunt for a link, I've lost my flow."
-cta:
-  heading: "For the replies a template can't cover"
-  text: "BearlyMail sorts incoming email by priority and drafts replies for you to edit, so you start from the message in front of you. A draft is only sent when you press send."
-  inline: "Templates suit answers that never change. For the ones that do, BearlyMail summarizes the thread and drafts a reply, which you can correct, add a personal line to, or throw away."
 ---
 
-These 15 email reply templates cover the work messages that repeat every week: acknowledging, scheduling, answering, redirecting, declining and approving. Copy the ones you need, save them in [Gmail](#how-to-save-email-templates-in-gmail) or [Outlook](#how-to-save-email-templates-in-outlook), and fill in the square brackets each time you send one.
+These 15 email reply templates cover the work messages that repeat every week: acknowledging, scheduling, answering, redirecting, declining and approving. Save the five or six you send most in [Gmail](#how-to-save-email-templates-in-gmail) or [Outlook](#how-to-save-email-templates-in-outlook), and leave one gap in each for a line that could only be written to this person.
 
-Start with the email you have open now:
+If somebody is waiting for you now, go straight to [the table](#which-template-do-you-need-right-now) and copy the one that fits. If you have two minutes, read how a private jet got into a shipping notice.
+
+## Twenty minutes on a shipping notice
+
+The most successful email Derek Sivers says he ever wrote was the one that told people their CD was in the mail.
+
+Sivers built the online music store CD Baby in 1998. Each time an order shipped, the customer got an automatic email, and at first it was the usual one: it's on its way, thank you. After a few months he felt that it clashed with his mission, which was to make people smile. So he spent twenty minutes on a silly replacement. In the new version, the CD was lifted with sterilized gloves onto a satin pillow and flown off in a private CD Baby jet.
+
+People posted it on their websites and told their friends. "That one goofy email created thousands of new customers," he [wrote in 2011](https://sive.rs/cdbe). The thousands are his own estimate, and you probably don't need the pillow. But look at which message he chose. It was routine, nobody had given it a thought, and it went out with every order.
+
+Your most-sent reply is in the same position. It gets read far more often than anything you write once, and you may not have looked at the wording since the day you first typed it in a hurry.
+
+## Which template do you need right now?
 
 | The email in front of you | Reply with |
 | --- | --- |
@@ -41,11 +49,11 @@ Start with the email you have open now:
 | A vendor you have heard of offers a demo | [13, no thanks](#13-no-thanks-to-a-sales-email) |
 | A supplier's quote needs your yes | [15, approval](#15-approved-within-limits) |
 
-Save five or six to begin with. Your Sent folder shows you which: scroll back a month, and make a template of any reply you wrote three times or more.
+Save five or six to begin with. Your Sent folder shows you which: scroll back a month, and make a template of any reply you wrote three times or more. The one that turns up most is your shipping notice. It gets [twenty minutes of its own](#give-the-reply-you-send-most-twenty-minutes) further down.
 
 ## What makes a reply template work
 
-Add one line that could only have been written to this person, even where the template has no slot for it. Here is template 9 filled in for an invented client:
+An automatic notice can be the same for everybody, jet included. A reply can't, because the person at the other end asked you something. So add one line that could only have been written to them, even where the template has no slot for it. Here is template 9 filled in for Dana, whose last sentence mentions that the company is opening a second office:
 
 > Hi Dana,
 >
@@ -56,7 +64,23 @@ Add one line that could only have been written to this person, even where the te
 >
 > Once I have both, you'll have the quote within two days.
 
-Only the first sentence and the two items are new.
+Only the first sentence and the two items are new. If nothing comes to mind, look through their email for one of these:
+
+| Look for | Your line |
+| --- | --- |
+| Something they did to help you | "The screenshots saved me an hour. The problem is in the second one." |
+| A worry or a deadline | "You said the board meets on Thursday, so I did this first." |
+| Something they spotted | "You're right, pages 4 and 9 don't agree." |
+| News, dropped in at the end | "Good luck with the move on Saturday." |
+| None of these | Leave it out. "I hope you're well" could go to anyone, and reads that way |
+
+Whole emails are only half of it. Jeremy Nagel, who founded BearlyMail, gets more use out of the pieces:
+
+> "I have a few templates set up for common scenarios (e.g. briefing podcast guests) to save me writing the same thing. It's not that common to be able to write a whole email using a template but I do find I use snippets quite a lot. I have an app where I've entered common links (link to podcast guest application form/my linkedin profile URL) and other little bits of text. It saves a bit of time being able to pull snippets out and importantly avoids me having to go hunt for the info which would take me out of the flow."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Start your own pieces with whatever you had to go and look for this week: the booking link, the parking directions, the supplier form. Save each one as a small template, and it will drop into replies that none of the fifteen covers.
 
 ## Templates for buying time
 
@@ -203,7 +227,7 @@ If the request is unexpected or the bank details are new, call the person first,
 
 For chasing, use the [follow-up emails after no response](/blog/follow-up-email-after-no-response/). Some jobs have sets of their own: [cold inbound replies for founders](/blog/founder-email-management/), [inquiry and scope replies for freelancers](/blog/email-management-for-freelancers/) and [replies to parents for teachers](/blog/email-management-for-teachers/).
 
-<!-- cta -->
+> The sixteenth email is the one that no template fits. BearlyMail drafts an answer to it from the thread, and you correct it, add your own line or throw it away. [Try BearlyMail free](/login)
 
 ## How to save email templates in Gmail
 
@@ -247,20 +271,35 @@ Two things can stop you. In new Outlook and on the web, Microsoft says both feat
 
 ## How to keep canned responses usable
 
-- **Save pieces as well as whole emails.** A link, an address or a set of directions can be a template of its own.
-- **Search for square brackets before you send.** A leftover "[name]" is worse than no template.
+- **Search for square brackets before you send.** A leftover "[name]" is worse than no template. If one gets out, own up in a line and answer the question: "That went out with the blanks still in it, sorry. Your answer is yes, and the 14th works."
 - **Name templates by situation.** "Decline: speaking" is easier to find than "Template 4."
 - **Reread them every few months.** Links break, prices change and people leave.
 
-<!-- quote -->
-
 Templates can also hide a different problem. If you send the same answer twenty times a month, the better fix may be a clearer web page, form or onboarding document.
+
+## Before you share a set with your team
+
+A shared set of answers needs an owner before it needs good wording. Our founder has seen what happens when two teams each think the answers are theirs:
+
+> "For example, I made a proposal to create an internal intranet site where we could share notes of how to handle particularly complicated requests like deceased estate transactions. I set up the site and my team loved it. But then someone in the training team said it wasn't the right way to do it - they already had another training site (it was horrifically out of date and often wrong). We had to shut the site down."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+By his account the better set lost, because the other one was there first. So ask before you build. One email to whoever runs training, support or compliance will do:
+
+> Hi Nora,
+>
+> Six of us answer the same customer questions by email every week, and we don't always give the same answer. I'd like to put the wording in one shared document.
+>
+> Do you have something like this already? If so, I'll add ours to yours. If not, could you and I check the wording twice a year, in March and September?
+
+If Nora does have a set and it's out of date, send her corrections instead of starting a rival. Then give the document four columns: the situation, the wording, who owns it, and when somebody last checked it. The last column is the one that keeps it from turning into that training site.
 
 ## When not to use a template
 
 Skip them when someone is upset, when you are giving bad news, when a person has shared something difficult, and when the subject is a dispute, a contract or someone's pay. Send template 2 to buy time, then write the real reply yourself.
 
-AI drafts need the same caution, including those from BearlyMail, our own email client, which writes drafts but has no saved templates for everyday email. Before you send one, check two things: is every fact in it right, and does at least one line sound like you?
+AI drafts need the same caution. Before you send one, check two things: is every fact in it right, and does at least one line sound like you?
 
 ## Set up your first three in five minutes
 
@@ -268,10 +307,57 @@ AI drafts need the same caution, including those from BearlyMail, our own email 
 2. Save the reply you have written most often this month, in your own words.
 3. Save template 2 (more time) and template 12 (a polite no).
 
-Add others only when you catch yourself retyping something. If replies still take too long, [how to answer emails faster](/blog/how-to-answer-emails-faster/) covers the deciding part, and [how to write shorter emails](/blog/how-to-write-shorter-emails/) covers trimming. There are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Add others only when you catch yourself retyping something.
+
+## Give the reply you send most twenty minutes
+
+Five minutes gets you a working set. Later this week, take the one you use most and do what Sivers did. Say you look after orders at a small manufacturer, and this goes out four times a day:
+
+> Hi, please be advised that your request has been received and is being processed. We will be in contact in due course. Thank you for your patience.
+
+Read it as the customer. She wants to know when her parts will come, and she has been told that somebody will tell her. Here is the same reply after twenty minutes:
+
+> Hi [name],
+>
+> Your order is with Ivan, who packs on Tuesdays and Thursdays. It leaves on [day] and should be with you by [day].
+>
+> If it isn't, reply to this email and I'll go and find it.
+>
+> [One specific line.]
+
+There's no pillow in it and no jet. There is a person, two days and a promise, and she can get on with her work. To do the same with yours:
+
+1. Write down the question the reader will ask next, and answer it.
+2. Replace every phrase you would never say aloud ("please be advised", "in due course") with a name or a date.
+3. Read the result out loud, at normal speed.
+4. If your job has room for a joke, try it on a colleague first.
+
+If replies still take too long, [how to answer emails faster](/blog/how-to-answer-emails-faster/) covers the deciding part, and [how to write shorter emails](/blog/how-to-write-shorter-emails/) covers trimming. There are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+
+## How BearlyMail helps when no template fits
+
+BearlyMail has no saved templates. It is our own product, an email client that runs in your browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and the fifteen above would live in a notes file beside it. What it gives you in their place is a first draft. Open or star an email and a suggested reply is waiting. If it says the wrong thing, describe the right one in a sentence and press Generate.
+
+So a template shrinks to about one line, and the part that is only for this person goes straight in:
+
+| In place of template | What you do in BearlyMail |
+| --- | --- |
+| 1, got it | Turn on the auto-responder, and it writes this one for you, with a rough idea of when you'll answer. You check each draft before it goes. You can choose automatic sending instead, and that only writes to people you already know |
+| 2, more time | Check the box "I still need to take action", then send. The thread stays on your Action list, so the day you promised doesn't sink into Sent |
+| 9, more information | Type "congratulate Dana on the second office, ask how many people and which go-live date". Set "Expect a reply within" to 3 days. If she hasn't answered by then, the thread is in Follow Up, where BearlyMail can draft a nudge |
+| 13, no thanks to sales | Block the sender. Whatever they send next is archived, and you can undo the block |
+
+When you press send, BearlyMail holds the email back if the tone might land badly, or if you wrote "Tuesday the 14th" and the 14th is a Monday. You can overrule it. It won't stop a greeting that still has the last customer's name in it, and there is no undo send, so read the first line yourself.
+
+If you send the same five texts all day long, stay with the templates in Gmail or Outlook. BearlyMail suits an inbox where most replies are nearly the same and none of them quite is.
+
+You can find out which one you have during the 7-day trial, which is free and asks for no card. Starter is $5 a month after that. Without a plan, the AI still works on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Sivers, D. (2011). [The most successful email I ever wrote](https://sive.rs/cdbe). sive.rs.
 - Google (2026). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Microsoft (2026). [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
 - Microsoft (2026). [Send an email message based on a template in Outlook](https://support.microsoft.com/en-us/outlook/send-an-email-message-based-on-a-template). Microsoft Support.

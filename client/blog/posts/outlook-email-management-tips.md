@@ -8,9 +8,10 @@ keywords: [best outlook email management tips, email management strategies outlo
 imageAlt: "Mug of coffee next to a patterned notebook and a pencil on a gray desk"
 takeaways:
   - "Start with the tips that remove interruptions: turn off alerts, then check mail at times you choose."
-  - "Snooze, Pin, Schedule send and Undo send exist in new Outlook but not in classic Outlook."
+  - "Snooze, Pin and Undo send exist in new Outlook but not in classic Outlook."
   - "Classic Outlook has its own strengths, including custom Search Folders and a rule that delays everything you send."
   - "Search Folders gather unread, flagged or large mail in one view without moving anything."
+  - "In a reply-all storm, ignore the thread and write to IT or the owner of the list. Asking the whole list to stop makes it worse."
   - "Pick two or three tips and use them for a week before adding more."
 faq:
   - q: "How do I manage a high volume of email in Outlook?"
@@ -19,18 +20,25 @@ faq:
     a: "Use conditional formatting to color mail from your manager or key clients, flag what needs action, and pin the one or two messages that matter today in new Outlook or on the web. Focused Inbox adds a rough automatic split. Leave Copilot's Prioritize my inbox out of the plan, since Microsoft expects to have removed it by the end of March 2027."
   - q: "Can Outlook send an email later?"
     a: "Yes. In new Outlook, on the web and in Outlook.com, select the drop-down next to Send and choose Schedule send. Classic Outlook has an option called Do not deliver before, under the message's delivery options. In classic Outlook the app needs to be online and connected at the delivery time for the message to go out."
+  - q: "How do I get out of a reply-all chain in Outlook?"
+    a: "Ignore the conversation. In classic Outlook, select it and press Ctrl+Shift+D, and later replies go straight to Deleted Items. Microsoft lists the feature as available in new Outlook too. If the whole company is on the thread, write to IT or the owner of the list and ask them to close it. Don't ask on the list itself, because everybody gets that message as well."
   - q: "How do I find important emails faster in Outlook?"
     a: "Create a Search Folder. It is a saved view that collects matching mail from your folders, such as unread mail, flagged mail or mail from specific people. In new Outlook, go to File, Settings, Mail, Search folders. In classic Outlook, use New Search Folder on the Folder tab. Deleting a Search Folder does not delete the messages."
-quote: "Snooze has burned me before. I used to send everything to the same Monday, and then I'd sit there flooded. I still snooze on busy days. I just spread it over the week now, so no single morning has to pay for the lot."
-cta:
-  heading: "For the mail these tips do not sort"
-  text: "BearlyMail works on top of Outlook and Microsoft 365 accounts. It gives each email a priority score, so the ranking does not depend on you pinning, flagging or coloring anything first."
-  inline: "Checking at set times is easier when mail also arrives at set times. BearlyMail holds non-urgent email and delivers it two, three or four times a day, while anything it scores 75 or higher comes straight through."
 ---
 
 If you only try two of these Outlook email management tips, turn off new-mail alerts (tip 1) and build a Search Folder that shows everything unread or flagged (tip 8). The first stops mail from interrupting you. The second shows what still needs you without scrolling. Each takes a couple of minutes to set up.
 
 The other 12 are grouped by the problem they solve: interruptions, slow processing, and things slipping through. New and classic Outlook have different features, so check the table before you go looking for a button.
+
+## The morning 1.2 million people got a test message
+
+On a Monday in November 2016, a contractor at Croydon sent a test message on NHSmail, the email system of England's health service. It went to a distribution list that, by accident, included everyone on the system. Press accounts put that at [about 1.2 million people](https://www.silicon.co.uk/workspace/flood-test-messages-downs-nhsmail-200634).
+
+Hundreds of them wrote back to ask to be taken off the list. They wrote to the whole list, so their requests went to everybody too. Mail slowed, and some staff couldn't log on. "That's 186 million needless emails so far today," Graham Hyde, an NHS data specialist, wrote on Twitter. [Another estimate](https://www.itnews.com.au/news/uk-health-service-email-crippled-by-giant-reply-all-chain-441318) came close to 300 million. NHS Digital, which said it had deleted the list so that nobody else could reply to it, put the number of accounts affected at 840,000.
+
+The requests to stop the flood were the flood.
+
+You can't keep a million colleagues from pressing reply all. You can tell Outlook to ignore the thread, which takes one shortcut in the classic app ([tip 3](#3-ignore-threads-that-no-longer-concern-you)). Most of the tips here follow the same idea: other people will go on sending what they send, and you decide what it does to your morning.
 
 ## Which tips to try first
 
@@ -40,9 +48,15 @@ Fourteen changes at once will not last the week. Pick the line that sounds like 
 - **Every message takes too long:** tips 5, 6 and 7.
 - **A customer, an approval or a deadline has slipped through:** tips 8, 9 and 11. Classic Outlook has no snooze, so use a flag with a date instead of tip 11.
 
-Give those three a week and keep the ones you reached for. If you would rather set up the whole inbox in one go, [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) puts folders, rules, flags and a daily routine together.
+Give those three a week and keep the ones you reached for. Small amounts add up. Jeremy Nagel, who founded BearlyMail, learns a few minutes at a time, every morning:
 
-<!-- quote -->
+> "Each morning, I do 10 minutes of Duolingo, 15 minutes of reading a book for professional development and 5 minutes of Anki (flashcards). It's not a huge amount of time in the scheme of things and certainly not an adequate amount to do well in formal education. However, because I've been doing it consistently for years, it has resulted in me absorbing (and retaining thanks to Anki) quite a lot of knowledge."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+That adds up to half an hour a day. Your three tips need less, so tie them to something you already do every morning. Open the Search Folder from tip 8 before you open the inbox, for example, until you no longer have to think about it.
+
+If you would rather set up the whole inbox in one go, [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) puts folders, rules, flags and a daily routine together.
 
 ## Which version each Outlook tip works in
 
@@ -79,7 +93,15 @@ You can keep calendar reminders on. To let a few people through while everything
 
 With alerts off, you need a time to look. Put two or three mail sessions in your calendar, for example at 10:00, 1:00 and 4:00. Ten minutes each can be enough if you flag the long replies for later. Allow 20 or more if you answer as you go. On Windows 11, a focus session covers the gaps: press **Windows key + N**, choose a duration and select **Focus**. By default this [turns on Do not disturb and turns off taskbar flashing and badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
 
-Tell the people who are used to an instant answer when you look, and which number to call when something breaks. [Email Batching](/blog/email-batching/) has sample schedules and what the studies say about them.
+Tell the people who are used to an instant answer when you look, and which number to call when something breaks:
+
+> I'm reading email at 10:00, 1:00 and 4:00 this month, so that the forecast gets finished in between. For anything that can't wait, my number is [number].
+
+If your manager is not keen on that, offer a choice:
+
+> I can check every hour and have the forecast ready on Thursday, or check three times a day and have it ready on Tuesday. Which is better for you?
+
+[Email Batching](/blog/email-batching/) has sample schedules and what the studies say about them.
 
 ### 3. Ignore threads that no longer concern you
 
@@ -87,13 +109,19 @@ In classic Outlook, select the conversation, then **Home > Delete group > Ignore
 
 Microsoft lists the feature as available in new Outlook too, although its how-to page covers classic only. Use it on a launch thread that now belongs to another team, or on the chain about who is bringing cake. Avoid it on a project thread where someone may add a question for you in reply 14.
 
+It's also what to press when a storm like the one on NHSmail reaches your company. Then write to somebody who can end it, which means IT or the owner of the list:
+
+> The list [name] seems to go to the whole company, and people are replying to all of it. Could you close it to replies? I haven't answered on the list.
+
+When you are the one writing to 300 people, [put the list in Bcc](/blog/reply-all-and-cc-etiquette/). A reply to all then comes back to you and goes no further.
+
 ### 4. Let rules handle predictable mail
 
 Right-click a newsletter, select **Rules > Create rule** and choose a folder. The route is the same in new and classic Outlook. Newsletters and routine tool notifications are the best candidates. Check first that the address never sends you anything you have to pay or fix.
 
 Mail you are only copied on needs a gentler rule, since the question in reply six may be for you. Give it a color category and leave it in the inbox. Copy the conditions for these three rules, and for seven others, from [10 Best Outlook Rules for a Work Inbox](/blog/best-outlook-rules/).
 
-<!-- cta -->
+> Before you write a rule for every newsletter, stop a few. BearlyMail lists the mailing lists that wrote to you in the last 90 days, busiest first, and lets you unsubscribe from several together. [Try BearlyMail free](/login)
 
 ## Tips that shorten each message
 
@@ -129,7 +157,7 @@ Three to save first:
 
 - "Thanks for telling us. We are looking into it, and you will hear from me by 4:00 today."
 - "Please send invoices to [accounts address], with the purchase order number in the subject line."
-- "Thanks for writing. We are not looking for this at the moment, so please take me off your list."
+- "Thanks for writing. We are not looking for this at the moment, so please take me off your list." (Send that one to the sender alone. NHSmail has already tested the alternative.)
 
 More texts and the full steps are in [Email Templates for Common Replies](/blog/email-templates-for-common-replies/).
 
@@ -172,7 +200,7 @@ In classic Outlook, open the message's delivery options and check **Do not deliv
 
 ### 13. Give yourself a few minutes to catch mistakes
 
-Classic Outlook can hold everything you send. Under **File > Manage Rules & Alerts > New Rule**, choose **Apply rule on messages I send**, then the action to defer delivery by a number of minutes (up to 120). Two minutes is enough to notice the missing attachment, or the wrong client's name in the greeting. Remember that mail sits in the Outbox until then, so check it is empty before you shut down.
+Classic Outlook can hold everything you send. Under **File > Manage Rules & Alerts > New Rule**, choose **Apply rule on messages I send**, then the action to defer delivery by a number of minutes (up to 120). Two minutes is enough to notice the missing attachment, the wrong client's name in the greeting or the company-wide list in the To line. Remember that mail sits in the Outbox until then, so check it is empty before you shut down.
 
 New Outlook does not support that rule action. Microsoft's comparison lists Undo send as available there.
 
@@ -184,10 +212,35 @@ Access depends on your account and plan. [Copilot in Outlook](/blog/copilot-in-o
 
 ## A tip to skip: Prioritize my inbox
 
-Older lists recommend Copilot's **Prioritize my inbox**, which marks messages as high or low priority. Its help page is still online, but Microsoft began removing the feature in October 2026 and expects to finish by the end of March 2027. The source is [an admin notice](https://mc.merill.net/message/MC1519861) that we could only read as a public copy. Tips 8 to 10 do a similar job with rules you set yourself.
+Older lists recommend Copilot's **Prioritize my inbox**, which marks messages as high or low priority. Its help page is still online, but Microsoft began removing the feature in October 2026 and expects to finish by the end of March 2027, according to [an admin notice](https://mc.merill.net/message/MC1519861) kept in a public archive. Tips 8 to 10 do a similar job with rules you set yourself.
+
+## What the first week looks like
+
+- **Monday, five minutes.** Turn off alerts (tip 1), put three sessions in your calendar and send the message from tip 2.
+- **Tuesday, three minutes.** Build the "Still needs me" Search Folder (tip 8). It may look alarming, because it holds everything you have been putting off. Leave most of it for Friday and answer the customer who has waited longest.
+- **Wednesday and Thursday.** Add nothing. Start each session in "Still needs me", then go to the inbox.
+- **Friday, fifteen minutes.** Go through "Still needs me" to the bottom. Answer each message, flag it with a date, or tell the person that it isn't going to happen. Then pick one more tip for next week.
+
+## What BearlyMail adds to these Outlook tips
+
+The 14 tips use software your company has already approved, so begin there. BearlyMail is for the problems that are still around a month later. It is our own product, and it runs in your browser as an email client on top of the Microsoft 365, Google Workspace, Gmail or Zoho Mail account you already use. Before you sign up, read your company's rules on connecting tools to its mail.
+
+If mail still interrupts you, let it arrive less often. BearlyMail holds what isn't urgent and delivers it two, three or four times a day, at 10:00, 1:00 and 4:00 if you copied tip 2. Each email gets a priority score, and anything at 75 or more skips the wait. BearlyMail has no sounds or pop-ups, so the only alerts to turn off are Outlook's. For a reply-all storm, Ignore Conversation is still the better tool, since it also covers the replies that haven't been sent yet.
+
+If every message still takes too long, open one in BearlyMail. You get a summary of the thread and a suggested reply. You can also type what you want to say, such as "thank her, Thursday is fine, ask for the purchase order number", press Generate and edit the result. J and K move through the list. When the wording has to be the same every time, use My Templates in Outlook, because BearlyMail has no saved templates.
+
+If things still slip, look at who has the next move. Flags, pins and Search Folders keep track of what you owe. None of the 14 tips watches for an answer that never comes. In BearlyMail you set "Expect a reply within" to 3 days as you send the question, and if nobody has answered by then, the thread is waiting in Follow Up, where BearlyMail can draft a polite nudge. What you owe goes to Action, sorted by priority. The agenda for the 20th can be snoozed until "Thu 9am", although only BearlyMail knows about that snooze. A star does show in Outlook, as High importance.
+
+Stay in Outlook for your calendar, which BearlyMail doesn't work with, and for any email you might want back a minute later. BearlyMail has no undo send, and tip 13 only covers mail sent from Outlook.
+
+It's free for 7 days with no card, and $5 a month for Starter after that. If you don't pick a plan, the AI keeps going on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Silicon UK (2016). ['Test Messages' Sent To 1.2m Staff Downs NHSmail Email System](https://www.silicon.co.uk/workspace/flood-test-messages-downs-nhsmail-200634).
+- iTnews (2016). [UK health service email crippled by giant reply-all chain](https://www.itnews.com.au/news/uk-health-service-email-crippled-by-giant-reply-all-chain-441318).
 - Microsoft Support (2026). [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook).
 - Microsoft Support. [Turn new message alert pop-up on or off in Outlook](https://support.microsoft.com/en-us/outlook/getstarted/turn-new-message-alert-pop-up-on-or-off-in-outlook).
 - Microsoft Support. [Focus: stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).

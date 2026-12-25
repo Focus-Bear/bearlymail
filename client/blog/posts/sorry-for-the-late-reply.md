@@ -8,6 +8,7 @@ keywords: [late reply email, apology for delayed response, email guilt, sorry fo
 imageAlt: "A weathered red mailbox leaning on a wooden post beside a country road"
 takeaways:
   - "Say sorry once, in a few words. Then give the answer and say what happens next."
+  - "If the answer is still worth having, the reply is still worth sending, even after months."
   - "Match the apology to the cost: none for a day or two, one line after a week or more, and a full apology when your delay cost the other person something."
   - "A full apology names the harm, offers a repair and says what will change. It does not defend the delay."
   - "Guilt can make a reply longer, and a longer reply takes longer to send. Use the number of lines you would have used on day one."
@@ -25,20 +26,25 @@ faq:
     a: "Accept it in a few words and carry on: \"No problem, thanks for coming back to me. Friday works.\" If the wait caused trouble, say so once and name what you need now: \"We've lost the Thursday print slot, so I need your approval by noon tomorrow.\" You do not have to lecture them, or pretend that it cost you nothing."
   - q: "Why do I feel so guilty about replying late?"
     a: "Perhaps because you care about the person, and perhaps because you assume they wanted an answer sooner than they did. Ask what the wait cost them. If it was little, one line of apology covers it. If it was a lot, a fuller apology is something you can act on. When guilt is there most days, talk to a doctor or therapist."
-quote: "My default answer to everything used to be \"Sure\", which is a very efficient way to end up owing people things. These days, if I'm late and the answer is no, I say no. It's more use to them than another \"leave it with me\" that goes nowhere."
-cta:
-  heading: "Fewer newsletters between you and the people waiting"
-  text: "Newsletters and other non-urgent mail wait in BearlyMail for the delivery times you pick, two, three or four a day. A message with a priority score of 75 or more is let through at once."
-  inline: "When you know the answer but cannot face the wording, BearlyMail can summarize the thread and draft a reply. Cut the draft down and put the apology in your own words. It goes only when you press send."
 ---
 
 To write a "sorry for the late reply" email, apologize once in a few words, give the answer, and say what happens next:
 
 > Sorry for the slow reply. Yes, Tuesday works for the demo. I'll send the agenda tomorrow.
 
-Then stop. An ordinary late reply needs nothing more. There are [seven more to copy](#examples-you-can-copy) below, for a client, a supplier, your manager and others. If the wait cost the other person money, work or a deadline, you owe them a [fuller apology](#when-your-delay-caused-a-problem).
+Then stop. An ordinary late reply needs nothing more. There are [eight more to copy](#examples-you-can-copy) below, for a client, a supplier, your manager and others. If the wait cost the other person money, work or a deadline, you owe them a [fuller apology](#when-your-delay-caused-a-problem).
 
 Is the message about a contract, an overdue invoice, a legal letter or anything else with a closing date? Call first, today if you can. Use the email to confirm what you agreed.
+
+## Almost nine years late
+
+On June 30, 2016, Preksha Mahajan, then a seventh grader, emailed her computer teacher a flower she had made in Adobe Illustrator. No reply came.
+
+One did arrive in the end, on March 1, 2025. Mahajan was a software engineer by then. This is what her old teacher had to say about the flower: "It was beautiful. Sorry for being late." She posted a screenshot on X, where it was viewed more than 360,000 times ([India TV News](https://www.indiatvnews.com/trending/news/sorry-for-being-late-teacher-responds-to-student-s-e-mail-after-9-years-internet-amused-2025-03-04-978929) reported it).
+
+On any day after that June, the teacher could have decided that the moment had passed. Then a girl's drawing would never have had its praise. And look at how little it took: the answer, one apology and nothing else, in seven words.
+
+Your client has probably been waiting for less than nine years. The same two rules apply. If the answer is still worth having, send it, and don't let the apology grow longer than the answer.
 
 ## What to write when your reply is late
 
@@ -60,7 +66,7 @@ Look for anything that has arrived since the first message: a follow-up, a chang
 | A month or more | They may have worked around you | "I'm sorry this took me so long." |
 | Any length, with real damage | A missed deadline, extra work, a lost sale | A full apology |
 
-These windows are our own rule of thumb. On some threads a week is nothing. On others, such as a candidate with a second offer, two days is already long. Go by what your silence cost the other person, or could cost you.
+These windows are a rule of thumb. On some threads a week is nothing. On others, such as a candidate with a second offer, two days is already long. Go by what your silence cost the other person, or could cost you.
 
 ### Examples you can copy
 
@@ -124,6 +130,14 @@ There is no apology here. Adding one would only point at a gap Dana may not have
 >
 > Sam
 
+**To a client, when you have missed the date you promised:**
+
+> Hi Ingrid,
+>
+> I said Friday, and it's now Tuesday. I'm sorry. The quote is finished except for the freight, which I'm still waiting for. You can have it today without that line, or complete on Thursday. Which would you rather have?
+>
+> Sam
+
 ### When your delay caused a problem
 
 One line is too thin here. Say what the delay cost them, in plain words and without defending it. Then offer the repair, say what will be different, and leave room for a call. If the damage is serious, call before you write.
@@ -144,14 +158,14 @@ If nothing can be repaired, say so and ask what would help now. Check with your 
 
 "Thanks for your patience on this" is fine for a small delay, if it sounds like you. Companies have good reason to use it: in [a set of experiments on service failures](https://doi.org/10.1177/0022242919889894), customers were more satisfied after a "thank you" than after a "sorry". A colleague or a friend is not a customer, though. Once the wait has caused real trouble, we would still say sorry, because thanks alone can sound like dodging.
 
-<!-- quote -->
-
 ### What to leave out
 
 - **The long explanation.** "Things have been so hectic with the reorganization, and then I was out sick, and then..." gives them more to read and hints that they should tell you it is fine.
 - **Excuses that are not true.** Say it went to spam when it did not, and you have a story to keep straight as well as a reply to write.
 - **Health or personal details you would not normally share.** You do not owe anyone a diagnosis to explain a slow reply.
 - **A date you may not keep.** Miss it, and you will be writing this email again.
+
+Mahajan's teacher had almost nine years to account for and didn't mention one of them.
 
 ## Why "sorry for the late reply" is so hard to write
 
@@ -169,6 +183,26 @@ Three weeks is another matter, and a long silence can count against you. When [m
 
 A better question is what the sender could do without you. If they could carry on, your silence was probably a small thing in their week. If they were stuck, it was not, and the fuller apology is the right one. How bad you feel does not tell you which of the two it was.
 
+Feeling fine about it doesn't tell you either. Jeremy Nagel, who founded BearlyMail, knows the voice that says nobody minds:
+
+> "My own perception of time is fluid and I assume it's the same for other people. My inner dialogue tells me 'surely they can do something else while they wait for me?' or 'it's not a big deal to be 10 minutes late, right?' Sometimes this is true but often people have commitments they need to get to and if I'm late, it negatively impacts them."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So before you pick an opening line, name one thing the other person couldn't do while they waited: sign, print, hire, book the flight. If you can name something, write the fuller apology. If you can't, one line will do.
+
+## Small questions that hold up a late reply
+
+**Same thread or a new email?** The same thread, because the question comes along underneath your answer. If the old subject line no longer says much, put the answer in it: "March project: yes, draft scope on Friday".
+
+**Is Sunday night a bad time?** Write it on Sunday if that is when you have the nerve, and schedule it for Monday at 8:30. A reply that is three weeks late gains nothing by landing at 11 pm, and some people will feel they have to answer.
+
+**Do I reply to everyone?** If the whole thread was waiting for your decision, yes. Otherwise four people go on asking each other what you think. If only one person was stuck, answer that person.
+
+**What if they were short with me?** Answer the question and leave the tone where it is: "You're right, this took too long. The files are attached." It is hard to stay angry at an attachment.
+
+**What if they don't write back?** They may have solved it without you. If you need something from them, [follow up once](/blog/follow-up-email-after-no-response/) after two or three working days. If you don't, archive the thread. You have done your part.
+
 ## A 15-minute session for overdue replies
 
 If one overdue reply has turned into nine, do them in batches.
@@ -182,7 +216,7 @@ If one overdue reply has turned into nine, do them in batches.
 
 There are more ready-made lines in our [email reply templates](/blog/email-templates-for-common-replies/).
 
-<!-- cta -->
+> Overdue replies sink because new mail lands on top of them. BearlyMail holds mail that isn't urgent until delivery times you choose, so the list stays still while you work through the old ones. [Try BearlyMail free](/login)
 
 ## When a late reply is not enough
 
@@ -202,9 +236,27 @@ There are more ready-made lines in our [email reply templates](/blog/email-templ
 
 ## Send the short version
 
-Pick one overdue email. Write the line of apology, the answer and the next step, or a holding reply with a date. Read it once and send it. Then do the next one. For more on the feelings that gather around email, browse our [email psychology](/blog/category/email-psychology/) articles.
+Pick one overdue email. Write the line of apology, the answer and the next step, or a holding reply with a date. Read it once and send it. Then do the next one. The teacher needed seven words, and you can have forty. For more on the feelings that gather around email, browse our [email psychology](/blog/category/email-psychology/) articles.
+
+## How BearlyMail helps you send the late reply, and fewer of them
+
+Say Elena's question about the March project is two weeks old. BearlyMail is our own product, an email client you use in the browser with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. The four parts of a late reply look like this in it.
+
+1. **One line of apology.** You describe the email in your own shorthand, "sorry, slow reply, yes to the March project, draft scope on Friday", and press Generate. A complete reply comes back. If it apologizes twice, delete the second one.
+2. **The answer.** Two more messages have come in since the first. The summary of the thread covers all three and shows you whether the question is still open. If you suspect there is more, type "What has Elena asked me since November?" and Ask AI looks through your other mail.
+3. **What happens next.** Friday is a promise now. Star the thread and tick "I still need to take action" before you send. It stays in Action, your list of open jobs, until the scope has gone out.
+4. **Nothing else.** Two things can stop the email when you press send. One is a tone that might land badly. The other is a weekday that doesn't match its date, such as "Tuesday the 14th" when the 14th is a Monday. You can overrule both. The logo files are still yours to attach.
+
+Two more features are for the replies that aren't late yet. The Stats page shows your average reply time, which is worth a look before you promise a client "within two working days". And there is an auto-responder, off until you switch it on, that tells people their email has arrived and roughly when to expect an answer. It saves its replies as drafts for you to check. If you let it send by itself, it only writes to people you already know.
+
+BearlyMail has no saved templates, so keep your favorite examples from this page in a note. And you can't call an email back once it has gone, so read it through once, as in step 6 of the session above.
+
+You get 7 days to clear the overdue ones, with no card. After that, Starter costs $5 a month. If you let the trial lapse, the account stays open with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- India TV News (2025). ['Sorry for being late'; Teacher responds to student's e-mail after 9 years](https://www.indiatvnews.com/trending/news/sorry-for-being-late-teacher-responds-to-student-s-e-mail-after-9-years-internet-amused-2025-03-04-978929).
 - Kalman, Y. M., & Rafaeli, S. (2011). [Online pauses and silence: Chronemic expectancy violations in written computer-mediated communication](https://doi.org/10.1177/0093650210378229). Communication Research, 38(1), 54-69. Abstract.
 - You, Y., Yang, X., Wang, L., & Deng, X. (2020). [When and why saying "thank you" is better than saying "sorry" in redressing service failures: The role of self-esteem](https://doi.org/10.1177/0022242919889894). Journal of Marketing, 84(2), 133-150. Abstract.

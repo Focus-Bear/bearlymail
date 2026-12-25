@@ -7,9 +7,10 @@ keyword: email procrastination
 keywords: [procrastinating on emails, putting off replying, why do I put off replying to emails, how to stop procrastinating on emails]
 imageAlt: "A vintage typewriter on a leather-topped desk with a blank sheet of paper in it"
 takeaways:
-  - "We sort stalled replies into three snags: the request is unclear, the answer takes real work, or the message brings up a feeling."
+  - "A stalled reply has usually hit one of three snags: the request is unclear, the answer takes real work, or the message brings up a feeling."
   - "Name the snag before you try to write. Each one needs a different first move."
   - "Split work from reply: the reply can go today even when the work cannot."
+  - "\"Tomorrow\" is not a date. Give the other person a weekday, and put the work in your calendar."
   - "A late reply can be as short as an on-time one. Write what you would have written on day one, in about 40 words."
   - "On first read, decide whether to answer, decline, schedule or let it go. Rereading without deciding gets you no closer."
 faq:
@@ -21,11 +22,6 @@ faq:
     a: "Yes. Say you have seen the message and name a day you can keep: 'I need to check two things first and will answer by Thursday.' The sender can plan around that. If you are going to miss the day, write before it passes and give a new one. Asking early is easier than explaining two weeks of silence."
   - q: "Why are short emails sometimes the hardest to answer?"
     a: "A short email can hide a large request. 'Thoughts?' takes a second to read and might need an hour of thinking, plus guesswork about what the sender wants. It looks as if it should be quick, so it never gets an hour of its own. Reply by asking which part they want your view on."
-quote: "I write for ten minutes a day, and I like to stop in the middle of a sentence so it's easy to pick up again. I'd treat a dreaded email the same way: ten minutes, then you're allowed to stop. Half a reply is much easier to come back to than a blank one."
-cta:
-  heading: "Start the stuck reply from a draft"
-  text: "BearlyMail can read the thread and write a first draft of your answer. Cut it down, change the tone, or throw it away and write your own. A draft is only sent when you press send."
-  inline: "Star a reply you owe, and BearlyMail puts it in an Action view that holds only your starred mail, sorted by priority. New mail arrives in a different view, so it does not push your reply down the list."
 ---
 
 Email procrastination tends to hit particular messages. You answer dozens of work emails without a thought while three or four sit there for weeks: a partner's "any thoughts?", the forecast finance asked for, the no you owe a vendor. We sort them by what is holding them up: the request is unclear, the answer takes real work, or the message brings up an unpleasant feeling. Work out which it is, make the [matching first move](#how-to-stop-procrastinating-on-emails-match-the-fix-to-the-snag), and you may be able to send something today, even if it is only a question or a date.
@@ -34,13 +30,23 @@ If one of them carries a client's deadline, an unpaid invoice or a legal notice,
 
 This article is about single messages that get stuck. If you are dodging the entire inbox, read [why we avoid email](/blog/email-avoidance/) first.
 
+## The box that was always going tomorrow
+
+Every morning for more than eight months, George Akerlof decided that the next morning would be the day.
+
+The job was to mail a box. Akerlof, an economist, was living in India, and his friend and colleague Joseph Stiglitz had left some clothes behind after a visit. Akerlof had every intention of sending them on to the United States. But there was Indian bureaucracy to get through, and there was his own lack of talent for such things, as he saw it, so he expected the job to take an entire workday. A free day is hard to find on any particular morning. So it went on, week after week. He never did mail the box himself. Shortly before he went home, another friend happened to be sending things to the United States, and Akerlof added the clothes.
+
+In 1991 he wrote the episode up in a paper, "Procrastination and Obedience". He argued that it showed something about the limits of rational thinking ([The New Yorker](https://www.newyorker.com/magazine/2010/10/11/later) tells the story). This is a man who went on to win a Nobel Prize in economics.
+
+"Tomorrow" is a clever answer, because it feels like a decision. It closes the subject until breakfast, it costs nothing, and you can give it again the next day. There may be a box like that in your inbox: a reply with a day's work tied to it, waiting for a free day. The way out is to untie the two. The reply can go now, and the work can have a date.
+
 ## Why certain emails stall
 
 Researcher Piers Steel [pulled together 691 correlations](https://pubmed.ncbi.nlm.nih.gov/17201571/) to see what goes with putting things off. Among the strongest and most consistent links were an unpleasant task, a payoff far in the future, doubt about being able to do it, and being impulsive. Much of the data came from students, it was about delay in general and not email, and correlations cannot show what causes what.
 
 One small study looked at email itself. When [39 employees kept a five-day diary](https://doi.org/10.1080/00140139.2011.609283) of what they did with incoming messages, the ones who tend to put off decisions, or to leave them to other people, were more likely to delay.
 
-Neither study tells you what to do with a particular message. For that we use three snags, and the sorting is ours.
+Neither study tells you what to do with a particular message. For that, it helps to know which of three snags you have hit.
 
 ### Snag 1: the request is unclear
 
@@ -50,7 +56,7 @@ Signs of this snag: you have read it three or more times, and you could not say 
 
 ### Snag 2: the answer takes real work
 
-The email asks for a figure, a decision, a document or an opinion you have not formed. Writing back is the last five percent of a longer job. Your inbox shows it as one line among many, so it looks like a two-minute task that somehow never gets done.
+The email asks for a figure, a decision, a document or an opinion you have not formed. Writing back is the last five percent of a longer job. Your inbox shows it as one line among many, so it looks like a two-minute task that somehow never gets done. Akerlof's box was this kind.
 
 Research on workplace email fits this. People were more likely to leave a message for later when it needed a reply, careful reading, or a click on a link or attachment. We cover that study in [how to write emails that get replies](/blog/emails-that-get-replies/).
 
@@ -58,7 +64,7 @@ Signs of this snag: you think "I need an hour for this," and the hour never come
 
 ### Snag 3: the message brings up a feeling
 
-You need to say no, admit a mistake, disagree with someone senior or respond to criticism. One [theory of procrastination](https://eprints.whiterose.ac.uk/id/eprint/91793/) puts this kind of delay down to mood: leaving a task alone spares you something unpleasant now, and you pay for it later. Its authors were writing about putting things off in general, so for email it is a likely explanation, not a finding.
+You need to say no, admit a mistake, disagree with someone senior or respond to criticism. One [theory of procrastination](https://eprints.whiterose.ac.uk/id/eprint/91793/) puts this kind of delay down to mood: leaving a task alone spares you something unpleasant now, and you pay for it later. Its authors were writing about putting things off in general, and a hard reply fits the description.
 
 Signs of this snag: you know exactly what to say, you have the information, and you still have not said it.
 
@@ -66,7 +72,13 @@ Signs of this snag: you know exactly what to say, you have the information, and 
 
 By day two, newer mail has landed on top, and nothing brings the old message back unless you do. After a week or so, any of the three snags can pick up a second problem. You have to reread the thread to remember where it stood, and the reply now seems to need an explanation as well as an answer. The bar goes up: "If I'm this late, it had better be good." So it waits longer still. Lower the bar on purpose. Write what you would have written on day one, in about 40 words, and stop there.
 
-<!-- quote -->
+The rereading is a cost of its own. Jeremy Nagel, who founded BearlyMail, runs into it on long projects:
+
+> "I've found that I'm most likely to make progress on long term projects if I keep the momentum going. If I work on a task once every three weeks, I'm going to spend the first half an hour trying to remember where I was up to. It feels discouraging and overwhelming so I'm likely to push it out. However, if I do a little bit each day, I remember exactly where I was up to and it feels easy to start."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Treat a reply that needs work the same way. Give it five minutes a day until it has gone, and before you close it, write down the next step: "Ask Marta for the Q3 travel total." The next day you begin with Marta, and you skip the half hour.
 
 ## How to stop procrastinating on emails: match the fix to the snag
 
@@ -93,9 +105,9 @@ If you often get vague requests from the same person, tell them what helps: "If 
 
 Treat it as two items. The reply is a 30-second message with a date in it. The work is a task, and it belongs on your calendar or task list under a name that starts with a verb: "Pull Q3 numbers for finance." If it stays in the inbox, you have to reread the email every time to remember what the job is. We cover the move in [how to turn emails into a to-do list](/blog/email-to-do-list/).
 
-Pick a date you can keep, with some slack in it. If you see that you will miss it, write before it passes and give a new one.
+Pick a date you can keep, with some slack in it, and make it a weekday. "Tomorrow" won't do. Akerlof got through more than 200 of those. Once you have written "Wednesday" to finance, somebody besides you is expecting Wednesday. If you see that you will miss it, write before it passes and give a new one.
 
-<!-- cta -->
+> New mail lands on top of the reply you owe. BearlyMail keeps them apart: what arrives goes to one view, and what you have starred stays in another, highest priority first. [Try BearlyMail free](/login)
 
 ### Fixing a reply that feels bad
 
@@ -111,6 +123,26 @@ Draft it in a notes app so there is no send button nearby. Then ask one question
 
 If you are angry and nothing is due today, write the draft and leave it overnight. Put a time on it, so that one night does not become three weeks. If something is due, send the facts now and keep the argument for tomorrow.
 
+### When you are waiting for somebody else
+
+Sometimes the snag sits on another desk. You could answer Carla today if legal would only look at clause 7. Then there are two emails to write, and both are short. To the person who is waiting for you:
+
+> I have everything except the legal view on clause 7, which I expect on Thursday. You'll have the full answer on Friday.
+
+And to the person you are waiting for:
+
+> I owe Carla an answer on Friday, and it hangs on clause 7. Could you give me a yes or no by noon on Thursday? If it needs longer, tell me now and I'll warn her.
+
+What is left on your list is one line: "Thursday noon, legal."
+
+### When your boss asks where it is
+
+Skip the history. Say what exists, and let them choose:
+
+> It's late, and that's my doing. I have the numbers from three teams out of five. You can have those now, or the full set on Thursday. Which is more use to you?
+
+If three teams are enough, you have both just been spared Thursday.
+
 ## A 25-minute session for replies you keep putting off
 
 Once a week, give 25 minutes to whatever has gone stale.
@@ -123,9 +155,11 @@ Once a week, give 25 minutes to whatever has gone stale.
 
 If a message on the list no longer matters, archive it. Deciding not to answer is also a way of finishing.
 
+**No 25 minutes this week?** Do one U. Asking somebody what they meant takes two lines, and it is the only snag you can hand straight back.
+
 ## How to stop replies going stale in the first place
 
-**Decide at first read.** Before you leave a message, choose one of four outcomes: answer it, decline it, schedule it or drop it. "I'll come back to that" is not on the list.
+**Decide at first read.** Before you leave a message, choose one of four outcomes: answer it, decline it, schedule it or drop it. "I'll come back to that" is not on the list. It is "tomorrow" with better manners.
 
 **Keep owed replies visible, and give them a slot.** Star them in Gmail or flag them in Outlook. Then open that list at a fixed point in your day, say right after the 11 o'clock meeting, before you look at anything new. Answer whatever is due first. If nothing is, take the two oldest.
 
@@ -143,10 +177,25 @@ If a message on the list no longer matters, archive it. Deciding not to answer i
 
 ## Send one today
 
-Open one reply you still owe. If any of them has a date on it, choose that one. Say the snag out loud: unclear, work or feeling. Then send the shortest honest message that moves it along: a question, a date or one plain sentence. When the delay itself is the awkward part, there is wording you can copy in [sorry for the late reply](/blog/sorry-for-the-late-reply/). For the emotional side of the inbox, see our other [email psychology](/blog/category/email-psychology/) articles.
+Open one reply you still owe. If any of them has a date on it, choose that one. Say the snag out loud: unclear, work or feeling. Then send the shortest honest message that moves it along: a question, a date or one plain sentence. The box in India needed an entire workday, or so Akerlof thought. This needs about two minutes, and somebody is waiting to hear from you. When the delay itself is the awkward part, there is wording you can copy in [sorry for the late reply](/blog/sorry-for-the-late-reply/). For the emotional side of the inbox, see our other [email psychology](/blog/category/email-psychology/) articles.
+
+## How BearlyMail helps with each of the three snags
+
+Take the three emails from the 25-minute session: Wei's proposal, finance's travel costs and the former colleague's referral. This time they are in BearlyMail, our own product: an email client that opens in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have. Star all three, and they leave the new mail for a view called Action, which holds what you owe and nothing else.
+
+- **Wei, unclear.** Put the question to Ask AI: "What does Wei want from me in this thread?" If the answer comes back foggy, so was the email, and your reply should be a question. Type "ask whether he wants a yes or no on the budget, or comments on the whole plan", press Generate, tidy the draft and send it. "Expect a reply within" starts at 48 hours. Unless he answers sooner, the thread stays out of your sight for that long, because the next move is his.
+- **Finance, real work.** Tick "I still need to take action", then send "you'll have it by Wednesday". The tick keeps the thread in Action after your message has gone, so the promise doesn't sink along with it. Write the actual job in a private note, "Q3 travel by team, ask Marta", and type "Tue 2pm" to snooze the thread to the slot you have blocked for it.
+- **The former colleague, a feeling.** The hard sentence is still yours to write. Type it as it is, "I'm not the right person to recommend you for this role", add "wish her luck", and the draft puts a greeting and a close around it. BearlyMail reads the result for tone when you press send, and you can overrule it. If your nerve goes at that point, schedule the email for 9:00 tomorrow. It is the one kind of tomorrow that arrives without your help, and you can cancel until then.
+
+A sent message stays sent, so anything written in anger should still start life in a notes app. Nor will BearlyMail tap you on the shoulder. On Tuesday at 2:00 the finance thread is back in Action, and you have to be there to see it.
+
+The first 7 days are free and need no card, which may be less time than finance has been waiting. After that Starter is $5 a month, or you can stay on for nothing, with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Surowiecki, J. (2010). [Later](https://www.newyorker.com/magazine/2010/10/11/later). The New Yorker. The site may ask you to subscribe.
 - Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin, 133(1), 65-94.
 - Shirren, S., & Phillips, J. G. (2011). [Decisional style, mood and work communication: Email diaries](https://doi.org/10.1080/00140139.2011.609283). Ergonomics, 54(10), 891-903. Abstract.
 - Sirois, F. M., & Pychyl, T. A. (2013). [Procrastination and the priority of short-term mood regulation: Consequences for future self](https://eprints.whiterose.ac.uk/id/eprint/91793/). Social and Personality Psychology Compass, 7(2), 115-127.

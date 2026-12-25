@@ -11,7 +11,7 @@ takeaways:
   - "Triage is sorting, not answering. Decide what each message needs, then do the work afterward."
   - "Use five outcomes: now, today, later, waiting and gone. Every message gets exactly one."
   - "Clear the messages that need nothing first, so the ones that matter are easy to see."
-  - "Judge urgency by deadline and consequence, not by the tone of the subject line."
+  - "Go by what gets worse while it waits. The sender's rank and the tone of the subject line come a long way behind."
   - "Run triage two or three times a day with a timer, then close the inbox and work from your list."
 faq:
   - q: "What does email triage mean?"
@@ -25,20 +25,23 @@ faq:
   - q: "Can AI triage my email?"
     a: "AI tools can sort, score and summarize incoming mail, which shortens the first pass. They also make mistakes, and they cannot know everything about your priorities. Treat the result as a suggested order, check the low-priority pile once a day, and keep the decisions about what to answer and what to ignore for yourself."
 related: [inbox-zero, how-to-prioritize-emails, 4-ds-of-email-management]
-quote: "Flagging emails is the fun part. It's quick, I feel organized, and nothing has actually been asked of me yet. Then I have to sit down with the ones I flagged, all the novelty has gone, and I need a timer to get me through it."
-cta:
-  heading: "Let the first sort happen before you arrive"
-  text: "BearlyMail gives new mail its own Triage view, with a priority score on each message. The emails you star move to Action, and threads waiting on someone else go to Follow Up. You decide what gets an answer."
-  inline: "A manual pass starts with everything in arrival order. BearlyMail scores each email first and delivers the non-urgent ones in batches at times you choose, so every message already has a number when you sit down to sort."
 ---
 
 Email triage is a fast first pass through your inbox in which you sort every message by what it needs, without answering any of them yet. You read the sender, the subject and the first lines, choose one of a few categories, and move on. When the pass is over, you know what is urgent, what can wait and what you can ignore.
 
 Sorting and answering get in each other's way. You open the top message, spend 15 minutes on a careful reply to a colleague, and only later find the client whose login has stopped working. Triage puts the sorting first. If you want to start now, skip to [the 10-minute pass](#how-to-triage-email-the-10-minute-pass) and come back for the rules.
 
+## The worst wound goes first
+
+In 1792, a soldier wounded in battle was usually left where he fell until the fighting was over. He could go as long as 36 hours without care. That year Dominique-Jean Larrey joined the French Army of the Rhine as a surgeon. He saw this happening and designed "flying ambulances", horse-drawn wagons that collected the wounded. They cut the wait to about an hour.
+
+Someone still had to be seen first, and lives depended on who it was. In an army you would expect an officer. At Larrey's field hospitals it was whoever was most dangerously wounded, in his words ["without regard to rank or distinction"](https://pmc.ncbi.nlm.nih.gov/articles/PMC11246613/). The less badly hurt waited until the gravely hurt had been operated on. He treated enemy soldiers too. In 1805 Napoleon made him Surgeon in Chief of the French Army.
+
+Your inbox has ranks as well. A director's name catches the eye, and so does anything marked URGENT. Larrey's rule gets past both of them, because it asks which message gets worse while it waits. A client who can't log in does, by the hour. The director's strategy memo will say the same thing tomorrow.
+
 ## What email triage means
 
-The word comes from medicine, where triage decides who is treated first when not everyone can be seen at once. Sorting patients and treating them are separate jobs. The same split works for email.
+Medicine calls this triage: deciding who is treated first when not everyone can be seen at once. The deciding and the treating are separate jobs, and the same split works for email.
 
 In an inbox, triage answers three questions about each message:
 
@@ -56,7 +59,7 @@ Second, an email can feel more urgent than its sender meant, particularly one th
 
 ## The email triage system: five outcomes
 
-Keep the categories few enough to remember without looking them up. These five cover nearly everything.
+Five categories are few enough to remember, and they cover nearly everything.
 
 | Outcome | What belongs here | What you do during triage |
 | --- | --- | --- |
@@ -72,7 +75,7 @@ You only need two folders or labels for this, Action and Waiting, plus the archi
 
 ## Decision rules for quick sorting
 
-Decide these once and you can apply them without thinking. Adapt them to your job.
+Decide these once and you can apply them without thinking.
 
 **Rules for Gone**
 
@@ -82,6 +85,8 @@ Decide these once and you can apply them without thinking. Adapt them to your jo
 - The thread has moved on without you: read the last message, archive the thread.
 
 **Rules for Now**
+
+This is Larrey's list. Something gets worse while you wait, whoever sent the email.
 
 - Something is broken, and people cannot work until you act.
 - Money, safety, security or a customer relationship is at risk in the next few hours.
@@ -151,7 +156,15 @@ Say you open your inbox at 9:15 on Monday to 12 messages, and your next pass is 
 
 Of 12 messages, 5 need nothing. One needs you at once, two need you today, and one of those took a single line. The email with "URGENT" in its subject turned out to be one of the least urgent.
 
-<!-- cta -->
+### When the one who waits is your manager
+
+In that table a client goes ahead of your manager. It's Larrey's rule in an office: people are locked out right now, and the slides are safe until lunch. Say so before your manager starts to wonder. The reply takes a minute, so it can go out during the pass:
+
+> Yes, you'll have the slides by 12. A client's whole team is locked out, so I'm on that first.
+
+That gives a time and a reason, which is enough to plan around. If the answer comes back "No, slides first", do the slides. Your manager may know something about that meeting that you don't.
+
+> New mail has a way of arriving in minute six of a ten-minute pass. BearlyMail keeps whatever isn't urgent out of sight until the next delivery time you've set. [Try BearlyMail free](/login)
 
 ## Settings that speed up triage
 
@@ -175,6 +188,8 @@ Some email apps now score or label new mail for you, one of the jobs [AI handles
 
 Two or three passes a day is a workable default. Attach each one to something that already happens: after your first coffee, after lunch, an hour before you finish. If your role involves real emergencies, agree on another channel for them, such as a phone call, so that your inbox does not need watching.
 
+In a week when even two passes won't happen, keep one, at noon for example. Look only for Now, and for anyone who needs to hear "you'll have it Thursday". Everything else can be Later until you have your two passes back.
+
 The case for set passes is fewer interruptions and clearer priorities. Do not count on feeling calmer as well, since the evidence for that is mixed. [Email batching](/blog/email-batching/) weighs it up and helps you choose the times.
 
 ## Common email triage mistakes
@@ -185,9 +200,13 @@ The case for set passes is fewer interruptions and clearer priorities. Do not co
 
 **Marking messages unread as a reminder.** Unread tells you something is there, but not what. Move it to Action with a next step.
 
-**Triage with no follow-up time.** Sorting creates a list. If nothing in your calendar is set aside for the list, triage becomes a neat way to postpone. Follow at least one pass a day with a block for replies, 30 minutes to start with.
+**Triage with no follow-up time.** Larrey sorted the wounded so that he could operate on them. If nothing in your calendar is set aside for the list, sorting becomes a neat way to postpone. Follow at least one pass a day with a block for replies, 30 minutes to start with. Jeremy Nagel, who founded BearlyMail and marks his own mail with colored stars, knows which half of the job is the fun one:
 
-<!-- quote -->
+> "Put time into processing: checking emails and flagging is easy and almost fun. Processing all the flagged emails takes work. There's no novelty remaining to make it exciting though it is satisfying clearing it out. I find using a timer is helpful to make it less overwhelming especially when there are a lot of emails to process. I'll start by going through the blue starred emails and then move to the yellow stars."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Borrow two things from that. Put the timer on the work as well as on the sorting, and settle the order before you start, whether it's blue before yellow or earliest deadline first.
 
 **Triage as avoidance.** Sorting feels productive and is easier than answering a hard email. Limit yourself to your chosen number of passes. If a particular message keeps being moved to Later, the problem is that message, and [email procrastination](/blog/email-procrastination/) may be more use to you than another sort.
 
@@ -216,8 +235,26 @@ Create the Action and Waiting folders, run one pass, and then look at three numb
 
 When sorting feels routine, build the rest of the habit with [Inbox Zero](/blog/inbox-zero/) or another of our [inbox systems](/blog/category/inbox-systems/).
 
+## How BearlyMail takes you through a triage pass
+
+BearlyMail is our own product. It runs in your browser, on top of the Gmail, Google Workspace, Microsoft 365 or Zoho Mail account you already have, and new mail goes to a tab called Triage. Here are the six steps again on that same Monday, with deliveries set for 9:00, 1:00 and 4:30.
+
+1. **Hide the distractions.** Mail that isn't urgent is held between deliveries, so no newsletter lands on the pile while you're sorting it. What does get through, within minutes, is time-critical mail and anything that scores 75 or more, marked "Urgent - delivered early". The locked-out client is the kind of message that rule exists for.
+2. **Clear the obvious mail.** This one works from the other end. Triage shows you the high-priority emails first, "4 of 12" for instance, so you start with the ones that matter. The webinar invitations and the build notice wait behind "Show all emails", grouped by category, and Archive All clears a whole group.
+3. **Go through the rest in order.** J takes you to the next email. Press 2 to star it, and it moves to a list called Action. Press E and then Y to archive it. For the supplier's quote, type "Wed 9am" in the snooze box.
+4. **Don't reply, with one exception.** Open the new hire's question and you'll find a suggested reply. Add the link to the expense form and press send.
+5. **Write the next step.** Put it in a private note on the thread, such as "slides by 12". When you forward the invoice question, set "Expect a reply within" to tomorrow. No answer by then, and the thread turns up in Follow Up.
+6. **Stop.** Action now holds what you owe, highest score first. Come back to browse while there's still work in it, and the low-priority mail will cost you 30 presses of a button. That is our treatment for triage as avoidance.
+
+A score is a guess about your priorities. When one is wrong, click its badge to see what went into it, and correct it. BearlyMail also makes no sound and shows no pop-ups, which means a client with a real emergency still needs your phone number.
+
+The trial runs for 7 days and doesn't ask for a card. Starter then costs $5 a month and covers 3,000 AI-processed emails.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Sarrafzadeh, B., Awadallah, A. H., & Shokouhi, M. (2019). [Exploring email triage: Challenges and opportunities](https://www.microsoft.com/en-us/research/uploads/prod/2019/02/Email_Triage_CHIIR19.pdf). Proceedings of CHIIR 2019.
+- Turner, M. D., & Shah, M. H. (2024). [Dominique-Jean Larrey (1766-1842): The founder of the modern triage system](https://pmc.ncbi.nlm.nih.gov/articles/PMC11246613/). Cureus, 16(6), e62375.
 - Google. [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en), [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) and [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop).
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8), [Focused Inbox for Outlook](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook), [Using Microsoft To Do with flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) and [Archive, Sweep and other tools in Outlook on the web](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web).

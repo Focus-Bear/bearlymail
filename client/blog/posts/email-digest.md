@@ -11,6 +11,7 @@ takeaways:
   - "Google Groups and Confluence have a daily digest, and LinkedIn a weekly setting. In Jira, you make your own by subscribing to a saved search."
   - "When a service has no digest, use a filter and a fixed reading time to make your own."
   - "Keep direct mentions, security warnings and deadlines out of digests. They need to arrive on their own."
+  - "Keep a digest small enough to finish. If you can't skim it in two minutes, follow fewer pages, groups or repositories."
   - "If you send the updates, collect them for a week and put anything that needs an answer at the top."
 faq:
   - q: "What does email digest mean?"
@@ -21,16 +22,21 @@ faq:
     a: "A newsletter is written for a group of readers, and everyone receives the same thing. A digest is assembled from activity that already happened, such as posts in a group or changes to pages you follow, so its contents depend on your account. Some publishers call a round-up newsletter a digest, and the two words do overlap."
   - q: "Can Gmail or Outlook send me a digest of all my email?"
     a: "We did not find a setting in either that turns a whole inbox into one digest email. You can get close by filtering low-priority mail into a label or folder and opening it once a day. Paid services offer versions of it too. SaneBox sends a daily roundup of lower-priority mail, and Cora, which works only with Gmail, sends a summary twice a day."
-quote: "At one point more than 500 newsletters had my address. I was archiving 50 or more emails a day unopened, and I still had to look at each one to decide that. What I like about getting them in one lot is that I only have to decide once, and the answer can be no."
-cta:
-  heading: "For email that has no digest setting"
-  text: "Clients and colleagues don't come with a digest option. BearlyMail sorts their email into categories it learns from your mail, and it can summarize a long thread for you. What can wait arrives at the times of day you set."
-  inline: "BearlyMail applies the same idea to ordinary email. It doesn't merge messages into one, but it holds the non-urgent ones and delivers them together two, three or four times a day, while the most urgent mail comes straight through."
 ---
 
 An email digest is one scheduled message that bundles updates you would otherwise receive separately. Instead of 30 notifications from Confluence, Jira or a group address, you get a single email once a day or once a week. Many services offer a digest option in their notification settings, and where one does not exist you can build something close with a filter.
 
 Pick your noisiest sender before you read on. The [table of common apps](#how-to-turn-on-a-daily-email-digest-in-common-apps) shows whether it has a digest, and [this filter recipe](#how-to-build-your-own-digest-when-there-is-no-setting) covers the ones that don't. If you are the one sending the updates, there is a [weekly digest email to copy](#a-weekly-digest-email-you-can-send).
+
+## A digest small enough for a breast pocket
+
+On Saturday, June 17, 1961, a booklet was delivered to John F. Kennedy at his country home near Middleburg, Virginia. Richard Lehman of the CIA, who had made it, later recalled that "the President read it on the diving board at Glen Ora" and liked it ([CIA](https://www.cia.gov/static/5b2cd8a95f5d148c36f4c49165f39da9/Presidents-Daily-Brief-Delivering-Intelligence-to-Kennedy-and-Johnson.pdf)).
+
+The booklet was a cure for too much reading. Kennedy's White House was overwhelmed with intelligence publications, many of them repeating each other, and important information was beginning to fall between the cracks. His military aide, Major General Chester Clifton, showed CIA officers a folder of what arrived every day. He asked for one thing in its place, with everything in it that was worth the President's attention, and ideally small enough for a breast pocket.
+
+Lehman made it almost square and kept the bureaucratic language out. It was called the President's Intelligence Checklist, or PICL, [pronounced "pickle"](https://jfk.blogs.archives.gov/2022/06/28/newly-digitized-jfk-picls/). Under President Johnson it was renamed the President's Daily Brief.
+
+You may have a folder like Clifton's, filled by Jira, Confluence and a few group addresses, with the one message you needed stuck between two notices about the same page edit. His request still makes a good test for any digest: one thing, with everything that matters in it, small enough to finish.
 
 ## What an email digest is, and what it is not
 
@@ -43,8 +49,6 @@ The word covers three things that work differently.
 | Inbox digest | A roundup of low-priority mail that was kept out of your inbox | SaneBox Daily Digest |
 
 In all three you learn about things later and with less interruption. That suits routine automated mail and is bad for anything with a short deadline.
-
-<!-- quote -->
 
 With [email batching](/blog/email-batching/), every message stays separate and you open your inbox at set times. The two work well together, because a digest leaves fewer messages to get through at each check.
 
@@ -146,11 +150,11 @@ You repeat this for each category. Begin with the one that sends you the most.
 
 GitHub's digest covers one thing, Dependabot alerts about vulnerable dependencies. Open the **Manage notifications** menu, then **Notification settings**, and find the **Email weekly digest** option. It can come [daily or weekly](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts), for up to 10 of your repositories. Leave the separate **Email** option on as well. It writes to you when a new critical or high-severity vulnerability is found, and that should not wait for a digest.
 
-We did not find a digest for issues and pull requests. For those, reduce the flow at the source. ["Participating" and "Watching"](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications) are controlled separately, so you can keep email for conversations you are part of and drop it for repositories you only watch. The guide to [email for engineering managers](/blog/engineering-manager-email/) goes further.
+For issues and pull requests, reduce the flow at the source instead. ["Participating" and "Watching"](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications) are controlled separately, so you can keep email for conversations you are part of and drop it for repositories you only watch. The guide to [email for engineering managers](/blog/engineering-manager-email/) goes further.
 
 ### Slack
 
-Slack can email you about mentions, direct messages and thread replies when you are not active. Those emails are [bundled and sent every 15 minutes or once an hour](https://slack.com/help/articles/360025446073-Guide-to-Slack-notifications), and we found no daily version. Choose hourly in your Slack notification preferences, or turn the emails off if Slack on your phone already alerts you.
+Slack can email you about mentions, direct messages and thread replies when you are not active. Those emails are [bundled and sent every 15 minutes or once an hour](https://slack.com/help/articles/360025446073-Guide-to-Slack-notifications). Choose hourly in your Slack notification preferences, or turn the emails off if Slack on your phone already alerts you.
 
 ## How to build your own digest when there is no setting
 
@@ -181,11 +185,17 @@ These build a digest out of mail you already receive.
 
 All four are paid services that need access to your mailbox, so read the privacy policy, and get IT's approval before you connect one to a company account. [SaneBox alternatives](/blog/sanebox-alternatives/) has the prices. Any summary can leave out something you needed, so open a few of the original messages now and then.
 
-<!-- cta -->
+> Mail from people has no digest setting. BearlyMail keeps each of those emails whole, holds the ones that can wait, and brings them to you at times you choose. [Try BearlyMail free](/login)
 
 ## A weekly digest email you can send
 
-If you are the one writing "just so you know" emails, collect them for a week and send one. Put anything that needs an answer at the top, with a name and a date:
+If you are the one writing "just so you know" emails, collect them for a week and send one. It is less work for you, and easier on whoever has to read it. Jeremy Nagel, who founded BearlyMail, learned that on a bicycle:
+
+> "When I rode my bike through Spain, I wrote a blog post every day. I've stopped daily blogging but have done an end of trip write up for my last few trips. As well as being less effort to write, it makes it much easier to read it again afterwards. (I am yet to re-read all the blog posts from Spain!)"
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If the author hasn't reread all of his own daily posts, don't expect your colleagues to go back over your daily updates. Send one write-up, and put anything that needs an answer at the top, with a name and a date:
 
 > **Subject:** Customer digest, week of December 14: 1 decision, 3 updates
 >
@@ -201,17 +211,23 @@ If you are the one writing "just so you know" emails, collect them for a week an
 
 Keep each item to one line and a link. For the status of a single project, the [weekly update for product managers](/blog/product-manager-email/) fits better. If your product sends the notifications, see [four rules for its emails](/blog/email-notification-best-practices/#if-your-product-sends-the-notifications).
 
+Before you switch, tell people what will change:
+
+> From this week I'll send one digest on Fridays in place of separate updates. If I need something from you sooner, I'll write to you directly. If there's a line you always skip, tell me and I'll drop it.
+
+Mean that last sentence. Kennedy sent comments back to the people who produced his booklet, and once objected to the word "boondocks". A reader who complains is a reader.
+
 ## Do digests reduce stress?
 
-Nobody seems to have tested email digests. Two studies come close.
+Two studies come close to an answer.
 
 In [an experiment with 237 smartphone owners in India](https://doi.org/10.1016/j.chb.2019.07.016), people who got their phone notifications in three bundles a day felt less stressed, more attentive and more productive than people whose phones worked as usual. They also worried more about missing something, and hourly bundles made almost no difference.
 
-In a [survey published in 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 working people reported how many emails of each kind they get in a day. Mail that passed on information or coordinated something went with a heavier feeling of email load, and mail with a task in it did not. Digests gather up the first kind, but nobody in the survey was testing one, so the link is our reading.
+In a [survey published in 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 working people reported how many emails of each kind they get in a day. Mail that passed on information or coordinated something went with a heavier feeling of email load, and mail with a task in it did not. Digests gather up the first kind, which is the kind worth taking out of the inbox.
 
 ## When a digest makes things worse
 
-- **It gets too long to read.** A digest with 80 items is a chore. Follow fewer pages, groups or repositories until you can skim it in two minutes.
+- **It gets too long to read.** A digest with 80 items in it is a chore, and Clifton's breast pocket is still the right size. Follow fewer pages, groups or repositories until you can skim it in two minutes.
 - **Replies get awkward.** Answering one message inside a 25-message digest can confuse the thread. If you contribute to a group often, take individual emails and filter them.
 - **You need a searchable record.** Individual messages are easier to find later than a line in a summary.
 - **You stop trusting it.** If a digest hides something urgent once, you may go back to checking the app all day. Move that category to immediate delivery and keep the others.
@@ -225,14 +241,34 @@ In a [survey published in 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC1148402
 
 Newsletters need a slightly different approach, covered in [newsletter overload](/blog/newsletter-overload/). For the wider set of habits, browse [focus and batching](/blog/category/focus-and-batching/).
 
+## How BearlyMail compares with an email digest
+
+You can't switch a client to weekly. For mail like that, and for tools without a digest setting, there is BearlyMail. It's our own product, an email client in the browser that sits on top of the mailbox you already have, whether that is Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+
+It is not a digest. Nothing is merged or shortened into one message, and every email keeps its own thread and its own reply button. What it shares with a digest is the timing. Here is what it does with the three columns of the [sorting table above](#which-emails-should-become-a-digest).
+
+- **Digest it.** Mail that can wait is held back until your next delivery. You pick the times, two, three or four a day, such as 8:00, 12:00 and 4:00. It comes grouped by category, and the categories are suggested from your own mail when you set it up. Twenty page edits and comment notices become one group, and Archive All clears them.
+- **Keep it immediate.** Email that scores 75 or more, or is time-critical, doesn't wait for the batch. You will find it within minutes, marked "Urgent - delivered early". It makes no noise, though, so a production incident still needs an alarm that rings.
+- **Cut it completely.** On the Newsletter Subscriptions page you see every mailing list that has written in the last 90 days, starting with the busiest. Tick the ones you're done with and unsubscribe from all of them together. If you keep archiving a whole category without opening anything, BearlyMail offers to go on doing that for you. It waits for your approval first.
+
+It works alongside the digests from your apps. Set Confluence to its Daily Digest, and that one email takes its place in the next delivery.
+
+If what you want is the gist, BearlyMail can summarize a long thread, one thread at a time. It won't write you a page about your whole day. Cora and SaneBox, in the table of tools, come closer to that, so try those first if that is the part you came for.
+
+You can use BearlyMail free for 7 days without a card. Then it's $5 a month on Starter, or nothing if AI on 100 emails a month covers you.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Atlassian. [Subscribe to email updates](https://support.atlassian.com/confluence-cloud/docs/subscribe-to-email-notifications/) (Confluence Cloud), [Manage your Jira personal settings](https://support.atlassian.com/jira-software-cloud/docs/manage-your-jira-personal-settings/), [Manage filters](https://support.atlassian.com/jira-software-cloud/docs/manage-filters/) and [Configure a filter subscription for recently created work items](https://support.atlassian.com/jira/kb/configure-a-filter-subscription-for-issues-created-in-the-past-week/). Atlassian Support.
+- Central Intelligence Agency (2015). [The President's Daily Brief: Delivering Intelligence to Kennedy, Johnson, Nixon and Ford](https://www.cia.gov/static/5b2cd8a95f5d148c36f4c49165f39da9/Presidents-Daily-Brief-Delivering-Intelligence-to-Kennedy-and-Johnson.pdf).
 - Clean Email. [Home page](https://clean.email/).
 - Every. [Cora](https://cora.computer/).
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
 - GitHub. [Configuring notifications for Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts) and [Configuring notifications](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). GitHub Docs.
 - Google. [Manage your subscriptions & global settings](https://support.google.com/groups/answer/9792489?hl=en). Google Groups Help.
+- JFK Library (2022). [Newly-Digitized: JFK's Daily Intelligence Briefings](https://jfk.blogs.archives.gov/2022/06/28/newly-digitized-jfk-picls/). The JFK Library Archives.
 - Kern, M., Ohly, S., Duranova, L., & Friedrichs, J. (2024). [Drowning in emails: Investigating email classes and work stressors as antecedents of high email load and implications for well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/). Frontiers in Psychology, 15, 1439070.
 - Leave Me Alone. [Home page](https://leavemealone.com/).
 - LinkedIn. [Manage emails from LinkedIn](https://www.linkedin.com/help/linkedin/answer/a517979) and [Troubleshoot LinkedIn emails not received](https://www.linkedin.com/help/linkedin/answer/a522629). LinkedIn Help.

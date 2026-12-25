@@ -4,20 +4,21 @@ import { parse as parseYaml } from 'yaml';
 
 import {
   BLOG_BASE_PATH,
-  BODY_MARKERS,
   CATEGORIES,
   CREDITS_DIR,
   IMAGE_EXTENSION,
   IMAGES_DIR,
   IMAGES_URL_PATH,
-  MAX_CTA_HEADING_LENGTH,
   MAX_CTA_TEXT_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_QUOTE_LENGTH,
   MAX_TITLE_LENGTH,
+  MIN_PRODUCT_SECTION_WORDS,
   POSTS_DIR,
+  SITE_NAME,
   WORDS_PER_MINUTE,
 } from './config.mjs';
+import { findProductSections, hasMalformedPromotion, splitPromotions } from './promotions.mjs';
 
 const FRONTMATTER_PATTERN = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -26,8 +27,7 @@ const INTERNAL_LINK_PATTERN = /\]\(\/blog\/([^)#\s]*)(?:#[^)\s]*)?\)/g;
 /** Marks text a writer meant to come back to. Case-sensitive so ordinary uses of the words pass. */
 const UNFINISHED_TEXT_PATTERN = /\b(?:PLACEHOLDER|TODO|TKTK|FIXME)\b|Lorem ipsum/;
 const MARKDOWN_EXTENSION = '.md';
-const REQUIRED_FIELDS = ['title', 'description', 'date', 'category', 'keyword', 'imageAlt', 'quote', 'cta'];
-const REQUIRED_CTA_FIELDS = ['heading', 'text', 'inline'];
+const REQUIRED_FIELDS = ['title', 'description', 'date', 'category', 'keyword', 'imageAlt'];
 const REQUIRED_CREDIT_FIELDS = ['title', 'author', 'license', 'sourceUrl', 'width', 'height'];
 const CATEGORY_SLUGS = new Set(CATEGORIES.map(category => category.slug));
 
@@ -54,12 +54,15 @@ function readCredit(slug) {
 
 function loadPost(fileName) {
   const slug = path.basename(fileName, MARKDOWN_EXTENSION);
-  const { data, body, hasUnfinishedText } = splitFrontmatter(fs.readFileSync(path.join(POSTS_DIR, fileName), 'utf-8'), fileName);
-  const wordCount = countWords(body);
+  const { data, body: markdown, hasUnfinishedText } = splitFrontmatter(fs.readFileSync(path.join(POSTS_DIR, fileName), 'utf-8'), fileName);
+  const { body, quotes, inlineCtas } = splitPromotions(markdown);
+  const wordCount = countWords(markdown);
   return {
     ...data,
     slug,
     body,
+    quotes,
+    inlineCtas,
     hasUnfinishedText,
     wordCount,
     date: toIsoDate(data.date),
@@ -93,23 +96,29 @@ function findFrontmatterProblems(post) {
 }
 
 function findTooLongProblem(label, text, maxLength) {
-  return text && text.length > maxLength ? [`${label} is ${text.length} chars (max ${maxLength})`] : [];
+  return text.length > maxLength ? [`${label} is ${text.length} chars (max ${maxLength})`] : [];
 }
 
-function findPromotionProblems(post) {
-  const cta = post.cta ?? {};
-  const missingFields = REQUIRED_CTA_FIELDS.filter(field => !cta[field]).map(field => `missing "cta.${field}"`);
-  const markerProblems = Object.values(BODY_MARKERS)
-    .filter(marker => post.body.split('\n').filter(line => line.trim() === marker).length !== 1)
-    .map(marker => `body needs exactly one "${marker}" line`);
-  return [
-    ...missingFields,
-    ...markerProblems,
-    ...findTooLongProblem('cta.heading', cta.heading, MAX_CTA_HEADING_LENGTH),
-    ...findTooLongProblem('cta.text', cta.text, MAX_CTA_TEXT_LENGTH),
-    ...findTooLongProblem('cta.inline', cta.inline, MAX_CTA_TEXT_LENGTH),
-    ...findTooLongProblem('quote', post.quote, MAX_QUOTE_LENGTH),
+function findProductSectionProblems(body) {
+  const sections = findProductSections(body);
+  if (sections.length !== 1) return [`has ${sections.length} sections that end in a trial link (needs 1)`];
+  const wordCount = countWords(sections[0]);
+  return wordCount < MIN_PRODUCT_SECTION_WORDS
+    ? [`explains how ${SITE_NAME} helps in ${wordCount} words (needs ${MIN_PRODUCT_SECTION_WORDS})`]
+    : [];
+}
+
+function findPromotionProblems({ body, quotes, inlineCtas }) {
+  const problems = [
+    ...quotes.flatMap(paragraphs => findTooLongProblem('founder quote', paragraphs.join(' '), MAX_QUOTE_LENGTH)),
+    ...inlineCtas.flatMap(text => findTooLongProblem('call to action', text, MAX_CTA_TEXT_LENGTH)),
+    ...findProductSectionProblems(body),
   ];
+  if (inlineCtas.length !== 1) problems.push(`has ${inlineCtas.length} calls to action in a block quote (needs 1)`);
+  if (hasMalformedPromotion(body)) {
+    problems.push('has a founder quote or call to action that is not in the format shown in blog/README.md');
+  }
+  return problems;
 }
 
 function findImageProblems(post) {

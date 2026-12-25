@@ -3,7 +3,6 @@ import {
   BLOG_DESCRIPTION,
   BLOG_TAGLINE,
   BLOG_TITLE,
-  BODY_MARKERS,
   BRAND_MARK_PATH,
   CATEGORIES,
   FOUNDER,
@@ -13,11 +12,12 @@ import {
   SITE_URL,
 } from './config.mjs';
 import { escapeHtml } from './markdown.mjs';
+import { PROMOTION_MARKERS } from './promotions.mjs';
 
 const UTM_SOURCE = 'blog';
 /** Sent as utm_content so sign-ups can be compared by where on the page the link was. */
 const CTA_PLACEMENTS = { header: 'header', inline: 'inline', end: 'end' };
-const DEFAULT_CTA = {
+const LISTING_CTA = {
   heading: 'Let your inbox sort itself',
   text: `${SITE_NAME} scores every email by importance, groups the rest into categories and delivers non-urgent mail in batches at the times you choose. It works with Gmail, Microsoft 365 and Zoho.`,
 };
@@ -115,33 +115,46 @@ ${categoryLinks}
 </footer>`;
 }
 
-function renderCta(campaign, { heading, text } = DEFAULT_CTA) {
+function renderTrialLink(campaign) {
+  return `<a class="btn btn-sun" href="${signupHref(campaign, CTA_PLACEMENTS.end)}">${TRIAL_LINK_TEXT}</a>
+<p class="cta-note">${SIGNUP_NOTE}</p>`;
+}
+
+function renderListingCta(campaign) {
   return `<aside class="cta">
-<h2>${escapeHtml(heading)}</h2>
-<p>${escapeHtml(text)}</p>
-<a class="btn btn-sun" href="${signupHref(campaign, CTA_PLACEMENTS.end)}">${TRIAL_LINK_TEXT}</a>
-<p class="cta-note">${SIGNUP_NOTE}</p>
+<h2>${escapeHtml(LISTING_CTA.heading)}</h2>
+<p>${escapeHtml(LISTING_CTA.text)}</p>
+${renderTrialLink(campaign)}
 </aside>`;
 }
 
-function renderInlineCta(post) {
+function renderInlineCta(campaign, text) {
   return `<aside class="cta-inline">
-<p>${escapeHtml(post.cta.inline)} <a href="${signupHref(post.slug, CTA_PLACEMENTS.inline)}">${TRIAL_LINK_TEXT}</a></p>
+<p>${escapeHtml(text)} <a href="${signupHref(campaign, CTA_PLACEMENTS.inline)}">${TRIAL_LINK_TEXT}</a></p>
 </aside>`;
 }
 
-function renderFounderQuote(quote) {
+/** Follows the section that explains how the product helps, so it needs no text of its own. */
+function renderTrialButton(campaign) {
+  return `<aside class="cta">
+${renderTrialLink(campaign)}
+</aside>`;
+}
+
+function renderFounderQuote(paragraphs) {
   return `<figure class="founder-quote">
-<blockquote><p>${escapeHtml(quote)}</p></blockquote>
+<blockquote>${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</blockquote>
 <figcaption><strong>${FOUNDER.name}</strong>, ${FOUNDER.role}</figcaption>
 </figure>`;
 }
 
-function fillBodyMarkers(html, post) {
+function fillPromotionMarkers(html, { slug, quotes, inlineCtas: [inlineCta] }) {
+  const remainingQuotes = [...quotes];
   // Replacer functions, because "$" in the text would be special in a replacement string.
   return html
-    .replace(BODY_MARKERS.quote, () => renderFounderQuote(post.quote))
-    .replace(BODY_MARKERS.cta, () => renderInlineCta(post));
+    .replaceAll(PROMOTION_MARKERS.quote, () => renderFounderQuote(remainingQuotes.shift()))
+    .replace(PROMOTION_MARKERS.inlineCta, () => renderInlineCta(slug, inlineCta))
+    .replace(PROMOTION_MARKERS.trialButton, () => renderTrialButton(slug));
 }
 
 /** Cards sit one level below the heading above them: a section heading, or the page title on category pages. */
@@ -307,10 +320,9 @@ ${renderBreadcrumb(trail)}
 ${renderTakeaways(post.takeaways, renderInline)}
 ${renderToc(rendered.tocEntries, post.faq.length > 0)}
 <div class="prose">
-${fillBodyMarkers(rendered.html, post)}
+${fillPromotionMarkers(rendered.html, post)}
 </div>
 ${renderFaq(post.faq, renderInline)}
-${renderCta(post.slug, post.cta)}
 </article>
 ${renderRelated(relatedPosts)}`;
 
@@ -358,7 +370,7 @@ ${renderCategoryNav(categories, null)}
 </section>
 ${featuredSection}
 ${categorySections}
-<div class="wrap-narrow">${renderCta('blog-index')}</div>`;
+<div class="wrap-narrow">${renderListingCta('blog-index')}</div>`;
 
   return renderPage({
     head: {
@@ -395,7 +407,7 @@ ${renderCategoryNav(categories, category.slug)}
 <section class="wrap">
 ${renderCardGrid(posts, CARD_TITLE_TAG.underPageTitle)}
 </section>
-<div class="wrap-narrow">${renderCta(`category-${category.slug}`)}</div>`;
+<div class="wrap-narrow">${renderListingCta(`category-${category.slug}`)}</div>`;
 
   return renderPage({
     head: {

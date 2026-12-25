@@ -9,9 +9,9 @@ imageAlt: "A row of white mailboxes beside a road, with one green mailbox at the
 takeaways:
   - "Multiple inboxes adds panels to your Gmail inbox, and each panel shows the results of a search you write."
   - "Gmail allows up to five panels. Three are enough to start: Action (`is:starred`), Waiting (`label:waiting`) and Read later (`label:read-later`)."
-  - "You can only set it up on a computer. It is not among the inbox types in the Gmail phone apps."
+  - "You can only set it up on a computer, and the Gmail phone apps do not offer it. If you need sections on a phone, use Priority Inbox."
   - "Panels only work if you archive. Once an email is starred or labeled, take it out of the main inbox."
-  - "If you need sections on a phone, use Priority Inbox, which the Gmail app does offer."
+  - "Keep the Waiting panel even if you drop the others. People ask for what you owe them, and nobody reminds you about what you are owed."
 faq:
   - q: "What is Multiple inboxes in Gmail?"
     a: "Multiple inboxes is a Gmail inbox type that adds up to five extra sections to your inbox page. Each section shows the emails that match a search you choose, such as is:starred or label:waiting. It does not create new email addresses or move any mail. You are looking at the same mailbox through several saved searches at once."
@@ -23,16 +23,21 @@ faq:
     a: "No, though the name suggests it. Multiple inboxes splits one account into panels. To read mail from a second account you add that account to Gmail separately. You can still use a panel to group mail sent to one particular address, with a search such as deliveredto:username@example.com, if that mail already arrives in this mailbox."
   - q: "What is the difference between Priority Inbox and Multiple inboxes?"
     a: "Priority Inbox gives you ready-made sections, such as Important and unread or Starred, plus sections based on your labels. Multiple inboxes lets you write any search for each panel, so it is more flexible and takes more setup. Priority Inbox also works in the phone app, while Multiple inboxes is for the computer."
-quote: "When I'm clearing a backlog I skip the inbox and go through a link straight to my starred mail. If I can see new messages landing, I'll read those instead. New email is shiny. The one I starred last week is just work."
-cta:
-  heading: "The same dashboard, already built"
-  text: "BearlyMail works on top of Gmail and gives each email a priority score, so its Action view is a list in priority order. It is a paid app and Multiple inboxes comes free with Gmail, so try the panels first if you are happy to do the sorting."
-  inline: "In BearlyMail the three panels come ready made: Triage for new mail, Action for starred to-dos, and Follow Up for people who owe you an answer. There are no searches to write."
 ---
 
 Gmail multiple inboxes is an inbox type that puts extra panels on your inbox page, each showing the results of a search you write. Set up three of them (what you need to do, what you are waiting for, and what you want to read) and a busy work inbox opens as a dashboard. To turn it on, open Gmail on a computer, click **Settings**, choose **Multiple inboxes** next to "Inbox type", then click **Customize**.
 
 The name misleads people. This feature has nothing to do with adding a second email account. It shows one mailbox through several windows.
+
+## The setup behind 407,528 views
+
+In 2013 Andreas Klinger updated [a blog post about how he uses Gmail](https://klinger.io/posts/how-to-use-gmail-more-efficiently). The page shows 407,528 views. The setup needs no plugins and takes about 15 minutes, by his estimate, and it wasn't even his idea. Somebody showed it to him at the LeWeb conference in 2010, and he has forgotten the name.
+
+Klinger writes about startups and calls himself easy to distract. New email arrives on the left of his screen, in an inbox that is usually empty. If he can deal with it at once, he does. If he can't, he stars it. Either way he archives it, and the starred ones live on in four boxes on the right, built with Multiple Inboxes: to-dos, emails awaiting a reply, work he has delegated, and meetings and flights. "It's hard to lose overview using that setup," he writes.
+
+Two of the four boxes hold nothing that he has to do. They hold what other people owe him, which is the easiest kind of email to lose once you have archived it. If you build only two panels, make one of them [Waiting](#do-not-skip-the-waiting-panel).
+
+(Gmail's menus have changed since 2013, so follow the steps below rather than his.)
 
 ## How to set up Gmail multiple inboxes
 
@@ -96,6 +101,10 @@ The single keys need [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/)
 
 Adjust the times to your own job. The part to keep is the order: sort first, then work from a panel. If you stop to do each task as you find it, the 20 minutes run out before you have seen everything that came in. For more on the sorting pass, see [email triage](/blog/email-triage/).
 
+On a day of back-to-back meetings, keep the first slot and the last one and let the middle go. Sort at 9:00. At 4:30, sort again and finish one thing from Action. Waiting can hold until Friday. A page you half used is still in order the next morning, because everything you sorted is in its panel.
+
+> In a bad week, sorting is the first thing to go. BearlyMail groups new mail by category and puts it in order of priority before you sit down, so there is less of it to do. [Try BearlyMail free](/login)
+
 ## More searches worth a panel
 
 Once the basic three are part of your day, you can swap in others. Each of these uses [official Gmail operators](https://support.google.com/mail/answer/7190?hl=en).
@@ -113,7 +122,13 @@ Once the basic three are part of your day, you can swap in others. Each of these
 
 Your job may also suit different names. A product manager could split Action into [Decide and Input](/blog/product-manager-email/), so that a choice only they can make is not buried among requests for facts.
 
-<!-- quote -->
+A panel can also match your energy. Label the short, easy replies `easy`, and show `label:easy` for the days when that is all you can face. Jeremy Nagel, who founded BearlyMail, sorts his to-do list the same way:
+
+> "Knowing how much effort is needed is helpful for energy management. If I'm having a low energy day, I can change the filters on my to-do list so I just see 'low spoons' tasks and if I'm firing on all cylinders, I can activate 'eat that frog' mode."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+A spoon, in that slang, is a unit of energy, and the frog is the job you least want to do. On a low-spoons afternoon, open the `easy` panel, send four short replies and count that as a session. Four people have their answer.
 
 Before you save a search:
 
@@ -139,16 +154,22 @@ Do this for reading material only. Mail that needs a decision should pass in fro
 
 ## Do not skip the Waiting panel
 
-Work you owe other people tends to come back to you, because they ask for it. Nobody reminds you about what you are owed, which is how a price you asked for in March gets remembered in May. A Waiting panel costs one label per sent request.
+Klinger gives half of his boxes to other people's work, and there is a good case for copying him. What you owe tends to come back to you, because somebody asks for it. Nobody reminds you about what you are owed, which is how a price you asked for in March gets remembered in May.
+
+A Waiting panel costs one label per sent request. It pays you back the next time your manager asks on a call where that price stands. "I asked on the 3rd and chased on Tuesday" is a better answer than "let me check".
 
 Two habits keep it useful:
 
 1. **Label as you send.** In a new email, click **More options** at the bottom right of the compose window, then **Label**, and pick `waiting`. If you are replying, label the thread straight after you send, because you will not remember to do it later.
 2. **Remove the label when the answer arrives.** Open the thread's list of labels (`l`, or the **Labels** icon) and clear `waiting`. Otherwise the panel fills with finished threads and you stop trusting it.
 
-The label stays until you take it off, even after the person replies. For other approaches, see [how to track emails you are waiting on](/blog/track-emails-waiting-for-reply/).
+The label stays until you take it off, even after the person replies.
 
-<!-- cta -->
+When a thread has sat there too long, write and say what depends on it:
+
+> Hi Sam, I've told the client they will have a number on Thursday, so I need your price by noon on Wednesday. If something is holding it up, let me know and I'll see what I can do.
+
+If you hand out a lot of work, split the panel in two, as Klinger does: one for answers you are waiting for, one for jobs you have delegated. The second needs a label of its own and a search written the same way as `label:waiting`. For other approaches, see [how to track emails you are waiting on](/blog/track-emails-waiting-for-reply/).
 
 ## Where Gmail multiple inboxes falls short
 
@@ -173,8 +194,29 @@ If that is too much for today, set up the Action panel alone and star what belon
 
 If the Action panel keeps growing, the layout is not the problem: you are taking on more than you can finish, and some of those stars need a "no" or a later date. You will find more setups in the [Gmail category](/blog/category/gmail/).
 
+## How BearlyMail gives you the dashboard without the searches
+
+BearlyMail is our own product, an email client that runs in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Where this page has panels, it has three views: Triage for new mail, Action for your own work, and Follow Up for the answers you are waiting on. Here is the account manager's sample day in it, with deliveries set for 9:00, 1:30 and 4:30.
+
+**9:00.** Triage opens on the high-priority mail, "7 of 52" this morning. The client's contract changes are among the seven. You press 2 to star them and they move to Action, which is all the filing there is. The refund only needs a yes, so you open it, edit the suggested reply and send. The vendor's product update sits lower down with the other newsletters, behind "Show all emails".
+
+**9:20.** "Most urgent first" is done for you. Action runs from the highest priority score to the lowest, and the contract is on top. The score comes from how urgent an email is and how closely it relates to the clients and projects you have described.
+
+**1:30.** The second delivery is in. In Follow Up you find the question you sent to legal about clause 4. You had set "Expect a reply within" to 3 days, and four have gone by. You ask for a draft, change the last line and send it. When legal answers, the thread goes back to Action, and there is no label to clean up.
+
+**4:30.** The last batch. After this, whatever isn't urgent waits for tomorrow. Email that scores 75 or more, or is time-critical, still comes in within minutes.
+
+**Friday.** There are no finished threads to weed out, because an answered one leaves Follow Up by itself. Press Archive All on the newsletters you didn't get to.
+
+Gmail's panels win on two counts. Any search you can write can be a panel, such as this week's files or the mail sent to billing@. And they are free. What they lack is a phone version. BearlyMail has no phone app either, but its views open in a phone's browser. It has no alerts, so the 1:30 slot still needs a place in your calendar.
+
+You get 7 days free without giving a card, which covers one Friday. After that, Starter is $5 a month, which covers 3,000 AI-processed emails.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Klinger, A. (2013). [How to use Gmail more efficiently](https://klinger.io/posts/how-to-use-gmail-more-efficiently). klinger.io.
 - Google (2026). [Manage your emails with multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en). Gmail Help.
 - Google (2026). [Change your Gmail inbox layout: computer](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) and [Android](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.

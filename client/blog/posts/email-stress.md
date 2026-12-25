@@ -10,6 +10,7 @@ takeaways:
   - "More time on email goes with more stress in several studies, yet getting through more email goes with feeling better able to cope."
   - "Checking less often helped in one experiment and made no measurable difference in two other studies, so test it before you commit."
   - "Expectations matter as much as messages. Being expected to stay reachable was linked with exhaustion more than the hours spent on email."
+  - "Some urgency exists only because sending is easy. When 13 office workers gave up email for five days, one man's urgent tasks stopped coming, and nobody phoned instead."
   - "Team agreements on reply times can do what no individual habit can."
   - "Email sometimes takes the blame for too many meetings or too much work. The two-minute check helps you see which one you have."
 faq:
@@ -21,16 +22,21 @@ faq:
     a: "For some people. In one experiment, 124 adults felt less stressed in a week limited to three checks a day. Two other studies, one of 40 office workers and one of 63 people in a lab, saw no overall difference. It seems to help most where nobody expects an instant reply, so find out about that before you change your routine."
   - q: "How do I tell my manager that email is stressing me out?"
     a: "Start with the effect on the work, add a number, and end with a request they can say yes to. For example: \"I'm answering about 60 emails a day, and the client report slipped twice this month. Could ordinary email wait up to one working day, with a call for anything urgent?\" If the strain is affecting your health, say that too and ask what support there is."
-quote: "What stressed me most was the fire I might be missing: a server goes down, customers are stuck, and I'm the last to know. No checking schedule survives that thought. Hiring people to watch the support inbox and call me if something broke was a big part of the fix. I still peeked for a good while afterwards."
-cta:
-  heading: "Test set email times without missing the urgent ones"
-  text: "Pick two, three or four delivery times and BearlyMail holds non-urgent email until then. You also choose which days have deliveries, so a weekend can go without one."
-  inline: "Step 4 is easier if the waiting mail is out of sight. BearlyMail batches non-urgent email for you and lets anything with a priority score of 75 or more through immediately. Batching does not suit everyone, so rate your evenings either way."
 ---
 
 Email stress at work goes with three things in the research: the hours email takes, the feeling of having too much of it, and the expectation that you can always be reached. The usual cure, checking less often, has mixed evidence behind it. A question costs less: ask your manager or your main client today what reply time ordinary email needs. If expectations are not your problem, the check below points to a different fix.
 
 If you feel dread about ordinary messages even in quiet weeks, the guide to [email anxiety](/blog/email-anxiety/) will fit you better. If you are simply worn out by it all, read [email fatigue](/blog/email-fatigue/).
+
+## Five days without email
+
+"I let the sound of the bell and the pop-ups rule my life," said one of the 13. They were civilian staff at the US Army's Natick Soldier Systems Center near Boston, and for five workdays their email was cut off. Gloria Mark of UC Irvine ran [the experiment](https://news.uci.edu/2012/05/03/jettisoning-work-email-reduces-stress/) with Stephen Voida and the Army scientist Armand Cardello. It had been hard to find volunteers.
+
+They wore heart rate monitors, and software counted how often they switched windows. With email it was about 37 times an hour. Without it, about 18. They talked to people face to face and by phone more than before. Many of them also felt cut off, and worried about what they were missing.
+
+One man was used to getting urgent jobs, or "taskers", from his superiors by email. With his email off, the taskers stopped. The people who sent them could have phoned him, or walked over.
+
+Thirteen people at one site can't settle much, and [the table below](#does-email-cause-stress-the-key-studies) lists the study's limits. The man with the taskers still leaves you a good question for the next email marked "urgent". Would the sender have walked down the hall for it? Some email is urgent because of the work, and some of it because sending is so easy.
 
 ## What is behind your email stress? A two-minute check
 
@@ -51,7 +57,7 @@ If two lines fit, start with the higher one. Checking less often seems to help m
 | Study | Who and how | What it found | Main limit |
 | --- | --- | --- | --- |
 | [Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573) | [Engineers, technical writers and marketers](https://www.bu.edu/research/magazine/2011/02-2-inbox.html) in high-tech jobs, who kept logs and were interviewed | More time on email went with feeling overloaded. Getting through more email went with feeling able to cope. | Correlational, older data |
-| [Mark et al., 2012](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf) | 13 volunteers, five workdays without email | They switched windows [about half as often](https://news.uci.edu/2012/05/03/jettisoning-work-email-reduces-stress), 18 times an hour against 37. Signs of lower stress | Tiny. Usable heart data from only 7 people, and one main comparison just missed statistical significance |
+| [Mark et al., 2012](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf) | 13 volunteers, five workdays without email | They switched windows [about half as often](https://news.uci.edu/2012/05/03/jettisoning-work-email-reduces-stress/), 18 times an hour against 37. Signs of lower stress | Tiny. Usable heart data from only 7 people, and one main comparison just missed statistical significance |
 | [Kushlev and Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) | 124 adults, two-week experiment | Less daily stress in the week limited to three checks a day | Self-report, about two-thirds students |
 | [Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) | 40 workers, logged for about 12 workdays | More email time went with higher measured stress. No evidence that batching lowered it. | Observational, one company |
 | [Akbar et al., 2019](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf) | 63 people in a lab, stress measured by thermal camera | No overall difference between batched and steady email | Mostly students, one short session |
@@ -76,7 +82,7 @@ The details explain part of the split:
 - **Where you work.** At the Dutch firm, batching did more for people with heavy inboxes, and for people who believed nobody expected an instant reply.
 - **Whether you can stick to it.** Most people in Kushlev and Dunn's experiment found three checks a day hard to keep to, and that was for one week.
 
-Our own reading, which no single study has tested, is that checking less often takes away interruptions but can add worry about what is waiting. If nobody expects a fast answer, you mostly get the benefit. If somebody does, you may get the worry. There is a fuller comparison in [how often you should check email](/blog/how-often-should-you-check-email/).
+One way to square them: checking less often takes away interruptions but can add worry about what is waiting. The 13 in Natick had both in the same week. If nobody expects a fast answer, you mostly get the benefit. If somebody does, you may get the worry. There is a fuller comparison in [how often you should check email](/blog/how-often-should-you-check-email/).
 
 ## The expectation can weigh more than the email
 
@@ -84,26 +90,52 @@ Being on call for email can tire you even on a night when little arrives. A [sur
 
 Some of the expectation is our own. It is easy to read [more urgency into an evening email](/blog/email-urgency-bias/) than the sender meant, and some people feel [a pull to answer at once](/blog/workplace-telepressure/) that no manager asked for.
 
-<!-- quote -->
+You may not notice the strain while it is building. Jeremy Nagel, who founded BearlyMail, says that he doesn't, and he describes what it costs:
+
+> "I tend to not be terribly self aware and the standard advice to notice tension in your body and use that as a sign to take a break doesn't seem to work for me. When I'm getting stressed, I tend to hyperfocus on solving the issue that is causing stress. This is often a maladaptive response as if the subject of stress involves other people, my attempts to 'solve' the problem end up making things worse because my tone can come across as harsh."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If you are the same, look for a sign outside your body. Your sent mail is a good place. Three short, sharp replies in a row mean the fourth can wait until tomorrow morning.
 
 ## Email stress management: what you can do on your own
 
 These are ordered by how little they cost to try.
 
-1. **Find out the real expectation.** Ask your manager: "For ordinary email, is a reply within one working day fine? How will you reach me if something is urgent?" Get the second answer as well as the first. It is what allows you to close the inbox.
+1. **Find out the real expectation.** Ask your manager: "For ordinary email, is a reply within one working day fine? How will you reach me if something is urgent?" Get the second answer as well as the first, because it is what allows you to close the inbox. If it is "I'll call you", notice how often the phone rings.
 2. **Turn email time into progress.** When you open the inbox, finish something: answer, archive, decline or schedule. If you have no time to finish anything, leave it closed.
 3. **Silence the alerts, then watch what you do.** [Turning off email notifications](/blog/turn-off-email-notifications/) helps some people focus and leads others to check more often. Give it a few days and see which you are.
 4. **Run a two-week test of set sessions.** In week one, work as usual. In week two, check at three set times. Each evening, rate your stress from 1 to 10 before looking at the earlier scores. One line will do: "Tue: stress 6, two of three sessions kept, nothing missed." Keep whichever week was better. The studies disagree, so your own scores are the better guide.
 5. **Protect one evening boundary.** A [meta-analysis of 91 samples](https://pubmed.ncbi.nlm.nih.gov/28133454/) linked mentally switching off from work with less exhaustion and better sleep. Pick a time after which work email is closed, and tell the people who might notice.
 
-<!-- cta -->
+If a product launch lands in the middle of all this, keep step 5 and drop the rest until it is over. A test run in your worst week only tells you about the week.
+
+> For step 4, BearlyMail can keep the set times for you. Email that isn't urgent stays out of sight until the next one. Batching doesn't suit everyone, so rate your evenings either way. [Try BearlyMail free](/login)
+
+### If the answer is "everything is urgent"
+
+Take it seriously, and make it specific:
+
+> Understood. Can we name the three kinds of email that need an answer within the hour? I'd say outages, the Riverside account and anything from the board. Please call me for those. I'll answer everything else the same day.
+
+If your manager agrees, you have a rule. If the list comes back with ten items on it, the problem is no longer your inbox, and [the list of hours](#when-the-problem-is-the-work-not-the-inbox) is the better conversation.
+
+### Try one morning without email
+
+You probably can't give up email for five days. You may be able to do it until 1:00 on a Wednesday, and that is long enough to find out which of your urgent emails turn into a phone call.
+
+1. **Get a yes from your manager.** Mark said the people in her study loved it, especially if their manager had told them it was OK. "I'd like to stay out of email until 1:00 next Wednesday and finish the forecast. Is there anything I should hand over first?"
+2. **Tell three people how to reach you.** Your manager, your biggest client and whoever writes to you most: "I'm off email until 1:00 tomorrow. If something can't wait, please call 555-0100."
+3. **At 1:00, count.** How many people called? How many of the waiting emails had gone wrong because you waited? Write it down: "Calls: 1. Trouble: 0. Worried until about 10:30."
+
+If the phone stayed quiet, you know how much of the hurry was in the sending. If it rang five times, your job does need a fast channel, and you can now agree on one that isn't your inbox.
 
 ## What teams and managers can do about email stress
 
 Many causes of email stress are shared. One person cannot opt out of a culture of instant replies.
 
 - **Write down reply times.** One line is enough: "Email within one working day. For anything sooner, call." Do this before you suggest any new habits, since habits such as batching seem to work best where nobody expects an instant reply.
-- **Put the deadline in the message.** "Needed by Thursday noon" or "No rush, any time next week." Either one saves the reader from guessing.
+- **Put the deadline in the message.** "Needed by Thursday noon" or "No rush, any time next week." Either one saves the reader from guessing. Before you type "urgent", ask whether you would walk down the hall for it.
 - **Schedule late-night drafts.** If you write at 10 pm, set the email to send in the morning. If you manage people, your habits can be read as the rule.
 - **Cut the audience.** Before sending, remove anyone who does not need to act or decide.
 - **Watch your own heavy days.** A diary study of [48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) found that on days with high email demands they reported less progress and went on to do less active leading. [Email management for managers](/blog/email-management-for-managers/) has an example day that puts the leading first.
@@ -112,7 +144,7 @@ There is a template you can adapt in [team email norms that cut everyone's inbox
 
 ## When the problem is the work, not the inbox
 
-If you reached zero unread tonight, would tomorrow feel manageable? If not, a better inbox habit will not fix it. Write down this week's commitments with rough hours beside each, and take the list to your manager. This one is made up:
+If you reached zero unread tonight, would tomorrow feel manageable? If not, a better inbox habit will not fix it. Write down this week's commitments with rough hours beside each, and take the list to your manager. It might look like this:
 
 > - Renewal for our largest client: 14 hours
 > - One-on-ones and team meetings: 10
@@ -129,10 +161,26 @@ A manager can answer that. "I'm drowning in email" is harder to act on. If you r
 
 Stress that lifts when the pressure drops is part of working life. If it does not lift, keeps you awake, or stops you doing things you need to do, talk to a doctor or a licensed therapist. The US National Institute of Mental Health has a [short fact sheet on stress and anxiety](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet) that describes the difference and when to seek support. If your employer offers an assistance program, that is another way in. This article is general information, not medical advice. More on this side of email is collected under [email psychology](/blog/category/email-psychology/).
 
+## How BearlyMail helps with each cause of email stress
+
+Go back to your line in [the two-minute check](#what-is-behind-your-email-stress-a-two-minute-check). BearlyMail is our own product, an email client that opens in your browser and uses the mailbox you already have at Google Workspace, Microsoft 365 or Zoho Mail. It does more for some causes than for others.
+
+- **Expectations.** Software can't change what your manager expects, so have that conversation first. The Stats page gives you a number to bring, your average reply time. For the people who write to you there is an auto-responder, off until you turn it on. It writes to say that their email has arrived and roughly when to expect an answer. You check the drafts, unless you let it send to people you already know.
+- **Alerts and habits.** There is no bell and there are no pop-ups. Email that isn't urgent is delivered at the times you set, for example 9:00, 1:00 and 4:30, and only on the days you pick, so a weekend can go without. Anything with a priority score of 75 or more is let in within minutes.
+- **No time set aside.** If your meetings tend to end at 2:30, put a delivery there and book the 20 minutes after it. The emails you starred are in Action, highest priority first, each with a summary and a suggested reply. You spend the time answering.
+- **Noise.** One page lists the newsletters that wrote to you in the last 90 days, busiest first. Tick everything you have stopped reading and unsubscribe in one go. For the rest, Archive All clears a category with one decision.
+- **Workload.** Here BearlyMail can only count. The Stats page shows how many emails arrive each day and what kind they are. Put that number on the list for your manager.
+
+There is also some help with the fourth sharp reply. When you press send, BearlyMail flags a tone that might land badly, and it often suggests other wording. You can send yours anyway.
+
+The free trial is 7 days, no card needed, which is as long as week two of the test. If your evening scores are no better, switch batching off and email will arrive as it comes. You hold the button for 5 seconds, so it won't happen in a moment of temper. After the trial it costs $5 a month. You can also carry on without a plan, and the AI stops at 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
-- Mark, G., Voida, S., & Cardello, A. (2012). ["A pace not dictated by electrons": An empirical study of work without email](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf). Proceedings of CHI 2012, 555-564. University summary: [UC Irvine news release](https://news.uci.edu/2012/05/03/jettisoning-work-email-reduces-stress).
+- Mark, G., Voida, S., & Cardello, A. (2012). ["A pace not dictated by electrons": An empirical study of work without email](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf). Proceedings of CHI 2012, 555-564. University summary: [Jettisoning work email reduces stress](https://news.uci.edu/2012/05/03/jettisoning-work-email-reduces-stress/), UC Irvine News.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior, 43, 220-228 (read via the University of British Columbia summary).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
 - Akbar, F., and colleagues (2019). [Email makes you sweat: Examining email interruptions and stress with thermal imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019, Paper 668.

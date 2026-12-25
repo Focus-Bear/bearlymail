@@ -9,6 +9,7 @@ imageAlt: "A round white kitchen timer set to zero, lying on dark paving stones"
 featured: true
 takeaways:
   - "Email asks you to plan, hold details in mind and remember to come back. Studies find all three harder, on average, for people with ADHD."
+  - "Looking at email more often does not get the hard replies written. Give new mail half of each session, then work from the list of what you owe."
   - "Build the system outside your head: set times for email, one visible list of what you owe, and reminders that fire without you."
   - "Three decisions cover nearly every message: answer now, star it, or archive it."
   - "Skip elaborate folders: each one adds a choice to every message, and archived mail stays searchable."
@@ -21,29 +22,38 @@ faq:
   - q: "Should people with ADHD use email folders?"
     a: "Use as few as your job allows. Every folder adds a choice to every message, and mail you archive can still be found by searching for a name or a word. Stars for the replies you owe, plus one Waiting label for answers you expect, cover what this system needs. Keep client or project folders if your workplace requires them."
   - q: "How often should I check email if I have ADHD?"
-    a: "We found no study that tested a number for adults with ADHD. Two or three planned sessions a day is a reasonable place to begin, and jobs with more urgent mail may need four or five. Research on people in general is split on whether fewer checks lower stress, so give it two weeks. Keep alerts on for senders who cannot wait."
+    a: "Two or three planned sessions a day is a reasonable place to begin, and jobs with more urgent mail may need four or five. Research on people in general is split on whether fewer checks lower stress, so give it two weeks. Keep alerts on for senders who cannot wait."
   - q: "Should I clear my backlog before starting a new email system?"
     a: "No. Do one quick search for bills and for messages from your manager or main clients, star what needs a reply, then leave the pile alone while you run the routine on today's mail. After a week or two, deal with the backlog in a single sitting. Archived mail stays searchable, so you can look up anything you skipped."
-quote: "My problem was never a shortage of systems. I tried inbox zero, filters and the fancy email clients, and each of them helped a bit. What none of them touched was the timing. Email turns up when somebody else wants attention, and I kept treating that as if it meant I was ready to give it."
-cta:
-  heading: "Let something else hold the structure"
-  text: "BearlyMail splits email into three views: Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone. New mail that can wait arrives at two, three or four set times a day."
-  inline: "The windows in step 1 depend on you not peeking. BearlyMail delivers non-urgent email only at the two, three or four times a day you set, and lets the most urgent messages through right away."
 ---
 
 ADHD email management gets easier when the system does the remembering for you. Open work email at two or three set times a day, sort every message with the same three decisions (answer, star or archive), keep one visible list of the replies you owe, and let reminders chase what you are waiting on. Setup takes about 20 minutes, and because every system falls apart from time to time, there is a ten-minute restart near the end.
 
-If you only have two minutes, open your inbox and star the five replies you already know you owe: the client waiting for a date, the invoice query, the question from your manager. Everything below builds on that list. To skip the background, go straight to [the system](#the-system-part-by-part) or the [20-minute set-up](#set-it-up-in-20-minutes).
+If you only have two minutes, open your inbox and star the five replies you already know you owe: the client waiting for a date, the invoice query, the question from your manager. To skip the background, go straight to [the system](#the-system-part-by-part) or the [20-minute set-up](#set-it-up-in-20-minutes).
 
 This is general information, not medical advice. A routine or an app does not diagnose or treat ADHD. For questions about diagnosis or treatment, talk to a qualified clinician.
+
+## The inbox that kept winning
+
+Jeremy Nagel has ADHD, and he founded BearlyMail, which publishes this blog. It exists because of the inbox he had before it. [He writes](/):
+
+> "I have ADHD, and email was quietly destroying my ability to focus. Every new email gave me a dopamine hit. It could be a new customer, an investor, something exciting - and that possibility kept pulling me back to my inbox.
+>
+> Most of the time, it wasn't exciting at all. It was emails that needed effort. Thoughtful replies. Decisions. Follow-ups. Those were harder to start, so they stacked up. Meanwhile, my inbox showed me the newest messages first, even though the important ones were buried somewhere in the middle."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+He was not avoiding email. He went back to it again and again, and the replies still stacked up. Each visit began with whatever had landed last. The important emails sat somewhere in the middle, while the top of the list got another look.
+
+So the system below will not ask you to look at email more. It settles three things before you sit down: when you look, what comes first, and who is still waiting.
 
 ## Why is email so hard with ADHD?
 
 A single email looks like a small task. In practice it is a chain: notice it, read it, work out what is being asked, decide what to do, hold that decision in mind, start writing, and remember to come back if you cannot finish. Every link in that chain leans on self-management.
 
-That matters because self-management is where some clinicians locate ADHD. Thomas Brown argues that it is a developmental impairment of executive functions, "the self-management system of the brain", and that it makes a wide range of daily tasks chronically hard to carry out ([Brown, 2008](https://pubmed.ncbi.nlm.nih.gov/18803914/)). It is one model, and the data behind it describe averages. A meta-analysis of 83 studies, largely of children and teenagers, found moderate differences on tests of planning, working memory and inhibition, and its authors concluded that such weaknesses are neither necessary nor sufficient to explain every case of ADHD ([Willcutt et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15950006/)). Your own profile may look different.
+That matters because self-management is where some clinicians locate ADHD. Thomas Brown calls it a developmental impairment of executive functions, "the self-management system of the brain" ([Brown, 2008](https://pubmed.ncbi.nlm.nih.gov/18803914/)). The data behind that model describe averages. A meta-analysis of 83 studies, largely of children and teenagers, found moderate differences in planning, working memory and inhibition, and concluded that they do not explain every case of ADHD ([Willcutt et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15950006/)). Your own profile may look different.
 
-With that caution, here is how the demands of email line up with the research.
+Take email apart, and each piece of it lines up with the research on the skill it leans on.
 
 | What email asks of you | Skill it leans on | What research has found, on average |
 | --- | --- | --- |
@@ -53,28 +63,26 @@ With that caution, here is how the demands of email line up with the research.
 | Stay calm when a customer writes in anger | Emotional regulation | Adults with ADHD report substantially more difficulty regulating emotion ([Beheshti et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32164655/)) |
 | Judge whether the inbox will fit in before your 10:00 call | Time estimation | Less accurate timing on short lab tasks; adult evidence is thin ([Marx et al., 2022](https://pubmed.ncbi.nlm.nih.gov/34923055/)) |
 
-No study we could find measured how adults with ADHD handle email, so the table applies general findings to one tool.
-
 ### The inbox is three tools pretending to be one
 
-Email was built for sending messages. It also became a to-do list and a filing cabinet, a mix that researchers named [email overload](/blog/email-overload/) back in the 1990s. In practice a client's deadline sits between a vendor newsletter and four calendar notices, sorted by arrival time instead of importance, and the list grows while you look at it.
+Email was built for sending messages. It also became a to-do list and a filing cabinet, a mix that researchers named [email overload](/blog/email-overload/) back in the 1990s. So a client's deadline sits between a vendor newsletter and four calendar notices, in order of arrival, and the list grows while you look at it.
 
-If working memory and prioritizing take extra effort, that design is close to the worst case. The system below pulls the three jobs apart: new mail gets sorted, tasks go on a starred list, and everything else goes to the archive.
+The system below pulls the three jobs apart and gives each one its own place.
 
 ### The inbox rewards checking, which is different from finishing
 
-Open your inbox and there is usually nothing much. Now and then there is something good, and you cannot predict when. Behavior that pays off on that kind of schedule tends to persist, a standard finding in [operant conditioning research](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning). Applying it to inboxes is an analogy, but it may sound familiar: you open the inbox twenty times and answer nothing. Checking feels like working on email. It is mostly looking at email, so judge a session by the replies you sent.
+Open your inbox and there is usually nothing much. Now and then there is something good, and you cannot predict when. Behavior that pays off on that kind of schedule tends to persist, a standard finding in [operant conditioning research](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning). Slot machines run on it, and Nagel reached for the same comparison: "My inbox was a slot machine." You open the inbox twenty times, and you answer nothing.
 
-<!-- quote -->
+Checking feels like working on email. It is mostly looking at email, so judge a session by the replies you sent.
 
 ## Four principles for an ADHD-friendly email system
 
 Change the steps below as much as you like, but keep these.
 
-1. **Put it outside your head.** Anything you need to remember goes somewhere you will see it without trying: a starred list, a calendar alert, a snoozed message.
-2. **Make fewer decisions per message.** Ten folders means ten possible choices for every email. Three is plenty.
-3. **Shrink the first step.** "Do email" is too big to start. "Open the starred list and answer the top one" is small enough.
-4. **Assume bad weeks.** A system that only works when you are rested, interested and on schedule will not last through a product launch or the end of a quarter.
+1. **Put it outside your head.** What you need to remember goes somewhere you will see it without trying: a starred list, a calendar alert, a snoozed message.
+2. **Make fewer decisions.** Ten folders means ten choices for every email. Three is plenty.
+3. **Shrink the first step.** "Do email" is too big to start. "Answer the top starred one" is small enough.
+4. **Assume bad weeks.** A system that only works when you are rested will not last through a product launch or the end of a quarter.
 
 ## The system, part by part
 
@@ -82,9 +90,9 @@ Change the steps below as much as you like, but keep these.
 
 Pick two or three windows a day. In an office job, try 9:30, 1:00 and 4:00. Outside those windows the inbox is closed and email alerts are off, apart from a short list of people who can always reach you. If your manager is used to fast answers, agree on the windows first. There is a message you can send in [managing work email with ADHD](/blog/adhd-work-email/).
 
-The research here is about people in general, and it points both ways. In one study, 124 adults felt less stressed in a week when they were told to check three times a day at most than in a week of checking as often as they could, though many struggled with the limit ([Kushlev & Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/)). In another, 40 employees of one company wore heart-rate monitors for about 12 workdays, and those who already batched their email were no less stressed than the rest ([Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf)). So run your windows as a two-week experiment and keep them if your days feel better. There are separate guides to [email batching](/blog/email-batching/) and to [which notifications to turn off first](/blog/adhd-email-notifications/).
+The research, on people in general, points both ways. In one study, 124 adults felt less stressed in a week of checking three times a day at most than in a week of checking as often as they could, though many struggled with the limit ([Kushlev & Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/)). In another, 40 employees wore heart-rate monitors for about 12 workdays, and those who already batched their email were no less stressed than the rest ([Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf)). So run your windows as a two-week experiment, and keep them if your days feel better. There are separate guides to [email batching](/blog/email-batching/) and to [which notifications to turn off first](/blog/adhd-email-notifications/).
 
-To help the windows stick, tie each one to a fixed point in your day: "When I get back from lunch, I open my email and set the timer for 20 minutes." Across 642 tests, if-then plans like this one helped people do what they intended, though the average effect on behavior was small ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)). The ADHD evidence we found comes from children ([Breitwieser & Reinelt, 2026](https://doi.org/10.1111/bjop.70065)). A sentence on a sticky note is still a cheap thing to try.
+To help the windows stick, tie each one to a fixed point in your day: "When I get back from lunch, I open my email and set the timer for 20 minutes." Across 642 tests, if-then plans like this one helped people do what they intended, though the average effect on behavior was small ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)). The ADHD evidence comes from children ([Breitwieser & Reinelt, 2026](https://doi.org/10.1111/bjop.70065)). A sentence on a sticky note is still a cheap thing to try.
 
 ### 2. Sort with three decisions
 
@@ -96,9 +104,9 @@ In each window, start with new mail and make one of three decisions per message.
 | Star it | It needs thought, a file or a longer reply | Star (or flag) it and move on |
 | Archive it | Nothing is needed from you | Archive without filing |
 
-The two-minute cutoff is borrowed from David Allen, who points out that for a job that small, [coming back to it later takes longer](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) than doing it now. The trap is using the rule all day as a reason to stay in the inbox. Use it only inside your windows.
+The two-minute cutoff is borrowed from David Allen, who points out that for a job that small, [coming back to it later takes longer](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) than doing it now. Use it only inside your windows, or it becomes a reason to stay in the inbox all day.
 
-Here is how one 9:30 sort might go for a project manager. The inbox is invented.
+Here is how one 9:30 sort might go for a project manager.
 
 | New email | Decision |
 | --- | --- |
@@ -106,33 +114,42 @@ Here is how one 9:30 sort might go for a project manager. The inbox is invented.
 | Your manager wants comments on a 12-page proposal by Friday | Star it, and book an hour on Thursday to read it |
 | A supplier's invoice, due in two weeks | Forward it to accounts, then archive. If you pay it yourself, star it |
 | Four GitHub notifications, one of them asking for your review | Star the review request, archive the other three |
-| A long thread you are only copied on | Skim it for your name. If nobody has asked you anything, archive it |
 | A candidate wants to know when they will hear back | Answer now with a date, then star it, because you still owe the decision |
 | A vendor's webinar invitation | Unsubscribe, then archive |
 
-That leaves three or four stars, each with a person waiting behind it. Which senders deserve a star depends on your job. The guides for [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/) and [engineering managers](/blog/engineering-manager-email/) go through the usual ones.
+That leaves three or four stars, each with a person waiting behind it. Who deserves one depends on your job, and there are guides for [founders](/blog/founder-email-management/), [product managers](/blog/product-manager-email/) and [engineering managers](/blog/engineering-manager-email/).
 
-Archive, do not file. Archiving takes a message out of the inbox without deleting it. In Gmail it stays in All Mail, search still finds it, and a new reply brings the conversation back to your inbox. In Outlook it moves to the Archive folder, which search covers too. If your workplace requires project folders, keep those and add no more. The research on [folders versus search](/blog/email-folders-vs-search/) has an article of its own.
+Archive, do not file. Archived mail leaves the inbox without being deleted, and search still finds it. In Gmail, a new reply even brings the conversation back. If your workplace requires project folders, keep those and add no more. The research is in [folders versus search](/blog/email-folders-vs-search/).
 
 ### 3. Keep one visible list of what you owe
 
-Your starred messages are your reply list. This is the piece that separates "tasks" from "everything else", and it should be the first thing you see when you open email.
+Your starred messages are your reply list, and the list should be the first thing you see when you open email.
 
 Three rules keep it useful:
 
 - **Answer from the list, not from the inbox.** Once the sorting pass is done, open the starred list and work from the top. Anything that arrives in the meantime waits for the next window.
 - **Cap it.** If the list passes about 15 items, give it the whole of your next window, after a quick look for anything urgent in new mail. A long list stops being visible in any useful sense.
-- **Give stuck items a time.** If an item has sat for three days, put a specific plan in your calendar, such as "Thursday 2:00, call Sam for the numbers, then reply." The star shows that you owe something. The calendar entry says when, and what the first move is.
+- **Give stuck items a time.** If an item has sat for three days, put a specific plan in your calendar, such as "Thursday 2:00, call Sam for the numbers, then reply."
 
-If starting is the hard part, the article on [ADHD email paralysis](/blog/adhd-email-paralysis/) has first-step scripts.
+The first rule is the hardest one to keep. Nagel knows the pull from outside his inbox as well. This is how he describes the way he studies:
+
+> "I've recognised that I have a tendency to gravitate towards fun types of learning rather than learning concepts or skills that require a lot of cognitive effort."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Your inbox offers the same choice every morning. The new message is the fun kind, and the reply you owe is the other kind.
+
+So plan for the pull. Give the new ones half the window. When ten of the 20 minutes are gone, glance at the senders you haven't reached, then open the starred list and answer the top one. If starting is the hard part, the article on [ADHD email paralysis](/blog/adhd-email-paralysis/) has first-step scripts.
 
 ### 4. Let reminders chase what you are waiting on
 
 Messages slip easily when the next move belongs to someone else. You asked a question, they did not answer, and nothing in your inbox shows the gap.
 
-When you send something that needs an answer, set a reminder on it at the moment you send. Add a calendar alert three working days out with the person's name and what you asked for, or put it on a short "Waiting" list (a label works) that you read every Friday. In Outlook on the web and new Outlook, you can flag the message you sent and [choose when to be reminded](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). In Gmail you can also switch on nudges, which suggest emails to reply to or follow up on, under Settings, See all settings, General ([Gmail Help](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). There is more on this in [time blindness and email](/blog/adhd-time-blindness-and-email/). If you are the one who went quiet, see [how to repair the thread](/blog/adhd-not-responding-to-emails/).
+When you send something that needs an answer, set a reminder on it at the moment you send. Add a calendar alert three working days out with the person's name and what you asked for, or put it on a short "Waiting" list (a label works) that you read every Friday. In new Outlook, you can flag the message you sent and [choose when to be reminded](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Gmail's [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) suggest emails to reply to or follow up on.
 
-<!-- cta -->
+There is more in [time blindness and email](/blog/adhd-time-blindness-and-email/). If you are the one who went quiet, see [how to repair the thread](/blog/adhd-not-responding-to-emails/).
+
+> Newest first is the order that buried Nagel's important emails in the middle. BearlyMail puts new mail in order of priority, and keeps the replies you owe in a list of their own. [Try BearlyMail free](/login)
 
 ### What a day looks like
 
@@ -147,20 +164,18 @@ Email then takes 55 minutes on a normal day. If your job sends you more than tha
 
 ## Set it up in 20 minutes
 
-These steps use features already in Gmail and Outlook. Menu names are from the companies' help pages at the time of writing, and on a work account your IT team may have locked some of them.
+These steps use features already in Gmail and Outlook. On a work account, your IT team may have locked some of them.
 
 1. **Star the five emails you already know you owe.** Do not sort the backlog yet.
 2. **Bring the starred list to the top.** In Gmail on a computer, click Settings and under "Inbox type" choose Starred first ([Gmail Help](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop)). In Outlook, flag messages and use Filter, then Flagged, to see them together ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)).
-3. **Quiet the alerts.** In Gmail on a computer, go to Settings, See all settings, scroll to "Desktop notifications" and choose "Mail notifications off" or "Important mail notifications on" ([Gmail Help](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop)). In the Gmail app for Android, the notification level can be set to "High priority only" ([Gmail Help](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid)). In new Outlook the switch is under View, View Settings, General, Notifications. The classic version and the phone app are covered in [Outlook notifications](/blog/outlook-notifications/).
+3. **Quiet the alerts.** In Gmail on a computer, go to Settings, See all settings, "Desktop notifications", and choose "Mail notifications off" or "Important mail notifications on" ([Gmail Help](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop)). In the Gmail app for Android, choose "High priority only" ([Gmail Help](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid)). In new Outlook the switch is under View, View Settings, General, Notifications. For classic Outlook and the phone app, see [Outlook notifications](/blog/outlook-notifications/).
 4. **Add a calendar event for each window,** with an alert.
-5. **Turn on nudges** in Gmail, or flag one email you are waiting on in Outlook and give it a reminder date.
+5. **Turn on nudges** in Gmail, under Settings, See all settings, General. In Outlook, flag one email you are waiting on and give it a reminder date.
 6. **Write your if-then plan** on a sticky note and put it on your monitor.
 
 Leave the old backlog alone for now, apart from one quick search for bills and for messages from your manager or main clients. When you are ready, the [shame-free reset for a huge unread count](/blog/adhd-unread-emails/) takes about an hour.
 
-## Tools that can carry some of the load
-
-You can run all of this in the Gmail or Outlook you already have at work. Tools help when they remove a step you keep skipping. Some of that help is built in: snooze, nudges, Focused Inbox. Add-ons can pause incoming mail or move low-priority messages out of the way, and AI email clients score, sort, summarize and draft. BearlyMail, which publishes this blog, is one of those clients. Run the system by hand for two weeks before you pay for anything. By then you will know which part keeps slipping, and that is the only part worth buying help with. Before you connect anything to a work account, ask your IT team. [What to look for in an email app for ADHD](/blog/best-email-app-for-adhd/) compares the options and their limits.
+Run the system by hand for two weeks before you pay for a tool, ours included. By then you will know which part keeps slipping, and that is the only part worth buying help with. [What to look for in an email app for ADHD](/blog/best-email-app-for-adhd/) compares the options and their limits. On a work account, ask your IT team before you connect anything.
 
 ## What to do when the system breaks
 
@@ -169,14 +184,14 @@ It will. A deadline week, an illness or a stretch of low motivation, and the win
 **The ten-minute restart:**
 
 1. Set a timer for ten minutes.
-2. Open the starred list only. Answer or un-star the top three.
+2. Open the starred list only. Answer or un-star the top three. If one is badly late, two sentences are enough: "I dropped this last week. You'll have it on Thursday."
 3. Search for mail from your manager, your closest colleagues and any client since the day you stopped. Search for "invoice" and "payment" too. Star what needs a reply.
 4. Archive anything older than two weeks that you have not starred. It stays searchable. Gmail archives whole conversations, so look through `in:archive newer_than:14d` afterward and move any live thread back to the inbox.
 5. Put tomorrow's first window back in the calendar.
 
 If the gap was longer than two weeks, skip step 4, because it would archive mail you have never seen. Use the [longer reset](/blog/adhd-unread-emails/) instead.
 
-If you keep putting the restart off, do it next to someone. In interviews with 22 adults who identify as having ADHD, many described borrowing structure from other people: working alongside someone, sharing a routine, or having a friend check in ([Chen et al., 2026](https://arxiv.org/abs/2603.17258)). The study recorded what people do and did not test whether it works. We have a plan for [an email session with company](/blog/body-doubling-for-email/).
+If you keep putting the restart off, do it next to someone. In interviews with 22 adults who identify as having ADHD, many said they borrow structure from other people this way ([Chen et al., 2026](https://arxiv.org/abs/2603.17258)). We have a plan for [an email session with company](/blog/body-doubling-for-email/).
 
 Missing a week does not mean the method failed or that you did. A system that demands a perfect streak has nowhere to go after the first gap, which is our main worry about [strict Inbox Zero with ADHD](/blog/adhd-and-inbox-zero/).
 
@@ -184,11 +199,29 @@ Missing a week does not mean the method failed or that you did. A system that de
 
 Some jobs really do need near-instant replies: support queues, dispatch, some assistant roles. Windows will not suit those. Keep the three decisions and the starred list, and drop the batching.
 
-If the difficulty is wider than email, with missed deadlines, lost items and strained relationships across your life, a system for one app will not be enough. Structured skills programs have been tested. In a trial with 88 adults who had ADHD, 12 weeks of group training in time management, organization and planning eased inattention more than supportive group therapy did ([Solanto et al., 2010](https://pubmed.ncbi.nlm.nih.gov/20231319/)). Across 14 trials, a Cochrane review judged that cognitive behavioral treatment may help adults with ADHD in the short term, and called the evidence low quality ([Lopez et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29566425/)). The [NIMH overview of adult ADHD](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) lists the main options, and a clinician can tell you what applies to you.
+If the difficulty is wider than email, with missed deadlines, lost items and strained relationships, a system for one app will not be enough. In a trial with 88 adults who had ADHD, 12 weeks of group training in time management, organization and planning eased inattention more than supportive group therapy did ([Solanto et al., 2010](https://pubmed.ncbi.nlm.nih.gov/20231319/)). Across 14 trials, a Cochrane review judged that cognitive behavioral treatment may help adults with ADHD in the short term, and called the evidence low quality ([Lopez et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29566425/)). The [NIMH overview of adult ADHD](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) lists the main options, and a clinician can tell you what applies to you.
 
 ## Start with one piece today
 
 Star those five replies, set one 20-minute window for tomorrow, and turn off the alert that interrupts you most. Add the second window next week. If even that is too much this month, pick a single change from our [15 ADHD email tips](/blog/adhd-email-tips/) and ignore the system for now. Guides to specific sticking points are in the [ADHD and email section](/blog/category/adhd-email/).
+
+## How BearlyMail runs the four parts of the system
+
+BearlyMail is our own product, the one Nagel built after the inbox he describes at the top. It runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and your address stays as it is.
+
+**1. When email happens.** BearlyMail delivers two, three or four times a day, so your 9:30, 1:00 and 4:00 windows can each start with a fresh batch. In between, mail that can wait is out of sight, and a bar at the top of the screen says when to expect it. Look in at 11:00 and you'll mostly find what you left there at 9:50. The exceptions come early: anything that scores 75 or more, and time-critical mail such as a same-day cancellation.
+
+**2. Three decisions.** Triage, the view for new mail, goes by priority score, which weighs how urgent an email is and how closely it fits the projects you've described. So the client moving Thursday's call should sit above the webinar, whenever each of them arrived. Reply, star it, or press E and then Y to archive it. If a score looks wrong, click it to see the reasons and correct them.
+
+**3. One list of what you owe.** A star moves the thread to Action, a view of its own, highest score first. Each thread opens with a suggested reply for you to edit. And if you wander off into the low-priority mail while you still owe a reply, you have to press a button 30 times to get in. If new mail always pulls harder than the reply you owe, that one is for you.
+
+**4. Who you're waiting on.** As you send, "Expect a reply within" is already set to 48 hours, or to next Monday on a Friday. The thread then leaves your list. When the time is up and there is still no answer, you'll see it in Follow Up, with a count of the days. BearlyMail can draft the nudge, and you can retire the Waiting label.
+
+It won't get you to your desk. There are no alerts or sounds, so keep the calendar event for each window. On a phone it runs in the browser, because there is no app.
+
+The 7-day trial asks for no card. We'd still do the two weeks by hand first, because then you'll know which part you want to hand over and whether that is worth $5 a month. If it isn't, keep the account and skip the plan. It goes on working, with the AI limited to 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 

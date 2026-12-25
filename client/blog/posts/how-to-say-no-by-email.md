@@ -9,6 +9,7 @@ imageAlt: "Vintage sign reading Sorry we are closed behind a shop window with re
 takeaways:
   - "Put the no in the first two sentences. A clear no is kinder than a warm email the reader has to decode."
   - "Use four lines: thanks, the no, one short reason, and an alternative only if you mean it."
+  - "You may keep the reason to yourself. \"I can't do it this time\" is polite and complete, and you don't need to invent an excuse."
   - "In studies of social invitations, people who declined overestimated how badly the other person would take it."
   - "\"I don't have time\" is a weak reason. Say what already has your time."
   - "If you know the answer is no, send it today. The other person needs the time to find someone else."
@@ -23,26 +24,33 @@ faq:
     a: "Tell them as soon as you know, because every day you wait leaves them less time. Say it plainly: \"I agreed to review the proposal, and I can't do it after all.\" One apology belongs here, since they were counting on you. Then cover the gap with something certain, such as a colleague who has already agreed, or a later date you can keep."
   - q: "Is it rude to ignore a request instead of saying no?"
     a: "For bulk mail and cold sales pitches, silence is normal. For someone you know, or anyone who wrote to you personally and is waiting on you, a two-line no is better. It lets them move on, and it stops the reminders that arrive when they are unsure whether you saw the message."
-quote: "My default answer used to be 'Sure'. Now it's 'Let me get back to you', and anything that would take more than 30 minutes waits a day before I commit. The me who says yes on the spot is very generous with the time of the me who has to do it."
-cta:
-  heading: "Find the no you have been putting off"
-  text: "Star the request and BearlyMail puts it in your Action view, sorted by priority with the rest of your to-dos. The no you owe someone stays visible, and it doesn't sink under newer mail while you work up to it."
-  inline: "If you have made the decision and the wording is what's holding you up, BearlyMail can draft the reply for you to edit. It stays a draft until you press send."
 ---
 
 Here is how to say no in an email: thank the person, state the no in the first two sentences, give one short reason, and offer an alternative only if you mean it. Then stop. Four lines are usually enough:
 
 > Hi Priya,
 >
-> Thanks for asking me to review the Harbor Foods proposal. I can't take it on this month, because I'm finishing the audit until the 30th. Marcus worked on last year's bid and knows what they look for.
+> Thanks for asking me to review the Larkspur Clinics proposal. I can't take it on this month, because I'm finishing the audit until the 30th. Marcus worked on last year's bid and knows what they look for.
 >
 > I hope you win it.
 
 If you already know which request you are declining, skip to [the 12 examples](#examples-for-saying-no-at-work), copy the closest one and send it. They cover managers, clients, feature requests and strangers who want an hour of your time.
 
+## He had his reasons, and he kept them
+
+In 1956 the writer E. B. White was invited to join the Committee of the Arts and Sciences for Eisenhower. He wrote back to a Mr. Adams and thanked him for the invitation. Then came the no: "I must decline for secret reasons." He signed off, and that was the whole letter, as it was [read out on the radio show A Way with Words](https://waywordradio.org/declining-an-invitation/).
+
+One of the hosts said he was going to steal the line. It leaves the person who declines, he said, even more desirable.
+
+Put yourself in Mr. Adams's chair for a moment. You can't suggest another date, because White never said he was busy. You can't tell him that it will only take an hour. He has thanked you, he has said no, and he has let you know that there is a reason and that you won't be hearing it. There is nothing to argue with, and it still sounds polite.
+
+The temptation is to do the opposite, and pile up reasons because a bare no feels rude. One short reason does help a colleague or a client, and the structure below has a line for it. But the next time you reach your third excuse, remember that White got by without the first.
+
 ## Why saying no by email feels so hard
 
 Part of the difficulty is a prediction error. In a [2024 paper](https://doi.org/10.1037/pspi0000443), Julian Givi and Colleen Kirk found that people who declined invitations overestimated the damage. They expected the inviter to be angrier, and less likely to invite them again, than inviters said they were. The invitations were social, such as lunches and sports events, so this does not prove your client will shrug off a no. It does suggest your forecast may be too gloomy.
+
+Now and then the person you refuse will even show your answer to others. The psychologist Mihaly Csikszentmihalyi, who was studying creative people, wrote to the management thinker Peter Drucker to ask him to take part. Drucker replied that he was honored, that he had to disappoint him, and that one secret of productivity is to "have a VERY BIG waste paper basket to take care of ALL invitations" of that kind. Csikszentmihalyi [printed the letter in his book *Creativity*](https://www.sloww.co/productivity-waste-paper-basket/), and in 1999 he [joined the management school that bears Drucker's name](https://www.cgu.edu/news/2000/09/mihaly-csikszentmihalyi-flow/).
 
 The person asking has a blind spot too. In [six studies from 2008](https://doi.org/10.1037/0022-3514.95.1.128), people who wanted help underestimated how likely others were to agree, partly because they did not appreciate how uncomfortable it is to refuse. Whoever emailed you may have no idea that their "quick favor" has been bothering you for three days.
 
@@ -56,9 +64,15 @@ If you already know the answer is no, send it in the same sitting. If you don't 
 
 > Hi Tom, I need to check my commitments before I answer. I'll give you a yes or no by Thursday.
 
-<!-- quote -->
-
 Use that line only when you are undecided. If you mean no, it just moves the discomfort to a later week.
+
+It is a good line if your trouble starts earlier, with a yes that is out before you've thought. Jeremy Nagel, who founded BearlyMail, has made it his default:
+
+> "I've had to change my default answer when someone asks me to do something from 'Sure!' to 'Let me get back to you'. It's helpful for me to have a 24hr pause before locking in new commitments (anything that's more than 30 minutes of my time counts as a commitment to me). Just as you shouldn't go supermarket shopping when you're hungry, I need to be careful signing up to new projects when I'm in an exuberant mood."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Borrow his limit. Anything over 30 minutes waits a day. That may sound strict for a small favor, until you add them up: four favors of 45 minutes come to three hours, and nobody would dare to ask you for three hours.
 
 ## The four-line structure for a polite decline
 
@@ -68,6 +82,8 @@ Use that line only when you are undecided. If you mean no, it just moves the dis
 | 2. The no | Removes doubt | "I can't do it this year." |
 | 3. One reason | Makes it about the request | "I'm on a project until June." |
 | 4. An alternative (optional) | Helps them move on | "Dana ran a similar session and may be interested." |
+
+White's letter was lines 1 and 2 with a wink. The other two are for people you will see again on Monday.
 
 **Use words that mean no.** "I can't," "I won't be able to" and "I'm going to pass" are clear. "I'm not sure I'm the best person," "it might be tricky" and "maybe later in the year" invite a follow-up.
 
@@ -89,7 +105,9 @@ Use that line only when you are undecided. If you mean no, it just moves the dis
 >
 > I can take on the vendor report. I'm also working on the onboarding guide (due the 12th) and the budget review (due the 15th), and I can't finish all three well in that time. Which one should move?
 
-The choice stays with the person whose job it is to make it.
+The choice stays with the person whose job it is to make it. If the answer comes back as "all three, please", show Lena what that looks like:
+
+> Understood. Here is what fits: the onboarding guide on the 12th as a checklist, the budget review on the 15th in full, and the vendor report on the 22nd. If one of those is wrong, tell me today and I'll change the order.
 
 ### To a deadline you can't meet
 
@@ -137,7 +155,7 @@ If you would like to do the work, use the version in [email management for freel
 
 Check with HR before you add feedback like the last sentence.
 
-<!-- cta -->
+> The hard part of a no is deciding. Once you have, tell BearlyMail your answer in half a sentence, and it drafts the polite version for you to edit. [Try BearlyMail free](/login)
 
 ## Examples for favors, pitches and strangers
 
@@ -167,13 +185,27 @@ Check with HR before you add feedback like the last sentence.
 
 You owe nothing to bulk pitches. Unsubscribe or archive them. If strangers write to you every day, [founder email management](/blog/founder-email-management/) shows how to answer them in one session a week. For anything you decline often, save the wording once. [15 email reply templates](/blog/email-templates-for-common-replies/) has the steps for Gmail and Outlook.
 
+## When the reason is private
+
+Sometimes the true reason isn't for sharing: a medical appointment, a job interview, a client you would rather not work with again. You don't have to make up another one. A made-up excuse has to be remembered, and a helpful person may solve it for you. ("No problem, we'll move it to Thursday.") White's method works in plainer words:
+
+> Hi Ruth,
+>
+> Thank you for asking me to chair the session. I can't do it this time. I hope it goes well.
+
+If she asks why, you can turn that down too:
+
+> It's not something I can go into, but the answer won't change. Thank you for understanding.
+
+With your own manager, say that it is private and what it means for the work: "I have something personal on Tuesday morning and I'll be offline until noon. You'll have the numbers on Monday."
+
 ## Phrases to cut from a decline email
 
 - **"Sorry" more than once.** One is polite. Four asks the reader to comfort you.
 - **"Unfortunately, due to unforeseen circumstances."** Say the circumstance or leave it out.
 - **"I would love to, but."** Fine if true. If you would not love to, they may offer another date.
 - **"Let me see what I can do."** The reader is likely to hear a yes.
-- **Three reasons in a row.** Each one is something to argue with.
+- **Three reasons in a row.** Each one gives the other person something to solve. Pick the best and drop the rest.
 
 Here is a before and after:
 
@@ -205,8 +237,28 @@ Some requests at work are not optional, and this wording will not change that. Y
 
 If you catch yourself polishing, [how to write shorter emails](/blog/how-to-write-shorter-emails/) may help, and there are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
+## How BearlyMail helps you send the no you've been putting off
+
+BearlyMail can't make the decision for you. What it can do is keep the request where you'll see it and write the first draft. It's our own product, an email client that opens in a browser tab and works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now.
+
+- **You know it's a no, and it's still sitting there.** Star Priya's email. That moves it to Action, next to the other people who are waiting for you, and it doesn't sink when forty newer emails arrive.
+- **You don't know yet.** Send Tom the line that promises an answer by Thursday. Check "I still need to take action" first, so that the thread stays with you. Put your real reasons in a private note, which only you can see. Then press snooze and type "Thu 9am". On Thursday morning the thread is back, with your promise and your secret reasons in it.
+- **You can't find the words.** Open the request and describe your answer: "thank her, no, on the audit until the 30th, Marcus did last year's bid". Press Generate, and you have a draft to cut down to four lines.
+- **You're annoyed.** BearlyMail checks the tone before an email goes. If your no might land badly, it stops there, often with a gentler version beside it, and you can overrule it. Or write it tonight, schedule it for 8:00 in the morning, and cancel it if you wake up kinder.
+- **It's final.** A no doesn't need an answer. Clear "Expect a reply within" before you send, and the thread is archived.
+- **It's the fourth pitch this month from the same company.** Block the sender. Whatever they send after that goes straight to the archive, and you can undo the block.
+
+Two limits. BearlyMail has no saved templates, so if you turn down speaking requests every week, keep your wording in a notes file. And there is no undo send. Once a no has gone, it has gone, which may be a help.
+
+The first 7 days are free, with no card, and one of them is enough to clear the no you thought of while reading this. Starter is $5 a month after that. You can also say no to Starter, politely or otherwise, and keep AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- A Way with Words (2013). [Declining an Invitation](https://waywordradio.org/declining-an-invitation/). Radio show and transcript.
+- Sloww. [The Secret of Productivity is a VERY BIG Waste Paper Basket](https://www.sloww.co/productivity-waste-paper-basket/). Drucker's letter, quoted from Greg McKeown's *Essentialism*.
+- Claremont Graduate University (2000). [Mihaly Csikszentmihalyi and Flow](https://www.cgu.edu/news/2000/09/mihaly-csikszentmihalyi-flow/). The Flame.
 - Givi, J., & Kirk, C. P. (2024). [Saying no: The negative ramifications from invitation declines are less severe than we think](https://doi.org/10.1037/pspi0000443). Journal of Personality and Social Psychology, 126(6), 1103-1115. (Abstract read.)
 - Flynn, F. J., & Lake, V. K. B. (2008). [If you need help, just ask: Underestimating compliance with direct requests for help](https://doi.org/10.1037/0022-3514.95.1.128). Journal of Personality and Social Psychology, 95(1), 128-143. (Abstract read.)
 - Donnelly, G. E., Wilson, A. V., Whillans, A. V., & Norton, M. I. (2021). [Communicating Resource Scarcity and Interpersonal Connection](https://doi.org/10.1002/jcpy.1226). Journal of Consumer Psychology, 31(4), 726-745. (Abstract read.)

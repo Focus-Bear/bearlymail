@@ -11,7 +11,7 @@ takeaways:
   - "Archive newsletters, promotions and tool alerts in groups, so one decision covers many emails. Leave customers, banks and anything official for the next step."
   - "Use three piles: needs me this week, can wait, never needed me."
   - "Give each of your top three emails a next step with a day and time attached."
-  - "Stop when the timer rings, even if you are on a roll. A plan you can repeat beats a heroic afternoon."
+  - "Stop when the timer rings, even if you are on a roll, and decide when tomorrow's 20 minutes start before you close the inbox."
 faq:
   - q: "Why does email feel so overwhelming with ADHD?"
     a: "An inbox is a heap of undecided requests from other people. Sorting it leans on working memory and planning, because you hold several things in mind and rank them. On average, groups with ADHD score lower on tests of both, though not everyone with ADHD does. A smaller slice with a fixed end asks less of you, whatever the cause."
@@ -20,14 +20,9 @@ faq:
   - q: "Should I delete everything and start over?"
     a: "Archiving is safer than deleting, because archived mail stays searchable if someone follows up. A clean start can be reasonable when the backlog is very old, but do a quick sender scan first for anything involving money, contracts, health or deadlines. If you go that route, tell key contacts so they can resend what matters."
   - q: "How long should an ADHD email session be?"
-    a: "There is no researched ideal length. Twenty minutes works for a rescue because it is short enough to start and long enough to find the important senders. If 20 feels impossible, do 10. The rule that matters is a fixed end point decided before you open the inbox, so the task has an edge."
+    a: "Twenty minutes suits a rescue, because it is short enough to start and long enough to find the important senders. If 20 feels impossible, do 10. The rule that matters is a fixed end point decided before you open the inbox, so the task has an edge."
   - q: "What if I get distracted halfway through the plan?"
     a: "Look at the clock and go to the step it says you should be on. Skip what you missed, because nothing has to be made up. Write the thing that pulled you away on your paper so you can stop thinking about it. If only two minutes are left, send the holding reply, since that is the part somebody else is waiting for."
-quote: "When it all gets too much, I start switching tasks every five minutes and finish none of them. It feels busy, which is the trap. Pushing on doesn't fix it. A short walk around the block with a piece of paper does, or ten minutes on a timer with exactly one job."
-cta:
-  heading: "Start tomorrow with the sorting already done"
-  text: "BearlyMail gives every email a priority score, sorts mail into categories it learns from your inbox, and shows what is new in one Triage view. The hunt for people who need you starts from a ranked list."
-  inline: "The rescue gets you through today. To slow the refill, BearlyMail holds non-urgent email and brings it in as a batch at two to four set times a day, instead of one message at a time."
 ---
 
 When ADHD email overwhelm has you staring at a full work inbox and doing nothing, the way out is to stop trying to clear it. Take 20 minutes, sort by sender, and put what you find into three piles: needs me this week, can wait, and never needed me. Stop when the timer rings.
@@ -35,6 +30,16 @@ When ADHD email overwhelm has you staring at a full work inbox and doing nothing
 **If even that sounds like a lot, take one minute:** search for a newsletter you never read, select everything from it and archive it. You will have started the plan.
 
 This is general information, not medical advice. If you have questions about ADHD diagnosis or treatment, talk to a qualified clinician.
+
+## Eleven minutes left on the timer
+
+With eleven minutes left on the timer, Douglas Cootey panicked.
+
+He had given himself 30. The job was more than a year of messages in his Facebook inbox, and he had been avoiding all of it. Cootey has ADHD, and he had set the timer on purpose, to make the thing feel urgent. The first part went on deleting messages he had already answered and saving the important replies. Then came the panic. He started deleting, and out of everything that was left he picked five messages that deserved a reply.
+
+He [wrote about it](https://www.healthyplace.com/blogs/adultadhd/2010/06/7-steps-to-inbox-zero-for-the-adhd-mind) for HealthyPlace in 2010. The half hour had become an hour and a quarter, and the inbox was empty.
+
+Look at what the panic did. With plenty of time, everything in a pile is a candidate. With eleven minutes, "How do I get through all this?" turns into "Who deserves a reply?" The second question has a short answer, and for more than a year of messages the answer was five. The plan below starts with the second question, so that you can skip the panic.
 
 ## Before you start: two minutes of setup
 
@@ -45,7 +50,13 @@ Make these decisions before you open your inbox, so there are fewer to make insi
 3. **Get paper and a pen.** You will write down three things at the end. Paper keeps you out of another app.
 4. **Close everything else.** One window, one inbox.
 
-<!-- quote -->
+Steps 3 and 4 follow two habits of Jeremy Nagel, the founder of BearlyMail:
+
+> "Dumping out all the thoughts I have on paper can work wonders. It helps me prioritise and see what I actually need to do. If I have 30 tabs open in my browser that contributes to overwhelm. I have a hard limit of 5 tabs. More than five and I'm probably multi-tasking."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Five tabs is his limit. For the next 20 minutes, yours is one.
 
 ## The 20-minute rescue plan, minute by minute
 
@@ -82,7 +93,7 @@ Everything you did not flag and did not archive is the "can wait" pile. Leave it
 
 ### Minutes 13 to 18: three next steps on paper
 
-Look at what you flagged. Choose the three with the nearest deadline or the highest cost if ignored. For each, write one line on paper:
+Look at what you flagged. This is the point where Cootey picked his five. You pick three: the ones with the nearest deadline, or the highest cost if ignored. For each, write one line on paper:
 
 > Dana, budget: reply with the Q1 figures. Tuesday 10:00.
 > Riverside, contract: call Omar about clause 4. Tuesday 2:00.
@@ -96,11 +107,11 @@ Pick the flagged email that worries you most and send two sentences:
 
 > Hi Dana, I have this and I'm sorry for the slow reply. I'll send the figures by Tuesday at noon.
 
-A holding reply does not finish the task. It tells the other person the message landed and gives you a date you chose. If you have fallen far behind with several people, [how to recover from not responding](/blog/adhd-not-responding-to-emails/) has fuller repair scripts.
+A holding reply does not finish the task. It tells the other person the message landed and gives you a date you chose. If the date on the original makes you wince, remember that one of the messages Cootey answered was six months old. Yours is probably younger. If you have fallen far behind with several people, [how to recover from not responding](/blog/adhd-not-responding-to-emails/) has fuller repair scripts.
 
 When the timer rings, stop. Close the inbox.
 
-<!-- cta -->
+> The rescue gets you through today. BearlyMail helps with the refill: email that can wait is held back and comes in two to four times a day, at hours you choose. [Try BearlyMail free](/login)
 
 ## The three piles at a glance
 
@@ -112,11 +123,43 @@ When the timer rings, stop. Close the inbox.
 
 If you are unsure which pile a message belongs in, put it in "can wait". The rescue only has to catch the costly items. A fuller sorting method is in the guide to [email triage](/blog/email-triage/).
 
+## What it looks like on a bad Tuesday
+
+Picture Marta, who looks after customer accounts at a software company. She was at a trade show all last week. It is Tuesday, 2:00, and she has 340 unread emails and a timer.
+
+- **2:05.** One search for promotions, and two for tools she had forgotten signing up to. That is 210 emails archived in three decisions.
+- **2:13.** She has gone back two weeks and read nothing but names. Seven of them made her stop. She opened those seven emails and flagged five.
+- **2:18.** Three lines on paper, three slots in the calendar. A customer whose contract ends on Friday comes first.
+- **2:20.** Two sentences to that customer: "I have this, and I'm sorry it took me a week. You'll get the new terms by Thursday at noon."
+
+There are 130 emails left in her inbox, and she couldn't tell you what most of them say. She can tell you who needs her this week and when she'll get to each of them. A customer who was wondering whether anyone had read the email has stopped wondering. That is a finished rescue.
+
+### When someone asks, "Did you see my email?"
+
+It will happen halfway through. You don't owe anybody the story of your inbox. Ask for the date instead:
+
+> I'm working through my email by deadline this week. When do you need this by?
+
+If the answer is "today", it goes to the top of your paper. If the answer is "no rush", you have just sorted one more email without opening it.
+
 ## Why stopping at 20 minutes is part of the plan
 
-If the session is going well, it is tempting to keep going for two hours. Sometimes that works out. It also turns "check email" back into a task with no end, and tomorrow's session can be harder to begin.
+Cootey's half hour took an hour and a quarter. He had an empty inbox to show for it, and on a free afternoon that is a fair trade. Between two meetings on a Tuesday, you don't have an hour and a quarter to spend. A session that can grow to any length also turns "check email" back into a task with no end, and that makes tomorrow's harder to begin.
 
-Before you close the inbox, decide when the next one is and tie it to something that already happens: "After I pour my coffee tomorrow, I set the timer for 20 minutes." Skip the sweep that time and go straight to the emails you flagged.
+Before you close the inbox, decide when the next one is and tie it to something that already happens: "After I pour my coffee tomorrow, I set the timer for 20 minutes."
+
+## The rest of the week
+
+The first session finds the fires. The big jobs, such as Dana's figures, get done in the slots you put in your calendar. The daily 20 minutes are for everything around them, and the big sweep is already done.
+
+| Session | What the 20 minutes are for |
+| --- | --- |
+| Tomorrow | Read the names on whatever came in since. Then go to the emails you flagged and didn't put on paper, and answer the short ones |
+| The day after | New names first. Send a holding reply to whoever has waited longest |
+| The one after that | New names, then ten minutes in the "can wait" pile. Archive anything whose date has passed |
+| The last one before the weekend | New names, five minutes of sweeping, and Monday's first line on paper |
+
+If you miss a day, nothing resets. The paper still says where you were. Read today's names and carry on from the next line.
 
 ## What makes a full inbox so hard with ADHD
 
@@ -144,8 +187,28 @@ If email overwhelm keeps costing you work, money or relationships, book an appoi
 
 For the days that are not an emergency, the wider system in [ADHD email management](/blog/adhd-email-management/) and the other [ADHD and email guides](/blog/category/adhd-email/) can help you need the rescue less often.
 
+## How BearlyMail helps with each part of the rescue
+
+BearlyMail is our own product. It is an email client that opens in your browser, on top of the Google Workspace, Microsoft 365 or Zoho Mail account you already work in. Here is the same plan with BearlyMail open.
+
+| Minutes | What you see and press |
+| --- | --- |
+| 0 to 5: sweep | New mail is already in groups such as Newsletters or Tool updates, so there is nothing to search for. Archive All clears a whole group. It goes to the archive in your own mailbox, and nothing is deleted |
+| 5 to 13: find the people | You start on the high-priority emails only, with a count such as "3 of 499". Add your manager and your main customers as VIPs, and what they send scores higher |
+| 13 to 18: three next steps | Star an email and it moves to Action, highest priority at the top. Put the line from your paper in the private note on the thread: "Reply with the Q1 figures, Tuesday 10:00" |
+| 18 to 20: one holding reply | Open Dana's thread and edit the suggested reply. Or type "sorry for the delay, figures by Tuesday noon" and press Generate. Tick "I still need to take action" before you send, and the thread stays in Action until the figures are done |
+
+After the timer, two more things help. Email that isn't urgent is held until the next delivery, so tomorrow's pile arrives at two to four set times instead of all day long. Anything time-critical, or with a score of 75 or more, is let in early. And if you drift toward the newsletters while Dana is still in Action, you have to press a button 30 times to get there, or say aloud, "Please distract me with new emails even though I have existing emails to deal with." That is long enough to remember Dana.
+
+BearlyMail reads up to 500 of your most recent emails when you set it up. A backlog of 10,000 stays in your mailbox, and so does the job of clearing it. It has no timer and makes no sound, so keep the one on your desk.
+
+The first week costs nothing and needs no card. After that the Starter plan is $5 a month. You can also stay without a plan, and the AI will look at 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Cootey, D. (2010). [7 Steps to Inbox Zero for the ADHD Mind](https://www.healthyplace.com/blogs/adultadhd/2010/06/7-steps-to-inbox-zero-for-the-adhd-mind). HealthyPlace.
 - Willcutt, E. G., Doyle, A. E., Nigg, J. T., Faraone, S. V., & Pennington, B. F. (2005). [Validity of the executive function theory of attention-deficit/hyperactivity disorder: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
 - Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.

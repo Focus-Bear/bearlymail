@@ -11,6 +11,7 @@ takeaways:
   - "Check first that the email is finished. An unpaid bill or an unanswered question should not go into the archive."
   - "Once it is finished, archive it if a person wrote it or it could matter later. Delete it if a machine sent it and it has expired."
   - "Archiving frees no space in Gmail or Outlook. Deleting does, but only after the trash is emptied."
+  - "Deleting is safe when you know where the other copy is. Practice a restore once, on an email that doesn't matter."
   - "On a work account, ask about retention rules before you delete anything, and tell IT the same day if you deleted something by mistake."
 faq:
   - q: "Is it better to archive or delete emails?"
@@ -23,16 +24,23 @@ faq:
     a: "Gmail keeps them for up to 30 days, and a Google Workspace administrator can restore them for 25 days after that. In a Microsoft 365 work mailbox, they stay in Deleted Items until you or a company policy empties the folder. By default you can still recover them for 14 days afterward. Outlook.com clears the folder after 30 days."
   - q: "Can my employer still see an email I deleted?"
     a: "Possibly. If a Microsoft 365 retention policy covers your mailbox, a deleted message is kept until the policy's period ends, and staff with the right permissions can open it. On Google Workspace, a company that uses Vault may be able to find and export deleted mail too. Assume that deleting clears your own view and nothing more."
-quote: "I used to archive 50 or more emails a day without opening them. It felt like dealing with them. It was really a way of not deciding, because the same senders were back the next morning. For mail like that, the button I needed was unsubscribe."
-cta:
-  heading: "Fewer emails to judge one by one"
-  text: "Choosing between archive and delete goes quicker when the routine mail arrives together. BearlyMail holds email that is not urgent until a delivery time you set, with two, three or four of those a day."
-  inline: "Some of the sorting can happen before you look. BearlyMail learns categories from the mail you get and gives each new email a priority score, so similar messages are already grouped when you decide what to keep."
 ---
 
 Archive vs delete for email comes down to whether you may need the message again. In a work inbox, archive what a person wrote and anything about money, a customer or a decision, and delete only what a machine sent and has expired. Archived mail leaves the inbox and stays searchable, while deleted mail sits in the trash for a set period and is then gone.
 
 Both buttons are for email you have finished with. An unpaid invoice or an unanswered question should stay in the inbox. On a work account, your employer's rules about keeping mail come before anything here.
+
+## How Pixar deleted most of Toy Story 2
+
+Woody was disappearing. It was about 1998, and Oren Jacob, then an associate technical director at Pixar, was watching the character's files vanish from a folder as he refreshed it. Someone had run a delete command at the root of the Toy Story 2 project. Staff had the main server unplugged, but about 90% of the film was gone.
+
+There were tape backups, but they had not been continuously tested, and they were losing older files. The restored film looked fine. It took a week's work to find out that it was incomplete.
+
+What saved it was a computer in somebody's home. Galyn Susman, the supervising technical director, had recently had a baby and worked from there. "I have a machine back at my house," she said. She and Jacob drove over, wrapped it in blankets, belted it into the back seat of her Volvo and drove back at about 35 with blinking lights on. The team combined her copy with other sources and checked about 30,000 files by hand ([The Next Web](https://thenextweb.com/news/how-pixars-toy-story-2-was-deleted-twice-once-by-technology-and-again-for-its-own-good)).
+
+The film came out on schedule in November 1999, although by then Pixar had decided it wasn't good enough and remade most of it.
+
+Films are bigger than emails, but two things carry over. Deleting is safe when you know where the other copy is and have seen it come back. And if you aren't sure, keeping the thing is a lot less trouble than the drive in the Volvo.
 
 ## Archive vs delete email at a glance
 
@@ -69,7 +77,13 @@ Here is the rule applied to a work inbox:
 
 The two mistakes are not equal. Archive something useless and you waste a sliver of storage. Delete something you needed and it may be unrecoverable. So when a decision takes more than a couple of seconds, archive and move on.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, learned this from his travel photos, or the lack of them:
+
+> "One thing that has always bugged me is watching people arrive at a scenic location and immediately whip out their phone to take a photo. The funny thing is I now regret my stance because it has meant I don't have many visual reminders of my trips. In light of this, I now take more photos. Not immediately on arrival and not excessively but a sufficient number to jog my memory when I get home."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+"A sufficient number" is a good rule for mail as well. In two years nobody will want the whole trip. They will want the one message that shows who agreed to what, for how much. If you can't tell which one that is, keep the thread.
 
 ## On a work account, deleted does not always mean gone
 
@@ -80,6 +94,30 @@ The two mistakes are not equal. Archive something useless and you waste a sliver
 If you do not know the rules, send this to IT or compliance before any bulk deletion:
 
 > Do we have a retention policy for email? I am about to clear out old messages. Is there anything I must not delete, and is anything removed automatically?
+
+### Test your trash before you need it
+
+Pixar found out about its tapes when it needed them. Try your own safety net on something that doesn't matter. Delete a newsletter, go to Trash or Deleted Items, and move it back to the inbox. That takes a minute, and you will know where to look on the day it counts.
+
+### If you deleted something you need
+
+**Look in Trash or Deleted Items first,** and move the message back.
+
+**If it isn't there, write to IT the same day.** The 14 or 25 days above are already running:
+
+> I deleted an email I need, on about [date]. It was from [sender], with a subject like "[subject]". It is no longer in my Deleted Items folder. Can you restore it?
+
+**Then ask the person at the other end.** Their copy is your machine back at the house:
+
+> Could you forward me our thread about [topic] from [month]? I've lost my copy.
+
+### If somebody asks you to delete something
+
+Payroll sends the salary sheet to the wrong Chris, and you are Chris. Delete it, remove it from the trash as well, and say what you did and what you can't promise:
+
+> Deleted from my inbox and my trash, and I haven't forwarded it to anyone. You may want to tell IT too, because the server can still hold a copy.
+
+If you have been told to keep mail for a dispute or an audit, ask IT before you delete even this.
 
 ## What each button does in your mail app
 
@@ -99,7 +137,7 @@ On your phone, check what a swipe does. In the Gmail app, **Menu** > **Settings*
 
 **Delete** moves it to **Deleted Items**. In a work mailbox it stays there until you or a company policy removes it, while Outlook.com [clears the folder after 30 days](https://support.microsoft.com/en-us/outlook/storage-limits-in-outlook-com). Shift+Delete skips the folder, so use it with care.
 
-Classic Outlook for Windows has two more things called "archive". **Online Archive** is a second mailbox that some companies use for old mail, and a search from your inbox does not include it. **AutoArchive** moves old items out of your mailbox into a data file on your computer. It [runs at regular intervals by default](https://support.microsoft.com/en-us/outlook/archive-items-manually), unless your organization has changed that. Microsoft warns that mail moved this way is [harder to find through search](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), and that it is lost if the drive holding the file fails. To stop it, go to **File** > **Options** > **Advanced** > **AutoArchive Settings** and uncheck **Run AutoArchive every n days**. If a colleague says their old mail has "been archived", ask which kind they mean.
+Classic Outlook for Windows has two more things called "archive". **Online Archive** is a second mailbox that some companies use for old mail, and a search from your inbox does not include it. **AutoArchive** moves old items out of your mailbox into a data file on your computer. It [runs at regular intervals by default](https://support.microsoft.com/en-us/outlook/archive-items-manually), unless your organization has changed that. Microsoft warns that mail moved this way is [harder to find through search](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), and that it is lost if the drive holding the file fails. Galyn Susman's computer saved a film because it held a second copy. An AutoArchive file may be the only one you have. To stop it, go to **File** > **Options** > **Advanced** > **AutoArchive Settings** and uncheck **Run AutoArchive every n days**. If a colleague says their old mail has "been archived", ask which kind they mean.
 
 ### Apple's Mail app on an iPhone
 
@@ -119,7 +157,7 @@ A full mailbox can stop you from sending and receiving. When you are close to th
 2. **Save attachments you need** outside your mailbox. If your Google storage is full, that means outside your own Drive too.
 3. **Delete the messages.**
 4. **Go after old bulk mail.** In Gmail, try `category:promotions older_than:1y`, and look for renewal terms or a prepaid event before you delete.
-5. **Look through the trash, then empty it.** In Gmail, click **More** > **Trash** > **Empty Trash now**. In Outlook, right-click **Deleted Items** and select **Empty**. Treat this step as final.
+5. **Look through the trash, then empty it.** In Gmail, click **More** > **Trash** > **Empty Trash now**. In Outlook, right-click **Deleted Items** and select **Empty**. Treat this step as final, and before you take it, ask yourself where the other copy is.
 
 Gmail's storage figure can take two or three days to catch up. [How to free up Gmail storage](/blog/clean-up-gmail-storage/) explains the limits on a Workspace account, and [how to clean up your Outlook mailbox](/blog/clean-up-outlook/) does the same for Microsoft 365.
 
@@ -137,7 +175,7 @@ One archive and a search box is therefore a good default. Folders still help whe
 
 If one of these is you, [the only email folders you need](/blog/email-folder-structure/) suggests a small set that is easy to keep up.
 
-<!-- cta -->
+> One big archive needs a good search. In BearlyMail you ask in plain English, such as "Lena's approval for the renewal last March", and you don't have to remember which folder you would have chosen. [Try BearlyMail free](/login)
 
 ## Two kinds of email that need more than a button
 
@@ -157,8 +195,25 @@ Open your inbox and take the 20 oldest messages on the screen. Leave any that st
 
 More ways to get your inbox under control are in the [email overload](/blog/category/email-overload/) section.
 
+## How BearlyMail helps you answer the three questions
+
+The first thing to know about BearlyMail, our own product, is that it never deletes mail. It's an email client that runs in the browser on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already use, and whatever you clear in it is archived in that account, where Gmail or Outlook can find it too. With that settled, take the questions in order.
+
+**Is it finished?** An unpaid invoice is easy to lose in an archive, so it goes somewhere else. Star it, and it joins Action, where the things you owe are kept apart from new mail. If there is nothing to do about it until next week, snooze it by typing "next Monday 9am", or whichever day suits. If you have answered somebody and the work is still ahead of you, tick "I still need to take action" before you send, and it won't leave the list.
+
+**Did a person write it, or is there money, a contract or a customer in it?** Press E, then Y to confirm, and it is archived here and in your mailbox. If you do that to the wrong email on a tired Friday, the email still exists.
+
+**Will it be any use next week?** When the answer is no, it is usually no for the whole group. Build notices and webinar invitations arrive sorted by category, and one button, Archive All, sends a whole category to the archive. Keep doing that to build notices without ever opening one, and BearlyMail will ask whether it should do it for you from now on. It waits for your yes. The Newsletter Subscriptions page lets you leave several mailing lists together, so that next month there is less to judge.
+
+For the delete itself you still need your mailbox. BearlyMail won't free up storage, and it won't remove a new hire's passport scan. Do those in Gmail or Outlook with the steps above. It doesn't know your company's retention rules either, so send that note to IT first.
+
+Trying it costs nothing for 7 days and takes no card. You can then pick Starter, at $5 a month, or no plan, which leaves the AI with 100 emails a month to work on. Whichever you choose, everything you archived is still in your mailbox.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- The Next Web (2012). [How Pixar's Toy Story 2 was deleted twice, once by technology and again for its own good](https://thenextweb.com/news/how-pixars-toy-story-2-was-deleted-twice-once-by-technology-and-again-for-its-own-good).
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). CHI 2011.
 - Google. Gmail Help: [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en), [Mute Gmail messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop), [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en), [Change your Gmail settings](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DiOS) (iPhone and iPad) and [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en). Accessed December 2026.
 - Google (updated December 17, 2026). [Restore a user's permanently deleted email](https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email). Google Workspace Help.

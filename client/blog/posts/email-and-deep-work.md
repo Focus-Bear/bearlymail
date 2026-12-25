@@ -7,6 +7,7 @@ keyword: email and deep work
 keywords: [email and productivity, focus time email, attention residue email, how to focus without checking email]
 imageAlt: "Black over-ear headphones resting on the corner of a white desk"
 takeaways:
+  - "For each hour, decide whether your job is to respond or to think. Email is open in the first kind and closed in the second."
   - "An open question from your inbox can follow you into the next task and drag on it."
   - "Do your hardest work before you open the inbox. If you can't, put a hard stop and a five-minute buffer between the two."
   - "Before a focus session, write down when you will deal with each open email. A specific plan helps you let go of it."
@@ -18,19 +19,24 @@ faq:
   - q: "What is attention residue?"
     a: "Attention residue is researcher Sophie Leroy's name for what lingers when you switch tasks. Part of your attention stays with the previous one, especially if you left it unfinished, and you do worse on the next. She described it in 2009 after two lab experiments. It is a tendency, and it doesn't come with a fixed number of minutes."
   - q: "How long should a deep work session be without email?"
-    a: "Start with 60 minutes and move to 90 if it goes well. No study we know of settles the ideal length, so let two things decide: how long colleagues can wait, and how demanding the task is. Two hours without email is reasonable in many roles, provided people have another way to reach you when something is urgent."
+    a: "Start with 60 minutes and move to 90 if it goes well. Let two things decide: how long colleagues can wait, and how demanding the task is. Two hours without email is reasonable in many roles, provided people have another way to reach you when something is urgent."
   - q: "Is email deep work or shallow work?"
     a: "Routine email is shallow. Cal Newport defines deep work as focusing without distraction on a cognitively demanding task, and clearing an inbox rarely asks that of you. Some messages do: a careful proposal, a difficult piece of feedback, a decision that affects a project. Write those outside your inbox during a focus session, and paste the result in later."
-quote: "You can tell which days I made real progress by looking for one thing: at least two hours in a row without an interruption. It doesn't sound like much to ask of a workday. It's surprisingly hard to get."
-cta:
-  heading: "Keep routine mail out of your focus session"
-  text: "Set BearlyMail's delivery times, two, three or four a day, to fall after your focus sessions. Non-urgent email is held until then, so the routine mail turns up once the hard work is done."
-  inline: "If you do look mid-session, there should be little to pull you in. BearlyMail holds back the non-urgent mail and shows you anything with a priority score of 75 or more. It sends no alerts, so an emergency still needs a call."
 ---
 
 Email and deep work compete for the same attention, and the inbox is always the easier of the two to open. To protect your focus, do your most demanding work before you look at email, close the inbox completely while you work, and write down a time for every open message so it stops tugging at you. One protected hour a day is enough to start.
 
 To set up tomorrow's hour now, go straight to [the seven steps](#how-to-set-up-an-email-free-focus-session). If the obstacle is colleagues who expect an instant answer, begin with [what to tell them](#defend-the-session-without-annoying-anyone).
+
+## To ask Donald Knuth a question, you need a stamp
+
+Knuth, a computer scientist at Stanford, asks people to write to him by post. He had used email since about 1975, and then he gave up his address. [His Stanford page](https://cs.stanford.edu/~knuth/email.html) says how that went: "I have been a happy man ever since January 1, 1990."
+
+His reason is about roles. Email suits people whose role is to be on top of things, he says, and his is to be on the bottom of things. He has been writing The Art of Computer Programming since 1962, and the work takes long hours of study and uninterrupted concentration.
+
+He can still be reached. His secretary pulls out anything urgent, and everything else stacks up until he is ready for it. When somebody emails a mistake they have found in one of his books, it is printed out, so that he can answer on paper when he has time.
+
+You probably don't have a secretary, and your manager won't put up with letters. The question underneath is free to copy, though: in this hour, is my job to be on top of things, or to get to the bottom of one? Email belongs in the first kind of hour. The rest of this article is about keeping it out of the second.
 
 ## Why email and deep work clash
 
@@ -91,7 +97,7 @@ If you have already seen your inbox, take three minutes and write down what is o
 > Room booking: ask Tom at lunch.
 > Invoice: Friday admin hour.
 
-If you only do one step on this list, do this one. It has [lab research behind it](https://pubmed.ncbi.nlm.nih.gov/21688924/). A goal people hadn't met kept intruding while they tried to read something else, until they were allowed to plan exactly how they would meet it. In one of the experiments it helped only the people who later did what they had planned, so write down times you intend to keep.
+If you only do one step on this list, do this one. It is Knuth's pile of letters on a scrap of paper: everything waits in one place until you are ready for it. It also has [lab research behind it](https://pubmed.ncbi.nlm.nih.gov/21688924/). A goal people hadn't met kept intruding while they tried to read something else, until they were allowed to plan exactly how they would meet it. In one of the experiments it helped only the people who later did what they had planned, so write down times you intend to keep.
 
 ### 4. Close it properly
 
@@ -103,7 +109,7 @@ Your phone needs a mode that blocks alerts without blocking emergencies. On an i
 
 When email has to come first, give it an end time you can't slide past, such as 9:20 for a session that starts at 9:30. In Leroy's experiments, finishing a task was not enough to free people's attention. They moved on better when they had finished it under time pressure.
 
-Then take five minutes before the hard task. Fill a glass of water, or reread yesterday's last paragraph. We haven't seen that buffer tested, but it costs little.
+Then take five minutes before the hard task. Fill a glass of water, or reread yesterday's last paragraph. Five minutes is a fair price for not spending the first half hour writing a reply in your head.
 
 ### 6. Catch stray thoughts on paper
 
@@ -113,9 +119,24 @@ You will remember an email you forgot to send. Write it on a pad next to you and
 
 Stop at a natural point, write one line about where to pick up next, and only then open email.
 
+### The seven steps on one morning
+
+Picture a consultant with a pricing model due on Friday and clients who write overnight. She has done this for a month and is up to 90 minutes.
+
+| When | What she does |
+| --- | --- |
+| Tuesday, end of day | Blocks out 9:30 to 11:00 on Wednesday. Writes the first step, "fill in the three cost assumptions", and saves the client's cost sheet to her desktop. |
+| Wednesday, 9:00 | Scans the inbox. A client needs last month's report for a 10:00 meeting, so she sends it. Priya's contract question goes on the pad: "reply at 11:30". |
+| 9:20 | Quits the mail app, switches her phone to a Focus and makes coffee. |
+| 9:50 | Remembers an invoice she forgot to send. Writes "invoice" on the pad and goes back to the model. |
+| 11:00 | Writes "next: volume discounts", then opens email and starts with whoever is stuck. |
+| 11:30 | Answers Priya and sends the invoice. |
+
+The model isn't finished. But it is 90 minutes further on, the client had the report before the meeting, and Priya got her answer at the time on the pad.
+
 ## How to arrange email and deep work across a day
 
-The simplest approach is to keep the two apart. Pick the pattern closest to your job.
+The simplest approach is to keep Knuth's two roles apart, each in its own hours. Pick the pattern closest to your job.
 
 | Pattern | How it works | Suits |
 | --- | --- | --- |
@@ -128,13 +149,23 @@ If GitHub and Jira send most of your mail, turn them down before you plan the da
 
 Then give your other email a home, in two to four set sessions a day. [Email time blocking](/blog/email-time-blocking/) shows how to size them, and [email batching](/blog/email-batching/) covers how to run each one.
 
-<!-- quote -->
+Whichever pattern you pick, book the session before the week fills up. Jeremy Nagel, who founded BearlyMail, knows what becomes of a spare half hour:
+
+> "I can't actually get anything done early when I have no slack in my schedule. Emergencies are inevitable. If I've only got 30 minutes free in the day apart from meetings, chances are that I'll make zero progress on the long term tasks I need to do because something urgent will come up and wipe out the half an hour I have spare. The days where I carve out at least two hours of uninterrupted time are the days where I actually make progress."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So count the gaps between meetings as already spent, and put the real session in the calendar first. If two hours is out of reach, book one and don't let it shrink.
 
 If you worry about missing something while the inbox is closed, leave a way in for two or three people. Some mail apps can alert you to chosen senders only, and [email notification best practices](/blog/email-notification-best-practices/) covers the options. Allow that app in your phone's Focus too, or its alerts will be silenced with all the others. Ask one of those people to send you a test. Once it works, a quiet phone means none of them has written.
 
 ## Defend the session without annoying anyone
 
-An email-free hour only works if the people around you can live with it. If your manager expects quick answers, agree on the hour with them before you try it.
+An email-free hour only works if the people around you can live with it. If your manager expects quick answers, agree on the hour with them before you try it:
+
+> I'd like to try something for two weeks. From 9:30 to 10:30 I'll keep email closed and work on the pricing model. If you need me in that hour, call and I'll pick up. On the 15th I'll show you what got done, and we can decide whether to keep it.
+
+If that gets a no, ask for one morning a week, and pick the one your manager spends in meetings.
 
 **Tell them the end time.** "I'm offline until 11" is easier to accept than "I'm focusing", because it answers the question they care about.
 
@@ -146,11 +177,13 @@ An email-free hour only works if the people around you can live with it. If your
 
 **Ask for a shared quiet hour.** If several of you need focus time, agree on one hour a day when nobody expects a reply, and put it on everyone's calendar.
 
-<!-- cta -->
+**In a bad week, keep one session.** Some weeks won't hold five. Keep one, make it the longest stretch you can find, and say which day it is: "I'm offline until 11 on Thursday and around for everything else."
+
+> Set your email deliveries for after the session. BearlyMail holds mail that can wait until the times you pick, so if you do look halfway through, there is little new to read. [Try BearlyMail free](/login)
 
 ## When deep work isn't the point
 
-Some jobs are made of short, responsive work, and doing that well takes skill too. If you coordinate shifts, support customers or manage a crisis desk, long stretches without email may do more harm than good. Aim for one short session a week for the work that needs thought, such as planning or a review.
+Some people's role is to be on top of things, as Knuth would put it, and doing that well takes skill too. If you coordinate shifts, support customers or manage a crisis desk, long stretches without email may do more harm than good. Aim for one short session a week for the work that needs thought, such as planning or a review.
 
 The same goes for a day when something important is moving fast. Watch the inbox, and go back to your sessions tomorrow.
 
@@ -169,12 +202,31 @@ Afterward, write down what you finished. When you have two weeks of those notes,
 
 There is more on this in our [focus and batching guides](/blog/category/focus-and-batching/).
 
+## How BearlyMail keeps email out of a deep work session
+
+Knuth has someone to pick out the urgent letters and a pile for the rest. BearlyMail, our own product, does a plain version of both jobs. It runs in the browser and works on top of the mailbox you have in Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Take the consultant's Wednesday again, with deliveries set for 11:00, 2:00 and 4:30.
+
+At 9:00 the scan is short. Overnight mail that can wait is still being held, so the client who needs the report before 10:00 is easy to spot. That is the kind of email that skips the wait. If it is time-critical, or scores 75 or more, it comes in within minutes and says so on the label: "Urgent - delivered early". She sends the report. Priya's question, left over from yesterday's last delivery, gets a star, which moves it to a list called Action, and a private note: "reply at 11:30". Then she closes the tab.
+
+At 10:10 she weakens and has a look. Nothing routine has landed, and a bar at the top says the next batch is due at 11:00. Because Action still has work in it, opening yesterday's low-priority mail would take 30 presses of a button. She goes back to the model.
+
+At 11:00 the batch arrives, highest score first and grouped by category. A suggested reply to Priya has been there since she starred the question. She changes one line and sends it at 11:30, as promised.
+
+To make the scores fit your work, open Settings, Guide Our AI, and list your current projects and what counts as urgent. The pricing model belongs there until Friday.
+
+Plan around three limits. BearlyMail is silent, so an email that gets in at 9:45 sits there until you look, and a real emergency still needs a phone call. Delivery times are the same on every delivery day, which is awkward if you focus on Monday mornings and Thursday afternoons. And Gmail or Outlook goes on showing mail as it arrives, so close that tab too.
+
+The trial is free for 7 days and needs no card, so you can run five sessions before you decide. After that, Starter is $5 a month. With no plan, the AI covers 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Apple. [Allow or silence notifications for a Focus on iPhone](https://support.apple.com/guide/iphone/allow-or-silence-notifications-for-a-focus-iph21d43af5b/ios). iPhone User Guide.
 - Google (2021). [Set aside time for focus in Google Calendar](https://workspaceupdates.googleblog.com/2021/10/set-aside-time-for-focus-in-google.html). Google Workspace Updates.
 - Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
 - Jones, B. (2021). [Inboxed](https://www.city-journal.org/article/inboxed). City Journal. A review of Newport's A World Without Email.
+- Knuth, D. [Knuth versus Email](https://cs.stanford.edu/~knuth/email.html). Stanford University.
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.
 - Mark, G., Czerwinski, M., & Iqbal, S. T. (2018). [Effects of Individual Differences in Blocking Workplace Distractions](https://doi.org/10.1145/3173574.3173666). Proceedings of CHI 2018.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.

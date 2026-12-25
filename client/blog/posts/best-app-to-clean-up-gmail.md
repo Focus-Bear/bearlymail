@@ -11,7 +11,8 @@ takeaways:
   - "Read the first results before you select everything. Gmail deletes whole conversations, so an old thread with a new reply goes too."
   - "Pay for a clean-up app when you want mail grouped for you, rules that keep running, or several accounts handled together."
   - "Clean Email keeps working on new mail, on phone and computer. Mailstrom is built for clearing big groups of old mail in a browser."
-  - "Any clean-up app needs access to your mailbox. At work, get approval before you connect one, and remove its access when you finish."
+  - "Before you connect any app, ask how it makes its money. In 2017 a free unsubscribe service turned out to be selling data from its users' receipts."
+  - "At work, ask what you have to keep and whether the app is allowed. Remove its access when you finish."
 faq:
   - q: "What is the best free way to clean up Gmail?"
     a: "Gmail's own tools, on a computer. Bulk select deletes every email that matches a search, Manage subscriptions stops senders you never read, and a search for large attachments frees storage. None of them costs anything or gives another company access to your mail. A paid app mainly adds automatic grouping, ongoing rules and several accounts at once."
@@ -21,16 +22,21 @@ faq:
     a: "Use a computer. Open a category or run a search, read the first page, then check the Select box above your messages. A link appears that extends the selection from that page to every match. Click it, then click Delete. The mail waits in Trash for up to 30 days, in case you need something back."
   - q: "Will cleaning up Gmail free storage space?"
     a: "Only if you delete. Archived mail still counts toward your storage, and deleted mail counts until it leaves Trash, either when you empty it or after 30 days. Large attachments free the most space per click, so search for has:attachment larger:10M first. After a big deletion the total can lag by two or three days, according to Google."
-quote: "The hardest part of clearing a backlog isn't the backlog. It's the new mail, which is always shinier. So before I clean anything, I hide what's arriving: I open a link to my starred list and work from there. An app can clear a thousand old emails for you. It can't stop you looking at the new one."
-cta:
-  heading: "Your inbox is clean. Now slow the refill"
-  text: "BearlyMail will not clear years of old mail, but it can help with what arrives next. It can unsubscribe you from several lists at once, it sorts new email into categories learned from your inbox, and it holds non-urgent mail for a few set times a day."
-  inline: "All of these tools deal with mail you already have or never wanted. For the legitimate email that keeps landing all day, BearlyMail does a different job: it ranks each message and keeps the non-urgent ones back until the times you choose."
 ---
 
 The best app to clean up Gmail, for most people, is Gmail itself. One search, `category:promotions older_than:1y`, plus bulk select can clear years of vendor newsletters and webinar invitations in a few minutes, free and without letting another company into your work mail. If that is not enough, Clean Email is the broadest paid option, Mailstrom suits one very large backlog, and Leave Me Alone focuses on subscriptions.
 
-We compared the apps by their published features and prices on December 25, 2026, and have not tested them. We also make an email client, BearlyMail, which sorts and holds new mail and can unsubscribe you from lists. It does not clear old mail, so it is not in the comparison.
+We compared the apps by their published features and prices on December 25, 2026, and have not tested them. We also make an email client, BearlyMail. It does a different job, so it is not in the comparison. [The last section](#how-bearlymail-helps-after-the-clean-up) explains where it fits.
+
+## What a free inbox cleaner did with the receipts
+
+Receipts for Lyft rides may be the dullest email you own. In April 2017 it came out that Uber had been paying for what was in them.
+
+The receipts belonged to people who used Unroll.me, a free service that connected to your inbox and helped you unsubscribe from mailing lists. It was owned by an analytics company, Slice Intelligence. Slice collected Lyft receipts from those inboxes and sold the data. The names had been taken off first, the company said. Uber bought it to gauge how its rival was doing. All this came to light in a New York Times profile of Uber's chief executive ([The Intercept](https://theintercept.com/2017/04/24/stop-using-unroll-me-right-now-it-sold-your-data-to-uber/)).
+
+Jojo Hedaya, Unroll.me's co-founder and chief executive, published a post called "We Can Do Better". It was heartbreaking, he wrote, to see that some users were upset to learn how the free service made money, and "recent customer feedback tells me we weren't explicit enough" ([Daring Fireball](https://daringfireball.net/linked/2017/04/23/heartbreaking)). Critics noted that he had apologized for being unclear and not for selling the data ([Engadget](https://www.engadget.com/2017/04/24/unroll-me-pseudo-apology-for-uber-deal/)).
+
+Nobody had to break in. People had connected their whole inbox themselves, to get less clutter. That is why this comparison starts with the tools that are already inside your Gmail, and why the first question for every app after them is who pays for it.
 
 ## Clean up Gmail for free first
 
@@ -84,9 +90,13 @@ Consider an app if:
 - you have several accounts, especially with different providers
 - your backlog is so mixed that search terms do not separate it well
 
-If none of those apply, save your money. If you are unsure, do the free steps first and check the inbox again in two weeks. A backlog that stays gone does not need a subscription.
+If none of those apply, save your money. If you are unsure, do the free steps first and check the inbox again in two weeks. A backlog that stays gone does not need a subscription. Jeremy Nagel, who founded BearlyMail, knows the other outcome from his desk:
 
-<!-- quote -->
+> "There seems to be something wrong with my desk. It somehow manages to transform from a pristine hunk of wood to a junkyard: bits of paper end up strewn everywhere, knick knacks take up all available storage space and although there are multiple pens in the pen holder, none of them seem to work when I really need to quickly jot something down. I have to conclude that evil gremlins emerge from the light fittings and mess everything up because I distinctly remember cleaning up the desk recently…It can't have been more than three weeks ago?"
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If your inbox has gremlins as well, look at what they bring in before you pay anybody. When it's newsletters, unsubscribing is free. When it's twenty kinds of vendor mail and tool notices, rules that keep running may be worth paying for.
 
 ## The best apps to clean up Gmail compared
 
@@ -99,7 +109,7 @@ If none of those apply, save your money. If you are unsure, do the free steps fi
 | Canary Mail | A new email app with a cleaner inside | 7-day trial of the cleaner | $36 a year | Free plan has no cleaner |
 | Inbox Zero | AI rules plus bulk tools | 7-day trial | From $20 a month, billed annually | More than you need for one clean-up |
 
-Prices with a plain "$" did not name a currency. For Clean Email and Leave Me Alone, follow the links below to see today's figures.
+Prices with a plain "$" did not name a currency. For Clean Email and Leave Me Alone, follow the links below to see today's figures. All five companies charge their users, which answers the Unroll.me question for a start. [Five checks](#privacy-what-you-trade-for-convenience) further down answer the rest.
 
 ### Clean Email: best for ongoing cleaning
 
@@ -139,27 +149,57 @@ You can unsubscribe from 10 emails free. The [pricing page](https://leavemealone
 
 **Pick it if** you want sorting and reply drafts as well as cleaning.
 
-<!-- cta -->
+> Clean-up apps work on the mail nobody needs. BearlyMail keeps track of the mail somebody is waiting for: what you star goes to a list called Action, and what others owe you turns up in Follow Up. [Try BearlyMail free](/login)
 
 ## Privacy: what you trade for convenience
 
-A clean-up app cannot work without access to your mailbox, and a work mailbox holds contracts, customer details and password resets. Some free apps are paid for with what they find there. Unroll.Me, for example, uses data from people's commercial email in [products sold by its owner, NielsenIQ](https://unroll.me/your-data). In 2019 it [settled US Federal Trade Commission claims](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) that it had misled people about its access to their mail.
+A clean-up app cannot work without access to your mailbox, and a work mailbox holds contracts, customer details and password resets. Some of Hedaya's users had connected theirs and learned only afterward what paid for the service. There was a sequel, too. In 2019 Unroll.me [settled US Federal Trade Commission claims](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) that it had misled people about its access to their mail. For what it says about data today, see our guide to [unsubscribe apps](/blog/best-app-to-unsubscribe-from-emails/).
 
 Before you connect any app, take five minutes to check it:
 
-1. **Ask how it makes money.** A subscription is easy to understand. If an app is free, look in its privacy policy for what it does with your data.
+1. **Ask how it makes money.** A subscription is easy to understand. If an app is free, look in its privacy policy for what it does with your data. Better to read it there than in a newspaper.
 2. **Read what it keeps.** Leave Me Alone's [security page](https://leavemealone.com/security/) is a useful example. It says the service is audited every year, and also that its optional Spam Blocker keeps some email content to train the company's own filters.
 3. **Sign in through Google.** Do not type your Google password into another site.
 4. **Remove access when you finish.** Find the app among the [linked apps in your Google Account](https://support.google.com/accounts/answer/13533235?hl=en), choose **See details**, then click **Remove access**.
 5. **Delete your account with the app too.** Removing access stops new collection. It may not erase what is already stored.
 
-If your company runs the mailbox, adapt [this request to a Workspace administrator](/blog/best-email-client-for-gmail/#four-things-to-check-before-you-switch) and wait for the answer.
+If your company runs the mailbox, this isn't your decision alone. Ask first, and ask both questions together:
+
+> I'd like to connect [app] to my work mailbox for a month, to clear old newsletters and notifications. It could read and delete my mail while it's connected. Its privacy policy is here: [link]. May I use it, and is there any mail I have to keep?
+
+Your administrator may need more detail, such as the setting that has to change. There is [a longer request](/blog/best-email-client-for-gmail/#four-things-to-check-before-you-switch) you can adapt. If the answer is no, everything in the first half of this article still works.
 
 ## Which one should you choose?
 
-Run the promotions search today and see how much is left. For one account with a messy past, that may be the end of the project. If clutter keeps coming back, trial Clean Email. If tens of thousands of old emails remain, a month of Mailstrom's $14 plan covers up to 250,000. If it is all newsletters, use Manage subscriptions, then Leave Me Alone if you need more.
+Run the promotions search today and see how much is left. Then find yourself in this list:
+
+- **One work account with a messy past.** Gmail's own tools may be the end of the project.
+- **Three mailboxes and 140,000 old emails between them.** A month of Mailstrom's $14 plan covers up to 250,000 emails in three accounts.
+- **An inbox that was clean on Monday and isn't by Thursday.** Trial Clean Email, because its rules keep running.
+- **Newsletters and little else.** Use Manage subscriptions, then Leave Me Alone if you need more.
+- **You were going to change email apps anyway.** Use Canary Mail's 7-day trial to test the cleaner.
+- **You would rather write rules than press buttons.** Inbox Zero takes them in plain English, and drafts replies too.
 
 After the clean-up, spend five minutes on two or three [Gmail filters](/blog/best-gmail-filters/) so the same senders do not pile up again.
+
+## How BearlyMail helps after the clean-up
+
+BearlyMail is our own product, so here is the entry we would write if it belonged to somebody else. It is an email client for the browser, and your mail stays where it is, in Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It archives and never deletes, so it does not free up storage. Here it is against the four reasons to pay for an app, in the order we gave them.
+
+- **Mail grouped for you: yes, if it's new.** BearlyMail suggests categories from your own email at setup, such as Suppliers, Candidates and Newsletters, and sorts what arrives into them, with the high-priority emails first. A group you don't need goes with one click on Archive All.
+- **Rules that keep running: some.** If you keep clearing a group unopened, it offers to archive that group for you, and it suggests rules for busy senders you never open. You approve each rule before it runs. These rules archive. To have old offers deleted, or only the newest one kept, choose Clean Email.
+- **Several accounts: yes.** One BearlyMail account can hold more than one mailbox.
+- **A mixed backlog: no.** When you connect it, it goes back 500 emails at most. For the years before that, use Gmail's own search, or Mailstrom.
+
+Two more things it does are not on that list. It has a Newsletter Subscriptions page, with the busiest lists of the past 90 days at the top, where you can leave several at once. It blocks those senders too, so don't tick a supplier who bills you from the same address. And it slows the refill. You set two, three or four deliveries a day, whatever can wait comes with the next one, and email that scores 75 or more is there within minutes.
+
+**Pick it if** the mess is new every morning. **Pick something else if** the mess is ten years old, or if you want an app on your phone or your desktop. BearlyMail only runs in a browser.
+
+Sorting mail means reading it. The AI comes from Google, OpenAI, Amazon and TypeSafe AI, so they process your email for us. What each of them gets is on [our privacy page](/privacy).
+
+As for who pays: you do. It's $5 a month for Starter once the 7-day trial is over, and the trial doesn't ask for a card. With no plan, AI covers 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -170,5 +210,7 @@ After the clean-up, spend five minutes on two or three [Gmail filters](/blog/bes
 - Leave Me Alone (2026). [Leave Me Alone](https://leavemealone.com/), [pricing](https://leavemealone.com/pricing/) and [security](https://leavemealone.com/security/).
 - Canary Mail (2026). [Canary Mail](https://canarymail.io/) and [pricing](https://canarymail.io/pricing).
 - Inbox Zero (2026). [Inbox Zero](https://www.getinboxzero.com/) and [pricing](https://www.getinboxzero.com/pricing).
-- Unroll.Me (2026). [Your data](https://unroll.me/your-data).
+- Biddle, S. (2017). [Stop using Unroll.me, right now. It sold your data to Uber](https://theintercept.com/2017/04/24/stop-using-unroll-me-right-now-it-sold-your-data-to-uber/). The Intercept.
+- Gruber, J. (2017). ['Heartbreaking'](https://daringfireball.net/linked/2017/04/23/heartbreaking). Daring Fireball.
+- Fingas, J. (2017). [Unroll.me is sorry-not-sorry it sold email data to Uber](https://www.engadget.com/2017/04/24/unroll-me-pseudo-apology-for-uber-deal/). Engadget.
 - Federal Trade Commission (2019). [Final order against Unrollme Inc.](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email).

@@ -12,6 +12,7 @@ takeaways:
   - "Reply all when your answer changes what the whole group does. Thanks and one-to-one questions go to the sender."
   - "To stop a flood of replies before it starts, write 'please reply only to me' at the top of the first message."
   - "Never bcc someone to watch a conversation secretly. If they reply all, everyone finds out."
+  - "In a reply-all storm, stay out of it. At Microsoft, even the people asking others to stop were replying to the whole list."
 faq:
   - q: "What is the proper etiquette for cc in email?"
     a: "Cc people who need to know something but do not need to act on it. Put anyone with a task in the To line and name them in the message. Tell people why they are copied if it is not obvious, and do not expect a reply from anyone in cc."
@@ -19,20 +20,25 @@ faq:
     a: "Reply all when your answer changes what everyone on the thread will do, such as confirming a time, correcting a mistake or closing a decision. For thanks, congratulations, personal questions or anything only the sender needs, use a plain reply. If in doubt, reply to the sender and let them share it."
   - q: "How do you politely ask people to stop replying all?"
     a: "Say where replies should go before anyone answers, for example 'Please reply only to me, and I will send a summary on Friday.' If one colleague does it often, ask in private and give the reason. For a large announcement, put the group in bcc and yourself in To, so that replies come only to you."
+  - q: "What should you do in a reply-all storm?"
+    a: "Nothing that sends an email. Every reply goes to the whole list, including 'please remove me' and 'stop replying all'. Mute the thread, or archive it with a temporary filter on the subject line, and leave the list to whoever runs it. If you started the storm, skip the group apology, since that is one more message."
   - q: "Is it rude to cc someone's boss?"
     a: "It can read as an escalation, even when you mean it as an update. If the manager needs to know, say so openly in the message and give the reason. If you are copying them to apply pressure, try a direct conversation with the person first, and escalate separately if that does not work."
   - q: "What is the difference between cc and bcc?"
     a: "Everyone on an email can see who is in cc. People in bcc are hidden from the others, so they do not receive the replies when somebody else chooses reply all. Use cc to keep someone informed in the open. Use bcc to keep a group's addresses private, or to move someone off a thread after telling everyone."
-quote: "Early in my career I sent someone critical feedback by email and bcc'd a colleague. It went badly. If I feel the urge to have a secret witness now, I take it as a sign that the message shouldn't be an email at all."
-cta:
-  heading: "For the copies that keep arriving anyway"
-  text: "BearlyMail gives every email a priority score, so you can read what matters first and the copies later. It also summarizes long threads, including the ones you joined at reply fourteen."
-  inline: "You cannot make everyone follow these rules. BearlyMail can hold the email that is not urgent and bring it in at the two, three or four times a day you set, so a chatty thread can wait for your next session."
 ---
 
 Good cc email etiquette comes down to three rules. Put people who need to act in the To line. Cc people who need to know and do not need to reply. Reply all only when everyone on the thread needs your answer. Bcc is for hiding addresses from each other on a group email, and for very little else.
 
 These are conventions, and they work best when a whole team uses the same ones, so there is [an agreement to paste and edit](#a-cc-and-reply-all-agreement-for-your-team) further down. If you have five minutes, check the [two settings](#two-settings-that-prevent-accidents) that prevent accidental reply-alls, then use the "because" test on your next message.
+
+## "Me too!" and 15.5 million messages
+
+One morning a Microsoft employee noticed that they were on an email list called Bedlam DL3. A developer's new tool had created a set of lists with names like that, each holding about a quarter of the company's mailboxes. The employee wrote to the list, asked why they were on it, and asked to be taken off.
+
+"Me too!" came the replies, one after another, each of them sent to the whole list. Others wrote in to put an end to it. "Stop using reply-all – it bogs down the email system," said one, using reply all. By the [Exchange team's estimate](https://techcommunity.microsoft.com/blog/exchange/me-too/610643), about 15.5 million messages went through the system in about an hour, with read and delivery receipts adding to the pile. It took about two days of constant work before email recovered. The team had T-shirts made that said "I survived Bedlam DL3", and years later, veterans who heard the name would answer "Me too!"
+
+Look at who was writing, though. Some agreed with the first person and some were trying to help. Every one of those emails would have been fine if it had gone to one inbox. So before you ask whether a reply is polite or useful, ask who needs it. Most of the rules below are that question in different clothes.
 
 ## What do To, cc and bcc mean?
 
@@ -84,6 +90,14 @@ Copying someone's manager changes how the message reads, whatever you intended. 
 
 When a colleague copies your manager on an email to you, answer the question once, to everyone, with the facts and a date. Then ask the colleague in private: "I saw Dana was copied. Did I miss something?" The answer may be an earlier email you never saw.
 
+### When your manager wants to be copied on everything
+
+You can't very well refuse, but you can offer something better:
+
+> "Would a short summary every Friday work instead of copying you on the supplier threads? Five lines: what we decided, what it costs, what is stuck. I'll still copy you on anything that needs your signature."
+
+If the worry is about surprises, five lines take care of it better than forty copies. Suggest it as a trial for a month, and send the first one this Friday without waiting to be asked twice.
+
 ## Reply all etiquette: who needs the answer?
 
 Reply all is right when your answer changes what the group knows or does.
@@ -101,7 +115,7 @@ Reply all is right when your answer changes what the group knows or does.
 
 The new email matters. Deleting the client's address from your reply protects you only until a colleague presses reply all on the message before it.
 
-The last row describes a reply-all storm. Each "please remove me" adds to the pile, so the way out is for nobody to reply. Mute the thread and let whoever runs the list deal with it. In Gmail, mail sent to a Google Group you belong to can still get through. Archive it with a temporary filter on the subject line.
+The last row describes a reply-all storm, and Bedlam DL3 was one. Each "please remove me" adds to the pile, and so does each "please stop", so the way out is for nobody to reply. Mute the thread and let whoever runs the list deal with it. In Gmail, mail sent to a Google Group you belong to can still get through. Archive it with a temporary filter on the subject line.
 
 ### How to ask people not to reply all
 
@@ -109,7 +123,7 @@ The best time is before anyone has answered. If you are sending the group email,
 
 > "Please reply only to me by Thursday. I will send everyone the final list on Friday."
 
-For a big announcement, put the group in Bcc and your own address in To. Say in the message who it has gone to. Anyone who presses reply all will then reach only you.
+For a big announcement, put the group in Bcc and your own address in To. Say in the message who it has gone to. Anyone who presses reply all will then reach only you. With Bedlam DL3 in the Bcc line, every "Me too!" would have landed in a single inbox.
 
 When somebody else runs the thread, ask in private:
 
@@ -130,6 +144,16 @@ In Outlook it depends on the version. New Outlook [has an undo send option and c
 
 Whichever you use, it helps to add recipients last. An email with an empty To line cannot be sent to the wrong forty people while you are still rewriting it.
 
+### If you have just done it yourself
+
+Read what you sent. If it was harmless, such as "Sure, 2 pm works", leave it alone. An apology to the same forty people is a second reply all.
+
+If you wrote something unkind about a person who can now read it, call them. If you can't reach them, write to them alone:
+
+> "I replied to everyone by mistake, and what I said about your report wasn't fair. I'm sorry. Could I call you at 2:00?"
+
+If it gave away something confidential, tell your manager or IT before you write to anyone else, and let them decide what the group should hear.
+
 ## When to use bcc (and when to avoid it)
 
 Besides the big announcement above, bcc has two good uses.
@@ -144,17 +168,31 @@ Ana sees that you followed up. Ben's reply comes to you alone, because his copy 
 
 Avoid bcc for letting a manager or colleague watch a conversation without the other person knowing. The hidden reader only has to press reply all once to give it away, a risk that the email standard itself points out, and it is hard to rebuild trust afterward. If someone needs to see it, cc them openly or forward it with a note.
 
+Jeremy Nagel, who founded BearlyMail, learned this one early in his career. He was in a graduate job and had some feedback for his manager:
+
+> "At one point, I sent her an email giving her some feedback. It did not go down well. I shouldn't have sent the feedback via email and I definitely should not have BCC'd in another grad."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Give feedback in person or on a call, with nobody copied. And when you catch yourself typing a name into Bcc so that somebody can watch, ask why you'd rather the other person didn't know. If the answer would embarrass you, leave the field empty.
+
 ## What does all this copying cost?
 
-Nobody seems to have measured it well, so be wary of articles that put a price on a cc.
+You can do the sum for your own team. Ask nine colleagues whether a plan looks right, and let all nine reply to everyone with "sounds good". Each reply lands in nine inboxes, so that's 81 emails to say yes. Had they replied to you alone, it would have been nine.
 
-Group email does seem to be growing. Among Microsoft's own business customers, [mass emails to 20 or more people rose 7 percent in a year](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday), while threads between two people fell 5 percent. Schools and EU customers are not in those figures. A [2006 US survey](https://doi.org/10.1145/1180875.1180941) found that people who got more email felt more overloaded, though how they managed it made a difference.
+Group email also seems to be growing. Among Microsoft's own business customers, [mass emails to 20 or more people rose 7 percent in a year](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday), while threads between two people fell 5 percent. Schools and EU customers are not in those figures. A [2006 US survey](https://doi.org/10.1145/1180875.1180941) found that people who got more email felt more overloaded, though how they managed it made a difference.
 
-<!-- quote -->
+Being copied on a thread you have no part in is a lot like sitting in a meeting that did not need you. Jeremy on those meetings:
 
-The practical cost is easier to see. If your team is copied on everything, the message that needs an answer looks like all the others. People also answer a smaller share of their email on days when more of it arrives, as the [data on email response time](/blog/email-response-time-expectations/) shows.
+> "Regardless of how much I love the mission of an organisation, there are going to be times where I find the work dull. The most common time I feel this is in meetings with a lot of people where I'm not particularly involved in the subject matter. I often wish there was a 2x speed button I could press in real time."
+>
+> Jeremy Nagel, Founder of BearlyMail
 
-<!-- cta -->
+A long thread does have one. Read the last message first, and go back only if it mentions you.
+
+The other cost is harder to add up. If your team is copied on everything, the message that needs an answer looks like all the others. People also answer a smaller share of their email on days when more of it arrives, as the [data on email response time](/blog/email-response-time-expectations/) shows.
+
+> Nine people are about to write "sounds good". BearlyMail can hold those replies until your next delivery, so that you deal with them once, together. You choose the times. [Try BearlyMail free](/login)
 
 ## How to get yourself off cc
 
@@ -195,8 +233,25 @@ Before you press send on your next group message, check three things. Everyone i
 
 More guides like this are in the [email at work](/blog/category/email-at-work/) section.
 
+## How BearlyMail helps with cc, reply all and the odd storm
+
+No email program can make your colleagues press Reply, and that includes BearlyMail, our own product. You use it in a browser, over the Google Workspace, Microsoft 365 or Zoho mailbox you have today. What it can do is keep their replies from taking over your morning, and read your own message before it goes.
+
+**A storm has started.** If the replies aren't urgent, they wait for your next delivery, and you have two to four of those a day. The summary should tell you that forty messages all say "please remove me". Archive the thread with E and then Y. Then block a word from its subject line, and new email with that word in the subject is archived too. The block covers every sender, so pick a rare word ("meeting" would be a mistake), and lift it when things have gone quiet.
+
+**You've been copied on something long.** Open the thread and put a question to Ask AI: "Is there anything in here for me?" It's a quick way to find the request that somebody left in the third paragraph, which a filter on cc would have hidden. If there is one, star the thread, and it waits in Action with the other things you owe people. If there isn't, you've read one answer instead of fourteen replies.
+
+**You're about to write to the group.** As you press send, BearlyMail checks for a tone that could land badly, often with a rewrite to choose from, and for a weekday that doesn't match its date. It won't ask whether all forty people need this, so the "because" test is still your job. There's no undo send, and the 30 seconds you set in Gmail don't apply here. For anything going to a crowd, schedule it for an hour from now. You can cancel until then.
+
+If your team copies everybody because several people answer the same customers, what you need is a shared inbox, and BearlyMail isn't one.
+
+Trying it is free for 7 days, with no card, and Starter costs $5 a month. Without a plan the AI deals with 100 emails a month, which one good storm would use up before lunch.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Microsoft Exchange Team Blog (2004). [Me Too!](https://techcommunity.microsoft.com/blog/exchange/me-too/610643)
 - Resnick, P., ed. (2008). [RFC 5322: Internet Message Format](https://www.rfc-editor.org/rfc/rfc5322.txt). Internet Engineering Task Force.
 - Google. [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
 - Google. [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (default reply behavior). Gmail Help.

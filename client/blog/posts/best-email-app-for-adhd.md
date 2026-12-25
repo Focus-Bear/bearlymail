@@ -7,14 +7,14 @@ keyword: best email app for adhd
 keywords: [adhd email app, adhd email client, best email client for adhd]
 imageAlt: "A laptop on a wooden table with a phone, a notebook and pen, and a cup of coffee"
 takeaways:
-  - "No email app has been shown in a study to help adults with ADHD, so choose by the problem you need solved."
+  - "Name the step you keep missing in one sentence before you compare anything. The best app is the one that takes over that step."
   - "Judge every app on five things: less noise, fewer decisions, a visible reply list, automatic reminders and low upkeep."
   - "Set up the free features in Gmail, Outlook or Apple Mail first. They may be all you need."
   - "Add-ons such as SaneBox and Boomerang leave your current app in place, which means less to relearn. On a work account, ask IT before you connect any of these tools."
   - "Test one app against one measure, such as how many people are waiting for a reply. Some trials last only 7 days."
 faq:
   - q: "What is the best email app for ADHD?"
-    a: "There is no single best one, and we found no study that compares them for ADHD. Match the app to the step that breaks down for you. For noise, try built-in sorting or SaneBox. For constant checking, try one that delivers mail in batches, such as Boomerang or BearlyMail (our own product). For forgotten follow-ups, look for automatic reminders. Try free settings first."
+    a: "There is no single best one. Match the app to the step that breaks down for you. For noise, try built-in sorting or SaneBox. For constant checking, try one that delivers mail in batches, such as Boomerang or BearlyMail (our own product). For forgotten follow-ups, look for automatic reminders. Try free settings first."
   - q: "Is Gmail or Outlook better for ADHD?"
     a: "Both can work, and switching is rarely worth it for this reason alone. Gmail offers a starred-first inbox layout, snooze and nudges about forgotten replies. Outlook offers Focused Inbox and flagged email that appears in Microsoft To Do. Use the one your employer already gives you, and spend your effort on the settings."
   - q: "Are paid email apps worth it if I have ADHD?"
@@ -23,18 +23,25 @@ faq:
     a: "An app can reduce interruptions, decisions and things to remember, which may make email easier. That is different from treating ADHD, and no app here should be read that way. If attention, organization or follow-through cause trouble across your life, talk to a qualified clinician about assessment and support."
   - q: "Which email apps for ADHD work with Google Workspace or Microsoft 365?"
     a: "Gmail's own settings cover Google Workspace, and Outlook's cover Microsoft 365. SaneBox, Boomerang, Spark, Superhuman Mail and BearlyMail (our own product) all connect to Google and Microsoft mailboxes. HEY is a separate service with its own address, so it cannot sit on top of a company account. Ask IT before you connect any of them."
-quote: "My system was Gmail stars: blue for urgent replies, yellow for lower priority. It didn't tell me enough, so I built a Google Sheet that scored flagged emails by sender, keywords and how long they'd been waiting. I'd still start with stars. You learn which bit you actually need help with."
-cta:
-  heading: "If noise and constant checking are your sticking point"
-  text: "BearlyMail is aimed at that problem: priority scores, batched delivery, and separate views for new mail, starred to-dos and threads awaiting a reply. If reminders or raw speed matter more to you, another option above may fit better."
-  inline: "You can try BearlyMail on the address you have now, with Gmail, Microsoft 365 or Zoho Mail. The trial lasts seven days and needs no card. Choose your one measure first, and leave if the number does not move."
 ---
 
 The best email app for ADHD is the one that takes over the specific step you keep missing. If noise is the problem, use built-in sorting or SaneBox. If you check constantly, look at an app that delivers mail in batches, such as Boomerang or BearlyMail (our own product). If you forget to follow up, look for automatic reminders. The free settings in the Gmail or Outlook you have at work may be all you need. Not sure which problem is yours? [Finish one sentence](#which-criterion-matters-most-for-you) to find out.
 
-A disclosure: we make BearlyMail, we publish this blog, and our app is one of the nine options below. The criteria come first so you can hold it to the same standard as the others. We found no study that compared email apps for adults with ADHD, so be wary of any list that names a scientific winner, including one from us.
+A disclosure: we make BearlyMail, we publish this blog, and our app is one of the nine options below. The criteria come first so you can hold it to the same standard as the others.
 
 This is general information, not medical advice, and no app diagnoses or treats ADHD. Prices were checked at the time of writing (December 2026) and can change by region.
+
+## He tried the fancy email clients first
+
+Before he made an email app, Jeremy Nagel tried other people's. He has ADHD, his own inbox was costing him his concentration, and [he writes](/) that he had already been through the list:
+
+> "I tried all the usual advice. Inbox zero. Filters. Fancy email clients. They helped a bit, but they missed the real problem. Email arrives when other people want my attention, not when I'm ready to deal with it."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+He then built BearlyMail, so weigh his opinion of the others accordingly. He has something to sell.
+
+The useful part comes before the product. Three sensible ideas had each helped a bit, and none of them was aimed at his problem. A filter decides where an email goes, and Inbox Zero decides how many are left at the end of the day. His trouble was *when* they came. Once you can put your own trouble in a sentence that short, most of the apps below rule themselves out, and you can spend the weekend on something else.
 
 ## What should an ADHD email app do?
 
@@ -81,6 +88,8 @@ Finish this sentence: "My email goes wrong when I..."
 | "...read something and forget to answer" | Visible reply list | Starred-first Gmail, Outlook flags with To Do, HEY |
 | "...never notice that they didn't reply" | Reminders | Gmail nudges, Boomerang, Superhuman Mail |
 | "...set up a system and abandon it" | Low upkeep | Built-in settings only |
+
+For Nagel it was mail arriving whenever other people chose, which is the first row. If your ending is in the third or the fourth, the feature he cares most about would do little for you, whatever this blog happens to sell.
 
 One caution. If the sentence ends "...feel sick about opening it", an app will not reach the problem. Read [ADHD and email anxiety](/blog/adhd-email-anxiety/) first.
 
@@ -162,15 +171,11 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 ### BearlyMail
 
-This one is ours, so read it with that in mind. Our founder, Jeremy Nagel, has ADHD. That explains the design, but it does not prove the app will help you.
+This one is ours. It works with Gmail, Microsoft 365 and Zoho Mail, and you keep your address. It ranks email by priority and delivers whatever can wait in batches, two to four times a day. What you owe and what others owe you are kept in separate lists. It costs from $5 a month once a 7-day trial is over.
 
-<!-- quote -->
+**Watch for:** it runs only in the browser and has no alerts, so nothing tells you that an urgent email has come in. The [last section](#how-bearlymail-does-on-the-five-criteria) holds it to all five criteria.
 
-You keep your address, whether it is with Gmail, Microsoft 365 or Zoho Mail. Every email gets a priority score. Scores of 75 and up are let through at once, and mail that can wait is held for the next of two, three or four deliveries a day. New mail, starred to-dos and threads where you are waiting on someone each have their own view. For $5 a month you get 3,000 emails processed by AI, roughly 100 a day; $15 covers 10,000. You can try it for 7 days without a card.
-
-**Watch for:** it runs in the browser and has no alerts, so nothing tells you that an urgent email has come in. Choose four deliveries, or ask people to call, if that would worry you. If you do not pick a plan after the trial, it keeps working, but its AI then handles only the first 100 emails each month. If you are comfortable running a server, you can host it yourself at no charge for noncommercial use. AI scoring can misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
-
-<!-- cta -->
+> If your sentence was the one about being pulled in all day, it is the one we built BearlyMail around. Pick your measure before you start, and leave if the number does not move. [Try BearlyMail free](/login)
 
 ## Does batching suit everyone?
 
@@ -188,9 +193,13 @@ Comparing apps can become a way to avoid email. Give the comparison 20 minutes, 
 4. **Check how long the trial is and set a reminder to cancel.** You get 7 days with SaneBox, Spark and BearlyMail, and 30 with Boomerang and HEY. Superhuman's plans page does not mention a trial.
 5. **Measure one thing.** For example, count the people waiting on a reply from you on the first and last day of the trial. If the number is no better, cancel. If it is, pay for the shortest period on offer and count again.
 
+On a work account, send this to IT before step 3. It asks for the outcome as well as the app, because they may already have approved something that does the job:
+
+> Hi [name], I'd like to try [app] on my work mailbox for a week. It would have access to my email. Is that allowed? If not, is there something we already use that can [hold back newsletters / show me who hasn't replied]?
+
 ### An example: the proposals nobody chased
 
-Take an invented consultant who finishes the sentence with "...never notice that they didn't reply". Her row in the first table says reminders, so she ignores every feature about sorting.
+Picture a consultant who finishes the sentence with "...never notice that they didn't reply". Her row in the first table says reminders, so she ignores every feature about sorting.
 
 - **Week one, free.** She turns on Gmail's nudges and counts the proposals that are more than a week old with no answer and no chaser from her. There are five. By Friday the nudges have brought back two.
 - **Week two, a trial.** Her work address is on Google Workspace, so she asks IT, installs Boomerang and sets a reminder on every proposal as she sends it.
@@ -202,11 +211,33 @@ If she had finished the sentence with "...get pulled in every time it pings", no
 
 It cannot write the hard reply you are avoiding, although a draft may get you past the blank page. It cannot decide that you are allowed to say no. And it will not hold up without a small habit underneath, such as a fixed time to open the reply list. The [ADHD email management guide](/blog/adhd-email-management/) covers that habit and works with any app here.
 
-If email is one of many areas where things slip, support from a person may do more than software. The [NIMH overview of ADHD in adults](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) describes the options to raise with a clinician.
+Nor can it tell you whether you have ADHD, although an app did start that conversation for our founder:
+
+> "At the end of 2021, I had an idea to build an app to help me stick to my morning and evening routines. I hired a Mac developer to build the prototype and six months later, I had an app (Focus Bear) I was pretty happy with. Funnily enough, the process of sharing the app with the world was what led to my ADHD diagnosis. When I put it out there (on Reddit), the people who liked it were ADHDers."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If you recognize the rest of your life in an article about email apps for ADHD, talk to a clinician, because support from a person may do more than software. The [NIMH overview of ADHD in adults](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) describes the options to ask about.
 
 ## Your next step
 
 Finish the sentence "My email goes wrong when I..." and change the one free setting that answers it today. Give it a week before you look at anything paid. For habits to go with it, see [15 ADHD email tips](/blog/adhd-email-tips/) or browse the [ADHD and email section](/blog/category/adhd-email/).
+
+## How BearlyMail does on the five criteria
+
+BearlyMail is our own product, so here it is against the list at the top of the page, weak spots included. It runs in a browser, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account.
+
+1. **Less noise: its best subject.** This is Nagel's sentence turned into a setting. You choose two, three or four delivery times and the days they apply to, and an email that isn't urgent waits for the next one. A score of 75 or more gets it through early, and so does a same-day cancellation. The Gmail or Outlook app on your phone is out of its reach, so change those settings first.
+2. **Fewer decisions: good, if you correct it at first.** You start with the high-priority mail only, and "Show all emails" is there for the rest. The score will misjudge some. Click it to see the reasons and put them right, and look through the lower-priority mail yourself until you trust it.
+3. **A reply list you can see: yes.** Star an email and it moves to Action, away from the new mail. Try to browse the low-priority pile while work is waiting there, and you have to press a button 30 times. That is on purpose.
+4. **Reminders: half a point.** As you send, you say when you expect an answer. A thread that gets none turns up in Follow Up with the number of days on it, so the consultant above would see each new unanswered proposal without counting. But she has to open BearlyMail to see them. If this is your row, Boomerang or Superhuman Mail may suit you better.
+5. **Low upkeep: mostly.** At setup it suggests categories from your own mail, so there are no folders to design. Stay away for more than three days and it stops holding mail back until you return. It is still a new app to learn, which the free settings are not.
+
+Choose something else if you live on your phone, where BearlyMail is a browser tab and nothing more, or if being reachable within minutes is your job. And if one free setting fixed your sentence, you're finished, and we have cost you nothing.
+
+If you do try it, nobody asks for a card. The $5 plan covers 3,000 AI-processed emails a month, roughly 100 a day, and $15 covers 10,000. With no plan, your account keeps working and the AI does the first 100.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 

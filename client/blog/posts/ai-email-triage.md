@@ -18,21 +18,26 @@ faq:
   - q: "Can ChatGPT or Claude triage my inbox?"
     a: "Yes, on a small scale. You can paste a batch of emails into a chatbot and ask it to sort them by urgency, or connect your mailbox where the product supports it. For work email, check that your employer allows it. The result covers only the messages it was given at that moment. For continuous sorting, a built-in feature or a dedicated tool fits better."
   - q: "How accurate is AI email triage?"
-    a: "It depends on your mail, and we found no independent accuracy figure for current products. People also disagree about what counts as important, so a vendor's percentage may not apply to you. Measure it yourself: for one week, count the important emails the tool ranked low and the unimportant ones it pushed to the top."
+    a: "It depends on your mail. People disagree about what counts as important, so a vendor's percentage may not apply to you. Measure it yourself: for one week, count the important emails the tool ranked low and the unimportant ones it pushed to the top."
   - q: "Is AI email triage better than filters and rules?"
     a: "They suit different mail. Rules are predictable and work well when you can describe the condition exactly, such as a sender or a subject line. AI helps when importance depends on meaning, such as a customer who sounds ready to leave. A good setup uses rules for the critical few and AI for the rest."
   - q: "Should AI triage delete or archive email automatically?"
     a: "Not at first. Begin with labels only, so every message stays where you expect it. After about a month of daily checks with no miss that mattered, you can allow automatic archiving for low-stakes categories such as promotions. Archived mail can still be found by search, while deleted mail may not be recoverable. Leave deletion as a manual step."
-quote: "My excuse for checking email constantly was fires: a server could be down and customers could be stuck. A sorter doesn't cure that worry on day one, because you can't see the email it got wrong. So check its reject pile until you're bored of finding nothing."
-cta:
-  heading: "Let the first pass happen before you look"
-  text: "BearlyMail keeps new mail in a Triage view, apart from the to-dos you starred and the people you are waiting on. Try it for 7 days on your own work mail, and note how often you agree with its order."
-  inline: "BearlyMail, our own app, combines stages 2 and 3. It scores and categorizes new mail, then delivers the non-urgent part in two, three or four batches a day. Anything scoring 75 or more skips the wait."
 ---
 
-AI email triage means letting software make the first sorting decision on each new message: does this need you now, later or never? It works best as a first pass. The tool separates the likely important mail from the rest, you act on the short list, and once a day you check the other pile for anything it misjudged.
+Let software make the first sorting decision on every new email, act on the short list it gives you, and look through the rest once a day. That is AI email triage. The tool decides whether a message needs you now, later or never, and you decide what to do about it.
 
-Do not skip that check. Every sorting system makes mistakes, and an email that was ranked low by accident gives you no signal that it is there. The check takes [about three minutes](#the-three-minute-audit). Product details are as of December 2026.
+The daily look is the part you can't skip. An email that was ranked low by accident gives you no signal that it is there, and finding it takes [about three minutes a day](#the-three-minute-audit). Product details are as of December 2026.
+
+## The email Laura Spears wasn't looking for
+
+Laura Spears opened her spam folder to look for a missing email from somebody else. What she found was a message from the Michigan Lottery, telling her she had won.
+
+Spears, who was 55 and from Oakland County, Michigan, had seen a Facebook ad saying the Mega Millions jackpot was getting high, and had bought a ticket on the lottery's website. In the drawing on December 31, 2021, it matched all five white balls. That made $1 million, and an option called the Megaplier tripled it. She logged in to her lottery account to check that it was real, and it was ([CBS News Detroit](https://www.cbsnews.com/detroit/news/oakland-county-woman-wins-3-million-lottery-prize-after-checking-spam-folder/)). She said she planned to share the $3 million with her family and retire earlier. She had also changed one thing in her email: "I definitely added the Michigan Lottery to my safe senders list."
+
+It isn't hard to see how a filter gets that one wrong. Most emails that say you've won the lottery are scams, which is also why she was right to check her account before she believed it. But nothing told her that the real one was in there. She came across it because she was hunting for something else.
+
+Software that sorts your work mail can slip in the same way, with a contract question in place of a jackpot. Do what Spears did, minus the luck. Look in the pile on purpose, once a day, and put the senders who matter on a list the software can't overrule.
 
 ## How does AI email triage work?
 
@@ -56,7 +61,7 @@ Any triage system can be wrong in two directions, and they do not cost the same.
 | False alarm | A webinar invitation marked urgent | A few seconds and some annoyance | Immediately, because you see it |
 | Miss | A contract question from a new contact ranked low | A lost deal, a late fee, a hurt relationship | Late, or never |
 
-Because a miss is silent, the number of false alarms you notice tells you little about how well the tool is doing.
+The lottery email was a miss. So is the contract question you find on Thursday, after the client has asked somebody else. Because a miss is silent, the number of false alarms you notice tells you little about how well the tool is doing.
 
 One false alarm deserves more care. Scams are written to look urgent, so a tool that judges by wording can put one at the top of your list. A high ranking does not mean the sender is genuine. Check the address before you click a link or pay anything.
 
@@ -72,7 +77,7 @@ Expect misses in mail that looks unlike your usual important mail:
 
 It is easy to say that a person stays in charge. Attention drifts away from anything that usually works. A 2010 review of research on people working with automated systems found that [automation complacency](https://doi.org/10.1177/0018720810376055) shows up when manual tasks compete for the same attention, affects experts as well as beginners, and is not cured by simple practice.
 
-That research was not about email, so take it as a warning, not as proof. One office that does triage email with AI checks all of it. The UK's Foreign, Commonwealth & Development Office gets about 30,500 messages a month in one mailbox. Its [public record](https://www.gov.uk/algorithmic-transparency-records/fcdo-correspondence-triage) puts the step that decides where each email goes at about 60% accuracy, and staff review every email afterward. Picking a department is harder than picking "reply" or "rest", so your own tool may do better.
+That research was not about email, but the warning is worth heeding. One office that does triage email with AI checks all of it. The UK's Foreign, Commonwealth & Development Office gets about 30,500 messages a month in one mailbox. Its [public record](https://www.gov.uk/algorithmic-transparency-records/fcdo-correspondence-triage) puts the step that decides where each email goes at about 60% accuracy, and staff review every email afterward. Picking a department is harder than picking "reply" or "rest", so your own tool may do better.
 
 You will not read everything twice, so give the check a fixed time and keep it short enough to do on a busy day.
 
@@ -90,7 +95,33 @@ At two or three seconds a line, three minutes covers 60 to 90 emails. If more th
 
 After two weeks, look at the tally. If the same kind of mail keeps slipping, add a fixed rule for it. If nothing that mattered was missed, give the tool a little more to do. Keep the daily check either way.
 
-<!-- quote -->
+### One audit, line by line
+
+Picture 71 emails in the low-priority pile on a Thursday at 4:30. These five are somewhere in the middle:
+
+| From | Subject | What you do |
+| --- | --- | --- |
+| Marta Lind | Question about the renewal terms | Open it. You don't know her, and renewals are money |
+| Your web host | Payment method declined | Open it. It's a machine with bad news |
+| Daniel, at a software company | Quick question | Open it, because step 3 says so. He's selling something, and that is what step 3 costs you |
+| A colleague, to 14 people | Re: Re: offsite lunch | Leave it |
+| A webinar platform | Last chance to register | Leave it |
+
+Two of the 71 were misses. Marta gets an answer before you go home, the web host gets a fixed rule, and the tally gets two marks. On Friday nobody writes to ask if you saw their email.
+
+### When you miss a few days
+
+It will happen in the week of a big deadline, which is also when a miss hurts most. Don't try to read five days of subject lines. Run the search from step 4 with `newer_than:5d`, read the sender names once, and go back to the full check tomorrow. A short check that you do is worth more than a thorough one that you've given up on.
+
+### Write the list before you need it
+
+Jeremy Nagel founded BearlyMail. He is also somebody who has lost a phone on the way home, and he now audits his suitcase the way we suggest you audit your mail:
+
+> "There's always at least one more episode of packing on the way home. I've tended to not pay as much attention to this: it's just a matter of putting everything back into the suitcase again right? The lost phone, pillow and numerous other items demonstrate that more nuance is required! I use the packing list in reverse - untick each item as I put it back into my bag so I know I've got it."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+A list like that works because you wrote it before you were tired and sure that you had everything. Make one for your inbox: the ten senders whose mail you can't afford to miss. On Fridays, go down it and check where each one's last email ended up.
 
 ## Hand over the first pass in four stages
 
@@ -101,6 +132,10 @@ Treat the software like a new assistant: give it a little responsibility, look a
 The tool labels mail and nothing else. No moving, no archiving, no automatic replies. You read your inbox as usual and note where you disagree with the labels. A 7-day trial is just long enough for this stage.
 
 Some tools cannot do this. SaneBox works by moving mail into folders, and Outlook's Focused Inbox splits the list as soon as you turn it on. With those, read both piles in full for the first week. Outlook's phone app also [ties its alerts to the Focused tab](https://support.microsoft.com/en-us/outlook/what-is-focused-inbox), so a message in Other may give no sound at all. You can change that in the app under **Settings** > **Notifications**.
+
+A miss makes no noise, so ask the people who would be hurt by one to make some for you. Send this to the three who depend on you most:
+
+> I'm trying out software that sorts my email this month. If you're waiting for me and a day goes by, please call. It will be the software, and I'd like to know.
 
 ### Stage 2: Sort (weeks two and three)
 
@@ -124,24 +159,24 @@ Allow automatic archiving for categories where a mistake costs almost nothing, s
 
 If a miss that mattered turns up at any stage, go back one step.
 
-<!-- cta -->
+> If you would rather not build these stages by hand, BearlyMail, our own app, starts you off with the sorting and the quiet, and leaves the archiving until you say so. [Try BearlyMail free](/login)
 
 ## Protect critical mail with fixed rules
 
-Some mail should never depend on a model's guess. List the senders whose email you cannot afford to miss, ten at most: your manager, your largest customers, whoever processes your payments, your bank, your accountant, your lawyer. Then create an ordinary filter or rule that marks their mail and leaves it in the inbox.
+Spears now has the lottery on a safe senders list, so its next email doesn't depend on a guess. Your ten senders deserve the same: your manager, your largest customers, whoever processes your payments, your bank, your accountant, your lawyer. Create an ordinary filter or rule that marks their mail and leaves it in the inbox.
 
 In Gmail, have the filter star the message or apply a label you open every morning. The [filter recipes](/blog/best-gmail-filters/) show the clicks. In Outlook, use the VIP rule from our [inbox rules](/blog/best-outlook-rules/), which adds a red category. Do not let these rules move or archive anything. Gmail's AI Inbox ignores archived mail, for example, so a filter that skips the inbox hides the message there too.
 
 Fixed rules also keep working if you cancel the AI tool or it has an outage.
 
-## What can do AI triage for you?
+## Which tools can do AI triage for you?
 
 The first two may already be in your company's plan.
 
 - **Gmail.** [Gmail's importance markers](https://support.google.com/mail/answer/186543?hl=en) judge mail using signals such as who you write to and what you open, and Priority Inbox can group mail by them. The newer [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), a beta in English for US users on eligible Workspace plans, suggests to-dos and topics. It reads the Primary tab only, and Gmail files automated statements under Updates, so a failed payment notice may not appear there. [What an AI inbox does](/blog/ai-inbox/) has the details.
 - **Outlook.** [Focused Inbox](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) sorts new mail onto a Focused or an Other tab, and Microsoft says it improves with use. With a work or school account you can also use [Copilot chat triage](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), in English only, to flag, move or archive mail. It acts when you ask, so it does not watch new mail for you.
 - **Services that work inside your mailbox.** [SaneBox](https://www.sanebox.com/) moves less important mail to separate folders. [Fyxer](https://www.fyxer.com/) labels mail by the action needed. [Cora](https://cora.computer/) (Gmail only) keeps mail that needs a reply in the inbox, archives the rest and sums it up twice a day.
-- **Separate email apps.** Some clients build triage into the interface. BearlyMail, our own product, is one of them. It runs in the browser, for Gmail, Microsoft 365 and Zoho Mail. The trial lasts 7 days. Without a paid plan after that, its AI sorts only the first 100 emails of each month, which a busy inbox can receive in a day.
+- **Separate email apps.** Some clients build triage into the interface. BearlyMail, our own product, is one of them. It runs in the browser, scores new mail and delivers the non-urgent part in batches ([how that works](#how-bearlymail-does-the-first-pass-stage-by-stage)).
 
 For prices and a wider list, see [the best AI email assistants compared](/blog/best-ai-email-assistants/).
 
@@ -164,8 +199,31 @@ If the sender and subject were enough for nearly all of them, simple filters may
 
 Then pick one feature you already have, run it in shadow mode for a week, and put the three-minute audit on your calendar.
 
+## How BearlyMail does the first pass, stage by stage
+
+This is the job we built our own product for. BearlyMail runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and here is what the four stages look like in it.
+
+**Shadow mode.** On the first day it scores up to 500 emails that you already have, and holds none of them back. You have dealt with that mail, so you know which of it mattered. Mark the software's homework: click a badge to see what went into the score, and correct the ones you disagree with. New mail comes in batches from the start. You can turn that off for the week by holding a button down for 5 seconds. It takes that long because we would rather you didn't.
+
+**Sort.** The screen you open shows the high scores only, with a count: "5 of 64". Star what needs work and it moves to Action, which is your Reply group. Read and Rest sit behind "Show all emails", grouped by category.
+
+**Quiet.** Everything that isn't urgent reaches you in batches, two to four a day, at hours you set. An email that scores 75 or more, or is time-critical, gets through within minutes.
+
+**Act.** BearlyMail won't archive anything by itself until you have approved a rule for it. Keep clearing a category with Archive All without opening anything in it, and it offers to take that over. The mail is archived in your mailbox as well, so the Gmail search in stage 4 still finds it.
+
+**The daily audit** is where we get in your way. If there is still work in Action or Follow Up, the low-priority mail costs you 30 presses of a button, or one sentence said out loud about wanting to be distracted. We put that there to stop browsing, and it can't tell browsing from an audit. Pay the toll, or read the pile in Gmail or Outlook, where held mail has been visible all along.
+
+**Your ten senders** go on the VIP list, which raises their scores. That isn't a promise, so keep the filter in Gmail or Outlook too.
+
+It sorts one person's mail, so there is no shared inbox for support@, and it has no alerts. Google, OpenAI, Amazon and TypeSafe AI process your email to do the sorting, and [our privacy page](/privacy) says what goes to each.
+
+You get 7 days without giving a card, which covers shadow mode. After that, Starter is $5 a month. Without a plan the AI sorts 100 emails a month, and a busy inbox can receive those in a day.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- CBS News Detroit (2022). [Oakland County Woman Wins $3 Million Lottery Prize After Checking Spam Folder](https://www.cbsnews.com/detroit/news/oakland-county-woman-wins-3-million-lottery-prize-after-checking-spam-folder/).
 - Parasuraman, R., and Manzey, D. H. (2010). [Complacency and Bias in Human Use of Automation: An Attentional Integration](https://doi.org/10.1177/0018720810376055). Human Factors.
 - Foreign, Commonwealth & Development Office (published December 16, 2025). [Correspondence Triage](https://www.gov.uk/algorithmic-transparency-records/fcdo-correspondence-triage). Algorithmic Transparency Record, GOV.UK.
 - Google (2026). [Importance markers in Gmail](https://support.google.com/mail/answer/186543?hl=en) and [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.

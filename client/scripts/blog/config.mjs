@@ -29,9 +29,11 @@ export const IMAGE_EXTENSION = '.webp';
 export const WORDS_PER_MINUTE = 230;
 export const MAX_DESCRIPTION_LENGTH = 160;
 export const MAX_TITLE_LENGTH = 70;
-export const MAX_CTA_HEADING_LENGTH = 60;
 export const MAX_CTA_TEXT_LENGTH = 260;
-export const MAX_QUOTE_LENGTH = 420;
+/** Long enough for the founder to tell a short story. */
+export const MAX_QUOTE_LENGTH = 1200;
+/** A button alone does not tell readers how the product helps with the subject of the post. */
+export const MIN_PRODUCT_SECTION_WORDS = 200;
 export const RELATED_POST_COUNT = 3;
 export const RSS_ITEM_LIMIT = 50;
 
@@ -104,9 +106,6 @@ export const CATEGORIES = [
     description: 'Answering faster, following up without nagging and keeping track of what you are waiting on.',
   },
 ];
-
-/** Each post places its founder quote and its mid-article call to action by putting these on a line of their own. */
-export const BODY_MARKERS = { quote: '<!-- quote -->', cta: '<!-- cta -->' };
 
 /** Licences that allow commercial use and modification (resizing / re-encoding). */
 export const ALLOWED_IMAGE_LICENSES = [

@@ -1,6 +1,6 @@
 ---
 title: "Outlook Categories and Flags: A System That Makes Sense"
-description: "Use Outlook categories for what an email is and flags for what you owe. Six categories to copy, and the steps for new, classic and web Outlook."
+description: "Use Outlook categories for what an email is, and flags for the day you will deal with it. Six categories to copy, plus steps for each version of Outlook."
 date: 2026-12-25
 category: outlook
 keyword: outlook categories
@@ -8,13 +8,14 @@ keywords: [outlook flags, outlook color categories, outlook categories and flags
 imageAlt: "Red, yellow and green pushpins standing in a line between two metal pins"
 takeaways:
   - "Give the two tools separate jobs: a category says what kind of email this is, a flag says you owe something."
+  - "Date the flag for the day you will do the work, which is usually earlier than the day it is due."
   - "Keep to five or six categories. Outlook's Categorize menu only shows your most recently used ones, so a long list slows you down."
   - "Flagged emails from a Microsoft-hosted mailbox appear as tasks in Microsoft To Do's Flagged email list."
   - "Categories do not work on IMAP accounts, and classic rules that assign a category only run while classic Outlook is open."
   - "Choose names you would not mind others reading. A delegate can see your category list, and recipients might see the categories on mail you send."
 faq:
   - q: "What is the difference between categories and flags in Outlook?"
-    a: "A category is a named color label that groups related items, and an email can carry several at once. A flag marks a message for follow-up and can carry a due date and reminder. A workable split is to use categories to describe the email and flags to mark the ones that need action from you."
+    a: "A category is a named color label that groups related items, and an email can carry several at once. A flag marks a message for follow-up and can carry a due date and reminder. A workable split is to use categories to describe the email and flags to mark the ones that need action from you, dated for the day you will do it."
   - q: "How do I create a color category in Outlook?"
     a: "In new Outlook and Outlook on the web, select Categorize on the ribbon, then New category, type a name and save. In classic Outlook, go to Tags, Categorize, All Categories, select New, then name it, pick a color and optionally a shortcut key. Use a name that says something, such as Waiting on, in place of defaults like Red Category."
   - q: "Can other people see my Outlook categories?"
@@ -23,26 +24,33 @@ faq:
     a: "Check the account type first. Microsoft says that an IMAP account in Outlook does not support categories. If Categorize works for one of your accounts and is missing for another, look at how the second one was added. In classic Outlook, if a right-click shows only flag options, right-click the blank space beside the sender's name instead."
   - q: "Why does my search for flagged or categorized email find nothing?"
     a: "In classic Outlook, from Version 2609, the Flagged and Categorized buttons on the Search ribbon could return nothing even though the mail was there. Microsoft's note of December 14, 2026 says it has undone the change behind the category fault and fixed flag searches in Version 2611. Update and restart Outlook. New Outlook and the web version were not affected."
-quote: "In Gmail I used a blue star for urgent replies and a yellow one for the less urgent kind. It looked very organized. But a row of blue stars is still only a row of blue stars. Colors are good at saying what something is and bad at saying what to do next."
-cta:
-  heading: "When everything is flagged Today"
-  text: "Star an email in BearlyMail and it joins your Action view, which is sorted by priority, so you can see where to begin. It works with Outlook and Microsoft 365 accounts."
-  inline: "To Do shows what you flagged, and you still have to decide what comes first. BearlyMail puts a priority score on every message, and threads where you are waiting on someone get a Follow Up view of their own."
 ---
 
-Use Outlook categories to say what kind of email something is (a client, a project, a receipt), and flags to say "I owe something on this", ideally with a date. An invoice you have to approve by Friday gets both: the **Receipts and admin** category and a flag for Friday. Once you approve it, the flag is marked complete and the category stays.
+Use Outlook categories to say what kind of email something is (a client, a project, a receipt), and flags to say "I owe something on this", with the day you will do it. An invoice you have to approve by Friday gets both: the **Receipts and admin** category and a flag for Wednesday, the day you will check it. Once you approve it, the flag is marked complete and the category stays.
 
-You add both by hand, after reading. If Outlook could tell from the sender alone, let [a rule](/blog/best-outlook-rules/) do it. If you keep making the same three clicks, build [a Quick Step](/blog/outlook-quick-steps/). Below are a six-category setup and the steps for new Outlook, classic Outlook and Outlook on the web.
+You add both by hand, after reading. If Outlook could tell from the sender alone, let [a rule](/blog/best-outlook-rules/) do it. If you keep making the same three clicks, build [a Quick Step](/blog/outlook-quick-steps/). Below are six categories to copy and the steps for each version of Outlook.
+
+## The talk that was due a week early
+
+Jeremy Nagel, who founded BearlyMail, had a talk to give at a conference. A talk comes with a date, and nobody is going to move the conference. So he gave himself an earlier one:
+
+> "Another strategy that helps is having early checkpoints. For example, I delivered a conference talk recently. A week before the conference, I booked a meeting with a few colleagues to do a run through. It was a helpful forcing function: I had to get a draft version ready by then because I respect their opinion and didn't want to give a garbage presentation even though it was only an internal audience. It wasn't perfect at that stage but it was in decent shape and I still had time afterwards to refine it based on their feedback."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The conference was the due date. The run-through was the date that got a draft written, because people whose opinion he respects were coming to see it.
+
+Now look at the usual flag. The work is due on Friday, so you flag it for Friday, and you meet it again on the morning it should be finished. In the system below, a flag carries the other date: the day you will do the work, or show somebody a draft.
 
 ## What Outlook categories and flags actually are
 
 Microsoft describes [color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook) as a way to identify and group related items. They are not limited to mail: the same category can sit on an email, a calendar item, a contact and a note. One item can carry more than one category, and you can rename and recolor them. The defaults have generic names such as "Red Category" and "Blue Category", so renaming them is the first job.
 
-A [flag](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up) is narrower. It marks a message for follow-up and can include a reminder. A flag has a state (flagged, complete, cleared), which a category does not.
+A [flag](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up) is narrower. It marks a message for follow-up and can include a reminder.
 
 | | Category | Flag |
 | --- | --- | --- |
-| Answers the question | What is this about? | Do I owe something, and by when? |
+| Answers the question | What is this about? | Do I owe something, and which day will I do it? |
 | How many per email | Several | One |
 | Has a due date or reminder | No | Yes |
 | Has a "done" state | No | Yes (Mark Complete) |
@@ -66,24 +74,46 @@ The 1:1 category, and similar colors for similar categories, are ideas from Micr
 **Flags:**
 
 - Flag only when you personally have to do something.
-- Pick a date (Today, Tomorrow, This Week) where your version offers one. In classic Outlook, a plain click on the flag column sets today's date unless you have changed the default.
-- Mark the flag complete when the thing is done. If a flag has been overdue for two weeks, either book time for it or clear it and tell the person.
+- Pick the day you will do the work, where your version offers dates (Today, Tomorrow, This Week). In classic Outlook, a plain click on the flag column sets today's date unless you have changed the default.
+- Mark the flag complete when the thing is done. If you miss the day, move the flag to another day you can name. The second time that happens, either book an hour for it or clear the flag and tell the person.
+
+Telling the person takes two lines:
+
+> I won't get to the vendor comparison this month. Would you like me to hand it to Luis, or can it wait until February?
 
 Here is the system applied to five ordinary emails:
 
 | Email | Category | Flag |
 | --- | --- | --- |
-| A client asks for a revised quote by Thursday | Client: Acme | Thursday |
+| A client asks for a revised quote by Thursday | Client: Acme | Tuesday, the day you will write it |
 | You have sent the quote and need a yes | Client: Acme, plus Waiting on | None |
 | An invoice is due on the 30th | Receipts and admin | A few working days before the 30th |
 | Your flight to a client workshop is confirmed | Receipts and admin | None |
 | Dana mentions next year's headcount, nothing urgent | 1:1 Dana | None |
 
-Mail in **Waiting on** has no flag to remind you, so look through that category twice a week.
-
 Why cap the list? In classic Outlook the Categorize menu shows the ten most recently used categories and puts the rest behind **All Categories**. New Outlook and the web also show recently used ones first, with the rest behind **Manage categories**. Every category beyond the visible set costs an extra click each time you use it.
 
 If you find yourself wanting a category called "Urgent" or "To do", that is a flag. If you want to flag something "just so I can find it again", that is a category, or a search. For the wider question of whether to file at all, see [email folders vs search](/blog/email-folders-vs-search/).
+
+### When to look at each one
+
+A category does nothing until you open it, so give each one a time:
+
+| When | Open | And do this |
+| --- | --- | --- |
+| Monday, 9:00 | Your flagged mail | Move any date you can't keep |
+| Tuesday and Friday | Waiting on | Chase what is more than three working days old |
+| Ten minutes before you meet | 1:1 Dana | Pick two things to raise |
+| Friday, after lunch | Read later | Read one, and clear anything a month old |
+| Last Friday of the month | Receipts and admin | Send in your expenses |
+
+### When one flag is not enough
+
+Some emails contain a week of work. Suppose Dana stops mentioning next year's headcount and asks for the whole plan by the 28th. Do what Jeremy Nagel did with his talk, and answer with an earlier date of your own:
+
+> I'll have the headcount plan to you by the 28th. Could I show you a rough version on the 21st, for 20 minutes? It won't be finished, which is when your comments are the most use to me.
+
+Put the 21st in both calendars, then flag the email for the 14th, the day you start. Knowing that Dana will be looking at it a week later should get you going.
 
 ## How to set up color categories in each Outlook version
 
@@ -102,13 +132,11 @@ On Windows, a **Settings** button on the ribbon means new Outlook. Without one, 
 3. **Rename:** **Tags > Categorize > All Categories**, select the category, then **Rename**. Type the new name and select **OK**. Items that already have the category take the new name.
 4. **Quick Click:** **Tags > Categorize > Set Quick Click** lets you choose one default category. Select **OK**. In views that show a category column (turn off the reading pane, or move it below the message list), one click in that column applies it.
 
-Set a shortcut key for "Waiting on", and you can categorize a message without touching the mouse.
-
 ### Categories on a Mac or a phone
 
 Outlook for Mac lets you set and manage categories, and filter the message list by them, according to Microsoft's [list of Mac features](https://support.microsoft.com/en-us/outlook/outlook-for-mac-features).
 
-On a phone, Microsoft documents one route: [Copilot chat](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), which can set and clear categories, in English only. Without Copilot, plan to do category work on a computer. Flags do work on a phone, and the steps are below.
+On a phone, Microsoft documents one route: [Copilot chat](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook), which can set and clear categories, in English only. Without Copilot, plan to do category work on a computer. Flags do work on a phone.
 
 ### How to see everything in one category
 
@@ -124,13 +152,19 @@ A view of your "Waiting on" mail is a simple way to [track emails you are waitin
 
 ### Flags in new Outlook and on the web
 
-Select an email, choose **Flag / Unflag** on the message or the ribbon, then choose when you want a reminder. To see every flagged email, select **Filter > Flagged** above the message list. Both steps are on Microsoft's [organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) page.
+Select an email, choose **Flag / Unflag** on the message or the ribbon, then choose when you want a reminder. Choose the day you will do the work, and put the deadline in the name of the task in To Do: "Write the Acme quote, due Thursday". To see every flagged email, select **Filter > Flagged** above the message list. Both steps are on Microsoft's [organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) page.
 
 ### Flags in classic Outlook
 
 Click the flag column next to a message, or right-click it and choose Today, Tomorrow, This Week, Next Week, No Date or Custom. Each has its own start and due date. "This Week", for example, is due on the last working day of the week.
 
-<!-- quote -->
+**Custom** is the one to learn, because it lets you set a **Start date** and a **Due date** of your own. (On an IMAP account you can't set either.) Our founder explains how far apart the two can be:
+
+> "Time pressure is how much work you have to get done and how quickly you need to do it. We need to factor in not just the due date but also how much time and energy it takes to do the task. Due dates are not the same as 'do dates' (when you should start). A small 5 minute task due in 6 hours and a massive 38 hour long mega-task due in 6 weeks should actually have the same score for time pressure. If I don't start working on both of them today, I'm going to miss the deadline."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Do the sum on his mega-task. Six weeks is 30 working days, so 38 hours means about an hour and a quarter every working day, beginning today. If you have a job like that in your inbox, today is its start date, however far away the deadline looks.
 
 A due date does not promise a pop-up. If you want one, right-click the flag, select **Add Reminder**, check the **Reminder** box, pick the time and select **OK**. A bell on the message [shows that it is set](https://support.microsoft.com/en-us/outlook/training/set-categories-flags-or-reminders).
 
@@ -151,7 +185,7 @@ Each flag becomes a task named after the email subject, with an **Open in Outloo
 
 Flags in shared mailboxes do not come across. For the other limits, and for My Day and calendar entries, read [how to turn an Outlook email into a task](/blog/outlook-email-to-task/).
 
-<!-- cta -->
+> Flagged work has to compete with whatever arrives next. BearlyMail keeps mail that can wait out of sight until your next delivery, at the times you picked, so a do date has a chance. [Try BearlyMail free](/login)
 
 ## Let Outlook apply categories and flags for you
 
@@ -173,9 +207,30 @@ Both tools depend on you using them at the moment you read the message. If you k
 2. In classic Outlook, give your most-used category a shortcut key or make it the Quick Click category.
 3. Put **Waiting on** one click away, with Favorites in new Outlook or a custom Search Folder in classic.
 4. Open Microsoft To Do, confirm the Flagged email list is on, and rename the first few tasks into real actions.
-5. For one week, flag only what you owe and mark flags complete when done. Then check whether the flagged list matches reality.
+5. For one week, flag only what you owe, for the day you will do it, and mark flags complete when done. Then check whether the flagged list matches reality.
+6. Find the biggest job on that list and book your own run-through: 20 minutes with a colleague, a week before it is due.
 
 More guides are on the [Outlook category page](/blog/category/outlook/).
+
+## How BearlyMail does the work of categories and flags
+
+Our own product, BearlyMail, has categories too, and a star where Outlook has a flag. It's an email client that runs in the browser, on top of a Microsoft 365, Gmail or Google Workspace, or Zoho Mail account. What changes is how much of the sorting you do by hand. Here are the five emails from the table again, on a Monday at 9:00.
+
+The request for a revised quote is in Triage, where new mail lands. It is already under "Client: Acme", because you once made a rule for everything from Acme's domain. You star it, which moves it to Action. You plan to write the quote tomorrow, so you snooze it by typing "Tue 9am". That is its do date, and until then you won't see it.
+
+The quote you sent last Wednesday is not in a category you have to remember to open. When you sent it you set "Expect a reply within" to 3 days, and nobody has answered. So it has turned up in Follow Up, with a count of the days. BearlyMail drafts a nudge, you change a word, and you press send.
+
+The invoice is under "Receipts and admin", which you described in one line when you set it up: "invoices, bookings and HR forms". It's due on the 30th. Type "the 25th" and it comes back at 8:00 that morning. The flight confirmation is in the same group and needs nothing, so press E, then Y, to archive it. On the day, open BearlyMail in your phone's browser (there is no app) and search for "my flight to the client workshop".
+
+Dana's message about headcount gets a private note, "ask about the two designers", and a snooze until just before you meet.
+
+That leaves Action, sorted by priority score. The score can tell that an email is urgent, or that it belongs to a project you have described. How many hours the work will take is still for you to judge, so the 38-hour job needs its own start date here too.
+
+Some things stay in Outlook. Nothing is copied to Microsoft To Do or Planner. A star shows up as High importance and not as a flag, and a snooze doesn't show up there at all. There are no pop-ups either, so give a deadline you can't miss an Outlook reminder.
+
+Try it for 7 days without a card. If you stay, Starter is $5 a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 

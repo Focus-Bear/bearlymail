@@ -8,8 +8,8 @@ keywords: [email reminder follow up, gmail nudges, outlook follow up flag, snooz
 imageAlt: "Silver service bell on a reception counter with a blurred waiting room behind it"
 takeaways:
   - "Set the reminder in the same minute you press send, while you still know when you need the answer."
-  - "Automatic nudges (Gmail and Apple Mail) are a safety net. For anything with a deadline, choose the date yourself."
-  - "To pick the date, snooze in Gmail, flag the email in Outlook, or use Remind Me in Apple Mail on a Mac."
+  - "Automatic nudges (Gmail and Apple Mail) are a safety net. For a deadline, choose the date yourself: snooze in Gmail, flag the email in Outlook, or use Remind Me in Apple Mail on a Mac."
+  - "Keep your calendar for the few dates that could cost money or a customer. If every small reminder goes in there, you stop seeing the big ones."
   - "Paid add-ons earn their price with one feature: a reminder on your own date that appears only if nobody has replied."
   - "Every reminder needs a next action written down, such as \"call Sam,\" or you are likely to snooze it again."
 faq:
@@ -21,16 +21,23 @@ faq:
     a: "Partly. Apple Mail resurfaces a sent email after three days without a response, and Gmail suggests emails to follow up on, but you cannot choose the date in either. Add-ons and paid email apps such as Boomerang, SaneBox, Superhuman Mail and our own BearlyMail let you choose the time, and bring the thread back only if no reply has arrived."
   - q: "How many follow-up reminders should I set?"
     a: "Set one per email, and only for emails where something goes wrong if you hear nothing. If you set a reminder for every message, you will start dismissing them without reading. When a reminder appears, act on it, move it once to a specific date, or decide to let the matter drop."
-quote: "My first reminder system had one setting: Monday. Anything I didn't feel like answering got snoozed to Monday, and then on Monday I was flooded. Now I scatter them through the week. A reminder only works if there's room to do something about it when it goes off."
-cta:
-  heading: "Fewer reminders to set by hand"
-  text: "When you send an email from BearlyMail, you choose how long you expect a reply to take: 48 hours, 3 days, a week or your own time. If nobody has answered by then, the thread turns up in your Follow Up view, with no separate reminder to set."
-  inline: "If setting a reminder on every request is the step you keep skipping, a list may suit you better. BearlyMail has a Follow Up view for threads where the next move is somebody else's."
+  - q: "What if they answer by phone or in a meeting?"
+    a: "Write it into the thread the same day: 'Confirming what you said on the phone: you'll sign by the 18th.' That gives you both a record. Then clear the old reminder and set one for the new date. No email app knows about a phone call, so without that line you may end up chasing someone who has already answered."
 ---
 
 The quickest email follow up reminder is one your mail app already has: snooze the thread in Gmail, flag it with a date in Outlook, or use Remind Me in Apple Mail on a Mac. Set it in the same minute you press send. Add a paid tool only if you want a reminder on your own date that appears solely when nobody has replied.
 
 Most emails do not need one. Save reminders for requests where silence would cost you something: a signature, a supplier's price, an approval your team is waiting for. Below are the steps for each app, and [dates and wording to copy](#dates-and-wording-to-copy).
+
+## The calendar that filled up with reminders
+
+Aye Moah was four or five years out of college, with a job at a big company, and managing email took up most of her day. The same was true of Alex, who became her co-founder.
+
+She tried the well-known systems, 43 Folders and GTD. She tried small scripts. She put reminders in her calendar, and the calendar filled up. "We weren't doing our job as much as we were doing inbox management," she said in [an interview with Mixergy](https://mixergy.com/interviews/boomerang-with-aye-moah/).
+
+So the two of them built something for themselves. It took an email out of the inbox, under a label called Boomerang, and a timer put it back. They showed friends, and the friends asked for it. It went out free, and users asked for a PayPal button so that they could donate. By the time of the interview, she said, the company was bringing in between 8 and 9 million dollars a year.
+
+We make a competing product, and we think they got the main thing right. An email that needs you on the 15th should leave your inbox today and come back on the 15th. Gmail has since added a snooze of its own, so that part no longer costs anything.
 
 ## Which reminder should you use?
 
@@ -41,6 +48,8 @@ Most emails do not need one. Save reminders for requests where silence would cos
 | The follow-up is a real task with steps | A task in your to-do app with a link or note | Yes |
 | You chase dozens of people a week | An add-on that checks for a reply | Yes |
 | Missing the date could cost money or a customer (a renewal, a bid, a filing) | A calendar entry as well as any of the above | Yes |
+
+Keep the calendar for that last row. Once it is full of reminders, as Moah's was, the renewal looks the same as "ask Priya about the font."
 
 ## How to set a follow-up reminder in Gmail
 
@@ -98,11 +107,11 @@ The built-in options share a gap. You can have a reminder on your own date, or a
 - **Boomerang** is an add-on for Gmail and Outlook. It can return an email to your inbox on a set date, either in every case or only if nobody has replied. The [Gmail version](https://www.boomeranggmail.com/subscriptions.html) is free for 10 message credits a month. Unlimited credits cost $4.98 a month for a personal Gmail address, or $14.98 for a Google Workspace address, both billed annually.
 - **SaneBox** works with most email accounts and has reminders for messages that get no reply by a time you set. The [cheapest plan](https://www.sanebox.com/) costs $5.42 a month billed annually, or $9.49 month to month. It covers one email account and [any two features](https://www.sanebox.com/help/202-what-do-i-get-with-the-snack-subscription), and reminders can be one of them.
 - **Superhuman Mail** is a full email app for Gmail and Outlook that includes reminders if nobody replies by a chosen date. At [$25 a month per user, billed annually](https://superhuman.com/plans/mail), it makes little sense for reminders alone.
-- **BearlyMail** is our own product, an email client for Gmail, Microsoft 365 and Zoho Mail. As you send, you choose how long you expect a reply to take. The box starts at 48 hours, or next Monday on a Friday, and you can clear it when you don't need an answer. If the time passes without a reply, the thread appears in the Follow Up view, where BearlyMail can draft the nudge for you to edit. Plans start at $5 a month after a 7-day trial. It is a whole email app too, so don't switch for the reminders alone.
+- **BearlyMail** is our own product, an email client for Gmail, Microsoft 365 and Zoho Mail that asks, each time you send, how long you expect a reply to take. Plans start at $5 a month after a 7-day trial. It is a whole email app too, so don't switch for the reminders alone. [How it works](#how-bearlymail-sets-the-follow-up-reminder-for-you) is at the end of this article.
 
-Before you pay, try the free route for two weeks and count how often you missed something. Someone who chases three people a week does not need a tool. Someone who chases thirty might. Any add-on also needs access to your mailbox, so read its privacy policy, and get a yes from IT before you connect a work account.
+Boomerang's first users offered to pay before anybody asked them to. To find out whether you would, try the free route for two weeks first, and count how often you missed something. Someone who chases three people a week does not need a tool. Someone who chases thirty might. Any add-on also needs access to your mailbox, so read its privacy policy, and get a yes from IT before you connect a work account.
 
-<!-- cta -->
+> If setting a reminder on every request is the step you keep skipping, a list may suit you better. BearlyMail has a Follow Up view for threads where the next move is somebody else's. [Try BearlyMail free](/login)
 
 ## The habit: decide at the moment you send
 
@@ -125,9 +134,15 @@ A reminder that says "Re: Invoice 1182" makes you work out the problem again, so
 | An invoice | The day after it is due | "Unpaid: resend with the invoice attached" |
 | A request for a favor | A week later | "One reminder, then leave it" |
 
-Microsoft To Do lets you rename a flagged email, and a custom flag in classic Outlook takes your own text (not on IMAP accounts). In other apps, add the line to your calendar or task list. For more situations, see [how long to wait before following up](/blog/how-long-to-wait-before-following-up/).
+Microsoft To Do lets you rename a flagged email, and a custom flag in classic Outlook takes your own text (not on IMAP accounts). In other apps, add the line to your calendar or task list. Pick an hour as well as a day. A reminder that comes back at 9:00, before your first meeting, gets dealt with. One that comes back at 5:45 on a Friday gets snoozed. For more situations, see [how long to wait before following up](/blog/how-long-to-wait-before-following-up/).
 
-<!-- quote -->
+A reminder really needs three things: when you last wrote, when you'll write next, and a note. Jeremy Nagel, who founded BearlyMail, uses the same three outside work:
+
+> "Recently I have been experimenting with a systematic approach to staying in touch with old friends. Everything is easier to manage in a spreadsheet. As a starting point, I put in dates for when I last contacted them and when I plan to reach out as well as happy memories from the past and notes from recent interactions to jog my memory."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+His columns work for clients who have gone quiet too. "Last spoke in October, write on January 12, ask how the warehouse move went" is a much better reminder than a name.
 
 ### Work through them in one sitting
 
@@ -139,6 +154,24 @@ Pick one time, such as the end of your morning email session. For each reminder:
 4. If it no longer matters, let it go.
 
 Allow yourself to move a reminder once. If it comes back a second time and you still want to push it, there is a decision underneath that you are avoiding. Call, ask someone else, or drop it.
+
+### When nine of them come back on the same Friday
+
+It will happen after a bad week or a few days off. Pushing all nine to Monday only gives you a bad Monday. Go down the list with one question: what goes wrong if this waits until next week?
+
+- **Three can't wait.** The order form that expires on Monday, the visa letter, the client who can't start. Chase those today, by phone if you can.
+- **Four can wait.** Give each one its own day next week.
+- **Two can go.** You can't say what would go wrong, so delete the reminder.
+
+### When they answered somewhere else
+
+Sam told you on the phone that he'll sign by the 18th. Your email app didn't hear it, so the reminder will come back as if he had said nothing. Put his answer in the thread while you still remember it:
+
+> Hi Sam,
+>
+> Confirming what you said on the phone: you'll sign by the 18th, and we'll place the order the day after.
+
+You both have a record now. Clear the old reminder, and set a new one for the morning of the 19th.
 
 ## What to send when the reminder appears
 
@@ -165,10 +198,31 @@ And a reminder tells you nothing about why someone went quiet. After two follow-
 3. Flag it, snooze it or put it in your calendar, with a date that leaves room to act.
 4. Turn on Gmail nudges or check Apple Mail's Follow Up Suggestions as a backstop.
 
-That takes less than five minutes. More guides are in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+That takes less than five minutes, and unlike Moah you don't have to start a company to do it. More guides are in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+
+## How BearlyMail sets the follow-up reminder for you
+
+In BearlyMail, setting the reminder is part of sending the email. It's our own product: a web-based email client that sits on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Whenever you send, reply or forward, there is a box marked "Expect a reply within", and it takes the answers to the two questions from earlier.
+
+**What happens if I never hear back?** Nothing much, you decide, so you clear the box. The thread is archived as you send, and there's no reminder to dismiss next week. If you leave the box alone it says 48 hours, or next Monday when it's Friday.
+
+**When would that start to hurt?** Sam's order form is due on the 20th, so you type "the 15th". When you send, the thread goes out of sight. Each thread can carry a private note, which only you see, and that's the place for the line you would have put in the reminder: "Not signed: call Sam". If Sam answers, you'll find the thread in Action. If the 15th arrives and he hasn't, you'll see him in Follow Up, and how long it has been.
+
+Then comes the one sitting. You open Follow Up, take the threads from the top, and have BearlyMail draft a polite nudge for each. After you've edited them you can send them singly, or up to 20 in one go. Whatever no longer matters, you archive.
+
+It won't suit everybody. Pick something else if:
+
+- **You're happy with your inbox and only want reminders.** Boomerang or SaneBox will add them to the app you have.
+- **You need something that makes a noise.** BearlyMail has no sounds or pop-ups, so put the filing date in your calendar.
+- **Your phone is your main mailbox.** BearlyMail opens in the phone's browser, and there is no app to install.
+
+A 7-day trial comes first, with no card needed. Then it's $5 a month for Starter. If you do nothing when the trial ends, you keep the email client, and the AI handles 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Mixergy. [The story behind Boomerang](https://mixergy.com/interviews/boomerang-with-aye-moah/). Interview with Aye Moah (transcript).
 - Google (2026). [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges) and [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en). Gmail Help.
 - Microsoft (2026). [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up), [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox), [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) and [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook). Microsoft Support.
 - Apple (2026). [Mark emails to revisit later in Mail on Mac](https://support.apple.com/guide/mail/mark-emails-to-revisit-later-mlhlp1052/16.0/mac/27), [Manage notifications from Mail on Mac](https://support.apple.com/guide/mail/manage-notifications-mlhlc8ab2bf1/mac) and [Use mailboxes to organize email messages on your iPhone or iPad](https://support.apple.com/en-us/104971). Apple Support.

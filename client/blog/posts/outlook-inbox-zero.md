@@ -12,6 +12,7 @@ takeaways:
   - "Flag work that takes longer than two minutes, then archive the message. The flag puts it on a task list."
   - "To archive with one key, press Backspace in classic Outlook or E on the web. In new Outlook, give a Quick Step a shortcut."
   - "Process at set times and let mail collect in between. Reaching zero once a day, or even once a week, is enough."
+  - "After a bad week, do not catch up message by message. Flag what is open, archive everything older than yesterday and process the rest."
 faq:
   - q: "How do I get to inbox zero in Outlook?"
     a: "Search the backlog for requests and bills that are still open and flag them. Then archive everything older than a cutoff date. Open each remaining message once and decide: delete it, reply if it takes under two minutes, forward it to the right person, or flag it for later. After the decision, archive the message, so that the inbox only holds undecided mail."
@@ -23,20 +24,25 @@ faq:
     a: "Usually, yes. Focused Inbox splits the inbox into two tabs, so you have two lists to empty. If you like the split, treat Focused as the inbox you process several times a day, and clear Other in one quick pass at the end of the day. The mobile app has its own setting for it."
   - q: "Is inbox zero worth it in Outlook?"
     a: "It helps if you lose track of requests among mail you have already read. It is less useful if you keep a reliable task list already, or if sorting mail becomes a way to postpone harder work. Try it for two weeks. If the processing takes longer than the time it saves you searching and rereading, use a lighter system."
-quote: "A pile of flagged email is where my enthusiasm runs out. Finding them was the fun part, and now they're just work. What gets me through is a timer, because 'do this until it rings' is far less overwhelming than 'do all of this'."
-cta:
-  heading: "Give each email session a clear pile to work through"
-  text: "BearlyMail runs on top of your Outlook or Microsoft 365 account. New mail waits in a Triage view, and the emails you star move to a separate Action view sorted by priority, so undecided mail and owed work stay apart."
-  inline: "The awkward part of two or three passes a day is the mail that lands between them. BearlyMail holds non-urgent email until your next chosen delivery time and lets the high scorers through."
 ---
 
 To reach inbox zero in Outlook, archive the backlog in one move, then give every recent message one decision: delete it, answer it, pass it on, or flag it for later. After the decision, archive it. The inbox then holds only mail you have not looked at yet, and the work you still owe lives on a task list.
 
 Two Outlook features make this quick: Quick Steps, which bundle several actions into one click or shortcut, and flags, which feed Microsoft To Do. Allow 30 minutes for the first session.
 
+## 14,000 emails gone, and no claim to zero
+
+On June 17, 2025, the count stood at more than 14,000. That is how many emails Sean Endicott, a news writer at Windows Central, had cleared out of his Outlook. The pile had started at more than 10,000, and it nagged at him.
+
+[He cleared 10,767 of them in a single week](https://www.windowscentral.com/software-apps/how-i-deleted-10-767-emails-in-one-week-with-outlook) with Sweep, which works through the mail one sender at a time. He also wrote rules and took himself off mailing lists.
+
+He doesn't say that he reached zero. Clearing a pile is a different job from keeping an inbox empty. A clear-out deals with last year. It does nothing about the email that arrives tomorrow at 8:05, and what you do with that one decides whether the pile comes back. The rules and the unsubscribing were the part of his work that looked ahead.
+
+This guide leans the same way. One of its six steps is about the old mail. The other five are about tomorrow at 8:05.
+
 ## What inbox zero in Outlook means
 
-For Outlook, a practical definition is: **no message stays in the inbox after you have read it.** A message you flagged and archived counts as processed. So does one you deleted without replying. Here is one pass through a made-up work inbox:
+For Outlook, a practical definition is: **no message stays in the inbox after you have read it.** A message you flagged and archived counts as processed. So does one you deleted without replying. Here is one pass through an ordinary work inbox:
 
 | What arrived | Decision | Where it ends up |
 | --- | --- | --- |
@@ -64,7 +70,7 @@ Do not process 4,000 old messages one by one. Microsoft's guide tells anyone wit
 
 Every account [has an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) or can be given one, and what you put there still turns up in search. At work, a retention policy can apply to that folder too, so ask IT whether old mail is deleted from it.
 
-For searches you can paste in, or if you want to delete part of the pile to save space, see [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/).
+For searches you can paste in, or to delete old mail sender by sender as Endicott did, see [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/).
 
 ## Step 2: Set up two Quick Steps
 
@@ -119,6 +125,10 @@ Open the first message and ask one question: what does this need from me?
 4. **More than two minutes.** Use Later.
 5. **Nothing until a date.** In new Outlook and on the web, [snooze it](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and it returns as new mail at the time you choose. Classic Outlook has no snooze for mail, so flag it with a date.
 
+A Later that came from a customer deserves half a minute before you archive it, so that nobody sits and wonders whether you saw it:
+
+> Thanks, Elena. You'll have the quote for the extra 40 seats by 4:00 today. If you need a figure for a meeting before then, tell me and I'll send a range.
+
 Then take the next message, in order. If you are tempted to skip one because it is awkward, that is a Later: flag it and move on. [The 4 Ds of Email Management](/blog/4-ds-of-email-management/) works through the hard cases.
 
 ## Step 5: Work from the flag list
@@ -140,19 +150,38 @@ There are two limits: only flags in your primary mailbox sync, so shared mailbox
 
 You do not need to be at zero all day. Microsoft's guide suggests putting time for messages on your calendar like any other appointment. Try two or three passes a day, at times your colleagues can live with. Whether fewer checks also lower stress is less settled, and [Email Batching](/blog/email-batching/) goes through the studies.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, works through his own mail in batches. These are his numbers:
+
+> "On average it takes me 25 minutes to process my inbox in my morning batch. On Mondays it's longer because I have emails from the weekend to deal with."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Use that as a first guess. Book 25 minutes for your morning pass and 40 on Mondays, and correct both after two weeks, when you know your own numbers.
 
 If your days are unpredictable, aim for zero once a week, on Friday afternoon for example. In between, skim for anything that cannot wait and leave the rest.
 
-<!-- cta -->
+> How many passes do you need? It depends on how much mail you get. BearlyMail has a Stats page with your emails per day, how they split by category, and your average reply time. [Try BearlyMail free](/login)
 
 ## Where inbox zero in Outlook goes wrong
 
 - **Too many folders.** If Finished asks you to choose among twenty folders, you will stop using it. One Archive folder and search is enough for most mail.
 - **Using read and unread as a to-do list.** Microsoft's guide calls the unread state unreliable, because moving to the next message, or a glance on your phone, marks mail as read. Use flags.
 - **Sorting in place of working.** If the inbox is empty and the flag list has not moved in three days, do two flagged items before you process any more mail.
-- **Too much mail that should never arrive.** If most of a session goes on newsletters and notifications, fix that first with [Outlook rules](/blog/best-outlook-rules/).
+- **Too much mail that should never arrive.** If most of a session goes on newsletters and notifications, fix that first with [Outlook rules](/blog/best-outlook-rules/). Endicott was once subscribed to more than 100 websites. Count yours before you blame your discipline.
 - **It makes you anxious.** The count can become one more thing to fail at. If that happens, one of the [alternatives to inbox zero](/blog/inbox-zero-alternatives/) may suit you better.
+
+## When a week gets away from you
+
+You travel, or a deadline eats the week, and on Thursday there are 190 emails in the inbox. Don't open the first one. Do step 1 again with a much shorter cutoff:
+
+1. Read down the senders and subjects without opening anything, and flag whatever still needs you. Then search for your manager and your three biggest customers, in case you skimmed past one.
+2. Archive everything older than yesterday.
+3. Process what is left, one decision each.
+4. Send a line to anyone on the flag list who has waited since Monday:
+
+> I've been out of my inbox since Monday and I'm catching up today. You'll have an answer by noon tomorrow.
+
+You are back at zero the same day, and if you did miss something, search will find it in the archive. The price is that you may never read about a webinar that took place on Tuesday.
 
 ## Your first session
 
@@ -164,10 +193,35 @@ Block 30 minutes and divide them like this:
 - **10 minutes:** process from the top. If you do not reach zero, pick up at the same place tomorrow.
 - **2 minutes:** open the flag list and choose the one item you will do first.
 
+For the rest of the week, do your two or three passes and change nothing. On Friday, look at three things:
+
+- **How long did a pass take?** Book that much time next week.
+- **How many flags are open?** If there are more than 20, some are probably things you won't do. Tell the people who are waiting, and clear those flags.
+- **Which sender did you archive most often?** Write your first rule for that one.
+
 Once the method feels normal, our [14 Outlook tips](/blog/outlook-email-management-tips/) cover the smaller things around it, such as search folders and delayed sending.
+
+## How BearlyMail helps you reach inbox zero with an Outlook account
+
+The six steps work with nothing but Outlook, and your company may not allow you to connect anything else to its mail, so check that first. If you may, this is what the same method looks like in BearlyMail. It's our own product, an email client that opens in your browser and sits on top of Microsoft 365, Google Workspace, Gmail or Zoho Mail. Zero here means an empty Triage, the tab where new mail waits for a decision. Take the thirteen messages from the table at the top, on a Tuesday.
+
+At 9:00 the first delivery is in. BearlyMail holds mail that isn't urgent and brings it two to four times a day, at times you set, so you're looking at a batch that has an end. Urgent mail is let through early.
+
+The customer who wants 40 more seats is likely to be near the top, because the list is sorted by priority. Star the thread, and BearlyMail drafts a reply for you to edit. Promise the quote by 4:00, tick "I still need to take action" and send. The thread then stays in Action until the quote has gone out.
+
+"Can you confirm Thursday at 2?" needs one line and no answer. Clear the time under "Expect a reply within", press send, and the thread is archived. The supplier's question goes to finance with that time left at 48 hours. If finance says nothing, the thread turns up in Follow Up, which replaces the flag on your sent message from step 4.
+
+The candidate's work sample can wait, so snooze it by typing "Thu 9am". That leaves the newsletter, the CC and six ticket updates. Archive All takes the tickets as a group. E, then Y, does the others, and all of it is archived in Outlook as well.
+
+One message is left: the invitation. Accept that in Outlook, because BearlyMail doesn't work with Outlook calendars. Outlook is also better if you run your day from To Do. A flag gets there, and a BearlyMail star doesn't. It only shows in Outlook as High importance, and the snooze doesn't show there at all.
+
+Your first 7 days cost nothing, and we don't ask for a card. After that it's $5 a month for the Starter plan, or the AI handles 100 emails a month without one.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Endicott, S. (2025). [How I deleted 10,767 emails in one week with Outlook](https://www.windowscentral.com/software-apps/how-i-deleted-10-767-emails-in-one-week-with-outlook). Windows Central.
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook).
 - Microsoft Support. [Automate common or repetitive tasks with Quick Steps in Outlook](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook).
 - Microsoft Support. [Archive in Outlook for Windows](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows).

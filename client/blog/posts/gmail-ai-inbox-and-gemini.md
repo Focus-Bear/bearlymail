@@ -10,7 +10,7 @@ takeaways:
   - "AI Inbox is a separate Gmail view of suggested to-dos and topics. In December 2026 it is a beta on paid plans, for the US and in English."
   - "On work accounts, Google lists it for the Standard and Plus editions of Business and Enterprise. Every edition of either has thread summaries and Help me write."
   - "AI Inbox reads only the Primary tab and ignores anything archived, muted or snoozed, so it does not rank your whole inbox."
-  - "Gemini pauses for your approval before it sends an email, shares a file or changes anything."
+  - "Gemini asks before it sends, shares or changes anything. Let it draft the routine replies, and write the personal ones yourself."
   - "Most of this depends on the smart features settings. An administrator can set the defaults for a work account, and in the EEA, Japan, Switzerland and the UK they start off."
 faq:
   - q: "What is AI Inbox in Gmail?"
@@ -23,14 +23,11 @@ faq:
     a: "Use a computer. Under Settings, See all settings, General, find Google Workspace smart features and click Manage Workspace smart feature settings. Turn off Smart features in Google Workspace, and save. That removes several features together, including AI writing help in other Workspace apps. To hide only AI Inbox, uncheck Show AI Inbox on the Inbox settings tab."
   - q: "Does Gemini send emails on its own?"
     a: "Google says no. On eligible work accounts you can hand Gemini a to-do from AI Inbox, and it stops for your approval before it sends an email, shares a file or changes anything. It also refuses to-dos where you would agree to terms, open an account, approve something or pay. Read every draft before you send it, because it goes out under your name."
-quote: "Being told I replied fast gives me a ridiculous amount of pleasure, so a button that writes replies would be a bit dangerous in my hands. I could clear twenty easy emails and feel wonderful. Point it at the one you've been avoiding. A mediocre first draft is a lot easier to face than a blank reply."
-cta:
-  heading: "Put the whole inbox in order"
-  text: "BearlyMail holds non-urgent email and delivers it at times you choose, while mail scoring 75 or more comes straight through. It also summarizes threads and drafts replies, and a draft is sent only when you press send. Try the Gemini features you have first."
-  inline: "BearlyMail ranks the mail itself. Each message in the Gmail account you connect gets a priority score, and the ones you star go into a to-do view of their own."
 ---
 
 The Gmail AI Inbox is a separate view that pulls suggested to-dos and topic summaries out of your Primary mail. As of December 2026 it is a beta, in the US and in English only, and on work accounts Google lists it for the Standard and Plus editions of Business and Enterprise. The simpler Gemini features, thread summaries and Help me write, come with every Business and Enterprise edition, and with free personal accounts too.
+
+The surprise is how much of your mail it never looks at. It skips attachments, everything in the Updates tab, and whatever you have archived or snoozed ([the full list](#what-ai-inbox-leaves-out)). So read it as a digest, and keep your inbox. There is also one kind of email Gemini shouldn't write for you, and [a Google commercial showed which](#what-gemini-should-not-write-for-you).
 
 This guide follows Google's own pages. They have changed several times this year and contradict each other on a few points, which we flag. Look in your own account before your company pays for a higher edition.
 
@@ -94,7 +91,7 @@ Gmail has had a version of the second approach for years, with no AI plan needed
 
 Some third-party tools take the second approach too, including BearlyMail, our own product. They need access to your mailbox, so on a work account ask your IT team first, and compare the price with what your current edition already gives you. We cover other options in [the best email clients for Gmail accounts](/blog/best-email-client-for-gmail/), and [what an AI inbox is](/blog/ai-inbox/) looks at the wider field.
 
-<!-- cta -->
+> AI Inbox picks items out of your mail. BearlyMail ranks the mail itself, so that a question from legal sits above a webinar invitation, and both are still there. [Try BearlyMail free](/login)
 
 ## What each Gemini feature in Gmail does
 
@@ -138,7 +135,36 @@ Specific prompts give you less to fix. "Decline the Tuesday meeting, offer Thurs
 
 With an eligible plan, type a plain question in the search box, such as "When is the next meeting with my manager?", and press Enter. The answer appears above the results. Operators such as `is:unread` or `from:` [turn the AI answer off](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop) for that search, which is handy when you want a plain list.
 
-<!-- quote -->
+Search is also the place for the question you don't want to ask a colleague a third time. Jeremy Nagel, who founded BearlyMail, sees both sides of that:
+
+> "Now that we've all got access to seemingly omniscient AI chatbots, asking questions is easier than ever. The barrier of 'is this a silly question?' gets removed entirely. Obviously we can't trust AI on its own."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So ask "What did I promise the Denver office?" as often as you like. Then open the email the answer came from, because your reply goes out under your name.
+
+## What Gemini should not write for you
+
+"I'm pretty good with words, but this has to be just right," a father says. His young daughter wants to write to her hero, the hurdler Sydney McLaughlin-Levrone, and he asks Gemini to help with the letter.
+
+They were a family in a commercial. Google ran "Dear Sydney" during the 2024 Paris Olympics, and said it had tested well. Then the reactions came in. To many viewers it handed a very personal job to a machine, and Alexandra Petri of the Washington Post confessed in print to wanting to hurl a sledgehammer at the TV because of it. The ad lasted about a week. On August 2, Google [pulled it from its Olympics rotation](https://www.hollywoodreporter.com/business/digital/google-pulls-dear-sydney-gemini-ai-ad-olympics-1235965087/). Not everyone minded, and in ad-tracking data it [scored fairly well](https://fortune.com/2024/08/02/google-chatbot-artificial-intelligence-gemini-advertisement-olympics-dear-sydney/). The ones who did mind had found a line worth drawing in your own mailbox.
+
+A colleague's mother dies. Someone stays until 9:40 at night so that your launch can go out. You make a mistake, and a customer pays for it. Help me write will draft all three emails, and each of those readers would be sorry to find out.
+
+So here is a rule to work with: if the reader would be hurt to learn how the email was written, write it yourself. If they would shrug, let Gemini start it.
+
+| Let Gemini start it | Write it yourself |
+| --- | --- |
+| Moving Thursday's call to 3:00 | Condolences |
+| Telling a supplier that the document arrived | Thanks for something a person did for you |
+| A no to a webinar invitation | A no to someone who interviewed with you twice |
+| A status update from your own notes | An apology for your own mistake |
+
+If you don't know how to begin the ones on the right, begin with something only you saw:
+
+> Marcus, you were still answering the customer at 9:40 last night, and the launch went out because of it. Thank you. I've told Ana.
+
+**Proofread** can look at it afterward, since it suggests changes and leaves the writing to you. The cases in between are in [should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/)
 
 ## How to turn Gemini off in Gmail
 
@@ -174,9 +200,9 @@ If you are choosing between ecosystems, we compare them in [Gemini vs Copilot fo
 
 ## Try it before you rely on it
 
-Summaries and drafts take about ten minutes to test. Open one long thread and use **Summarize this email**, then read the thread and see what the summary missed. Draft one real reply with Help me write and count how many edits it needs.
+Summaries and drafts take about ten minutes to test. Open one long thread and use **Summarize this email**, then read the thread and see what the summary missed. Draft one routine reply with Help me write and count how many edits it needs. Keep your Dear Sydneys out of the test.
 
-AI Inbox needs longer. For three working days, go through your normal inbox as usual, then compare your list with its to-dos and fill in a table like this one (the entries are invented):
+AI Inbox needs longer. For three working days, go through your normal inbox as usual, then compare your list with its to-dos and fill in a table like this one:
 
 | Day | To-dos it listed | On your list, but missing | What the miss would have cost |
 | --- | --- | --- | --- |
@@ -188,10 +214,28 @@ If the last column names a client, money or a deadline, keep reading the normal 
 
 More Gmail guides are in the [Gmail category](/blog/category/gmail/).
 
+## How BearlyMail puts the whole inbox in order
+
+AI Inbox answers "What have I missed?" BearlyMail works on the other question from the comparison above, "What should I open first?" It is our own product, an email client that runs in the browser on top of a Gmail or Google Workspace account, or one on Microsoft 365 or Zoho Mail. Here is how the three days in that table would go.
+
+On Monday, legal's question about clause 4 arrives. You have listed that contract among your current projects, under Settings, Guide Our AI, and the closer an email is to something on that list, the higher it scores. Triage, the screen for new mail, opens on the high scores and says how many there are, such as "6 of 71". You star the question. It moves to Action, the list of what you owe people, and gets a star in Gmail too. If the score had been wrong, you could have clicked it, read the reasons and corrected it.
+
+Tuesday is the quiet day, and BearlyMail helps keep it quiet. Newsletters, receipts and tool notices are held back and arrive together, two to four times a day, at times you choose. An email that scores 75 or more, or that can't wait, is there within minutes. The low scores sit behind "Show all emails", in order, for when you want to check them.
+
+On Wednesday the supplier's new price is still inside a PDF, and you still have to open it. But the email itself is on your list, even though the digest left it out. If you need a day to think, type "Thu 10am" into snooze. Once you've answered, set "Expect a reply within" to 3 days, and if the supplier has said nothing by then, the thread turns up in Follow Up.
+
+Open any thread and you'll find a suggested reply, even under bad news from a colleague. Ignore that one and write your own. A draft is only sent when you press send.
+
+If all you want is summaries and drafts, you have those in Gmail and don't need us. BearlyMail is a second window to read your mail in, with no phone app and no alerts. If the order of your inbox is what bothers you, try it for 7 days without a card. Then it is $5 a month for Starter, or nothing, with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
-All pages checked in December 2026.
+All product pages checked in December 2026.
 
+- The Hollywood Reporter (2024). [Google pulls "Dear Sydney" Gemini AI ad from Olympics coverage after controversy](https://www.hollywoodreporter.com/business/digital/google-pulls-dear-sydney-gemini-ai-ad-olympics-1235965087/).
+- Fortune (2024). [Google scraps its Olympic Gemini ad after viewers revolt against its dystopian theme](https://fortune.com/2024/08/02/google-chatbot-artificial-intelligence-gemini-advertisement-olympics-dear-sydney/).
 - Google (2026). [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en) (the availability table). Gmail Help.
 - Google (2026). [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) (features by edition). Gmail Help.
 - Google (2026). Organize & manage emails with AI Inbox: [computer](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Android](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DAndroid), [iPhone and iPad](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DiOS). Gmail Help.

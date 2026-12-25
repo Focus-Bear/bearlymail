@@ -8,6 +8,7 @@ keywords: [adhd techniques for email work organization, adhd at work email, adhd
 imageAlt: "A laptop, pen, sticky notes and an open address book with tabs on a wooden desk, seen from above"
 takeaways:
   - "Use three short email sessions tied to fixed points in the workday, each with one job: sort, reply, close."
+  - "Tell people where you slip, and what to do about it, before it happens. You don't have to mention ADHD."
   - "Agree with your manager on reply times and a route for real emergencies before you go quiet."
   - "Confirm spoken requests by email yourself, so they end up on the one list of what you owe."
   - "Uninterrupted work time and written instructions are both accommodations you can ask for formally, and a short email is enough to start."
@@ -23,11 +24,6 @@ faq:
     a: "Three short sessions with one job each. Sort for 15 minutes after your first focused task, reply for 30 minutes after lunch, and spend the last 15 minutes sending holding replies and writing down tomorrow's first email task. Tie each session to something that already happens, and set an alert as a backup. If your role needs faster answers, keep the jobs and add short checks."
   - q: "What should I do when my email routine falls apart?"
     a: "Use the fallback version: ten minutes, once, looking only for messages from your manager and main clients, and for anything due today or tomorrow. Everything else waits. Go back to the normal routine at the next session, without trying to catch up first. Building the bad-day version in advance keeps one missed day from becoming three missed weeks."
-quote: "Hyperfocus isn't picky. During a stressful time I'd open my email as soon as I woke up, and the next thing I knew, half the day was gone. I'd have been thrilled to get that sort of attention for something that mattered. These days exercise and journaling get to go first."
-cta:
-  heading: "Three sessions, with less to sort in each"
-  text: "In BearlyMail, Triage holds new mail for your sort session, Action holds the starred emails you owe, and Follow Up shows the threads where you are waiting on someone. If IT controls which apps can connect to your work account, ask them first."
-  inline: "Once you have agreed on reply times, BearlyMail can match them: non-urgent email arrives at the two, three or four times a day you set, and email with a priority score of 75 or more comes through immediately."
 ---
 
 ADHD work email is easier to manage when the workday carries the structure for you. Use three short sessions at fixed points in the day, give each one a single job (sort, reply, close), and agree with your manager on how fast you reply and how to reach you in an emergency. Add a ten-minute version for bad days, so one rough morning does not end the routine.
@@ -36,11 +32,19 @@ To start now, put one repeating 15-minute sort session in your calendar, with an
 
 This is general information, not medical or legal advice.
 
+## The chief executive who tells people what he's bad at
+
+David Bernstein ran a nonprofit when he wrote [an article for ADDitude](https://www.additudemag.com/putting-my-strengths-to-work/), an ADHD magazine. His job was strategy, teams, public speaking and fundraising. The line under the headline is just as open about the rest: he will also "zone out in meetings and forget to send e-mails".
+
+For a long time he took slips like those to be a flaw in his character. Then, in his early thirties, he read a book about adult ADHD and had what he calls an 'aha moment'. When he wrote the article he had still never been formally diagnosed. Over time he had built the job around what he does well. He kept the strategy and the relationships, and left nearly all of the finance and operational work to someone else in the office. He says this depends on being open, with everyone he works with, about his weak points.
+
+You probably can't give away the budget, and you don't have to tell anybody that you have ADHD. The part to copy is smaller: say where you slip, and what people should do when it happens. The routine below doesn't work without that. Your manager can't call you about an emergency if nobody has told her that you've stopped watching the inbox.
+
 ## Why is work email hard to manage with ADHD?
 
 Work email hands you unplanned tasks all day and leaves you to rank, schedule and remember them. Planning and holding things in mind are among the skills that studies find harder, on average, for people with ADHD. Our [guide to ADHD email management](/blog/adhd-email-management/) goes through that research and its limits.
 
-You may be judging yourself harder than your manager does. When [134 adults diagnosed with ADHD](https://pubmed.ncbi.nlm.nih.gov/33528652/) filled in questionnaires about work, the problems that stood out were not meeting their own standards or potential. Poor evaluations and job loss were less common. That was their own account, so it cannot tell you what your colleagues have noticed. The three questions for your manager, further down, can.
+Bernstein is not alone in taking it personally, and you may be judging yourself harder than your manager does. When [134 adults diagnosed with ADHD](https://pubmed.ncbi.nlm.nih.gov/33528652/) filled in questionnaires about work, the problems that stood out were not meeting their own standards or potential. Poor evaluations and job loss were less common. That was their own account, so it cannot tell you what your colleagues have noticed. The three questions for your manager, further down, will at least tell you what is expected of you.
 
 ## A workday email schedule with three sessions
 
@@ -54,7 +58,23 @@ Each session has one job. When you sort, reply and plan in the same sitting, a t
 
 That makes an hour a day. If your job sends you more email than an hour can cover, lengthen the reply session first.
 
-<!-- quote -->
+The schedule only holds if email stays out of the rest of the day, and a dull meeting with a laptop open is an easy place for it to leak back in. Jeremy Nagel, who founded BearlyMail and has ADHD, used to believe that a second screen was the only way to get through boring work:
+
+> "I used to think that there was no other way for me to do boring tasks. Reading neuroplasticity research on the trainability of focus (focus is a muscle), changed my mind. For the last 2 years, I have completely stopped double screening and listening to anything except instrumental music. This also includes not reading emails during meetings and so on. It was uncomfortable at first but now I'm used to it and the quality of my work is so much better."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Start with one meeting a day. Close the lid, keep a pen for the thing you suddenly need to email somebody about, and send it in the next session.
+
+### What one Tuesday looks like
+
+Picture an analyst with a quarterly report due on Friday. Her manager is called Jo.
+
+- **10:00, sort.** Twenty-two new emails. Fifteen are archived, three get a one-line answer and four get a flag. One of the four is Jo, who needs the sales figures by Thursday. The analyst does not open the spreadsheet. The timer ends, and she goes back to the report.
+- **1:00, reply.** Jo's deadline is the nearest, so Jo goes first. The figures take 18 minutes. Two more flags get their answers before the half hour is up.
+- **4:30, close.** Six new emails since lunch, and one is from a client who wants a call this week. She sends one line, "I'll come back to you with times tomorrow morning", and flags it. Tomorrow's first email task goes on a sticky note: *times for the client call*.
+
+Email took an hour. Jo got her figures two days early, and the report got the rest of the day.
 
 ### Tie each session to something that already happens
 
@@ -76,6 +96,7 @@ Two things follow for your routine. Get the agreement with your manager first, b
 2. **Archive and search.** Filing every message is one more decision each time, and the case for [folders over search](/blog/email-folders-vs-search/) is weak. Keep any folders your employer's record-keeping rules require, and archive everything else.
 3. **Move real work out of the inbox.** If an email needs more than a few minutes, book the time in your calendar and put the subject line in the entry. The inbox [makes a poor to-do list](/blog/email-to-do-list/), because it is sorted by when things arrived.
 4. **Turn spoken requests into email.** After a hallway conversation, send two lines: "Just confirming: you need the draft by Wednesday, and Sam reviews it first. Did I miss anything?" You now have a written record you can flag.
+5. **Give somebody else the last step.** One of the emails Bernstein forgot had been drafted for him by his own staff. All it needed was sending. If anyone prepares work for you, say so in advance: "Once I've said yes, please send it yourself and copy me. If you haven't heard from me by 3:00, ask." It is a small request, and it is easier to make before something has gone missing.
 
 ## Agree on email expectations with your manager
 
@@ -93,17 +114,29 @@ The script gives a reason, a promise and an emergency route. It does not mention
 
 ### If the answer is "we need you responsive"
 
-Offer a smaller version: one protected 90-minute block a day, with normal checking around it. Suggest a two-week trial and a date to review it. If the whole team is stuck in fast-reply mode, [team email norms](/blog/team-email-norms/) has agreements that help everyone.
+Offer a smaller version: one protected 90-minute block a day, with normal checking around it, for two weeks.
+
+> Could we try something smaller for two weeks? I'd close email from 9:00 to 10:30 for the report and answer as usual the rest of the day. If it causes a problem, we stop. Can we compare notes on the 15th?
+
+It is hard to say no to 90 minutes with an end date. If the whole team is stuck in fast-reply mode, [team email norms](/blog/team-email-norms/) has agreements that help everyone.
+
+### If a colleague asks "Did you see my email?"
+
+It will happen in the first week, probably at your desk and at 11:15. You don't owe an apology or an explanation:
+
+> Not yet, I read email at 1:00. Is it holding you up?
+
+If the answer is yes, deal with it now. If it is no, they have just learned when to expect you, which saves you both the same conversation on Thursday.
 
 ### If you are the one in charge
 
-Founders and consultants have no manager to ask, so tell people instead. For clients, put it in the kickoff email or your next reply:
+Founders and consultants have no manager to ask, so do what Bernstein does and tell people. For clients, put it in the kickoff email or your next reply:
 
 > I read email at 10:00, 1:00 and 4:30, and you will have an answer within one working day. If something stops your work before then, please call me on this number.
 
 For your team, say the same in a meeting and then keep to it, because they will take their cue from you. [Email management for managers](/blog/email-management-for-managers/) covers the norms only a manager can set.
 
-<!-- cta -->
+> Once Jo has said yes to 10:00, 1:00 and 4:30, you can make those the delivery times in BearlyMail. Email that can wait then stays out of sight in between, so the promise is easier to keep. [Try BearlyMail free](/login)
 
 ## Accommodations: what can you ask for?
 
@@ -157,8 +190,27 @@ Today, put the sort session in your calendar and send your manager the script ab
 
 For the wider system these routines sit in, read [ADHD email management](/blog/adhd-email-management/), or browse all the [ADHD and email guides](/blog/category/adhd-email/).
 
+## How BearlyMail fits your sort, reply and close sessions
+
+BearlyMail is our own product: an email client in the browser, on top of the Google Workspace or Gmail, Microsoft 365 or Zoho Mail account your work already runs on. Here is the analyst's Tuesday again.
+
+**10:00, sort.** She has set her deliveries for 10:00, 1:00 and 4:30, the times she gave Jo. Until then, new mail that can wait is nowhere to be seen. At 10:00 it is in Triage, high priority first. Fifteen emails are archived with two keys (E, then Y), and the four she owes get a star. Jo is on her VIP list, so an email from Jo scores higher. If one of them reaches 75, it comes in early, whatever the time.
+
+**1:00, reply.** What she starred is in Action, in order of priority. Each thread has a summary, so she can see what Jo asked for without rereading eleven messages. Her private note, "figures are in the March tab", is there too, and so is a drafted reply. She puts in the figures and sends it.
+
+**4:30, close.** She writes the holding reply to the client and ticks "I still need to take action" before she sends it. The client has an answer, and the thread is still in Action tomorrow. When the next move belongs to someone else, she sets "Expect a reply within" instead, and the thread stays away until they answer or the time runs out. If she does this at 11:00 at night, she can schedule the email for the morning.
+
+**The bad day.** Open Action, send two holding replies, close the tab. For a bad week there is an auto-responder, off unless you turn it on, which tells people that their email arrived and roughly when to expect an answer. You get drafts to check. If you let it send by itself, it answers only people you already know.
+
+Some limits, since this is about work. If IT controls which apps can connect to your account, ask them first. You can't assign a thread to a colleague, so handing over the last step still means a forward or a conversation. And nothing rings when Jo has an emergency. Your phone number does that job.
+
+If you are putting it on expenses: 7 days free with no card, then $5 a month for 3,000 AI-processed emails or $15 for 10,000. Without a plan there is nothing to put through: the account goes on working, with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Bernstein, D. (updated 2025). [My ADHD Strengths That Led to Career Growth](https://www.additudemag.com/putting-my-strengths-to-work/). ADDitude.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
 - GOV.UK. [Reasonable adjustments for workers with disabilities or health conditions](https://www.gov.uk/reasonable-adjustments-for-disabled-workers).
 - Job Accommodation Network. [Attention Deficit/Hyperactivity Disorder (AD/HD)](https://askjan.org/disabilities/Attention-Deficit-Hyperactivity-Disorder-AD-HD.cfm).

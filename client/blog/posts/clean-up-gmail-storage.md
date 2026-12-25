@@ -9,9 +9,10 @@ imageAlt: "Archive room with metal shelves full of binders and cardboard boxes"
 takeaways:
   - "A free Google Account has up to 15 GB, shared between Gmail, Drive, Photos and more. The culprit may not be your email."
   - "On Google Workspace the company shares one pool. Email keeps working when the pool is full, but going over your own limit affects your email at once."
-  - "Search `has:attachment larger:10M` first. A few huge emails free more space than thousands of small ones."
+  - "Search `has:attachment larger:10M` first. It takes about 13,500 ordinary emails to fill a gigabyte, or 50 with a 20 MB attachment."
   - "Archiving frees nothing, and deleted mail still counts until you empty Trash."
   - "If mail has already stopped, empty Trash and Spam first. That is permanent, so look through both for anything you still need."
+  - "On a work account, find out what the company has to keep before you delete in bulk. Your administrator may also be able to raise your limit."
 faq:
   - q: "What happens when Gmail storage is full?"
     a: "On a personal account you cannot send or receive email, and messages sent to you go back to the sender. You also cannot add files to Drive or back up photos. On Google Workspace it depends: over your own limit, email is affected at once, but when the company's shared total is full, email keeps working. You can still sign in, download and delete."
@@ -23,16 +24,21 @@ faq:
     a: "No. An archived email has only moved from the inbox to All Mail, so it takes up as much space as it did before. You get the space back when you delete an email and then empty Trash. Archive when you want a tidy inbox, and delete when you need the storage."
   - q: "How much storage does a Google Workspace account have?"
     a: "It depends on the plan. At the time of writing (December 2026), Business Starter includes 30 GB per user, Business Standard 2 TB and Business Plus 5 TB. The company shares the total, so one person can use more than that unless an administrator has set a limit. A free personal account gets up to 15 GB for Gmail, Drive and Photos together."
-quote: "I rank jobs by how pressing they are and how much good they'd do, divided by the effort. It's a slightly nerdy way to run a life, but it does explain why I'd delete one enormous attachment before I'd touch a thousand tiny emails."
-cta:
-  heading: "Once there is room, deal with what arrives"
-  text: "BearlyMail is an email client that works with your Gmail account. New mail gets a priority score, and whatever can wait arrives in two, three or four batches a day. Your mail stays in your Google account, so the same storage limit still applies."
-  inline: "BearlyMail will not free up storage. That takes the deleting described above. What it does is sort new mail into categories, so bulk messages are grouped together instead of scattered through your day."
 ---
 
 To clean up Gmail storage fast, search `has:attachment larger:10M`, delete the emails you do not need, then empty Trash and Spam. Trash counts toward your limit until it is emptied, so skipping that last step leaves you exactly where you started. If you are still over, the space is probably being used by Drive or Google Photos, because all three share one allowance.
 
 Work through the steps below in order. You can stop deleting as soon as you have marked enough to go, but always finish with step 4. Nothing is freed until Trash is empty. If you have five minutes, do steps 2 and 4 only. On a work account, find out [whose limit was reached](#on-a-work-account) first, because deleting your own mail may not fix it.
+
+## When a gigabyte sounded like a prank
+
+In April 2004, readers started calling and emailing the Associated Press to tell it that it had been fooled. The news agency had reported that Google was offering free email with 1 gigabyte of storage. The announcement was dated April 1, and Google had years of April Fool's pranks behind it.
+
+The callers had a point. A gigabyte was room for about 13,500 emails. Yahoo's and Microsoft's webmail, which led the market, had space for 30 to 60 ([AP, via PBS](https://www.pbs.org/newshour/nation/20-years-ago-people-thought-googles-gmail-launch-was-an-april-fools-day-joke)). With a mailbox that size, you deleted something so that the next email could get in.
+
+It wasn't a prank. Paul Buchheit, a Google engineer, had spent three years building Gmail. "My email was a mess. Important messages were hopelessly buried," he wrote in 2005 about the inbox he had before it ([Google](https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/)).
+
+Twenty-two years later a free account has up to 15 GB, and people are deleting things so that the next email can get in. Ordinary emails take their time over filling it: by the AP's count, you need 13,500 of them for each gigabyte. Fifty emails with a 20 MB attachment each do the same. So the steps below start with size, and the small stuff comes later.
 
 ## What happens when Gmail storage is full
 
@@ -49,6 +55,10 @@ Either way, write to your administrator before you start deleting work email. Th
 
 > Gmail says my storage is full. Is that my own limit or the company's total? If it is mine, could you raise it while I clear out large attachments? I will leave contracts and client files alone until you tell me how long we have to keep them.
 
+Now and then the answer to both halves is no: you can't have more space, and nothing may be deleted. Those two can't both stand, so hand the choice back:
+
+> Understood. My email won't work properly until something goes, though. Could you raise the limit, or send me a list of what I may delete? I'd suggest old product brochures and recorded team meetings to begin with.
+
 ### On a personal account
 
 Fix this today if you can. According to [Google](https://support.google.com/mail/answer/6374270?hl=en), once you hit the limit:
@@ -61,9 +71,13 @@ You can still sign in, read, download and delete. If an account stays over its l
 
 ### If mail has already stopped
 
-Do [step 4](#step-4-empty-trash-and-spam) first. Google calls emptying Trash and Spam the quickest way to recover space. Then delete one or two emails with very large attachments, empty Trash again, and work through the other steps once mail is moving.
+This is early 2004 again: something has to go before the next email can get in. Do [step 4](#step-4-empty-trash-and-spam) first. Google calls emptying Trash and Spam the quickest way to recover space. Then delete one or two emails with very large attachments, empty Trash again, and work through the other steps once mail is moving.
 
 If you are waiting on something important, such as a signed contract or a customer's order, call the sender or write from another account, because a full Gmail account cannot send the warning itself.
+
+Once mail is moving, ask for whatever you missed:
+
+> My mailbox was full until this morning, so anything you sent me yesterday may have been returned to you. It's working again now. Could you send it once more?
 
 ## Step 1: See what is using the space
 
@@ -85,7 +99,13 @@ Say Drive is using 11 GB, most of it meeting recordings, and Gmail 2 GB. An even
 
 ## Step 2: Find the largest emails first
 
-One message with a 20 MB attachment takes as much room as 400 messages of 50 KB each, so go for size and ignore the number of emails.
+One message with a 20 MB attachment takes as much room as 400 messages of 50 KB each, so go for size and ignore the number of emails. Jeremy Nagel, who founded BearlyMail, picks his tasks by the same arithmetic:
+
+> "I want to know how much time a task will take. If I can smash something out in 5 minutes and move a project forward, that can add more value than spending 5 minutes on a massive task where I won't really move the needle."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+In a full mailbox the needle is the storage bar, and this is the five-minute job that moves it:
 
 1. Click the Gmail search bar.
 2. Type `has:attachment larger:10M` and press Enter.
@@ -115,7 +135,7 @@ If you are not sure about an email, leave it and move to the next.
 
 ## Step 3: Delete old bulk mail in one go
 
-After the big attachments, volume is next. Old promotions and social alerts are the safest things to remove in bulk.
+After the big attachments, volume is next. Old promotions and social alerts are the safest things to remove in bulk. On a work account, wait until you know what the company has to keep, because this step deletes thousands of emails in one click.
 
 1. Search `category:promotions older_than:1y`.
 2. Read the first page of results. Then run the search once more with `(invoice OR renewal OR credit)` added, because a supplier's billing email can land in Promotions.
@@ -164,9 +184,9 @@ You do not need a monthly project. Three habits cover most of it:
 2. **Unsubscribe while you delete.** If a sender turns up again and again in your searches, stop the mail at the source. [Unsubscribing safely](/blog/how-to-unsubscribe-from-emails/) shows how.
 3. **Run two searches twice a year.** `has:attachment larger:10M` and `category:promotions older_than:1y` are enough to catch most of the build-up.
 
-Whether to delete everyday mail as you go is a separate question. Most ordinary emails are too small to matter for storage, so archiving them is fine. We compare the two in [archive vs delete](/blog/archive-vs-delete-email/).
+Whether to delete everyday mail as you go is a separate question. Most ordinary emails are too small to matter for storage, so archiving them is fine. By the AP's 2004 count, somebody who gets 50 of them a day would need about 11 years to fill 15 GB. We compare the two in [archive vs delete](/blog/archive-vs-delete-email/).
 
-<!-- cta -->
+> Space is Gmail's department. BearlyMail looks after your attention. It ranks new email, so a client's question should come above the week's brochures, and it delivers whatever can wait two, three or four times a day. [Try BearlyMail free](/login)
 
 ## When paying for storage makes sense
 
@@ -190,12 +210,28 @@ If you are tempted by a third-party cleaning app, read [our comparison of Gmail 
 4. Check Trash and Spam for real mail, then empty both.
 5. Look at your storage total again in three days.
 
-<!-- quote -->
-
 For the rest of our Gmail guides, see the [Gmail category](/blog/category/gmail/).
+
+## How BearlyMail helps once Gmail has room again
+
+BearlyMail will not free up storage. It is our own product, an email client in the browser for people whose mail is in Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and it archives mail without ever deleting any. Archived mail still counts, as you saw above, and yours stays in the same Google account under the same limit. If the account is full today, go back to step 2. What BearlyMail can help with is the months after that.
+
+**It lets you stop bulk mail at the source.** The second habit above is to unsubscribe while you delete. BearlyMail has a page for that, called Newsletter Subscriptions. The lists that have written to you in the past 90 days are there, worst offenders first, and you can leave several of them in one go. A newsletter that is no longer sent takes up no room. The old issues are only archived, so they count until you delete them in Gmail.
+
+**It can keep the rest out of your sight, and out of sight still counts.** You can block a sender, or agree to have a whole category archived as it arrives, and you won't have to look at that mail again. It still lands in Gmail and takes up room there. So keep the third habit, and run your two searches twice a year.
+
+**It keeps track of the emails this job makes you send.** You have asked your administrator whose limit it is, and a customer to send the signed order again. As you send each one, fill in "Expect a reply within": 48 hours for the administrator, 3 days for the customer. An answer brings the thread back to your to-do list, which is called Action. Silence puts it in Follow Up, where you can have a polite reminder drafted and edit it before you send it.
+
+**It shows you what keeps coming.** The Stats page has your mail per day, split by category. If half of it is newsletters, go back to the subscriptions and drop a few more. The page counts emails and not megabytes, so finding the big ones is still a job for the search in step 2.
+
+There is a free week to try it in, and nobody asks for a card. After that, Starter is $5 a month. If space is the only thing you are short of, put that money toward one of the storage plans above.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Liedtke, M. (2024). [20 years ago, people thought Google's Gmail launch was an April Fool's Day joke](https://www.pbs.org/newshour/nation/20-years-ago-people-thought-googles-gmail-launch-was-an-april-fools-day-joke). Associated Press, via PBS NewsHour.
+- Google (2021). [Email is 50 years old, and still where it's @](https://blog.google/products-and-platforms/products/gmail/email-is-50-years-old-and-still-where-its/). The Keyword.
 - Google (2026). [Manage your storage in Drive, Gmail & Photos](https://support.google.com/mail/answer/6374270?hl=en). Gmail Help.
 - Google (2026). [How your Google storage works](https://support.google.com/googleone/answer/9312312?hl=en). Google One Help.
 - Google (2026). [Google Workspace storage FAQ for admins](https://knowledge.workspace.google.com/admin/storage/google-workspace-storage-faq-for-admins) and [Set storage limits for your users](https://knowledge.workspace.google.com/admin/storage/set-storage-limits-for-your-users). Google Workspace Help.

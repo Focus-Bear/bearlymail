@@ -9,9 +9,9 @@ imageAlt: "Paper index dividers with colored tabs labeled Math, Science, Lunch, 
 featured: true
 takeaways:
   - "Organizing Gmail takes six steps: inbox type, labels, filters, archiving, shortcuts and a routine. The routine matters most."
-  - "Keep labels for mail that still needs something from you. Search can find the old messages, so they do not need filing."
+  - "Keep labels for mail that is still open: what you owe, and what somebody owes you. Search can find the old messages, so they do not need filing."
   - "Let filters take predictable mail such as receipts, tool notifications and newsletters. Leave invoices in the inbox, where you will see them."
-  - "Archive instead of filing. The message leaves your inbox, search still finds it, and a new reply brings it back."
+  - "Archive instead of filing, and always label first. The message leaves your inbox, search still finds it, and a new reply brings it back."
   - "A setup you cannot maintain on a bad week is too complicated. Cut it down."
 faq:
   - q: "What is the best way to organize a Gmail inbox?"
@@ -24,16 +24,19 @@ faq:
     a: "Priority Inbox or Important first suits people whose mail is mostly from colleagues and clients. Default (tabs) suits people who get a lot of marketing and automated mail. Multiple inboxes suits people who want action and waiting lists beside the inbox, though it can only be set up on a computer."
   - q: "How long does it take to organize Gmail?"
     a: "The setup in this guide takes roughly an hour: a few minutes for the inbox type, ten for labels, twenty for filters, and the remaining time for shortcuts and a first pass through the inbox. After that, allow ten minutes a week for the tidy. Clearing an old backlog is a separate job that can wait."
-quote: "There was a year when I burned only two saucepans, and I counted it as progress. I'd judge a Gmail setup the same way. If you miss the weekly tidy, you haven't failed at being organized. You've missed one tidy. Do the next one."
-cta:
-  heading: "If staying organized is the hard part"
-  text: "BearlyMail sits on top of Gmail with the lists already made: Triage for what is new, Action for the to-dos you star, Follow Up for people who owe you an answer. Mail that can wait comes two, three or four times a day, so your daily passes have a schedule."
-  inline: "Filters handle the mail you can predict. BearlyMail runs on top of Gmail and gives each message a priority score, including the ones that match none of your rules."
 ---
 
 To organize Gmail for work, switch to **Priority Inbox** if most of your mail comes from people, create four labels (`action`, `waiting`, `read-later` and `receipts`), let filters take tool notifications and newsletters, and archive whatever you have dealt with. A few short passes a day and a ten-minute weekly tidy keep it that way.
 
 The whole setup takes about an hour, and you do not need to clear your backlog first. Let the system run on new mail and deal with old mail later. If you only have five minutes now, create the `action` label and move the emails that need real work into it. That is the piece you will use most.
+
+## Four boxes, and nothing in the inbox
+
+Andreas Klinger can't tell you who thought of his Gmail setup. He picked it up at the LeWeb conference in 2010, from somebody whose name he had forgotten by the time he wrote about it.
+
+On the left of his screen was an inbox, usually empty. The right side held a box for his own to-dos, one for replies he was waiting on, one for jobs he had handed on, and one for meetings and flights. Each new email got one quick decision, an answer there and then or a star that sent it to a box, and either way it left the inbox. The boxes are Gmail's own Multiple Inboxes with special stars, and he says they take about 15 minutes to set up. He also calls himself easy to distract. "It's hard to lose overview using that setup," [he wrote](https://klinger.io/posts/how-to-use-gmail-more-efficiently) in a 2013 post that shows more than 400,000 views.
+
+None of the boxes is for old mail. Whatever is in them is still open: he owes somebody an answer, somebody owes him one, or the plane hasn't left yet. The six steps below follow the same idea, with labels in place of the stars.
 
 ## The setup at a glance
 
@@ -48,7 +51,7 @@ The whole setup takes about an hour, and you do not need to clear your backlog f
 
 The five timed steps add up to 40 minutes. A first 20-minute pass through your newest 50 emails makes up the hour.
 
-Every menu path below comes from Google's own help pages, checked in December 2026. Gmail moves things around from time to time, so if a name on your screen differs slightly, look for the nearest match. If an option is missing from a work account, ask your IT team whether they have turned it off.
+The menu paths below come from Google's own help pages, checked in December 2026. If an option is missing from a work account, ask your IT team whether they have turned it off.
 
 ## Step 1: Which Gmail inbox type should you use?
 
@@ -63,7 +66,7 @@ Gmail on a computer offers [six inbox layouts](https://support.google.com/mail/a
 | Priority Inbox | Sections you choose: Important and unread, Starred, Everything else, or a label | You want a short working list above the full inbox |
 | Multiple inboxes | Extra sections defined by a search or label | You want action and waiting lists on screen beside the inbox |
 
-If most of your mail is from colleagues and clients, try **Priority Inbox**. If more than half of it is automated (vendor marketing, notifications, receipts), choose **Default**. If you already work from labels, use **Multiple inboxes**.
+If most of your mail is from colleagues and clients, try **Priority Inbox**. If more than half of it is automated (vendor marketing, notifications, receipts), choose **Default**. If you already work from labels, use **Multiple inboxes**, which is what Klinger's boxes are.
 
 A few details that affect the choice:
 
@@ -72,15 +75,13 @@ A few details that affect the choice:
 - An inbox holding more than 250,000 emails cannot use the Default type.
 - [Multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en) needs a computer. It is the one layout missing from the Android and iPhone apps, which offer the other five.
 
-Pick one and leave it alone for two weeks. Switching layouts every few days makes the inbox feel messier than it is. If you want the detail on the importance-based layouts, see the guide to [Gmail Priority Inbox](/blog/gmail-priority-inbox/). For the dashboard approach, see [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/).
+Pick one and leave it alone for two weeks. There is more in the guides to [Gmail Priority Inbox](/blog/gmail-priority-inbox/) and [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/). Follow the second one for the boxes, because Gmail's menus have changed since Klinger's post.
 
 ## Step 2: Create a small set of labels
 
-Labels are Gmail's version of folders, except that one message can carry several. The temptation is to build a deep tree: one label per client, per project, per year.
+Labels are Gmail's version of folders, except that one message can carry several. It is tempting to build a deep tree, with a label for every client, project and year. That may not help you find old mail. In a study of 345 long-term users of one email program, people with complicated folders had no more success at finding old messages, and search worked better. Our comparison of [email folders and search](/blog/email-folders-vs-search/) explains what the study did and did not show.
 
-If the aim is to find old mail again, the effort may not pay off. In a study of 345 long-term users of one email program, people with complicated folders had no more success at finding old messages, and search worked better. Our comparison of [email folders and search](/blog/email-folders-vs-search/) explains what the study did and did not show.
-
-Use labels for the job they are good at: marking mail that is still live.
+Use labels to mark mail that is still live.
 
 ### The four labels to start with
 
@@ -91,11 +92,11 @@ Use labels for the job they are good at: marking mail that is still live.
 | `read-later` | Newsletters and long reads you chose to keep | When read, or after a week |
 | `receipts` | Receipts and order confirmations | Never (a filter fills it) |
 
-Google's own productivity guide suggests a similar trio: [action, follow-up and later](https://support.google.com/a/users/answer/9282734?hl=en).
+The first two are Klinger's first two boxes, and Google's own productivity guide suggests a similar trio: [action, follow-up and later](https://support.google.com/a/users/answer/9282734?hl=en). If you hand a lot of work to other people, copy his third box as well, with a label called `delegated`.
 
-You [create labels](https://support.google.com/mail/answer/118708?hl=en) from the left sidebar on a computer: next to "Labels", click **Create new label**, type a name, and click **Create**. To give it a color, hover over the label, click **More**, then **Label color**. A red `action` label is easy to spot in a crowded list.
+You [create labels](https://support.google.com/mail/answer/118708?hl=en) from the left sidebar on a computer: next to "Labels", click **Create new label**, type a name, and click **Create**. To give it a color, hover over the label, click **More**, then **Label color**.
 
-Gmail allows up to 5,000 labels, so the limit is your attention, not the software. If you find yourself wanting a label for every client, read [Gmail labels: a simple system that scales](/blog/gmail-labels/) first. It covers nesting, naming and when a new label earns its place.
+Gmail allows up to 5,000 labels, so the limit is your attention. Before you make one for every client, read [Gmail labels: a simple system that scales](/blog/gmail-labels/).
 
 ## Step 3: Add filters for predictable mail
 
@@ -137,11 +138,9 @@ header:X-Google-Calendar-Notification:rsvpAccepted -header:X-Google-Calendar-Not
 
 It is built from [Google's search tokens for calendar email](https://support.google.com/calendar/answer/17366804?hl=en), and it archives only a plain "yes". New invitations, refusals and replies with a note still reach your inbox.
 
-Filters are literal. They match words and addresses, not meaning, so the receipts filter will also catch a colleague asking about a lost receipt. Skip the inbox only for mail you are sure can wait.
+Filters are literal. They match words and addresses, not meaning, so the receipts filter will also catch a colleague asking about a lost receipt, and no filter will notice that an email from an unknown address is from a customer about to cancel. Skip the inbox only for mail you are sure can wait, and expect to adjust them.
 
 For a dozen recipes to copy, see [12 Gmail filters that sort your inbox for you](/blog/best-gmail-filters/).
-
-<!-- cta -->
 
 ## Step 4: Archive instead of filing
 
@@ -157,7 +156,9 @@ Here is how we would choose:
 - **Delete** mail with no future value: cold sales pitches, notifications about things you have already seen. If your company has to keep its correspondence, check that policy first.
 - **Mute** busy threads that no longer concern you. Select one, click **More**, then [**Mute**](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). New replies then go straight to the archive. A reply can still reach your inbox if it goes to you alone or to a Google Group you belong to, or if someone adds you to the To or Cc line.
 
-Nothing gets filed by hand. Mail either carries one of your working labels, because it is still live, or it is archived with no label at all, and search finds it later. Three searches do the work of a folder tree:
+Nothing gets filed by hand. Mail either carries one of your working labels, because it is still live, or it is archived with no label at all, and search finds it later. Klinger archived even the emails he hadn't answered yet. That was safe because the star came first, so label first and archive second, every time.
+
+Three searches do the work of a folder tree:
 
 | Instead of a folder for... | Search |
 | --- | --- |
@@ -166,6 +167,8 @@ Nothing gets filed by hand. Mail either carries one of your working labels, beca
 | Contracts | `contract filename:pdf from:acme.com` |
 
 The braces mean "either of these". For the full list, see [Gmail search operators](/blog/gmail-search-operators/).
+
+> Operators are quick once you know them by heart. BearlyMail sits on top of Gmail and also takes a plain sentence, such as "the contract Acme signed in March". [Try BearlyMail free](/login)
 
 ## Step 5: Turn on shortcuts and Send & Archive
 
@@ -204,7 +207,7 @@ Open the inbox at set times instead of leaving it open all day. For each message
 
 If you want the inbox empty at the end of a pass, [Gmail Inbox Zero](/blog/gmail-inbox-zero/) adds the settings that make it quicker. Then work from the `action` label, not from the inbox. When a task is done, take the label off, or the list soon stops telling you anything.
 
-Will set times make you calmer? The studies disagree, and [email batching](/blog/email-batching/) goes through them. Try it for two weeks, and keep it if it suits your job. If your manager or clients expect fast answers, add more passes before you drop the idea.
+The studies disagree on whether set times make people calmer, and [email batching](/blog/email-batching/) goes through them. If your manager or clients expect fast answers, add more passes before you drop the idea.
 
 ### Weekly: a ten-minute tidy
 
@@ -212,19 +215,23 @@ Once a week, on a day you choose:
 
 - Open `waiting` and chase anything overdue. Remove the label from threads that are resolved.
 - Open `action` and be honest. Anything that has sat there for three weeks is either a calendar entry or a "no".
-- Scan the inbox for one new sender that deserves a filter. One filter a week adds up.
+- Scan the inbox for one new sender that deserves a filter.
 - Empty `read-later` of anything that arrived more than a week ago. Search `label:read-later older_than:7d` and take the label off. If you did not read it, you will not.
 - Skim what your filters hid, in `receipts` and `tools`. If something there needed you, tighten that filter.
 
 Gmail can help with the chasing. Under **Settings** > **See all settings** > **General**, the [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) options suggest emails to reply to and sent emails to follow up on. They only work with conversation view turned on.
 
-If ten minutes a week is still too much in a bad month, drop a label or a filter before you drop the tidy.
+A tidy this short doesn't look as if it could keep anything in order. Jeremy Nagel, who founded BearlyMail, tried something like it on a messy workspace:
 
-<!-- quote -->
+> "What works for me is to set up daily timed habits to tidy up. I do 5 minutes in the morning and 5 minutes in the evening. It's not a lot of time but doing it consistently means I make a dent in the mess and after a few weeks I found my work space was actually pretty tidy."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So keep the appointment, even when you only get through half of the list. If ten minutes a week is still too much in a bad month, drop a label or a filter before you drop the tidy.
 
 ## Keeping it organized on your phone
 
-Most of the setup happens once on a computer and then works everywhere, because labels and filters live in your account, not on a device. On the phone, two things are worth setting.
+Labels and filters live in your account, so they already work on your phone. Two more things are worth setting there.
 
 First, the inbox type. In the Gmail app, tap **Menu**, then **Settings**, then **Inbox type** under "Inbox". Multiple inboxes is not offered on mobile, so if that is your desktop layout, choose the closest alternative.
 
@@ -232,13 +239,11 @@ Second, swipe actions. They are under **Menu** > **Settings** > **Inbox customiz
 
 ## Where this setup falls short
 
-**Filters only know what you tell them.** They match senders and words. They cannot tell that an email from an unknown address is from a customer about to cancel, or that a message from your manager is a forwarded joke. Expect to adjust them.
-
 **Importance markers are a guess.** Gmail [predicts importance](https://support.google.com/mail/answer/186543?hl=en) from your own habits: who you write to, what you open, what you answer. A sender you have never dealt with gives it little to go on, so look below the important section too.
 
-**Organization does not reduce volume.** A tidy inbox that receives 200 emails a day is still 200 emails. If volume is the real problem, unsubscribing and [agreeing norms with your team](/blog/team-email-norms/) will do more than labels. See [how to clean up your Gmail inbox fast](/blog/clean-up-gmail/) for the purge.
+**Organization does not reduce volume.** A tidy inbox that receives 200 emails a day is still 200 emails. [A quick clean-up](/blog/clean-up-gmail/), unsubscribing and [agreeing norms with your team](/blog/team-email-norms/) will do more about that than labels.
 
-**Some people need more structure than rules can give.** If you want mail ranked for you instead of sorted by rules you write, look at [an AI inbox](/blog/ai-inbox/). A tool that connects to a work account may need your IT team's approval. Gmail's own [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) takes a different route and lists suggested to-dos. In December 2026 it is limited to eligible paid plans in the US, in English. We explain [what AI Inbox and Gemini can do](/blog/gmail-ai-inbox-and-gemini/) separately.
+**Some people need more structure than rules can give.** If you want mail ranked for you instead of sorted by rules you write, look at [an AI inbox](/blog/ai-inbox/), and ask your IT team before you connect one to a work account. Gmail's own [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) lists suggested to-dos. In December 2026 it is limited to eligible paid plans in the US, in English ([what it can do](/blog/gmail-ai-inbox-and-gemini/)).
 
 ## Adjust it to your job
 
@@ -254,8 +259,26 @@ Build the setup as it is, then make one change for the mail your job brings.
 
 Put the weekly tidy in your calendar before you close the tab. More guides for each piece are in the [Gmail category](/blog/category/gmail/).
 
+## How BearlyMail helps you organize Gmail
+
+BearlyMail is our own product, an email client that you use in the browser while your mail stays in Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Like this guide, it is laid out around mail that is still open, so you will recognize the six steps.
+
+1. **Inbox type.** There is one layout and nothing to choose. High-priority emails come first, grouped by category, and the rest wait behind "Show all emails".
+2. **Labels.** The two that matter most are built in. Star an email and it moves to Action. When you send a question, "Expect a reply within" sets the deadline, and a thread that misses it turns up in Follow Up with a count of the days. The other labels become categories. You describe one in a line, such as "Renewals - contracts and subscriptions with an end date", and new mail is sorted into it.
+3. **Filters.** Yours stay in Gmail, where you edit them as before. BearlyMail adds a priority score for the mail they can't describe. The customer about to cancel is still writing from an address no filter knows, but the email is angry, and angry mail gains points.
+4. **Archiving.** E, then Y, archives one email, and Archive All does it for a whole category. They are archived in Gmail as well.
+5. **Shortcuts.** J and K move you through the list, and 1, 2 and 3 set a star.
+6. **Routine.** Your short passes get a timetable: email that can wait is held for the next delivery, and you set two, three or four of those a day. At the weekly tidy, Follow Up is your `waiting` label with half of the chasing done: BearlyMail can draft a nudge for each thread, and you edit it and press send.
+
+On a phone you would open it in the browser, because there is no app, and nothing beeps when mail arrives. If you stop after a month, what you archived is still archived in Gmail, and what you starred still has its star.
+
+Try it for 7 days beside the setup above. That is free, and we don't ask for a card. Starter is $5 a month after that, for 3,000 AI-processed emails.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Klinger, A. (2013). [How to use Gmail more efficiently](https://klinger.io/posts/how-to-use-gmail-more-efficiently).
 - Google (2026). [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Organize your emails into categories](https://support.google.com/mail/answer/3094499?hl=en). Gmail Help.
 - Google (2026). [Manage your emails with multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en). Gmail Help.

@@ -8,7 +8,7 @@ keywords: [best superhuman alternative, apps like superhuman, cheaper superhuman
 imageAlt: "Close-up of a silver keyboard with Latin and Cyrillic letters on the keys"
 takeaways:
   - "Superhuman Mail starts at $25 a month, billed annually, which is $300 a year. Every app on this list has a plan that costs less (December 2026)."
-  - "On Gmail, Shortwave Pro is the closest match at $18 a month. Read statuses and snippets need its $30 plan, which costs more than Superhuman Starter."
+  - "On Gmail, Shortwave Pro is the closest match at $18 a month. Read statuses and snippets need its $30 plan, which costs more than Superhuman Starter, so decide first whether you'd miss them."
   - "On Outlook, or with several providers, compare Spark ($99 a year with AI writing) and Inbox Zero ($240 a year with replies drafted for you)."
   - "If you only want Superhuman's AI, its Email Assistant works inside Gmail and Outlook for $12 a month, billed annually."
   - "Before you cancel, copy out your snippets and deal with anything you snoozed or scheduled."
@@ -21,16 +21,19 @@ faq:
     a: "The company does not publish a breakdown of its costs. You are buying a bundle, though: every Mail plan includes Grammarly, Docs and Go as well as the email app with its AI, native apps and team comments. If you would use only the email part, compare that part with a cheaper app before you renew."
   - q: "Do Superhuman alternatives work with Outlook?"
     a: "Five of these eight do: Spark, Canary Mail, Missive, Inbox Zero and BearlyMail, which is our own product. Shortwave, Mimestream and Tatem are made for Gmail. Shortwave's documentation says Microsoft 365 and Exchange accounts are not supported. On a company's Microsoft 365, an administrator may have to approve an app before it can open your mailbox."
-quote: "I like being fast. I like it a bit too much, and it has cost me whole hours of some days. So before you pay for speed, or go hunting for a cheaper version of it, ask who needs you to be that quick. Sometimes it's a customer. Sometimes it's just me, wanting to be told I was quick."
-cta:
-  heading: "If you were hoping speed would fix the checking"
-  text: "BearlyMail, our own app, aims at quiet more than speed. Triage holds new mail, Action your starred to-dos, and Follow Up the threads nobody answered in the time you set. It works with Gmail, Microsoft 365 and Zoho Mail, from $5 a month."
-  inline: "Shortcuts cut the time each email takes. If the bigger cost is how often you look, BearlyMail scores incoming mail and delivers the non-urgent part in 2, 3 or 4 batches a day."
 ---
 
-Of all the Superhuman alternatives, Shortwave is the closest match on Gmail. Its Pro plan has split inboxes, keyboard shortcuts, follow-up reminders and AI writing for $18 a month, against $25 a month (billed annually) for the cheapest Superhuman Mail plan. Shortwave sells Pro to individuals, though, and its Business plan is $30 a seat. On Outlook, or with several accounts, look at Spark, which is free to use and $99 a year with AI writing, or Inbox Zero, which drafts your replies for $20 a month, billed annually. Tatem is free and made for keyboard fans. Mimestream is the one built for the Mac.
+The best of the Superhuman alternatives is the cheapest one that has the feature you would miss. On Gmail, Shortwave comes closest. Its Pro plan has split inboxes, keyboard shortcuts, follow-up reminders and AI writing for $18 a month, against $25 a month (billed annually) for the cheapest Superhuman Mail plan. Shortwave sells Pro to individuals, though, and its Business plan is $30 a seat. On Outlook, or with several accounts, look at Spark, which is free to use and $99 a year with AI writing, or Inbox Zero, which drafts your replies for $20 a month, billed annually. Tatem is free and made for keyboard fans. Mimestream is the one built for the Mac.
 
 We compared the features and prices each company published on December 25, 2026, and did not time the apps against each other. One of the eight, BearlyMail, is our own product, and it is the least like Superhuman.
+
+## Would you miss read statuses?
+
+Mike Davidson had an invitation to Superhuman, and he quit during the onboarding, once he saw how it tracked email. The app put a hidden pixel in its users' messages, switched on by default, so that the sender could see every time one was opened and roughly where. On July 2, 2019, he published "[Superhuman is Spying on You](https://mikeindustries.com/blog/archive/2019/07/superhuman-is-spying-on-you)", with a running log of one email that had been opened nine times. You could end up in a log like that without ever having signed up for anything.
+
+Within a day Rahul Vohra, who ran the company, had said sorry in public. "We did not consider potential bad actors," [he wrote](https://blog.superhuman.com/read-statuses/). Location logging ended and the stored locations were wiped, read statuses now had to be switched on, and a way to block remote images was promised. The feature itself stayed. Davidson's answer on July 8 was that [these fixes were superficial](https://mikeindustries.com/blog/archive/2019/07/superhumans-superficial-privacy-fixes-do-not-prevent-it-from-spying-on-you), since the people receiving the mail had no say.
+
+That was 2019, and the changes were made. The feature is still sold, by Superhuman, by three other apps on this list and by us. So test it before you go shopping: would you be comfortable adding "I can see when you open this" to the bottom of your emails? If not, cross it off. At Shortwave, for one, that can be the difference between the $18 plan and the $30 one.
 
 ## What Superhuman costs, and who should stay
 
@@ -82,7 +85,13 @@ A cheaper app only helps if it has the thing you open Superhuman for.
 | Comments and shared threads | Starter | Missive, and the free plans of Shortwave and Spark |
 | HubSpot or Salesforce | Business | Missive Productive ($24 per user a month, billed yearly); Spark Pro, for HubSpot only |
 
-<!-- quote -->
+You may be able to cross off snippets as well. Jeremy Nagel, who founded BearlyMail, keeps his outside his email:
+
+> "I have an app where I've entered common links (link to podcast guest application form/my linkedin profile URL) and other little bits of text. It saves a bit of time being able to pull snippets out and importantly avoids me having to go hunt for the info which would take me out of the flow."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+An app like that works beside any mail client on this page, and it comes along the next time you switch. If snippets are the only thing keeping you on a $25 plan, move them out first and then choose on price.
 
 ## The 8 alternatives in detail
 
@@ -90,7 +99,7 @@ A cheaper app only helps if it has the thing you open Superhuman for.
 
 [Shortwave](https://www.shortwave.com/) sets out to do most of what Superhuman does. It has inbox splits, a command palette, bundles for newsletters and promotions, delivery schedules, AI search and shared threads, with apps for Mac, Windows, iOS and Android as well as the web. It also supports many of Superhuman's shortcuts, according to its own guide.
 
-The [free plan](https://www.shortwave.com/pricing/) needs no card and includes the AI assistant, with limited use, but it searches only the last 90 days. Pro adds full splits, AI writing in your own style and automatic follow-up reminders, and one subscription covers all your own accounts. The pricing page keeps Pro under **Individual**, for "personal users who just need the basics". Read statuses, snippets and filters written in plain English come with Business at $30, and by then Superhuman Starter is the cheaper of the two. The other catch is your provider: [Microsoft 365 and Exchange](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/) are not supported.
+The [free plan](https://www.shortwave.com/pricing/) needs no card and includes the AI assistant, with limited use, but it searches only the last 90 days. Pro adds full splits, AI writing in your own style and automatic follow-up reminders, and one subscription covers all your own accounts. The pricing page keeps Pro under **Individual**, for "personal users who just need the basics". Read statuses, snippets and filters written in plain English come with Business at $30, and by then Superhuman Starter is the cheaper of the two. If you crossed off read statuses and snippets above, you never reach that price. The other catch is your provider: [Microsoft 365 and Exchange](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/) are not supported.
 
 ### 2. Spark: the cheaper app for every device
 
@@ -130,9 +139,9 @@ If shared threads are the part you use most, [Missive](https://missiveapp.com/) 
 
 ### 8. BearlyMail: for fewer interruptions
 
-BearlyMail, which we make, slows email down on purpose. It works with Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail. A mailbox on another provider can be added over IMAP after you sign up. BearlyMail scores each message and keeps whatever is not urgent for the next of 2, 3 or 4 deliveries a day. Mail that scores 75 or more skips the wait, and so do time-critical emails. In place of Superhuman's reminders, you can give any email you send a reply time, and a thread nobody answers by then turns up in Follow Up.
+BearlyMail, which we make, slows email down on purpose. It works with Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail. Each message gets a priority score, and whatever is not urgent waits for the next of 2, 3 or 4 deliveries a day.
 
-The $5 plan covers one person and 3,000 AI-processed emails a month. BearlyMail runs in a browser, with no phone app yet. It also sends no alerts, so an urgent email is there when you look but nothing tells you it came. What it holds back stays visible in Gmail or Outlook, so the calm only lasts if you read your mail in BearlyMail. And a wrong score can leave a customer's email waiting for the next delivery. Our [BearlyMail and Superhuman comparison](/blog/bearlymail-vs-superhuman/) goes through who suits which.
+The $5 plan covers one person and 3,000 AI-processed emails a month. It runs in a browser, with no phone app yet and no alerts, so an urgent email is there when you look but nothing tells you it came. A wrong score can also leave a customer's email waiting for the next delivery. [The last section](#what-you-trade-when-you-move-from-superhuman-to-bearlymail) goes through the swap feature by feature, and our [BearlyMail and Superhuman comparison](/blog/bearlymail-vs-superhuman/) covers who suits which.
 
 ## Before you cancel Superhuman
 
@@ -144,6 +153,10 @@ Your email lives in Gmail or Outlook, so it stays there when you leave. What you
 4. **Snippets and team comments** are not mentioned. Paste your snippets into a document while you still have access, along with any decision your team recorded only in a comment.
 5. **Your renewal date.** Superhuman's plan pages say nothing about refunds, and an annual plan is billed for the whole year. Look the date up before you begin a trial elsewhere.
 
+If your team uses comments, tell them before you go:
+
+> I'm moving off Superhuman on January 30. If we settled something in a comment there, could you copy it into the email thread this week? I'm doing the same with mine. After that date I won't see comments, so please write to me directly.
+
 ## Try Gmail's own shortcuts for a day
 
 If speed is what you want, find out whether shortcuts help you before you pay for them. On a computer, go to **Settings** > **See all settings**, scroll to "Keyboard shortcuts", select **Keyboard shortcuts on** and click **Save Changes**.
@@ -152,11 +165,11 @@ Then open an email and use five keys: **j** for the next older conversation, **k
 
 If you keep reaching for those keys by the end of the day, a keyboard-first app may repay its price. If you forgot they were there, speed was probably not what you were missing. [Gmail's Multiple Inboxes](/blog/gmail-multiple-inboxes/) gives you a rough split inbox for nothing, and our list of [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/) has the other keys.
 
-<!-- cta -->
+> Shortcuts cut the time each email takes. BearlyMail goes after the number of times you look: the email that can wait comes in a batch, and you decide when. [Try BearlyMail free](/login)
 
 ## How to choose in five minutes
 
-1. Find the feature you would miss in the second table, and note the apps beside it.
+1. Find the feature you would miss in the second table, and note the apps beside it. Skip read statuses unless you'd tell the people you write to that you use them.
 2. Cross out the ones that do not take your account. Microsoft 365 rules out Shortwave, Mimestream and Tatem.
 3. Send what is left to whoever approves apps at your company, before any trial. Spark may be the quickest to clear. In a new Microsoft 365 organization, it is [one of six mail apps](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies) that people can connect without an administrator. If they want a security report such as SOC 2, look for a trust page on the vendor's site.
 4. Try one app at a time. Missive gives you 30 days, Shortwave and Mimestream 14, and Spark, Canary Mail, Inbox Zero and BearlyMail 7. Tatem has no trial to run out.
@@ -164,9 +177,27 @@ If you keep reaching for those keys by the end of the day, a keyboard-first app 
 
 Looking more widely than fast clients? See [the best email clients for productivity](/blog/best-email-client-for-productivity/) or browse the [email tools category](/blog/category/email-tools/).
 
+## What you trade when you move from Superhuman to BearlyMail
+
+BearlyMail is our own product, and moving to it from Superhuman is a trade. You'd swap one client on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account for another, which runs in the browser. Here are both sides.
+
+**What you keep.** J and K still move you through the list, 1, 2 and 3 add a star, and E archives, with Y to confirm. Instead of a split inbox you get categories, suggested from your own mail, and you can send everything from one customer's domain to a category you name. A thread has a suggested reply in it when you open it. Superhuman's reminders become a setting called "Expect a reply within": if a supplier hasn't answered in 3 days, the thread shows up in Follow Up.
+
+**What you give up.** Snippets, undo send, comments, shared threads and the Salesforce connection. If your team talks about customers inside the thread, choose Missive. If working from the keyboard is what you pay for, choose Shortwave or Tatem. They are built for it and we aren't.
+
+**What you get for it.** Fewer arrivals. Say you set deliveries at 8:30, 12:00 and 4:00. A vendor's new price list, sent at 9:10, waits until noon with the newsletters and the calendar notices. At 9:25 a customer cancels the 11:00 site visit. An email like that is time-critical, so it is in your list within minutes, marked "Urgent - delivered early", and you haven't left the office yet.
+
+**And read statuses.** We track opens too, in the trial and on the $15 and $40 plans, and it is on until you switch it off. If you didn't like the sentence you'd have to add to your emails, turn it off in Settings for everything, or for a single email as you write it. The $5 plan doesn't track opens at all.
+
+That plan comes to $60 a year, next to $300 for Superhuman Starter. The 7-day trial needs no card, so run it while your Superhuman subscription is still active, and see which of the two you open first on day six.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Superhuman (2026). [Superhuman Mail](https://superhuman.com/products/mail), [Mail plans](https://superhuman.com/plans/mail), [apps](https://superhuman.com/apps/mail), [Email Assistant](https://superhuman.com/agents/email-assistant) and [suite plans](https://superhuman.com/plans).
+- Davidson, M. (2019). [Superhuman is Spying on You](https://mikeindustries.com/blog/archive/2019/07/superhuman-is-spying-on-you) and [Superhuman's Superficial Privacy Fixes Do Not Prevent It From Spying on You](https://mikeindustries.com/blog/archive/2019/07/superhumans-superficial-privacy-fixes-do-not-prevent-it-from-spying-on-you). Mike Industries.
+- Vohra, R. (2019). [Read Statuses in Superhuman Mail](https://blog.superhuman.com/read-statuses/). Superhuman blog.
 - Shortwave (2026). [Home page](https://www.shortwave.com/), [pricing](https://www.shortwave.com/pricing/), [provider support](https://www.shortwave.com/docs/how-tos/microsoft-outlook-exchange-other-sign-in-support/) and [Migrating from Superhuman](https://www.shortwave.com/docs/migrations/migrating-from-superhuman/).
 - Readdle (2026). [Spark](https://sparkmailapp.com/), [Smart Inbox](https://sparkmailapp.com/features/smart_inbox), [Gatekeeper](https://sparkmailapp.com/features/gatekeeper) and [pricing](https://sparkmailapp.com/pricing).
 - Mimestream (2026). [Mimestream](https://mimestream.com/), [pricing](https://mimestream.com/pricing) and [iOS beta](https://mimestream.com/ios-beta).

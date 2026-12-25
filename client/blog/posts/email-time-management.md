@@ -12,29 +12,43 @@ takeaways:
   - "Set a daily cap in minutes and divide it into two to four sessions on your calendar."
   - "Check the cap against the replies you owe. If it can't cover them, it is too low."
   - "Half is a goal, not a promise. If your job runs on email, a cut of about a fifth may be the honest limit."
+  - "Book a second log for two weeks from now. Good habits fade when nobody is checking, as the team in the story below found."
 faq:
   - q: "How do I set a daily time limit for email?"
-    a: "Log three ordinary workdays to get your average. Take away the visits you didn't need and the mail you can stop, then check that the minutes left cover the messages people rely on you to answer. We know of no study that has found an ideal number. If you go over your limit on most days, it was too low, so raise it."
+    a: "Log three ordinary workdays to get your average. Take away the visits you didn't need and the mail you can stop, then check that the minutes left cover the messages people rely on you to answer. If you go over your limit on most days, it was too low, so raise it."
   - q: "How do I stop spending all day on email?"
     a: "Find out where the day goes first. If you keep opening the inbox for no reason, close it between two to four set sessions. If too much arrives, unsubscribe, filter and leave threads that don't need you. If writing takes the time, save templates and move long threads to a call. A daily limit in minutes keeps the hours from creeping back."
   - q: "Is it realistic to cut email time in half?"
     a: "For some people. If a large share of your inbox time is unplanned checking, unread newsletters and threads that did not need you, halving is achievable, though probably not in the first week. If most of it is necessary conversation with clients or colleagues, expect a smaller cut. The bigger wins then come from changing how your team uses email."
   - q: "What is the best way to track time spent on email?"
     a: "Paper is enough. Write the start and end time whenever you open your inbox, on your phone too, and one word for what you did there. Do it for three ordinary days, avoiding the first day back from a break. A time-tracking app removes the effort, but it may not tell you whether the minutes were useful."
-quote: "I'd love to say my email time is all people who need me. The less noble reason is that putting out fires is more exciting than the dull, important work, and there's usually a fire in there somewhere. The urgent stuff wins every time unless I've protected the hours for something else."
-cta:
-  heading: "Spend your capped minutes on the right email"
-  text: "BearlyMail gives each email a priority score, summarizes long threads and drafts replies for you to edit. A draft is only sent when you press send, so you decide what it says."
-  inline: "With BearlyMail you can time your daily deliveries to match your sessions. Non-urgent email waits until then, so there is less new mail to drift toward in between, and anything that scores 75 or higher still comes in at once."
 ---
 
 Good email time management has four steps: measure how long you spend now, set a daily cap, fit that cap into two to four sessions, and shorten the replies you write most. Whether you can cut your inbox time in half depends on where it goes today. If much of it is unplanned checking and mail you never needed, half is a realistic target. If most of it is necessary conversation, aim lower.
 
-Allow three days of light tracking and then about 20 minutes to set up. [The worked example](#a-worked-example) shows the sum for someone going from 120 minutes a day to 60. Expect the last part of that saving, faster replies, to take the longest.
+Allow three days of light tracking and then about 20 minutes to set up. [The worked example](#a-worked-example) shows the sum for someone going from 120 minutes a day to 60. Expect the last part of that saving, faster replies, to take the longest. Then plan to measure again. The next section is about a team whose gains didn't outlast the person measuring them.
+
+## The task that was due at noon
+
+An engineer expected to finish a task by noon. The log shows the same person working on it over the weekend, and still not finishing.
+
+Leslie Perlow, a Harvard researcher, followed that engineer's software team for nine months, from funding to launch. They were building a printer, codenamed PEARL, at a company she calls Ditto, and they were interrupted constantly. She [ran an experiment](https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/Perlow_1999_The_time_famine.pdf): three mornings a week, until noon, nobody was to interrupt anybody else. PEARL launched on time, only the second launch in the division's history to do so. The division's vice president gave the study the credit: "I do not think we could have made the deadline without this project."
+
+You would expect a team to hold on to something like that. Six months after the launch, there was hardly anything left of it. The study had ended, Perlow was no longer there regularly, and the engineers had gone back to their old ways of working.
+
+Those interruptions came in person and yours come by email, but the ending is worth taking as a warning. Protected time needs somebody to keep an eye on it. In this plan that's you, and your tool is a log: three days now, and three more in two weeks.
 
 ## Step 1: Measure your real email time
 
-Don't guess. What people say and what software records can be far apart. In a [2019 Adobe survey of 1,002 US adults](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again), respondents put work email at more than three hours a day. When researchers [logged email use on 40 people's computers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) in a corporate research division, over about 12 workdays, the average was 1 hour 23 minutes. These were different groups measured in different ways, so the gap can't tell you how wrong a guess is. It does show why you want your own number.
+Don't guess. Jeremy Nagel, who founded BearlyMail, has a story about guessing, and there isn't an email in it:
+
+> "I consistently underestimated how long basic tasks would take. I'd assume I could wash the dishes, shower, brush my teeth, and prep for the next day in 10 minutes even though I'd only ever pulled that off once. Realistically, it takes closer to an hour. But my brain would keep telling me, 'You've got time.'"
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Ten minutes in his head, closer to an hour on the clock, and these were basic tasks. So get your email onto paper before you decide anything about it.
+
+What people say and what software records can be far apart. In a [2019 Adobe survey of 1,002 US adults](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again), respondents put work email at more than three hours a day. When researchers [logged email use on 40 people's computers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) in a corporate research division, over about 12 workdays, the average was 1 hour 23 minutes. These were different groups measured in different ways, so the gap can't tell you how wrong a guess is. It does show why you want your own number.
 
 For three ordinary workdays, note each visit to your inbox: when it started, when it ended, and what you mostly did. Count visits on your phone as well. Four categories are enough.
 
@@ -45,6 +59,18 @@ For three ordinary workdays, note each visit to your inbox: when it started, whe
 | **Hunting** | Searching for an old message, file or thread |
 | **Drifting** | Opening the inbox with no purpose, or staying after you finished |
 
+One morning on the sheet might look like this:
+
+| Start | End | What I did | Category |
+| --- | --- | --- | --- |
+| 8:52 | 9:20 | Went through everything new | Reading |
+| 9:41 | 9:44 | Looked for the contract Dana sent | Hunting |
+| 10:05 | 10:12 | No idea | Drifting |
+| 10:30 | 10:55 | Answered Priya about the launch | Replying |
+| 11:15 | 11:19 | On my phone, waiting for a meeting to start | Drifting |
+
+"No idea" is a good entry. It's the seven minutes nobody will miss.
+
 At the end, add up the minutes and divide by three. The result is your baseline, and the later steps all use it. To see how it compares, look at the [published figures on email time](/blog/time-spent-on-email/).
 
 ### What to look for
@@ -53,8 +79,6 @@ At the end, add up the minutes and divide by three. The result is your baseline,
 - **A lot of reading** means too much is arriving: vendor newsletters, tool notifications, threads you are only copied on. [Unsubscribe](/blog/how-to-unsubscribe-from-emails/) from what you always skip, and filter what you only look up now and then.
 - **A lot of replying** may mean that your messages are long, or that threads take too many rounds. Go to step 4.
 - **A lot of hunting** means your filing isn't helping you. Learn [a few search operators](/blog/email-folders-vs-search/), such as searching by sender plus attachment for the contract Dana sent in March, and file only what you have to keep as a record.
-
-<!-- quote -->
 
 ## Step 2: Set a daily cap
 
@@ -74,7 +98,7 @@ Then test the cap against the mail you have to answer, because one that is too l
 
 ### A worked example
 
-Say your log shows 120 minutes a day. These numbers are made up to show the sum.
+Say your log shows 120 minutes a day.
 
 | Category | Now | What changes | First cap | After step 4 |
 | --- | --- | --- | --- | --- |
@@ -86,7 +110,7 @@ Say your log shows 120 minutes a day. These numbers are made up to show the sum.
 
 The first cap would be 75 minutes, already more than a third less than before. Sixty comes later, once replying has dropped from 45 minutes to 28. The largest single cut here is drifting, and it costs nobody anything.
 
-Now put in your own numbers. If you hardly drift and all your reading is necessary, only hunting and replying can shrink. In this table that would save 22 of the 120 minutes, or about 18 percent. It still adds up to almost two hours in a five-day week, and it is better to know than to chase a target that means ignoring people.
+Now put in your own numbers. If you hardly drift and everything you read is necessary, only hunting and replying can shrink. In this table that would save 22 of the 120 minutes, or about 18 percent. It still adds up to almost two hours in a five-day week, and it is better to know than to chase a target that means ignoring people.
 
 ## Step 3: Fit the cap into sessions
 
@@ -103,7 +127,7 @@ Don't add spare time to these. The article on [email time blocking](/blog/email-
 
 Choose the number of sessions by the longest wait your colleagues and clients would accept. The same article shows where to place them around meetings and focus work. If you would rather copy a finished day, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) lays out a routine with three sessions and a ten-minute close.
 
-Do fewer sessions mean less total time? The evidence is thin. A [small study of seven academics](https://doi.org/10.14236/ewic/hci2013.29) suggested that a once-a-day approach may reduce total time on email, but seven people can't settle the question. The practical argument is stronger: a session with an end time leaves less room for drift. For the research on batching and stress, which is mixed, see [email batching](/blog/email-batching/).
+Do fewer sessions mean less total time? They might. A [small study of seven academics](https://doi.org/10.14236/ewic/hci2013.29) suggested that a once-a-day approach may reduce total time on email, though seven people can't settle the question. The practical argument is stronger: a session with an end time leaves less room for drift. For the research on batching and stress, which is mixed, see [email batching](/blog/email-batching/).
 
 ### How to keep to the cap
 
@@ -116,7 +140,7 @@ Do fewer sessions mean less total time? The evidence is thin. A [small study of 
 
 Filters in Gmail or rules in Outlook can do part of the sorting before you arrive. Moving routine tool notifications out of the inbox is an easy first one. Leave security alerts and anything assigned to you where you will see them.
 
-<!-- cta -->
+> When a session ends before the inbox does, it should be the least important mail that waits. BearlyMail puts the highest priority scores first, so you can stop when the time is up. [Try BearlyMail free](/login)
 
 ## Step 4: Shorten your replies
 
@@ -144,18 +168,28 @@ When your replies do get faster, lower the cap to match. In the example above, t
 
 ## After two weeks: measure again
 
-Log another three days and compare. Then ask two questions besides the total.
+At Ditto, the habit left when the study did. So put this step in your calendar today, with a date. Log another three days and compare. Then ask two questions besides the total.
 
 1. **Did anything important slip?** If a sender had no other way to reach you, give them a phone number. If the cap itself was too tight, raise it.
 2. **Did the time go somewhere useful?** Decide now what the saved time is for, such as 30 minutes on the project that keeps slipping, and put that in the calendar too.
 
 If you went over the cap on most days, raise it. A 75-minute cap you keep does more for you than a 45-minute one you break.
 
+## When other people fill your inbox
+
+Sometimes the log shows that the problem isn't you. Take it to your manager, because a number is harder to wave away than a complaint:
+
+> I logged my email for three days. It takes 1 hour 50 minutes a day, and 40 minutes of that is threads I'm only copied on. Which of those do you want me to keep following?
+
+If the whole team is drowning, borrow the experiment from Ditto. Three quiet mornings a week need one message:
+
+> For the next four weeks, let's not expect answers to email or chat before noon on Mondays, Wednesdays and Fridays. If something is on fire, call. On [date] we'll take 15 minutes to decide whether to keep it.
+
+The date matters as much as the rule, because it gives somebody the job of asking. Watch who gets thanked, too. If it's the colleague who answers at 9:05 on a Wednesday, your quiet mornings are on their way out. [Team email norms](/blog/team-email-norms/) has more to agree on, such as who belongs in cc.
+
 ## Where this does not work
 
 **When email is the job.** Account managers, recruiters, support staff and assistants may spend most of the day in the inbox for good reasons. Use steps 1 and 4 and forget the cap.
-
-**When the volume comes from the team.** One person can't fix a group that copies everyone on everything. Take your log to the team and agree on [email norms](/blog/team-email-norms/).
 
 **When email gets blamed for a bigger workload.** [One study of email and stress](https://doi.org/10.1287/orsc.1100.0573) found that people singled out email as a symbol of how overloaded they felt, and that this kept them from noticing where else the load came from. If your log says 50 minutes a day and you still feel buried, the inbox probably isn't the main problem. Our article on [email stress](/blog/email-stress/) has a short check for telling the two apart.
 
@@ -167,8 +201,27 @@ If you went over the cap on most days, raise it. A 75-minute cap you keep does m
 2. Log every inbox visit until you finish work.
 3. Repeat for two more days, then fill in the worked example with your numbers.
 4. Set your first cap and put the sessions in next week's calendar.
+5. Add three more days of logging, two weeks after that.
 
 Hold off on new habits until the three days are over, or your baseline will come out too low. After that, a couple of [email productivity tips](/blog/email-productivity-tips/) will help you stay under the cap. You can also browse all our guides to [focus and batching](/blog/category/focus-and-batching/).
+
+## How BearlyMail works on each line of your log
+
+BearlyMail is our own product. It's an email client that runs in the browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and it has something for each of the four categories.
+
+**Reading.** Threads come with a summary, so you can see what a 14-message budget discussion came to before you decide whether to read it. To have less to read in the first place, open the Newsletter Subscriptions page. It lists the mailing lists that wrote to you in the last 90 days, busiest first. Tick the ones you always skip and unsubscribe from them together.
+
+**Replying.** Take the reply to Priya. You type "approved, but move the launch from the 3rd to the 10th, QA needs a full week" and press Generate. What you get is a draft, so cut it before you send it. When you press send, two things can stop it: a tone that might land badly, and a weekday that doesn't match its date, such as "Friday the 10th" when the 10th is a Thursday.
+
+**Hunting.** Search for what you remember, such as "the contract Dana sent in March". If you've found the thread and still can't see the answer, put the question to Ask AI and spare yourself the rereading.
+
+**Drifting.** Mail that isn't urgent can come in at the start of each session and stay out of sight in between. Open BearlyMail at 2:40 because the report is going slowly, and what you find is a bar at the top saying that the next mail is due at 4:00. If there's still work in Action, the list of threads you've starred, there's a toll as well: 30 presses of a button before the low-priority mail opens.
+
+The log itself is still a job for paper. The Stats page shows how much mail arrives, how it splits by category and how fast you answer, and your minutes aren't on it. There are no saved templates either, so keep the three from step 4 in a notes file and paste them in. And an email that scores 75 or more comes in early without a sound, which means that anyone in a real hurry should have your number.
+
+The first 7 days are free, with no card, and that's long enough for the Stats page to show which plan you'd need. Starter covers 3,000 AI-processed emails a month for $5, and Growth covers 10,000 for $15.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
@@ -178,3 +231,4 @@ Hold off on new habits until the three days are over, or your baseline will come
 - Google. [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
 - Microsoft. [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
+- Perlow, L. A. (1999). [The Time Famine: Toward a Sociology of Work Time](https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/Perlow_1999_The_time_famine.pdf). Administrative Science Quarterly.

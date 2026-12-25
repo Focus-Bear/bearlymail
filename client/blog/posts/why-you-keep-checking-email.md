@@ -9,8 +9,9 @@ imageAlt: "Rows of lit slot machines with empty red chairs on a casino floor"
 takeaways:
   - "An inbox rewards you at times you can't predict, and behavior rewarded that way tends to carry on at a steady rate."
   - "The slot machine comparison is half right. More pulls bring more wins, but more looks only show you the same email a little sooner."
-  - "The \"dopamine hit\" idea is untested for email. We found no study that measured it, so it hasn't been shown to be right or wrong."
+  - "The \"dopamine hit\" is a fair description of the feeling. Studies of social media suggest that rewards shape how often people go back."
   - "Many checks have no alert behind them, which is why turning alerts off helps some people and not others."
+  - "Waiting for one big answer? Ask when it is coming. A date does more for you than another look."
   - "Alerts, habit, escape and worry each need a different fix. Work out which one drives most of your checks before you change anything."
 faq:
   - q: "Why do I check my email when I know there's nothing new?"
@@ -18,19 +19,24 @@ faq:
   - q: "Is email addiction real?"
     a: "The studies we read don't use it as a diagnosis. They talk about habits, rewards and the pressure to reply. The problem can still be a serious one. If checking feels out of your control, or it is hurting your sleep, work or relationships, describe what happens to a doctor or a mental health professional, whatever you call it."
   - q: "Does checking email give you a dopamine hit?"
-    a: "Nobody seems to know. We found no study that measured dopamine while people checked email or messages, so the claim is untested, and it hasn't been ruled out. Studies of social media suggest that rewards shape how people use it. Dopamine is also linked more closely to wanting something than to enjoying it, so \"hit\" may be the wrong word for the pull you feel."
+    a: "Nobody has measured it, so nobody can say. Studies of social media suggest that rewards shape how people use it. Dopamine is also linked more closely to wanting something than to enjoying it, so \"hit\" may be the wrong word for the pull you feel."
   - q: "Will turning off notifications stop me checking my email?"
     a: "It may not, although it is a sensible first step. It removes one prompt and leaves the others: the pause after a call, a dull stretch of work, the wish to know if a client has answered. Some people even look more often once the alerts stop. So switch them off, keep one route for urgent messages, and decide when you will look."
   - q: "Is checking email a way of avoiding work?"
     a: "It can be. An email is short and has a clear end, so it feels like progress when the job in front of you is long or unclear. Note what you were doing just before your next few checks. If it was the hard part of something, write down the smallest next step of that task and do it before you look."
-quote: "Any new email might have been a customer or an investor, so every new email got a look. Usually it was just more work. I'd leave it there and go back a bit later to see if anything better had turned up. Written down like that, it doesn't sound like much of a system."
-cta:
-  heading: "Know when the next email is coming"
-  text: "Founder Jeremy Nagel has ADHD and built BearlyMail because his inbox \"was a slot machine\". You choose the two, three or four times a day that non-urgent email arrives, so between deliveries there is less new mail to look for."
-  inline: "Once people know to call, the rest of your mail can wait. BearlyMail holds the non-urgent part for delivery times you picked and lets in anything with a priority score of 75 or more. It has no alerts, so the phone stays your route for emergencies."
 ---
 
 You probably keep checking your email because it pays off now and then, with a signed contract or a client's yes, and you can't tell when. Alerts, habit and worry about being slow add to the pull. If you have been asking yourself "why do I keep checking my email?", weak willpower is a poor answer. Find out which of these drives most of your checks, and change that first.
+
+## The Saturday the pellets ran low
+
+On a Saturday afternoon, the psychologist B. F. Skinner found that he was running out of rat food.
+
+He studied how rewards shape behavior, using rats that pressed a bar for food pellets, and he made the pellets himself. Until then a press had earned a pellet every time, or it had earned nothing. Now he asked himself why he had to reward every press. So he changed the rule. A pellet came only for the first press after a minute had passed since the last pellet.
+
+It was a way to make the food go further. The rats pressed the bar more. Skinner, who told the story in a paper in 1956, reported that he was amazed. He went on to devise other schedules, and the work became the book *Schedules of Reinforcement*, written with Ferster and published in 1957 (we read the story in [the foreword to the B. F. Skinner Foundation's edition](https://www.bfskinner.org/wp-content/uploads/2015/05/Schedules_of_Reinforcement_PDF.pdf)).
+
+Skinner did not study email. But think about how an inbox pays. If every look turned up something good, you would look when you needed something and get on with your day. Plenty of looks turn up nothing, and once in a while one turns up a signed contract. Paying the rats less often didn't put them off. It doesn't seem to put us off either.
 
 ## Which one is yours?
 
@@ -48,7 +54,7 @@ If habit is your main row, [how to stop checking email constantly](/blog/how-to-
 
 ## Why do I keep checking my email? Rewards you can't predict
 
-Psychologists who study learning look at when a behavior gets rewarded, and call the pattern a reinforcement schedule. An open textbook, [OpenStax Psychology 2e](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning), describes several. Three of them help explain an inbox.
+Psychologists who study learning look at when a behavior gets rewarded, and call the pattern a reinforcement schedule. Skinner's one-minute rule was one of these. An open textbook, [OpenStax Psychology 2e](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning), describes several. Three of them help explain an inbox.
 
 | The reward comes | Textbook example | What usually follows |
 | --- | --- | --- |
@@ -56,23 +62,39 @@ Psychologists who study learning look at when a behavior gets rewarded, and call
 | After an unpredictable amount of time (variable interval) | Checking social media | A moderate, steady rate |
 | After a set amount of time (fixed interval) | Pain relief that a hospital patient can release once an hour | A clear pause after each reward |
 
-Your inbox looks most like the middle row. Something useful can land at any time, so there is always a reason to look again. The bottom row matters too, because it is what you move toward when email arrives, or gets opened, at set times.
+Your inbox looks most like the middle row. Something useful can land at any time, so there is always a reason to look again. The bottom row, where Skinner's Saturday rule belongs, matters too. It is what you move toward when email arrives, or gets opened, at set times.
 
-This is a comparison. The schedules were worked out in experiments with animals, mostly rats and pigeons, and as far as we know they haven't been tested on email.
+This is a comparison: the schedules were worked out in experiments with animals, mostly rats and pigeons.
 
 ## The inbox slot machine: where the comparison breaks down
 
-Pull the handle, mostly nothing, now and then a win. It is easy to see why people call the inbox a slot machine, but the two pay out differently.
+Pull the handle, mostly nothing, now and then a win. It is easy to see why people call the inbox a slot machine. Jeremy Nagel, who founded BearlyMail, says it of his own: "My inbox was a slot machine." The two pay out differently, though.
 
-A slot machine pays by the pull. Play more and you win more often, and lose more often too. An inbox fills up with time, whether you look or not. If three emails that matter arrive between 9:00 and noon, you will read the same three whether you look forty times or once. Looking forty times gets you to them a little sooner and costs you forty interruptions.
+A slot machine pays by the pull. Play more and you win more often, and lose more often too. An inbox fills up with time, whether you look or not. If three emails that matter arrive between 9:00 and noon, you will read the same three whether you look forty times or once. Looking forty times gets you to them a little sooner and costs you forty interruptions, and a proposal interrupted forty times tends to go home with you in the evening.
 
 That gives you a quick test for any check: would seeing this an hour sooner change what I do? If not, it can wait for your next planned look.
 
+### When you are waiting for one particular answer
+
+Some days are worse than others, because you know exactly what you are hoping for: the yes from a customer, the hiring decision, the signature. You look, it isn't there, and the next look seems more promising than the last.
+
+You can't hurry the answer. You can often find out when it is coming:
+
+> Thanks again for Tuesday. So that I can hold the team's dates, when do you expect to decide? If it's the 14th, I'll leave you in peace until then.
+
+If they name the 14th, every look before the 14th has lost its point. If they can't name a day, name one yourself: "Then I'll call you on the 14th, either way." In both cases you have moved that email from the middle row of the table to the bottom one, where the reward has a time attached.
+
 ## Is checking email a dopamine hit?
 
-As a way to describe the feeling, it is fair enough. As a claim about your brain, it is untested. We found no study that measured dopamine while people checked email or messages. Nobody has shown that it happens, and nobody has shown that it doesn't.
+Nagel uses the phrase as well. On our homepage, [he writes](/):
 
-The nearest evidence comes from social media:
+> "Every new email gave me a dopamine hit. It could be a new customer, an investor, something exciting - and that possibility kept pulling me back to my inbox. Most of the time, it wasn't exciting at all."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Read the last sentence again. Most of the time there was nothing exciting in the inbox, and he went back anyway. When you feel the pull at 11:00, that is the sentence to remember.
+
+As a way to describe the feeling, "dopamine hit" is fair enough. As a claim about your brain, it is untested: we found no study that measured dopamine while people checked email or messages. The nearest evidence comes from social media:
 
 - **People post the way rewards predict.** Researchers [analyzed over one million posts](https://doi.org/10.1038/s41467-020-19607-x) by more than 4,000 people on several platforms. The time people left between posts fitted a model of learning from rewards, with likes as the reward. In a follow-up experiment with 176 people, the rewards they were given changed what they did. All of this was about posting, not checking.
 - **The one dopamine study we found shows a loose link.** Among [22 healthy adults](https://doi.org/10.1016/j.isci.2021.102497), those who spent a larger share of their phone activity in social apps had a lower capacity to make dopamine in one part of the brain. That is a correlation, and it says nothing about the moment a message arrives.
@@ -93,7 +115,13 @@ Alerts don't explain everything, though. In a [study of 40 office workers](https
 
 If you open your inbox every time a task ends or a page loads, the pause alone can be enough to set you off. No alert is needed. When a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) switched off email alerts for 20 office workers, 12 opened their inbox less often and 8 went looking for new mail more often. Phones tell a similar story: in a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), young adults who turned off every app notification for a week checked their phones no less often.
 
-<!-- quote -->
+Nagel has met this one at the airport:
+
+> "There's a lot of waiting involved in flying. What's a man to do when he's in this type of situation? Pull out his phone of course! But then I become that guy who hasn't noticed that five people have already advanced in the queue and get knee-capped by the person behind me pushing their baggage trolley to get my attention."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+No alert sent him there. The pause did. So decide now what your next pause is for, before your thumb decides: write down the next task, stretch, or look at how far the line has moved.
 
 ### Email as an easy win
 
@@ -101,7 +129,11 @@ An email is short, and it has an end. A lot of other work has neither. In [daily
 
 ### Worry about being slow
 
-Some checks are there to make sure you aren't keeping anyone waiting. The urge to answer work messages at once has a name, [workplace telepressure](/blog/workplace-telepressure/). It can rest on a wrong guess: when email comes in the evening or on a weekend, readers [imagine more hurry than the sender meant](/blog/email-urgency-bias/). In some jobs the hurry is real, and then only a conversation with your manager or clients will change it.
+Some checks are there to make sure you aren't keeping anyone waiting. The urge to answer work messages at once has a name, [workplace telepressure](/blog/workplace-telepressure/). It can rest on a wrong guess: when email comes in the evening or on a weekend, readers [imagine more hurry than the sender meant](/blog/email-urgency-bias/). In some jobs the hurry is real, and then only a conversation with your manager or clients will change it. It can be a short one:
+
+> What do you count as a normal reply time for email? I've been working as if it's an hour. Would the end of the day do, if you call me when something's urgent?
+
+Whatever the answer is, you will be checking against a number and not against a feeling.
 
 ## Why deciding to check less isn't enough
 
@@ -115,7 +147,9 @@ You may have heard that willpower runs down like a battery. That idea did badly 
 
 You can't know what will be in your inbox, but you can know when you will find out. Pick fixed times, such as 10:00, 1:00 and 4:00, and tie each one to something you already do: "When I sit down after lunch, I open email for 20 minutes." If three doesn't suit your job, see [how often you should check email](/blog/how-often-should-you-check-email/). [Email batching](/blog/email-batching/) has schedules to copy, and the evidence for and against.
 
-Holding email back goes a step further. If nothing new can arrive before 1:00, a look at 11:00 has little to pay you with, which is the bottom row of the table of rewards. [Boomerang's Inbox Pause](https://www.boomeranggmail.com/) does this for Gmail, and our own product, BearlyMail, does it for non-urgent email in Gmail, Microsoft 365 and Zoho Mail. Ask your IT team before you connect either to a company account, and set up step 3 first, because a pause can hold back something urgent too.
+Holding email back goes a step further. If nothing new can arrive before 1:00, a look at 11:00 has little to pay you with, which is the bottom row of the table of rewards. You may go on looking for the first few days all the same. Skinner's rats were on a timer too, and they pressed more than before. You have an advantage over them, because you can read the timetable: at 11:00 you know that the next chance is two hours away.
+
+[Boomerang's Inbox Pause](https://www.boomeranggmail.com/) does this for Gmail, and our own product, BearlyMail, does it for non-urgent email in Gmail, Microsoft 365 and Zoho Mail. Ask your IT team before you connect either to a company account, and set up step 3 first, because a pause can hold back something urgent too.
 
 ### 2. Take away the prompts
 
@@ -125,7 +159,7 @@ Turn off new-mail sounds, banners and badges on your computer and phone, apart f
 
 Checking in case something important has come makes sense if email is the only way it can reach you. So give it another way. Ask the people who might need you quickly to call, and let only a handful of senders set off an alert. [How to check email less](/blog/how-to-check-email-less/) has the settings and a message to send.
 
-<!-- cta -->
+> Part of the pull is not knowing whether a new email matters. BearlyMail gives each one a priority score, and you can click the score to see the reasons behind it. [Try BearlyMail free](/login)
 
 ## Where this explanation falls short
 
@@ -142,8 +176,27 @@ Checking in case something important has come makes sense if email is the only w
 
 There is more on the feelings behind inbox habits in [email psychology](/blog/category/email-psychology/).
 
+## How BearlyMail gives you fewer reasons to keep checking
+
+You keep checking because a look might pay. BearlyMail, our own product, puts most of the pay on a timetable. It is an email client that opens in a browser tab and sits on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Picture a Wednesday with deliveries at 10:00, 1:00 and 4:00, and five looks you hadn't planned, one for each row of the table near the top.
+
+- **10:50, still hoping for the client's yes.** Nothing new since 10:00. A bar at the top of the screen says that the next delivery is due at 1:00.
+- **11:20, because something buzzed.** It wasn't BearlyMail, which has no alerts, sounds or pop-ups. As it happens, a customer has just canceled this afternoon's meeting. Time-critical mail like that, and anything that scores 75 or more, is let in within minutes and marked "Urgent - delivered early".
+- **12:05, because a call ended.** The same list as before, minus whatever you have dealt with.
+- **2:30, because the budget got hard.** Newsletters would be a pleasant way not to do the budget. They sit behind "Show all emails". While there is still work in Action, your list of what you owe, getting to them takes 30 presses of a button. The other way in is to say, out loud, "Please distract me with new emails even though I have existing emails to deal with."
+- **3:40, wondering who is waiting.** Action has the threads you starred, highest priority first. When you were the one who asked, "Expect a reply within" has kept the count, and the thread turns up in Follow Up if nobody has answered in time.
+
+Four of those five looks found nothing new, and that is the point of it. Nobody could tell the rats when the next pellet was due. You have a bar at the top of the screen.
+
+Two things can spoil it. Mail that is being held is still in Gmail, Outlook or Zoho Mail, so close that tab, or you will go on checking there. And urgent mail comes early in silence. If somebody may need you within the hour, they should have your phone number.
+
+Test it on yourself. Count your looks on an ordinary day, then again at the end of the 7-day trial, which asks for no card. If the difference is worth $5 a month to you, that is what Starter costs.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- B. F. Skinner Foundation (2015). [Foreword to the e-book edition of Schedules of Reinforcement](https://www.bfskinner.org/wp-content/uploads/2015/05/Schedules_of_Reinforcement_PDF.pdf), the 1957 book by Ferster and Skinner.
 - Bartoli, L., & Benedetto, S. (2022). [Driven by notifications: Exploring the effects of badge notifications on user experience](https://doi.org/10.1371/journal.pone.0270888). PLOS ONE, 17(6), e0270888.
 - Berridge, K. C., & Robinson, T. E. (2016). [Liking, wanting, and the incentive-sensitization theory of addiction](https://pubmed.ncbi.nlm.nih.gov/27977239/). American Psychologist, 71(8), 670-679.
 - Boomerang. [Boomerang for Gmail](https://www.boomeranggmail.com/).

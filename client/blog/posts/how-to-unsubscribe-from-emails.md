@@ -10,7 +10,7 @@ takeaways:
   - "Use the button beside the sender's name, or the subscriptions page in Gmail and Outlook.com, before the link inside the email."
   - "If you recognize the sender, unsubscribe. If a real company keeps sending you sales pitches, ask once to be taken off. Report anything odd as spam, and click nothing in it."
   - "US law gives companies 10 business days to honor an opt-out, so wait two weeks before deciding it failed."
-  - "Some of these tools hide a sender's later mail, receipts and bills included. Leave a supplier alone until your order has arrived."
+  - "Some of these tools hide a sender's later mail, receipts and bills included. If you still buy from the supplier, ask your contact there to take you off the marketing list instead."
   - "Before you connect an unsubscribe service to a work mailbox, get approval and find out how the service makes money."
 faq:
   - q: "Does unsubscribe actually work?"
@@ -23,14 +23,19 @@ faq:
     a: "Unsubscribing asks the sender to stop. Blocking hides everything they send, receipts included, but leaves you on their list. Gmail puts blocked mail in Spam. Reporting spam tells your email provider the message was unwanted. Use unsubscribe for real companies, block for ones that ignore you, and report anything suspicious."
   - q: "Should I unsubscribe from cold sales emails?"
     a: "You can ignore or block them, because you never signed up. If the company is real and keeps following up, answer once and ask to be taken off the list. US law gives senders of commercial email 10 business days to honor that. If the sender or the offer looks odd, report the message as spam, and do not reply or click."
-quote: "There was no heroic clean-out when I finally dealt with my 500-odd newsletters. I did a few a day, and after about two weeks I noticed how much less was arriving. If a big session sounds like something you'll keep postponing, the slow version is fine."
-cta:
-  heading: "Leave several lists at once"
-  text: "BearlyMail shows you which mailing lists wrote in the past 90 days, busiest first, and can unsubscribe you from several in one go. It also archives and blocks those senders, so leave out any supplier that emails your receipts or invoices."
-  inline: "That leaves the mail you do have to keep. In BearlyMail you set two, three or four delivery times a day, and the non-urgent part of it waits for the next one. It works with Gmail, Outlook and Zoho Mail."
 ---
 
 The best way to unsubscribe from emails is to use the Unsubscribe button built into your mail app, not the link inside the message. Gmail (Google Workspace included) and Outlook.com also list your subscriptions on one page, so you can work down it. A Microsoft 365 work account may not have that page, so there you use the link at the bottom of the email, as long as you know the sender. If a message looks like spam, report it and leave its links alone.
+
+## The email that took two days to address
+
+In May 1978, Carl Gartley spent a couple of days typing in email addresses. He was a project manager at Digital Equipment Corporation, and the addresses were for Gary Thuerk, a marketing manager there, who wanted people on the West Coast to come and see a new computer. Phoning them all was too hard, and printed invitations were expensive and slow. So one email went out to about 400 users of the ARPANET.
+
+It didn't go smoothly. The mail program took 320 addresses, and the rest spilled into the message itself, so those people had to be sent it again. Some readers were glad of the news. Others said it had eaten their disk space. The Defense Communications Agency, which ran the network, [complained](https://www.templetons.com/brad/spamreact.html) and told Thuerk not to do it again. He never did.
+
+It's usually called the first spam. As its sender remembers it, it led to $10 million to $12 million in sales over the next several years. "It was very effective," he told [Datamation](https://www.datamation.com/security/father-of-spam-speaks-out-on-his-legacy/) in 2004.
+
+Two things in that story still hold. Writing to everybody can pay, and it no longer takes anyone two days, so nobody is going to thin out your mail for you. And a real company does stop when it's told to in the right place. The rest of this article is about finding the right place.
 
 ## Unsubscribe, block or report? A 10-second rule
 
@@ -91,17 +96,19 @@ If the pitches go on after two weeks, block the address. If a different salesper
 
 ## Does unsubscribe really work?
 
-With a legitimate sender, it should. Two things push companies to comply.
+With a legitimate sender, it should. In 1978 it took a complaint from the agency that ran the network. Today you press a button, and two things push the company to comply.
 
 **The law.** In the US, the CAN-SPAM Act covers commercial email. A company has to honor an opt-out [within 10 business days](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). It [cannot charge you](https://www.law.cornell.edu/cfr/text/16/316.5), ask for more than your email address and what you want to opt out of, or make you do more than send a reply or visit a single web page. After you opt out, it cannot sell your address or pass it on. If a company ignores you, [the FTC asks you to report it](https://consumer.ftc.gov/consumer-alerts/2023/08/ftc-lawsuit-reminds-businesses-can-spam-means-cant-spam) at ReportFraud.ftc.gov. Other countries have their own rules.
 
 **The mail providers.** Since 2024, Google [has required](https://blog.google/products-and-platforms/products/gmail/gmail-security-authentication-spam-protection/) anyone who sends more than 5,000 messages a day to Gmail addresses to offer one-click unsubscribe for commercial email, and to act on it within two days. The same rules set a limit on spam reports, so a sender who ignores you puts the mail it sends to everyone else at risk.
 
-<!-- quote -->
+If the ten days are up and the mail still comes, you may be on a second list. Block the sender or, if you'd rather not, send one line first:
+
+> I opted out on March 2 and I'm still getting your promotions. Please remove this address from all of your marketing lists and confirm that you've done it.
 
 There are limits. Receipts, password resets and booking confirmations are not marketing, so they can continue. And criminals do not follow either set of rules.
 
-<!-- cta -->
+> Some mail you can't leave: statements, status updates, the notes from every meeting. In BearlyMail, whatever isn't urgent comes in two, three or four deliveries a day. [Try BearlyMail free](/login)
 
 ## When not to click unsubscribe
 
@@ -115,6 +122,15 @@ If an unsubscribe page asks for a password, a payment or anything beyond your em
 
 On a shared address such as billing@ or support@, ask your colleagues first. One click takes all of you off the list.
 
+## What to write when a button won't do
+
+A few lists have a person behind them, and that person knows your name.
+
+- **A supplier you still buy from.** Unsubscribing can take the invoices with it, so write to your contact there: "We're happy with the service. Please keep billing@example.com on invoices and service notices, and take it off the marketing list."
+- **A colleague's weekly digest.** A digest that somebody puts together by hand has no unsubscribe button, and blocking a person you eat lunch with is a strong statement. Try this: "Could you take me off the Friday digest? I've moved off that project, and I know where to find you if I need something."
+- **A client's newsletter.** The client may well notice who leaves. Don't write anything. Make a rule or a filter that puts it in a folder, and look in there before your next call with them.
+- **The list your manager forwards.** Ask what it's for: "Is there anything in these you'd like me to act on? If they're for background, I'll read them on Fridays."
+
 ## How to unsubscribe from dozens of lists in one sitting
 
 You can unsubscribe as each email arrives, but the senders who write rarely will take months to come around. To deal with most of them at once:
@@ -126,6 +142,14 @@ You can unsubscribe as each email arrives, but the senders who write rarely will
 5. **Leave the ones you hesitate over.** [Newsletter overload](/blog/newsletter-overload/) has a fairer test for those.
 6. **Clear the backlog.** Unsubscribing stops new mail and leaves the old. Search your inbox for each sender and archive what you find. Delete it only if all of it is offers. [How to clean up your inbox](/blog/how-to-clean-up-your-inbox/) has the steps for each mail program.
 7. **Check again in two weeks.** Block any sender that is still sending you promotions, unless you need its receipts.
+
+If you don't have 20 minutes in one piece, spread it out. Jeremy Nagel, who founded BearlyMail, must have been on more than 500 newsletters, and he was archiving at least 50 emails a day without opening them. He didn't fix that in an afternoon:
+
+> "I started unsubscribing from a few newsletters each day. It took me about two weeks to substantially reduce the flow and now my inbox is a lot less crazy."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Three a day is 30 lists in two working weeks, and if you start with the busiest senders, those are the 30 you'd notice. Count yesterday's bulk mail before you begin. If it was 27 emails, count again on the same weekday two weeks later. That number tells you more than the number of lists you've left.
 
 To slow the next build-up, look for the pre-checked marketing box when you register for a webinar or a trial, and unsubscribe from a vendor's first promotional email instead of its fiftieth.
 
@@ -145,8 +169,26 @@ Open **Manage subscriptions** in Gmail, or search your Outlook inbox for "unsubs
 
 There are more ways to shrink the flow in the [email overload](/blog/category/email-overload/) section.
 
+## How BearlyMail gets you off many lists at once
+
+BearlyMail is our own product: an email client that sits on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail and runs in the browser. It gives you a subscriptions page even on a Microsoft work account that came without one. The 20-minute sitting looks like this in it:
+
+1. **Open the list.** Go to **Settings**, **Email Delivery**, **Newsletter Subscriptions**. You see the mailing lists that have written to you in the last 90 days, with the busiest at the top.
+2. **Pass over the suppliers.** Leaving a list here also archives what it has sent you and blocks the address. That's what you want for a webinar company, and not for the software vendor whose invoices come from the same place. Send that one the wording above.
+3. **Tick the rest and unsubscribe in one go.** Many lists have a one-click link, and BearlyMail uses it. Some only take requests by email, which it sends from your account once you've confirmed. A few make you finish on their own page, and that opens in a new tab.
+4. **Block the cold pitches.** If one has no unsubscribe link, open it and choose **Block sender**. From then on, whatever that address sends goes straight to the archive. You can also block a word in the subject line, such as "webinar", but think about who else uses it. A client's "Webinar invoice" would go the same way. Either kind of block can be undone in the settings.
+5. **Let your habits finish the job.** If there's a category you always empty with **Archive All** and never read, BearlyMail will ask whether to archive it from now on. Nothing is archived automatically until you agree.
+
+Two limits. Lists that write twice a year may not be there, because the page only goes back 90 days. And BearlyMail reads your mailbox, like any service of this kind, so put it through the test in this article. Ask IT first. Then ask how we make our money: from subscriptions, and [our privacy page](/privacy) says that we never sell your data.
+
+If you only want to clear out subscriptions, the free pages in Gmail and Outlook.com will do. If you'd like the rest of your mail to calm down as well, you get 7 days to find out, without a card. After that, plans start at $5 a month, and without one the AI still covers 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Datamation (2004). [Father of Spam Speaks Out on His Legacy](https://www.datamation.com/security/father-of-spam-speaks-out-on-his-legacy/). The sales figure is Gary Thuerk's own recollection.
+- Templeton, B. (2008). [Reaction to the DEC Spam of 1978](https://www.templetons.com/brad/spamreact.html).
 - Federal Trade Commission. [CAN-SPAM Act: A compliance guide for business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). Accessed December 2026.
 - Cornell Law School, Legal Information Institute. [16 CFR § 316.5](https://www.law.cornell.edu/cfr/text/16/316.5), the rule against fees and extra steps when people opt out. Accessed December 2026.
 - HubSpot. [Unenroll contacts from a sequence](https://knowledge.hubspot.com/sequences/unenroll-from-sequence). HubSpot Knowledge Base. Accessed December 2026.

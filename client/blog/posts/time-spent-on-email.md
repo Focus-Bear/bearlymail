@@ -11,7 +11,7 @@ takeaways:
   - "In the best-known logging study, 40 people averaged 1 hour 23 minutes a day. The person in the middle spent about 1 hour 6 minutes."
   - "Surveys give bigger numbers. US adults asked by Adobe in 2019 put work email alone at more than three hours a day."
   - "Microsoft 365 workers receive 117 emails a day on average. The older figure of about 120 counts sent mail as well."
-  - "The 28% figure is a 2012 estimate for one type of worker, and it refers to the workweek."
+  - "A total says how long and never what for. Email that saves you two meetings is worth more than the same minutes spent on status notices."
   - "Your own number takes three ordinary days to get. Write down when you open email, when you close it and whether you meant to."
 faq:
   - q: "How much time does the average person spend on email per day?"
@@ -23,17 +23,20 @@ faq:
   - q: "How often do people check their email?"
     a: "Software that logged 40 office workers counted 77 visits a day to the email program on average. The middle value was 58, and the extremes were 1 and 408. RescueTime's figure of once every six minutes is about email and chat together, among people who had installed its time tracker."
   - q: "How much time should I spend on email?"
-    a: "No study sets a right number, and it depends on the job. An hour may be plenty for a designer and far too little for an account manager. Log three ordinary days, then look at how many messages needed you and how many visits you had planned. Those two answers tell you more than a target borrowed from someone else."
-quote: "I've usually been the one answering support email in my own businesses, so I know how hours disappear. The awkward part is that I enjoy it. A customer says that was a fast reply, and I get a little thrill. No statistic about minutes per day captures how rewarding it is to be interrupted."
-cta:
-  heading: "Spend your email time on what needs you"
-  text: "BearlyMail gives every email a priority score and sums up long threads, so more of your minutes go to the messages that need you. You keep your address, which means you can repeat the three-day log and see whether your number moved."
-  inline: "If your log shows far more visits than replies, BearlyMail takes away the reason for some of them. Non-urgent email stays out of the way until the next of two, three or four daily deliveries, at times you pick."
+    a: "It depends on the job. An hour may be plenty for a designer and far too little for an account manager. Log three ordinary days, then look at how many messages needed you and how many visits you had planned. Those two answers tell you more than a target borrowed from someone else."
 ---
 
 Time spent on email depends on who holds the stopwatch. When software logged 40 office workers, they averaged 1 hour 23 minutes a day, or nearly seven hours a week. A newer and much larger set of logs, with a looser way of counting, comes to about 2 hours 20 minutes. US adults asked to guess in a 2019 survey said more than three hours, for work email alone.
 
 This guide puts the main figures side by side, says where each one comes from, and shows you how to [get a number for your own job](#how-to-measure-your-own-email-time) or your team.
+
+## Seven hundred a day, on purpose
+
+Seven hundred emails a day. At 30 seconds each, that comes to nearly six hours. The man who gets them could pay anybody he likes to deal with the pile, and he has never handed it to an assistant. He says that would only slow things down.
+
+Mark Cuban, the entrepreneur who used to invest on Shark Tank, explained himself to Business Insider by email. He keeps up on three phones and fits the reading and answering in, a spurt at a time, around workouts, meals and a couple of video calls. For 10% to 20% of the messages he uses one of Gmail's suggested replies. The 700 is his own figure, and he gives his reason in one line: "I'd rather get 700 to 1,000 emails than sit in long, boring meetings" ([Fortune, 2025](https://fortune.com/2025/07/23/billionaire-shark-tank-entrepreneur-mark-cuban-email-habit-meetings-productivity-hack-ai/)).
+
+It is a trade, and it is worth keeping in mind when you look for yourself in the numbers below. They tell you how long people spend on email. They can't tell you what the time was spent instead of. If your email replaces a day of meetings, a high number may be a bargain. If it comes on top of them, even the average is expensive.
 
 ## Time spent on email: the key figures
 
@@ -92,7 +95,13 @@ Legal staff came out highest, at 79%, but there were fewer than 40 of them. The 
 
 In Adobe's survey, US adults put their email time at about five hours a day: more than three on work email and more than two on personal. Read that as a measure of how big email feels. If your inbox is open all day, the whole day can feel like email time. The authors of the 2016 logging study point to earlier research in which people overestimated their computer time by a wide margin.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, can put a number on his mornings, and it used to be a much vaguer one:
+
+> "It used to be easy for me to spend hours dealing with email especially as I have tended to do frontline customer support for my businesses. On average it now takes me 25 minutes to process my inbox in my morning batch."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+That is one sitting, his morning batch, so don't set it beside the daily averages. What it shows is that email with a start and an end can be timed. An inbox that is open from 9 to 5 can only be guessed at.
 
 ## How many emails do people get per day?
 
@@ -127,9 +136,9 @@ The best-known one of all, "23 minutes to refocus", has a story of its own. We t
 
 The 2016 study found two links. When people spent more of their computer time on email than was usual for them, they rated that day as less productive. And in hours with more email, heart-rate monitors showed more stress. Nobody's habits were changed, so the study cannot tell you whether email caused the stress or whether hard days simply bring more email.
 
-Total time is also a crude measure. Ninety minutes spent closing a deal by email is real work. Ninety minutes spread over 77 glances is something else. [Email overload](/blog/email-overload/) looks at the costs in more detail, and [nine email management strategies](/blog/email-management-strategies/) covers the habits that researchers have studied.
+Total time is also a crude measure. Ninety minutes spent closing a deal by email is real work, and if it saved you two meetings, it is Cuban's bargain. Ninety minutes spread over 77 glances is something else. [Email overload](/blog/email-overload/) looks at the costs in more detail, and [nine email management strategies](/blog/email-management-strategies/) covers the habits that researchers have studied.
 
-<!-- cta -->
+> Take the three-day log below. Then let BearlyMail hold your non-urgent email for two, three or four deliveries a day, and take the log again. Your two totals are better evidence than anything we could claim. [Try BearlyMail free](/login)
 
 ## How to measure your own email time
 
@@ -144,7 +153,9 @@ If you would rather not write anything down, use a time tracker (ask IT before y
 
 If you want a number for your team, ask everyone to keep the sheet for the same three days and send you only their three totals.
 
-An invented morning on the sheet might look like this:
+One optional mark: if a thread saved you a meeting or a call, write M beside the visit. Those are the minutes you don't want to cut by accident.
+
+A morning on the sheet might look like this:
 
 | Opened | Closed | Planned |
 | --- | --- | --- |
@@ -166,14 +177,41 @@ What to do next depends on which number surprised you:
 - **Too many visits:** [how to check email less](/blog/how-to-check-email-less/) gets you down in steps, without missing urgent mail.
 - **Too much mail that did not need you:** begin with [the best way to unsubscribe from emails](/blog/how-to-unsubscribe-from-emails/).
 
+### If you want to show someone the number
+
+A total sounds like a complaint. The share of mail that needed you sounds like something a manager can fix, so lead with that:
+
+> I logged my email for three ordinary days. About 90 messages a day come in, and 18 of them need me. Most of the others are deploy notices and status lists. Could I come off those two and read the weekly summary instead?
+
+Name the two or three sources that send the most, and suggest what should replace each one. If the answer is that you need to see everything, ask which of those messages you would be expected to act on, and by when.
+
 ## Using these numbers well
 
 When you quote an email statistic, include three things: the year, who was measured, and whether anyone measured at all. "In a 2016 study of 40 office workers, software recorded 1 hour 23 minutes of email a day" is less dramatic than "email eats a third of your day", and it will survive a question from the back of the room.
 
 Once you know your own numbers, the [email overload guides](/blog/category/email-overload/) can help with the one you want to change.
 
+## How BearlyMail helps you bring each number down
+
+BearlyMail is our own product: an email client that runs in your browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Your address stays the same, so you can log three days with it and three days without. Take the person from the example, and one number at a time.
+
+**40 visits.** Each visit asks the same question: has anything come in? Set deliveries for 9:00, 12:30 and 4:00, and you know the answer without looking. Until then, email that isn't urgent stays out of sight, and a bar at the top gives the time of the next batch. Anything that scores 75 or more gets through within minutes, and so does mail with a clock on it, such as a same-day cancellation.
+
+**72 emails that needed nothing.** Whatever scores lower waits behind the high-priority mail, sorted into categories, and you can clear a whole category with Archive All. Clear the status notices often enough without opening one, and BearlyMail offers to do it for you. The mailing lists have a page of their own, with the ones that write most at the top, and you can unsubscribe from several together.
+
+**95 minutes.** That leaves the 18 that needed you. A long thread has a summary at hand, so you don't have to scroll back through eleven replies to find the question. BearlyMail drafts a suggested reply when you open the email. If it misses the point, say what you want in a few words, such as "approve it, and ask for the new delivery date", and press Generate.
+
+**Then measure again.** The Stats page counts your mail per day, splits it by category and works out your average reply time. It is a quick way to see which category to go after next. For minutes and visits, get out the sheet of paper for another three days.
+
+If some of your 40 visits are on your phone, know that BearlyMail has no app and no alerts. It opens in the phone's browser. Turn off the alerts in your old mail app too, or it will go on calling you back.
+
+You have 7 days free, with no card, and that is long enough for the second log. Starter is $5 a month if you stay. We won't promise you a number of minutes. Your sheet will have it.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Fortune (2025). [Billionaire Mark Cuban reads around 700 emails every day in his quest for near inbox zero](https://fortune.com/2025/07/23/billionaire-shark-tank-entrepreneur-mark-cuban-email-habit-meetings-productivity-hack-ai/).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Mark, G., Iqbal, S. T., Czerwinski, M., & Johns, P. (2015). [Focused, Aroused, but so Distractible: Temporal Perspectives on Multitasking and Communications](https://doi.org/10.1145/2675133.2675221). Proceedings of CSCW 2015, 903-916.
 - Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.

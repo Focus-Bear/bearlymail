@@ -23,16 +23,19 @@ faq:
     a: "For one message, click its marker. For one sender, create a filter and choose Never mark it as important. To stop Gmail learning from your behavior, open Settings, See all settings, Inbox, and under Importance markers select the option not to use your past actions. Select No markers if you only want to hide them. Click Save Changes either way."
   - q: "How do I turn off Priority Inbox?"
     a: "Click Settings on a computer and choose another layout under Inbox type. Default brings back the category tabs, and Unread first gives you a plain unread section with everything else below. No email is moved or deleted when you switch, so you can try a layout for a week and go back if you dislike it."
-quote: "At one point I built a spreadsheet that pulled in my flagged emails and scored them by sender and keyword, with extra points the longer someone had been waiting. Slightly unhinged, I know. But a flag only told me an email mattered. I needed to know which one came first."
-cta:
-  heading: "When yes or no is not enough"
-  text: "BearlyMail runs on top of Gmail and uses its score for timing too. Email scoring 75 or more comes in straight away, and anything that can wait is held for the delivery times you pick. Your starred to-dos are listed in order of priority."
-  inline: "BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a priority score instead of a yes or no, so a borderline email can look borderline."
 ---
 
 Gmail Priority Inbox divides your inbox into sections so that important unread mail sits at the top, starred mail comes next, and everything else goes below. Gmail decides what counts as important from your past behavior, and you improve it by correcting its mistakes.
 
 To turn it on, open **Settings** on a computer or in the Gmail app and choose **Priority Inbox** as your inbox type. It suits a job where most mail comes from colleagues and clients you already know. It suits [founders](/blog/founder-email-management/) and recruiters less, because the email that matters most may come from a stranger, and Gmail has no history to judge it by.
+
+## What second place did to the stores
+
+About 1%. That is how far email open rates had fallen when Retail Dive [reported on the stores' complaints](https://www.retaildive.com/news/gmail-inbox-changes-leave-retailers-feeling-anxious/171577/) in September 2013.
+
+You would have guessed more from the noise. That year Gmail added tabs, which sorted mail from businesses and social networks out of the Primary inbox. Retailers complained that their messages were now effectively junk mail. Gilt, Gap and Groupon asked customers to drag their emails back into Primary by hand. Meanwhile, many people were opening the same emails, only later. The report named one kind of store with a real problem, the flash-sale sites. An offer that ends tonight can't be read tomorrow.
+
+Tabs are a different feature from Priority Inbox, and 1% was an early figure. But every sorted inbox works on the same terms. Mail in second place still gets read, as long as somebody goes and looks. And the sorting takes no notice of the clock. So plan on opening "Everything else" once a day, and on spotting the office version of a flash sale yourself: the question from your manager that expires at noon.
 
 ## How does Gmail Priority Inbox work?
 
@@ -126,6 +129,8 @@ To correct several quickly, turn on [keyboard shortcuts](/blog/gmail-keyboard-sh
 
 Correct errors only. You do not need to confirm the good guesses.
 
+Picture a consultant doing this on a Thursday. "Important and unread" holds nine emails. Six belong there. The other three are from a thread about the office move that she is only copied on, so she clicks their markers to clear them. "Everything else" holds 34, and she reads the names and nothing more. She knows 31 of them, two are webinar invitations, and the last is a stranger with the subject line "Question about your rates". She clicks the empty marker and stars the email. That is two minutes, four corrections, and one possible client who won't have to write twice.
+
 ### Week two: add certainty with filters
 
 Some mail should not be left to prediction. [Filters](https://support.google.com/mail/answer/6579?hl=en) settle those cases for good. On a computer:
@@ -152,7 +157,7 @@ The second search can include threads where only one message was unmarked, becau
 
 ## Where Priority Inbox gets it wrong
 
-These are the weak spots we would expect from the signals Google lists. Your own account may do better.
+Gmail goes by your habits, so it struggles where you have none yet and where the habit is a bad guide. Watch for these five:
 
 | Email | What Gmail has to go on | What to do |
 | --- | --- | --- |
@@ -162,9 +167,17 @@ These are the weak spots we would expect from the signals Google lists. Your own
 | A long thread between colleagues that you are only copied on | You email those people all the time | Click the yellow marker to clear it |
 | A question from your manager that needs an answer by noon | It looks important, and nothing says when it is due | Check the deadline yourself, since the markers do not measure urgency |
 
-The last row needs a different method, and [how to prioritize emails](/blog/how-to-prioritize-emails/) has one. For the rest, keep one firm rule: open "Everything else" every working day. Let Priority Inbox decide what you read first, not what you never see.
+The last row is the flash sale. The email is in the right section, and nothing on the page tells you that it runs out. That takes a different method, and [how to prioritize emails](/blog/how-to-prioritize-emails/) has one. For the rest, keep one firm rule: open "Everything else" every working day. Let Priority Inbox decide what you read first, not what you never see.
 
-<!-- cta -->
+> BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a priority score instead of a yes or no, so a borderline email can look borderline. [Try BearlyMail free](/login)
+
+### When it hides something that mattered
+
+One day an email you needed will sit in "Everything else" until the sender asks about it. Answer the person first:
+
+> Hi Priya, sorry for the slow answer. My inbox had put this in the wrong pile, and I've corrected it. Yes, please go ahead with the second option.
+
+Then make that true. Click the empty marker on her email. If she is likely to write again about something that can't wait, add her to your **Always mark it as important** filter as well. It takes a minute, and it's the part of the apology that Priya will notice.
 
 ## Use it to quiet your notifications
 
@@ -187,7 +200,13 @@ It can be. It is built in, it takes five minutes to set up, and correcting it is
 
 It has a ceiling, though. The marker is yes or no, so with 40 important messages, nothing tells you which comes first. It also changes nothing about when mail arrives. If "Important and unread" regularly holds more than you can answer in a day, star the three that matter most each morning and start with the Starred section.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, once ran into the same ceiling with stars. He went further than most of us would:
+
+> "I found stars in Gmail didn't give me enough insight into priority so I built a system in Google Sheets that pulled in the flagged emails and then used rules to sort the emails by priority. I could set up certain keywords and senders to get a higher priority score, increase the priority score if it had been a long time since the original email and so on."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+You can borrow two of his rules without building a spreadsheet. When you choose your three stars in the morning, look at who sent the email and how long it has waited. If two emails seem equal, the older one goes first.
 
 Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach and lists suggested to-dos. For now it is limited to paid plans in the US, in English.
 
@@ -200,8 +219,26 @@ Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach
 
 You will find guides to the other layouts and tools in the [Gmail category](/blog/category/gmail/).
 
+## How BearlyMail ranks what Priority Inbox marks
+
+BearlyMail is our own product, an email client that you use in the browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Like Priority Inbox, it guesses which mail matters, and like Priority Inbox it needs teaching. The lessons are different, though.
+
+1. **Before the first email, tell it who and what.** Gmail has to work you out from what you do. BearlyMail lets you say it. Under Settings, Guide Our AI, list your VIP contacts, your role, your current projects and what counts as urgent for you. The accountant who writes twice a year goes on the VIP list, so she scores higher without having to build up a history.
+2. **For the first two weeks, correct the scores.** Every email has a badge with a priority score. Click it to see the factors behind the number and change the ones that are wrong. The thread about the office move may score too high at first, and this is where you say so.
+3. **Then settle the regulars with a rule.** Send everything from the CRM's domain to one category. When you keep pressing Archive All on it without opening anything, BearlyMail offers to archive that mail for you.
+4. **After that, let it weigh the urgency.** The AI rates how urgent an email is from what it says. Mail that it rates as time-critical comes in within minutes, and so does anything that scores 75 or more. A question that expires at noon should be one or the other. The rest is held for two to four deliveries a day, at times you choose.
+
+The emails you star are listed under Action, highest score first. So if 40 of them are important, one of them is on top.
+
+Priority Inbox still has three things over us. It's free, it's in Gmail's phone app, and on a computer it can put a notification on your screen. BearlyMail has no phone app, only your phone's browser, and no notifications of any kind. It also has its own version of "Everything else", the mail behind "Show all emails", and the rule about opening that every day applies there too.
+
+The trial is only half as long as the two weeks we suggest for Priority Inbox: 7 days, with no card. Starter is $5 a month after that, or you can go on without a plan and have AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Retail Dive (2013). [Gmail inbox changes leave retailers feeling anxious](https://www.retaildive.com/news/gmail-inbox-changes-leave-retailers-feeling-anxious/171577/).
 - Google (2026). [Importance markers in Gmail](https://support.google.com/mail/answer/186543?hl=en). Gmail Help.
 - Google (2026). [Change your Gmail inbox layout: computer](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) and [Android](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.

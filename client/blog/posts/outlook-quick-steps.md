@@ -9,6 +9,7 @@ imageAlt: "Red, yellow and green push buttons scattered on a white surface"
 takeaways:
   - "A Quick Step applies several actions to a message at once, such as marking it read and moving it to a folder."
   - "Classic Outlook has the full feature. New Outlook has it in part, so check the action list before you plan a complicated one."
+  - "Build one when the same clicks have followed the same kind of email three times. Start from what you already do."
   - "Quick Steps have no undo. Never build one that deletes mail permanently."
   - "New Outlook and the web version offer nine shortcuts, Ctrl+Shift+1 to Ctrl+Shift+9. Classic Outlook has its own Shortcut key box."
   - "Use a rule when Outlook can decide without you, and a Quick Step when you need to look first."
@@ -21,18 +22,25 @@ faq:
     a: "No single command reverses one. Microsoft says Quick Steps cannot be undone from a menu or with a shortcut such as Ctrl+Z, because they can include actions like permanent deletion. If a Quick Step only moved a message, you can open the destination folder and move the message back by hand."
   - q: "What is the difference between Quick Steps and rules in Outlook?"
     a: "A rule runs by itself when mail arrives and matches conditions you set. A Quick Step runs only when you select a message and trigger it. Rules suit predictable mail, such as newsletters from one sender. Quick Steps suit mail you need to read before deciding, where the follow-up clicks are always the same."
+  - q: "How many Quick Steps should I have in Outlook?"
+    a: "Start with one, Done, and add others until you have about five. After that, let your own habits decide. If you have made the same two or more clicks on the same kind of email three times in a week, that is worth a button. If you have to read the names in the gallery to choose, you have too many."
   - q: "Why are my Quick Steps grayed out in Outlook?"
     a: "After an update to Version 2512, classic Outlook grayed out Quick Steps containing an action it could not carry out, such as clearing categories on a message that has none. Microsoft says it fixed this on May 8, 2026, so restart Outlook to pick up the change. A Quick Step with a keyboard shortcut still works while its button is gray."
-quote: "If I'm honest, shortcuts save me seconds. What I get out of them is the feeling of moving, which stops me wandering off between one message and the next. If your mind does that too, a Quick Step might be worth setting up for the feeling alone."
-cta:
-  heading: "Faster clicks still need an order to click in"
-  text: "BearlyMail connects to the Outlook or Microsoft 365 account you already have and gives each message a priority score, so the likely important ones come first. For the ones that need an answer, it summarizes the thread and drafts a reply. You press send."
-  inline: "A Quick Step files a message once you have read it and decided. BearlyMail does some sorting before you look: your mail goes into categories it learns, and what is not urgent waits for a batch two, three or four times a day."
 ---
 
 Outlook Quick Steps apply several actions to an email with one click: mark it read, close its flag and move it to Archive, for example. You build one on the **Home** tab in Mail, then trigger it with a button or a keyboard shortcut. With a work account, you have them in classic Outlook and in the web version. New Outlook has only part of the feature.
 
 Quick Steps suit mail you have to read before you know what to do with it. If Outlook could decide from the sender or subject alone, write a rule instead. If you build only one Quick Step, make it **Done**, for mail that needs nothing more from you.
+
+## Built from scratch three times
+
+How do you know which clicks deserve a button? The clearest answer we know has nothing to do with email. Before Jeremy Nagel founded BearlyMail, he sold small software products to businesses that use Zoho CRM. This is how he got to the first of them:
+
+> "The first one was 'Advanced Round Robin', a tool to help sales leaders allocate potential customers to their sales reps. I'd built it for three consulting clients already and decided to create an app out of it so I didn't have to keep building it from scratch. It did ok, building up to about 100 business customers."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+The work came first and the app came fourth. Copy that order. Don't sit down to design Quick Steps for every kind of mail you might get. Watch what you already do: mark as read, clear the flag, drag to a folder, next message, the same three moves again. By the third time, you know the clicks and you know they'll be back, so save them. His app needed code and customers. Yours needs a name and three choices from a menu.
 
 ## Outlook Quick Steps examples: five to copy
 
@@ -73,7 +81,7 @@ These four tools overlap, and you can combine them. What separates them is who m
 
 A weekly report from a system address always belongs in the same folder, so write a rule for it. A client email might be a question, a complaint or a thank-you, so read it and choose. [Server-side rules](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook) have already acted before a message reaches your device, while a Quick Step waits for your click. Recipes to copy are in [the best Outlook rules](/blog/best-outlook-rules/).
 
-<!-- quote -->
+If you are still not sure, count. When you have made the same clicks for a third time, look back at the three messages. If you had to read them to know what to do, build a Quick Step. If the sender or the subject was enough, write a rule.
 
 ## How to create a Quick Step
 
@@ -108,13 +116,17 @@ Two of the defaults do more than their names suggest. **Move to** also marks the
 
 ### 1. Done
 
-Classic Outlook's built-in **Done** does all three actions already, once you tell it which folder to use. Give it your easiest shortcut, because you will probably use it most.
+Classic Outlook's built-in **Done** does all three actions already, once you tell it which folder to use. Give it your easiest shortcut, because you will probably use it most. If you finish 40 messages a day and each one takes three clicks, that is 120 clicks, or 40 presses of one shortcut.
 
 If moving to Archive is all you want, one key does it: [**Backspace** in classic Outlook](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), or [**E** on the web](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook). The Quick Step earns its place when a message is flagged, since it closes the flag at the same time, and in new Outlook, where Microsoft lists no archive key.
 
 ### 2. Action
 
 Use this when a message needs more than a couple of minutes. If you move it, add the Action folder to your Favorites, because work gets lost in a folder you never open. In a Microsoft-hosted mailbox, flagged mail can also appear in Microsoft To Do. [How to turn an Outlook email into a task](/blog/outlook-email-to-task/) explains that connection and its limits.
+
+One shortcut also makes it very easy to put things off. Once there are more than 20 messages in the folder, start with the person who has waited longest and tell them where they stand:
+
+> I've had your renewal question since Monday and I haven't started on it. I can do it on Thursday morning. Is that soon enough, or should I ask Marcus to take it?
 
 ### 3. Waiting
 
@@ -134,6 +146,31 @@ Classic Outlook has two ready-made versions, **To Manager** and **Team E-mail**.
 
 Add a line of context before you send, because a bare forward makes the other person work out what you want. "Can you answer the pricing question in the second paragraph by Wednesday?" is enough.
 
+Then tell the person who wrote to you, or they will go on waiting for you:
+
+> Start dates are decided in HR, so I've passed your question to Lena Ortiz there. You should hear from her by Wednesday. If you don't, write to me and I'll follow up.
+
+## How to find your sixth
+
+The five above suit almost any desk job. The sixth depends on yours. To find it, keep a note beside your keyboard from Monday. When you do two or more things to an email, write them down in a few words, and add a mark each time you catch yourself doing the same again:
+
+- Order confirmation: read the date, category Purchasing, move to Suppliers. Three marks.
+- Bug report from a customer: forward to support, move to the customer's folder. Five marks.
+- Speaker request: say no, archive. One mark.
+
+On Friday, build whatever has three marks or more, which is the count that turned Jeremy's tool into an app. One mark is just an email.
+
+If nothing stands out, look at the part of your job that comes around every week:
+
+| If you are | You read it for | A Quick Step to try |
+| --- | --- | --- |
+| An office manager with supplier invoices | The right order number and amount | Forward to the bookkeeper, mark as read, move to Invoices |
+| A recruiter with applications | Whether to interview | Add an "Interview" category, mark as read, move to the folder for that job |
+| An account manager with bug reports | How badly the customer is stuck | Forward to support, add "Waiting on", move to the customer's folder |
+| A project manager with status updates | Anything that has slipped | Mark as read, move to the project folder |
+
+In each case somebody has to look before anything moves. If you are never surprised by what the message says, you have found a rule and not a Quick Step.
+
 ## A triage pass using Quick Steps
 
 Open the inbox and work from the top. For each message, make one decision and press one shortcut. If a reply takes two minutes or less, send it and then press **Done**. Here are five messages from an ordinary morning:
@@ -146,7 +183,7 @@ Open the inbox and work from the top. For each message, make one decision and pr
 
 Write the five shortcuts on a sticky note for the first week. If you keep hesitating between two Quick Steps, they overlap, so merge them. For a single action such as reply, the built-in keys are quicker, and these [Outlook email management tips](/blog/outlook-email-management-tips/) say which to learn first. The wider method is covered in [email triage](/blog/email-triage/), and [inbox zero in Outlook](/blog/outlook-inbox-zero/) shows how it fits into a full routine.
 
-<!-- cta -->
+> A Quick Step files a message once you have read it and decided. BearlyMail does some sorting before you look: your mail goes into categories it learns, and what is not urgent waits for a batch two, three or four times a day. [Try BearlyMail free](/login)
 
 ## Limits and mistakes to avoid
 
@@ -154,7 +191,7 @@ Write the five shortcuts on a sticky note for the first week. If you keep hesita
 
 **Test on something unimportant.** Send yourself a message, run the new Quick Step on it, and check that it lands where you expected. This takes a minute and catches the wrong destination folder.
 
-**Do not build fifteen.** Five you remember beat a gallery you have to read each time. Add a sixth only after you notice yourself repeating the same clicks for a week.
+**Do not build fifteen.** Five you remember beat a gallery you have to read each time. Every one after that should have earned its three marks first.
 
 **Prepare before you switch versions.** New Outlook [imports your Quick Steps](https://support.microsoft.com/en-us/outlook/getstarted/import-settings-and-install-add-ins-on-new-outlook-for-windows) the first time you start it, if **File > Options > General > Store my Outlook settings in the cloud** is checked in classic Outlook. Some actions may not work there, so first write down what each Quick Step does.
 
@@ -167,8 +204,29 @@ Write the five shortcuts on a sticky note for the first week. If you keep hesita
 3. Test it on a message you do not need.
 4. Use it on your next ten finished emails.
 5. Tomorrow, add **Action** and **Waiting**. Leave the other two until you miss them.
+6. On Monday, put the note beside your keyboard and start counting.
 
 You will find more guides like this on the [Outlook category page](/blog/category/outlook/).
+
+## How BearlyMail handles the same five decisions
+
+Quick Steps are part of Outlook, so nobody has to approve them. BearlyMail is a separate tool, and a work account may need a yes from IT before you connect it. Our privacy guide has [a message to send them](/blog/ai-email-privacy/#is-ai-email-safe-for-work-accounts).
+
+It's our own product, and it opens in a browser tab on top of your Microsoft 365, Google Workspace, Gmail or Zoho Mail account. The five decisions are there from the start, with nothing to build:
+
+1. **Done.** Press E, then Y. The email is archived, in Outlook too.
+2. **Action.** Press 1, 2 or 3 to star the renewal question. It moves to the Action tab, where each thread has a summary, a suggested reply and room for private notes.
+3. **Waiting.** There is no category to look through on Tuesdays and Thursdays. "Expect a reply within" is set to 48 hours when you answer, and you can change it to 3 days or 2 weeks. If they write back, the thread returns to Action. If they don't, it turns up in Follow Up, where BearlyMail can draft the nudge.
+4. **Read later.** Snooze the report until "Fri 3pm" and it's out of your way until then.
+5. **Forward.** Pass the start date question to HR with a line of your own and a reply time of 3 days. If Lena doesn't come back to you, the thread is in Follow Up with the number of days beside it.
+
+The larger difference is the order. A Quick Step can't tell you which message to open first. BearlyMail gives each one a priority score, based on how urgent it is and how it relates to the projects you have described, and shows you the high-priority ones first. Click the score to see what it's based on, and correct it if you disagree.
+
+Keep your Quick Steps for anything that has to end up in a particular place, such as the invoice that goes to the bookkeeper and into Invoices. Outlook does that in one press. Keep the Action flag there as well if you plan your day in To Do, because a BearlyMail star shows in Outlook only as High importance, and a snooze doesn't show at all.
+
+There is nothing to install, which also means there is no phone app. You can try it for 7 days without a card. Starter costs $5 a month, and if you'd rather not pay, the AI still works on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 

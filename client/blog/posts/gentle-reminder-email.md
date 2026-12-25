@@ -7,8 +7,8 @@ keyword: gentle reminder email
 keywords: [gentle reminder email follow up, polite reminder email, friendly reminder email, reminder email sample]
 imageAlt: "A wall covered in hundreds of overlapping handwritten sticky notes in yellow, pink, green and white"
 takeaways:
-  - "\"Gentle reminder\" is polite and widely understood, but it labels your tone and says nothing about what you need."
-  - "Replace the label with the thing itself: \"Your comments are due Thursday\" is shorter and kinder than \"Just a gentle reminder about your comments.\""
+  - "\"Gentle reminder\" is polite, but it labels your tone and says nothing about what you need. \"Your comments are due Thursday\" is shorter and kinder."
+  - "In a UK trial with 140,000 tax letters, a line about how many people had already paid got more of the others to pay. It threatened nobody."
   - "Gentleness comes from the content: a reason, enough time to act, an easy way to answer and no blame."
   - "Send reminders before the deadline when you can. A reminder that arrives early is help, and one that arrives late can read as a complaint."
   - "Get firmer by being more specific about dates and consequences. Sharper adjectives and extra cc's are not needed."
@@ -22,12 +22,9 @@ faq:
   - q: "How do I send a gentle reminder to my boss?"
     a: "Make it quick to act on. Put the decision in the first line, give your recommendation, and say when you need an answer to keep the work on track. For example: 'Could you approve the travel budget by Wednesday? I suggest option B, and fares are held until then.'"
   - q: "When should I send a reminder before a deadline?"
-    a: "Early enough that the person can still do the task calmly. One or two working days ahead suits small tasks, and a week suits anything that needs real preparation. These are practical conventions, not researched figures. For events, one reminder the day before is enough."
-quote: "I once criticized someone in chat for something they turned out to have a very good reason for. So a reminder from me assumes there's a good reason, right up until I hear there isn't one. It's kinder. It's also a lot less embarrassing."
-cta:
-  heading: "Send the reminder while it is still early"
-  text: "Stuck on the wording? BearlyMail can draft a reply in the thread, and you change whatever you like before pressing send. When you send, set how long you expect an answer to take. If none has come by then, the thread is back in front of you."
-  inline: "An early reminder is easier to keep gentle, and that means spotting the silence in time. In BearlyMail, requests that are waiting on someone else have a view of their own, called Follow Up."
+    a: "Early enough that the person can still do the task calmly. One or two working days ahead suits small tasks, and a week suits anything that needs real preparation. For events, one reminder the day before is enough."
+  - q: "How should I reply to a gentle reminder?"
+    a: "Give a time, even if the news is bad: 'Thanks for the reminder. You'll have it by 4:00 today,' or 'I can't get to it before Monday. Does that still work?' Send it as soon as you see the reminder. An explanation of your week can wait, and usually nobody needs it."
 ---
 
 A gentle reminder email reads better without the words "gentle reminder." The phrase is polite, but it describes your tone when the reader needs the task and the date. Write "The contract goes back to the client on Friday, so I need your comments by Thursday" and you have been just as gentle, and more useful.
@@ -42,6 +39,16 @@ A polite reminder you can copy:
 >
 > Lucy
 
+## A gentle reminder from the tax office
+
+The best-tested gentle reminder we know of came from people who collect tax.
+
+HM Revenue and Customs, the UK tax authority, had a letter for people who were late paying. Working with the government's Behavioural Insights Team, it tried some new versions on 140,000 taxpayers. These added a line about everybody else: 9 out of 10 people in Britain pay their tax on time. Some came closer to home and said that most people in the reader's own area had already paid. The local versions raised payment by 15 percentage points over the old letter, according to [the team's preliminary results from 2012](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/60539/BIT_FraudErrorDebt_accessible.pdf).
+
+A later study, [summarized by the National Bureau of Economic Research](https://www.nber.org/digest/aug14/innovative-ways-increase-tax-compliance), found a line that did better than the plain nine-out-of-ten one. It told readers, "You are currently in the very small minority of people" who have not paid. None of these lines contained a threat, and adding them cost nothing.
+
+They were posted letters about tax, so don't expect 15 points from an email about release notes. What you can borrow is the way they are built. Each one adds a true fact that the reader may not know.
+
 ## Is "gentle reminder" a good phrase?
 
 It is fine. In many workplaces it is a standard courtesy. Some readers do find it grating, for three understandable reasons:
@@ -50,7 +57,7 @@ It is fine. In many workplaces it is a standard courtesy. Some readers do find i
 - **It is a signal of repetition.** By the third one, "gentle" can sound like the opposite.
 - **It delays the point.** "Just a gentle reminder that I'm still waiting to hear about..." uses eleven words before the topic arrives.
 
-We could not find a rigorous study of the phrase. The nearest thing is a [2023 survey of 1,006 Americans by the language-learning company Preply](https://preply.com/en/blog/passive-aggressive-workplace-emails), with little published detail on its method. Respondents named unnecessary reminders as the most common style of passive-aggressive message at work, and "per my last email" as the most passive-aggressive phrase. A language expert quoted there hears "just a gentle reminder" as "hurry up."
+The best clue to how it lands is a [2023 survey of 1,006 Americans by the language-learning company Preply](https://preply.com/en/blog/passive-aggressive-workplace-emails), with little published detail on its method. Respondents named unnecessary reminders as the most common style of passive-aggressive message at work, and "per my last email" as the most passive-aggressive phrase. A language expert quoted there hears "just a gentle reminder" as "hurry up."
 
 ## What to write instead of "gentle reminder"
 
@@ -65,6 +72,20 @@ We could not find a rigorous study of the phrase. The nearest thing is a [2023 s
 | "Waiting for your kind reply." | "Could you confirm the start date by Friday?" |
 
 The pattern is to swap the label for a noun, a verb and a date. If a bare fact feels abrupt to you, soften the edges around it with a greeting, a reason and a thank-you. Keep the fact intact. In a new email, let the subject line do the same job: "Contract comments: due Thursday" instead of "Gentle reminder."
+
+### The same reminder, before and after
+
+Here is how Lucy's email to Omar might have gone:
+
+> Subject: Gentle reminder
+>
+> Hi Omar,
+>
+> Just a gentle reminder about my email below. I know how busy you are and I'm sorry to chase, but I was wondering if you'd had a chance to look at the contract? It would be great to get your thoughts as soon as possible.
+>
+> Lucy
+
+Nothing in it is rude. But Omar has to scroll down to see what the contract needs from him, guess what "as soon as possible" means, and wonder whether Lucy is annoyed. The version at the top of this page is about the same length. It spends its words on section 4, two pages and the end of Thursday.
 
 If your workplace or culture expects "gentle reminder" or "kind reminder," keep using it, with the task and date in the same sentence: "A gentle reminder that the report is due Thursday at noon."
 
@@ -144,21 +165,37 @@ Plain facts suit money, and you have nothing to apologize for. If you do your ow
 >
 > Sofia
 
+### For something that comes around every month
+
+> Subject: April timesheets: due Friday the 23rd at noon
+>
+> Hi all,
+>
+> Please send in your April timesheet by noon on Friday the 23rd. Payroll closes that afternoon, and everyone is paid on the 30th.
+>
+> The form is here: [link].
+>
+> Priti
+
+Send it on the same day each month with the same subject line, and change only the dates. The reason earns its place every time: payroll closes that afternoon.
+
 ### To a large group
+
+This is the one place where you can borrow the tax office's sentence almost word for word:
 
 > Subject: Design tool seats: confirm by February 26
 >
-> The license renews on March 1, and we pay for every seat. If you still use yours, confirm it here: [link]. Seats nobody has confirmed will be dropped.
+> The license renews on March 1, and we pay for every seat. Thirty-six of our 40 seats are confirmed. Yours is one of the four that aren't yet.
 >
-> Already confirmed? Nothing more to do.
+> If you still use it, confirm here: [link]. Seats nobody has confirmed will be dropped.
 
-If you can, send a group reminder only to the people who have not finished. Otherwise everyone else learns to skip your messages.
+Send it only to those four, or the other 36 will learn to skip your messages. Use the count only when it is true and high. If six people out of 40 have confirmed, leave the number out, because it tells the other 34 that they are in good company. And don't name the four. "We're only waiting for Raj and Ellen" turns a reminder into a public telling-off.
 
-<!-- cta -->
+> An early reminder is easier to keep gentle, and that means spotting the silence in time. In BearlyMail, requests that are still unanswered after the time you set get a view of their own, called Follow Up. [Try BearlyMail free](/login)
 
 ## How to get firmer without getting sharp
 
-One unanswered reminder does not make the next one pointless. In [the data on follow-up emails](/blog/do-follow-up-emails-work/), a second one still brought in some answers, though fewer than the first. Keep your tone level and add detail about dates and consequences.
+One unanswered reminder does not make the next one pointless. In [the data on follow-up emails](/blog/do-follow-up-emails-work/), a second one still brought in some answers, though fewer than the first. Keep your tone level and add detail about dates and consequences. The tax letter with the stronger result made no threat. It was more specific about where the reader stood.
 
 1. **First reminder:** the task and the date. "The draft is due Thursday."
 2. **Second reminder:** add what depends on it. "Without the draft by Thursday, the printer slot goes to another team."
@@ -177,7 +214,25 @@ For the timing between these steps, see [how long to wait before following up](/
 - **The task was never agreed.** Someone who did not say yes does not need reminding. They need to be asked, clearly, for the first time.
 - **You are annoyed.** Write it, leave it for an hour, then reread it as if it had been sent to you. Delete anything that is about your patience.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, has a test for that last one. It comes from reviewing code:
+
+> "The point at which it needs to escalate to a call is if I start feeling like there's an overall issue with the approach to work. If the same mistakes keep coming up in code review and I'm tempted to start writing things like 'Like I told you last time, you need to use a symbolic constant', then it's time to discuss it in a call."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+You probably have your own version of "like I told you last time." When it turns up in a draft, close the draft and pick up the phone.
+
+## When you are the one being reminded
+
+Answer with a time, even if it's bad news. Lucy can plan around Monday. She can't plan around silence.
+
+> Thanks for the reminder, Lucy. You'll have it by 4:00 today.
+
+Or, if you can't:
+
+> I can't get to section 4 before Monday. Does that still work, or should somebody else take it?
+
+Either one takes less effort than the apology you would owe her on Friday. If the same kind of reminder keeps finding you, tell the sender what would help: "Could you send me these on Mondays? By Thursday I'm in meetings all day."
 
 ## Rewrite one reminder now
 
@@ -190,7 +245,24 @@ Find the last reminder you sent, or the one you have been putting off. Then:
 
 If you send the same reminder often, save it as a template with the date left blank. [Email reply templates](/blog/email-templates-for-common-replies/) shows how to store them in Gmail and Outlook. To stop needing so many reminders in the first place, [how to write emails that get replies](/blog/emails-that-get-replies/) covers the original request. Everything else on the subject is in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
+## How BearlyMail helps you keep a reminder gentle
+
+The words are up to you. BearlyMail, which is our own product, helps with the timing and catches the slips. It is an email client you open in your browser, and it works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail address you have now. Take Mei, who needs Ben's paragraph for the release notes, and the four things that make a reminder feel gentle.
+
+- **Time to act.** Mei asks Ben on Monday. In the line "Expect a reply within" she types "Wed 9am". Without an answer by then, the thread is in her Follow Up list on Wednesday morning, and Ben still has the whole day to write three sentences.
+- **A reason.** She describes the reminder she wants: "tell Ben the notes go out on Thursday morning, and rough notes are fine". She presses Generate, gets a draft, and changes whatever doesn't sound like her.
+- **An easy path.** On send, BearlyMail looks for a weekday that doesn't fit its date. "Wednesday the 11th" stops the email if the 11th is a Thursday, so Ben doesn't have to write back and ask.
+- **No blame.** It checks the tone as well. If "I still haven't received anything from you" has crept in, Mei is told how that could land and will often see another way to put it. She can ignore the advice. If she is writing late at night, she can schedule the email for the morning.
+
+BearlyMail won't do all of it. There are no saved templates, so keep the wording of your monthly timesheet reminder in a notes file. It shows no alerts, so make Follow Up part of how you start the day. And when the right message is a phone call, the call is yours.
+
+You can start without a card, and the first 7 days are on us. The cheapest plan after that is $5 a month. With no plan at all, the app still works, and the AI reads 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Cabinet Office Behavioural Insights Team (2012). [Applying behavioural insights to reduce fraud, error and debt](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/60539/BIT_FraudErrorDebt_accessible.pdf). UK government.
+- NBER Digest (2014). [Innovative Ways to Increase Tax Compliance](https://www.nber.org/digest/aug14/innovative-ways-increase-tax-compliance). Summary of a paper by Hallsworth, List, Metcalfe and Vlaev.
 - Preply (2023, updated 2024). [Passive-aggressive workplace emails survey](https://preply.com/en/blog/passive-aggressive-workplace-emails). Company survey of 1,006 Americans.
 - Microsoft (2026). [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up). Microsoft Support.

@@ -8,29 +8,32 @@ keywords: [email inbox management strategies, email management techniques, evide
 imageAlt: "Empty university library reading room with long wooden desks, white lamps and two levels of bookshelves"
 takeaways:
   - "The evidence is strongest for planned email sessions, for saying how soon you need a reply, and for searching instead of filing."
-  - "A limit of three checks a day lowered daily stress in one experiment, but people found the limit hard to keep, and the relief in a later workplace trial faded."
+  - "A limit of three checks a day lowered daily stress in one experiment. Most people found it hard to keep, the researcher included, and the relief in a later workplace trial faded."
   - "Phone alerts in three daily bundles did better than constant alerts or none, in a test with 237 people."
   - "Getting through more messages goes with coping better. Spending more time on them goes with feeling more overloaded."
   - "Run one strategy for five working days, with two or three days of notes beforehand to compare it with."
 faq:
   - q: "What is the most effective email management strategy?"
-    a: "We found no study that compares them head to head. The habit with the most direct evidence is checking email in planned sessions, which lowered daily stress in a two-week experiment. If your job rules that out, say how soon you need a reply and search for old mail instead of filing it. Both have decent studies behind them and take little effort."
+    a: "The habit with the most direct evidence is checking email in planned sessions, which lowered daily stress in a two-week experiment. If your job rules that out, say how soon you need a reply and search for old mail instead of filing it. Both have decent studies behind them and take little effort. Try one at a time for five working days, because what helps on average may not help you."
   - q: "Does checking email less often really reduce stress?"
     a: "It can, at least for a while. In one experiment, a week with a limit of three checks a day brought less daily stress than a week without a limit. In a Dutch company, teams encouraged to check less for a month reported less exhaustion, but two weeks later the difference had gone. Most of the people in the first study found the limit hard to keep."
   - q: "Are email folders worth the effort?"
     a: "For finding old messages, the best study we know says no. People who had built elaborate folders relied on them and were no more successful for it, while searching and conversation threads worked better. A few folders can still earn their place for other jobs, such as holding mail that waits for an answer or records you have to keep."
   - q: "How quickly should I reply to work emails?"
     a: "As quickly as the sender needs, which may be later than it feels. In experiments on evening and weekend email, receivers assumed more of a hurry than the sender had in mind. If timing matters, ask. When you write, say whether today, this week or next month is fine, so nobody has to guess."
-quote: "I've tried the Eisenhower matrix, A/B/C priorities and Getting Things Done. They all helped, and I still ended up making my own: time pressure times opportunity, divided by effort. The useful part is that small jobs with a big payoff float to the top. Borrow bits of a system until you have one that suits you."
-cta:
-  heading: "Test these strategies with less setup"
-  text: "BearlyMail also helps with strategies 4 and 6. Each email gets a priority score, new mail sits in a Triage view, and the messages you star move to an Action view, highest priority first."
-  inline: "Strategies 1 and 2 are easier when new mail stays out of sight between sessions. BearlyMail collects non-urgent email and hands it over two, three or four times a day, when you choose. Email that scores 75 or more comes through at once."
 ---
 
-Nine email management strategies have published research behind them, and the evidence is strongest for three: checking email in planned sessions, saying how soon you need a reply, and searching for old mail instead of filing it. For the other six, the studies only show a link, or they were not about email. None of the nine is proven beyond doubt.
+Nine email management strategies have published research behind them, and the evidence is strongest for three: checking email in planned sessions, saying how soon you need a reply, and searching for old mail instead of filing it. For the other six, the studies only show a link, or they were not about email. None of the nine works for everybody, so pick one, run it for five working days and keep score.
 
 Each section below names the study, says what it could not show, and gives you one thing to try this week. If you know your main problem, go straight to [which strategies to try first](#which-strategies-should-you-try-first).
+
+## The researcher who found his own advice hard to follow
+
+Kostadin Kushlev had too much email, so he made a study of it. He was a PhD candidate at the University of British Columbia at the time. With Elizabeth Dunn, he asked 124 adults, among them students, financial analysts and medical professionals, to check email three times a day for one week and as often as they could for another.
+
+In the week with the limit, people [felt less stressed](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Most of them also found the limit quite difficult to keep. When Kushlev described his own habit, there was no number in it: "I now check my email in chunks several times a day," he said, and he felt less stressed too. He did try to follow his own advice and stick to three. Writing later for [Reed College's magazine](https://www.reed.edu/reed-magazine/articles/2016/email-kushlev.html), he admitted that it was hard.
+
+That is a good way to read the nine strategies below. You can keep one imperfectly and still feel the benefit, as those volunteers did. You can also find that a strategy with a good study behind it doesn't survive a normal Tuesday in your job. The only way to know is to [test one at a time](#putting-it-into-practice).
 
 ## How strong is the evidence for each strategy?
 
@@ -50,11 +53,11 @@ An experiment changes something and compares the results, so it can show a cause
 
 ## 1. Check email in planned sessions
 
-**The study.** Kostadin Kushlev and Elizabeth Dunn had [124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) spend one week with a limit of three email checks a day and another week without a limit. People reported less daily stress in the limited week. Later, a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four teams to handle email in at most three blocks a day for a month. Right afterward they reported less exhaustion than three teams that carried on as before. How much people gained depended on how full their inboxes were, and on whether they believed that instant replies were expected of them.
+**The study.** The first piece of evidence is Kushlev and Dunn's experiment, with less daily stress in the week that had a limit of three checks. The second comes from a workplace. A [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four teams to handle email in at most three blocks a day for a month. Right afterward they reported less exhaustion than three teams that carried on as before. How much people gained depended on how full their inboxes were, and on whether they believed that instant replies were expected of them.
 
-**The limits.** About two thirds of the first group were students, and most of the group found the limit hard to keep. The Dutch teams were chosen by location, not at random, and the relief had faded two weeks later. Many of the Dutch workers had also stopped answering the surveys by then, so the authors warn that the true effect may be smaller. Neither study showed that people got more work done.
+**The limits.** About two thirds of the people in the experiment were students. The Dutch teams were chosen by location, not at random, and the relief had faded two weeks later. Many of the Dutch workers had also stopped answering the surveys by then, so the authors warn that the true effect may be smaller. Neither study showed that people got more work done.
 
-**Try it.** Choose three session times for tomorrow and close your email program between them. Tell anyone who may need you sooner how to reach you. [Email batching](/blog/email-batching/) has schedules to copy.
+**Try it.** Choose three session times for tomorrow and close your email program between them. Tell anyone who may need you sooner: "I'm on email at 10:00, 1:00 and 4:00. Call me if it can't wait." If three turns out to be Kushlev's problem all over again, go to four or five before you give up. A limit you keep is worth more than one you admire. [Email batching](/blog/email-batching/) has schedules to copy.
 
 ## 2. Check by choice, not because an alert tells you to
 
@@ -68,17 +71,17 @@ An experiment changes something and compares the results, so it can show a cause
 
 **The study.** The same 40 people averaged [1 hour 23 minutes of email a day](/blog/time-spent-on-email/). When email took a bigger share of someone's computer time than usual, that person rated the day as less productive. Stress rose with it too, hour by hour, on the heart-rate monitors people wore.
 
-**The limits.** This was one research division of one company. A hard day can bring both more email and more stress, and as far as we know nobody has tested a time limit.
+**The limits.** This was one research division of one company. A hard day can bring both more email and more stress. The researchers recorded people's habits without changing them, so the logs cannot say what a time limit would do.
 
 **Try it.** Note your total for a day or two, then set a limit a little below it, such as three sessions of 25 minutes. Before the last session ends, skim the senders and subjects you have not reached, so nothing urgent sits there until tomorrow. [Email time management](/blog/email-time-management/) helps you choose the number.
 
-<!-- cta -->
+> Strategies 1 and 2 ask you to ignore mail that you know is there. BearlyMail holds whatever isn't urgent until the delivery times you choose, so there is less to ignore. [Try BearlyMail free](/login)
 
 ## 4. Bring every message to a decision
 
 **The study.** [Stephen Barley and two colleagues](https://doi.org/10.1287/orsc.1100.0573) used logs and interviews to study high-tech professionals, among them engineers, technical writers and marketers. Time and volume pulled in opposite directions. People who spent longer on email felt more overloaded, while people who got through more messages felt better able to cope.
 
-**The limits.** This 2011 study shows a link. It counted messages handled, so the step from there to "decide on every message" is ours. The authors also warn that email takes the blame for pressure that has other sources.
+**The limits.** This 2011 study shows a link. It counted messages handled, not decisions made. The authors also warn that email takes the blame for pressure that has other sources.
 
 **Try it.** In your next session, give each message one outcome before you open another: archive it, answer it, hand it off or give it a time. If you catch yourself closing a message without an outcome, go back and choose one. [The 4 Ds of email management](/blog/4-ds-of-email-management/) gives you a ready-made set.
 
@@ -102,7 +105,7 @@ An experiment changes something and compares the results, so it can show a cause
 
 **The study.** An if-then plan names a moment and an action: when X happens, I will do Y. A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) by Paschal Sheeran and colleagues found that such plans help people follow through on their goals. The average effect on behavior was small (d = .27), with larger effects on lab tasks and on managing feelings (up to .66).
 
-**The limits.** We found no test that involved email, and the authors say that few of the studies were about work.
+**The limits.** Few of the studies were about work, the authors say, and none that we came across was about email.
 
 **Try it.** Write two plans down. One is for starting: "When the morning meeting ends, I answer email for 25 minutes." The other is for stopping: "If I open the inbox outside a session, I close it and note what I was looking for."
 
@@ -112,13 +115,13 @@ An experiment changes something and compares the results, so it can show a cause
 
 **The limits.** Every study used emails that people imagined or recalled, and measured what they expected, not how fast they went on to reply.
 
-**Try it.** Add a line to the next email you send that can wait: "No rush, any time this week." When you get an unclear request, ask: "When do you need this by?" [The email urgency bias](/blog/email-urgency-bias/) has more wording.
+**Try it.** Add a line to the next email you send that can wait: "No rush, any time this week." It costs you six words, and somebody's Sunday evening stays theirs. When you get an unclear request, ask: "When do you need this by?" [The email urgency bias](/blog/email-urgency-bias/) has more wording.
 
 ## 9. Send fewer updates, as a team
 
 **The study.** For a [2024 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/), 257 people opened their mailboxes and counted how much of each type of email they got in a day. What went with the feeling of a high load was mail that passed on or coordinated information. Messages with a task in them did not. In the paper's other survey, 444 people answered twice, and a heavier email load the first time went with slightly more irritability two weeks later.
 
-**The limits.** Surveys cannot prove a cause, and the rules below are ours, not something the paper tested. The Dutch trial from strategy 1 is a hint that expectations matter, because people who believed they had to answer at once gained less than the others.
+**The limits.** Surveys cannot prove a cause, and the paper did not test the rules below. The Dutch trial from strategy 1 is a hint that expectations matter, because people who believed they had to answer at once gained less than the others.
 
 **Try it.** Suggest three rules at your next team meeting. Copy in only the people who need to act or decide. Collect updates that need no answer in one weekly message. Give non-urgent email one working day. [Team email norms](/blog/team-email-norms/) has an agreement you can copy.
 
@@ -143,17 +146,54 @@ Holding email back does not calm everyone either. In a [lab study](https://psi.e
 
 Choose one strategy from the table. Write down its number for two or three ordinary days first, or you will have nothing to compare with. Then run the strategy for five working days and note the same number, plus how each day felt from 1 to 5. Keep it if the number moved the right way and the week felt no worse.
 
-<!-- quote -->
+Resist the urge to start two at once. Jeremy Nagel, who founded BearlyMail, learned that from his own habits:
 
-Here is an invented test of strategy 1. On three ordinary days, a consultant goes to her inbox 41, 38 and 44 times and scores the days 3, 2 and 3. In the week with three planned sessions it is 19, 16, 22, 15 and 14 times, with scores of 3, 4, 3, 4 and 4. Her visits fell by more than half and the days felt better, so she keeps the sessions.
+> "What works best for me is making one small change at a time, then layering in more changes once the first one feels solid. Changing things gradually also helps me figure out what's actually working. If I tweak 10 things at once, it's hard to tell what's helping. Sometimes only one or two changes are useful and the rest make things worse."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+His last sentence is the one to plan for. Some of the nine may make your week worse, and you will want to know which one did it.
+
+Picture a consultant who tests strategy 1. On three ordinary days she goes to her inbox 41, 38 and 44 times and scores the days 3, 2 and 3. In the week with three planned sessions it is 19, 16, 22, 15 and 14 times, with scores of 3, 4, 3, 4 and 4. That is nowhere near three visits a day. Her visits still fell by more than half and the days felt better, so she keeps the sessions.
 
 If you cannot choose, take strategy 8, because it only needs one line in an email you were going to send anyway.
 
+### If your manager needs a reason
+
+Suggest a trial that ends, and borrow the Dutch one:
+
+> Could I try answering email at 10:00, 1:00 and 4:00 for the next two weeks? A Dutch financial firm had four teams do something like it for a month, and they reported less exhaustion. I'll keep my phone on for anything urgent. Could we talk about the results on the 19th?
+
+Don't promise that you will get more done, because neither the Dutch trial nor Kushlev's experiment showed that. Promise what you can keep: during working hours, nobody waits longer than about three hours for a first answer. If one client needs more than that, make an exception for the client and keep the times for everybody else.
+
 For a complete routine that combines several of these, read [how to manage email](/blog/how-to-manage-email/) or, for a day with meetings in it, [the best way to manage work emails](/blog/best-way-to-manage-work-emails/). The other [email overload guides](/blog/category/email-overload/) take one problem at a time.
+
+## How BearlyMail helps you try the nine strategies
+
+BearlyMail is our own product, an email client that opens in your browser on top of a Gmail, Google Workspace, Microsoft 365 or Zoho Mail account. It gives you a hand with eight of the nine.
+
+| Strategy | In BearlyMail |
+| --- | --- |
+| 1. Planned sessions | Whatever isn't urgent waits for the next delivery. You choose the days and the times, two, three or four a day |
+| 2. Checking by choice | There are no alerts at all. Email that scores 75 or more, or is time-critical, comes in within minutes and waits for you to look, marked "Urgent - delivered early" |
+| 3. A limit on total time | It opens on the high-priority email, with a count such as "3 of 499". If you still have work in Action or Follow Up, getting at the rest means pressing a button 30 times |
+| 4. A decision on every message | Each new email asks for one choice out of four: a star, a snooze, the archive or a block on the sender |
+| 5. Search instead of filing | Archive everything, which deletes nothing, and search in plain English: "the contract Lena sent in May" |
+| 6. A time and place for tasks | Put "draft reply to Priya with Q3 numbers" in a private note and snooze the thread until "Wed 10am" |
+| 7. A cue for each session | The delivery is the cue: "When the 1:00 batch is in, I answer email for 25 minutes" |
+| 8. Saying how soon you need a reply | When you send, you choose how long to wait under "Expect a reply within", 48 hours by default. If no answer comes, the thread moves to Follow Up. The line that tells the reader is yours to write |
+| 9. Fewer updates, as a team | This one takes a conversation with your colleagues. BearlyMail can only group their updates for you to archive together |
+
+Put it through the same test as the strategies. Write down your number for two or three ordinary days, then use the free trial as the test week. It lasts 7 days, which makes five working days and a weekend to think it over. The Stats page gives you mail per day, the split by category and your average reply time. Count your visits on paper.
+
+The trial needs no card. Starter is $5 a month afterward, and an account without a plan keeps working, with AI on 100 emails a month. There is no phone app, so on a phone you use the browser.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior (University of British Columbia summary).
+- Kushlev, K. (2016). [Email Got You Down? Here's How to Fight Back](https://www.reed.edu/reed-magazine/articles/2016/email-kushlev.html). Reed Magazine.
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.

@@ -8,8 +8,9 @@ keywords: [email management tips for executive assistants, email management virt
 imageAlt: "A hand holding a yellow pencil over a ruled spiral notebook with pencil shavings on the page"
 takeaways:
   - "Use five labels at most, each one naming who acts next."
-  - "Write a one-page rulebook of what you answer, draft, escalate and leave unopened, and add a line whenever you have to ask."
+  - "Write a one-page rulebook of what you answer, draft, escalate and leave unopened, and add a line whenever you get one wrong or have to ask."
   - "Send a daily brief at a fixed time so your executive can decide from one message instead of forty."
+  - "Get new mail under control first, then read the backlog from the oldest email to the newest."
   - "Never act on new bank details or a rushed payment request from the email alone, even when it appears to come from your executive."
   - "Reply in your own name unless you have written permission to do otherwise."
 faq:
@@ -20,17 +21,22 @@ faq:
   - q: "Can a virtual assistant manage my email without my password?"
     a: "Usually, yes. Gmail, and Outlook on a work or school account, let you add a delegate who signs in as themselves. On Google Workspace and Microsoft 365 the delegate must belong to your organization, so an outside assistant needs an account there first. Personal Gmail accounts can add up to 10 delegates. Never send a password by email or chat."
   - q: "How often should an assistant check their executive's inbox?"
-    a: "Four sorting sessions is a reasonable start on a normal day: early, late morning, after lunch and before the end of the day. Agree on a separate channel, such as a phone call, for people who need the executive within the hour. If you support a trading desk, a newsroom or a public official, you will probably need to watch it more closely."
-quote: "I've been the executive in this arrangement, and I was the weak link. There were people looking after our support inbox, and the deal was that they'd phone me about anything serious. I still went and looked, compulsively, for quite a while. If yours does the same, it probably isn't about you."
-cta:
-  heading: "A first sort for someone else's inbox"
-  text: "BearlyMail learns categories from the mailbox and gives each email a priority score, so the brief starts from a ranked list. It can summarize long threads and draft replies too. A draft goes out only when a person presses send."
-  inline: "BearlyMail has a Follow Up view for threads where someone owes the mailbox a reply, and an Action view for starred mail. Ask your executive and your IT team before connecting any tool to a mailbox that is not yours."
+    a: "Four sessions is a reasonable start on a normal day: early, late morning, after lunch and before the end of the day. Agree on a separate channel, such as a phone call, for people who need the executive within the hour. If you support a trading desk, a newsroom or a public official, you will probably need to watch it more closely."
 ---
 
 Email management for executive assistants depends on three things: labels that show who acts next, a one-page rulebook that says what you may answer or escalate, and a daily brief that lets your executive decide without opening the inbox. Set those up in the first week and refine them every Friday.
 
-All three are below, ready to copy, along with the harder parts: writing in another person's voice, keeping what you read to yourself, and spotting a request that is not from your boss. If you have five minutes now, send your executive the seven questions and ask for half an hour to go through them.
+All three are below, ready to copy, along with the harder parts: writing in another person's voice, keeping what you read to yourself, and spotting a request that is not from your boss. If you have five minutes now, send your executive [the seven questions](#hold-a-30-minute-setup-conversation-first) and ask for half an hour to go through them.
+
+## 9,000 unread emails, and about 500 that needed him
+
+In May 2014 Jess Lindgren was hired to look after somebody else's inbox. There were more than 9,000 unread emails in it. They belonged to Pat Flynn, host of the Smart Passive Income podcast, and on some days another 400 arrived. Friends had been telling him to get help for a long time, but he wasn't comfortable letting someone answer for him.
+
+Lindgren started with the oldest email and read all the way to the newest, pulling out whatever still needed action. That came to about 500 messages for Flynn. The two of them declared email bankruptcy on the rest. She set up Gmail labels, among them urgent, less urgent, a legal folder, receipts and one called "Jess to Answer". Routine questions got a canned response, which she sent as herself, on his behalf.
+
+After about three weeks, by Flynn's account, the inbox was at zero, and his own part of it took about half an hour a day ([the episode](https://www.smartpassiveincome.com/podcasts/email-management/)). He also said what the pile had felt like before she came: "every email that came in was just another opportunity lost" ([transcript](https://www.smartpassiveincome.com/download/transcript-SPI115.pdf)).
+
+Roughly one message in twenty needed the man himself. The other nineteen needed somebody to read them and know what to do. That somebody is you, and most of this article is about knowing what to do without asking each time.
 
 ## Hold a 30-minute setup conversation first
 
@@ -44,6 +50,8 @@ Do not touch the inbox until you have had this meeting. Ask these questions and 
 6. When will you read my brief, and in what form? When am I off duty?
 7. How do you sign off to people you know well, and to people you do not?
 
+If your executive is as wary as Flynn was, offer a smaller start: "For the first week I'll sort and label, and I won't send anything." On Friday they can go through a week of your labels before anybody outside has seen a word from you.
+
 Then arrange access properly. Your executive should add you as a delegate, not give you a password. The steps are in [how to delegate email in Gmail and Outlook](/blog/how-to-delegate-email/). On the first day, check what that access lets you do:
 
 - **[Gmail](https://support.google.com/mail/answer/138350?hl=en)** lets you read, send and delete everything. You cannot use Gemini, mail merge, spelling and grammar checks or Drive attachments there, so you may want to write longer drafts elsewhere.
@@ -51,7 +59,7 @@ Then arrange access properly. Your executive should add you as a delegate, not g
 
 ## The five-label protocol
 
-Labels that describe topics, such as "Travel" or "Board", do not tell two people whose turn it is. These do:
+Of all the labels Lindgren made, the one to copy is "Jess to Answer". It names a person and a job. "Receipts" names a subject, and so do "Travel" and "Board", and none of them tells two people whose turn it is. These do:
 
 | Label | Meaning | Who moves it next |
 | --- | --- | --- |
@@ -75,7 +83,7 @@ If you have inherited a mailbox with 140 folders, leave them alone and rely on s
 
 ## Write the rules of engagement
 
-The rulebook is one page, and it settles in advance what happens when you are unsure. Here is a hypothetical version for Jo, who assists Elena, the managing director of a design firm:
+The rulebook is one page, and it settles in advance what happens when you are unsure. Here is a version for Jo, who assists Elena, the managing director of a design firm:
 
 | Type of message | Rule |
 | --- | --- |
@@ -94,9 +102,21 @@ Add spending and time limits in numbers. "Small things" is not a rule. "Up to $3
 
 The bank details rule covers your own boss too. If a message with Elena's name on it wants a payment, gift cards or a password, quickly and quietly, Jo does not reply. She phones Elena and tells IT.
 
+### Let each mistake write a rule
+
+The page will be wrong on day one. Ask your executive to forward anything you put in the wrong pile with a few words, such as "these go to Finance". Write the rule down the same day, so that you only make that mistake once. A week of additions to Jo's page might read:
+
+> **Tuesday:** Anything from the landlord is 1-Decide. I had it as a vendor.
+>
+> **Thursday:** Podcast invitations: decline with the saved reply, unless the host is a client.
+>
+> **Friday:** I can approve travel changes up to $300 without telling Elena first.
+
+Aim for lines like Friday's. You get them by asking, once a week, "Which of these could I decide without you next time?"
+
 ### Whose name do you write in?
 
-Use your own by default:
+Use your own by default, as Lindgren did:
 
 > Hello Marco, I look after Elena's calendar. She has asked me to find a time next week. Would Tuesday at 10 or Wednesday at 3 work for you? Best, Jo (assistant to Elena Ruiz)
 
@@ -131,9 +151,23 @@ The brief is what lets your executive stay out of the inbox. Send it at the same
 >
 > **Waiting on:** Legal, for the supplier contract. Reminder sent yesterday.
 
-They can answer with "1 yes, 2 B, 3 no". Include a recommendation even when you are unsure. A wrong suggestion gets corrected quickly and teaches you how they think. "Handled" matters too, because an executive who cannot see your work will go back to checking the inbox.
+They can answer with "1 yes, 2 B, 3 no". Include a recommendation even when you are unsure. A wrong suggestion gets corrected quickly and teaches you how they think.
 
-<!-- quote -->
+"Handled" matters as much as "Decide", because an executive who cannot see your work will go back to checking the inbox. Having help doesn't stop the checking by itself. Jeremy Nagel, who founded BearlyMail, found that out while he was handling technical support:
+
+> "I was handling technical support for customers in the US, Europe and Australia (i.e. basically 24-7). Although I had colleagues to help, they were new and needed guidance and I would keep checking emails late at night and first thing in the morning."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If your executive is still in the inbox late at night, don't read it as a verdict on your work. Read it as a question, "Has anybody dealt with this?", and let the Handled line answer it before they look.
+
+### When the brief goes unread
+
+Some executives like the idea of a brief and never open one. After two missed ones, change the form, with a question they can answer in a word:
+
+> Three decisions from Tuesday and Wednesday are still open. Would you rather have the brief as a five-minute call at 8:30, or as a text with the decisions only?
+
+If one of those decisions sat for two days and nobody was any worse off, suggest a rule that lets you make it next time.
 
 ## A day in the system
 
@@ -145,11 +179,11 @@ They can answer with "1 yes, 2 B, 3 no". Include a recommendation even when you 
 | 4:30 | Sort. Prepare tomorrow's decisions. |
 | 4:45 | Ten minutes together, in person or by phone. |
 
-Between sessions, close the executive's mailbox and do the rest of your job. If you support more than one person, stagger the sessions, keep a separate rulebook for each, and never merge the labels.
+Between sessions, close the executive's mailbox and do the rest of your job. If you support more than one person, stagger the sessions, keep a separate rulebook for each, and never merge the labels. On a day that gets away from you, keep the first sort and the last, and cut the brief to two headings: Decide and Waiting on.
 
 Give each item in 4-Waiting a date when you add it, because a missed one embarrasses someone else. The guide on [tracking emails you are waiting on](/blog/track-emails-waiting-for-reply/) covers the methods, and [gentle reminder emails](/blog/gentle-reminder-email/) has wording.
 
-<!-- cta -->
+> Every reminder you send is a promise to look again. In BearlyMail you say how long you'll wait as you send it, and the thread turns up in Follow Up if nobody has answered by then. [Try BearlyMail free](/login)
 
 ## Scripts for awkward moments
 
@@ -193,10 +227,32 @@ Give each item in 4-Waiting a date when you add it, because a missed one embarra
 - **Thursday:** draft three replies in their voice and compare them with what they would have written.
 - **Friday:** add the week's questions to the rulebook.
 
-Leave the old backlog alone until this is running.
+### Then take on the backlog
+
+Lindgren went through the old mail first. That works if somebody else is covering today's messages. If nobody is, today's deadlines come first and the backlog waits until week two.
+
+When you get there, use her method. Go from oldest to newest and ask of each email whether it still needs anyone. If it does, it gets one of your five labels.
+
+Do the sum before you promise anything. At ten seconds each, 1,000 emails take a little under three hours, and 9,000 take 25. Agree with your executive how far back you will read. For everything older, [email bankruptcy](/blog/email-bankruptcy/) has the steps, and wording for anyone who should be told.
+
+## How BearlyMail helps you prepare the brief and chase replies
+
+BearlyMail is our own product, an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Use it on your own inbox, the one that fills up once you start signing your own name. It has no shared inbox: each person connects their own mailbox and sees only their own mail. So the five labels stay in Gmail or Outlook, where you and your executive can both see them.
+
+- **The four sorts.** Mail that isn't urgent can come in up to four deliveries a day, on the hour or the half hour. Set 7:30, 11:00, 2:00 and 4:30, and a batch is waiting each time you sit down to sort. Put the names from question 1 on your VIP list, which raises their score. Then describe your categories in the words of your rulebook, such as "Scheduling - meeting requests, changes and cancellations".
+- **The waiting.** When you write to Legal about the supplier contract, set "Expect a reply within" to 3 days, and the thread leaves your list. If they answer, it goes back to Action, where your open jobs are. If they don't, it shows up in Follow Up with the number of days beside it. BearlyMail can draft a nudge for every thread there. Read them, correct the ones that sound unlike you, and send up to 20 together.
+- **The brief.** Threads have a summary, which gets you most of the way to a line under "Know". If Harbor Hotel deals with you directly, type "What did they offer us last time?" and Ask AI searches your own mail for it. Keep your recommendation in a private note on the thread until you sit down to write.
+- **The slips.** When you press send, it stops for two of the mistakes an assistant hears about for weeks: a tone that might land badly, and "Wednesday, March 16" in a year when that's a Tuesday. The attachment and the name in the greeting are still yours to check.
+
+There are no saved templates, so your standard replies stay in Gmail, Outlook or a notes file. Ask IT before you connect a work mailbox to any new tool, this one included.
+
+The trial lasts 7 days and doesn't ask for a card. After that, Starter covers one person for $5 a month. If nobody will sign off the expense, the account carries on without a plan, with AI on 100 emails a month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
+- Flynn, P. (2014). [SPI 115: 9000 Unread Emails to Inbox Zero](https://www.smartpassiveincome.com/podcasts/email-management/) and [its transcript](https://www.smartpassiveincome.com/download/transcript-SPI115.pdf). Smart Passive Income.
 - Google. [Delegate & collaborate on email](https://support.google.com/mail/answer/138350?hl=en). Gmail Help.
 - Microsoft. [About delegates: allow someone to manage your mail and calendar](https://support.microsoft.com/en-us/outlook/sharing/about-delegates-allow-someone-to-manage-your-mail-and-calendar-in-outlook). Microsoft Support.
 - Microsoft. [Share and access a calendar with edit or delegate permissions](https://support.microsoft.com/en-us/office/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook-532e6410-ee80-42b5-9b1b-a09345ccef1b). Microsoft Support.

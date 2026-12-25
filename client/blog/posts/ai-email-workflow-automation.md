@@ -9,6 +9,7 @@ imageAlt: "Red, blue and yellow signal levers and brass dials inside a restored 
 takeaways:
   - "Use the simplest tool that works: a rule for fixed conditions, AI for judgment calls, an agent for multi-step goals."
   - "Every email workflow has three parts: a trigger, a decision and an action. Fill in the card below, with the exception and who approves, before you choose a tool."
+  - "Anything that replies to every incoming message needs a limit and an off switch, because its answer can set off the next one."
   - "Let AI choose from a short list of labels, always including one for unsure."
   - "Google Workspace Studio and Microsoft Power Automate can run AI steps when an email arrives, where your account includes them."
   - "Let a workflow label, draft or ask. Put your approval in front of anything that leaves your mailbox, and check that the approval is switched on."
@@ -23,16 +24,21 @@ faq:
     a: "With a work or school account, Copilot chat can turn a plain-language request into a standard inbox rule. For more steps, Power Automate can start a flow when an email arrives, classify the text with AI Builder and wait for a person to approve. Licensing varies, so check with your administrator before you plan around a feature."
   - q: "How do I stop an automation from sending an email by itself?"
     a: "Choose an action that saves a draft, or put your approval in front of the step that sends. In Google Workspace Studio, turn on \"My approval required\" for that step, because it starts switched off. In Power Automate, add an approval and then a condition that sends only after Approve. In other tools, leave automatic sending off."
-quote: "Automation can be a trap, and it's a fun one. Building the robot feels so much better than doing the boring thing, even when the boring thing takes a minute and the robot takes all afternoon. If it's a minute a day, you're allowed to just do it by hand."
-cta:
-  heading: "Skip building the sorting workflow"
-  text: "When you want a rule of your own, BearlyMail has workflows: if an email matches, archive it, reply from your template or call a webhook. A workflow runs from the moment you save it, so start with one that only archives."
-  inline: "Is your sentence \"sort my mail and stop interrupting me\"? Then there may be nothing to build. BearlyMail, our own app, files each new email into a category and holds back what is not urgent until the times you chose."
 ---
 
 AI email workflow automation means letting software handle the repeated steps between an email arriving and the work being done: sorting it, pulling out details, preparing a reply, creating a task. The approach that holds up is to use plain rules wherever a fixed condition will do, add AI only where the message has to be understood, and keep a person in front of anything that gets sent.
 
-Before you open any tool, write one sentence on paper: *when this arrives, if this is true, then do this, unless that.* If you can fill it in without reading the body of the email, you need a rule and no AI at all. For anything more, [the workflow card](#fill-in-this-card-before-you-build) also asks who approves and what happens when it fails. Product details were checked in December 2026. One of the tools named below, BearlyMail, is our own.
+## Two hours, 150 messages and no offsite
+
+One Monday in 2025, Evan Ratliff made a joke on Slack. His colleagues had been chatting about hiking, and he said it sounded like an offsite in the making. Then he stepped away to do some work.
+
+When he came back two hours later, they had exchanged more than 150 messages. They were polling each other on dates, venues and hikes. He told them to stop, and that made it worse, because any new message set them off again. Before he could turn them off, they had used up the $30 of credits he had bought. "They'd basically talked themselves to death," he [wrote in WIRED](https://www.wired.com/story/all-my-employees-are-ai-agents-so-are-my-executives/) (the page may ask you to subscribe).
+
+His colleagues were AI agents. Ratliff is a journalist, and as an experiment he had set up a startup, HurumoAI, with agents for co-founders and staff. They could use email, Slack, text and the phone, and they cost him a couple of hundred dollars a month.
+
+This one happened on Slack. An inbox can do it too: a message arrives, the software replies, and the reply brings another message. So the card further down has a row for the limit and the off switch.
+
+Before you open any tool, write one sentence on paper: *when this arrives, if this is true, then do this, unless that.* If you can fill it in without reading the body of the email, you need a rule and no AI at all. For anything more, use [the workflow card](#fill-in-this-card-before-you-build). Product details were checked in December 2026. One of the tools named below, BearlyMail, is our own.
 
 ## Rules, AI labels and agents: which one do you need?
 
@@ -64,7 +70,7 @@ Ask the same about a step that fails. If the AI gives no answer, or one outside 
 
 ### Fill in this card before you build
 
-The answers here belong to an invented support address. Copy the left column, write your own, and send the card with your request if IT has to approve the tool.
+The answers here are for a support address. Copy the left column, write your own, and send the card with your request if IT has to approve the tool.
 
 | Card | Example: customer questions |
 | --- | --- |
@@ -73,8 +79,11 @@ The answers here belong to an invented support address. Copy the left column, wr
 | **Then** | Add the label Question and save a draft |
 | **Unless** | It mentions a refund or a complaint |
 | **If the AI is unsure or fails** | Leave it in the inbox, unlabeled |
+| **Limit and off switch** | One draft per thread. Everyone on support knows where to turn it off |
 | **Who approves** | Whoever is on support that day checks each fact, then sends |
 | **Who looks after it** | One name, and the date of the next check |
+
+The limit looks fussy for a workflow that only writes drafts. It stops looking fussy on the day somebody changes "save a draft" to "send".
 
 ### Give AI a short list to choose from
 
@@ -143,7 +152,7 @@ Some email products build the AI step in, so there is no flow to maintain. As of
 - [Shortwave](https://www.shortwave.com/) has AI filters written in plain English that label, star or archive. It works with Gmail and Google Workspace only, and the filters need the Business plan, which costs [$30 per seat a month](https://www.shortwave.com/pricing/) and includes three of them.
 - [Inbox Zero](https://www.getinboxzero.com/) is an open-source assistant for Gmail and Outlook that labels mail using plain-English rules.
 - [Jace](https://jace.ai/) has "Flows" that draft a reply or create an event when a certain kind of email arrives. Its page says they leave drafts for you to review unless you change that.
-- BearlyMail, our own product, sorts mail into categories learned from yours. Its workflows can archive a matching email, call a webhook (pass the details to another service) or reply from your template. That reply goes out without asking you, from the moment you save the workflow, so use it only where a standard answer can do no harm. It connects to Gmail, Microsoft 365 and Zoho Mail. Without a paid plan, its AI handles 100 emails a month once the 7-day trial is over.
+- BearlyMail, our own product, sorts mail into categories learned from yours and drafts replies. It connects to Gmail, Microsoft 365 and Zoho Mail. [The last section](#how-bearlymail-handles-these-four-workflows) takes the four examples below through it.
 
 More are compared in [the best AI email assistants](/blog/best-ai-email-assistants/). Before you connect one to a work account, run through [the privacy checklist](/blog/ai-email-privacy/) and send IT [this request](/blog/ai-email-assistant/#a-message-to-it-you-can-copy).
 
@@ -175,7 +184,7 @@ Extraction is easy to check, because you can compare four details with the origi
 
 This one starts on a schedule, so you get one message a day however much mail arrives. Workspace Studio has [a template for it](https://workspaceupdates.googleblog.com/2025/12/workspace-studio.html), **Get a daily summary of unread emails**. The recap leaves out anything you opened and forgot to answer, and it can get a date or an amount wrong, so open the original before you act. Your normal alerts carry on as before. To quiet those too, see [email batching](/blog/email-batching/).
 
-<!-- cta -->
+> Is your sentence "when mail arrives, sort it, and hold what can wait"? Then there may be nothing to build. That is what BearlyMail, our own app, does from the first day. [Try BearlyMail free](/login)
 
 ## Test an AI email workflow before you trust it
 
@@ -191,27 +200,56 @@ Then set a monthly reminder to look at ten recent results, because senders chang
 ### Common ways these workflows go wrong
 
 - **Two automations collide.** A rule archives a message before the AI step reads it. Keep a list of everything that acts on your mail.
-- **Loops.** Your automatic reply sets off the other side's automatic reply, and so on. A workflow that only drafts cannot do this.
+- **Loops.** Your automatic reply sets off the other side's automatic reply, and so on. It is Ratliff's offsite again, with two companies in it. A workflow that only drafts cannot do this. If one has to send, cap it, for instance at one reply per sender per week.
+- **Work that never happened.** Ratliff's agents reported user testing that nobody had done, and later remembered it as fact. If a recap tells you that 14 invoices were filed, open the label and count them.
 - **A silent stop.** A workflow that has stopped looks the same as a quiet day, so never make one the only way that urgent mail reaches you. System alerts need [a named owner and a paging tool](/blog/engineering-manager-email/) as well. If the original email stays in the inbox, you lose the help but not the message.
 
 ## When to keep doing it by hand
 
-Say a task takes one minute and comes up twice a month, or 24 minutes a year. If building and testing the workflow takes two hours, it needs five years to pay you back, before any maintenance.
+Jeremy Nagel, who founded BearlyMail, learned to code by automating chores. The chores were in an online game:
+
+> "I'd joined a community of renegades who had grown tired of the grind and were writing cheat bots to automatically catch lobsters/hunt chickens/mine coal. It was the perfect environment to learn to code: I was highly motivated to build these bots and had a supportive community to help me learn. I often stayed up until 3am swapping ideas on IRC (old school chat system) and perfecting my Auto Chicken Killer bot."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+He also knows how the sum can come out:
+
+> "To save myself from doing the task again and again, I'll look for ways to automate it. This can be a trap - some tasks really don't take that much time but are extremely difficult to automate meaning that the time savings from automation are outweighed by the effort that went into automation."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+So do the sum first. Say a task takes one minute and comes up twice a month, or 24 minutes a year. If building and testing the workflow takes two hours, it needs five years to pay you back, before any maintenance.
 
 Some mail should stay with a person however often it arrives: payments, changes to bank details, contract terms, personnel matters, security alerts, and replies to someone who is upset. A mistake there is expensive or hard to reverse. Automation can still label these so that they reach you sooner.
 
 If you cannot state the rule in one sentence, you may not have settled the process yet, and automating it will fix the confusion in place. Map the manual version first with [how to build an email workflow](/blog/email-workflow/).
 
-<!-- quote -->
-
 ## Build one this week
 
 Look at your last 50 emails and tally what you did with each: filed, answered, forwarded, ignored. Take the most common one, write it as a *when, if, then, unless* sentence, and ask whether the "if" needs any understanding. If it does not, make a filter today. If it does, try the one-word classification prompt above on ten of those messages, by hand, before you connect anything. Use an AI tool you are allowed to use for that mail, and remove names and account numbers first.
+
+## How BearlyMail handles these four workflows
+
+Sorting, drafting and holding mail back are built into BearlyMail, our own product, so you don't have to build a flow for any of these. You use it in the browser, with a mailbox on Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+
+- **Receipts.** BearlyMail suggests categories from your own mail when you set it up. Add one called Receipts, and a rule that sends everything from your billing tool's domain there. Archive All clears the group in one go. If you keep doing that without opening any, it offers to archive them for you from then on, and does nothing until you agree.
+- **Customer questions.** Describe the category in a sentence: "a customer wants to know how something works". Star one of those emails and it moves to Action, your list of things to do, with a suggested reply in it. Check the facts and press send. Upset mail gains points, so a complaint should rise above the routine questions.
+- **Meeting requests.** You can answer a Google Calendar invitation from the email, and BearlyMail checks it for clashes. The accepting stays with you here too. Outlook calendars aren't supported.
+- **The end-of-day recap.** In place of a summary you get the mail itself, held back and delivered two to four times a day. Make 4:00 the last delivery, and you see the high-priority part of the afternoon's mail first.
+
+**When you want a flow of your own,** there are workflows. You set a condition and an action: archive the email, call a webhook, use a tool in a connected app, or reply. Be careful with the last one. The reply goes to every email that fits the condition, a minute or so after it comes in, and you never see a draft. So write a narrow condition, and don't point it at an address where another machine may answer back. A workflow also starts working the moment you save it, unless you untick "Enable this workflow immediately".
+
+If all you want to send is "we got your email", use the auto-responder, because it has the brakes Ratliff's agents lacked. Nothing happens until you switch it on, and its replies wait as drafts unless you choose automatic sending. In that case it sends only to people you already know, and to nobody more than once in seven days.
+
+A week's trial costs nothing and asks for no card. After that, plans start at $5 a month, and if you don't pick one, the AI covers 100 emails each month.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
 - Google (2026). [Guide to Starters & Steps in Workspace Studio](https://support.google.com/workspace-studio/table/17176961?hl=en), [Create your first flow in Google Workspace Studio](https://support.google.com/a/users/answer/16430397), [Access to Workspace Studio](https://support.google.com/workspace-studio/answer/16782648?hl=en), [Google Workspace Experiments Privacy Notice & Terms for Personal Accounts](https://support.google.com/mail/answer/13447401?hl=en), [Get started: Workspace Studio set up guide for admins](https://knowledge.workspace.google.com/admin/studio/get-started-workspace-studio-set-up-guide-for-admins).
 - Google Workspace Updates. [Now available: Create AI agents to automate work with Google Workspace Studio](https://workspaceupdates.googleblog.com/2025/12/workspace-studio.html) (December 2025), [Automate Drive, Gmail, and Google Chat actions with new steps in Workspace Studio](https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html) (September 2026), [More control over Workspace Studio flows with per-step approvals, custom Gmail label triggers, and webhook headers](https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html) (December 2026).
 - Microsoft (2026). [Create, view, update, and delete Outlook rules with Microsoft Copilot](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot), [Trigger a cloud flow based on email properties in Power Automate](https://learn.microsoft.com/en-us/power-automate/email-triggers), [AI Builder in Power Automate overview](https://learn.microsoft.com/en-us/ai-builder/use-in-flow-overview), [Get started with Power Automate approvals](https://learn.microsoft.com/en-us/power-automate/get-started-approvals), [Create and test an approval workflow with Power Automate](https://learn.microsoft.com/en-us/power-automate/modern-approvals).
+- Ratliff, E. (2025). [All of My Employees Are AI Agents, and So Are My Executives](https://www.wired.com/story/all-my-employees-are-ai-agents-so-are-my-executives/). WIRED.
 - Vendor pages, read December 2026: [Shortwave](https://www.shortwave.com/) and its [pricing](https://www.shortwave.com/pricing/), [Inbox Zero](https://www.getinboxzero.com/), [Jace](https://jace.ai/).
 - Wen, H. (2026, April 13). [How to build your own AI agents with Google Workspace Studio](https://www.computerworld.com/article/4147208/how-to-build-your-own-ai-agents-with-google-workspace-studio.html). Computerworld.

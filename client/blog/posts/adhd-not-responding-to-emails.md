@@ -12,6 +12,7 @@ takeaways:
   - "To repair a silent thread, send three sentences: one apology, the answer, and what happens next."
   - "Repair the thread with the biggest consequence first, even if another one makes you feel guiltier."
   - "A short reply sent today beats the long one in your head."
+  - "Get the reminder out of your own head. Star the email, or ask a colleague to check at 4:00 whether you have answered it."
 faq:
   - q: "Why do I reply in my head but never send it?"
     a: "Working out the answer can feel like the hard part, so once you have it the message may seem dealt with. The email is also marked as read by then, so nothing in the inbox reminds you. Send the short version of your mental reply on the spot, or star the message before you close it."
@@ -23,20 +24,25 @@ faq:
     a: "Stop relying on memory. When you open a message that needs an answer, reply immediately, star it, or snooze it to a specific time. Then give the starred list a fixed slot each day, before new mail. A reminder that arrives without your help beats a promise to remember."
   - q: "What can I do if someone with ADHD is not answering my emails?"
     a: "Make the message easy to answer. Put the question in the first line, keep it to one request and name a date. If it is still quiet after a few days, send a short nudge with the question repeated, or call if it is urgent. Ask them which channel works best, and try not to read silence as an answer."
-quote: "Beating myself up over small failures used to pass for a productivity method. Praising myself for small wins works better. So a two-line reply to someone I've left hanging goes down as a win. It doesn't go down as evidence of how late I was."
-cta:
-  heading: "Put the replies you owe in one list"
-  text: "BearlyMail holds non-urgent email for set delivery times, so newsletters are not landing on top of people all day. Star a message and it goes to an Action view, sorted by priority."
-  inline: "When the marker is there but the reply is not, a draft can help. BearlyMail summarizes the thread and drafts an answer, which is only sent when you press send."
 ---
 
 If you have ADHD and are not responding to emails at work, the reply has probably gone missing at one of four points. You never really saw the message, you read it and it dropped out of sight, the answer had to be perfect, or it got late and you began to avoid it.
 
 **First step, five minutes:** pick the person your silence is costing the most and send them [three sentences](#send-three-sentences): sorry, the answer, what happens next. This is general information, not medical advice.
 
+## Written, reread and never sent
+
+Dr. Tracy King does answer her email. She just does some of it where nobody can see.
+
+King, who has ADHD, writes a newsletter called Wired to Wonder, and [in one issue](https://wiredtowonder.substack.com/p/the-email-serial-killer) she describes what happens to a routine message, the kind that only wants a date confirmed. She reads it. She comes back and reads it again. "I write a draft in my head," she says, and that is as far as the draft gets. On her side, the work of answering has been done. On the other side, it looks the same as being ignored.
+
+What sometimes gets a reply out is cutting it down to a quick, honest sorry for the wait. Sometimes it takes another person. She asks someone to text her and tell her to reply.
+
+Both of those are in the plan below. Make the reply small enough to send, and stop trusting your own head to hold it until you do.
+
 ## Why do people with ADHD not respond to emails?
 
-We could find no study that tracked email replies in adults with ADHD, so the four places below are our own sorting. See which one sounds like you, because each has a different fix.
+A reply can get lost in four places. See which one sounds like you, because each has a different fix.
 
 | Where it gets lost | What it sounds like | What fixes it |
 | --- | --- | --- |
@@ -45,11 +51,15 @@ We could find no study that tracked email replies in adults with ADHD, so the fo
 | Held back to be perfect | "I want to answer it properly" | A smaller reply, sent sooner |
 | Late, so avoided | "It has been three weeks, I can't now" | A three-sentence repair |
 
+### Find your own leak in five emails
+
+Don't guess which one is yours. Scroll back two weeks in your inbox and find five messages from people that you haven't answered. Write one letter beside each: N if you never saw it, F if you forgot, P if you wanted it perfect, L if it got late and then got stuck. The letter that comes up most tells you which of [the fixes](#how-to-stop-the-next-reply-from-slipping) to read first. Four Fs is a marker problem. Four Ps means that your replies are too big.
+
 ### Seen, then out of sight
 
 The US National Institute of Mental Health (NIMH) says ADHD symptoms in adults can lead to [trouble remembering daily tasks](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know). One small study compared 29 adults who have ADHD with 24 who do not. The ADHD group remembered and completed fewer of the things they had planned to do in daily life ([Altgassen et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30927231/)). "I must answer that tonight" is the same kind of plan.
 
-Email makes it easier to forget. Once you open a message, the bold text goes away and it looks like every other message you have finished with. The only record that you owe an answer is in your head.
+Email makes it easier to forget. Once you open a message, the bold text goes away and it looks like every other message you have finished with. The only record that you owe an answer is in your head, next to the draft.
 
 ### Held back to be perfect
 
@@ -61,7 +71,13 @@ After a week or two, the task changes. You no longer owe an answer. You owe an a
 
 If dread is the main thing you notice, the piece on [ADHD and email anxiety](/blog/adhd-email-anxiety/) stays with the feeling for longer.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, has a small daily habit for getting back in touch with people:
+
+> "I set aside five minutes per day to reach out to old friends. If it's been a long time since we last caught up, it can feel a bit awkward to immediately propose having a coffee ('why are you so keen to catch up after ignoring me for years?') but I've found most people are open to it."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+If that goes down well after years, a client can probably forgive 19 days. The awkward part is mostly on your side of the screen, and the wording for getting past it comes next.
 
 ## How to repair a thread you left hanging
 
@@ -106,6 +122,14 @@ A repair reply has three parts: one short apology, the answer, and what happens 
 
 Only name a date you can keep. If the delay cost the other person money or a deadline, three sentences may be too few. The guide to [what to write when a reply is overdue](/blog/sorry-for-the-late-reply/) covers the fuller apology.
 
+### If they write back annoyed
+
+Sometimes the answer to your repair is sharp: "This held us up for two weeks." Leave the two weeks undefended. Agree with the part that is true, send what they were waiting for and give a date for the rest:
+
+> You're right, and I'm sorry it held you up. The signed form is attached. If anything else is waiting on me, send me the list today and I'll clear it by Thursday.
+
+Then clear it by Thursday. That will do more for them than a second apology.
+
 ### When the same person has waited more than once
 
 Three sentences repair a thread. If your manager or a client has noticed a pattern, say what will change:
@@ -139,7 +163,7 @@ If you are walking between meetings and will not answer anything, leave new mess
 
 A marker only works if you look at it. Put one 15-minute slot in your day for starred mail, and open that list before you look at new messages. It helps to hang the slot on something that already happens: "When I get back from lunch, I answer the top two starred emails."
 
-<!-- cta -->
+> Stars are only useful if you can find them again. In BearlyMail, everything you star goes into one list called Action, with the most pressing at the top. [Try BearlyMail free](/login)
 
 Gmail can also remind you of emails you may have forgotten to answer. On a computer, go to **Settings** > **See all settings** > **General**. Next to "Nudges", choose **Suggest emails to reply to**, then click **Save Changes** ([Gmail Help](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). Conversation view has to be on.
 
@@ -149,13 +173,19 @@ Decide what the message needs before you write. To a yes or no question, "Yes, g
 
 > Thank you for laying this out. The second option looks right to me. I'll add detail if you need it.
 
-If the long reply never comes, the person still has your answer. There are more lines like these in [scripts for faster replies with ADHD](/blog/adhd-replying-to-emails/).
+If a careful version is already in your head, type it out as it stands, before it improves. Three plain lines in the client's inbox are worth more to them than ten good ones that only you have read. And if the long reply never comes, the person still has your answer. There are more lines like these in [scripts for faster replies with ADHD](/blog/adhd-replying-to-emails/).
 
 ### If lateness stopped you: agree on a nudge
 
-Pick the three or four people whose messages matter most and tell them what to do when you go quiet: "If I haven't answered in three days, please send it again. I won't be offended." For the wider version, [routines for work email with ADHD](/blog/adhd-work-email/) has three questions to ask your manager about reply times.
+Pick the three or four people whose messages matter most and tell them what to do when you go quiet: "If I haven't answered in three days, please send it again. I won't be offended."
 
-You can ask for this without mentioning ADHD. Whether to disclose is its own question, covered in [mentioning ADHD in your email signature](/blog/adhd-email-signature-disclaimer/).
+The nudge can also come from a third person, as it does for King, who asks someone to text her. Ask a colleague who won't mind, agree on a time such as 4:00, and give them the words: "Have you answered Priya?" A question with a name in it is harder to wave away than "don't forget your email".
+
+You can ask for either one without mentioning ADHD. Whether to disclose is its own question, covered in [mentioning ADHD in your email signature](/blog/adhd-email-signature-disclaimer/). To settle reply times with your manager as well, [routines for work email with ADHD](/blog/adhd-work-email/) has three questions to ask.
+
+## In a bad week: one person a day
+
+Some weeks none of this will happen. Keep one piece of it. Once a day, ask whose silence is costing the most and send that person one line, with a date you can keep: "I haven't forgotten you. You'll have an answer by Friday." Five days of that is five people who know where they stand, and the markers can start again on Monday.
 
 ## Where this falls short
 
@@ -171,9 +201,30 @@ Whose day is harder right now because you have not answered? Search their name, 
 
 When you are ready to build the wider routine, the [ADHD email management guide](/blog/adhd-email-management/) puts these pieces together, and the [ADHD and email section](/blog/category/adhd-email/) lists every article on the subject.
 
+## How BearlyMail catches a reply before it goes missing
+
+BearlyMail is our own product: an email client for your browser that works on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. To see what it does at each of the four points, follow one email. On Tuesday morning a client, Priya, asks whether the 14th still works.
+
+**Never really seen.** Every email gets a priority score. Newsletters score lower than people do, and if Priya is on your VIP list she scores higher still. Tool notifications can sit in a group of their own, away from her. Unless her question is urgent, it comes in with the next of your two to four deliveries a day, so you meet it when you have sat down to answer mail.
+
+**Seen, then out of sight.** Star it, and it moves from the new mail to Action, a view that holds only the threads you have starred. If you can't answer until your supplier calls back, snooze it: type "Wed 3pm" and it goes away until then. A preview shows the date and time, so you can see that you typed what you meant.
+
+**Held back to be perfect.** A suggested reply is drafted when you star or open the thread. It may not be as good as the one in your head. It has the advantage of existing, and you can fix it and press send.
+
+**Late, so avoided.** Say three weeks went by anyway. Describe the repair in a sentence, "sorry for the slow reply, yes to the 14th, signed form this afternoon", and BearlyMail writes it out for you to check. If the form still has to be found, tick "I still need to take action", and the thread stays in Action after you send.
+
+For people who worry when they hear nothing, there is an auto-responder, which is off until you turn it on. It tells them that their email arrived and roughly when to expect an answer. It saves drafts for you to look at, unless you choose automatic sending, and that goes only to people you already know.
+
+What it won't do is text you. BearlyMail has no sounds, no pop-ups and no phone app, so King's arrangement still needs a person with a phone.
+
+A free week comes first, with no card. Then it's $5 a month for Starter, or you stay on without a plan and the AI covers 100 emails a month.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
 - Google. [Snooze emails until later](https://support.google.com/mail/answer/7622010?hl=en) and [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
+- King, T. (2025). [The Email Serial Killer](https://wiredtowonder.substack.com/p/the-email-serial-killer). Wired to Wonder. The site may ask you to subscribe.
 - Microsoft. [Organize your inbox in Outlook on the web](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Flag email messages for follow up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).

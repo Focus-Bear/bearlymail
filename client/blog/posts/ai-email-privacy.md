@@ -9,6 +9,7 @@ imageAlt: "A transparent padlock showing its brass pins and springs, next to two
 takeaways:
   - "For a work mailbox, get approval first. Then check what the tool can access, where mail is stored, whether it trains models, and whether it can act without you."
   - "Read the permission screen. In Gmail, permission to write drafts is also permission to send, so ask what holds a draft back."
+  - "Ask what a tool records about the people you write to. A hidden image can tell a sender when an email was opened."
   - "Encryption at rest protects stored data from some threats. It does not stop the service itself from reading your mail to process it."
   - "Prompt injection, where an incoming email carries hidden instructions, has no complete fix. Keep a person between AI and the send button."
   - "Removing an app's access stops future access. It may not delete what the app has already copied."
@@ -17,22 +18,29 @@ faq:
     a: "It can be reasonable if you know what the tool can access, how long it keeps mail, whether it trains models on it, and whether it can send or delete without approval. Features from the company that already hosts your mail add fewer new parties. For confidential or regulated mail, get clearance before connecting anything."
   - q: "Does Google use my Gmail to train Gemini?"
     a: "On a qualifying Google Workspace plan, Google says your content does not train generative AI models outside your company's domain without permission. For personal Gmail, it said in April 2026 that personal emails do not train Gemini or its other foundational models. Mail you share with the Gemini app or Search from a personal account falls under different terms and may be used."
+  - q: "Can someone see when I open their email?"
+    a: "Yes, if their email tool adds a tracking pixel, an invisible image that loads when you open the message. Set your mail app to block remote images, and the pixel can't load. If you use such a tool yourself, look in its settings for open tracking or read statuses, and decide whether you want it on for the people you write to."
   - q: "What is prompt injection in email?"
     a: "It is an attack where someone sends you an email containing instructions aimed at your AI assistant rather than at you. If the assistant treats that text as a command, it might reveal information or take an action you did not ask for. Vendors have defenses, but the UK's National Cyber Security Centre warns that it may never be fixed as thoroughly as older kinds of attack."
   - q: "How do I remove an AI app's access to my email?"
     a: "For a Google account, open the linked apps page at myaccount.google.com, select the app and remove its access. For a Microsoft work account, open the My Apps portal and revoke permissions. For a personal Microsoft account, go to account.microsoft.com/privacy/app-access. Then ask the vendor to delete what it stored, because removing access does not necessarily erase copies."
   - q: "Can I use an AI email tool with my work account?"
     a: "Only if your employer allows it. Work email can contain client information, personal data and material covered by contracts or regulation. Ask your IT or security team before connecting anything, even a free trial. Some connections need an administrator's approval anyway. Linking Claude to a work Microsoft account is one example."
-quote: "An email I get might be from a customer or an investor, and neither of them agreed to my choice of AI tool. So it isn't only my privacy on the line when I click Allow. If a company can't explain in plain words where the mail goes and who can read it, I'd leave the button alone."
-cta:
-  heading: "Put the ten questions to us too"
-  text: "Subscriptions pay for BearlyMail. Our privacy page names each AI provider that processes your email, what it receives, where, and what it says about training. If you delete your account, our copy of your email goes with it."
-  inline: "Our own answers for BearlyMail: mail is stored on AWS in Sydney and encrypted at rest. AI providers process some of it outside Australia, including in the US. A draft is only sent when you press send. You can also host it yourself, free for noncommercial use."
 ---
 
 Is AI email safe for a work inbox? It can be, once your company has approved the tool and you know four things about it: what it can access, where your mail is stored and for how long, whether it is used to train models, and whether the software can send or delete anything without you. Gemini or Copilot in the mailbox you already have brings in fewer new companies than a separate assistant, so ask about those first.
 
-You can look up all four before you connect an account, using the vendor's privacy policy, its security page and the permission screen. Below are [ten questions to copy](#the-checklist-10-questions-before-you-connect) and [a message to your IT team](#is-ai-email-safe-for-work-accounts). If you connected something years ago, look first at [what already has access](#five-minutes-see-what-already-has-access). This is general information, not legal advice.
+## The app that logged people who had never used it
+
+Somebody had opened the same email nine times, and the sender had a running log of it. On July 2, 2019, Mike Davidson put that log in a blog post called [Superhuman is Spying on You](https://mikeindustries.com/blog/archive/2019/07/superhuman-is-spying-on-you).
+
+Superhuman, a premium email app, was hiding tracking pixels in the mail its customers sent. These are invisible images, and the feature was on by default. A customer could see each time a message was opened, and roughly where. The person who opened it didn't have to use Superhuman. Davidson had been invited to the service, and had quit the onboarding over this.
+
+The next day the CEO, Rahul Vohra, [apologized in public](https://blog.superhuman.com/read-statuses/). "We did not consider potential bad actors," he wrote. Superhuman stopped logging locations, deleted the ones it had, and turned read statuses off by default. It kept the feature. On July 8 Davidson [called the fixes superficial](https://mikeindustries.com/blog/archive/2019/07/superhumans-superficial-privacy-fixes-do-not-prevent-it-from-spying-on-you), because the people receiving the mail still could not opt out.
+
+That was 2019, and the defaults changed within days. The question is still worth putting to any tool, including ours: what does it record about the people you write to? It is number 3 on [the checklist](#the-checklist-10-questions-before-you-connect), and BearlyMail's answer is [at the end](#how-bearlymail-answers-the-ten-questions).
+
+You can look up most of this before you connect an account, using the vendor's privacy policy, its security page and the permission screen. Below are [ten questions to copy](#the-checklist-10-questions-before-you-connect) and [a message to your IT team](#is-ai-email-safe-for-work-accounts). If you connected something years ago, look first at [what already has access](#five-minutes-see-what-already-has-access). This is general information, not legal advice.
 
 ## What happens when AI reads your email
 
@@ -44,7 +52,13 @@ You can look up all four before you connect an account, using the vendor's priva
 
 A feature built into your mailbox may add no new company to that chain. A third-party assistant adds at least itself, and often a model provider behind it. That means more policies to read.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, treats a job offer the way you might treat that extra company. Before he says yes, he interviews the employer:
+
+> "That 'reverse interview' (where you ask the employer questions instead of the other way around) is something I have done ever since and would recommend to everyone. Changing jobs is a risk and the more information you can get upfront, the better. During the selection process you normally don't get a chance to ask that many questions so I've found this post-offer meeting is the best opportunity to get questions answered before signing away the next two years of your life."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+With software, that meeting is the half hour between choosing a tool and clicking **Allow**. Once you have clicked, the mail is on its way. Spend the half hour on the four questions below.
 
 ## Question 1: What can it access?
 
@@ -112,9 +126,7 @@ Promises and practice can also differ. In 2019 the US Federal Trade Commission (
 
 ## Question 4: Can it act without you?
 
-Find out which actions need your approval, and whether that is the default or a setting you must turn on. In our own product, BearlyMail, drafts wait for you to press send. There are two exceptions, and you set up both. The auto-responder can send by itself if you switch it on and choose automatic sending. A workflow you build to reply sends from the moment you save it.
-
-This question matters more with AI than with ordinary filters, because of an attack called prompt injection.
+Find out which actions need your approval, and whether that is the default or a setting you must turn on. The question matters more with AI than with ordinary filters, because of an attack called prompt injection.
 
 ### Prompt injection, in plain terms
 
@@ -140,6 +152,8 @@ Your work mailbox is not only yours to share. It holds other people's personal d
 
 If you are the founder, or the whole IT team, fill it in anyway. Any bracket you cannot complete is a question for the vendor.
 
+An approved tool needs a test too. Some companies label sensitive email as confidential and set a policy that keeps AI tools out of it. In January 2026 the label and the policy were both in place, and because of a bug Microsoft 365 Copilot Chat would [summarize the email anyway](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/) if it was in your own Sent Items or Drafts. Nobody was shown mail that had been closed to them before, Microsoft said, and a fix started going out in early February. So if your company uses such a label, put it on a harmless draft on your first day with a tool, and ask for a summary. If you get one, tell IT.
+
 [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/) shows what your company's plan may already include. In health, law, finance or education, assume that specific rules apply until whoever handles compliance tells you otherwise.
 
 ## The checklist: 10 questions before you connect
@@ -147,11 +161,11 @@ If you are the founder, or the whole IT team, fill it in anyway. Any bracket you
 Copy this into a note and fill it in from the vendor's own pages.
 
 1. Which permissions does it request, and do they match its features?
-2. Does it store full messages, extracts, or neither?
-3. In which country, and with which hosting company?
+2. Does it store full messages, extracts or neither, and in which country?
+3. What does it record about the people I write to, such as when they open a message?
 4. How long is data kept, and what happens when I cancel?
 5. Is my mail, or anything derived from it, used to train models?
-6. Which other companies receive it, including model providers?
+6. Which other companies receive it, including the hosting company and any model provider?
 7. Can staff read my mail, and under what conditions?
 8. Can it send, delete or share without my approval? What is the default?
 9. Has it had an independent security audit, such as SOC 2 or ISO 27001?
@@ -159,15 +173,21 @@ Copy this into a note and fill it in from the vendor's own pages.
 
 Insist on answers to questions 2, 5 and 8, and hold off connecting until you have them. For the rest, note the gap and weigh it against how sensitive your mail is.
 
-<!-- cta -->
+If the vendor's pages leave one of those three open, ask in writing:
 
-Self-hosting lets you choose where data lives, and makes updates and security your job. [Open-source email clients and self-hosted AI inboxes](/blog/open-source-email-clients/) explains what that involves.
+> We are considering [tool] for a work mailbox. Before we connect it, could you confirm three things? Do you store full messages, and in which country? Is our mail, or anything derived from it, used to train any model? Can the tool send, delete or share without our approval, and is that the default?
+
+If no vendor's answers satisfy you, self-hosting lets you choose where data lives, and makes updates and security your job. [Open-source email clients and self-hosted AI inboxes](/blog/open-source-email-clients/) explains what that involves.
+
+> We make BearlyMail, an email client with AI in it, so the ten questions apply to us too. Our answers are at the end of this article, including the ones you may not like. [Try BearlyMail free](/login)
 
 ## How to lower the risk if you go ahead
 
 - **Try it on a mailbox that matters less.** Ask for a test account, and leave out the one that receives contracts, payroll and password resets.
 - **Turn off automatic sending** and any "allow all" setting.
 - **Redact before you paste** into a chatbot: client names, account numbers, prices, anything about a colleague's health.
+- **Block remote images** in your mail app's settings. A hidden pixel can't report back if it never loads.
+- **Switch off open tracking** in any tool that adds it to the mail you send, unless you would be happy to tell your clients about it.
 
 ## Five minutes: see what already has access
 
@@ -179,8 +199,30 @@ Self-hosting lets you choose where data lives, and makes updates and security yo
 
 Repeat this in six months. To choose a tool that passes your checklist, read [AI email assistants: what they do and how to choose one](/blog/ai-email-assistant/) or browse the [AI and email](/blog/category/ai-email/) section.
 
+## How BearlyMail answers the ten questions
+
+Here is the checklist filled in for our own product. BearlyMail is an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+
+1. **Permissions.** Broad. BearlyMail reads, archives and sends your mail, so it asks for all three. The permission screen has the exact list.
+2. **What it stores, and where.** A copy of your email, on Amazon Web Services in Sydney, Australia. It is encrypted with AES-256-GCM, with separate keys for each user. Our software still has to read your mail to sort it.
+3. **The people you write to.** This is the question Superhuman faced in 2019, and we have open tracking too. It puts an invisible image in the HTML email you send, and it is on unless you switch it off, for all your email or for one message. The trial, Growth and Enterprise include it, and Starter doesn't. It misses people who block images, and Apple Mail can show an opening that never happened. Section 2.3 of our [privacy page](/privacy) lists what is recorded, so read that before you leave it on.
+4. **How long.** Until you delete your account. That removes our copy and leaves your mailbox as it is, and you can export your settings and recent email first. An account that nobody uses for 30 days is deleted automatically.
+5. **Training.** The AI companies we use say they don't train their models on your email. We may train a small model on it, for your account only.
+6. **Other companies.** Google Gemini, OpenAI, Amazon Bedrock and TypeSafe AI process your mail for us, some of it outside Australia, including in the US. The privacy page says what each one receives, and that your data is never sold.
+7. **Our staff.** The privacy page says that access is restricted, without saying who has it. It also binds us to Google's policy, so on Gmail the four cases above apply. Ask us for the rest in writing.
+8. **Acting alone.** A draft waits for you to press send. Three things can send without you once you have set them up: the auto-responder, a workflow with an automatic reply, and an outside AI app connected with "read and send" access. A workflow can also pass an email's details to another service, if you build one that does. BearlyMail doesn't delete mail by itself.
+9. **Audits.** An outside firm, TAC Security, has assessed BearlyMail under CASA, the review that Google requires before an app may read Gmail data. That is not a SOC 2 report or an ISO 27001 certificate, and we don't have either. If your company insists on one, choose a tool that has it.
+10. **Money.** Subscriptions, from $5 a month. You can try it for 7 days without a card, and if you never pick a plan, it goes on working with AI on 100 emails a month.
+
+If answers 2 and 6 rule us out, you can run BearlyMail on your own server. You then look after the stored copy, and you choose the AI provider, so one company still sees the text it works on. Self-hosting is free for noncommercial use, and a business needs a paid license.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Davidson, M. (2019). [Superhuman is Spying on You](https://mikeindustries.com/blog/archive/2019/07/superhuman-is-spying-on-you) and [Superhuman's Superficial Privacy Fixes Do Not Prevent It From Spying on You](https://mikeindustries.com/blog/archive/2019/07/superhumans-superficial-privacy-fixes-do-not-prevent-it-from-spying-on-you).
+- Vohra, R. (2019). [Read Statuses in Superhuman Mail](https://blog.superhuman.com/read-statuses/). Superhuman.
+- BleepingComputer (2026). [Microsoft says bug causes Copilot to summarize confidential emails](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/).
 - Google (2026). [Choose Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes), [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), [Share some access to your Google Account data with apps from other developers](https://support.google.com/accounts/answer/14012355?hl=en), [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
 - Google (2026). [Gemini in Gmail: How Google keeps user emails private](https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/), [Learn how Gemini in Gmail, Calendar, Chat, Docs, Drive, Sheets, Slides, Meet, Vids & Pics protects your data](https://support.google.com/docs/answer/14615114), [Generative AI in Google Workspace Privacy Hub](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub?hl=en) (December 10, 2026), [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Indirect prompt injections & Google's layered defense strategy for Gemini](https://knowledge.workspace.google.com/admin/security/indirect-prompt-injections-and-googles-layered-defense-strategy-for-gemini).
 - Microsoft (2026). [Data, Privacy, and Security for Microsoft Copilot](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) (work and school), [Frequently asked questions about Copilot in Outlook](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook).

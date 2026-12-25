@@ -10,6 +10,7 @@ featured: true
 takeaways:
   - "Email overload has two parts: more mail than you can process, and an inbox doing three jobs at once (messages, to-do list, filing cabinet)."
   - "Updates and general notices are the first things to cut. In a 2024 survey, mail that only shared or coordinated information went with feeling overloaded. Mail carrying a task did not."
+  - "Where you answer teaches people where to ask. An IBM employee who moved his replies out of email says he went from about 40 messages a day to 15 a week."
   - "The fix runs in order: measure, cut what arrives, clear the backlog once, move tasks out of the inbox, check in sessions, decide once, agree on reply times."
   - "Checking in sessions is easiest where nobody expects instant replies, and studies of it disagree. Try it for a week and judge for yourself."
   - "Email can take the blame for other things, such as days full of meetings or too much work. If the steps do not help, look there."
@@ -19,25 +20,30 @@ faq:
   - q: "What causes email overload at work?"
     a: "The main causes are mail you did not ask for (cc lines, mass emails, automated notifications), an inbox that doubles as a to-do list, checking all day instead of in sessions, and the assumption that every message needs a fast reply. Days full of meetings add to it, because mail piles up while you are away. Find out which is yours before you pick a fix."
   - q: "How many emails a day is too many?"
-    a: "No study we found sets a threshold. Microsoft's 2025 data put the average at 117 emails received a day for Microsoft 365 workers, but the mix matters as well as the count. In a 2024 survey, only messages that shared or coordinated information went with feeling a high load. Count how many of yours need something from you."
+    a: "There is no agreed threshold. Microsoft's 2025 data put the average at 117 emails received a day for Microsoft 365 workers, but the mix matters as well as the count. In a 2024 survey, only messages that shared or coordinated information went with feeling a high load. Count how many of yours need something from you."
   - q: "Does email overload cause stress?"
     a: "The two go together, but the studies cannot prove that one causes the other. In a survey of 444 employees, those who felt more loaded by email were slightly more irritable two weeks later. Another study logged 40 office workers and measured higher stress in the hours they spent longer on email. Workload and expectations play a part as well."
   - q: "How do I fix email overload quickly?"
     a: "Go for whatever removes the most mail with the least effort. Unsubscribe from or filter the ten senders who write most. Search for overdue invoices and customers who are still waiting, archive everything older than two weeks, then check the archive for threads that were still live. Turn off new-mail alerts, and process new mail two or three times a day. The setup fits in one sitting."
-quote: "Everything in my inbox used to feel urgent, or overwhelming, or both, so I'd check it again. Checking never made it any smaller. What helped was getting the non-urgent mail in batches, at times I'd already set aside for it. Now email is a job in my day. It used to be the day."
-cta:
-  heading: "Give your inbox one job again"
-  text: "BearlyMail pulls apart the jobs an overloaded inbox mixes together. New mail waits in Triage, starred to-dos sit in Action in order of priority, and Follow Up keeps the threads where the next move is somebody else's. Your address stays the same."
-  inline: "BearlyMail can keep the sessions for you. Pick two, three or four delivery times, and non-urgent mail waits for the next one. Anything with a priority score of 75 or more arrives immediately."
 ---
 
 Email overload is what happens when your inbox asks for more time and attention than you have. Messages pile up, a customer's question sinks under tool notifications, and email crowds out the work it was meant to support. Fix it in this order: cut what comes in, stop using the inbox as a to-do list and filing cabinet, and handle mail in a few planned sessions instead of all day.
 
-If you already know you have it, go straight to [the seven steps](#how-to-fix-email-overload-seven-steps).
+If you already know you have it, go straight to [the seven steps](#how-to-fix-email-overload-seven-steps). If you have a minute, start with a man who got his email down to 15 messages a week and kept his job.
+
+## Forty emails a day, then fifteen a week
+
+On February 15, 2008, Luis Suarez announced on a blog that he would stop using email for most things. He worked at IBM, one of the world's largest vendors of email software.
+
+He was tired of newsletters, of many people asking him the same question, and of having work dumped on him by email. He kept his account, and people could write to him as before. The answer just turned up somewhere else: in a forum, on a wiki, on IBM's internal network.
+
+Colleagues called him crazy and thought he'd be fired within two weeks. Four years later, still at IBM, he [told Raconteur](https://www.raconteur.net/unified-communications/thinking-outside-inbox-improves-team-work) how it had gone: "I used to receive around 40 emails each day. Now I get 15 a week."
+
+Those are his own figures, and he still used email for sensitive one-to-one messages. But look at what he changed. Every reply you send by email teaches people that email is the place to ask you things. Suarez answered in public, and the mail dried up. A shared page is enough to try this yourself, and it comes back in steps 2 and 7.
 
 ## What is email overload?
 
-These days "email overload" is shorthand for too many emails. The phrase began as something more specific.
+The phrase began as something more specific than "too many emails".
 
 Steve Whittaker and Candace Sidner coined it in 1996, after [a study of 20 people at the software company Lotus](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) that included a look inside 18 of their mailboxes. Their point was how many jobs email had picked up. People wrote to each other in it, kept track of their tasks in it and stored old information in it, all in the same inbox. "Overload" meant a tool carrying more functions than it was designed for. The inboxes were crowded too, with about 1,600 items on average. When another team [looked at 600 mailboxes at a high-tech company](https://doi.org/10.1145/1180875.1180922) ten years later, inboxes were about the same size and archives had grown roughly tenfold.
 
@@ -49,8 +55,6 @@ The phrase now covers both problems, and they need different fixes.
 | Function | The inbox is also your to-do list, reminder system and filing cabinet | Give tasks and reference material another home |
 
 If you only attack volume, the inbox stays cluttered with half-finished tasks. If you only reorganize, the flood continues.
-
-<!-- quote -->
 
 ## How much email are we talking about?
 
@@ -79,7 +83,7 @@ Find the signs that sound like you, then go to the step beside them.
 
 ### Time
 
-When [software logged 40 people in one company's research division](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) for about 12 workdays, email took up an average of 1 hour 23 minutes a day. The often-quoted 28% of the week is an older estimate for one group of workers. Results depend a lot on what gets counted, and [time spent on email](/blog/time-spent-on-email/) sets the main figures side by side.
+When [software logged 40 people in one company's research division](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) for about 12 workdays, email took up an average of 1 hour 23 minutes a day. The often-quoted 28% of the week is an older estimate for one group of workers. [Time spent on email](/blog/time-spent-on-email/) sets the main figures side by side.
 
 ### Stress
 
@@ -93,13 +97,21 @@ Kern's team ran another survey that adds a time order: 444 employees answered tw
 
 An alert or a quick look costs you your place in whatever you were doing. How much it costs is harder to pin down than headlines suggest, and the well-known "23 minutes to refocus" misreads the study behind it. [The real cost of email interruptions](/blog/cost-of-email-interruptions/) goes through the evidence.
 
+Jeremy Nagel, who founded BearlyMail, describes it from the inside:
+
+> "It's common for me to swing between under stimulation and over stimulation. Multiple people are chasing me for different deadlines and the pressure gets to me. I spend 5 minutes working on one task and then remember that there's something else I have to do and switch to that. The result is that I don't finish either task and feel even more anxious."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Two tasks started, none finished, and everybody still waiting. If you recognize that, treat step 5 as your most important one, and finish one thing before you open the inbox again.
+
 ### Progress on other work
 
 A [diary study of 48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) followed them for 10 workdays. On the days email asked most of them, they felt they had made less progress on their goals, and they did less of the work of leading a team. If that sounds like your week, start with [email management for managers](/blog/email-management-for-managers/).
 
 ### When email takes the blame
 
-[Barley, Meyerson and Grodal](https://doi.org/10.1287/orsc.1100.0573) studied high-tech professionals, engineers, technical writers and marketers among them, who logged their communication and were then interviewed. The more time they gave to email, the more overloaded they felt, and yet the more messages they cleared, the better they felt they could cope.
+[Barley, Meyerson and Grodal](https://doi.org/10.1287/orsc.1100.0573) studied high-tech professionals who logged their communication and were then interviewed. The more time they gave to email, the more overloaded they felt, and yet the more messages they cleared, the better they felt they could cope.
 
 They also concluded that email had become a symbol of overload, one that hid the other causes. According to [a Boston University write-up](https://www.bu.edu/research/magazine/2011/02-2-inbox.html), the people most upset about email were also the ones whose days were fullest of meetings and calls, and they came back to a pile of messages each time. So check your calendar for what your worst email days have in common.
 
@@ -109,7 +121,7 @@ Work through these in order, because the early steps shrink the pile that the la
 
 ### 1. Measure one ordinary day
 
-Before changing anything, count three things for yesterday and write them down: how many emails arrived, how many needed a reply or action from you, and roughly how long you spent in your inbox. Sorting the count by type shows you where to cut. Here is an invented one, for a product manager at a software company:
+Before changing anything, count three things for yesterday and write them down: how many emails arrived, how many needed a reply or action from you, and roughly how long you spent in your inbox. Sorting the count by type shows you where to cut. Picture a product manager at a software company. Her count might look like this:
 
 | Yesterday's mail | Arrived | Needed her |
 | --- | --- | --- |
@@ -130,6 +142,10 @@ Find the ten senders who fill your inbox. In Gmail on a computer, **More** > **M
 - **Unsubscribe** if you no longer read it. [The best way to unsubscribe from emails](/blog/how-to-unsubscribe-from-emails/) explains when not to click the link.
 - **Filter** it if you want to keep it but do not need to see it arrive: receipts, the newsletters you do read, project-tool alerts. Send these to a label or folder that skips the inbox. For tool alerts, try the tool's own notification settings first, because an email that is never sent needs no filter.
 - **Ask to be removed** from lists and cc lines you do not need: "I don't need to be on these updates. Please send me only decisions that need my input."
+
+Unsubscribing works on senders who don't know you. For the ones who do, use Suarez's method. The third time you explain the same thing, write it on a page everyone can open and reply with the link:
+
+> I've put the answer here, next to the other questions about the launch: [link]. If yours is missing, add it and I'll fill it in by Thursday.
 
 Keep three things out of those filters: bills, meeting invitations, and tool alerts that name you, such as a review request. Each of them needs something from you, and a filter would hide it. Cc mail can have its own label as long as you look through it every day, because some of it will contain a question for you.
 
@@ -160,7 +176,7 @@ If one person must always be able to reach you by email, Outlook's phone app can
 
 Studies of checking in sessions disagree: some find less stress, some find no difference, and the gains can fade. [Email batching](/blog/email-batching/) compares them.
 
-<!-- cta -->
+> Sessions work if you stay out of the inbox in between. BearlyMail holds back mail that isn't urgent until the times you pick, so an early look has very little to show you. [Try BearlyMail free](/login)
 
 ### 6. Decide once per message
 
@@ -172,8 +188,14 @@ It is hard to leave the inbox closed while you are guessing how fast people expe
 
 - **Tell close colleagues when you look.** "I check email at 10, 1 and 4. If something can't wait, call or message me."
 - **Put the timing in your own messages,** above all the ones you send in the evening. "No rush, any time this week is fine."
-- **Move recurring questions out of email.** Newport suggests office hours: a set time when anyone can bring you their questions at once.
+- **Move recurring questions out of email.** Suarez used forums and wikis. Newport suggests office hours: a set time when anyone can bring you their questions at once.
 - **If you lead a team, write one rule down for everyone,** such as one working day for email and a call for anything urgent. [Team email norms](/blog/team-email-norms/) has wording to adapt.
+
+If your manager is the one who expects an answer in five minutes, ask for a trial with an end date:
+
+> I'd like to check email at 10, 1 and 4 for two weeks, so I can finish the pricing project. For anything that can't wait, call me and I'll pick up. Can we look at how it went on the 15th?
+
+If the answer is no, fast replies are part of your job, and the next section starts there.
 
 ## When these fixes do not work
 
@@ -191,15 +213,38 @@ If worry about email keeps you awake or follows you around for weeks, talk to a 
 
 - **Today, about 30 minutes:** count yesterday's mail, deal with your ten most frequent senders and turn off new-mail alerts.
 - **Tomorrow:** run three sessions. Archive the backlog in the last one, then check for live threads.
-- **This week:** move each task out of the inbox as you meet it, and tell the people you work with most when you check.
+- **This week:** move each task out of the inbox as you meet it, tell the people you work with most when you check, and put one answer you keep repeating on a shared page.
 - **Same weekday next week:** repeat the count from step 1. If less mail arrived and the day felt no better, look at your workload and your calendar.
 
-After that, [how to manage email](/blog/how-to-manage-email/) sets out a simple daily system, and [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) fits it around meetings and project work, hour by hour. To see how strong the evidence is for each habit, read [nine email management strategies](/blog/email-management-strategies/). Other [email overload guides](/blog/category/email-overload/) cover situations such as coming back from vacation or facing thousands of unread messages.
+After that, [how to manage email](/blog/how-to-manage-email/) sets out a simple daily system, and [the best way to manage work emails](/blog/best-way-to-manage-work-emails/) fits it around meetings and project work. To see how strong the evidence is for each habit, read [nine email management strategies](/blog/email-management-strategies/), or browse the other [email overload guides](/blog/category/email-overload/).
+
+## How BearlyMail gives your inbox one job
+
+BearlyMail is our own product: an email client that runs in your browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now.
+
+On the first day it reads up to 500 of the most recent emails in your inbox, and learns from them who matters to you and what you're working on. It won't dig through a backlog of thousands, so do step 3 in Gmail or Outlook first. After that, the product manager's 106 emails from step 1 would reach her like this:
+
+| What arrived | What BearlyMail does with it |
+| --- | --- |
+| 36 tool notifications | Holds them for her next delivery and groups them. She stars the two that need her, and Archive All clears the other 34 |
+| 22 threads she is copied on | Summarizes each one, so she can look for a question with her name on it |
+| 18 newsletters and cold pitches | Scores newsletters lower and keeps them behind "Show all emails". She can leave several lists in one go, and block whoever keeps pitching |
+| 9 calendar emails | Lets her answer an invitation from the email, if she uses Google Calendar. Outlook calendars aren't supported |
+| 21 from colleagues and customers | Ranks them by urgency and by the projects she has described. Anything that scores 75 or more is there within minutes |
+
+Then the three jobs come apart. New mail sits in Triage until she has decided about it. A star turns an email into a task and moves it to Action, sorted by priority, with room for a private note about the next step. When she sends something that needs an answer, she sets "Expect a reply within". If nobody has written back by then, the thread turns up in Follow Up, which is the "Waiting" label from step 4. The filing cabinet is the archive, and she can search it in plain English: "the launch checklist Priya sent in March".
+
+What it can't do is what Suarez did. There is no shared page for the question you've answered three times, and no shared inbox. There are no alerts either, so whoever needs you in an emergency should have your phone number.
+
+The first 7 days are free, without a card. Starter then costs $5 a month for up to 3,000 AI-processed emails, and at 106 each workday she would use about 2,300.
+
+[Try BearlyMail free](/login)
 
 ## Sources
 
 - Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI '96.
 - Fisher, D., Brush, A. J., Gleave, E., & Smith, M. A. (2006). [Revisiting Whittaker & Sidner's "email overload" ten years later](https://doi.org/10.1145/1180875.1180922). Proceedings of CSCW '06.
+- Raconteur (2012). [Thinking outside the inbox 'improves team work'](https://www.raconteur.net/unified-communications/thinking-outside-inbox-improves-team-work). An interview with Luis Suarez.
 - Microsoft (2025). [Work Trend Index Special Report: Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday).
 - Kern, M., Ohly, S., Duranova, L., & Friedrichs, J. (2024). [Drowning in emails: Investigating email classes and work stressors as antecedents of high email load and implications for well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/). Frontiers in Psychology.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.

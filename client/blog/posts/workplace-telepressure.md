@@ -11,6 +11,7 @@ takeaways:
   - "It is a felt urge, and it can exist without any rule from your employer."
   - "In surveys, people who report more of it also report more burnout and poorer sleep. Those studies cannot prove that one causes the other."
   - "Work on both sides: test what is really expected of you, then practice short, planned delays."
+  - "One person can't fix all of it. At the Boston Consulting Group, a planned night off a week worked for teams that talked about it every week, and worked much less well for teams that didn't."
   - "Managers can lower it by stating response times, naming one urgent channel and following the rule themselves."
 faq:
   - q: "What is workplace telepressure?"
@@ -23,14 +24,21 @@ faq:
     a: "Find out what is needed first: ask your manager how fast ordinary email should be answered. Then practice waiting. Leave one ordinary email for 30 minutes, then another for an hour, and notice what happens. Set times for checking, and agree on a separate route for urgent matters so you can trust that silence means nothing is on fire."
   - q: "Does telepressure apply to Slack and Teams as well as email?"
     a: "Yes. The original paper is about message-based tools in general, with email as its example. Chat can feel stronger, since people may see that you are online. Agree on a normal reply time for chat separately from email, and set a status that says when you will be back, such as \"Heads down until 2. Call if it can't wait.\""
-quote: "When I answered support email for my own businesses, no manager was timing me. The pressure to be fast came from me, because I get such a kick out of hearing that I was quick. It's nice to be told. It's also how a day goes by without the boring, important thing getting done."
-cta:
-  heading: "Leave ordinary messages until the next delivery"
-  text: "BearlyMail holds non-urgent email and brings it to you two, three or four times a day, at times you choose. Leaving a message for an hour takes less resolve when it has not landed in front of you yet."
-  inline: "The worry behind constant checking is often the one message that cannot wait. BearlyMail gives each email a priority score and keeps the non-urgent ones for your planned checks. It sends no alerts, so the urgent route you agreed on still does that job."
 ---
 
 Workplace telepressure is the urge to answer work messages immediately, together with the mental space those messages take up while you are not answering them. You can feel it when nobody has asked for a fast reply. Work on it from both ends: ask your manager or your main client what reply time they really need, and get used to leaving ordinary messages for a while. The [five-day plan](#2-practice-waiting-in-small-steps) below starts with one message and 30 minutes.
+
+## One night off a week, by order
+
+"It has to be this way," [a consultant told Leslie Perlow](https://www.library.hbs.edu/working-knowledge/breaking-the-smartphone-addiction). It was the nature of the work. Perlow, a professor at Harvard Business School, had come to the Boston Consulting Group with an odd experiment. Everyone on a team of six would take one planned night off a week. They had no choice in the matter.
+
+Many people at the firm doubted it could be done. Some of the team were excited, and others saw it as a burden. One complained that a compulsory night off on the road only took away time he might have had at home.
+
+The rules came with a weekly meeting about how to make the nights off happen. In time the team used it to talk openly about covering for one another and moving work around, and that was when the plan began to work. Over [29 weeks they kept 98 percent of the nights they had scheduled](https://knowledge.wharton.upenn.edu/article/remaking-the-workplace-one-night-off-at-a-time/). Their average week fell from 64.5 hours to 57.7.
+
+Some later teams kept the night off and skipped the weekly talk. They did significantly worse.
+
+Being available is an agreement between people, even when nobody remembers making it. Part of the urge to reply is yours to work on, and most of this article is about that part. The rest takes a conversation.
 
 ## What is workplace telepressure?
 
@@ -83,9 +91,15 @@ So work out which kind you have. If your manager sincerely says "tomorrow is fin
 
 ### Partly from each other
 
-Researchers studying professionals with mobile email described an ["autonomy paradox"](https://doi.org/10.1287/orsc.1120.0806). Being able to answer from anywhere felt like freedom to each person. Together, their habits raised everyone's expectations of availability. Your fast reply is part of someone else's evidence about what is normal.
+Researchers studying professionals with mobile email described an ["autonomy paradox"](https://doi.org/10.1287/orsc.1120.0806). Being able to answer from anywhere felt like freedom to each person. Together, their habits raised everyone's expectations of availability. Your fast reply is part of someone else's evidence about what is normal. It may be why the BCG teams that dropped the weekly talk did worse: a habit that belongs to six people is hard for one of them to quit.
 
-<!-- quote -->
+Jeremy Nagel, who founded BearlyMail, makes a similar point about the first weeks in a new job:
+
+> "There are some actions I can take when I start a new gig that will set me up for success. Get an important milestone (important according to your manager) done in the first few weeks. This recommendation doesn't mean overdoing it though. If I work 60 hours the first week, that's going to set an expectation for how I'll work going forward."
+>
+> Jeremy Nagel, Founder of BearlyMail
+
+Email works the same way. Answer everything within five minutes in your first week, and you have made a promise for week ten. Choose a speed you could keep up in your busiest month, and start with that.
 
 ## What the research links it to
 
@@ -106,7 +120,17 @@ Quick replies are not all bad, either. In a [daily survey of 174 employees](http
 
 Ask one direct question: "For normal email, is a reply by the end of the next working day OK?" Put the answer where you can see it. When the urge arrives, you can compare it with a fact.
 
-If you want a sensible default to propose, see [reasonable email response times](/blog/email-response-time-expectations/).
+If your manager says no, ask for the short list:
+
+> "Which three kinds of email should I always answer within the hour? I'll watch for those, and answer the rest by the end of the next working day."
+
+You can plan around three kinds. If the answer is "all of them," the pressure is coming from outside, and [the section on limits](#where-this-advice-does-not-fit) is the one you need.
+
+For a sensible default to propose, see [reasonable email response times](/blog/email-response-time-expectations/).
+
+You may also have to untrain people. If you have answered within minutes for years, say what is changing before you go quiet:
+
+> "I've been answering email the moment it lands, and my own work pays for it. From Monday I'll reply by the end of the next working day. If something is urgent, my phone is on."
 
 ### 2. Practice waiting, in small steps
 
@@ -116,7 +140,7 @@ Pick ordinary, low-stakes messages.
 2. **Days 3 and 4:** leave two messages for an hour each.
 3. **Day 5:** leave all non-urgent mail until your next planned check.
 
-Each time, write down what you expected to happen and what did. A made-up week might look like this:
+Each time, write down what you expected to happen and what did. Your week might look like this:
 
 | Message | Left for | What I expected | What happened |
 | --- | --- | --- | --- |
@@ -124,7 +148,9 @@ Each time, write down what you expected to happen and what did. A made-up week m
 | Client: can we move Thursday's call? | 1 hour | He is annoyed | He thanked me and picked a new time |
 | Finance: approve this invoice | Until the 4 pm check | Nothing | A reminder at 3. I now do approvals before lunch |
 
-After a week you have your own evidence about what waiting costs. This plan is our suggestion and has not been tested in a study.
+After a week you have your own evidence about what waiting costs. In the table above it cost one reminder from finance, and it got you out of a question Priya could answer herself.
+
+Some weeks the plan will collapse. If the budget is due on Friday and you answer everything within a minute until then, put the restart in your calendar: "Monday, one message, 30 minutes." You are practicing, so a bad week costs you a week.
 
 ### 3. Give the urge a plan
 
@@ -134,7 +160,7 @@ When a message keeps circling in your head, decide when you will handle it and w
 
 Two to four planned checks a day replace a constant question ("should I look?") with a settled answer ("at 1 pm"). Do step 1 first, though. When teams at a Dutch company [tried batching for a month](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), it eased exhaustion more for people who believed they were free to answer later, and two weeks after the month ended the gain had gone. So expect to renew the habit. [Email batching](/blog/email-batching/) covers schedules. For chat, set a status that says when you will be back.
 
-<!-- cta -->
+> An inbox with nothing new in it is easier to leave alone. Between your planned checks, BearlyMail, our email client, keeps new mail out of sight unless it looks urgent. [Try BearlyMail free](/login)
 
 ### 5. Close the door in the evening
 
@@ -154,6 +180,16 @@ Here is a message you could send your team today:
 
 > A quick note on response times. For email, a reply by the end of the next working day is fine. If something can't wait, call me and I'll do the same with you. If I write to you in the evening, please leave it until morning.
 
+### Then keep talking about it
+
+A note like that is the equivalent of telling a team to take a night off. What made the difference at BCG was the weekly meeting, and yours can be ten minutes at the end of one you already have. Ask the same three questions each time:
+
+1. Which message got an instant answer this week that it didn't need?
+2. Who was pulled back in during an evening, and who could have covered for them?
+3. What is coming next week that will tempt us to break the rule?
+
+Go first, with an example of your own. If the boss admits to answering a cc at 11 pm, the others can admit it too.
+
 For a fuller agreement, use the template in [team email norms](/blog/team-email-norms/). The [guide for managers](/blog/email-management-for-managers/) shows how to move your own questions out of email and into one-on-ones.
 
 ## Where this advice does not fit
@@ -161,13 +197,36 @@ For a fuller agreement, use the template in [team email norms](/blog/team-email-
 - **Your job has a response target.** In support, dispatch or on-call work, speed is a requirement. Look at shift schedules, handovers and protected breaks instead of delay.
 - **The expectation is real and unreasonable.** Personal techniques will not solve a staffing or management problem. Keep a note of what is asked and when, and raise it with your manager or HR.
 - **Clients set your pace.** If you run the company or consult, ask your two or three largest clients what reply time they need, and put the answer in your next proposal.
-- **You are new.** Faster replies in the first weeks can be a fair choice while you learn the norms. Set a date to revisit it.
+- **You are new.** Faster replies in the first weeks can be a fair choice while you learn the norms. Say that it is temporary, and set a date to revisit it, or the first weeks become the job.
 - **It is part of something bigger.** If worry about messages is disturbing your sleep, or you feel exhausted on most days, see a doctor or a therapist about it. This article is general information, not medical advice.
 
 There is more on the feelings around email in the [email psychology](/blog/category/email-psychology/) category.
 
+## How BearlyMail helps when you feel the urge to reply
+
+Some of the BCG teams found ways to hold late-night email until the morning, and their overall email fell. BearlyMail does the holding for one inbox. It is our own product, and it runs in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. The practice is still yours. This is where it takes some of the strain:
+
+| What the urge says | What you do instead |
+| --- | --- |
+| "I'll just check" | Look at the bar at the top of the screen. It shows when your next batch of email is due: two, three or four times a day, at the times you picked for your planned checks. |
+| "What if it's the one that matters?" | Tell BearlyMail what matters, under Settings, Guide Our AI. The three kinds of email your manager named go there. An email that scores 75 or more turns up within minutes, marked "Urgent - delivered early", and the rest can wait. |
+| "Priya needs an answer now" | Snooze her email by typing "2pm" and it is back at two. Or star it, and it joins Action, the list of everything you owe someone. |
+| "I can't stop thinking about that client" | Put the thought in a private note on his thread: "He wants Thursday. Offer Friday at 10." Nobody else sees it. |
+| "Why hasn't she replied?" | Set "Expect a reply within" when you send. The thread leaves your list, and if there is no answer by then, it appears in Follow Up with the days counted. |
+| "It's 10 pm, but this is quick" | Write it, and schedule it for the morning. |
+
+You can switch the batches off. It means holding down a button for five seconds, which is about as long as an urge needs to look silly.
+
+Know what it can't do. It won't change what your manager expects, so ask that question first. It covers email and leaves chat alone. And since it has no alerts or sounds, the urgent route you agreed on still has to exist.
+
+A week's trial is free and asks for no card. If you don't pick a plan after it, BearlyMail keeps working with the AI limited to 100 emails a month. The Starter plan, at $5 a month, raises that to 3,000.
+
+[Try BearlyMail free](/login)
+
 ## Sources
 
+- Perlow, L. A. (2012). [Breaking the Smartphone Addiction](https://www.library.hbs.edu/working-knowledge/breaking-the-smartphone-addiction). HBS Working Knowledge. A book excerpt.
+- Knowledge at Wharton (2012). [Remaking the Workplace, One Night Off at a Time](https://knowledge.wharton.upenn.edu/article/remaking-the-workplace-one-night-off-at-a-time/).
 - Barber, L. K., & Santuzzi, A. M. (2015). [Please respond ASAP: Workplace telepressure and employee recovery](https://pubmed.ncbi.nlm.nih.gov/25365629/). Journal of Occupational Health Psychology, 20(2), 172-189.
 - Grawitch, M. J., Werth, P. M., Palmer, S. N., Erb, K. R., & Lavigne, K. N. (2018). [Self-imposed pressure or organizational norms? Further examination of the construct of workplace telepressure](https://pubmed.ncbi.nlm.nih.gov/29235229/). Stress and Health.
 - Van Laethem, M., van Vianen, A. E. M., & Derks, D. (2018). [Daily fluctuations in smartphone use, psychological detachment, and work engagement: The role of workplace telepressure](https://pmc.ncbi.nlm.nih.gov/articles/PMC6166396/). Frontiers in Psychology, 9, 1808.

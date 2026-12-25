@@ -9,25 +9,25 @@ imageAlt: "A hand-folded paper letter closed with a red wax seal"
 takeaways:
   - "Let AI draft routine replies. Keep the send button for yourself, because the message goes out under your name."
   - "Write it yourself when the message is about a person: praise, condolences, apologies, conflict or bad news."
-  - "In a survey of 1,100 professionals, only 40% to 52% saw a supervisor as sincere when AI use was high, compared with 83% when it was low."
+  - "In one survey about a congratulations email, 83% of professionals saw the supervisor as sincere when AI had helped a little, and only 40% to 52% when it had helped a lot."
   - "Before sending any AI draft, check four things: facts, promises, recipients and tone."
-  - "If you allow automatic replies at all, limit them to acknowledgments that make no commitment."
+  - "If you allow automatic replies at all, write the wording yourself and promise nothing you cannot keep."
 faq:
   - q: "Is it rude to use AI to reply to emails?"
-    a: "For routine messages, such as confirming a time or sending a document, few people will mind as long as the reply is correct and answers the question. It is more likely to land badly in personal messages. Research on supervisors found that heavy AI use in a congratulatory email lowered how sincere they seemed. Write those ones yourself."
+    a: "For a routine message we think not, as long as the reply is correct and answers the question. Personal messages are riskier. In a 2025 survey, people who were told that a supervisor had leaned heavily on AI for a note of congratulations found that supervisor less sincere. Write those ones yourself."
   - q: "Should I tell people I used AI to write an email?"
-    a: "There is no universal rule. Follow your employer's policy if there is one. For a lightly edited routine reply, most people treat AI like a spelling checker and say nothing. If a message is sent automatically with no human reading it, say so in the message. If someone asks you directly, answer honestly."
+    a: "There is no universal rule. Follow your employer's policy if there is one. If you checked a routine reply and sent it yourself, we see no need to mention the tool, any more than you would mention a spelling checker. If a message is sent automatically with no human reading it, say so in the message. If someone asks you directly, answer honestly."
   - q: "Can AI reply to emails automatically?"
-    a: "Some tools can, usually as an opt-in setting. Many others stop at a draft that you review and send. Check the default before connecting an account. If you use automatic replies, restrict them to acknowledgments that promise nothing, exclude first-time senders and sensitive topics, and read the sent folder every day at first."
+    a: "Some tools can, once you switch it on. Jace and our own BearlyMail both offer automatic replies that are off by default, while Cora says it will never send for you. Check the default before you connect an account. If you do use automatic replies, write the wording yourself, keep sensitive topics out of them, and read what was sent every day at first."
   - q: "Which emails should you never let AI answer?"
     a: "Avoid it for condolences, apologies, performance feedback, conflict, resignations, legal or medical matters, anything about money or contracts, and any message asking for passwords, payments or personal data. These need judgment, context the software does not have, or a visible sign that a person took the time to respond."
   - q: "How do I make an AI email reply sound like me?"
     a: "Decide the answer first and give the tool your points, not only the incoming email. Ask for a short reply with no opening pleasantries. Then change the first and last lines yourself, remove any phrase you would never say aloud, and add one specific detail that only you would know."
-quote: "If I'm about to type \"like I told you last time\", no draft is going to save that email. It's time for a call. I've misread situations before and criticized someone in chat who turned out to have a good reason. AI would only have helped me be wrong more politely."
+quote: "There are emails no draft can save. When I catch myself writing \"like I told you last time\", I need to pick up the phone instead, because I've misread situations before. AI would only have helped me be wrong more politely."
 cta:
-  heading: "Get the draft and keep the send button"
-  text: "BearlyMail also scores incoming mail, so the messages most likely to need you come first, and its Follow Up view lists threads where you are waiting on someone. Works with Gmail, Outlook and Zoho Mail."
-  inline: "BearlyMail takes the draft-only side of this line. It prepares replies for you to check and edit, and a draft is only sent when you press send."
+  heading: "You decide what gets sent"
+  text: "BearlyMail scores incoming mail, so the messages most likely to need you come first. Its Follow Up view lists threads where you are waiting on someone. It works with Gmail, Outlook and Zoho Mail."
+  inline: "BearlyMail, which we make, writes drafts for you to check, and sends each one only when you press send. It also has an auto-responder that tells people their email arrived. That part stays off until you switch it on."
 ---
 
 Let AI draft your email replies, but read and send them yourself. An AI email reply works well when the message is routine and the answer is already known: confirming a time, sending a file, declining a sales pitch. Write the reply yourself when the message concerns a person's feelings, a relationship under strain, or a commitment you would have to honor.
@@ -40,29 +40,31 @@ If you have a draft open now, run [the 30-second check](#the-30-second-check-bef
 
 **Should software send without you?** The cost of a poor sent message lands on someone else, and you may not find out until they answer.
 
-Most tools treat these separately. According to the vendors' own pages (read December 2026):
+The tools we looked at treat these separately. According to their own pages, read in December 2026:
 
-- [Fyxer](https://www.fyxer.com/) leaves reply drafts in your drafts folder for review.
-- [Cora](https://cora.computer/) states that it never sends emails for you.
-- [Jace](https://jace.ai/) does not send by default, and offers automatic sending as an opt-in.
-- Gemini tasks in [Gmail's AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) pause for your approval before sending email.
+- **Never sends:** [Cora](https://cora.computer/) says it will not send emails for you.
+- **Asks first:** Gemini tasks in [Gmail's AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) pause for your approval before sending email.
+- **Leaves drafts:** [Fyxer](https://www.fyxer.com/) saves its replies to your drafts folder for you to review and send.
+- **Leaves drafts, and can send if you switch that on:** [Jace](https://jace.ai/) has a separate setting for automatic sending. BearlyMail, which is our own product, belongs here too. Its drafts are only sent when you press send. It can also reply for you through an auto-responder, [off by default according to our FAQ](/#faq), or a workflow you set up.
 
-Look for that default before you connect any tool. General assistants need the same check, because their approval settings vary by mode. [ChatGPT and Claude for email](/blog/chatgpt-and-claude-for-email/) covers where to find them.
+Look for that default before you connect any tool. In Gmail, the permission screen will not settle it, because [the permission that lets an app save drafts](https://developers.google.com/workspace/gmail/api/auth/scopes) also lets it send. General assistants need the same check, because their approval settings vary by mode. [ChatGPT and Claude for email](/blog/chatgpt-and-claude-for-email/) covers where to find them.
 
 ## What recipients think of an AI email reply
 
-The best evidence concerns managers. In a study published in the *International Journal of Business Communication* in 2025, Anthony Coman and Peter Cardon [surveyed 1,100 professionals](https://www.eurekalert.org/news-releases/1094131) about congratulatory messages written with low, medium or high AI assistance.
+The clearest figures we found are about managers. In a study published in the *International Journal of Business Communication* in 2025, Anthony Coman and Peter Cardon [surveyed 1,100 professionals](https://www.eurekalert.org/news-releases/1094131). People judged versions of one message, which [congratulated a team on meeting its goals](https://doi.org/10.1177/23294884251350599). They were told how much AI had helped to write it.
 
-| How the supervisor's message was seen | Low AI assistance | High AI assistance |
+| What people said when a supervisor sent it | Low AI assistance | High AI assistance |
 | --- | --- | --- |
-| Sincere | 83% | 40% to 52% |
-| Professional | 95% | 69% to 73% |
+| The supervisor was sincere | 83% | 40% to 52% |
+| The message was professional | 95% | 69% to 73% |
 
 People were also more lenient about their own use of AI than about a supervisor's use at the same level. A draft that feels fine to you may feel different to the person receiving it.
 
-An earlier paper, presented at the CHI conference in 2022, found that [trust in an email's writer fell when people were told AI was involved](https://dx.doi.org/10.1145/3491102.3517731). It adds a complication. Trust rose when AI was used for more interpersonal emails, as opposed to transactional ones. The two studies do not line up neatly on personal messages, so treat this as an unsettled area.
+An earlier paper, presented at the CHI conference in 2022, also found that [trust in an email's writer fell when people were told AI was involved](https://dx.doi.org/10.1145/3491102.3517731). Then it reports something its authors call surprising: trust went up when the AI had been used for a more personal email, compared with a transactional one. We could read only the paper's summary, which does not say how large either change was. On personal messages, then, the two studies do not fully agree.
 
-Both have limits. The 2025 study used one kind of message, a congratulation. Both measured reactions when readers knew or were told about the AI, and your recipients may not. The release also notes that light help, such as grammar and editing, was generally acceptable, and that AI may be well received for informational or routine messages. The cautious reading is that visible AI use can cost you some trust, and that a personal message from someone senior is a poor place to risk it.
+Both have limits. The 2025 survey asked for opinions about a single message, and did not follow real teams over time. In both studies people were told about the AI, and your recipients may not know. The news release for the 2025 survey also says employees can often spot AI writing. We would not lean on that, because the people in this survey were told.
+
+The same release says light help, such as grammar and editing, was generally acceptable, and that AI may suit routine messages such as meeting reminders. Our cautious reading is that AI use people know about can cost you some trust, and that a personal message from someone senior is a poor place to risk it.
 
 ## Where to draw the line: a three-lane policy
 
@@ -94,13 +96,18 @@ Three tie-breakers help with messages that sit between lanes:
 
 There is a narrow case for messages no human reads first. You already accept one: the out-of-office reply. It works because it is sent on a fixed condition, says the same thing to everyone, and promises nothing.
 
-Use that as the template. An automatic AI reply is reasonable when all of these are true:
+Use that as the template. An automatic reply is reasonable when all of these are true:
 
+- You wrote the wording, and no AI rewrites it.
 - It only acknowledges receipt or points to published information.
-- It makes no promise about price, timing, eligibility or outcome.
+- It makes no promise about price, eligibility or outcome. If it says when you will answer, you can keep to that.
 - It says that it is automatic and how to reach a person.
 - It goes to a defined group, such as people who used a support address.
 - Someone reads the sent messages regularly.
+
+Nothing on that list needs AI. An ordinary automatic reply with fixed wording is enough.
+
+We hold our own product to the same list. Once you switch on BearlyMail's auto-responder, it sends templates you have set, at most once a week to each person. Make sure yours say that the reply is automatic. An extra option lets AI answer common questions, using a Q&A list that you add. That goes further than we advise here, so if you use it, have the replies saved as drafts and check them first.
 
 Consider what happens without those limits. In *Moffatt v. Air Canada* (2024), a British Columbia tribunal held the airline [liable for wrong information its website chatbot gave a customer](https://barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot/) about bereavement fares. The airline had argued that the chatbot was a separate entity. The tribunal did not accept that. It was a website chatbot (reportedly not even an AI-based one), and the decision comes from one province, so do not read it as a general legal rule. The practical lesson travels well enough: expect to be held to what your software tells people.
 
@@ -143,7 +150,7 @@ They did not agree to it, so use tools your employer has approved for work mail,
 
 ## When AI drafts do not help
 
-Drafting removes the effort of wording. Often that is not what holds a reply up. If a message has waited two weeks because you have not decided, a polished draft gives you a well-written version of the wrong answer. Make the decision first, even as a scribbled "no, too expensive".
+Drafting removes the effort of wording. Often that is not what holds a reply up. If a message has waited two weeks because you have not decided, a polished draft gives you a well-written guess. Make the decision first, even as a scribbled "no, too expensive".
 
 Drafts can also slow you down: reading and editing three paragraphs takes longer than typing one line. And if you send the same reply every week, a [saved template](/blog/email-templates-for-common-replies/) is quicker and says the same thing every time.
 
@@ -157,16 +164,16 @@ Adapt the wording and keep it somewhere you will see it, or share it with your t
 > 2. I decide the answer before I ask for a draft.
 > 3. I check facts, promises, recipients and tone every time.
 > 4. I write personal, sensitive and difficult messages myself.
-> 5. Automatic replies only acknowledge, say they are automatic, and promise nothing.
+> 5. Automatic replies use wording I wrote, say they are automatic, and promise nothing I cannot keep.
 > 6. I do not paste confidential mail into tools my employer has not approved.
 
 To try it now, open your last ten sent messages and mark each one green, amber or red. The greens are the ones worth handing to a drafting tool. More on the wider choice is in the [AI and email](/blog/category/ai-email/) section.
 
 ## Sources
 
-- Coman, A. and Cardon, P. (2025). Study of AI-assisted writing by managers, *International Journal of Business Communication*. [University of Florida news release](https://www.eurekalert.org/news-releases/1094131).
-- Liu, Y., Mittal, A., Yang, D. and Bruckman, A. (2022). [Will AI Console Me when I Lose my Pet? Understanding Perceptions of AI-Mediated Email Writing](https://dx.doi.org/10.1145/3491102.3517731). CHI '22.
+- Coman, A. and Cardon, P. (2025). [Professionalism and Trustworthiness in AI-Assisted Workplace Writing: The Benefits and Drawbacks of Writing With AI](https://doi.org/10.1177/23294884251350599). *International Journal of Business Communication*. We read the abstract and the [University of Florida news release](https://www.eurekalert.org/news-releases/1094131).
+- Liu, Y., Mittal, A., Yang, D. and Bruckman, A. (2022). [Will AI Console Me when I Lose my Pet? Understanding Perceptions of AI-Mediated Email Writing](https://dx.doi.org/10.1145/3491102.3517731). CHI '22. We read the abstract.
 - OWASP (2025). [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).
 - Sookman, B. (2024). [Moffatt v. Air Canada: A Misrepresentation by an AI Chatbot](https://barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot/), on 2024 BCCRT 149.
-- Google (2026). [AI Inbox in Gmail](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop).
-- Vendor pages, read December 2026: [Fyxer](https://www.fyxer.com/), [Cora](https://cora.computer/), [Jace](https://jace.ai/).
+- Google (2026). [Organize & manage emails with AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop), [Choose Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes).
+- Vendor pages, read December 2026: [Fyxer](https://www.fyxer.com/), [Cora](https://cora.computer/), [Jace](https://jace.ai/), and the FAQ on [our BearlyMail home page](/#faq).

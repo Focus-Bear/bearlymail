@@ -9,25 +9,25 @@ imageAlt: "An antique typewriter on a wooden desk with a chair pulled up to it, 
 takeaways:
   - "Pasting suits one-off jobs: a messy thread, a hard reply, a backlog of 20 to 30 messages."
   - "A good triage prompt states your role, your priorities, fixed categories and what to do when the tool is unsure."
-  - "Both ChatGPT and Claude can also connect to Gmail and Outlook. Check the approval settings before you allow any action."
+  - "Both can also connect to Gmail and Outlook. With either one, some changes may go ahead without asking, so set the approvals first."
   - "Remove names, account numbers and confidential details before pasting, and use only tools your employer allows for work mail."
   - "If you paste email every day, use a tool that works inside your mailbox instead."
 faq:
   - q: "Can ChatGPT triage my email?"
     a: "Yes, in two ways. You can paste a batch of messages and ask it to sort them into categories you define. Or you can connect Gmail or Outlook, where your plan and workspace allow it, and ask it to search and summarize. In both cases check its choices, because it does not know your priorities unless you state them."
   - q: "Can Claude clean up my Gmail?"
-    a: "It can help. Anthropic's Gmail connector lets Claude search and label email, and move messages to Trash. Start with a search and a list of proposed actions, review that list, then approve changes in small groups. Archive rather than delete if you are unsure, and keep tool permissions set to require approval."
+    a: "It can help. Anthropic's Gmail connector lets Claude search and label email, and move messages to Trash. First ask for a search and a list of proposed actions. Review that list, then approve changes in small groups. If you are unsure about a group, have Claude label it instead of deleting it. Choose Manual mode and keep the tools that make changes at Needs approval."
   - q: "Is it safe to paste emails into ChatGPT or Claude?"
     a: "It depends on the content and your settings. Consumer plans have a setting that controls whether chats may be used to improve models. Check it first. Remove names, contact details, account numbers and anything confidential. Do not paste work email into a personal account unless your employer allows it."
   - q: "What is the best prompt for email triage?"
     a: "One that includes your role, what counts as urgent this week, a short list of allowed categories, and an instruction to flag uncertainty. Ask for a table with the sender, category, reason and next step. Asking for the reason matters, because it lets you spot a wrong decision quickly."
   - q: "Should I use ChatGPT or Claude for email?"
     a: "Either can handle these tasks, and the prompts in this article work in both. Choose by what your employer approves, which one you already pay for, and whether its connector supports your mailbox. Try the same redacted thread in each and compare how many corrections you need to make."
-quote: "Whole-email templates hardly ever fit, in my experience. What I use a lot is snippets: a link, a small bit of text, the thing I'd otherwise go hunting for and lose my flow. I'd treat prompts the same way. Save the small reusable pieces and write the rest for the person in front of you."
+quote: "The text I reuse most is tiny: a link, or a couple of lines I'd otherwise lose my flow hunting for. Whole emails almost never fit the next person. I'd treat prompts the same way. Save the small pieces that always apply, and write the part about this email, to this person, fresh."
 cta:
   heading: "Retire the copy-and-paste routine"
   text: "BearlyMail works on top of the Gmail, Outlook or Zoho account you already have. It summarizes threads and drafts replies there, and you review each draft and press send yourself."
-  inline: "If you are pasting most days, BearlyMail does the sorting as mail arrives. Each email is scored, placed in a category it learns from your mail and, if it can wait, held for a delivery time you set."
+  inline: "If you are pasting most days, our own product, BearlyMail, sorts mail as it arrives. Each email gets a priority score and a category learned from your mail. Anything that can wait arrives in batches, two to four times a day."
 ---
 
 Email triage with ChatGPT or Claude works like this: paste a batch of messages, tell the assistant your role and what matters this week, and ask it to sort them into fixed categories with a reason for each. It takes a few minutes and suits a backlog, a long thread or a reply you keep putting off.
@@ -40,7 +40,7 @@ A chatbot sees only what you give it, it can state wrong details with confidence
 
 **2. Is training on or off?** Both companies have a setting on consumer plans:
 
-- **ChatGPT:** Settings, then **Data controls**, then [**Improve the model for everyone**](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt). OpenAI says temporary chats are not used to improve its models, though it may keep them for up to 30 days for safety purposes.
+- **ChatGPT:** Settings, then **Data controls**, then [**Improve the model for everyone**](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt). It starts switched on for Free, Plus and Pro. OpenAI says temporary chats are not used to improve its models, though it may keep them for up to 30 days for safety purposes. Leave the thumbs up and down buttons alone in a chat that holds someone's email, because rating a reply [can send the whole conversation for training](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) even with the setting off.
 - **Claude:** Settings, then **Privacy**, then [**Help Improve our AI models**](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings). Anthropic lists exceptions, including conversations flagged for safety review.
 
 **3. What should come out?** Replace details before you paste:
@@ -57,12 +57,12 @@ Never paste passwords, one-time codes or payment details. If a message makes no 
 
 ## Email triage with ChatGPT or Claude: the prompt
 
-Collect 20 to 30 messages. The sender, subject and first two lines are usually enough. Number them, so that you can check none were dropped.
+Collect 20 to 30 messages. The sender, subject and first two lines will do for a first sort. Number them, so that you can check none were dropped.
 
 > You are helping me triage email. I am a [role]. This week my priorities are [one or two things]. People whose messages matter most: [roles, such as "my manager" and "Client A"].
 >
 > Sort each numbered email into exactly one category:
-> REPLY TODAY, REPLY THIS WEEK, READ LATER, NO ACTION.
+> REPLY TODAY, REPLY THIS WEEK, READ LATER, NO ACTION, UNSURE.
 >
 > Return a table: number, sender, category, reason in under 10 words, next step.
 >
@@ -70,7 +70,7 @@ Collect 20 to 30 messages. The sender, subject and first two lines are usually e
 >
 > [paste the numbered emails]
 
-Each part does a job. Your priorities supply what the tool cannot know. Fixed categories stop it from inventing six new ones. The reason column lets you catch a bad call at a glance. The rule about instructions helps a little against messages written to manipulate AI tools, but do not treat it as protection you can depend on.
+Each part does a job. Your priorities supply what the tool cannot know. Fixed categories stop it from inventing its own. The reason column lets you catch a bad call at a glance. The rule about instructions helps a little against messages written to manipulate AI tools, but do not treat it as protection you can depend on.
 
 ### Check the result in one minute
 
@@ -115,18 +115,24 @@ Both assistants can now link to a mailbox. These are the companies' own descript
 
 | | ChatGPT | Claude |
 | --- | --- | --- |
-| Gmail | [Available on supported plans](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), depending on region and workspace | [Every plan](https://claude.com/docs/connectors/google/gmail) |
-| Outlook | [Supported](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), with administrator approval for some accounts | [Every plan](https://claude.com/docs/connectors/microsoft/365.md); personal accounts on Free, Pro, Max and Ultra, and work accounts after an administrator approves it |
-| Can it send? | Yes, [on the web for Plus, Pro, Business and Enterprise](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), per OpenAI's June 2026 release note | Yes, and it can also label mail or move it to Trash in Gmail |
-| Approval | Settings range from [Always ask to Allow all actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt); OpenAI calls the latter elevated risk | Changes start at [Needs approval](https://claude.com/docs/connectors/google/gmail), but Auto mode can act without asking |
+| Gmail | [Depends on your plan, region and workspace](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) | [Every plan](https://claude.com/docs/connectors/google/gmail). On Team and Enterprise, an owner may have to switch it on first |
+| Outlook | [Supported](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt). Some organizations need an administrator to approve it | [Every plan](https://claude.com/docs/connectors/microsoft/365.md). Personal accounts on Free, Pro, Max and Ultra, and work accounts after an administrator approves it |
+| Can it send? | Yes, [on the web for Plus, Pro, Business and Enterprise](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), per OpenAI's note of June 8, 2026 | Yes. It can also label Gmail messages or move them to Trash. In work Outlook accounts, administrators decide whether it may change anything |
+| Does it ask first? | It starts at [Allow low-risk actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt). You can choose **Always ask** | Gmail tools that make changes start at [Needs approval](https://claude.com/docs/connectors/google/gmail). Auto mode can still act without asking, and new conversations can start in Auto |
+
+ChatGPT can also [connect to iCloud Mail](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) on every plan. Anthropic's list of built-in connectors does not include it.
 
 Connecting removes the copying, and it lets the assistant search for messages you had forgotten. It also gives it standing access to far more than one thread. Three habits keep that manageable:
 
-- **Keep approval on.** In ChatGPT, choose the setting that always asks. In Claude, select **Manual** mode if your message box shows a mode, and leave the tools that make changes at **Needs approval**. Anthropic warns that the automated check used in Auto mode can miss risky actions.
+- **Keep approval on.** In ChatGPT, open **Settings**, then **Plugins**, and choose **Always ask**. In Claude, select **Manual** if your message box shows a mode, and set every tool that makes changes to **Needs approval**, for Outlook as well as Gmail. Anthropic warns that the automated check used in Auto mode can miss risky actions.
 - **Ask narrow questions.** "Find unanswered emails from my three clients since Monday" beats "handle my inbox".
-- **Disconnect when you finish** if you needed it only once. For Claude, Anthropic explains that you should also remove the link in your Google account to revoke access fully.
+- **Disconnect when you finish** if you needed it only once, and check at the mailbox end too. Disconnecting a personal Microsoft account in Claude [does not cancel the permission at Microsoft](https://claude.com/docs/connectors/microsoft/365.md). You have to remove it there as well.
 
-What each company says about training on connected mail differs from what it says about pasted text. Anthropic, for example, says it [does not train on Gmail connector data](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), but that content you copy into a chat may be used if you have allowed training. Read the page for your plan.
+Connected mail and pasted text can fall under different training rules. Anthropic says it [does not train on Gmail connector data](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). If you have allowed training, though, text you copy into a chat may be used, and so may answers that quote your mail. OpenAI makes [a similar promise for Google apps](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), with similar exceptions. We found no such promise for its Outlook app. Our [privacy guide](/blog/ai-email-privacy/) sets the plans side by side.
+
+### A middle way: forward one thread
+
+In December 2026 OpenAI began giving [email addresses to "dots"](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), the always-on agents in ChatGPT. If you have one, you can forward it a single thread or copy it in on a conversation, and you do not need to connect your inbox. Plus, Pro and Business users aged 18 and over are getting this in supported regions. The forwarded text still leaves your mailbox, so apply the same checks as you would before pasting.
 
 ### Cleaning up Gmail with Claude or ChatGPT, step by step
 
@@ -143,7 +149,7 @@ For a large, simple purge, Gmail search and bulk select may be quicker. See [how
 - **They start cold.** Unless you explain, the tool does not know that a two-word message from one person outranks a page from another.
 - **They make things up.** A fluent answer can still contain a wrong detail. In email, check dates, sums and who agreed to what.
 - **Large requests can be incomplete.** OpenAI notes that a broad Outlook search or summary [may return incomplete results](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt). Split requests by date.
-- **You still have to begin.** Pasting is a task you must remember to do. It does not watch your inbox between sessions unless you set up a scheduled task, and it does not stop new mail from interrupting you.
+- **You still have to begin.** Pasting is a task you must remember to do. Once connected, either assistant can check your mail on a schedule, depending on your plan. On Plus and Pro, ChatGPT can also [respond when a new Gmail message arrives](https://help.openai.com/en/articles/6825453-chatgpt-release-notes). We found no feature in either that holds mail back, so new messages still interrupt you.
 - **Email can carry hostile instructions.** A message can contain text written to steer an assistant. [AI email agents](/blog/ai-email-agents/) covers that risk and the guardrails.
 
 ## When to stop pasting
@@ -163,9 +169,9 @@ For one awkward reply a month, stay with the chatbot. It is the simpler choice, 
 
 ## Try it now
 
-Pick ten unread emails. Copy only the sender and subject of each, remove any names you would not share, and run the triage prompt. Compare its categories with your own. Where you disagree, add one line to the prompt explaining why, and save it. Two or three rounds will give you a prompt that fits your job better than any you could download. There is more in the [AI and email](/blog/category/ai-email/) section.
+Pick ten unread emails. Copy only the sender and subject of each, remove any names you would not share, and run the triage prompt. Compare its categories with your own. Where you disagree, add one line to the prompt explaining why, and save it. Two or three rounds should give you a prompt that fits your job. There is more in the [AI and email](/blog/category/ai-email/) section.
 
 ## Sources
 
-- OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Google app data controls FAQ](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), [Outlook apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), [Manage your inbox](https://learn.chatgpt.com/use-cases/manage-your-inbox).
-- Anthropic (2026). [Gmail connector](https://claude.com/docs/connectors/google/gmail), [Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365.md), [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [Model improvement privacy settings](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings).
+- OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Google app data controls FAQ](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), [Outlook Email and Calendar apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), [Get your email to inbox zero](https://learn.chatgpt.com/use-cases/manage-your-inbox).
+- Anthropic (2026). [Gmail connector](https://claude.com/docs/connectors/google/gmail), [Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365.md), [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [How do I change my model improvement privacy settings?](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings).

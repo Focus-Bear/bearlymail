@@ -23,7 +23,7 @@ faq:
     a: "The experiments found the bias was strongest for email sent outside working hours. A plausible reading is that the unusual timing looks like a signal, when it often only reflects when the sender happened to be at their desk. The sender knows that. You only see the timestamp, so you fill the gap with the more worrying guess."
   - q: "Does the urgency bias mean I can ignore urgent emails?"
     a: "No. The research covers non-urgent messages. If an email names a deadline, describes a consequence, or comes through a channel your team reserves for emergencies, treat it as urgent. The bias is about the large middle ground of ordinary messages where nobody has said anything about timing."
-quote: "Most days I don't reach the bottom of my inbox, and I've had to learn to sit with how uncomfortable that is. What helps is remembering that everyone who emails me also owns a phone. If it were really urgent, they'd call."
+quote: "I don't reply to everything the same day, and I've had to learn to sit with how uncomfortable that is. If an email doesn't need an urgent reply, I might snooze it. What helps is remembering that everyone who emails me also owns a phone. If it were really urgent, they'd call."
 cta:
   heading: "Let the timestamp stop deciding for you"
   text: "BearlyMail holds non-urgent email and delivers it two, three or four times a day at times you choose. A message written at 9:40 pm can wait for your next delivery, so you meet it when you planned to."

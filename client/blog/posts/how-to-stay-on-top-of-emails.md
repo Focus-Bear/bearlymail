@@ -21,7 +21,7 @@ faq:
     a: "It is a short appointment with yourself to look at everything email has left open: messages you marked for action, threads where you are waiting on someone, and anything stuck in the inbox. You close, schedule or let go of each one. Fifteen minutes on a Friday afternoon or Monday morning is usually enough."
   - q: "What should I do when I fall behind on emails?"
     a: "Restart with today's messages, so the pile stops growing. Then search for your most important senders and deal with anything overdue. Move everything older than two weeks to the archive, where you can still search for it. Trying to clear the backlog first usually means today's mail becomes tomorrow's backlog."
-quote: "Most days I don't reach inbox zero, and on the days I do, the replies start filling it again straight away. I had to learn to sit with the discomfort of leaving things unanswered. What helps is remembering that if it were really urgent, they'd call."
+quote: "My morning batch takes me about 25 minutes on average. Mondays take longer, because the weekend's email is waiting as well. Most days I get to inbox zero, but I haven't replied to everyone. Some of it is snoozed, because it didn't need an urgent reply."
 cta:
   heading: "Match email deliveries to your sessions"
   text: "BearlyMail delivers non-urgent email two, three or four times a day, so you can set deliveries to match the sessions you planned. Email scoring 75 or more out of 100 still comes through immediately."
@@ -41,8 +41,6 @@ You are on top of email when these three things are true:
 3. You know which replies you are waiting for.
 
 An empty inbox is not on the list. Neither is a fast reply to everything. If you can say yes to all three with 60 messages still in view, you are keeping up.
-
-<!-- quote -->
 
 ## The daily layer: two or three sessions
 
@@ -71,6 +69,8 @@ A routine you have to remember is one you will forget. Tie each session to an ex
 - "Before I shut my laptop, I check tomorrow's marked messages."
 
 Psychologists call these if-then plans. A [review of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) found that people who made them were noticeably more likely to follow through than people who only set a goal. None of those tests were about email, and results in everyday life may be smaller, but it takes one minute to try.
+
+<!-- quote -->
 
 ## The weekly layer: a 15-minute review
 

@@ -22,7 +22,7 @@ faq:
   - q: "What is a good alternative to Inbox Zero?"
     a: "If you like a finish line, try Yesterbox, where you work through yesterday's email today. If you dislike clearing things altogether, sort by priority, deal with what matters and let the rest scroll away. If volume is the real problem, unsubscribe and filter before you adopt any method at all."
 related: [inbox-zero, inbox-zero-alternatives, email-folders-vs-search]
-quote: "Most days I don't get to zero. The harder skill for me was leaving it like that: knowing there are unanswered emails in there and not going back in to poke at them. I remind myself that if something were truly urgent, somebody would have called."
+quote: "I do get to inbox zero most days now, thanks to BearlyMail. It doesn't mean I've replied to everyone the same day. Some emails get snoozed, because they don't need an urgent reply. An empty inbox tells me I've looked at everything and decided what to do with it, and that's all I ask of it."
 cta:
   heading: "Keep the useful half of Inbox Zero"
   text: "BearlyMail suits the version that does not chase a number. It scores each email from 0 to 100 and lets urgent mail through, while the rest arrives in batches two, three or four times a day. Mail that lands between batches is the next batch's job."

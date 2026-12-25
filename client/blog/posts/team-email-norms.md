@@ -20,7 +20,7 @@ faq:
     a: "Agree where different kinds of message belong, stop copying people by default, and replace status-update threads with a shared document or a short weekly summary. Then make replies optional for FYI messages. Each rule removes a category of email instead of asking people to process the same volume faster."
   - q: "Can a team ban email after hours?"
     a: "A team can agree not to expect replies outside working hours, and to schedule non-urgent messages for the next morning. Whether you can refuse contact is a legal question that depends on where you work. Australia and Ireland, for example, have formal right-to-disconnect arrangements, each with its own conditions."
-quote: "Most days I don't answer everything, and I had to learn to sit with that. What helps is knowing that if it were really urgent, they'd call. That only works if people know they're allowed to, so tell them. Out loud, more than once."
+quote: "I don't answer everything the same day, and I had to learn to sit with that. What helps is knowing that if it were really urgent, they'd call. That only works if people know they're allowed to, so tell them. Out loud, more than once."
 cta:
   heading: "For the email your agreement can't reach"
   text: "Clients and vendors never signed your team's page. BearlyMail works on each person's own Gmail, Outlook or Zoho account, scores what comes in from 0 to 100, and sorts it into categories, so everyone can see which outside requests rank highest."

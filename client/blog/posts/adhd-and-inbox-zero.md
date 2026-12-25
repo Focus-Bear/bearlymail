@@ -23,7 +23,7 @@ faq:
     a: "It is usually read that way, but the idea was broader. Merlin Mann wrote the original articles in 2006, and he is widely reported to have meant the attention your inbox takes up, more than the number of messages in it. In later years he has said the term was misunderstood, according to published summaries."
   - q: "Is it bad to have a full inbox if I have ADHD?"
     a: "Not in itself. A full inbox is a problem when it hides messages that matter or makes you dread opening it. If you can find what you need by searching and you know who is waiting for a reply, the total is just storage. Fix the hiding first, and tidy only as much as helps."
-quote: "Reaching inbox zero mostly taught me that people reply to replies. I'd get it empty, feel pleased with myself, and it would start filling up again. Most days I don't get there now. I had to learn to sit with that, and it helps to remember that if something were really urgent, they'd call."
+quote: "I have ADHD, and I get to inbox zero most days now, thanks to BearlyMail. That doesn't mean everything has been answered. If an email doesn't need an urgent reply, I'll sometimes snooze it. I had to learn to sit with leaving people waiting, and it helps to remember that if something were really urgent, they'd call."
 cta:
   heading: "Know who is waiting, without emptying the inbox"
   text: "BearlyMail keeps starred to-dos in one view, sorted by priority, and threads where you are waiting on someone in another. You can see what you owe while the rest of the inbox stays as full as it likes."

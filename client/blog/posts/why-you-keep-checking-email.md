@@ -9,7 +9,7 @@ imageAlt: "Rows of lit slot machines with empty red chairs on a casino floor"
 takeaways:
   - "An inbox pays off at unpredictable moments, and behavior rewarded unpredictably is known to be persistent."
   - "The slot machine comparison is half right. Mail arrives with time, so extra checks do not produce extra mail. You only see the same mail sooner."
-  - "No study has measured dopamine during email checking. Skip the \"dopamine hit\" explanation."
+  - "The \"dopamine hit\" idea is plausible but untested for email. Social media research points the same way: people there do respond to social rewards."
   - "In one study that logged 40 office workers, people checked email 77 times a day on average, and other research found people underestimate how much email disrupts them."
   - "Change the setup instead of relying on restraint: fewer cues, fixed check times, and a separate route for urgent mail."
 faq:
@@ -18,7 +18,7 @@ faq:
   - q: "Is email addiction real?"
     a: "People search for the phrase, but the studies cited here describe habits, reinforcement and felt pressure, and they do not use it as a clinical term. If checking feels out of your control, causes you distress or is harming your work or relationships, a doctor or mental health professional is the right person to talk to."
   - q: "Does checking email give you a dopamine hit?"
-    a: "Nobody has shown that. No study measuring dopamine during email checking was found for this article. Dopamine research concerns reward prediction and motivation, sometimes called wanting, and not pleasure itself. The accurate claim is simpler: checking is rewarded unpredictably, and that pattern of reward makes a behavior persistent."
+    a: "Possibly, but we found no study that measured dopamine while people checked email. The closest evidence is from social media, where people's posting follows the likes they get, and one small brain-scan study linked social app use to the dopamine system. Dopamine is also tied more to wanting than to pleasure, so \"hit\" is best read as a figure of speech."
   - q: "How many times a day do people check email?"
     a: "It varies enormously. In one study that logged 40 office workers at a technology company for about 12 workdays, people checked email 77 times a day on average. The median was 58 and the range ran from 1 to 408. That is one workplace, so treat it as an illustration and not a norm."
   - q: "Will turning off notifications stop me checking?"
@@ -61,9 +61,17 @@ That gives you a practical test for any check you are tempted to make: would see
 
 ## Is it a dopamine hit?
 
-You will often read that every new email delivers a "dopamine hit". We found no study that measured dopamine during email checking, so leave that claim alone.
+As a description of how checking feels, "dopamine hit" is fair enough. As a claim about brain chemistry, it is plausible and untested: we found no study that measured dopamine while people checked email.
 
-What the neuroscience does say is narrower. A well-known review by [Schultz, Dayan and Montague (1997)](https://pubmed.ncbi.nlm.nih.gov/9054347/) reported that dopamine neurons in primates signal changes or errors in the prediction of reward, and not pleasure itself. [Berridge and Robinson (2016)](https://pubmed.ncbi.nlm.nih.gov/27977239/) distinguish "wanting" (motivation, the urge triggered by a cue), which dopamine systems underlie, from "liking" (pleasure), which relies on other systems.
+The closest evidence comes from social media, which also delivers small social rewards at unpredictable moments:
+
+- **Rewards shape what people do.** An [analysis of over one million posts](https://doi.org/10.1038/s41467-020-19607-x) from more than 4,000 people found that they timed their posts in the way reward learning predicts. In a follow-up experiment with 176 people, changing the social rewards changed the behavior.
+- **Likes go with activity in reward regions.** When teenagers in a [brain-scan study](https://doi.org/10.1177/0956797616645673) saw photos with many likes, areas involved in reward processing were more active than for photos with few. That type of scan does not measure dopamine.
+- **We found one direct link to dopamine, and it is a loose one.** A [study of 22 adults](https://doi.org/10.1016/j.isci.2021.102497) found that people who spent a larger share of their phone activity in social apps had a lower capacity to make dopamine in one part of the brain. It is a correlation, and it did not measure what happens when a message arrives.
+
+Email is not social media, and none of these studies tested it. They do make the reward explanation for checking more believable.
+
+The word "hit" is the weaker part, because it suggests pleasure. A well-known review by [Schultz, Dayan and Montague (1997)](https://pubmed.ncbi.nlm.nih.gov/9054347/) reported that dopamine neurons in primates signal changes or errors in the prediction of reward, and not pleasure itself. [Berridge and Robinson (2016)](https://pubmed.ncbi.nlm.nih.gov/27977239/) distinguish "wanting" (motivation, the urge triggered by a cue), which dopamine systems underlie, from "liking" (pleasure), which relies on other systems.
 
 That distinction matches a common experience. You can feel a strong pull to open the inbox and get no enjoyment from doing it. The urge and the pleasure are separate things.
 
@@ -151,6 +159,9 @@ More on the feelings behind inbox habits is in the [email psychology](/blog/cate
 - OpenStax. [Psychology 2e, section 6.3: Operant conditioning](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning).
 - Schultz, W., Dayan, P., & Montague, P. R. (1997). [A neural substrate of prediction and reward](https://pubmed.ncbi.nlm.nih.gov/9054347/). Science, 275(5306), 1593-1599.
 - Berridge, K. C., & Robinson, T. E. (2016). [Liking, wanting, and the incentive-sensitization theory of addiction](https://pubmed.ncbi.nlm.nih.gov/27977239/). American Psychologist, 71(8), 670-679.
+- Lindström, B., Bellander, M., Schultner, D. T., Chang, A., Tobler, P. N., & Amodio, D. M. (2021). [A computational reward learning account of social media engagement](https://doi.org/10.1038/s41467-020-19607-x). Nature Communications, 12, 1311.
+- Sherman, L. E., Payton, A. A., Hernandez, L. M., Greenfield, P. M., & Dapretto, M. (2016). [The power of the like in adolescence](https://doi.org/10.1177/0956797616645673). Psychological Science, 27(7), 1027-1035.
+- Westbrook, A., Ghosh, A., van den Bosch, R., Määttä, J. I., Hofmans, L., & Cools, R. (2021). [Striatal dopamine synthesis capacity reflects smartphone social activity](https://doi.org/10.1016/j.isci.2021.102497). iScience, 24(5), 102497.
 - Jackson, T., Dawson, R., & Wilson, D. (2001). [The cost of email interruption](https://ndownloader.figshare.com/files/17018798). Journal of Systems and Information Technology, 5(1), 81-92.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010, 27-30.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.

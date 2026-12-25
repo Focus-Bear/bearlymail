@@ -11,7 +11,7 @@ takeaways:
   - "In eight experiments with 4,004 people, receivers of non-urgent work email overestimated the speed senders expected when the mail was sent outside working hours. Results for mail sent during working hours were mixed."
   - "One sentence from the sender about timing (\"no need to reply before Thursday\") reduced the bias."
   - "Read urgency from the content of a message (a stated deadline, a consequence), not from the hour it was sent."
-  - "The finding covers non-urgent email. Roles with real response targets, such as support or on-call work, are a different case."
+  - "Nothing in the research says deadlines are imaginary. Roles with real response targets, such as support or on-call work, are a different case."
 faq:
   - q: "Do I need to respond to emails right away?"
     a: "Usually not. Research by Laura Giurge and Vanessa Bohns found that receivers of non-urgent work email assume senders want a faster reply than they do, most reliably when the email arrives outside working hours. Unless the message states a deadline, your job is time-critical, or your team has agreed a response window, a reply later the same day or the next working day is a reasonable default."
@@ -22,8 +22,8 @@ faq:
   - q: "Why do emails sent at night feel more urgent?"
     a: "The experiments found the bias was strongest for email sent outside working hours. A plausible reading is that the unusual timing looks like a signal, when it often only reflects when the sender happened to be at their desk. The sender knows that. You only see the timestamp, so you fill the gap with the more worrying guess."
   - q: "Does the urgency bias mean I can ignore urgent emails?"
-    a: "No. The research covers non-urgent messages. If an email names a deadline, describes a consequence, or comes through a channel your team reserves for emergencies, treat it as urgent. The bias is about the large middle ground of ordinary messages where nobody has said anything about timing."
-quote: "I don't reply to everything the same day, and I've had to learn to sit with how uncomfortable that is. If an email doesn't need an urgent reply, I might snooze it. What helps is remembering that everyone who emails me also owns a phone. If it were really urgent, they'd call."
+    a: "No. The research is mostly about non-urgent messages, and it does not say deadlines are imaginary. If an email names a deadline, describes a consequence, or comes through a channel your team reserves for emergencies, treat it as urgent. The bias is about the large middle ground of ordinary messages where nobody has said anything about timing."
+quote: "An email can feel urgent just because it's new. Then I remember that everyone who emails me also owns a phone, and it isn't ringing. So if it doesn't need an answer today, I might snooze it. Leaving people waiting is uncomfortable. Learning to put up with that took me a while."
 cta:
   heading: "Let the timestamp stop deciding for you"
   text: "BearlyMail holds non-urgent email and delivers it two, three or four times a day at times you choose. A message written at 9:40 pm can wait for your next delivery, so you meet it when you planned to."
@@ -44,9 +44,9 @@ Three findings matter for your inbox:
 
 ### What the research does not show
 
-The experiments were mostly scenario-based. Participants imagined sending or receiving a message, so this is not a record of observed behavior in real inboxes. The published abstract does not support quoting a specific gap in hours, so you will not find one here, and you should be wary of articles that give one.
+The experiments were mostly scenario-based. Participants imagined sending or receiving a message, so this is not a record of observed behavior in real inboxes. The gap was measured on rating scales, such as 1 to 7, so be wary of any article that tells you how many hours people are out by.
 
-It also applies only to non-urgent email. Nothing in it says deadlines are imaginary.
+Most of the experiments asked about non-urgent email. One compared urgent and non-urgent messages at the weekend. Receivers overestimated the rush on both, but senders and receivers alike put urgent mail well ahead. So the bias is no reason to sit on a message that says it is urgent.
 
 ## Why a neutral message feels like a demand
 
@@ -56,7 +56,7 @@ The sender knows their own intent. They wrote at 9:40 pm because the kids were i
 
 Email also strips out the cues that carry urgency in person. Someone who stops by your desk and says "whenever you get a chance" has told you the timing with their voice. The same request by email arrives with no tone at all.
 
-Then there is the feeling itself. Researchers Larissa Barber and Alecia Santuzzi call the urge to answer work messages quickly ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), and found that people who report more of it also report more burnout and poorer sleep. Telepressure is a felt urge. It can run high even where no manager has ever asked for fast replies. There is more on that in the article on [workplace telepressure](/blog/workplace-telepressure/).
+Then there is the feeling itself. Some people have a strong pull to answer work messages at once, even where no manager has ever asked for fast replies. Psychologists call it [workplace telepressure](/blog/workplace-telepressure/), and it needs a different fix from a misread timestamp.
 
 <!-- quote -->
 
@@ -122,20 +122,20 @@ In Gmail on a computer, [write the message, click the down arrow next to Send, a
 
 ## How fast do people actually reply?
 
-Often within the hour, in the one large dataset we found. An analysis of [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) found that half of all replies were sent within 47 minutes and more than 90% within a day.
+Fast enough to make a slow reply feel rude. Among [Yahoo Mail users who wrote back and forth](https://arxiv.org/abs/1504.00704), half of the replies came within 47 minutes.
 
-Do not treat 47 minutes as a standard. The figure covers personal and commercial email, the data predates 2015, and it counts only messages that received a reply at all. The same study found that as people received more email, they replied to a smaller share of it. So it shows that quick replies are common. It does not show that they are expected. The article on [reasonable email response times](/blog/email-response-time-expectations/) goes through this in more detail and suggests norms by context.
+That number shows what people did with the emails they chose to answer. It leaves out every message that never got a reply, the data is from before 2015, and nobody asked the senders how long they would have been happy to wait. So it tells you quick replies are common, and nothing about whether they were needed. [Reasonable email response times](/blog/email-response-time-expectations/) has the rest of the figures and suggests a window for each kind of message.
 
 ## When the bias is not the whole story
 
 Sometimes the pressure is accurate.
 
-- **Jobs with response targets.** Customer support, on-call engineering, client service with agreed turnaround times, and executive assistance all carry real clocks. The research covers non-urgent email and does not override a service level.
+- **Jobs with response targets.** Customer support, on-call engineering, client service with agreed turnaround times, and executive assistance all carry real clocks. A service level beats a study.
 - **Workplaces that do expect it.** Some managers do want fast answers and say so, or show it. Studies of after-hours email found that the expectation of being reachable, more than the time actually spent, went with exhaustion (see [email after hours](/blog/email-after-hours/)). If the expectation is real, the conversation to have is with your manager or team.
 - **Early in a relationship.** With a new client or a new boss, you do not yet know their norms. Asking once is cheap and settles it.
 - **When a delayed answer blocks someone.** A two-line reply that unblocks a colleague is worth doing early even with no deadline attached.
 
-A trial of email batching at a Dutch financial firm points the same way. Batching [reduced emotional exhaustion mainly for people who believed instant responses were not expected](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) in their organization, and the benefit faded within two weeks. Personal habits seem to work better when the shared expectations support them, which is the case for writing down [team email norms](/blog/team-email-norms/).
+Your own habits also work better when the people around you share them. In one workplace trial, [checking email in batches](/blog/email-batching/) did more for people who believed nobody expected an instant answer. That is a good argument for writing down your [team email norms](/blog/team-email-norms/).
 
 ## Three things to try
 
@@ -143,13 +143,11 @@ A trial of email batching at a Dutch financial firm points the same way. Batchin
 2. **This week:** add a timing line to the next five emails you send. Watch whether anything goes wrong when you write "any time before Friday".
 3. **This month:** ask your team one question in a meeting: "For normal email, how fast do we actually need replies?" You may find that people have been guessing at different answers.
 
-If inbox pressure is affecting your sleep or your mood on most days, more than email habits may be involved, and it is worth talking to your doctor or a mental health professional. This article is general information, not medical advice. For more on the feelings around email, see the rest of the [email psychology](/blog/category/email-psychology/) articles.
+If inbox pressure affects your sleep or your mood on most days, more than email habits may be involved. A doctor or a mental health professional can help you work out what. This article is general information, not medical advice. Our other [email psychology](/blog/category/email-psychology/) articles cover worry, avoidance and guilt about email.
 
 ## Sources
 
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
-- Barber, L. K., & Santuzzi, A. M. (2015). [Please respond ASAP: Workplace telepressure and employee recovery](https://pubmed.ncbi.nlm.nih.gov/25365629/). Journal of Occupational Health Psychology, 20(2), 172-189.
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15, 603-613.
-- Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions, 27, 100494.
 - Google (2026). [Gmail Help page on schedule send](https://support.google.com/mail/answer/9214606?hl=en&co=GENIE.Platform%3DDesktop).
 - Microsoft (2026). [Microsoft Support page on delaying or scheduling email in Outlook](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook).

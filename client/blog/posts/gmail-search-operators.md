@@ -7,10 +7,10 @@ keyword: gmail search operators
 keywords: [gmail search tips, gmail advanced search, search gmail by date, gmail search by sender, gmail search attachments]
 imageAlt: "An open drawer packed with index cards in a wooden library card catalog"
 takeaways:
-  - "Start with who, then when, then what: `from:`, `older_than:` or `after:`, then a word or attachment type."
-  - "A space between terms means both must match. Use `OR` in capitals or curly brackets for either."
-  - "Put a minus sign in front of anything to exclude it."
+  - "Search by who, then when, then what: `from:`, then `older_than:` or `after:`, then a word or attachment type."
+  - "A space means both terms must match, `OR` in capitals means either, and a minus sign excludes."
   - "Add `in:anywhere` when a message seems to have vanished, because it includes Spam and Trash."
+  - "Read the results before you delete them in bulk. Gmail returns whole conversations, and it can show related mail when nothing matches."
   - "Turn a search you repeat into a filter or an inbox section so you never type it again."
 faq:
   - q: "How do I search Gmail by date?"
@@ -26,13 +26,13 @@ faq:
 quote: "When I have to hunt for an old email, the minute it takes is not the problem. I lose the thread of whatever I was doing. That's why the links and bits of text I send often live in snippets, so I have one less reason to go digging in the inbox."
 cta:
   heading: "Find it with search, track it elsewhere"
-  text: "Gmail's search is for mail you already have in mind. BearlyMail works on top of Gmail with what is coming in: each new email gets a priority score from 0 to 100 and a category learned from your mail, so you do not need a query to see what matters."
-  inline: "For the things you have forgotten, BearlyMail keeps starred to-dos in an Action view sorted by priority, and threads where you are waiting on someone in Follow Up."
+  text: "Search helps when you know what you are looking for. BearlyMail works on top of Gmail and deals with mail you have not seen yet: it scores new messages for priority, sorts them into categories it learns, and delivers the non-urgent ones in batches."
+  inline: "BearlyMail can keep that list for you. The messages you star become to-dos, ordered by priority, and a separate Follow Up view gathers the threads where someone owes you a reply."
 ---
 
-Gmail search operators are short commands, such as `from:`, `older_than:` and `has:attachment`, that you type into the search box to narrow the results. Two or three combined are usually enough to find an old email. For example, `from:amy has:attachment older_than:6m` finds files Amy sent you more than six months ago.
+Gmail search operators are short commands, such as `from:`, `older_than:` and `has:attachment`, that you type into the search box to narrow the results. Two or three combined are usually enough to find an old email. For example, `from:dana filename:pdf after:2026/03/01` brings up the PDFs Dana has sent you since the start of March.
 
-Below is a table of the operators worth knowing, then recipes for the searches people need most, and ways to stop retyping the ones you use every week.
+Below are the operators worth knowing, searches to copy for common problems, a method for the email that will not turn up, and ways to stop retyping the searches you use every week.
 
 ## The Gmail search operators that matter
 
@@ -47,6 +47,8 @@ All of these come from [Google's official list](https://support.google.com/mail/
 | `cc:` / `bcc:` | Mail with someone in Cc or Bcc | `cc:john@example.com` |
 | `list:` | Mail from a mailing list | `list:info@example.com` |
 | `deliveredto:` | Mail delivered to one of your addresses | `deliveredto:you@example.com` |
+
+Searching for an address can also bring up mail from that person's aliases and Drive files they shared. To limit it to the address itself, Google suggests [putting the search in quotes](https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop): `"from:amy@example.com"`.
 
 ### Dates
 
@@ -84,7 +86,9 @@ All of these come from [Google's official list](https://support.google.com/mail/
 | `in:snoozed` | Snoozed mail | `in:snoozed` |
 | `in:anywhere` | Everything, with Spam and Trash | `in:anywhere movie` |
 
-The `category:` operator also accepts `reservations` and `purchases`. Those are not tabs you can add to your inbox, but the search works. `category:reservations` [finds flight, hotel and restaurant bookings](https://support.google.com/mail/answer/3094499?hl=en).
+The `category:` operator is for people who use Gmail's inbox categories. Besides the tabs you can see, it accepts `purchases` and `reservations`. The second one [finds flight, hotel and restaurant bookings](https://support.google.com/mail/answer/3094499?hl=en), even though Reservations is not a tab you can add.
+
+Google's list has a few more, such as `header:`, which our [Gmail filter recipes](/blog/best-gmail-filters/) use to pick out routine meeting replies.
 
 ## How do you combine Gmail search operators?
 
@@ -106,9 +110,15 @@ from:(amy OR david) has:attachment -filename:ics after:2026/01/01
 
 That reads: attachments from Amy or David since January 1, except calendar files.
 
-### Why excluded emails still appear
+### Why emails you did not ask for appear
 
-Search for `-is:starred` and you may see a conversation with a star on it. This is expected. Gmail [finds matching messages first](https://support.google.com/mail/answer/7190?hl=en), then shows the conversation each belongs to. If one message in a thread has no star, the thread qualifies. Remember this before you select all the results and delete them.
+This happens for two reasons, and both matter if you plan to select all the results and delete them.
+
+**Gmail returns whole conversations.** Search for `-is:starred` and you may see a conversation with a star on it. Gmail [finds matching messages first](https://support.google.com/mail/answer/7190?hl=en), then shows the conversation each belongs to. If one message in a thread has no star, the thread qualifies.
+
+**Gmail fills an empty page.** Google says a search with no results can [show related results instead](https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop). Open one or two and check that they really fit your query.
+
+There is a fuller safety check for bulk deletes in [how to clean up your Gmail inbox](/blog/clean-up-gmail/).
 
 ## Searches to copy for common problems
 
@@ -116,25 +126,25 @@ Search for `-is:starred` and you may see a conversation with a star on it. This 
 | --- | --- |
 | A PDF someone sent over six months ago | `from:amy filename:pdf older_than:6m` |
 | A contract, name forgotten | `has:attachment (contract OR agreement)` |
-| Everything between you and one person | `{from:amy@example.com to:amy@example.com}` |
-| Unread mail from the past week | `is:unread newer_than:7d` |
-| Mail sent to you, not a list | `to:me -category:forums is:unread` |
+| Everything to or from one person | `{from:amy@example.com to:amy@example.com}` |
+| Unread mail that Gmail thinks is important | `is:unread is:important` |
+| Unread mail addressed to you, not to a list | `to:me -category:forums is:unread` |
 | Travel bookings | `category:reservations newer_than:6m` |
 | Order confirmations | `category:purchases newer_than:3m` |
 | Old attachments using up space | `has:attachment larger:10M older_than:1y` |
 | Something you sent | `from:me to:amy subject:proposal` |
 | A message that disappeared | `in:anywhere from:amy newer_than:1m` |
-| Replies you are waiting for | `label:waiting older_than:7d` |
+| Threads you are waiting on, with an email over a week old | `label:waiting older_than:7d` |
 
-The last one needs a `waiting` label that you apply yourself. [Gmail labels](/blog/gmail-labels/) covers that small system.
+The last one needs a `waiting` label that you apply yourself. It goes by the age of the email, not the day you added the label. [Gmail labels](/blog/gmail-labels/) covers that small system. For more ways to slice the unread pile, see [how to find and clear unread emails in Gmail](/blog/gmail-unread-emails/).
 
 ## A method for finding a stubborn email
 
-When a search fails, the usual cause is too much detail. You remember a phrase that was never in the message. Work in this order:
+When a search fails, try giving it less. It is easy to remember a phrase that was never in the message. Work in this order:
 
-1. **Who.** Start with `from:` and a first name or company domain. These are the facts you are least likely to misremember.
+1. **Who.** Type `from:` and a first name or company domain, usually the part you remember best.
 2. **When.** Add a generous range. If you think March, search February to April.
-3. **What.** Add one word, the most unusual one. "Refund" beats "question".
+3. **What.** Add one word, the most unusual one. "Refund" beats "question". If all you have is an order number with a dash in it, try the longer half alone, because Gmail [reads the two halves as separate numbers](https://support.google.com/mail/answer/7190?hl=en).
 4. **Loosen.** Still nothing? Remove the last term you added.
 5. **Look everywhere.** Add `in:anywhere` to include Spam and Trash. Deleted mail is [gone for good after 30 days](https://support.google.com/mail/answer/7401?hl=en).
 6. **Try the other direction.** Search `from:me to:amy`. Your own reply often quotes the message you need.
@@ -145,9 +155,9 @@ Also check the order of the results. Gmail can sort by **Most relevant** or [**M
 
 ## Gmail advanced search without typing operators
 
-If you do not want to learn syntax, click **Show search options** in the search box. [The form has fields](https://support.google.com/mail/answer/90559?hl=en) for From, To, Subject, Has the words, Doesn't have, Size and Date within, plus a "Has attachment" checkbox.
+If you do not want to learn syntax, click **Show search options** in the search box. [The form has fields](https://support.google.com/mail/answer/90559?hl=en) for From, To, Subject, Has the words, Doesn't have, Size and Date within, plus a "Has attachment" checkbox. Its **Search** menu sets where to look, such as in one label or in **Mail & Spam & Trash**.
 
-You can also search for a plain word first, then narrow the results with the chips under the search box.
+You can also search for a plain word first, then narrow the results with the chips under the search box. They include **From**, **To**, **Any time**, **Has attachment**, **Is unread** and **Exclude calendar updates**.
 
 The form is good for one-off searches. Operators are quicker once you know five or six, and they cover conditions the form has no field for, such as `is:important` or `has:nouserlabels`. You can also type those into "Has the words".
 
@@ -157,27 +167,25 @@ On some paid Google plans and in some regions, you can also [ask a question in p
 
 If you run the same search every week, stop typing it.
 
-**Turn it into a filter.** Run the search, click **Show search options**, then **Create filter**. Choose **Apply the label**, and tick **Also apply filter to matching conversations** to include existing mail. Your saved search is now a label in the sidebar. This suits conditions that never change, such as a sender or a file type. Avoid it for relative dates and statuses like `is:unread`, since a filter is meant to act on mail as it arrives, not to keep checking it. There are ready-made examples in [12 Gmail filters](/blog/best-gmail-filters/).
+**Turn it into a filter.** Run the search, click **Show search options**, then **Create filter**. Choose **Apply the label**, tick **Also apply filter to matching conversations** to include existing mail, and click **Create filter** again. Your saved search is now a label in the sidebar. This suits conditions that never change, such as a sender or a file type. Avoid it for relative dates and statuses like `is:unread`, since a filter is meant to act on mail as it arrives, not to keep checking it. There are ready-made examples in [12 Gmail filters](/blog/best-gmail-filters/).
 
 **Make it an inbox section.** The Multiple inboxes layout shows search results beside your inbox. It handles changing conditions well, so `is:unread is:important` or `label:waiting older_than:7d` stay current. Setup is in [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/).
 
 **Bookmark the page.** Run a search in your browser and bookmark it like any other page. Open the bookmark once to check that it returns you to the results.
 
-## Is search better than filing?
+## Where Gmail search falls short
 
-For finding old email, search holds up well. A study of 345 people at IBM, covering more than 85,000 attempts to find messages again, reported that [complex folders did not improve success](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Search and threading supported more effective finding.
+For finding old mail, search can replace most hand filing. We go through the evidence in [folders or search](/blog/email-folders-vs-search/). It leaves two gaps.
 
-The same study found that scrolling was the most common method of all. Many of us hunt by eye out of habit. If you catch yourself on page four of the inbox, that is the moment to type `from:`.
+**You have to remember something.** Search needs a name, a rough date or a word to work with. If you deal with many near-identical messages, such as invoices from dozens of suppliers, give them a label and let a filter apply it.
 
-Two limits apply. The study looked at one email program at one company. And search needs you to remember something: a name, a rough date, a word. If you deal with many near-identical messages, such as invoices from dozens of suppliers, a label filled by a filter is still worth having.
-
-Search also will not tell you what you have forgotten to do. For that you need a list, a label or a reminder.
+**It only answers when asked.** Search cannot tell you what you have forgotten to do. For that you need a list, a label or a reminder.
 
 <!-- cta -->
 
 ## Five to learn first
 
-Use these for a week before you bother with the rest:
+Use these for a week before you bother with any others:
 
 1. `from:`
 2. `newer_than:` and `older_than:`
@@ -185,7 +193,7 @@ Use these for a week before you bother with the rest:
 4. `is:unread`
 5. The minus sign
 
-With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), press `/` to jump to the search box. Try one now: `is:unread older_than:1m` shows the unread mail you have already lived without for a month. The guide to [cleaning up your Gmail inbox](/blog/clean-up-gmail/) explains how to clear it in one go, and the rest of the series is in the [Gmail category](/blog/category/gmail/).
+With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), press `/` to jump to the search box. Try one now: `is:unread older_than:1m` shows the unread mail you have already lived without for a month. More guides like this one are in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 
@@ -196,4 +204,3 @@ With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), press `/
 - Google (2026). [Use Gmail with a screen reader](https://support.google.com/mail/answer/90559?hl=en) (lists the advanced search fields and filter actions). Gmail Help.
 - Google (2026). [Get an AI Overview in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
-- Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.

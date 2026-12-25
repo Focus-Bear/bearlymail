@@ -7,38 +7,40 @@ keyword: adhd work email
 keywords: [adhd techniques for email work organization, adhd at work email, adhd email routine, adhd workplace accommodations email]
 imageAlt: "A laptop, pen, sticky notes and an open address book with tabs on a wooden desk, seen from above"
 takeaways:
-  - "Use three short email sessions tied to fixed points in the workday."
-  - "Give each session one job: sort in the morning, reply at midday, close loops before you leave."
-  - "Agree with your manager on reply times and on the channel for real emergencies."
-  - "Ask for spoken requests to be confirmed in writing, and keep one list of what you owe."
+  - "Use three short email sessions tied to fixed points in the workday, each with one job: sort, reply, close."
+  - "Agree with your manager on reply times and a route for real emergencies before you go quiet."
+  - "Confirm spoken requests by email yourself, so they end up on the one list of what you owe."
+  - "Uninterrupted work time and written instructions are both accommodations you can ask for formally."
   - "Have a ten-minute fallback version for days when the full routine is out of reach."
 faq:
   - q: "How do I organize work email with ADHD?"
-    a: "Keep the structure small. Use one inbox, one flag for things you owe, and an archive you search instead of a tree of folders. Handle email in three sessions at fixed times, and move any task longer than a few minutes into your calendar or task list. Fewer places to look means fewer places for something to get lost."
+    a: "Keep the structure small. Use one inbox, one flag that only ever means you owe someone something, and an archive you search instead of a tree of folders. Move any task longer than a few minutes into your calendar or task list. Fewer places to look means fewer places for something to get lost."
   - q: "Can I ask for accommodations for email at work?"
     a: "You can ask. In the United States, the law on disability accommodation may apply if ADHD substantially limits you, and requests can be made in plain English. Useful examples include written instructions, uninterrupted work time and help with prioritizing. Rules differ by country and employer, so check official guidance or get advice for your situation."
   - q: "Do I have to tell my manager I have ADHD to change how I handle email?"
     a: "No. Many changes are ordinary working agreements: set email times, a phone number for emergencies, written follow-ups. You can propose them because they protect focused work. A formal disability accommodation is different, because your employer may ask for documentation when the need is not obvious. Decide how much to share before the conversation."
-  - q: "How many times a day should I check work email with ADHD?"
-    a: "Three is a practical starting point, and no study has established an ideal number for adults with ADHD. If your role needs faster replies, add a short check every hour or two and keep one longer quiet block. Judge it after two weeks by whether you missed anything and whether you finished more of your main work."
+  - q: "What does a good ADHD email routine at work look like?"
+    a: "Three short sessions with one job each. Sort for 15 minutes after your first focused task, reply for 30 minutes after lunch, and spend the last 15 minutes sending holding replies and writing down tomorrow's first email task. Tie each session to something that already happens, and set an alert as a backup. If your role needs faster answers, keep the jobs and add short checks."
   - q: "What should I do when my email routine falls apart?"
-    a: "Use the fallback version: ten minutes, once, looking only for messages from your manager, your clients and anything due this week. Leave the rest. Then restart the normal routine at the next session, without trying to catch up first. Building the bad-day version in advance keeps one missed day from becoming three missed weeks."
-quote: "During one stressful stretch I went straight to email when I woke up, got into hyperfocus, and suddenly it was midday. Hyperfocus is wonderful when it lands on the right thing. Your inbox will happily take all of it, so I'd much rather start the day somewhere else."
+    a: "Use the fallback version: ten minutes, once, looking only for messages from your manager and main clients, and for anything due today or tomorrow. Everything else waits. Go back to the normal routine at the next session, without trying to catch up first. Building the bad-day version in advance keeps one missed day from becoming three missed weeks."
+quote: "Hyperfocus isn't picky. During a stressful time I'd open my email as soon as I woke up, and the next thing I knew, half the day was gone. I'd have been thrilled to get that sort of attention for something that mattered. These days exercise and journaling get to go first."
 cta:
   heading: "Three sessions, with less to sort in each"
   text: "BearlyMail works on top of Gmail, Microsoft 365 or Zoho Mail. Triage holds new mail for your sort session, Action holds the starred emails you owe, and Follow Up shows the threads where you are waiting on someone."
   inline: "Once you have agreed on reply times, BearlyMail can match them: non-urgent email arrives at the two, three or four times a day you set, and email scoring 75 or more out of 100 comes through immediately."
 ---
 
-ADHD work email is easier to manage when the workday carries the structure for you. Use three short sessions at fixed points in the day, give each one a single job, and agree with your manager on how fast you reply and how to reach you in an emergency. Add a ten-minute version for bad days, so one rough morning does not end the routine. To start now, put three repeating 15-minute sessions in your calendar with alerts, and adjust the lengths later.
+ADHD work email is easier to manage when the workday carries the structure for you. Use three short sessions at fixed points in the day, give each one a single job, and agree with your manager on how fast you reply and how to reach you in an emergency. Add a ten-minute version for bad days, so one rough morning does not end the routine.
+
+To start now, put one repeating 15-minute sort session in your calendar, with an alert. Leave the other two until your manager has agreed to the plan.
 
 This is general information, not medical or legal advice.
 
 ## Why is work email hard to manage with ADHD?
 
-Work email hands you unplanned tasks all day and leaves you to rank, schedule and remember them. A [meta-analysis of 83 studies](https://pubmed.ncbi.nlm.nih.gov/15950006/) found that groups with ADHD scored moderately lower on tests of planning, working memory and response inhibition. Most of that evidence comes from children and teenagers, and many people with ADHD show no such difference on tests.
+Work email hands you unplanned tasks all day and leaves you to rank, schedule and remember them. Planning and holding things in mind are among the skills that studies find harder, on average, for people with ADHD. Our [guide to ADHD email management](/blog/adhd-email-management/) goes through that research and its limits.
 
-The strain at work is often invisible to others. In a [study of work functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/), adults with ADHD mostly described falling short of their own standards and potential. Poor evaluations and job loss were less common. So an email problem can feel severe from the inside while your colleagues have noticed very little.
+The strain may not show on the outside. In a study that included [134 adults diagnosed with ADHD](https://pubmed.ncbi.nlm.nih.gov/33528652/), the work problems people reported were mainly about not meeting their own standards or potential. Poor evaluations and job loss were less common. So your email problem may feel severe while your colleagues have noticed very little. The three questions for your manager, further down, are a way to find out.
 
 ## A workday email schedule with three sessions
 
@@ -47,31 +49,33 @@ Each session has one job. When you sort, reply and plan in the same sitting, a t
 | Session | Attach it to | Job | Length | Stop when |
 | --- | --- | --- | --- | --- |
 | Sort | After your first focused task, or on arrival if your role needs it | Archive noise, flag what you owe, reply only if it takes a minute | 15 minutes | The timer ends |
-| Reply | Straight after lunch | Work through flagged email, nearest deadline first | 30 minutes | The timer ends or flags are done |
-| Close | 20 minutes before you finish | Send holding replies, note tomorrow's first email task | 15 minutes | Tomorrow's task is written down |
+| Reply | Straight after lunch | Scan new mail for anything due today, then work through flagged email, nearest deadline first | 30 minutes | The timer ends or flags are done |
+| Close | 20 minutes before you finish | Flag what came in since lunch, send holding replies, note tomorrow's first email task | 15 minutes | Tomorrow's task is written down |
+
+That makes an hour a day. If your job sends you more email than an hour can cover, lengthen the reply session first.
 
 <!-- quote -->
 
 ### Tie each session to something that already happens
 
-Clock times are easy to miss. "After I put my lunch things away, I open my flagged email" is harder to walk past. Plans in this if-then form helped people follow through in a [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563). We found no test of them with email, and no good evidence specific to adults with ADHD. Set a calendar alert as well as the cue.
+Clock times are easy to miss. "After I put my lunch things away, I open my flagged email" is harder to walk past. Set a calendar alert as well, for the days when lunch does not happen. Our [15 ADHD email tips](/blog/adhd-email-tips/) have more ways to make starting easier, including what the research says about if-then plans like this one.
 
 ### What batching will and won't do
 
-Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. In a [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), workers who batched email reported fewer interruptions. They also reported less emotional exhaustion right after the trial, mainly if they had a heavy inbox and did not feel instant replies were expected. The effects wore off after two weeks.
+Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. For one month, a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four of its teams to batch their email and left three other teams to carry on as usual. The batching teams reported fewer email interruptions. Right after the month ended they also reported less emotional exhaustion, mainly people with heavy inboxes who believed instant replies were not expected. Two weeks later that benefit had faded. HR chose the teams, so this was not a random trial, and it was not about ADHD.
 
-So get the agreement with your manager first, because batching did more for people who were not expected to answer instantly. And put a restart date in your calendar two weeks out, since the benefit did not last.
+Two things follow for your routine. Get the agreement with your manager first, because batching did more for people who felt free to answer later. Then put a monthly reminder in your calendar to restart the sessions if they have slipped.
 
 ## ADHD techniques for email and work organization
 
 1. **One flag, one meaning.** Flag or star an email only when you owe someone something. If a flag can also mean "interesting" or "read later", the list stops telling you what to do.
-2. **Search before folders.** In an [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), complex folders did not make old email easier to find than search did. Archive it and move on.
-3. **Move real work out of the inbox.** If an email needs more than a few minutes, book the time in your calendar and put the subject line in the entry. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) explains the reasoning.
+2. **Archive and search.** Filing every message is one more decision each time, and the case for [folders over search](/blog/email-folders-vs-search/) is weak. Keep any folders your employer's record-keeping rules require, and archive everything else.
+3. **Move real work out of the inbox.** If an email needs more than a few minutes, book the time in your calendar and put the subject line in the entry. The inbox [makes a poor to-do list](/blog/email-to-do-list/), because it is sorted by when things arrived.
 4. **Turn spoken requests into email.** After a hallway conversation, send two lines: "Just confirming: you need the draft by Wednesday, and Sam reviews it first. Did I miss anything?" You now have a written record you can flag.
 
 ## Agree on email expectations with your manager
 
-A routine that breaks an unspoken rule will not last, and some of those rules turn out to be guesses. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people overestimated how quickly a sender wanted a reply to a non-urgent work email sent outside working hours. Those were mostly imagined scenarios, and your workplace may differ, so ask your manager three questions:
+Do this before you close the inbox between sessions, and leave alerts on for your manager and key clients until you have an answer. A routine that breaks an unspoken rule will not last, although some of those rules turn out to be guesses. [Eight experiments](https://lbsresearch.london.edu/id/eprint/1928/) looked at non-urgent work email sent outside office hours, and the people receiving it kept overrating how soon the sender expected an answer. Those were mostly imagined scenarios, and your workplace may differ, so ask your manager three questions:
 
 - How soon do you expect a reply to a normal email?
 - Which people or topics need a faster one?
@@ -114,7 +118,7 @@ You slept badly, a deadline moved, or starting feels impossible. This is the min
 
 1. Set a timer for ten minutes.
 2. Search for your manager's name, then your top two clients or stakeholders.
-3. Check for anything due today or tomorrow.
+3. Check your flags and your calendar for anything due today or tomorrow.
 4. Send up to two holding replies: "I have this and will answer by Thursday."
 5. Close the inbox.
 
@@ -125,23 +129,19 @@ The next day, go back to the normal sessions. Do not start by catching up. Older
 - **Live-queue roles.** Support, dispatch and some assistant roles need email open. Use the "one flag" and "bad day" parts and skip the three sessions.
 - **Too much work.** If you have more tasks than hours, tidy email only makes the overload easier to see. Take the list of open requests to your manager and ask what should drop.
 - **A manager who will not agree.** You can still use the sort, reply and close jobs in shorter, more frequent checks.
-- **Struggles that go beyond email.** If work is suffering across the board, speak to a doctor or a clinician who knows adult ADHD. A [randomized trial of 88 adults](https://pubmed.ncbi.nlm.nih.gov/20231319/) found that a 12-week group program in time management, organization and planning reduced inattention symptoms more than supportive therapy did.
+- **Struggles that go beyond email.** If work is suffering across the board, an email routine cannot carry that. Ask your doctor about assessment, treatment and support for adults with ADHD.
 
 ## Set it up this week
 
-Today, put the three sessions in your calendar. Tomorrow, send your manager the script above. On Friday, spend five minutes on two questions: which session did I skip most, and what could I attach it to instead? Change that one thing and run it for another week.
+Today, put the sort session in your calendar and send your manager the script above. When you have an answer, add the reply and close sessions. On Friday, spend five minutes on two questions: which session did I skip most, and what could I attach it to instead? Change that one thing and run it for another week.
 
 For the wider system these routines sit in, read [ADHD email management](/blog/adhd-email-management/), or browse all the [ADHD and email guides](/blog/category/adhd-email/).
 
 ## Sources
 
-- Willcutt, E. G., et al. (2005). [Validity of the executive function theory of attention-deficit/hyperactivity disorder: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
-- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
-- Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions.
-- Whittaker, S., et al. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
-- Solanto, M. V., et al. (2010). [Efficacy of meta-cognitive therapy for adult ADHD](https://pubmed.ncbi.nlm.nih.gov/20231319/). American Journal of Psychiatry.
+- GOV.UK. [Reasonable adjustments for workers with disabilities or health conditions](https://www.gov.uk/reasonable-adjustments-for-disabled-workers).
 - Job Accommodation Network. [Attention Deficit/Hyperactivity Disorder (AD/HD)](https://askjan.org/disabilities/Attention-Deficit-Hyperactivity-Disorder-AD-HD.cfm).
 - US Equal Employment Opportunity Commission. [Enforcement guidance on reasonable accommodation and undue hardship under the ADA](https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada).
-- GOV.UK. [Reasonable adjustments for workers with disabilities or health conditions](https://www.gov.uk/reasonable-adjustments-for-disabled-workers).
+- Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions.

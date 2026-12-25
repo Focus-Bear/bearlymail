@@ -9,27 +9,30 @@ imageAlt: "An old purple folder of carbon paper with blue and white sheets slidi
 takeaways:
   - "To means please act, cc means for your information, bcc means hidden from the other recipients."
   - "Before you cc someone, finish the sentence: they need this because... If you cannot, leave them off."
-  - "Reply all only when everyone on the thread needs your answer. Otherwise reply to the sender."
+  - "Reply all when your answer changes what the whole group does. Thanks and one-to-one questions go to the sender."
+  - "To stop a flood of replies before it starts, write 'please reply only to me' at the top of the first message."
   - "Never bcc someone to watch a conversation secretly. If they reply all, everyone finds out."
 faq:
   - q: "What is the proper etiquette for cc in email?"
     a: "Cc people who need to know something but do not need to act on it. Put anyone with a task in the To line and name them in the message. Tell people why they are copied if it is not obvious, and do not expect a reply from anyone in cc."
   - q: "When should you reply all?"
     a: "Reply all when your answer changes what everyone on the thread will do, such as confirming a time, correcting a mistake or closing a decision. For thanks, congratulations, personal questions or anything only the sender needs, use a plain reply. If in doubt, reply to the sender and let them share it."
+  - q: "How do you politely ask people to stop replying all?"
+    a: "Say where replies should go before anyone answers, for example 'Please reply only to me, and I will send a summary on Friday.' If one colleague does it often, ask in private and give the reason. For a large announcement, put the group in bcc and yourself in To, so that replies come only to you."
   - q: "Is it rude to cc someone's boss?"
     a: "It can read as an escalation, even when you mean it as an update. If the manager needs to know, say so openly in the message and give the reason. If you are copying them to apply pressure, try a direct conversation with the person first, and escalate separately if that does not work."
   - q: "What is the difference between cc and bcc?"
-    a: "Everyone on an email can see who is in cc. People in bcc are hidden from the other recipients. In Gmail, bcc recipients can see the To and Cc lines, cannot see other bcc recipients, and do not receive later replies when someone chooses reply all."
+    a: "Everyone on an email can see who is in cc. People in bcc are hidden from the others, so they do not receive the replies when somebody else chooses reply all. Use cc to keep someone informed in the open. Use bcc to keep a group's addresses private, or to move someone off a thread after telling everyone."
 quote: "Early in my career I sent someone critical feedback by email and bcc'd a colleague. It went badly. If I feel the urge to have a secret witness now, I take it as a sign that the message shouldn't be an email at all."
 cta:
   heading: "For the copies that keep arriving anyway"
-  text: "BearlyMail scores each email from 0 to 100 and sorts it into categories, so you can read by priority instead of by arrival time. It also summarizes long threads, including the ones you joined at reply fourteen."
-  inline: "You cannot make everyone follow these rules. BearlyMail can hold the email that is not urgent and deliver it two to four times a day at times you choose, so a chatty thread can wait for your next session."
+  text: "BearlyMail gives every email a priority score, so you can read what matters first and the copies later. It also summarizes long threads, including the ones you joined at reply fourteen."
+  inline: "You cannot make everyone follow these rules. BearlyMail can hold the email that is not urgent and bring it in at the two, three or four times a day you set, so a chatty thread can wait for your next session."
 ---
 
 Good cc email etiquette comes down to three rules. Put people who need to act in the To line. Cc people who need to know and do not need to reply. Reply all only when everyone on the thread needs your answer. Bcc is for hiding addresses from each other on a group email, and for very little else.
 
-These are conventions, and they work best when a whole team uses the same ones. If you have five minutes, change the [two Gmail settings](#two-settings-that-prevent-accidents) that prevent accidental reply-alls, then use the "because" test on your next message.
+These are conventions, and they work best when a whole team uses the same ones. If you have five minutes, check the [two settings](#two-settings-that-prevent-accidents) that prevent accidental reply-alls, then use the "because" test on your next message.
 
 ## What do To, cc and bcc mean?
 
@@ -39,9 +42,7 @@ The [technical standard for email](https://www.rfc-editor.org/rfc/rfc5322.txt) e
 | --- | --- | --- |
 | To | You need to do, decide or answer something | Yes |
 | Cc | You should be aware of this | No |
-| Bcc | You are receiving this without the others seeing it | No |
-
-[Gmail's own help page](https://support.google.com/mail/answer/2819488?hl=en&co=GENIE.platform%3DDesktop) says the same thing about cc: it is often used for people who do not need to take any action.
+| Bcc | You are receiving this without the others seeing it | No, and never reply all |
 
 If two people are in the To line, name who does what. "Priya, please approve the budget. Tom, please book the room." Without names, each person can reasonably assume the other one has it.
 
@@ -90,44 +91,60 @@ Reply all is right when your answer changes what the group knows or does.
 | A question to the group that you can fully answer | Reply all, so others stop working on it |
 | "Thanks", "Got it", "Sounds good" | Reply, or nothing |
 | You were cc'd and have nothing to add | Nothing |
-| "Please remove me from this list" on a company-wide email | Do not reply all. Mute it |
+| Dozens of people replying "please remove me" to a company-wide email | Nothing. Mute the thread |
 
-That last row describes a reply-all storm: one person replies to a huge list, others reply all to ask everyone to stop, and each request adds to the pile. The way out is for nobody to reply. Mute the thread, and let whoever runs the list deal with it.
+That last row describes a reply-all storm: one person replies to a huge list, others reply all to ask everyone to stop, and each request adds to the pile. The way out is for nobody to reply. Mute the thread, and let whoever runs the list deal with it. If messages keep getting through, which can happen in Gmail when they are sent to a Google Group you belong to, archive them with a temporary filter on the subject line.
+
+### How to ask people not to reply all
+
+The best time is before anyone has answered. If you are sending the group email, put this at the top:
+
+> "Please reply only to me by Thursday. I will send everyone the final list on Friday."
+
+For a big announcement, put the group in Bcc and your own address in To. Say in the message who it has gone to. Anyone who presses reply all will then reach only you.
+
+When somebody else runs the thread, ask in private:
+
+> "When you send the sign-up sheet, could you ask people to reply only to you? Most of us just need the final version."
+
+And if the whole team has the habit:
+
+> "Could we send thanks and 'sounds good' to the sender only? I have been missing the messages that need an answer."
 
 ### Two settings that prevent accidents
 
-In Gmail on a computer, open Settings, then See all settings, then the General tab. Two options matter here:
+In Gmail on a computer, open Settings, then See all settings. Two options on the General tab matter here:
 
-- **[Default reply behavior](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)**: choose Reply, so that reply all takes a deliberate click.
+- **[Default reply behavior](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)**: make sure Reply is selected, so that reply all takes a deliberate click.
 - **[Undo Send](https://support.google.com/mail/answer/2819488?hl=en)**: choose the longest cancellation period, which is 30 seconds. Save your changes at the bottom.
 
-It also helps to add recipients last. An email with an empty To line cannot be sent to the wrong forty people while you are still rewriting it.
+In Outlook it depends on the version. New Outlook [has an undo send option and classic Outlook does not](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook). In classic Outlook, a rule can [hold every message you send for a few minutes](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook) before it goes: open File, then Manage Rules & Alerts, then New Rule, apply it to messages you send, and tick "defer delivery by a number of minutes". Outlook has to stay open until the message leaves.
+
+Whichever you use, it helps to add recipients last. An email with an empty To line cannot be sent to the wrong forty people while you are still rewriting it.
 
 ## When to use bcc (and when to avoid it)
 
-Bcc has two good uses.
+Bcc has three good uses. One is above: a big announcement that should not set off a chain of replies. These are the other two.
 
-**Protecting addresses on a group email.** If you write to 30 parents, customers or applicants who do not know each other, put your own address in To and theirs in Bcc. For anything sensitive, where simply being on the list reveals something personal, use a proper mailing tool or individual emails. One slip between Cc and Bcc exposes everyone.
+**Protecting addresses on a group email.** If you write to 30 customers, applicants or club members who do not know each other, put your own address in To and theirs in Bcc. For anything sensitive, where simply being on the list reveals something personal, use a proper mailing tool or individual emails. One slip between Cc and Bcc exposes everyone.
 
 **Moving someone off a thread politely.** After an introduction, shift the introducer to bcc and say so:
 
 > "Thanks for the introduction, Ana (moving you to bcc to spare your inbox). Ben, how is Thursday at 10?"
 
-Ana sees that you followed up. In Gmail, [people in bcc do not see later reply-all messages](https://support.google.com/mail/answer/2819488?hl=en&co=GENIE.platform%3DDesktop), so she drops out of the conversation from there.
+Ana sees that you followed up. Ben's copy does not include her address, so his reply comes to you alone, and she has left the conversation politely.
 
-Avoid bcc for letting a manager or colleague watch a conversation without the other person knowing. The hidden reader only has to press reply all once for it to come out, and it is hard to rebuild trust afterward. If someone needs to see it, cc them openly or forward it with a note.
+Avoid bcc for letting a manager or colleague watch a conversation without the other person knowing. The hidden reader only has to press reply all once to give it away, a risk that the email standard itself points out, and it is hard to rebuild trust afterward. If someone needs to see it, cc them openly or forward it with a note.
 
 <!-- quote -->
 
 ## What does all this copying cost?
 
-We looked for a solid study that puts a price on a cc and did not find one, so be wary of articles that quote a figure. The related evidence is thinner:
+We looked for a solid study that puts a price on a cc and did not find one, so be wary of articles that quote a figure.
 
-- **Mass email is rising in at least one large data set.** Microsoft's [2025 analysis of Microsoft 365 usage](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) found that emails with 20 or more recipients were up 7 percent in a year, while one-to-one threads were down 5 percent. This is vendor data and excludes education and EU customers.
-- **More volume goes with feeling more overloaded.** A [2006 US survey](https://doi.org/10.1145/1180875.1180941) found that link, though the way people managed their email changed how strong it was.
-- **Higher load goes with fewer answers.** In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), people replied to a smaller share of their email as they received more. Some of that extra mail needed no answer, and these were mostly not corporate inboxes.
+Group email does seem to be growing. Among Microsoft's own business customers, [mass emails to 20 or more people rose 7 percent in a year](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday), while threads between two people fell 5 percent. Schools and EU customers are not in those figures. A [2006 US survey](https://doi.org/10.1145/1180875.1180941) found that people who got more email felt more overloaded, though how they managed it made a difference.
 
-The third point is the practical one. If your team is copied on everything, the message that needs an answer looks like all the others.
+The practical cost is easier to see. If your team is copied on everything, the message that needs an answer looks like all the others. People also answer a smaller share of their email on days when more of it arrives, as the [data on email response time](/blog/email-response-time-expectations/) shows.
 
 <!-- cta -->
 
@@ -136,9 +153,9 @@ The third point is the practical one. If your team is copied on everything, the 
 You can reduce incoming copies without annoying anyone.
 
 1. **Ask once, with an alternative.** "You can leave me off the weekly vendor emails. A line in our Monday catch-up is plenty."
-2. **Mute threads that no longer concern you.** In Gmail on a computer, tick the conversation, choose More, then [Mute](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). Replies skip the inbox, although a message can still reach you if it is sent only to you or someone adds you to To or Cc again. Outlook has a stronger option called [Ignore Conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation), which sends current and future messages in the thread to Deleted Items, so save it for threads you will never need.
+2. **Mute threads that no longer concern you.** In Gmail on a computer, tick the conversation, choose More, then [Mute](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). Replies skip the inbox, although a message can still reach you if it is sent only to you, goes to a Google Group you are in, or adds you to To or Cc again. Outlook has a stronger option called [Ignore Conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation). It moves the whole thread to Deleted Items, along with anything that arrives in it later, so save it for threads you will never need.
 3. **Review cc mail separately.** In Gmail, searching `cc:` followed by your own address shows messages where you were copied. Read those once a day, after the mail addressed to you.
-4. **Release other people.** When a thread narrows to two of you, write: "Dropping the rest of the group. Shout if you want back in."
+4. **Release other people.** When a thread narrows to two of you, write: "Dropping everyone else from here. Shout if you want back in."
 
 Be careful with a filter that hides every cc automatically. Plenty of people put someone in cc and then ask them a question in the third paragraph. Try the once-a-day search for a couple of weeks before you automate anything. If you do want a rule, [best Gmail filters](/blog/best-gmail-filters/) and [Outlook rules](/blog/best-outlook-rules/) have recipes.
 
@@ -153,7 +170,7 @@ Paste this into your team's shared document and edit it.
 > - Thanks go to the sender only.
 > - Anyone can remove themselves from a thread without explaining.
 
-The second line matters most. Once cc carries no obligation, people can stop reading copies just in case. For the rest of the agreement, including response windows and subject tags, see [team email norms](/blog/team-email-norms/).
+The second line matters most. Once cc carries no obligation, people can stop reading copies just in case. Response windows, subject tags and after-hours mail are in the longer agreement in [team email norms](/blog/team-email-norms/).
 
 ## When to break the rules
 
@@ -173,10 +190,11 @@ More guides like this are in the [email at work](/blog/category/email-at-work/) 
 ## Sources
 
 - Resnick, P., ed. (2008). [RFC 5322: Internet Message Format](https://www.rfc-editor.org/rfc/rfc5322.txt). Internet Engineering Task Force.
-- Google. [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en&co=GENIE.platform%3DDesktop). Gmail Help.
+- Google. [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
 - Google. [Nudges and default reply behavior settings](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google. [Mute conversations](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Microsoft. [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook). Microsoft Support.
+- Microsoft. [Delay or schedule sending email messages in Outlook](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook). Microsoft Support.
 - Microsoft. [Ignore all email messages in a conversation](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation). Microsoft Support.
 - Microsoft (2025). [Work Trend Index Special Report: Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday).
 - Dabbish, L. A., and Kraut, R. E. (2006). [Email overload at work: an analysis of factors associated with email strain](https://doi.org/10.1145/1180875.1180941). Proceedings of CSCW 2006.
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., and Mantrach, A. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.

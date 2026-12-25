@@ -7,41 +7,43 @@ keyword: adhd unread emails
 keywords: [adhd inbox, adhd email inbox, thousands of unread emails adhd]
 imageAlt: "A close view of the torn and bent edges of a tall stack of papers"
 takeaways:
-  - "You do not have to read the backlog. Rescue what matters from the last 30 days and archive the rest."
+  - "You do not have to read the backlog. Rescue the few messages that matter and archive the rest."
   - "Archiving is reversible. Old mail stays searchable, so a mistake costs you a search."
   - "At 30 seconds each, 10,000 emails would take about 83 hours. Reading them was never a realistic plan."
   - "Unsubscribe from the ten senders who write most often before you do anything clever."
-  - "Decide your bad-week version now: one five-minute check for people, and a repeat reset whenever you need it."
+  - "Decide your bad-week version now: five minutes a day to look for people and bills, and a repeat reset whenever you need it."
 faq:
   - q: "Is having thousands of unread emails a sign of ADHD?"
-    a: "No. Plenty of people without ADHD have huge unread counts, and plenty with ADHD do not. Unread mail builds up for anyone who receives more than they process. Research does link ADHD with differences in planning, working memory and follow-through on average, which can make the pile grow faster. An unread count cannot tell you whether you have ADHD."
+    a: "No. Plenty of people without ADHD have huge unread counts, and plenty with ADHD do not. Unread mail builds up for anyone who receives more than they process. Research does link ADHD with differences in planning, working memory and follow-through on average, which may let a pile grow. An unread count cannot tell you whether you have ADHD."
   - q: "Should I just delete all my unread emails?"
     a: "Archive them instead. Archived mail leaves the inbox and can still be found by search, so nothing is lost if you were wrong about one message. Deleted mail is removed for good after a period, which is 30 days in Gmail. Delete only what you are sure about, such as old promotions, or when you need the storage space."
   - q: "How do I clear 10,000 unread emails quickly?"
-    a: "Do not go through them one by one. Search for the people who matter in the last 30 days and star anything that still needs you. Then select everything older than 30 days and archive it in one action. Finish by unsubscribing from your most frequent senders. Set aside about an hour, with a break."
+    a: "Do not go through them one by one. Search for the people who matter, then for money and dates, and star anything that still needs you. Archive everything older than 30 days in one action, then check the archive for threads with a recent reply and move those back. Finish by unsubscribing from your most frequent senders. Allow about an hour, with a break."
   - q: "What if I miss something important in the old emails?"
     a: "It is possible, which is why the reset includes a search for people, money and deadlines before you archive. After that, the messages are still there and a search will bring them up when someone asks. If an old message turns out to matter, reply with a short apology and the answer."
   - q: "How do I stop unread emails from piling up again?"
     a: "Reduce what arrives, then lower the standard for what counts as done. Unsubscribe from frequent senders, look for messages from people first, and archive everything older than two weeks on a set day. Expect gaps. A ten-minute reset after a bad week is part of the plan and does not mean the plan failed."
-quote: "At one point I was subscribed to more than 500 newsletters and archived at least 50 emails a day without opening them. Deciding whether to read each one was what drained me. So I unsubscribed from a few a day, and about two weeks later the flow was much smaller."
+quote: "At one point I had more than 500 newsletter subscriptions, and I archived at least 50 emails a day unopened. The archiving wasn't the tiring part. It was asking myself the same question every time: do I want to read this? Getting rid of a few subscriptions a day got rid of most of the question."
 cta:
-  heading: "Keep the next pile smaller"
-  text: "BearlyMail holds non-urgent email and delivers it in batches two to four times a day, while high-priority mail comes straight through. It works on top of Gmail, Microsoft 365 or Zoho Mail, so your archive stays where it is."
-  inline: "The reset deals with the old mail. For the new mail, BearlyMail sorts email into categories it learns from your inbox and gives each message a priority score, so people and newsletters stop looking the same."
+  heading: "Make the next pile easier to face"
+  text: "BearlyMail lets urgent mail in right away and keeps back the rest until the delivery times you choose, two to four a day. It connects to the Gmail, Microsoft 365 or Zoho account you already have, so your archive stays where it is."
+  inline: "The reset deals with the old mail. For new mail, BearlyMail gives each email a priority score and a category it has learned from your own inbox, so a note from your sister and a shoe sale no longer look the same."
 ---
 
 If you have ADHD and unread emails in the thousands, you can reset the inbox in about an hour, and you do not have to read the backlog to do it. Pull out the few recent messages that still matter, archive everything older in one move, cut off the senders who fill the inbox fastest, and start again from a small list. The old mail stays searchable, so nothing is destroyed.
+
+**If an hour is too much today, take two minutes.** Search for the one person you would least like to have ignored, star anything that still needs an answer, and close the inbox. The [one-hour reset](#the-one-hour-reset) will be here when you have more energy.
 
 This is general information, not medical advice.
 
 ## Why ADHD unread emails pile up
 
-A large unread count is what happens when more mail arrives than gets processed. Microsoft's 2025 data put the average Microsoft 365 worker at 117 emails received a day ([Microsoft, 2025](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday)). And in a study of 2 million Yahoo Mail users, the more email people received, the smaller the share they replied to ([Kooti et al., 2015](https://arxiv.org/abs/1504.00704)).
+A large unread count is what happens when more mail arrives than gets processed. It does not take long. The average worker in [Microsoft's 2025 data](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) received 117 emails a day, so ten workdays without touching the inbox would leave more than 1,100 messages.
 
-ADHD can add to it. We found no study that counted unread emails in people with ADHD, so what follows applies broader findings to the inbox.
+ADHD can add to it. We found no study that counted unread emails in people with ADHD, so these are the likely reasons, based on wider ADHD research (our [main guide](/blog/adhd-email-management/) covers it) and on how inboxes work.
 
-- **Each message needs a small act of organizing.** On average, people with ADHD score moderately lower on tests of planning, working memory and impulse control, though many individuals do not ([Willcutt et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15950006/)). An inbox asks for those skills dozens of times a day.
-- **"Later" has no hook.** In a small study, adults with ADHD carried out fewer of their own everyday intentions than adults without it ([Altgassen et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30927231/)). Leaving a message unread as a reminder works for five messages. At 500 the reminder is invisible.
+- **Each message needs a small act of organizing.** You read it, judge it and decide where it goes. Planning and working memory do that job, and both tend to be harder with ADHD. An inbox asks for them dozens of times a day.
+- **"Later" has no hook.** Leaving a message unread as a reminder works for five messages. At 500 the reminder is invisible.
 - **The pile becomes its own task.** Once "deal with email" means thousands of items with no end point, there is no sensible place to begin.
 
 Feeling worse about the number fixes none of those.
@@ -54,14 +56,14 @@ Do the arithmetic once. Ten thousand emails at 30 seconds each is about 83 hours
 
 ## The searches to run before you archive
 
-These searches are the first ten minutes of the reset. They catch the exceptions, so you can archive the rest in bulk without worrying. Search for each and star anything still live:
+These searches are the first ten minutes of the reset. They catch the exceptions, so archiving the rest in bulk feels less like a gamble. Search for each and star anything still live:
 
 1. **People.** Your manager, your closest colleagues or clients, family, your child's school. Search each name.
 2. **Money.** Search "invoice", "payment", "overdue" and "refund".
 3. **Dates.** Search "deadline", "expires", "renewal" and "appointment".
 4. **Accounts and official bodies.** Your bank, landlord, tax office, insurer and doctor.
 
-Look only at the last 30 days, or 90 if you know you have been away from your inbox for longer. Do not answer anything yet. Star and move on.
+For people and dates, the last 30 days are enough, or 90 if you have been away from your inbox for longer. In Gmail, add the limit to the search, as in `from:dana newer_than:30d`. For money and official mail, go back six months, because an unpaid bill does not expire. Do not answer anything yet. Star and move on.
 
 ## The one-hour reset
 
@@ -73,16 +75,21 @@ Run the searches above. Aim for fewer than 20 stars. If you are past 20, you are
 
 ### Minutes 10 to 20: archive the backlog
 
+If you have only been away for a few weeks, skip this step and go to the recent mail.
+
 **In Gmail on a computer:**
 
-1. Type `label:inbox older_than:30d -is:starred` in the search box and press Enter.
-2. Check the Select box above the list.
-3. Click the link that offers to select every conversation matching the search.
+1. Type `in:inbox older_than:30d -is:starred` in the search box and press Enter.
+2. Glance down the first page and star anything that is still live. A star stays on after you archive, so searching `is:starred` always brings up your full list.
+3. Check the Select box above the list, then click the [link that selects every matching conversation](https://support.google.com/mail/answer/7401?hl=en).
 4. Click Archive.
+5. Search `in:archive newer_than:14d`. If a thread there is still going, select it and click **Move to Inbox**.
 
-These are Gmail's own [search operators](https://support.google.com/mail/answer/7190?hl=en), and the select-everything link is described in [Gmail Help](https://support.google.com/mail/answer/7401?hl=en). Archived messages leave the inbox and stay under All Mail. If somebody replies to one, it [comes back to the inbox](https://support.google.com/mail/answer/6576?hl=en).
+Step 5 matters because Gmail [looks at messages one by one](https://support.google.com/mail/answer/7190?hl=en) but archives the entire conversation. One old message is enough to take a thread away, including the reply that came in today.
 
-**In the new Outlook or Outlook on the web:** select the older messages, right-click and choose Archive. They move to the Archive folder, where search still finds them ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)).
+Archived mail leaves the inbox and stays under All Mail. If somebody writes back on an old thread, it [returns to your inbox](https://support.google.com/mail/answer/6576?hl=en).
+
+**In the new Outlook or Outlook on the web:** flagged messages move with everything else, so write those names down first. Then sort by date, select the older messages a month or so at a time, right-click and choose Archive. They go to the Archive folder, where [search still finds them](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Our guide to [cleaning up Outlook](/blog/clean-up-outlook/) covers the classic version too.
 
 If archiving feels like too much, make a folder or label called "Before" plus today's date and move everything there. It is the same action with a more reassuring name.
 
@@ -92,9 +99,9 @@ Stand up and get a drink. The hardest step is behind you, and the next one needs
 
 ### Minutes 25 to 40: turn down the tap
 
-Unsubscribe from the ten senders who write most often. Gmail lists them for you: on a computer, click More in the left menu, then Manage subscriptions. The list is sorted by most frequent sender, with an Unsubscribe button beside each ([Gmail Help](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop), [Google](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/)).
+Unsubscribe from the ten senders who write most often. Gmail has a page for this. In the left menu on a computer, open More, then [Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). It [puts your most frequent senders first](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/) and has an Unsubscribe button beside each. If you do not see the page, open an email from the sender and click Unsubscribe next to the name.
 
-In the new Outlook and on the web, select a message, choose Sweep on the ribbon, and tell it what to do with that sender's mail from now on ([Microsoft Support](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web)).
+In the new Outlook and on the web, select a message and choose [Sweep](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web) on the ribbon. It can delete everything that comes in from that sender, keep only the latest message, or clear out anything older than 10 days, so save it for mail you will never need.
 
 Ten is enough today. Do not turn this into a research project on every mailing list you ever joined.
 
@@ -102,7 +109,7 @@ Ten is enough today. Do not turn this into a research project on every mailing l
 
 ### Minutes 40 to 55: the recent 30 days
 
-What remains is a month of mail or less. Skim senders and subjects, newest first. For each screenful, star anything a person needs from you, select the rest and archive it. Do not open newsletters. If you have not read last week's by now, next week's will come.
+What remains is a month of mail or less. Skim senders and subjects, newest first. For each screenful, star anything that a person, a bill or an official body needs from you, then select the rest and archive it. Do not open newsletters. If you have not read last week's by now, next week's will come. When the time is up, stop, even in the middle of the list. Tomorrow you can pick up at the same date.
 
 ### Minutes 55 to 60: one reply
 
@@ -118,52 +125,49 @@ You may find a message you should have answered in March. Two things help.
 
 First, sort it by consequence. If someone is still waiting, send a short apology and an answer. If the moment is long gone, you can archive it with a clear conscience or send one line. The article on [not responding to emails with ADHD](/blog/adhd-not-responding-to-emails/) has wording for each case.
 
-Second, look at what you archived. A lot of it will be expired offers, finished threads and questions somebody else has answered. That does not excuse the few that mattered, but it is a truer picture than the number on the badge.
+Second, look at what you archived. Much of it is likely to be expired offers, finished threads and questions somebody else has answered. That does not excuse the few that mattered, but it is a truer picture than the number on the badge.
 
 If you would like to tell people that you are starting over, that has a name and a small tradition behind it: see [email bankruptcy](/blog/email-bankruptcy/).
 
 ## A maintenance plan that tolerates bad weeks
 
-Most inbox advice assumes you will do the same thing every day. Plan for three kinds of week instead.
+A lot of inbox advice assumes you will do the same thing every day. Plan for three kinds of week instead.
 
 | Type of week | What you do | Time |
 | --- | --- | --- |
 | Good week | Two short sessions a day. Star, archive, answer from the starred list | 20 minutes each |
 | Ordinary week | One session a day. People first, everything else if there is time | 15 minutes |
-| Bad week | One check for messages from people. Nothing else | 5 minutes |
+| Bad week | One check a day for people and bills. Miss a day and nothing breaks | 5 minutes |
 
-After a bad week, do a ten-minute version of the reset: search for people, star what matters, archive everything older than two weeks. Put it in your calendar for Friday afternoon as a recurring event, so that it happens whether or not you remember the plan.
+After a bad week, do a ten-minute version of the reset: search for people, star what matters, archive everything older than two weeks, and run the same check for live threads. Put it in your calendar for Friday afternoon as a recurring event, so that it happens whether or not you remember the plan.
 
 Three settings make the plan easier to live with:
 
-- **Put starred mail on top.** In Gmail on a computer, click Settings and choose Starred first under "Inbox type" ([Gmail Help](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop)). Your list is then the first thing you see, whatever has piled up beneath it.
-- **Hide the count.** Turn off the badge on your phone's email icon. A number you cannot act on is only a reproach.
-- **Let bulk mail skip the inbox.** A filter for shipping notices or social updates takes a few minutes and works every day after that, including the bad ones.
+- **Put starred mail on top.** Gmail's settings have a [Starred first](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) option under "Inbox type". Your list is then the first thing you see, whatever has piled up beneath it.
+- **Hide the count.** Turn off the badge on your phone's email icon ([steps for each phone](/blog/unread-email-badge-stress/)). A number you cannot act on is only a reproach.
+- **Let bulk mail skip the inbox.** A filter for shipping notices or social updates takes a few minutes and works every day after that, including the bad ones. Leave bills and bank mail out of it.
 
 ## Does the unread count need to be zero?
 
-No. An inbox with 400 unread newsletters and no unanswered people is in good shape. Whether an empty inbox is a helpful goal at all is a separate question, and for many people with ADHD it backfires. [Why Inbox Zero often fails with ADHD](/blog/adhd-and-inbox-zero/) goes through the reasons and a more forgiving target.
+No. An inbox with 400 unread newsletters and no unanswered people is in good shape. Whether an empty inbox is a helpful goal at all is a separate question. [Why Inbox Zero can fail with ADHD](/blog/adhd-and-inbox-zero/) goes through what can go wrong and suggests a more forgiving target.
 
-A better measure takes ten seconds: do I know who is waiting for me? If the answer is yes, the rest is storage.
+A better measure takes ten seconds: do I know who is waiting for me? If you do, the number can say what it likes.
 
 ## When a reset is the wrong tool
 
-- **Your job requires records.** In legal, medical, finance or public-sector work, check the rules before you move mail in bulk. Archiving is usually gentler than deleting, but ask.
+- **Your job requires records.** In legal, medical, finance or public-sector work, check the rules before you move mail in bulk. Archiving is gentler than deleting, but ask.
 - **You are out of storage.** Archived mail still takes up space. You will need to delete large or old messages as well.
 - **You share the mailbox.** Agree on it with the others first.
 - **The pile is one of many.** If post, bills and laundry are in the same state, or you feel low or anxious most days, an inbox reset will bring brief relief at best. Talk to a doctor. The [NIMH overview of ADHD in adults](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) explains how diagnosis and treatment work.
 
-## Start with the first search
+## Book the hour
 
-You do not need the whole hour to begin. Open your inbox, search for the one person you would least like to have ignored, and star anything that still needs an answer. Then book the reset for a time when you have some energy. The [ADHD email management guide](/blog/adhd-email-management/) covers the daily system to run afterward, and there is more in the [ADHD and email section](/blog/category/adhd-email/).
+If you did the two-minute search at the top, you have already begun. Now put the reset in your calendar, at a time when you usually have some energy, and paste a link to this page in the entry so that you do not have to remember the steps. The [ADHD email management guide](/blog/adhd-email-management/) covers the daily system to run afterward, and there is more in the [ADHD and email section](/blog/category/adhd-email/).
 
 ## Sources
 
-- Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
-- Google. [Search operators](https://support.google.com/mail/answer/7190?hl=en), [Delete or recover messages](https://support.google.com/mail/answer/7401?hl=en), [Archive messages](https://support.google.com/mail/answer/6576?hl=en), [Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Inbox layouts](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Google (2025). [Manage subscriptions announcement](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/). The Keyword.
-- Kooti, F., et al. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
+- Google. [Search operators](https://support.google.com/mail/answer/7190?hl=en), [Delete or recover messages](https://support.google.com/mail/answer/7401?hl=en), [Archive messages](https://support.google.com/mail/answer/6576?hl=en), [Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [Inbox layouts](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Microsoft (2025). [Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Work Trend Index Special Report.
 - Microsoft. [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [Archive, Sweep and other tools](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
-- Willcutt, E. G., et al. (2005). [Validity of the executive function theory of ADHD: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.

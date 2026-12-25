@@ -9,7 +9,7 @@ imageAlt: "An open silver laptop, a slim keyboard, a trackpad and a stoneware mu
 takeaways:
   - "Start with Apple Mail. It is already installed, costs nothing extra and now sorts mail into categories."
   - "If all your accounts are Gmail, Mimestream is the most Mac-like way to keep Gmail's labels, categories and filters."
-  - "Spark and Canary Mail suit people who need the same app on a Mac, a phone and a Windows PC."
+  - "Spark and Canary Mail suit people who need the same app on a Mac, a phone and a Windows PC. Both have free plans, with AI writing in the paid ones."
   - "Outlook for Mac is free with personal accounts and shows ads. Work accounts need a license that includes desktop apps."
 faq:
   - q: "Is Apple Mail good enough for most people?"
@@ -19,7 +19,7 @@ faq:
   - q: "Is Outlook for Mac free?"
     a: "It is free with personal Outlook.com, Gmail, iCloud, Yahoo and IMAP accounts, according to Microsoft. The free version shows ads, which a Microsoft 365 subscription removes. A work or school account needs a license from your IT administrator that includes the desktop apps, so a web-only work plan will not be enough."
   - q: "What is the best free email client for Mac?"
-    a: "Apple Mail if you want something already set up, and Thunderbird if you want open source, no ads and room to customize. Spark and Canary Mail have free plans too, with their AI features kept for paid tiers. Outlook is free for personal accounts if you can live with ads in the message list."
+    a: "Apple Mail if you want something already set up, and Thunderbird if you want open source, no ads and room to customize. Spark and Canary Mail also cost nothing if you can do without their AI writing and summaries. Outlook is free for personal accounts if you can live with ads next to your messages."
 quote: "I keep a hard limit of five browser tabs, so anything that wants a permanent spot has to earn it. I don't think email does. Whether it lives in a tab or the Dock, an inbox that's always open is always asking you for something. Pick the app you're happiest to close."
 cta:
   heading: "When the interruptions follow you to a new app"
@@ -29,29 +29,29 @@ cta:
 
 The best email client for Mac is Apple Mail for most people, because it is free, already installed and handles several account types. Choose Mimestream if you live in Gmail, Spark if you want one app across every device, Outlook if your job runs on Microsoft 365, and Thunderbird if you want free and open source.
 
-This list is based on each vendor's published features and pricing, read on 25 December 2026. It is not a hands-on test. BearlyMail publishes this blog and appears near the end as a browser-based option, because it has no Mac app.
+The details come from each vendor's own pages, read on 25 December 2026. We have not tried the apps ourselves. BearlyMail is our own product. It is left out of the table because it runs in a browser and has no Mac app, and we say who it might suit further down.
 
 ## The best email clients for Mac compared
 
-| Client | Best for | Works with | Price (December 2026) |
-| --- | --- | --- | --- |
-| Apple Mail | Most Mac users | iCloud, Gmail, Exchange and others | Included with macOS |
-| Mimestream | Gmail-only users | Gmail and Google Workspace | $4.99 a month or $49.99 a year |
-| Spark | One app on every device | Gmail, iCloud, Outlook, Exchange, Yahoo, IMAP | Free; Plus $10 per user a month |
-| Outlook for Mac | Microsoft 365 workplaces | Microsoft 365, Outlook.com, Gmail, iCloud, Yahoo, IMAP | Free with ads for personal accounts |
-| Thunderbird | Free, open-source, customizable | IMAP accounts and Microsoft 365 email | Free |
-| Superhuman Mail | Keyboard speed | Gmail, Outlook | From $25 per user a month, billed annually |
-| Canary Mail | Encryption and low-cost AI | Google, Outlook, Exchange, iCloud, Yahoo, Zoho, Proton | Free; Growth $36 a year |
+| Client | Best for | Works with | Price (December 2026) | Main limit |
+| --- | --- | --- | --- | --- |
+| Apple Mail | Most Mac users | iCloud, Gmail, Exchange and others | Included with macOS | Apple devices only |
+| Mimestream | Gmail-only users | Gmail and Google Workspace | $49.99 a year or $4.99 a month | No finished phone app |
+| Spark | One app on every device | Gmail, iCloud, Outlook, Exchange, Yahoo, IMAP | Free; Plus $10 a month or $99 a year | AI writing needs Plus |
+| Outlook for Mac | Microsoft 365 workplaces | Microsoft 365, Outlook.com, Gmail, iCloud, Yahoo, IMAP | Free with ads for personal accounts | Work accounts need a desktop license |
+| Thunderbird | Free, open source, customizable | IMAP accounts, Exchange and Microsoft 365 email | Free | No finished iPhone app |
+| Superhuman Mail | Keyboard speed | Gmail, Outlook | From $25 per user a month, billed annually | No free plan |
+| Canary Mail | Low-cost AI writing | Google, Outlook, Exchange, iCloud, Yahoo, Zoho, Proton | Free; Growth $36 a year | No monthly billing |
 
-Several vendors show a bare "$" without naming the currency, and prices can vary by country. Check the linked pricing page before you buy.
+Mimestream and Superhuman price in US dollars. Spark and Canary Mail show a plain "$", so check their pricing pages for the amount in your country.
 
 ## Which Mac email client should you pick?
 
 ### Apple Mail: the best starting point
 
-If you gave up on Apple Mail years ago, look again. It now sorts incoming messages into [four categories](https://support.apple.com/guide/mail/use-categories-mlhl4a6f5b9d/mac): Primary, Transactions, Updates and Promotions. Time-sensitive messages from the other three also appear in Primary. Apple notes that categories are not available in every country or region.
+If you gave up on Apple Mail years ago, look again. It now sorts incoming messages into [four categories](https://support.apple.com/guide/mail/automatically-categorize-incoming-email-mlhl64d76621/mac): Primary, Transactions, Updates and Promotions. Apple's [guide for the iPhone version](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios) adds two details. Messages in the other three categories also show in Primary when they contain time-sensitive information, and the feature is not available in every country or region.
 
-On a Mac with [Apple Intelligence support](https://support.apple.com/en-us/121115) (M1 or later, or a MacBook Neo), Mail can also surface priority messages and summarize email. You can add [iCloud, Gmail, Exchange, school, work and other accounts](https://support.apple.com/guide/mail/add-or-remove-email-accounts-mail35803/mac).
+On a Mac with [Apple Intelligence support](https://support.apple.com/en-us/121115) (M1 or later, or a MacBook Neo), Mail can also surface priority messages, summarize email and suggest replies. You can add [iCloud, Gmail, Exchange, school, work and other accounts](https://support.apple.com/guide/mail/add-or-remove-email-accounts-mail35803/mac).
 
 **Pick it if** you want no extra cost and no new account to create. **Look elsewhere if** you also need the app on Windows or Android.
 
@@ -59,29 +59,29 @@ On a Mac with [Apple Intelligence support](https://support.apple.com/en-us/12111
 
 [Mimestream](https://mimestream.com/) is a native macOS app that works only with Gmail. It connects through the Gmail API instead of IMAP, so inbox categories, labels, server-side filters and Gmail search all behave the way you expect. It also lists snooze, templates, undo send, tracker blocking, and profiles that tie into macOS Focus filters. The company says data and tokens stay on your device, with no sync server in between.
 
-[Pricing](https://mimestream.com/pricing) is $4.99 a month or $49.99 a year for up to five devices, with a 14-day trial and no card. It needs macOS 12 or newer. The iPhone and iPad version was still a [TestFlight beta](https://mimestream.com/ios-beta) when checked, so plan on a different app for your phone.
+One [subscription](https://mimestream.com/pricing) covers up to five devices, for $49.99 a year or $4.99 a month. The 14-day trial asks for no card. It needs macOS 12 or newer. The iPhone and iPad version is a [beta for paying subscribers](https://mimestream.com/ios-beta) with a limited number of places, so plan on a different app for your phone.
 
-**Pick it if** every account you have is with Google. **Look elsewhere if** you have even one Outlook or iCloud mailbox to manage. Our guide to [email clients for Gmail accounts](/blog/best-email-client-for-gmail/) covers options beyond the Mac.
+**Pick it if** every account you have is with Google. **Look elsewhere if** you have even one Outlook or iCloud mailbox to manage, or if you want AI to sort your mail. Shortwave does that for Gmail and has a Mac app too, and we cover it in [email clients for Gmail accounts](/blog/best-email-client-for-gmail/).
 
 ### Spark: the best app across all your devices
 
-[Spark](https://sparkmailapp.com/) runs on Mac, Windows, iPhone, iPad, Apple Watch and Android. Its Smart Inbox highlights mail from real people and pushes newsletters and notifications aside.
+[Spark](https://sparkmailapp.com/) runs on Mac, Windows, iPhone, iPad, Apple Watch and Android. Its Smart Inbox is meant to put important mail in front of you and filter out newsletters.
 
-The [Free plan](https://sparkmailapp.com/pricing) includes the Smart Inbox and unlimited accounts. Plus costs $10 per user a month or $99 a year, and adds AI summaries and replies. [Gatekeeper](https://sparkmailapp.com/features/gatekeeper), which lets you accept or block first-time senders, needs a paid plan.
+The [Free plan](https://sparkmailapp.com/pricing) includes the Smart Inbox, unlimited accounts, snooze and scheduled sending. Plus costs $10 per user a month or $99 a year. It adds AI summaries and drafting, templates, and [Gatekeeper](https://sparkmailapp.com/features/gatekeeper), which asks you to accept or block each new sender.
 
 **Pick it if** your Mac is one of three or four screens you read mail on. **Look elsewhere if** you want to work in a browser: Spark's site does not mention a web version.
 
 ### Outlook for Mac: the best fit for Microsoft workplaces
 
-Microsoft says Outlook for Mac is [free to use with personal Outlook.com, Gmail, iCloud, Yahoo and IMAP accounts](https://support.microsoft.com/en-us/outlook/how-licensing-and-access-works-in-outlook-for-mac). Free use comes with ads, which a Microsoft 365 subscription removes. Work and school accounts need a license that includes the desktop apps.
+Microsoft says Outlook for Mac is [free to use with personal Outlook.com, Gmail, iCloud, Yahoo and IMAP accounts](https://support.microsoft.com/en-us/outlook/how-licensing-and-access-works-in-outlook-for-mac). Free use comes with [ads next to your messages](https://support.microsoft.com/en-us/outlook/about-ads-in-outlook), which a Microsoft 365 subscription removes. Work and school accounts need a license that includes the desktop apps.
 
-One detail is worth knowing before you add a Gmail account. When you sync a non-Microsoft account, [a copy of your email, calendar and contacts is synchronized to Microsoft data centers](https://support.microsoft.com/en-us/outlook/getstarted/sync-your-account-in-outlook-to-the-microsoft-cloud).
+Before you add a Gmail, Yahoo or iCloud account, know what syncing does. Outlook [keeps a copy of your mail, calendar and contacts in Microsoft's data centers](https://support.microsoft.com/en-us/outlook/getstarted/sync-your-account-in-outlook-to-the-microsoft-cloud).
 
 **Pick it if** your calendar, contacts and colleagues are all in Microsoft 365. **Look elsewhere if** you only want a quiet place to read personal mail.
 
 ### Thunderbird: the best free, open-source choice
 
-[Thunderbird](https://www.thunderbird.net/) is free, has no ads and is funded by donations. It offers a unified inbox or separate accounts, message filters, tags, a calendar and a large set of add-ons. Expect to spend an evening setting it up the way you like it.
+[Thunderbird](https://www.thunderbird.net/) is free, has no ads and is funded by donations. It offers a unified inbox or separate accounts, message filters, tags, a calendar and a large set of add-ons. Allow some time to set it up the way you like it. There is an Android app as well, but the [iPhone version](https://roadmaps.thunderbird.net/en-US/ios/) is still a test build.
 
 If you use Microsoft 365, check the details first. Thunderbird added [Microsoft Graph support for email](https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/) in version 154, but that September 2026 post says calendars and contacts were not yet supported on that connection.
 
@@ -89,28 +89,28 @@ If you use Microsoft 365, check the details first. Thunderbird added [Microsoft 
 
 ### Superhuman Mail: the best for keyboard speed
 
-[Superhuman Mail](https://superhuman.com/products/mail) works on top of Gmail or Outlook and is built around keyboard shortcuts, a split inbox, reminders and AI drafting. It has a [native Mac app](https://superhuman.com/apps/mail) as well as Windows, web and mobile versions. It starts at [$25 per user a month, billed annually](https://superhuman.com/products/mail/superhuman-vs-shortwave).
+[Superhuman Mail](https://superhuman.com/products/mail) works on top of Gmail or Outlook and is built around keyboard shortcuts, a split inbox and reminders, with AI writing help. It has a [native Mac app](https://superhuman.com/apps/mail) as well as Windows, web and mobile versions. The [cheapest plan](https://superhuman.com/plans/mail) works out at $25 per user a month and is billed for the year. The plans page does not mention a trial.
 
 **Pick it if** you process a high volume of mail every day and like working from the keyboard. **Look elsewhere if** the price is hard to justify. We list [Superhuman alternatives](/blog/superhuman-alternatives/) separately.
 
-### Canary Mail: the best for encryption on a budget
+### Canary Mail: the best for low-cost AI writing
 
-[Canary Mail](https://canarymail.io/) supports an unusually wide range of providers, including Zoho Mail and Proton Mail. The [Free plan](https://canarymail.io/pricing) covers a unified inbox, snooze and templates on two devices. Growth is $36 a year and adds the AI Copilot and Inbox Cleaner. PGP encryption is in Pro+, at $100 a year.
+[Canary Mail](https://canarymail.io/) supports a wide range of providers, including Zoho Mail and Proton Mail. The [Free plan](https://canarymail.io/pricing) covers a unified inbox, snooze and templates on two devices. Growth is $36 a year, against $99 for Spark Plus, and adds AI writing, summaries and an inbox cleaner. A 7-day trial of the paid features needs no card.
 
-**Pick it if** you want encrypted email and modern conveniences in one app. **Look elsewhere if** you want AI features for free.
+**Pick it if** you want AI help on a Mac, a phone and a PC at a low yearly price. **Look elsewhere if** encryption is your reason for switching. Canary keeps PGP for Pro+, at $100 a year. [eM Client](https://www.emclient.com/pricing), which also runs on the Mac, includes PGP and S/MIME in its free version for two accounts on one home computer.
 
 ## Do you need a Mac app at all?
 
 Some email tools live in the browser. That can be a plus if you switch between computers, and a minus if you want offline access, a Dock icon and system-level features.
 
-BearlyMail (our product) is a web app and has no Mac version. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
+BearlyMail, our own product, is a web app for Gmail, Microsoft 365 and Zoho Mail. It holds non-urgent mail and delivers it in batches, from $5 a month after a 7-day trial. It has no Mac version and no support for iCloud or Yahoo accounts, and without a paid plan its AI covers only 100 emails a month. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
 
 <!-- quote -->
 
-## How to choose in five minutes
+## How to choose in five steps
 
 1. **List your accounts.** All Gmail points to Mimestream. A mix points to Apple Mail, Spark or Canary Mail. Microsoft 365 points to Outlook.
-2. **List your devices.** If one is a Windows PC or an Android phone, rule out Apple Mail and Mimestream as your only app.
+2. **List your devices.** If one is a Windows PC or an Android phone, rule out Apple Mail and Mimestream as your only app. Our list of [email clients for Windows](/blog/best-email-client-for-windows/) covers the PC side.
 3. **Name your main annoyance.** For clutter, use categories or Spark's Smart Inbox. For slow processing, look at keyboard-driven Superhuman Mail. For mail that arrives all day, turn off notifications before you change apps.
 4. **Try the free option first.** Turn on categories in Apple Mail and use it for a week.
 5. **Trial one paid app.** Two at once makes it hard to tell what helped.
@@ -125,10 +125,11 @@ Open Apple Mail, add your main account and look through the category tabs. If th
 
 ## Sources
 
-- Apple (2026). [Use categories in Mail on Mac](https://support.apple.com/guide/mail/use-categories-mlhl4a6f5b9d/mac), [Add or remove email accounts](https://support.apple.com/guide/mail/add-or-remove-email-accounts-mail35803/mac) and [Apple Intelligence requirements](https://support.apple.com/en-us/121115).
+- Apple (2026). [Automatically categorize incoming email in Mail on Mac](https://support.apple.com/guide/mail/automatically-categorize-incoming-email-mlhl64d76621/mac), [Use categories in Mail on iPhone](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios), [Add or remove email accounts](https://support.apple.com/guide/mail/add-or-remove-email-accounts-mail35803/mac) and [Apple Intelligence requirements](https://support.apple.com/en-us/121115).
 - Mimestream (2026). [Mimestream](https://mimestream.com/), [pricing](https://mimestream.com/pricing) and [iOS beta](https://mimestream.com/ios-beta).
 - Spark (2026). [Spark](https://sparkmailapp.com/), [pricing](https://sparkmailapp.com/pricing) and [Gatekeeper](https://sparkmailapp.com/features/gatekeeper).
-- Microsoft (2026). [How licensing and access works in Outlook for Mac](https://support.microsoft.com/en-us/outlook/how-licensing-and-access-works-in-outlook-for-mac) and [Sync your account in Outlook to the Microsoft cloud](https://support.microsoft.com/en-us/outlook/getstarted/sync-your-account-in-outlook-to-the-microsoft-cloud).
-- Thunderbird (2026). [Thunderbird](https://www.thunderbird.net/) and [Microsoft Graph API support](https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/).
-- Superhuman (2026). [Superhuman Mail](https://superhuman.com/products/mail), [apps](https://superhuman.com/apps/mail) and [Superhuman vs Shortwave](https://superhuman.com/products/mail/superhuman-vs-shortwave).
+- Microsoft (2026). [How licensing and access works in Outlook for Mac](https://support.microsoft.com/en-us/outlook/how-licensing-and-access-works-in-outlook-for-mac), [About ads in Outlook](https://support.microsoft.com/en-us/outlook/about-ads-in-outlook) and [Sync your account in Outlook to the Microsoft cloud](https://support.microsoft.com/en-us/outlook/getstarted/sync-your-account-in-outlook-to-the-microsoft-cloud).
+- Thunderbird (2026). [Thunderbird](https://www.thunderbird.net/), [Microsoft Graph API support](https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/) and [iOS roadmap](https://roadmaps.thunderbird.net/en-US/ios/).
+- Superhuman (2026). [Superhuman Mail](https://superhuman.com/products/mail), [apps](https://superhuman.com/apps/mail) and [Mail plans](https://superhuman.com/plans/mail).
 - Canary Mail (2026). [Canary Mail](https://canarymail.io/) and [pricing](https://canarymail.io/pricing).
+- eM Client (2026). [Pricing](https://www.emclient.com/pricing).

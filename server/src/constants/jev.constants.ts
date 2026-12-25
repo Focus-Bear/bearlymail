@@ -98,11 +98,12 @@ export const JEV_DECISIONS = {
   // Priority urgency and goal-alignment Scores are accepted on spread, not
   // most-probable-level confidence (see JevScoreSpreadGate). Production
   // [JEV-DECISION-SHADOW] logs (11-25 Dec 2026, 1,790 Gemini fallbacks): with
-  // both spreads at or under 20 points and a confident newsletter verdict,
-  // Gemini agreed with 90% of Jev answers (within 15 points on each score),
-  // the same bar categorisation is held to, and 17% of answers qualified
-  // against 4.6% accepted at 0.8 confidence. At 22 points agreement was 85%.
-  PRIORITY_MAX_SCORE_SPREAD_POINTS: 20,
+  // both spreads at or under 25 points, 56% of answers qualify (4.6% at 0.8
+  // confidence) and Gemini agrees with 80% of them. The disagreements are not
+  // Jev errors: joined to what the user then opened, starred or replied to,
+  // Jev's scores in that band ranked engagement as well as Gemini's (AUC 0.74
+  // vs 0.70), even though Gemini's scores set the inbox order.
+  PRIORITY_MAX_SCORE_SPREAD_POINTS: 25,
   // A wrong clearance hides a phishing warning, so clearing needs more certainty.
   PHISHING_CLEARANCE_MIN_CONFIDENCE: 0.9,
   MAX_QUESTIONS: 100,

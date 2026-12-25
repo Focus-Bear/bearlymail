@@ -128,7 +128,7 @@ If day 3 shows you hundreds of real messages you will never answer, you may be b
 
 ## Why emails stress you out
 
-Hours in the inbox and progress through it feel very different. People in [a study of three high-tech workplaces](https://doi.org/10.1287/orsc.1100.0573) felt more overloaded the longer they spent on email, but better able to cope the more of it they got through. On a bad day, that is an argument for finishing five messages instead of scrolling through 500.
+Hours in the inbox and progress through it feel very different. People in [a study of high-tech professionals](https://doi.org/10.1287/orsc.1100.0573) felt more overloaded the longer they spent on email, but better able to cope the more of it they got through. On a bad day, that is an argument for finishing five messages instead of scrolling through 500.
 
 The same researchers warn that email is an easy thing to blame. It comes to stand for everything that is too much, and the other causes go unnoticed. So once things are calmer, ask yourself one question: if the inbox were empty, would the job still be too big? If the answer is yes, the useful conversation is with your manager about priorities. You could open it like this:
 

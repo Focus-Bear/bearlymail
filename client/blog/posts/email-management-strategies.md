@@ -58,7 +58,7 @@ An experiment changes something and compares the results, so it can show a cause
 
 ## 2. Check by choice, not because an alert tells you to
 
-**The study.** Researchers [logged the computers of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) and asked them what usually made them open their email. On days heavy with email, people who mostly went of their own accord rated their productivity higher than people who mostly followed alerts. In a separate [phone experiment](https://doi.org/10.1016/j.chb.2019.07.016), 237 people got their notifications as usual, in hourly bundles, in three bundles a day or not at all. Three a day did best, and hourly bundles made no difference: people reported less stress and a better mood than with the normal flow.
+**The study.** Researchers [logged the computers of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) and asked them what usually made them open their email. On days heavy with email, people who mostly went of their own accord rated their productivity higher than people who mostly followed alerts. In a separate [phone experiment](https://doi.org/10.1016/j.chb.2019.07.016), 237 people got their notifications as usual, in hourly bundles, in three bundles a day or not at all. Three a day did best: people reported less stress and a better mood than with the normal flow. Hourly bundles made almost no difference.
 
 **The limits.** The 40 workers had chosen their own habits, so the two groups may differ in other ways. The experiment covered phone notifications of every kind, and getting none at all brought few of the gains and more anxiety. And when [office workers had their email alerts switched off](https://doi.org/10.1145/1718918.1718926) in an earlier study, some opened the inbox less often and others opened it more often to look.
 
@@ -76,9 +76,9 @@ An experiment changes something and compares the results, so it can show a cause
 
 ## 4. Bring every message to a decision
 
-**The study.** [Stephen Barley and two colleagues](https://doi.org/10.1287/orsc.1100.0573) used logs and interviews to study professionals in three high-tech workplaces. Time and volume pulled in opposite directions. People who spent longer on email felt more overloaded, while people who got through more messages felt better able to cope.
+**The study.** [Stephen Barley and two colleagues](https://doi.org/10.1287/orsc.1100.0573) used logs and interviews to study high-tech professionals, among them engineers, technical writers and marketers. Time and volume pulled in opposite directions. People who spent longer on email felt more overloaded, while people who got through more messages felt better able to cope.
 
-**The limits.** This shows a link, and the data is from before smartphones were common. The study counted messages handled, so the step from there to "decide on every message" is ours. The authors also warn that email takes the blame for pressure that has other sources.
+**The limits.** This shows a link, and the study was published in 2011. The study counted messages handled, so the step from there to "decide on every message" is ours. The authors also warn that email takes the blame for pressure that has other sources.
 
 **Try it.** In your next session, give each message one outcome before you open another: archive it, answer it, hand it off or give it a time. If you catch yourself closing a message without an outcome, go back and choose one. [The 4 Ds of email management](/blog/4-ds-of-email-management/) gives you a ready-made set.
 

@@ -71,7 +71,7 @@ Microsoft can see how its business customers use email, meetings and chat. Its 2
 
 A higher number comes from a 2025 paper, most of whose authors work at Microsoft. Before a trial of the company's AI assistant, Copilot, the participants spent 11.7 hours a week on email. About 2.2 of those hours fell outside each person's eight busiest hours for email. Roughly half of the participants, picked at random, then got Copilot. In months four to six they spent 1.4 fewer hours a week in Outlook than the others, about 12% less.
 
-Both counts date mostly from 2023, so how can this average be higher than the top quarter's figure? The Work Trend Index covers all kinds of business customers, frontline workers included. The trial was mostly people with desk jobs, and its clock kept running through short gaps.
+Both counts date mostly from 2023, so how can this average be higher than the top quarter's figure? The Work Trend Index counts all of Microsoft's commercial customers, and it does not say what jobs they do. The trial was mostly people with desk jobs, and its clock kept running through short gaps.
 
 ### What people say when you ask them
 

@@ -10,7 +10,7 @@ takeaways:
   - "The '23 minutes to refocus' claim misreads a study. It measured how long people took to return to a task while doing other work."
   - "The best email-specific study logged nearly 10 minutes on the diversion, plus about 16 more before the original task was back on track."
   - "In one lab experiment, interruptions made people slightly faster, but with more stress, frustration and time pressure."
-  - "In the 2005 study behind the 23 minutes, just over half of the interruptions were self-started, so silencing alerts is only half the fix."
+  - "In the 2005 study behind the 23 minutes, about half of the interruptions were self-started, so silencing alerts is only half the fix."
   - "Ten entries in a simple log will tell you more about your own cost than any published average."
 faq:
   - q: "Does it really take 23 minutes to refocus after an interruption?"
@@ -130,7 +130,7 @@ In the 2007 study, about two in five email alerts pulled people into their inbox
 
 ### 2. Watch the interruptions you start yourself
 
-Alerts are only half the story. In the 2005 study, 52 percent of interruptions were ones people started themselves. They also took longer to return to that work, about 29 minutes compared with about 23, though the gap fell just short of the usual test for statistical significance. A [later field study](https://doi.org/10.1145/1718918.1718926) found that with email alerts off, some people simply checked more. If that sounds familiar, [how to check email less](/blog/how-to-check-email-less/) covers ways to add friction.
+Alerts are only half the story. In the 2005 study, about half of the interruptions were ones people started themselves. They also took longer to return to that work, about 29 minutes compared with about 23, though the gap fell just short of the usual test for statistical significance. A [later field study](https://doi.org/10.1145/1718918.1718926) found that with email alerts off, some people simply checked more. If that sounds familiar, [how to check email less](/blog/how-to-check-email-less/) covers ways to add friction.
 
 <!-- quote -->
 

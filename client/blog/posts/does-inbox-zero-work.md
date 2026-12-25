@@ -52,9 +52,9 @@ The parts can be checked one at a time. The first three rows below are ideas fro
 
 ### People who get through more email feel better able to cope
 
-[Barley, Meyerson and Grodal (2011)](https://doi.org/10.1287/orsc.1100.0573) had engineers, technical writers and marketers in three high-tech work settings log their communication over several workdays. Two of the findings seem to pull against each other. Long hours in email went with feeling overloaded. Handling a larger number of messages went with feeling able to cope.
+[Barley, Meyerson and Grodal (2011)](https://doi.org/10.1287/orsc.1100.0573) had high-tech professionals, among them engineers, technical writers and marketers, log their communication over several workdays. Two of the findings seem to pull against each other. Long hours in email went with feeling overloaded. Handling a larger number of messages went with feeling able to cope.
 
-That favors getting through a lot of messages in little time, then stopping. It does not favor long evenings spent polishing the inbox. This is a correlation, from before smartphones were common, so it cannot prove that processing causes the feeling of control. People who feel in control may simply process more.
+That favors getting through a lot of messages in little time, then stopping. It does not favor long evenings spent polishing the inbox. This is a correlation, from a study published in 2011, so it cannot prove that processing causes the feeling of control. People who feel in control may simply process more.
 
 ### A specific plan can quiet an unfinished task
 

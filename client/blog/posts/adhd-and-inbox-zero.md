@@ -78,7 +78,7 @@ Some people with ADHD love it, our founder among them. An empty screen has nothi
 
 <!-- quote -->
 
-There is also a little evidence that getting through mail feels good. In a study at [three high-tech workplaces](https://doi.org/10.1287/orsc.1100.0573), people who processed more email felt better able to cope. The hours pulled the other way: those who spent longer on email felt more overloaded. It was not a study of ADHD, or of Inbox Zero.
+There is also a little evidence that getting through mail feels good. In a [study of high-tech professionals](https://doi.org/10.1287/orsc.1100.0573), people who processed more email felt better able to cope. The hours pulled the other way: those who spent longer on email felt more overloaded. It was not a study of ADHD, or of Inbox Zero.
 
 Keep Inbox Zero if all three are true (the cut-offs are ours):
 
@@ -136,7 +136,7 @@ All-or-nothing habits swing between zero effort and too much. Limits at both end
 
 The floor keeps the habit alive. The ceiling is for the night you feel the urge to reorganize all your labels at 11:00.
 
-To make the floor stick, write it as an if-then plan: "If I have not opened email by 3:00, I do the five-minute version." Plans with this shape have a good record. A [2024 review](https://doi.org/10.1080/10463283.2024.2334563) pooled 642 tests and found that they help people do what they meant to do. Email was not among the tests, and we found no good one in adults with ADHD.
+To make the floor stick, write it as an if-then plan: "If I have not opened email by 3:00, I do the five-minute version." Plans with this shape have a good record. A [2024 review](https://doi.org/10.1080/10463283.2024.2334563) pooled 642 tests and found that they help people do what they meant to do. We found none about email, and no good one in adults with ADHD.
 
 ## A week with the forgiving version
 

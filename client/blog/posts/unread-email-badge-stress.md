@@ -60,7 +60,7 @@ A badge makes people more likely to open an app, and there is an experiment to s
 
 ### It pulls you in
 
-In a [2022 online experiment](https://doi.org/10.1371/journal.pone.0270888), about 1,000 people in Italy each saw a picture of a phone's home screen with 15 app icons and were asked where they would click first. One icon carried a badge. When that icon was Gmail, 21.5% of people chose it. When the badge sat on some other app, 6.8% did. For Outlook the figures were 16.4% and 1.4%.
+In a [2022 online experiment](https://doi.org/10.1371/journal.pone.0270888), about 1,000 people in an Italian study each saw a picture of a phone's home screen with 15 app icons and were asked where they would click first. One icon carried a badge. When that icon was Gmail, 21.5% of people chose it. When the badge sat on some other app, 6.8% did. For Outlook the figures were 16.4% and 1.4%.
 
 It was a single click on a picture. It cannot tell you what people do on their own phones, whether a bigger number pulls harder, or how any of it feels. Still, a badge is in front of you each time you pick up your phone for something else, and this suggests it can change where you go next. For the habit side, see [why you keep checking email](/blog/why-you-keep-checking-email/).
 

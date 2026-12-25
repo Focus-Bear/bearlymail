@@ -116,7 +116,7 @@ Some do, and few have been tested directly. Here is how the 21 divide.
 - **Mixed evidence:** checking in sessions (tip 6) and turning off alerts (tip 7). Some studies found less stress or better focus, and others found no difference. The articles linked in those tips go through the findings.
 - **Common sense, not research:** the others, from shortcuts and templates to unsubscribing three at a time. They are cheap to try, and you can tell within a week or two if they help.
 
-One study may help if you feel guilty about inbox time. Among professionals in three high-tech work settings, [more time on email went with feeling overloaded, but getting through more of it went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). The study shows a link and cannot prove a cause, but it does suggest that clearing mail is not wasted effort.
+One study may help if you feel guilty about inbox time. Among high-tech professionals, [more time on email went with feeling overloaded, but getting through more of it went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). The study shows a link and cannot prove a cause, but it does suggest that clearing mail is not wasted effort.
 
 ## Which tips to skip
 

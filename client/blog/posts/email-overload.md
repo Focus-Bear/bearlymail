@@ -103,7 +103,7 @@ A [diary study of 48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) follow
 
 ### When email takes the blame
 
-[Barley, Meyerson and Grodal](https://doi.org/10.1287/orsc.1100.0573) studied people in three high-tech workplaces, engineers, technical writers and marketers among them, who logged their communication and were then interviewed. The more time they gave to email, the more overloaded they felt, and yet the more messages they cleared, the better they felt they could cope.
+[Barley, Meyerson and Grodal](https://doi.org/10.1287/orsc.1100.0573) studied high-tech professionals, engineers, technical writers and marketers among them, who logged their communication and were then interviewed. The more time they gave to email, the more overloaded they felt, and yet the more messages they cleared, the better they felt they could cope.
 
 They also concluded that email had become a symbol of overload, one that hid the other causes. [A Boston University write-up](https://www.bu.edu/research/magazine/2011/02-2-inbox.html) gives an example. The people most upset about email were also the ones whose days were fullest of meetings and calls, and they came back to a pile of messages each time. The pile was in the inbox. Part of the cause, you could argue, was in the calendar, so check yours for what your worst email days have in common.
 
@@ -146,7 +146,7 @@ This is the fix for overload in its original sense. The inbox should hold mail y
 - **Things you are waiting for** get a "Waiting" label or category that you look through twice a week.
 - **Reference material** goes to the archive. You do not need a folder tree for it: [the research on filing](/blog/email-folders-vs-search/) favors search.
 
-In the 1996 study, the five people who cleared their inbox every day kept about 43 items in it, few enough to use as a to-do list, though it took constant upkeep. The authors suspected this only works when less mail comes in, which is another reason to do step 2 first.
+In the 1996 study, the five people who tidied their inbox every day kept about 43 items in it, few enough to use as a to-do list, though it took constant upkeep. The authors suspected this only works when less mail comes in, which is another reason to do step 2 first.
 
 ### 5. Check in sessions
 

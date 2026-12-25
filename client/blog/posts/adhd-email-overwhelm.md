@@ -120,7 +120,7 @@ Before you close the inbox, decide when the next one is and tie it to something 
 
 An inbox is a list of other people's requests in the order they happened to arrive. To do anything with it, you have to keep several items in mind, rank them and pick one. That leans on working memory and planning. Across [83 studies](https://pubmed.ncbi.nlm.nih.gov/15950006/), groups with ADHD scored moderately lower on tests of both. The people tested were largely children and teenagers, and the authors stress that not everyone with ADHD has these weaknesses.
 
-There is a reason to aim small, too. In a [study of professionals in three high-tech work settings](https://doi.org/10.1287/orsc.1100.0573), those who spent more time on email felt more overloaded, while those who got through more of it felt better able to cope. It is a correlation, and the study was not about ADHD. Still, a cleared group of promotions and one sent reply are progress you can see.
+There is a reason to aim small, too. In a [study of high-tech professionals](https://doi.org/10.1287/orsc.1100.0573), those who spent more time on email felt more overloaded, while those who got through more of it felt better able to cope. It is a correlation, and the study was not about ADHD. Still, a cleared group of promotions and one sent reply are progress you can see.
 
 A full inbox can also set off dread, or stop you cold in front of one message. [ADHD and email anxiety](/blog/adhd-email-anxiety/) covers the first and [ADHD email paralysis](/blog/adhd-email-paralysis/) the second.
 

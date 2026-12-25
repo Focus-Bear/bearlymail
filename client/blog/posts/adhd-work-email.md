@@ -62,7 +62,7 @@ Clock times are easy to miss. "After I put my lunch things away, I open my flagg
 
 ### What batching will and won't do
 
-Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. For one month, a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four of its teams to batch their email and left three other teams to carry on as usual. The batching teams reported slightly fewer email interruptions. Right after the month ended they also reported less emotional exhaustion, mainly people with heavy inboxes, and also people who believed instant replies were not expected. Two weeks later that benefit had faded. HR chose the teams, so this was not a random trial, and it was not about ADHD.
+Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. For one month, a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four of its teams to batch their email and left three other teams to carry on as usual. The batching teams reported slightly fewer email interruptions, an effect the authors call marginal. Right after the month ended they also reported less emotional exhaustion, mainly people with heavy inboxes, and also people who believed instant replies were not expected. Two weeks later that benefit had faded. HR chose the teams, so this was not a random trial, and it was not about ADHD.
 
 Two things follow for your routine. Get the agreement with your manager first, because batching did more for people who felt free to answer later. Then put a monthly reminder in your calendar to restart the sessions if they have slipped.
 

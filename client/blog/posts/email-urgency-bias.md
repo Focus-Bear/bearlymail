@@ -18,7 +18,7 @@ faq:
   - q: "What is the email urgency bias?"
     a: "It is the tendency for people who receive a non-urgent work email to overestimate how quickly the sender expects a response. Giurge and Bohns named it in a 2021 paper based on eight pre-registered experiments with 4,004 participants. The gap was consistent for email sent outside working hours and mixed for email sent during them, and the bias was linked to more stress."
   - q: "How do I tell someone there is no rush to reply?"
-    a: "Say when you need the answer, in the first two lines. For example: \"No rush on this, any time before Friday is fine\" or \"Sending this now while I think of it. Please pick it up during your own working hours.\" A specific day works better than \"no rush\" alone, because the reader does not have to guess."
+    a: "Say when you need the answer, in the first two lines. For example: \"No rush on this, any time before Friday is fine\" or \"Sending this now while I think of it. Please pick it up during your own working hours.\" Name the day as well as saying \"no rush\", so the reader does not have to guess."
   - q: "Why do emails sent at night feel more urgent?"
     a: "In two of the three experiments that compared them, the bias was larger for email sent outside working hours. A plausible reading is that the unusual timing looks like a signal, when it often only reflects when the sender happened to be at their desk. The sender knows that. You only see the timestamp, so you fill the gap with the more worrying guess."
   - q: "Does the urgency bias mean I can ignore urgent emails?"
@@ -124,7 +124,7 @@ In Gmail on a computer, [write the message, click the down arrow next to Send, a
 
 Fast enough to make a slow reply feel rude. Among [Yahoo Mail users who wrote back and forth](https://arxiv.org/abs/1504.00704), half of the replies came within 47 minutes.
 
-That number shows what people did with the emails they chose to answer. It leaves out every message that never got a reply, the data is from before 2015, and nobody asked the senders how long they would have been happy to wait. So it tells you quick replies are common, and nothing about whether they were needed. [Reasonable email response times](/blog/email-response-time-expectations/) has the rest of the figures and suggests a window for each kind of message.
+That number shows what people did with the emails they chose to answer. It leaves out every message that never got a reply, the paper is from 2015, and nobody asked the senders how long they would have been happy to wait. So it tells you quick replies are common, and nothing about whether they were needed. [Reasonable email response times](/blog/email-response-time-expectations/) has the rest of the figures and suggests a window for each kind of message.
 
 ## When the bias is not the whole story
 

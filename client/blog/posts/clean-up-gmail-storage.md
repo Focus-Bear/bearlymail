@@ -129,7 +129,7 @@ This is the step that gives you the space back.
 
 **There is no undo here.** Emails removed from Trash cannot be recovered. If you are nervous, wait a day between deleting and emptying. Mail left in Trash is removed automatically after up to 30 days in any case.
 
-Your storage total should move soon afterwards, but Google says to allow [48 to 72 hours](https://support.google.com/mail/answer/6374270?hl=en) when you delete a lot at once. If the number has not changed, give it time before you delete more.
+Your storage total should move soon afterward, but Google says to allow [48 to 72 hours](https://support.google.com/mail/answer/6374270?hl=en) when you delete a lot at once. If the number has not changed, give it time before you delete more.
 
 ## Step 5: Check Drive, Photos and backups
 

@@ -195,7 +195,7 @@ Keep the two jobs apart, or the backlog will swallow the setup.
 **Over the next few days:**
 
 1. Clear the old mail first. Scroll back past two weeks, skim the senders and subjects, move what still needs you into a folder, and archive the others.
-2. If you did that in bulk with Gmail's `older_than:14d` search, it may have swept up an old thread with a new reply. Search `in:archive newer_than:14d` straight afterwards, select anything live and click **Move to Inbox**.
+2. If you did that in bulk with Gmail's `older_than:14d` search, it may have swept up an old thread with a new reply. Search `in:archive newer_than:14d` right afterward, select anything live and click **Move to Inbox**.
 3. Then take the last two weeks through the six steps above, one message at a time. At 30 seconds each, 100 messages need 50 minutes, plus any two-minute replies, so split them over a few sessions.
 
 From tomorrow, open @Action before your inbox. Run the setup for two weeks before you add anything. Allen's own advice is to use the simplest approach you can get by with.

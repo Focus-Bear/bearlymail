@@ -128,7 +128,7 @@ If a month feels too recent for step 5, use `older_than:6m` first and work down.
 
 Say you have 6,000 unread emails. Steps 1 to 3 need the most attention, and a quarter of an hour is a sensible limit for them. Steps 4 and 5 are mostly search, select, click.
 
-Marking as read has one catch: afterwards, no search will tell you which emails used to be unread. If you want a way back, give the selected conversations a [label](/blog/gmail-labels/) such as `was-unread` before you click **Mark as read**.
+Marking as read has one catch: afterward, no search will tell you which emails used to be unread. If you want a way back, give the selected conversations a [label](/blog/gmail-labels/) such as `was-unread` before you click **Mark as read**.
 
 To move the old mail out of the inbox as well, run the same searches and click **Archive**. Be slower to delete, since a search for unread mail also finds bills and tickets you never opened. Our guide to [cleaning up a Gmail inbox](/blog/clean-up-gmail/) covers what is safe to remove. If the count keeps climbing back, [thousands of unread emails](/blog/too-many-unread-emails/) looks at why.
 

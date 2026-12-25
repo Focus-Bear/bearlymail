@@ -159,7 +159,7 @@ The two-minute rule is a part, not a system. It is the "do" in [the 4 Ds of emai
 4. When the timer rings, add whatever is left to the list as one item, "quick replies", with a time.
 5. Close email.
 
-Afterwards, check one number: how many of your quick replies were truly quick. If most were, keep the cutoff. If not, lower it and try again tomorrow.
+Afterward, check one number: how many of your quick replies were truly quick. If most were, keep the cutoff. If not, lower it and try again tomorrow.
 
 ## Sources
 

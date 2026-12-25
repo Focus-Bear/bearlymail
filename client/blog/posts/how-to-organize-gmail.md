@@ -19,7 +19,7 @@ faq:
   - q: "Can I organize Gmail on my phone?"
     a: "Partly. In the Gmail app for Android or iPhone you can change the inbox type, choose what a swipe does, and create and apply labels. Filters have to be made on a computer, and Google describes label colors and nesting only there. Do the setup at a desk, then use the phone for archiving, snoozing and quick replies."
   - q: "Do I have to sort my old emails first?"
-    a: "No. Set up labels and filters for new mail first. Later, you can archive the old messages together with a search such as in:inbox older_than:30d. Look through the results before you select everything. Afterwards, search in:archive newer_than:14d, because an old thread with a fresh reply is archived along with the others."
+    a: "No. Set up labels and filters for new mail first. Later, you can archive the old messages together with a search such as in:inbox older_than:30d. Look through the results before you select everything. Afterward, search in:archive newer_than:14d, because an old thread with a fresh reply is archived along with the others."
   - q: "Which Gmail inbox type should I use?"
     a: "Default (tabs) suits people with a lot of promotional and social mail. Priority Inbox or Important first suits people whose mail is mostly from colleagues and clients. Multiple inboxes suits people who want action and waiting lists beside the inbox, though it can only be set up on a computer."
   - q: "How long does it take to organize Gmail?"
@@ -194,7 +194,7 @@ Open the inbox at set times instead of leaving it open. For each message, make o
 2. **Quick reply:** answer now and use Send & Archive. Google's guide suggests replying at once to anything that takes under five minutes.
 3. **Needs real work:** apply `action`, then archive it out of the inbox.
 4. **Waiting on someone:** apply `waiting`, then archive.
-5. **Not relevant until later:** [snooze it](https://support.google.com/mail/answer/7622010?hl=en). Point to the email, click **Snooze** and choose a day and time. Until then it is out of sight. Afterwards it is back at the top of your inbox. The phone steps are in [Gmail snooze and Schedule send](/blog/gmail-snooze-and-schedule-send/).
+5. **Not relevant until later:** [snooze it](https://support.google.com/mail/answer/7622010?hl=en). Point to the email, click **Snooze** and choose a day and time. Until then it is out of sight. Afterward it is back at the top of your inbox. The phone steps are in [Gmail snooze and Schedule send](/blog/gmail-snooze-and-schedule-send/).
 
 Then work from the `action` label, not from the inbox. When a task is done, take the label off, or the list soon stops telling you anything.
 

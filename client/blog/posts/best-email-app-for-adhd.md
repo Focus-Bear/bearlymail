@@ -93,7 +93,7 @@ One caution. If the sentence ends "...feel sick about opening it", an app will n
 | Gmail settings | Built in | Starred-first layout, snooze, nudges | You have to set it up | Free |
 | Outlook settings | Built in | Focused Inbox, flags to To Do | Features differ by version | Included with your account |
 | Apple Mail | Built in on Apple devices | Automatic categories | AI features need newer devices | Included |
-| SaneBox | Add-on service | Moves low-priority mail out of the inbox | Another folder to glance at | From $7/month |
+| SaneBox | Add-on service | Moves low-priority mail out of the inbox | Another folder to glance at | From $5.42/month billed annually |
 | Boomerang | Add-on | Pauses the inbox, reminds you to follow up | Gmail and Outlook accounts only | Free tier; from $4.98/month billed annually ($14.98 for Google Workspace) |
 | Spark | Separate app | Sorts people from newsletters | Sender screening needs a paid plan | Free tier; Plus $10/month or $99/year |
 | HEY | Separate email service | Strong structure by default | New address, not a layer on Gmail | $99/year |
@@ -130,7 +130,7 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 ### SaneBox
 
-[SaneBox](https://www.sanebox.com/) connects to your mailbox and moves less important mail into separate folders, with a daily digest of what it moved. It also offers reminders when someone has not replied. It works with Gmail, Microsoft 365, iCloud, Yahoo and others. SaneBox gives a starting price of [$7 a month](https://blog.sanebox.com/2026/), with a 7-day trial.
+[SaneBox](https://www.sanebox.com/) connects to your mailbox and moves less important mail into separate folders, with a daily digest of what it moved. It also offers reminders when someone has not replied. It works with Gmail, Microsoft 365, iCloud, Yahoo and others. The cheapest plan, for one email account, is [$5.42 a month billed annually, or $9.49 month to month](https://www.sanebox.com/), with a 7-day trial.
 
 **Watch for:** the digest is one more thing to read. If you know you will skip it, put a daily look at the folder in your calendar until you trust the sorting.
 
@@ -215,6 +215,6 @@ Finish the sentence "My email goes wrong when I..." and change the one free sett
 - Mark, G., et al. (2016). [Email duration, batching and self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Microsoft. [Focused Inbox for Outlook](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) and [Microsoft To Do with flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).
-- SaneBox. [Product page](https://www.sanebox.com/) and [blog with starting price](https://blog.sanebox.com/2026/).
+- SaneBox. [Product page with prices](https://www.sanebox.com/).
 - Spark. [Product page](https://sparkmailapp.com/) and [pricing](https://sparkmailapp.com/pricing).
 - Superhuman. [Superhuman Mail](https://superhuman.com/products/mail) and [Mail plans](https://superhuman.com/plans/mail).

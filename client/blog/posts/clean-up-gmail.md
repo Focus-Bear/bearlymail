@@ -16,7 +16,7 @@ faq:
   - q: "How do I clean up thousands of emails in Gmail at once?"
     a: "Search for one group at a time, on a computer. For example, category:promotions older_than:6m lists old promotions. Read the first page, then check the Select box and follow the link that extends the selection from the page to the whole search. Choose Archive or Delete. If you skip the link, only the page you can see is cleared."
   - q: "What is the best way to clean up Gmail without losing important emails?"
-    a: "Archive old mail instead of deleting it. It leaves the inbox and stays in All Mail, where search can find it. Afterwards, search in:archive newer_than:14d for old threads that had a recent reply, and move those back to the inbox. Save deletion for groups you are sure about, such as expired promotions."
+    a: "Archive old mail instead of deleting it. It leaves the inbox and stays in All Mail, where search can find it. Afterward, search in:archive newer_than:14d for old threads that had a recent reply, and move those back to the inbox. Save deletion for groups you are sure about, such as expired promotions."
   - q: "Can I clean up Gmail on my phone?"
     a: "You can archive, delete and unsubscribe in the Gmail app, and swipe actions make that quick. The steps in this guide for selecting every matching conversation come from Google's instructions for a computer. For a big backlog, borrow a computer for half an hour, then use the phone for daily upkeep."
   - q: "Can I undo a bulk delete in Gmail?"
@@ -76,7 +76,7 @@ Searches 1 and 2 are the only deletions. Gmail puts [deals and marketing](https:
 
 Updates holds confirmations, statements and reminders. Archive those, because you may need a receipt next year.
 
-### Check for live threads afterwards
+### Check for live threads afterward
 
 Gmail matches individual messages, then acts on the whole conversation. That can sweep up two kinds of thread you wanted to keep:
 

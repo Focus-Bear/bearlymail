@@ -106,7 +106,7 @@ Press `j` to reach an email and `o` to open it. Then pick one outcome:
 | Not possible until a date | `b`, pick the time | Returns to the top then |
 | A thread you no longer need to follow | `m` | Future replies skip the inbox, with [a few exceptions](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop) |
 
-If you are still inside the conversation afterwards, press `u` to return to the list, then carry on with `j`.
+If you are still inside the conversation afterward, press `u` to return to the list, then carry on with `j`.
 
 Say you sit down to 60 new emails. The first pass takes out the newsletters, receipts and notifications with a run of `j` and `x` and one press of `e`. The second handles the short replies and stars the real work. Those stars are your list for the day, and `g` then `s` opens it.
 

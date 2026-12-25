@@ -5,7 +5,7 @@ date: 2026-12-25
 category: inbox-systems
 keyword: eisenhower matrix email
 keywords: [urgent vs important emails, eisenhower matrix for email, urgent important matrix, email priority matrix]
-imageAlt: "A stack of sticky note pads in red, yellow, green and orange"
+imageAlt: "A stack of colored paper pads in red, yellow, green and orange"
 takeaways:
   - "Urgent means a real deadline is close. Important means the outcome matters to your goals or to someone who depends on you."
   - "Four boxes, four actions: answer now, schedule, handle fast or hand off, archive."

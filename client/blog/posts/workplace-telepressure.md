@@ -150,7 +150,7 @@ For a fuller agreement, use the template in [team email norms](/blog/team-email-
 
 ## Where this advice does not fit
 
-- **Your job has a response target.** In support, dispatch or on-call work, speed is a requirement. Look at rotas, handovers and protected breaks instead of delay.
+- **Your job has a response target.** In support, dispatch or on-call work, speed is a requirement. Look at shift schedules, handovers and protected breaks instead of delay.
 - **The expectation is real and unreasonable.** Personal techniques will not solve a staffing or management problem. Keep a note of what is asked and when, and raise it with your manager or HR.
 - **You are new.** Faster replies in the first weeks can be a fair choice while you learn the norms. Set a date to revisit it.
 - **It is part of something bigger.** If worry about messages is disturbing your sleep, or you feel exhausted on most days, see a doctor or a therapist about it. This article is general information, not medical advice.

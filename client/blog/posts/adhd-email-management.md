@@ -163,7 +163,7 @@ It will. A deadline week, an illness or a stretch of low motivation, and the win
 1. Set a timer for ten minutes.
 2. Open the starred list only. Answer or un-star the top three.
 3. Search for mail from your manager, your closest colleagues and any client since the day you stopped. Search for "invoice" and "payment" too. Star what needs a reply.
-4. Archive anything older than two weeks that you have not starred. It stays searchable. Gmail archives whole conversations, so look through `in:archive newer_than:14d` afterwards and move any live thread back to the inbox.
+4. Archive anything older than two weeks that you have not starred. It stays searchable. Gmail archives whole conversations, so look through `in:archive newer_than:14d` afterward and move any live thread back to the inbox.
 5. Put tomorrow's first window back in the calendar.
 
 If the gap was longer than two weeks, skip step 4, because it would archive mail you have never seen. Use the [longer reset](/blog/adhd-unread-emails/) instead.

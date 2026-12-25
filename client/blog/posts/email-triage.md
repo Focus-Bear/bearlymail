@@ -8,7 +8,7 @@ keywords: [email triage meaning, email triage system, how to triage email, inbox
 imageAlt: "An empty wooden typesetter's case divided into many small compartments"
 featured: true
 takeaways:
-  - "Triage is sorting, not answering. Decide what each message needs, then do the work afterwards."
+  - "Triage is sorting, not answering. Decide what each message needs, then do the work afterward."
   - "Use five outcomes: now, today, later, waiting and gone. Every message gets exactly one."
   - "Clear the messages that need nothing first, so the ones that matter are easy to see."
   - "Judge urgency by deadline and consequence, not by the tone of the subject line."
@@ -120,7 +120,7 @@ Open each remaining message, read until you know what it needs, and choose one o
 
 ### Step 4: Do not reply, with one exception
 
-If a full answer takes less than two minutes, you may send it. That is [the two-minute rule](/blog/two-minute-rule-for-email/), and five such replies can use up the whole pass. If they keep stretching yours, drop the exception and answer them together afterwards.
+If a full answer takes less than two minutes, you may send it. That is [the two-minute rule](/blog/two-minute-rule-for-email/), and five such replies can use up the whole pass. If they keep stretching yours, drop the exception and answer them together afterward.
 
 ### Step 5: Write the next step on anything you keep
 
@@ -215,7 +215,7 @@ Try this at your next email session:
 4. Give each remaining message one of the five outcomes.
 5. Handle Now, close your inbox and start on Today.
 
-Afterwards, note which senders filled the Gone pile. Unsubscribe from or filter the three worst, and tomorrow's pass will be shorter. When sorting feels routine, build the rest of the habit with [Inbox Zero](/blog/inbox-zero/) or another of our [inbox systems](/blog/category/inbox-systems/).
+Afterward, note which senders filled the Gone pile. Unsubscribe from or filter the three worst, and tomorrow's pass will be shorter. When sorting feels routine, build the rest of the habit with [Inbox Zero](/blog/inbox-zero/) or another of our [inbox systems](/blog/category/inbox-systems/).
 
 ## Sources
 

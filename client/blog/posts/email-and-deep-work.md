@@ -7,28 +7,28 @@ keyword: email and deep work
 keywords: [email and productivity, focus time email, attention residue email, how to focus without checking email]
 imageAlt: "Black over-ear headphones resting on the corner of a white desk"
 takeaways:
-  - "Email gets in the way of deep work mainly by leaving unfinished business in your head."
-  - "Do your hardest work before you open the inbox, or leave a five-minute buffer between the two."
+  - "An open question from your inbox can follow you into the next task and drag on it."
+  - "Do your hardest work before you open the inbox. If you can't, put a hard stop and a five-minute buffer between the two."
   - "Before a focus session, write down when you will deal with each open email. A specific plan helps you let go of it."
   - "Copy what you need out of your inbox first, so the work itself never sends you back."
-  - "Start with one protected 60-minute session a day. Many jobs can't support more than one or two."
+  - "Begin with one protected 60-minute session a day, and tell people how to reach you if something can't wait."
 faq:
   - q: "Should I check email before deep work?"
-    a: "Preferably not. If you open email first, you may carry a half-answered question into the work that follows. When you have to look, keep it short, reply to anything quick, write down when you will handle the rest, and take five minutes away from the screen before you begin. That gives your attention a chance to move over."
+    a: "Preferably not. If you open email first, you may carry a half-answered question into the work that follows. When you have to look, set an end time, reply to anything quick, write down when you will handle the rest, and take five minutes away from the screen before you begin. That gives your attention a chance to move over."
   - q: "What is attention residue?"
-    a: "Attention residue is a term from psychologist Sophie Leroy's 2009 research. When you switch tasks, part of your attention stays with the previous one, especially if you left it unfinished, and your performance on the next task suffers. It describes a tendency seen in lab experiments. It doesn't come with a fixed number of minutes."
+    a: "Attention residue is researcher Sophie Leroy's name for what lingers when you switch tasks. Part of your attention stays with the previous one, especially if you left it unfinished, and you do worse on the next. She described it in 2009 after two lab experiments. It is a tendency, and it doesn't come with a fixed number of minutes."
   - q: "How long should a deep work session be without email?"
-    a: "Start with 60 minutes, which almost any job can absorb, and move to 90 if it goes well. The right length depends on how long colleagues can wait and how demanding the task is. Two hours without email is reasonable in many roles, provided people have another way to reach you when something is urgent."
+    a: "There is no proven length. Try 60 minutes and move to 90 if it goes well. The right answer depends on how long colleagues can wait and how demanding the task is. Two hours without email is reasonable in many roles, provided people have another way to reach you when something is urgent."
   - q: "Is email deep work or shallow work?"
-    a: "Most email is shallow work in Cal Newport's sense: useful, but not demanding. Some messages are an exception. A careful proposal, a difficult piece of feedback or a decision that affects a project needs real thought. Treat those as deep work, write them outside your inbox in a focus session, and paste the result in later."
+    a: "Routine email is shallow. Cal Newport defines deep work as focusing without distraction on a cognitively demanding task, and clearing an inbox rarely asks that of you. Some messages do: a careful proposal, a difficult piece of feedback, a decision that affects a project. Write those outside your inbox during a focus session, and paste the result in later."
 quote: "You can tell which days I made real progress by looking for one thing: at least two hours in a row without an interruption. It doesn't sound like much to ask of a workday. It's surprisingly hard to get."
 cta:
   heading: "Keep routine mail out of your focus session"
-  text: "With BearlyMail you choose two, three or four delivery times a day for non-urgent email. Set them for after your focus sessions, and the routine mail turns up once the hard work is done."
-  inline: "It is easier to leave the inbox alone when you know how urgent mail is handled. In BearlyMail, email scoring 75 or more out of 100 and new replies on threads you starred come through immediately. The rest waits for your next delivery time."
+  text: "Set BearlyMail's delivery times, two, three or four a day, to fall after your focus sessions. Non-urgent email is held until then, so the routine mail turns up once the hard work is done."
+  inline: "It is easier to leave the inbox alone when you know what happens to urgent mail. BearlyMail scores each message out of 100. Anything at 75 or above, and any new reply on a thread you starred, comes through without waiting for the next delivery."
 ---
 
-Email and deep work compete for the same attention, and email usually wins because it is easier. To protect your focus, do your most demanding work before you open the inbox, close email completely while you work, and write down a time for every open message so it stops tugging at you. One protected hour a day is enough to start.
+Email and deep work compete for the same attention, and the inbox is always the easier of the two to open. To protect your focus, do your most demanding work before you look at email, close the inbox completely while you work, and write down a time for every open message so it stops tugging at you. One protected hour a day is enough to start.
 
 ## Why email and deep work clash
 
@@ -44,23 +44,23 @@ An inbox is a list of unfinished things. A two-minute look can hand you five ope
 
 ### Alerts pull at you even when you ignore them
 
-A Florida State University [experiment](https://www.eurekalert.org/news-releases/595284) found that receiving a phone notification hurt performance on a task that demanded sustained attention, even when people didn't look at the phone. "I'll just ignore the banner" costs more than it seems to.
+In a [Florida State University experiment](https://www.eurekalert.org/news-releases/595284), people working on an attention task made more mistakes when a call or text came in on their own phone, even though they never touched it. The researchers' explanation is that an alert sets off stray thoughts. They didn't test email banners, but "I'll just ignore it" is a weaker plan than it sounds.
 
 ### Short trips turn into long ones
 
-Researchers who [logged 27 office workers for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent nearly 10 minutes on the diversion on average, then another 10 to 15 minutes before getting back to focused work on the original task. That data is from the mid-2000s, it comes from one organization, and some of the time was people choosing to do other things. We go through the numbers behind claims like this in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
+In the mid-2000s, researchers [tracked 27 office workers' computers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) for two weeks. On average, going to look at a new email took people away for nearly 10 minutes, and it was another 10 to 15 before the original task was properly under way again. Some of that was people choosing to do other things. [The real cost of email interruptions](/blog/cost-of-email-interruptions/) goes through this study and the famous "23 minutes to refocus" claim.
 
 ## What the evidence doesn't show
 
 It would be easy to stop there and call email the enemy of good work. The research is less tidy.
 
-- **Interruptions don't always damage the work.** In a [lab study of 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), mostly students, participants wrote an essay while eight emails arrived either all together or one at a time. The pattern made no difference to the number of writing errors in the essay.
+- **Interruptions don't always damage the work.** Two lab experiments that counted writing errors found no clear rise when people were interrupted. Both are covered in the article linked above.
 - **Leroy's experiments weren't about email.** They used lab tasks. Applying the idea to your inbox is reasonable, but it is an extension.
-- **Protecting focus has costs of its own.** In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), blocking online distractions raised self-rated focus and productivity. People who already felt in control of their work also reported more workload, and more stress from working longer without breaks.
+- **Protecting focus has costs of its own.** In 2018, researchers reported on 32 office workers who used [software that blocked online distractions](https://doi.org/10.1145/3173574.3173666) for a week. Overall, they rated their focus and productivity higher. Those who already felt in control of their work also reported a heavier workload, and more stress from going longer without a break.
 
-So you have good reasons to try this, and no guarantee. Compare what you finish over two weeks with and without a protected hour.
+So you have good reasons to try this, and no guarantee. Run a protected hour for two weeks and compare what you finished with the two weeks before.
 
-It is also worth being fair to email itself. In his later book, [A World Without Email](https://calnewport.com/a-world-without-email/), Newport aims his criticism at a way of working he calls the "hyperactive hive mind": constant, unscheduled messages that keep everyone half-available all day. If your team works like that, moving to a chat app won't help, and personal habits will only take you part of the way.
+In fairness to email, the trouble is often how a whole workplace uses it. Newport's later book, [A World Without Email](https://calnewport.com/a-world-without-email/), takes aim at what he calls the ["hyperactive hive mind"](https://www.city-journal.org/article/inboxed), where work runs on back-and-forth messages that nobody scheduled. If your team operates like that, moving to a chat app won't help, and personal habits will only take you part of the way.
 
 ## How to set up an email-free focus session
 
@@ -68,7 +68,7 @@ It is also worth being fair to email itself. In his later book, [A World Without
 
 Choose one task and write its first step: "Draft section two, starting from the budget table." A vague session ("work on the report") leaves room for email to look like the more useful option.
 
-If you can, put the session before your first look at the inbox. You start with nothing left over. The trade-offs are covered in [should you check email first thing in the morning](/blog/checking-email-first-thing-in-the-morning/).
+If you can, put the session before your first look at the inbox, while there is nothing in your head to clear out. That doesn't suit every job, and our article on [checking email first thing in the morning](/blog/checking-email-first-thing-in-the-morning/) makes the case for both sides.
 
 ### 2. Pull what you need out of the inbox
 
@@ -82,15 +82,19 @@ If you have already seen your inbox, take three minutes and write down what is o
 > Room booking: ask Tom at lunch.
 > Invoice: Friday admin hour.
 
-If you only do one step on this list, do this one. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts during a later task, and making a specific plan for those goals removed the effect. The plan has to be real, with a time you intend to keep.
+If you only do one step on this list, do this one. It has [lab research behind it](https://pubmed.ncbi.nlm.nih.gov/21688924/). A goal people hadn't met kept intruding while they tried to read something else, until they were allowed to plan exactly how they would meet it. It worked for the people who meant the plan, so write down times you intend to keep.
 
 ### 4. Close it properly
 
-Quit the mail app, close the tab, and silence your phone. On Windows 11, a [focus session](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) turns on Do not disturb and hides taskbar badges for the length of time you set. Put the phone where you can hear a call from someone who really needs you, but can't see the screen.
+Quit the mail app and close the tab. On a Windows 11 PC, start a [focus session](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) for the length you want. By default it switches on Do not disturb and clears the badges from your taskbar until the time is up.
 
-### 5. Leave a buffer
+Your phone needs a mode that blocks alerts without blocking emergencies. On an iPhone, go to **Settings** > **Focus**, choose a Focus and tap **People**. There you can [name the people who get through](https://support.apple.com/guide/iphone/allow-or-silence-notifications-for-a-focus-iph21d43af5b/ios), and allow anyone who calls twice within three minutes. Then put the phone where you can hear it but can't see the screen.
 
-Take five minutes between email and the hard task. Fill a glass of water, read over yesterday's last paragraph, or sketch the next step on paper. You are giving your attention time to leave the inbox before you ask it to do something difficult.
+### 5. Set a hard stop, then a short buffer
+
+When email has to come first, give it an end time you can't slide past, such as 9:20 for a session that starts at 9:30. In Leroy's experiments, finishing a task was not enough to free people's attention. They moved on better when they had finished it under time pressure.
+
+Then take five minutes before the hard task. Fill a glass of water, read over yesterday's last paragraph, or sketch the next step on paper. We haven't seen the buffer itself tested, but it costs little and marks where one job ends and the next begins.
 
 ### 6. Catch stray thoughts on paper
 
@@ -107,19 +111,19 @@ The simplest approach is to keep the two apart. Pick the pattern closest to your
 | Pattern | How it works | Suits |
 | --- | --- | --- |
 | Deep first | Focus from 9:00 to 11:00, first email check at 11:00 | People whose mornings are quiet and whose colleagues can wait |
-| Quick scan first | 10 minutes to look for true emergencies, park the rest, then focus from 9:30 | People who can't relax until they have looked |
+| Quick scan first | Look for true emergencies from 9:00, park everything else by 9:20, focus from 9:30 | People who can't relax until they have looked |
 | Midday session | Email at the start of the day, focus during a quiet lunchtime or early afternoon | Managers with busy mornings |
 | One deep day | One meeting-light day a week with two email checks | Roles where most days belong to other people |
 
 <!-- quote -->
 
-Then give the rest of your email a home. Two to four set sessions are plenty for most desk jobs. [Email time blocking](/blog/email-time-blocking/) shows how to size them, and [email batching](/blog/email-batching/) covers how to run each one.
+Then give your other email a home, in two to four set sessions a day. [Email time blocking](/blog/email-time-blocking/) shows how to size them, and [email batching](/blog/email-batching/) covers how to run each one.
 
-If you worry about missing something while the inbox is closed, set VIP alerts for two or three senders in your mail app. A silent phone then means none of them has written.
+If you worry about missing something while the inbox is closed, leave a way in for two or three people. Some mail apps can alert you to chosen senders only, and [email notification best practices](/blog/email-notification-best-practices/) covers the options. Allow that app in your phone's Focus too, or its alerts will be silenced with all the others. Ask one of those people to send you a test. Once it works, a quiet phone means none of them has written.
 
 ## Defend the session without annoying anyone
 
-An email-free hour only works if the people around you can live with it.
+An email-free hour only works if the people around you can live with it. If your manager expects quick answers, agree on the hour with them before you try it.
 
 **Tell them the end time.** "I'm offline until 11" is easier to accept than "I'm focusing", because it answers the question they care about.
 
@@ -139,7 +143,7 @@ Some jobs are made of short, responsive work, and doing that well takes skill to
 
 The same goes for a day when something important is moving fast. Watch the inbox, and go back to your sessions tomorrow.
 
-And if you struggle to focus even with email closed, look at sleep, workload and noise before you blame yourself. If concentration problems are lasting and affect your daily life, that is worth raising with a doctor. This article is general information, not medical advice.
+And if you struggle to focus even with email closed, look at sleep, workload and noise before you blame yourself. If concentration problems last and affect your daily life, talk to a doctor.
 
 ## Try one session tomorrow
 
@@ -150,14 +154,15 @@ The setup takes about five minutes, so do it now:
 3. Block 60 minutes before your first email check.
 4. Tell one colleague when you will be back.
 
-Afterward, write down what you finished. Repeat it for two weeks, then decide whether to lengthen it.
+Afterward, write down what you finished. When you have two weeks of those notes, decide whether to lengthen the session, move it or drop it.
 
 There is more on this in our [focus and batching guides](/blog/category/focus-and-batching/).
 
 ## Sources
 
-- Akbar, F., et al. (2019). [Email Makes You Sweat: Examining Email Interruptions and Stress Using Thermal Imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019.
+- Apple. [Allow or silence notifications for a Focus on iPhone](https://support.apple.com/guide/iphone/allow-or-silence-notifications-for-a-focus-iph21d43af5b/ios). iPhone User Guide.
 - Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
+- Jones, B. (2021). [Inboxed](https://www.city-journal.org/article/inboxed). City Journal. A review of Newport's A World Without Email.
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.
 - Mark, G., Czerwinski, M., & Iqbal, S. T. (2018). [Effects of Individual Differences in Blocking Workplace Distractions](https://doi.org/10.1145/3173574.3173666). Proceedings of CHI 2018.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.

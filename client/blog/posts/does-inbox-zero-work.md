@@ -60,7 +60,7 @@ That favors getting through a lot of messages in little time, then stopping. It 
 
 Inbox Zero asks you to decide the next step for each email even when you cannot do the work yet. Lab experiments by [Masicampo and Baumeister (2011)](https://pubmed.ncbi.nlm.nih.gov/21688924/) offer some support. An unfinished goal gave people intrusive thoughts while they were reading and made them worse at solving anagrams. Once they had made a specific plan for the goal, both effects went away, although the goal itself was still unfinished.
 
-The participants were students doing lab tasks, not workers with inboxes. If the effect carries over, "reply to Dana on Thursday after the budget meeting" should sit more quietly in your mind than a flag with no plan attached.
+Most of the participants were students, and none of the tasks involved an inbox. If the effect carries over, "reply to Dana on Thursday after the budget meeting" should sit more quietly in your mind than a flag with no plan attached.
 
 ## The case against Inbox Zero
 
@@ -83,7 +83,7 @@ Mann's series also told people to check on a schedule and keep email closed in b
 - **Less stress in one experiment.** [124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), about two thirds of them students, spent one week limited to three checks a day and another checking as often as they could. They felt less stressed in the limited week, though most found it hard to stick to.
 - **No difference in everyday habits.** In the 40-person study above, people who already clustered their email into a few sessions were no less stressed than the others. On email-heavy days, though, they judged themselves more productive.
 - **It depends on who you are.** In a [lab experiment with 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), getting emails in one batch was no more or less stressful overall than getting them one by one. Within the batch group, people who scored high on neuroticism (a tendency to worry) were more stressed than people who scored low.
-- **It depends on where you work.** A [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four teams to batch for a month and left three teams alone, choosing them by location and not at random. Email interrupted the batching teams less, and they were less emotionally exhausted when the month ended. The gain was larger for people with heavy inboxes, and for people who felt no pressure to answer instantly. Two weeks later it had faded.
+- **It depends on where you work.** A [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged four teams to batch for a month and left three teams alone, choosing them by location and not at random. Email interrupted the batching teams a little less, and they were less emotionally exhausted when the month ended. The gain was larger for people with heavy inboxes, and for people who felt no pressure to answer instantly. Two weeks later it had faded.
 - **Time saved has barely been studied.** A pilot with [seven academics](https://doi.org/10.14236/ewic/hci2013.29) hinted that one session a day might cut total time on email. Seven people cannot settle it.
 
 Schedules, and what to do about urgent mail, are in our guide to [email batching](/blog/email-batching/).

@@ -138,7 +138,7 @@ Monthly prices are multiplied by 12, before tax. Paying by the month costs more:
 
 Some free tools are paid for with data taken from commercial emails such as receipts. That can be a fair trade if you know about it.
 
-- **[Edison Mail](https://www.edisonmail.com/privacy)** says it processes commercial emails, removes identifying details and sells that data to business subscribers. You can opt out in the app settings.
+- **[Edison Mail](https://www.edisonmail.com/privacy)** says it processes commercial emails, removes identifying details and sells that data to business subscribers. You can opt out in the app settings. The policy sets tighter limits for personal Gmail accounts connected through Google's official route, but not for accounts added with an app password.
 - **[Unroll.Me](https://unroll.me/your-data)** is owned by NielsenIQ and says commercial-email data feeds its market-research products. The US Federal Trade Commission alleged that it had misled people about how it reads and uses their email, and [finalized a settlement](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) in December 2019.
 
 Whatever you connect, ask three questions: does it read message content or only sender and date, how long does it keep the data, and how do you revoke access? Our [email privacy checklist](/blog/ai-email-privacy/) covers these in more depth.

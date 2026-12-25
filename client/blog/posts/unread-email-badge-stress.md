@@ -66,7 +66,7 @@ It was a single click on a picture. It cannot tell you what people do on their o
 
 ### It looks like a list of unfinished things
 
-A badge says "4,212 things" and gives you no next step. In a set of [lab experiments by E. J. Masicampo and Roy Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/), goals that people had not finished kept coming to mind while they read something unrelated. Making a specific plan for the goal stopped it. Those were lab tasks with students, and nobody has run the same test on inboxes.
+A badge says "4,212 things" and gives you no next step. In a set of [lab experiments by E. J. Masicampo and Roy Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/), goals that people had not finished kept coming to mind while they read something unrelated. Making a specific plan for the goal stopped it. Most of those people were students, the tasks had nothing to do with email, and we know of no such test on inboxes.
 
 You may have seen this explained by the "Zeigarnik effect", the idea that we remember unfinished tasks better than finished ones. A [2025 meta-analysis](https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html) found no overall memory advantage of that kind. What it did find was a general tendency to go back to interrupted tasks. That fits a badge fairly well: you may not remember what is in there, and you still feel drawn to open it.
 

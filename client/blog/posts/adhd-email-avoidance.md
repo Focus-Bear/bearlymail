@@ -49,7 +49,7 @@ Several email problems look the same from the outside. Find the row that sounds 
 
 ## Why ADHD email avoidance happens
 
-Put off something unpleasant and you feel better at once. The bill comes later, addressed to your future self. Procrastination researchers Fuschia Sirois and Timothy Pychyl call this [short-term mood repair](https://eprints.whiterose.ac.uk/id/eprint/91793/). Their paper is a theoretical review of procrastination in general, and we could find no solid study of email avoidance, with or without ADHD. The pattern still describes a dodged inbox well:
+Put off something unpleasant and you feel better at once. The bill comes later, addressed to your future self. Procrastination researchers Fuschia Sirois and Timothy Pychyl call this [short-term mood repair](https://eprints.whiterose.ac.uk/id/eprint/91793/). Their paper is a theoretical review of procrastination in general. We found very little research on avoiding email, and none of it in adults with ADHD. The pattern still describes a dodged inbox well:
 
 1. **Trigger.** You think about email, see the unread count, or remember one specific message.
 2. **Feeling.** Dread, guilt, shame or a vague sense of threat.

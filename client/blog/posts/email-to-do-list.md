@@ -56,7 +56,7 @@ Stars, flags and unread markers all say the same thing: this is unfinished. Rese
 
 E. J. Masicampo and Roy Baumeister tested this in [several lab experiments published in 2011](https://pubmed.ncbi.nlm.nih.gov/21688924/). They got people thinking about a goal they had not met, then gave them something unrelated to do. The goal got in the way. It turned up in people's thoughts as they read, and they did worse on an anagram test. Others were first allowed to make a specific plan for their goal. For them the interference disappeared, although the goal was no closer to being met.
 
-The participants were students doing set tasks, nobody tested an inbox, and the plan helped people who were in earnest about it. Writing a line on a list guarantees nothing. What the study does suggest is what the line should contain, which is an action and a time. "Read the Hartley proposal, Thursday at 10" is settled. A starred email from Hartley is still a question.
+Most of the participants were students, nobody tested an inbox, and the plan helped people who were in earnest about it. Writing a line on a list guarantees nothing. What the study does suggest is what the line should contain, which is an action and a time. "Read the Hartley proposal, Thursday at 10" is settled. A starred email from Hartley is still a question.
 
 ## When using the inbox as a list is fine
 

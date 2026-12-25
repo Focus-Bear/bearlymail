@@ -148,7 +148,7 @@ Allen notes that some people edit the subject lines of stored emails to show the
 
 There is some evidence behind this step. In 2011, E. J. Masicampo and Roy Baumeister published [a set of lab experiments on unfinished goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). An open goal kept interrupting people's thoughts while they read an unrelated text, and in another experiment it hurt their scores on word puzzles. When people were allowed to plan exactly how they would reach the goal, the interference stopped, with the goal itself still not met. The plan had to be meant. Those who later carried it out were the ones whose minds had gone quiet.
 
-Two cautions apply. The participants were students in a laboratory with no inbox in sight, so this is a reason to try the habit and not proof that it works for email. And it was the plan that helped, not the filing. Dragging a message into @Action only moves it. "Call Omar about the notice period, Thursday after lunch" is a plan.
+Two cautions apply. Most of the participants were students, and there was no inbox in sight, so this is a reason to try the habit and not proof that it works for email. And it was the plan that helped, not the filing. Dragging a message into @Action only moves it. "Call Omar about the notice period, Thursday after lunch" is a plan.
 
 <!-- quote -->
 

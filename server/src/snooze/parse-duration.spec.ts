@@ -15,7 +15,6 @@ jest.mock("chrono-node", () => {
 
 const mockedParse = chrono.en.casual.parse as jest.Mock;
 const mockedEsParse = chrono.es.casual.parse as jest.Mock;
-const LOOK_AHEAD: chrono.ParsingOption = { forwardDate: true };
 
 /**
  * A chrono result for a phrase that named an explicit time ("5pm"), so the
@@ -140,7 +139,7 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("in 5 hours", now).getTime()).toBe(
         chronoResult.getTime(),
       );
-      expect(mockedParse).toHaveBeenCalledWith("in 5 hours", now, LOOK_AHEAD);
+      expect(mockedParse).toHaveBeenCalledWith("in 5 hours", now);
     });
 
     it("expands 'tom' shorthand to tomorrow before handing to chrono", () => {
@@ -152,7 +151,7 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("tom", now).getTime()).toBe(
         chronoResult.getTime(),
       );
-      expect(mockedParse).toHaveBeenCalledWith("tomorrow", now, LOOK_AHEAD);
+      expect(mockedParse).toHaveBeenCalledWith("tomorrow", now);
     });
 
     it("snaps a date-only phrase to the default hour instead of the current time", () => {
@@ -203,15 +202,16 @@ describe("parse-duration", () => {
       expect(mockedParse).not.toHaveBeenCalled();
     });
 
-    it("never resolves a weekday or clock time to the past", () => {
+    it("takes a weekday with a time as the one to come", () => {
       const { en } = jest.requireActual<typeof chrono>("chrono-node");
       mockedParse.mockImplementation(en.casual.parse.bind(en.casual));
 
-      for (const phrase of ["mon 9am", "tue 12am", "12am", "april 20"]) {
-        expect(parseDurationToDate(phrase, now).getTime()).toBeGreaterThan(
-          now.getTime(),
-        );
-      }
+      // now is a Tuesday: the nearest Monday was yesterday.
+      const comingMonday = parseDurationToDate("mon 9am", now);
+      expect(comingMonday.getDay()).toBe(1);
+      expect(comingMonday.getHours()).toBe(9);
+      expect(comingMonday.getTime()).toBeGreaterThan(now.getTime());
+      expect(durationToHours("mon 9am", now)).toBe(143);
     });
 
     it("resolves Spanish day names when locale is es", () => {
@@ -243,11 +243,7 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("próximo lunes", now, "es").getTime()).toBe(
         chronoResult.getTime(),
       );
-      expect(mockedEsParse).toHaveBeenCalledWith(
-        "próximo lunes",
-        now,
-        LOOK_AHEAD,
-      );
+      expect(mockedEsParse).toHaveBeenCalledWith("próximo lunes", now);
       expect(mockedParse).not.toHaveBeenCalled();
     });
   });

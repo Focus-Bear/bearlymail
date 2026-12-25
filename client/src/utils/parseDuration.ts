@@ -18,10 +18,6 @@ const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
   es: chrono.es.casual,
 };
 
-// By default chrono picks the nearest match, which can be in the past: "Mon
-// 9am" typed on a Wednesday was two days ago, and the snooze ended at once.
-const CHRONO_OPTIONS: chrono.ParsingOption = { forwardDate: true };
-
 const DAYS_IN_WEEK = 7;
 const DEFAULT_SNOOZE_HOUR = 8;
 const NOON_HOUR = 12;
@@ -155,6 +151,21 @@ const snapDateOnlyResultToDefaultHour = (result: chrono.ParsedResult, now: Date)
   return parsed;
 };
 
+/**
+ * chrono takes a weekday as the nearest one, so "Mon 9am" typed on a Wednesday
+ * was two days ago; people mean the one to come. A clock time on its own ("1pm"
+ * typed at 3pm) stays in the past, so a form can say that it has passed.
+ */
+const moveToComingWeekday = (date: Date, result: chrono.ParsedResult, now: Date): Date => {
+  const isWeekdayOnly = result.start.isCertain('weekday') && !result.start.isCertain('day');
+  if (!isWeekdayOnly || date > now) {
+    return date;
+  }
+  const comingWeekday = new Date(date);
+  comingWeekday.setDate(date.getDate() + DAYS_IN_WEEK);
+  return comingWeekday;
+};
+
 export function parseDurationToDate(
   duration: string,
   now: Date = new Date(),
@@ -209,9 +220,9 @@ export function parseDurationToDate(
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
-  const [result] = parser.parse(normalized, now, CHRONO_OPTIONS);
+  const [result] = parser.parse(normalized, now);
   if (result) {
-    return snapDateOnlyResultToDefaultHour(result, now);
+    return moveToComingWeekday(snapDateOnlyResultToDefaultHour(result, now), result, now);
   }
 
   return null;

@@ -35,10 +35,6 @@ const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
   es: chrono.es.casual,
 };
 
-// By default chrono picks the nearest match, which can be in the past: "Mon
-// 9am" typed on a Wednesday was two days ago, and the snooze ended at once.
-const CHRONO_OPTIONS: chrono.ParsingOption = { forwardDate: true };
-
 const RELATIVE_DURATION_REGEX = /^(\d+)\s*(mo|m|min|h|hr|d|w)$/;
 
 // Day-of-month shorthand chrono doesn't parse on its own: "15th", "the 15th",
@@ -175,6 +171,26 @@ function snapDateOnlyResultToDefaultHour(
 }
 
 /**
+ * chrono takes a weekday as the nearest one, so "Mon 9am" typed on a Wednesday
+ * was two days ago; people mean the one to come. A clock time on its own ("1pm"
+ * typed at 3pm) stays in the past, so a form can say that it has passed.
+ */
+function moveToComingWeekday(
+  date: Date,
+  result: ParsedResult,
+  now: Date,
+): Date {
+  const isWeekdayOnly =
+    result.start.isCertain("weekday") && !result.start.isCertain("day");
+  if (!isWeekdayOnly || date > now) {
+    return date;
+  }
+  const comingWeekday = new Date(date);
+  comingWeekday.setDate(date.getDate() + SNOOZE_CONSTANTS.DAYS_IN_WEEK);
+  return comingWeekday;
+}
+
+/**
  * Parses a free-text duration/time into an absolute Date.
  *
  * Supports the same syntax as the snooze input so that snooze and reply
@@ -250,9 +266,13 @@ export function parseDurationToDate(
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
-  const [result] = parser.parse(normalized, now, CHRONO_OPTIONS);
+  const [result] = parser.parse(normalized, now);
   if (result) {
-    return snapDateOnlyResultToDefaultHour(result, now);
+    return moveToComingWeekday(
+      snapDateOnlyResultToDefaultHour(result, now),
+      result,
+      now,
+    );
   }
 
   return new Date(now.getTime() + MILLISECONDS.HOUR);

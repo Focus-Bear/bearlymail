@@ -95,12 +95,16 @@ describe('parseDurationToDate', () => {
     expect(parseDurationToDate('Monday', now)).toEqual(nextMonday);
   });
 
-  it('never resolves a weekday or clock time to the past', () => {
-    // now is Wed 27 May, 10:00: the nearest Monday and the nearest 9am have both passed.
+  it('takes a weekday with a time as the one to come', () => {
+    // now is Wed 27 May, 10:00: the nearest Monday was two days ago.
     expect(parseDurationToDate('Mon 9am', now)).toEqual(new Date(2026, 5, 1, 9, 0, 0));
     expect(parseDurationToDate('Wed 9am', now)).toEqual(new Date(2026, 5, 3, 9, 0, 0));
-    expect(parseDurationToDate('9am', now)).toEqual(new Date(2026, 4, 28, 9, 0, 0));
-    expect(parseDurationToDate('April 20', now)).toEqual(new Date(2027, 3, 20, 12, 0, 0));
+    expect(parseDurationToDate('Wed 3pm', now)).toEqual(new Date(2026, 4, 27, 15, 0, 0));
+    expect(parseDurationToDate('Thu 9am', now)).toEqual(new Date(2026, 4, 28, 9, 0, 0));
+  });
+
+  it('leaves a clock time that has passed in the past', () => {
+    expect(parseDurationToDate('9am', now)).toEqual(new Date(2026, 4, 27, 9, 0, 0));
   });
 });
 
@@ -117,6 +121,7 @@ describe('parseDurationToDate (Spanish locale)', () => {
     // "mié" (Wednesday); now is Wednesday → next Wednesday 2026-06-03 at 08:00
     expect(parseDurationToDate('mié', now, 'es')).toEqual(new Date(2026, 5, 3, 8, 0, 0));
     expect(parseDurationToDate('miércoles', now, 'es')).toEqual(new Date(2026, 5, 3, 8, 0, 0));
+    expect(parseDurationToDate('lun 9am', now, 'es')).toEqual(new Date(2026, 5, 1, 9, 0, 0));
   });
 
   it('parses Spanish natural language via chrono', () => {

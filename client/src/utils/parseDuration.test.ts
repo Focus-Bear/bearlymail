@@ -64,6 +64,19 @@ describe('parseDurationToDate', () => {
     expect(parseDurationToDate('27th', now)).toEqual(new Date(2026, 5, 27, 8, 0, 0));
   });
 
+  it('keeps the day when a day of month comes with a time', () => {
+    expect(parseDurationToDate('the 15th 9am', now)).toEqual(new Date(2026, 5, 15, 9, 0, 0));
+    expect(parseDurationToDate('15th at 2:30pm', now)).toEqual(new Date(2026, 5, 15, 14, 30, 0));
+    expect(parseDurationToDate('on the 15th at noon', now)).toEqual(new Date(2026, 5, 15, 12, 0, 0));
+    // now is the 27th, 10:00: 3pm is still ahead today, 9am is not.
+    expect(parseDurationToDate('the 27th 3pm', now)).toEqual(new Date(2026, 4, 27, 15, 0, 0));
+    expect(parseDurationToDate('the 27th 9am', now)).toEqual(new Date(2026, 5, 27, 9, 0, 0));
+  });
+
+  it('leaves a day of month that names its month to chrono', () => {
+    expect(parseDurationToDate('15th of July 9am', now)).toEqual(new Date(2026, 6, 15, 9, 0, 0));
+  });
+
   it('skips months without the requested day', () => {
     // June has 30 days, so "31st" typed on 27 June lands on 31 July.
     const lateJune = new Date(2026, 5, 27, 10, 0, 0);

@@ -194,6 +194,22 @@ describe("parse-duration", () => {
       );
     });
 
+    it("keeps the day when a day of month comes with a time", () => {
+      const { en } = jest.requireActual<typeof chrono>("chrono-node");
+      mockedParse.mockImplementation(en.casual.parse.bind(en.casual));
+
+      // now is 26 May: the next 15th is in June.
+      const june15 = new Date(now);
+      june15.setMonth(5, 15);
+      june15.setHours(14, 30, 0, 0);
+      expect(parseDurationToDate("the 15th 2:30pm", now)).toEqual(june15);
+      expect(parseDurationToDate("15th at 2:30pm", now)).toEqual(june15);
+
+      const july15 = new Date(june15);
+      july15.setMonth(6, 15);
+      expect(parseDurationToDate("15th of July 2:30pm", now)).toEqual(july15);
+    });
+
     it("treats a day name in full like its abbreviation", () => {
       const nextMonday = parseDurationToDate("mon", now);
       expect(nextMonday.getDay()).toBe(1);

@@ -37,12 +37,23 @@ const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
 
 const RELATIVE_DURATION_REGEX = /^(\d+)\s*(mo|m|min|h|hr|d|w)$/;
 
+interface ClockTime {
+  hours: number;
+  minutes: number;
+}
+
+const DEFAULT_SNOOZE_TIME: ClockTime = {
+  hours: SNOOZE_CONSTANTS.DEFAULT_SNOOZE_HOUR,
+  minutes: 0,
+};
+
 // Day-of-month shorthand chrono doesn't parse on its own: "15th", "the 15th",
-// "on the 15th", "the 15". A bare number without "the" or a suffix is left
-// alone so it can't be mistaken for a duration or a time. Mirrors the client
-// parser (client/src/utils/parseDuration.ts).
+// "on the 15th", "the 15", with or without a time ("the 15th at 9am"). A bare
+// number without "the" or a suffix is left alone so it can't be mistaken for a
+// duration or a time. Mirrors the client parser
+// (client/src/utils/parseDuration.ts).
 const DAY_OF_MONTH_REGEX =
-  /^(?:on\s+)?(?:the\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{1,2})(?:st|nd|rd|th))$/;
+  /^(?:on\s+)?(?:the\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{1,2})(?:st|nd|rd|th))(?:\s+(?:at\s+)?(.+))?$/;
 const MIN_DAY_OF_MONTH = 1;
 /** A past or sub-hour follow-up target still schedules a follow-up an hour out. */
 const MIN_FOLLOW_UP_HOURS = 1;
@@ -88,11 +99,11 @@ function addMonths(from: Date, months: number): Date {
 }
 
 /**
- * Next occurrence of `day` at the default snooze hour: this month if that is
- * still ahead of `now`, otherwise the next month that actually has that day.
- * Returns null for a day outside 1–31.
+ * Next occurrence of `day` at `time`: this month if that is still ahead of
+ * `now`, otherwise the next month that actually has that day. Returns null for
+ * a day outside 1–31.
  */
-function nextDayOfMonth(now: Date, day: number): Date | null {
+function nextDayOfMonth(now: Date, day: number, time: ClockTime): Date | null {
   if (day < MIN_DAY_OF_MONTH || day > MAX_DAY_OF_MONTH) {
     return null;
   }
@@ -101,8 +112,8 @@ function nextDayOfMonth(now: Date, day: number): Date | null {
       now.getFullYear(),
       now.getMonth() + offset,
       day,
-      SNOOZE_CONSTANTS.DEFAULT_SNOOZE_HOUR,
-      0,
+      time.hours,
+      time.minutes,
       0,
       0,
     );
@@ -126,14 +137,45 @@ function findDayOfWeek(word: string, dayNames: string[]): number | undefined {
   return index === -1 ? undefined : index;
 }
 
-/** "15th" / "the 15th" / "on the 15th" / "the 15" → next such day, else null. */
-function parseDayOfMonth(normalized: string, now: Date): Date | null {
+/** "9am" / "2:30pm" → its hours and minutes; null when `text` says anything else. */
+function parseClockTime(
+  text: string,
+  now: Date,
+  parser: chrono.Chrono,
+): ClockTime | null {
+  const [result] = parser.parse(text, now);
+  const isClockTimeOnly =
+    result?.text === text &&
+    result.start.isCertain("hour") &&
+    !result.start.isCertain("day");
+  if (!isClockTimeOnly) {
+    return null;
+  }
+  const date = result.start.date();
+  return { hours: date.getHours(), minutes: date.getMinutes() };
+}
+
+/**
+ * "15th" / "the 15th" / "on the 15th" / "the 15" / "the 15th 9am" → next such
+ * day, else null. Left to chrono, "the 15th 9am" keeps the time and loses the day.
+ */
+function parseDayOfMonth(
+  normalized: string,
+  now: Date,
+  parser: chrono.Chrono,
+): Date | null {
   const match = normalized.match(DAY_OF_MONTH_REGEX);
   if (!match) {
     return null;
   }
-  const day = parseInt(match[1] ?? match[2], 10);
-  return nextDayOfMonth(now, day);
+  const [, dayAfterThe, dayWithSuffix, timeText] = match;
+  const time = timeText
+    ? parseClockTime(timeText, now, parser)
+    : DEFAULT_SNOOZE_TIME;
+  return (
+    time &&
+    nextDayOfMonth(now, parseInt(dayAfterThe ?? dayWithSuffix, 10), time)
+  );
 }
 
 function addCalendarDays(from: Date, days: number): Date {
@@ -200,7 +242,8 @@ function moveToComingWeekday(
  *     via chrono's locale-specific parser
  *   - relative durations ("4h", "90m", "3d", "2w")
  *   - months: "3mo" (use "mo" explicitly; bare "m" is always minutes)
- *   - day of month ("15th", "the 15th", "on the 15th") → next occurrence at the default hour
+ *   - day of month ("15th", "the 15th", "on the 15th") → next occurrence at the
+ *     default hour, or at the time that follows it ("the 15th 9am")
  *
  * Falls back to one hour from `now` when the input cannot be parsed.
  *
@@ -260,12 +303,12 @@ export function parseDurationToDate(
     }
   }
 
-  const dayOfMonth = parseDayOfMonth(normalized, now);
+  const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
+  const dayOfMonth = parseDayOfMonth(normalized, now, parser);
   if (dayOfMonth) {
     return dayOfMonth;
   }
 
-  const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
   const [result] = parser.parse(normalized, now);
   if (result) {
     return moveToComingWeekday(

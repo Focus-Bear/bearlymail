@@ -2,19 +2,25 @@ import * as chrono from 'chrono-node';
 
 import { MS_PER_DAY, MS_PER_HOUR, MS_PER_MINUTE } from 'constants/numbers';
 
-// Day names (accent-stripped, lowercase) per supported UI language. Mirrors the
-// server's parser (server/src/snooze/parse-duration.ts) so the preview matches
-// the follow-up time the backend will schedule.
-const DAY_NAMES_BY_LOCALE: { [locale: string]: { [day: string]: number } } = {
-  en: { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 },
-  es: { dom: 0, lun: 1, mar: 2, mie: 3, jue: 4, vie: 5, sab: 6 },
+// Day names (accent-stripped, lowercase) per supported UI language, in
+// Date.getDay() order. Mirrors the server's parser
+// (server/src/snooze/parse-duration.ts) so the preview matches the follow-up
+// time the backend will schedule.
+const DAY_NAMES_BY_LOCALE: { [locale: string]: string[] } = {
+  en: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
+  es: ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'],
 };
+const DAY_ABBREVIATION_LENGTH = 3;
 
 // chrono ships locale-specific parsers; fall back to the default (English) one.
 const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
   en: chrono.en.casual,
   es: chrono.es.casual,
 };
+
+// By default chrono picks the nearest match, which can be in the past: "Mon
+// 9am" typed on a Wednesday was two days ago, and the snooze ended at once.
+const CHRONO_OPTIONS: chrono.ParsingOption = { forwardDate: true };
 
 const DAYS_IN_WEEK = 7;
 const DEFAULT_SNOOZE_HOUR = 8;
@@ -99,6 +105,12 @@ function nextDayOfMonth(now: Date, day: number): Date | null {
   return null;
 }
 
+/** "Mon" or "Monday" → 1; undefined when the word is not a day name. */
+function findDayOfWeek(word: string, dayNames: string[]): number | undefined {
+  const index = dayNames.findIndex(name => word === name || word === name.slice(0, DAY_ABBREVIATION_LENGTH));
+  return index === -1 ? undefined : index;
+}
+
 /** "15th" / "the 15th" / "on the 15th" / "the 15" → next such day, else null. */
 function parseDayOfMonth(normalized: string, now: Date): Date | null {
   const match = normalized.match(DAY_OF_MONTH_REGEX);
@@ -156,7 +168,7 @@ export function parseDurationToDate(
 
   const base = baseLocale(locale);
   const dayNames = DAY_NAMES_BY_LOCALE[base] ?? DAY_NAMES_BY_LOCALE.en;
-  const targetDay = dayNames[deaccent(normalized)];
+  const targetDay = findDayOfWeek(deaccent(normalized), dayNames);
   if (targetDay !== undefined) {
     const currentDay = now.getDay();
     let daysUntil = targetDay - currentDay;
@@ -197,7 +209,7 @@ export function parseDurationToDate(
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
-  const [result] = parser.parse(normalized, now);
+  const [result] = parser.parse(normalized, now, CHRONO_OPTIONS);
   if (result) {
     return snapDateOnlyResultToDefaultHour(result, now);
   }

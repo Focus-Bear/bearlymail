@@ -15,6 +15,7 @@ jest.mock("chrono-node", () => {
 
 const mockedParse = chrono.en.casual.parse as jest.Mock;
 const mockedEsParse = chrono.es.casual.parse as jest.Mock;
+const LOOK_AHEAD: chrono.ParsingOption = { forwardDate: true };
 
 /**
  * A chrono result for a phrase that named an explicit time ("5pm"), so the
@@ -139,7 +140,7 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("in 5 hours", now).getTime()).toBe(
         chronoResult.getTime(),
       );
-      expect(mockedParse).toHaveBeenCalledWith("in 5 hours", now);
+      expect(mockedParse).toHaveBeenCalledWith("in 5 hours", now, LOOK_AHEAD);
     });
 
     it("expands 'tom' shorthand to tomorrow before handing to chrono", () => {
@@ -151,7 +152,7 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("tom", now).getTime()).toBe(
         chronoResult.getTime(),
       );
-      expect(mockedParse).toHaveBeenCalledWith("tomorrow", now);
+      expect(mockedParse).toHaveBeenCalledWith("tomorrow", now, LOOK_AHEAD);
     });
 
     it("snaps a date-only phrase to the default hour instead of the current time", () => {
@@ -194,6 +195,25 @@ describe("parse-duration", () => {
       );
     });
 
+    it("treats a day name in full like its abbreviation", () => {
+      const nextMonday = parseDurationToDate("mon", now);
+      expect(nextMonday.getDay()).toBe(1);
+      expect(nextMonday.getTime()).toBeGreaterThan(now.getTime());
+      expect(parseDurationToDate("Monday", now)).toEqual(nextMonday);
+      expect(mockedParse).not.toHaveBeenCalled();
+    });
+
+    it("never resolves a weekday or clock time to the past", () => {
+      const { en } = jest.requireActual<typeof chrono>("chrono-node");
+      mockedParse.mockImplementation(en.casual.parse.bind(en.casual));
+
+      for (const phrase of ["mon 9am", "tue 12am", "12am", "april 20"]) {
+        expect(parseDurationToDate(phrase, now).getTime()).toBeGreaterThan(
+          now.getTime(),
+        );
+      }
+    });
+
     it("resolves Spanish day names when locale is es", () => {
       // "lun" is Monday.
       const result = parseDurationToDate("lun", now, "es");
@@ -223,7 +243,11 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("próximo lunes", now, "es").getTime()).toBe(
         chronoResult.getTime(),
       );
-      expect(mockedEsParse).toHaveBeenCalledWith("próximo lunes", now);
+      expect(mockedEsParse).toHaveBeenCalledWith(
+        "próximo lunes",
+        now,
+        LOOK_AHEAD,
+      );
       expect(mockedParse).not.toHaveBeenCalled();
     });
   });

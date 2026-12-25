@@ -4,18 +4,40 @@ import * as chrono from "chrono-node";
 import { SNOOZE_CONSTANTS } from "../constants/snooze-constants";
 import { MILLISECONDS } from "../constants/time-constants";
 
-// Day names (accent-stripped, lowercase) per supported UI language. English is
-// the default; Spanish mirrors the locales the client ships translations for.
-const DAY_NAMES_BY_LOCALE: { [locale: string]: { [day: string]: number } } = {
-  en: { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 },
-  es: { dom: 0, lun: 1, mar: 2, mie: 3, jue: 4, vie: 5, sab: 6 },
+// Day names (accent-stripped, lowercase) per supported UI language, in
+// Date.getDay() order. English is the default; Spanish mirrors the locales the
+// client ships translations for.
+const DAY_NAMES_BY_LOCALE: { [locale: string]: string[] } = {
+  en: [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+  ],
+  es: [
+    "domingo",
+    "lunes",
+    "martes",
+    "miercoles",
+    "jueves",
+    "viernes",
+    "sabado",
+  ],
 };
+const DAY_ABBREVIATION_LENGTH = 3;
 
 // chrono ships locale-specific parsers; fall back to the default (English) one.
 const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
   en: chrono.en.casual,
   es: chrono.es.casual,
 };
+
+// By default chrono picks the nearest match, which can be in the past: "Mon
+// 9am" typed on a Wednesday was two days ago, and the snooze ended at once.
+const CHRONO_OPTIONS: chrono.ParsingOption = { forwardDate: true };
 
 const RELATIVE_DURATION_REGEX = /^(\d+)\s*(mo|m|min|h|hr|d|w)$/;
 
@@ -100,6 +122,14 @@ function nextDayOfMonth(now: Date, day: number): Date | null {
   return null;
 }
 
+/** "Mon" or "Monday" → 1; undefined when the word is not a day name. */
+function findDayOfWeek(word: string, dayNames: string[]): number | undefined {
+  const index = dayNames.findIndex(
+    (name) => word === name || word === name.slice(0, DAY_ABBREVIATION_LENGTH),
+  );
+  return index === -1 ? undefined : index;
+}
+
 /** "15th" / "the 15th" / "on the 15th" / "the 15" → next such day, else null. */
 function parseDayOfMonth(normalized: string, now: Date): Date | null {
   const match = normalized.match(DAY_OF_MONTH_REGEX);
@@ -149,7 +179,7 @@ function snapDateOnlyResultToDefaultHour(
  *
  * Supports the same syntax as the snooze input so that snooze and reply
  * follow-up reminders behave identically:
- *   - day names ("mon"/"lun", "wed"/"mié") → next occurrence at the default hour
+ *   - day names ("mon"/"monday"/"lun", "wed"/"mié") → next occurrence at the default hour
  *   - natural language ("tomorrow", "5pm", "next Monday" / "mañana", "próximo lunes")
  *     via chrono's locale-specific parser
  *   - relative durations ("4h", "90m", "3d", "2w")
@@ -175,7 +205,7 @@ export function parseDurationToDate(
   const base = baseLocale(locale);
   const dayNames = DAY_NAMES_BY_LOCALE[base] ?? DAY_NAMES_BY_LOCALE.en;
 
-  const targetDay = dayNames[deaccent(normalized)];
+  const targetDay = findDayOfWeek(deaccent(normalized), dayNames);
   if (targetDay !== undefined) {
     const currentDay = now.getDay();
     let daysUntil = targetDay - currentDay;
@@ -220,7 +250,7 @@ export function parseDurationToDate(
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
-  const [result] = parser.parse(normalized, now);
+  const [result] = parser.parse(normalized, now, CHRONO_OPTIONS);
   if (result) {
     return snapDateOnlyResultToDefaultHour(result, now);
   }

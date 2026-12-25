@@ -92,7 +92,7 @@ Four rules will settle most of it.
 
 **Leave a gap before you finish work.** End the last block at least 15 minutes before you leave, so a surprise at 4:45 has somewhere to go.
 
-Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://www.paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers prefer units of half a day at least. He was writing about meetings, but the same logic can be applied to email. If you make things, use two blocks and put them where a long stretch ends anyway, such as just before lunch and late in the afternoon. If you manage people, tuck several short ones between meetings.
+Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers prefer units of half a day at least. He was writing about meetings, but the same logic can be applied to email. If you make things, use two blocks and put them where a long stretch ends anyway, such as just before lunch and late in the afternoon. If you manage people, tuck several short ones between meetings.
 
 <!-- quote -->
 
@@ -182,7 +182,7 @@ You can find more ways to structure your day in our [focus and batching guides](
 
 ## Sources
 
-- Graham, P. (2009). [Maker's Schedule, Manager's Schedule](https://www.paulgraham.com/makersschedule.html).
+- Graham, P. (2009). [Maker's Schedule, Manager's Schedule](https://paulgraham.com/makersschedule.html).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Newport, C. (2013). [Deep Habits: The Importance of Planning Every Minute of Your Work Day](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/).
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions, 27, 100494.

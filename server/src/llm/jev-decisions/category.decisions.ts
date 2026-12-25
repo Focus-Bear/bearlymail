@@ -2,7 +2,7 @@ import {
   JEV_DECISION_KINDS,
   JEV_DECISIONS,
 } from "../../constants/jev.constants";
-import type { JevAnswer } from "../jev-system-one";
+import { type JevAnswer, JevUnsupportedRequestError } from "../jev-system-one";
 import {
   chosen,
   formatConfidence,
@@ -43,7 +43,9 @@ export const CATEGORY_DECISIONS: Pick<JevDecisionRegistry, CategoryKinds> = {
     questions: ({ categories }) => {
       const pairs = categoryPairs(categories.length);
       if (!pairs.length || pairs.length > JEV_DECISIONS.MAX_QUESTIONS)
-        throw new Error("Unsupported category count for pairwise comparison");
+        throw new JevUnsupportedRequestError(
+          "Unsupported category count for pairwise comparison",
+        );
       return Object.fromEntries(
         pairs.map(([first, second]) => [
           pairKey(first, second),

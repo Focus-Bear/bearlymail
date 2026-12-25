@@ -128,6 +128,9 @@ export class JevHttpError extends Error {
 /** A 2xx TypeSafe response that does not answer the questions asked. Messages are fixed text, never response content. */
 export class JevResponseFormatError extends Error {}
 
+/** A question Jev can't take, so nothing was sent to TypeSafe. Messages are fixed text, never request content. */
+export class JevUnsupportedRequestError extends Error {}
+
 /**
  * `name` of the DOMException `AbortSignal.timeout` rejects with. Checked by
  * name: a DOMException from another realm is not `instanceof Error`.
@@ -137,6 +140,7 @@ const FETCH_TIMEOUT_ERROR_NAME = "TimeoutError";
 export const JEV_FAILURE_REASONS = {
   TIMEOUT: "timeout",
   INVALID_RESPONSE: "invalid_response",
+  NOT_SENT: "not_sent",
   REQUEST_FAILED: "request_failed",
 } as const;
 
@@ -148,6 +152,8 @@ export function describeJevFailure(error: unknown): string {
   if (error instanceof JevHttpError) return `http_${error.status}`;
   if (error instanceof JevResponseFormatError)
     return `${JEV_FAILURE_REASONS.INVALID_RESPONSE}: ${error.message}`;
+  if (error instanceof JevUnsupportedRequestError)
+    return `${JEV_FAILURE_REASONS.NOT_SENT}: ${error.message}`;
   if (error instanceof SyntaxError) return JEV_FAILURE_REASONS.INVALID_RESPONSE;
   if (isJevRecord(error) && error.name === FETCH_TIMEOUT_ERROR_NAME)
     return JEV_FAILURE_REASONS.TIMEOUT;

@@ -3,6 +3,7 @@ import {
   assignFamily,
   OTHER_FAMILY,
 } from "../context/category-family.taxonomy";
+import { JevUnsupportedRequestError } from "./jev-system-one";
 import type { CategoriseFromSummaryParams } from "./llm-categorise-summary";
 import { getPrompt, UTILITY_PROMPT_IDS } from "./prompts";
 
@@ -94,9 +95,12 @@ export function buildJevFamilyRequest(
   model: string,
 ) {
   if (!options.length || options.length >= JEV.MAX_OPTIONS)
-    throw new Error("Jev family count exceeds Choice capacity or is empty");
+    throw new JevUnsupportedRequestError(
+      "Jev family count exceeds Choice capacity or is empty",
+    );
   const prompt = getPrompt(UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV_FAMILY);
-  if (!prompt?.prompt) throw new Error("Jev family prompt is missing");
+  if (!prompt?.prompt)
+    throw new JevUnsupportedRequestError("Jev family prompt is missing");
   const criteria: Record<string, string> = Object.fromEntries(
     options.map((option, index) => [
       String(index + 1),

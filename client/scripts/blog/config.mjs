@@ -56,7 +56,7 @@ export const CATEGORIES = [
   {
     slug: 'inbox-systems',
     name: 'Inbox systems',
-    description: 'Inbox Zero, triage, the 4 Ds and other methods for processing email, tested against the evidence.',
+    description: 'Inbox Zero, triage, the 4 Ds and other methods for processing email, checked against the research.',
   },
   {
     slug: 'adhd-email',
@@ -86,12 +86,12 @@ export const CATEGORIES = [
   {
     slug: 'ai-email',
     name: 'AI and email',
-    description: 'What AI can and cannot do for your inbox: prioritisation, triage, summaries and drafts.',
+    description: 'What AI can and cannot do for your inbox: prioritization, triage, summaries and drafts.',
   },
   {
     slug: 'email-tools',
     name: 'Email tools',
-    description: 'Honest comparisons of email clients and inbox tools, and how to choose one.',
+    description: 'Comparisons of email clients and inbox tools, our own included, and how to choose one.',
   },
   {
     slug: 'email-at-work',

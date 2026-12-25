@@ -25,7 +25,7 @@ const TRIAL_LINK_TEXT = `Try ${SITE_NAME} free for 7 days`;
 const MIN_TOC_ENTRIES = 3;
 const OG_TYPE_ARTICLE = 'article';
 const OG_TYPE_WEBSITE = 'website';
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const DATE_FORMAT = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const CATEGORY_BY_SLUG = new Map(CATEGORIES.map(category => [category.slug, category]));
 
 export function categoryUrlPath(categorySlug) {

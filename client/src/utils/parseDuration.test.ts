@@ -21,6 +21,24 @@ describe('parseDurationToDate', () => {
     expect(parseDurationToDate('2w', now)).toEqual(new Date(2026, 5, 10, 8, 0, 0));
   });
 
+  it.each([
+    ['30 minutes', '30m'],
+    ['24 hours', '24h'],
+    ['1 day', '1d'],
+    ['3 days', '3d'],
+    ['2 weeks', '2w'],
+    ['2 months', '2mo'],
+  ])('reads "%s" like "%s"', (written, short) => {
+    const expected = parseDurationToDate(short, now);
+    expect(expected).not.toBeNull();
+    expect(parseDurationToDate(written, now)).toEqual(expected);
+  });
+
+  it('leaves a number with another word after it to chrono', () => {
+    expect(parseDurationToDate('3 people', now)).toBeNull();
+    expect(parseDurationToDate('5pm', now)).toEqual(new Date(2026, 4, 27, 17, 0, 0));
+  });
+
   it('snaps date-only phrases to the default 8am instead of the current time', () => {
     // chrono copies the reference clock into a date-only phrase, so "tomorrow"
     // typed at 10:00 would otherwise mean "tomorrow at 10:00".
@@ -146,6 +164,13 @@ describe('parseDurationToDate (Spanish locale)', () => {
 
   it('still parses locale-neutral relative durations under es', () => {
     expect(parseDurationToDate('48h', now, 'es')).toEqual(new Date(2026, 4, 29, 10, 0, 0));
+  });
+
+  it('reads durations written out in Spanish, with or without the accent', () => {
+    const threeDays = new Date(2026, 4, 30, 8, 0, 0);
+    expect(parseDurationToDate('3 días', now, 'es')).toEqual(threeDays);
+    expect(parseDurationToDate('3 dias', now, 'es')).toEqual(threeDays);
+    expect(parseDurationToDate('2 semanas', now, 'es')).toEqual(new Date(2026, 5, 10, 8, 0, 0));
   });
 
   it('does not treat English day names as Spanish ones', () => {

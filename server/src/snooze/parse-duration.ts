@@ -35,7 +35,7 @@ const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
   es: chrono.es.casual,
 };
 
-const RELATIVE_DURATION_REGEX = /^(\d+)\s*(mo|m|min|h|hr|d|w)$/;
+const NUMBER_AND_WORD_REGEX = /^(\d+)\s*([a-z]+)$/;
 
 interface ClockTime {
   hours: number;
@@ -185,6 +185,42 @@ function addCalendarDays(from: Date, days: number): Date {
   return result;
 }
 
+interface DurationUnit {
+  words: string[];
+  addTo: (from: Date, amount: number) => Date;
+}
+
+// What people type after a number, short ("3d") or as a word ("3 days",
+// "3 días" once the accent is stripped). A bare "m" is always minutes; months
+// need "mo" or the word. Mirrors the client's parser
+// (client/src/utils/parseDuration.ts).
+const DURATION_UNITS: DurationUnit[] = [
+  {
+    words: ["m", "min", "mins", "minute", "minutes", "minuto", "minutos"],
+    addTo: (from, amount) =>
+      new Date(from.getTime() + amount * MILLISECONDS.MINUTE),
+  },
+  {
+    words: ["h", "hr", "hrs", "hour", "hours", "hora", "horas"],
+    addTo: (from, amount) =>
+      new Date(from.getTime() + amount * MILLISECONDS.HOUR),
+  },
+  { words: ["d", "day", "days", "dia", "dias"], addTo: addCalendarDays },
+  {
+    words: ["w", "week", "weeks", "semana", "semanas"],
+    addTo: (from, amount) =>
+      addCalendarDays(from, amount * SNOOZE_CONSTANTS.DAYS_IN_WEEK),
+  },
+  { words: ["mo", "month", "months", "mes", "meses"], addTo: addMonths },
+];
+
+/** "3d" / "3 days" → that long after `now`; null when `text` says anything else. */
+function parseRelativeDuration(text: string, now: Date): Date | null {
+  const [, amount, word] = text.match(NUMBER_AND_WORD_REGEX) ?? [];
+  const unit = DURATION_UNITS.find(({ words }) => words.includes(word));
+  return unit ? unit.addTo(now, parseInt(amount, 10)) : null;
+}
+
 /**
  * chrono fills a date-only phrase ("tomorrow", "next week", "in 2 days") with
  * the reference clock time, so "tomorrow" typed at 16:29 means "tomorrow at
@@ -240,8 +276,8 @@ function moveToComingWeekday(
  *   - day names ("mon"/"monday"/"lun", "wed"/"mié") → next occurrence at the default hour
  *   - natural language ("tomorrow", "5pm", "next Monday" / "mañana", "próximo lunes")
  *     via chrono's locale-specific parser
- *   - relative durations ("4h", "90m", "3d", "2w")
- *   - months: "3mo" (use "mo" explicitly; bare "m" is always minutes)
+ *   - relative durations ("4h", "90m", "3d", "2w", "3 days", "2 weeks")
+ *   - months: "3mo" or "3 months" (bare "m" is always minutes)
  *   - day of month ("15th", "the 15th", "on the 15th") → next occurrence at the
  *     default hour, or at the time that follows it ("the 15th 9am")
  *
@@ -264,7 +300,8 @@ export function parseDurationToDate(
   const base = baseLocale(locale);
   const dayNames = DAY_NAMES_BY_LOCALE[base] ?? DAY_NAMES_BY_LOCALE.en;
 
-  const targetDay = findDayOfWeek(deaccent(normalized), dayNames);
+  const withoutAccents = deaccent(normalized);
+  const targetDay = findDayOfWeek(withoutAccents, dayNames);
   if (targetDay !== undefined) {
     const currentDay = now.getDay();
     let daysUntil = targetDay - currentDay;
@@ -280,27 +317,11 @@ export function parseDurationToDate(
     return nextDate;
   }
 
-  // Match shorthand durations before chrono so "3d" / "2w" aren't
-  // interpreted as ordinal day-of-month ("3rd" / "2nd").
-  const match = normalized.match(RELATIVE_DURATION_REGEX);
-  if (match) {
-    const value = parseInt(match[1], 10);
-    const unit = match[2];
-
-    switch (unit) {
-      case "mo":
-        return addMonths(now, value);
-      case "m":
-      case "min":
-        return new Date(now.getTime() + value * MILLISECONDS.MINUTE);
-      case "h":
-      case "hr":
-        return new Date(now.getTime() + value * MILLISECONDS.HOUR);
-      case "d":
-        return addCalendarDays(now, value);
-      case "w":
-        return addCalendarDays(now, value * SNOOZE_CONSTANTS.DAYS_IN_WEEK);
-    }
+  // Match durations before chrono so "3d" / "2w" aren't interpreted as an
+  // ordinal day-of-month ("3rd" / "2nd").
+  const relativeDate = parseRelativeDuration(withoutAccents, now);
+  if (relativeDate) {
+    return relativeDate;
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;

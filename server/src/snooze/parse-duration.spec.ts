@@ -62,6 +62,21 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("2w", now)).toEqual(twoWeeks);
     });
 
+    it.each([
+      ["30 minutes", "30m"],
+      ["24 hours", "24h"],
+      ["3 days", "3d"],
+      ["3 días", "3d"],
+      ["2 weeks", "2w"],
+      ["2 semanas", "2w"],
+      ["2 months", "2mo"],
+    ])("reads '%s' like '%s'", (written, short) => {
+      expect(parseDurationToDate(written, now)).toEqual(
+        parseDurationToDate(short, now),
+      );
+      expect(mockedParse).not.toHaveBeenCalled();
+    });
+
     it("parses day-of-month ordinals to the next occurrence at 8am", () => {
       // now is 26 May → "15th" is next month; "27th" is tomorrow; "26th" (today) rolls a month.
       const june15 = new Date(now);

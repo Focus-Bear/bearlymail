@@ -22,7 +22,7 @@ const DAYS_IN_WEEK = 7;
 const DEFAULT_SNOOZE_HOUR = 8;
 const NOON_HOUR = 12;
 
-const RELATIVE_DURATION_REGEX = /^(\d+)\s*(mo|m|min|h|hr|d|w)$/;
+const NUMBER_AND_WORD_REGEX = /^(\d+)\s*([a-z]+)$/;
 
 interface ClockTime {
   hours: number;
@@ -58,14 +58,6 @@ const WORD_ALIASES: { [alias: string]: string } = {
 };
 
 const ALIAS_REGEX = /\b(tom|tomo|tomorow|2morrow|2moro|tod)\b/g;
-
-const UNIT_MONTHS = 'mo';
-const UNIT_MINUTES = 'm';
-const UNIT_MINUTES_LONG = 'min';
-const UNIT_HOURS = 'h';
-const UNIT_HOURS_LONG = 'hr';
-const UNIT_DAYS = 'd';
-const UNIT_WEEKS = 'w';
 
 function baseLocale(locale: string): string {
   return locale.toLowerCase().split('-')[0];
@@ -149,11 +141,39 @@ function addCalendarDays(from: Date, days: number): Date {
   return result;
 }
 
-/**
- * Mirrors the server's `parseDurationToDate` (server/src/snooze/parse-duration.ts)
- * so the inline preview matches the follow-up time the backend will actually use.
- * Returns null when the input is blank or cannot be parsed (no follow-up).
- */
+interface DurationUnit {
+  words: string[];
+  addTo: (from: Date, amount: number) => Date;
+}
+
+// What people type after a number, short ("3d") or as a word ("3 days",
+// "3 días" once the accent is stripped). A bare "m" is always minutes; months
+// need "mo" or the word. Mirrors the server's parser
+// (server/src/snooze/parse-duration.ts).
+const DURATION_UNITS: DurationUnit[] = [
+  {
+    words: ['m', 'min', 'mins', 'minute', 'minutes', 'minuto', 'minutos'],
+    addTo: (from, amount) => new Date(from.getTime() + amount * MS_PER_MINUTE),
+  },
+  {
+    words: ['h', 'hr', 'hrs', 'hour', 'hours', 'hora', 'horas'],
+    addTo: (from, amount) => new Date(from.getTime() + amount * MS_PER_HOUR),
+  },
+  { words: ['d', 'day', 'days', 'dia', 'dias'], addTo: addCalendarDays },
+  {
+    words: ['w', 'week', 'weeks', 'semana', 'semanas'],
+    addTo: (from, amount) => addCalendarDays(from, amount * DAYS_IN_WEEK),
+  },
+  { words: ['mo', 'month', 'months', 'mes', 'meses'], addTo: addMonths },
+];
+
+/** "3d" / "3 days" → that long after `now`; null when `text` says anything else. */
+function parseRelativeDuration(text: string, now: Date): Date | null {
+  const [, amount, word] = text.match(NUMBER_AND_WORD_REGEX) ?? [];
+  const unit = DURATION_UNITS.find(({ words }) => words.includes(word));
+  return unit ? unit.addTo(now, parseInt(amount, 10)) : null;
+}
+
 /**
  * chrono fills a date-only phrase ("tomorrow", "next week", "in 2 days") with
  * the reference clock time, so "tomorrow" typed at 16:29 means "tomorrow at
@@ -191,6 +211,11 @@ const moveToComingWeekday = (date: Date, result: chrono.ParsedResult, now: Date)
   return comingWeekday;
 };
 
+/**
+ * Mirrors the server's `parseDurationToDate` (server/src/snooze/parse-duration.ts)
+ * so the inline preview matches the follow-up time the backend will actually use.
+ * Returns null when the input is blank or cannot be parsed (no follow-up).
+ */
 export function parseDurationToDate(
   duration: string,
   now: Date = new Date(),
@@ -204,7 +229,8 @@ export function parseDurationToDate(
 
   const base = baseLocale(locale);
   const dayNames = DAY_NAMES_BY_LOCALE[base] ?? DAY_NAMES_BY_LOCALE.en;
-  const targetDay = findDayOfWeek(deaccent(normalized), dayNames);
+  const withoutAccents = deaccent(normalized);
+  const targetDay = findDayOfWeek(withoutAccents, dayNames);
   if (targetDay !== undefined) {
     const currentDay = now.getDay();
     let daysUntil = targetDay - currentDay;
@@ -217,26 +243,11 @@ export function parseDurationToDate(
     return nextDate;
   }
 
-  // Match shorthand durations before chrono so "3d" / "2w" aren't
-  // interpreted as ordinal day-of-month ("3rd" / "2nd").
-  const match = normalized.match(RELATIVE_DURATION_REGEX);
-  if (match) {
-    const value = parseInt(match[1], 10);
-    const unit = match[2];
-    switch (unit) {
-      case UNIT_MONTHS:
-        return addMonths(now, value);
-      case UNIT_MINUTES:
-      case UNIT_MINUTES_LONG:
-        return new Date(now.getTime() + value * MS_PER_MINUTE);
-      case UNIT_HOURS:
-      case UNIT_HOURS_LONG:
-        return new Date(now.getTime() + value * MS_PER_HOUR);
-      case UNIT_DAYS:
-        return addCalendarDays(now, value);
-      case UNIT_WEEKS:
-        return addCalendarDays(now, value * DAYS_IN_WEEK);
-    }
+  // Match durations before chrono so "3d" / "2w" aren't interpreted as an
+  // ordinal day-of-month ("3rd" / "2nd").
+  const relativeDate = parseRelativeDuration(withoutAccents, now);
+  if (relativeDate) {
+    return relativeDate;
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;

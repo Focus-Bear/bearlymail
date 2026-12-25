@@ -91,7 +91,7 @@ Sometimes the inbox is fine and a single message is the whole problem. You see t
 
 - **Get some distance.** Ask someone you trust to read it to you out loud, or to read it first and tell you only what it asks for and by when.
 - **Read for the request.** Look for the question marks and the dates. Most messages contain one thing the sender wants.
-- **Separate the clock from the content.** If the message is work email and not urgent, the sender may be more relaxed about timing than you imagine. In [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly senders expected an answer. Most of those experiments used imagined scenarios, and a message with a stated deadline is a different case. The article on the [email urgency bias](/blog/email-urgency-bias/) has more.
+- **Separate the clock from the content.** If the message is work email and not urgent, the sender may be more relaxed about timing than you imagine. In [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend overestimated how quickly the sender expected an answer. Most of those experiments used imagined scenarios, and a message with a stated deadline is a different case. The article on the [email urgency bias](/blog/email-urgency-bias/) has more.
 - **Do not reply in the same sitting if you are upset.** Read it now, answer tomorrow. If the sender needs to know you have seen it, send a holding reply.
 
 Holding replies you can copy:

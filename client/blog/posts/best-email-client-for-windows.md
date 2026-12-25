@@ -20,7 +20,7 @@ faq:
     a: "Not yet. Microsoft says existing installations of classic Outlook will be supported until at least 2029. From March 2027 it recommends that organizations start making new Outlook the default, with people still able to switch back. No date has been given for the final cutover, and administrators are promised at least 12 months' notice."
   - q: "Can I use Gmail in a Windows email client?"
     a: "Yes. New Outlook, classic Outlook, Mailbird, eM Client, Spark, Shortwave and Superhuman Mail all list Gmail support. Before you install anything, check how the client treats Gmail labels, and whether it copies mail to its own servers. New Outlook, for example, can sync a copy of Gmail data to Microsoft's cloud."
-quote: "Having the same inbox on every screen is great until about dinner time. Mine are set so work apps are blocked after 6 pm, because I don't trust my own discipline. Most of my brilliant evening ideas turn out to be perfectly fine the next morning."
+quote: "Having the same inbox on every screen is great until about dinner time. Mine are set so work apps are blocked after 6 pm, because left to myself I'd have one more look. Most of my brilliant evening ideas turn out to be perfectly fine the next morning."
 cta:
   heading: "No install, fewer interruptions"
   text: "BearlyMail opens in any browser on your Windows PC. It gives each message a score from 0 to 100, lets the high scorers through at once and saves the others for your chosen delivery times. Your address and mailbox stay where they are."

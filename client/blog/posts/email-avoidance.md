@@ -79,7 +79,7 @@ If one specific kind of message always stalls while the rest move, that is a sli
 
 **You carry it around.** In lab experiments, [unfulfilled goals produced intrusive thoughts](https://pubmed.ncbi.nlm.nih.gov/21688924/) while people were trying to do something else, and making a specific plan for the goal removed the effect. Those were students doing artificial tasks, but if you have ever composed an overdue reply in the shower, you know the feeling.
 
-**You miss the part that feels good.** At one high-tech company, [time spent on email went with feeling more overloaded, while getting through more email went with feeling better able to cope](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). The study was correlational. It does suggest that hovering near the inbox and working through it are different experiences.
+**You miss the part that feels good.** At one high-tech company, [time spent on email went with feeling more overloaded, while getting through more email went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). The study was correlational. It does suggest that hovering near the inbox and working through it are different experiences.
 
 To be fair to avoidance, some email does resolve itself. Meetings get canceled, questions get answered by someone else, offers expire. That is a good argument for deciding to ignore certain mail, archiving it and moving on. Avoidance is ignoring it while still feeling responsible for it.
 
@@ -121,7 +121,7 @@ Start smaller than any of these. The [10-minute protocol for people afraid to ch
 
 ## How to stop email avoidance from coming back
 
-**Make contact boring.** Short, daily, same time. A cue helps: "When I get back from lunch, I open my inbox for 15 minutes." Across [94 tests of if-then plans](https://doi.org/10.1016/S0065-2601%2806%2938002-1), people who made them were noticeably more likely to follow through on their goals. None of the tests involved email.
+**Make contact boring.** Short, daily, same time. A cue helps: "When I get back from lunch, I open my inbox for 15 minutes." If-then plans of this kind [help people follow through](https://doi.org/10.1080/10463283.2024.2334563), though we found no test of them with email.
 
 **Start with the one you want to skip.** Do it first, while the session is fresh, and give it five minutes. If you cannot finish it, send a sentence saying when you will.
 
@@ -156,6 +156,6 @@ That is a restart. The rest of the pile can wait for its turn. For related probl
 - Steel, P. (2007). [The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure](https://pubmed.ncbi.nlm.nih.gov/17201571/). Psychological Bulletin, 133(1), 65-94.
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science, 22(4), 887-906.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - National Institute of Mental Health. [I'm So Stressed Out! Fact Sheet](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet). NIH Publication No. 20-MH-8125.

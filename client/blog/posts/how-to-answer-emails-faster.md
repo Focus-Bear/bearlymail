@@ -22,7 +22,7 @@ faq:
   - q: "What is the fastest way to get through a backlog of replies?"
     a: "Sort before you write. Go through the backlog once and mark each email as answer now, needs a decision, or needs work. Send all the quick answers in one sitting, then make the decisions, then book time for the two or three that need real work."
   - q: "Should I reply to every email right away?"
-    a: "No. Research on what the authors call the email urgency bias found that people receiving non-urgent work email assume the sender wants a faster reply than the sender does. Replying in one or two planned sessions a day is usually fast enough, and it lets you write several replies in a row."
+    a: "Usually not. Research on what the authors call the email urgency bias found that people assume senders want a faster reply than they do, most reliably when a non-urgent email arrives outside working hours. Replying in one or two planned sessions a day is usually fast enough, and it lets you write several replies in a row."
 quote: "I get a thrill when someone writes back to say that was a fast reply, which is part of the problem. I've tended to do the frontline support for my own businesses, and whole hours disappear into email that way. Fast is lovely for them. I have to watch what it costs me."
 cta:
   heading: "Start from a draft, not a blank reply"
@@ -157,7 +157,7 @@ In those cases a holding reply buys time and still counts as responsive:
 
 > Hi Tom, I've read this and I want to give it a proper answer. I'll come back to you by end of day Thursday.
 
-It also helps to know that senders are usually more patient than you assume. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender expected a reply. The studies were mostly scenario-based, so treat them as a guide to how people think, not a record of real inboxes. More on that in [the email urgency bias](/blog/email-urgency-bias/).
+It also helps to know that senders may be more patient than you assume. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend overestimated how quickly the sender expected a reply. The studies were mostly scenario-based, so treat them as a guide to how people think, not a record of real inboxes. More on that in [the email urgency bias](/blog/email-urgency-bias/).
 
 <!-- quote -->
 

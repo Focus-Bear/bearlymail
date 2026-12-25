@@ -54,7 +54,7 @@ Each session has one job. When you sort, reply and plan in the same sitting, a t
 
 ### Tie each session to something that already happens
 
-Clock times are easy to miss. "After I put my lunch things away, I open my flagged email" is harder to walk past. Plans in this if-then form had a medium-to-large effect on follow-through across [94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1). None of those tests was about email, and we did not find good evidence specific to adults with ADHD. Set a calendar alert as well as the cue.
+Clock times are easy to miss. "After I put my lunch things away, I open my flagged email" is harder to walk past. Plans in this if-then form helped people follow through in a [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563). We found no test of them with email, and no good evidence specific to adults with ADHD. Set a calendar alert as well as the cue.
 
 ### What batching will and won't do
 
@@ -71,7 +71,7 @@ So get the agreement with your manager first, because batching did more for peop
 
 ## Agree on email expectations with your manager
 
-A routine that breaks an unspoken rule will not last. Many of those rules turn out to be guesses. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails overestimated how quickly the sender wanted a reply. Those were mostly imagined scenarios, and your workplace may differ, so ask your manager three questions:
+A routine that breaks an unspoken rule will not last, and some of those rules turn out to be guesses. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people overestimated how quickly a sender wanted a reply to a non-urgent work email sent outside working hours. Those were mostly imagined scenarios, and your workplace may differ, so ask your manager three questions:
 
 - How soon do you expect a reply to a normal email?
 - Which people or topics need a faster one?
@@ -137,7 +137,7 @@ For the wider system these routines sit in, read [ADHD email management](/blog/a
 
 - Willcutt, E. G., et al. (2005). [Validity of the executive function theory of attention-deficit/hyperactivity disorder: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions.
 - Whittaker, S., et al. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.

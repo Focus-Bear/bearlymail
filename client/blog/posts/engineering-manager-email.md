@@ -117,7 +117,7 @@ Bring the nine alerts from the example Tuesday to your next team meeting and run
 
 Paul Graham's 2009 essay on the [maker's schedule and the manager's schedule](https://www.paulgraham.com/makersschedule.html) argues that managers work in one-hour slots, while programmers need blocks of at least half a day, so a single meeting can wreck an afternoon. The essay is about meetings. Applying it to messages is our extension, but it fits the engineering manager's odd position: you live on one schedule and lead people on the other.
 
-There is some evidence on what an alert costs. A [two-week logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), including developers and program managers, found that after responding to an email alert people spent on average nearly 10 minutes on the diversion, then another 10 to 15 minutes getting back to focused work on the original task. It is a small study from 2007 with wide variation, and some of those diversions were chosen. Even so, a "quick question" to an engineer at 10:30 may cost more than the minute it takes to answer.
+There is some evidence on what an alert costs. A [two-week logging study of 27 office workers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), including developers and program managers, found that after responding to an email alert people spent on average nearly 10 minutes on the diversion, then another 10 to 15 minutes getting back to focused work on the original task. It is a small study from 2007 with wide variation, and some of those diversions were chosen. Even so, a "quick question" to an engineer at 10:30 may cost more than the minute it takes to answer.
 
 Three habits follow:
 
@@ -160,4 +160,4 @@ Finish the GitHub settings, then create the two filters above and check them aga
 - Atlassian Support. [Manage your Jira personal settings](https://support.atlassian.com/jira-software-cloud/docs/manage-your-jira-personal-settings/).
 - Google. [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Graham, P. (2009). [Maker's Schedule, Manager's Schedule](https://www.paulgraham.com/makersschedule.html).
-- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
+- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.

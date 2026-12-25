@@ -20,7 +20,7 @@ faq:
   - q: "How do I stop avoiding my inbox?"
     a: "Lower the dose until you can do it. Open the inbox for 60 seconds and only look. Next time, read subject lines. Then open one easy email, then one dreaded one without replying. Fix a time and place for these sessions and stop when the timer ends. Small repeated contact is the aim, not a cleared inbox."
   - q: "What if I have avoided an email for weeks?"
-    a: "Open it and write down what it actually asks, in one line. The real request is usually smaller than the imagined one. Then send a short reply that acknowledges the delay once and gives a date for your answer. Experiments suggest people overestimate how fast senders of non-urgent email expect a reply."
+    a: "Open it and write down what it actually asks, in one line. The real request is usually smaller than the imagined one. Then send a short reply that acknowledges the delay once and gives a date for your answer. Experiments suggest that people overestimate how fast a reply is expected, at least for non-urgent email sent outside working hours."
   - q: "When is email avoidance a sign I need professional help?"
     a: "When it keeps causing real losses, such as missed pay, deadlines or opportunities, or when it comes with persistent anxiety, low mood or panic. A doctor or a clinician experienced with adult ADHD can assess what is going on. Cognitive behavioral approaches have trial evidence in adults with ADHD, though reviews rate that evidence as low quality."
 quote: "Putting a future date on an email used to feel like dealing with it. Then the date came, they all flooded back at once, and I put them off again. New emails are shiny. Old ones just feel like work, and they don't get any shinier on the third visit."
@@ -61,7 +61,7 @@ The loop has four parts:
 
 Meanwhile the inbox grows, replies get later, and the next trigger carries more dread than the last. The general version of this pattern, and what it costs, is covered in [why we dodge the inbox](/blog/email-avoidance/).
 
-One finding is encouraging. In a [workplace study](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906), time spent on email went with feeling overloaded, but getting through more email went with feeling better able to cope. That was one organization and a correlation, so hold it lightly, but it suggests a little progress may feel better than staying away.
+One finding is encouraging. In a [workplace study](https://doi.org/10.1287/orsc.1100.0573), time spent on email went with feeling overloaded, but getting through more email went with feeling better able to cope. That was one organization and a correlation, so hold it lightly, but it suggests a little progress may feel better than staying away.
 
 <!-- quote -->
 
@@ -116,7 +116,7 @@ Keep a short paper list of the two or three emails you are avoiding most, each w
 
 ## What senders are actually thinking
 
-Avoidance feeds on a guess about the other person: they are angry, they have given up on you, a late reply is worse than none. One nearby assumption has been tested: how fast they want an answer. Across [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly senders expected a reply. The experiments were mostly scenario-based and concern non-urgent email, so they do not cover a missed deadline. For ordinary messages, the clock in your head is probably running faster than the sender's.
+Avoidance feeds on a guess about the other person: they are angry, they have given up on you, a late reply is worse than none. One nearby assumption has been tested: how fast they want an answer. Across [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend overestimated how quickly the sender expected a reply. For email sent during working hours, the results were mixed. Most of the experiments used imagined scenarios, and they say nothing about a missed deadline. Still, the clock in your head may be running faster than the sender's.
 
 When you do reply late, apologize once, briefly, and move to the content. [Getting past email guilt](/blog/sorry-for-the-late-reply/) has example wording.
 
@@ -145,7 +145,7 @@ More routines for the days after that are in the [ADHD and email collection](/bl
 - Niermann, H. C. M., & Scheres, A. (2014). [The relation between procrastination and symptoms of ADHD in undergraduate students](https://pubmed.ncbi.nlm.nih.gov/24992694/). International Journal of Methods in Psychiatric Research.
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
 - Rowney-Smith, A., Sutton, B. S., Quadt, L., & Eccles, J. [The lived experience of rejection sensitivity in ADHD: A qualitative exploration](https://doi.org/10.1371/journal.pone.0314669). PLOS ONE.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Gollwitzer, P. M. (1999). [Implementation intentions: Strong effects of simple plans](https://doi.org/10.1037/0003-066X.54.7.493). American Psychologist.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
 - Safren, S. A., et al. (2010). [Cognitive behavioral therapy vs relaxation with educational support for medication-treated adults with ADHD and persistent symptoms](https://pubmed.ncbi.nlm.nih.gov/20736471/). JAMA.

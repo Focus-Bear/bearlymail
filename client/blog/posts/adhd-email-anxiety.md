@@ -21,7 +21,7 @@ faq:
     a: "Set a ten-minute timer and decide you will only read. Open the feared email first, read it once, and write one line saying what it literally asks for. Then send a two-sentence holding reply or star it for your next session. The real request is often smaller than the imagined one."
   - q: "Is rejection sensitive dysphoria real?"
     a: "Many adults with ADHD describe intense distress at perceived criticism, and the term is widely used in the community. It is not an official diagnosis and research on it is at an early stage. The better-studied finding is that emotional regulation difficulties are common in ADHD, which fits the experience people describe."
-  - q: "When should I get professional help for email anxiety?"
+  - q: "When is ADHD email anxiety worth raising with a doctor?"
     a: "When the dread shows up most days, comes with physical symptoms such as a racing heart or lost sleep, spreads to phone calls and post, or has started to cost you work, money or relationships. A clinician can check for an anxiety disorder alongside ADHD and suggest treatment. Inbox habits are not a substitute for that."
 quote: "Even after I'd hired people to watch our support inbox, and asked them to call me if something bad happened, I kept compulsively checking it. The arrangement was fine. It was me that wasn't. It took a lot of journaling and talking with my coach before I could trust it and let go."
 cta:
@@ -68,8 +68,8 @@ Dread makes specific predictions. Most can be checked.
 
 | The anxious prediction | What to check | A fairer reading |
 | --- | --- | --- |
-| "They are furious I have not replied." | Did they give a deadline? Is it a non-urgent request? | Across eight experiments, people receiving non-urgent work emails assumed senders wanted faster replies than senders actually did ([Giurge & Bohns, 2021](https://lbsresearch.london.edu/id/eprint/1928/)) |
-| "Opening it will make me feel worse." | How do you feel after ten minutes of reading, compared with before? | In one workplace study, getting through more email was linked with feeling better able to cope ([Barley et al., 2011](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906)) |
+| "They are furious I have not replied." | Did they give a deadline? Is it a non-urgent request? | In experiments, people who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster reply than the sender did ([Giurge & Bohns, 2021](https://lbsresearch.london.edu/id/eprint/1928/)) |
+| "Opening it will make me feel worse." | How do you feel after ten minutes of reading, compared with before? | In one workplace study, getting through more email was linked with feeling better able to cope ([Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573)) |
 | "There are hundreds of things I have to do in there." | Count the messages that need a reply from you this week. | Usually far fewer than the unread count. Receipts and newsletters need nothing from you. |
 | "It is too late to answer now." | Would you be upset to get this reply late, from someone else? | Probably not. A late reply with a clear answer gives the sender what they needed. Silence gives them nothing. |
 
@@ -108,7 +108,7 @@ The 10-minute look handles a spike. These changes lower the baseline.
 - **Remove the unread count from view.** A red badge is a reminder of a threat you cannot act on right now. Turn off the badge on your phone, or move the app off the home screen.
 - **Ask senders what they need.** With a manager or frequent client, one question helps: "For normal requests, is a reply within a day or two fine?" If the answer is yes, you have a real standard to replace the imagined one. You can return the favor by adding "no rush on this" to your own emails: in the same experiments, a brief note like that reduced the pressure receivers felt to answer fast.
 - **Read hard emails at a good time.** Pick a slot when you are fed, rested and able to act on what you find. Late at night is a poor choice: there is nothing you can do about what you read.
-- **Borrow company.** Some people find that sitting with a friend or joining a quiet video call makes the first open easier. This is a community strategy without controlled trials behind it, and [body doubling for email](/blog/body-doubling-for-email/) explains how to try it.
+- **Borrow company.** Some people find that sitting with a friend or joining a quiet video call makes the first open easier. This is a community strategy with little research behind it, and [body doubling for email](/blog/body-doubling-for-email/) explains how to try it.
 
 If the trouble is less fear and more a blank inability to begin, see [ADHD email paralysis](/blog/adhd-email-paralysis/). For the non-ADHD view of the same feeling, the general guide to [email anxiety](/blog/email-anxiety/) goes deeper on the research.
 
@@ -135,7 +135,7 @@ Pick the one email you have been avoiding most. Set a ten-minute timer, read it 
 
 ## Sources
 
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Beheshti, A., Chavanon, M.-L., & Christiansen, H. (2020). [Emotion dysregulation in adults with ADHD: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/32164655/). BMC Psychiatry.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.

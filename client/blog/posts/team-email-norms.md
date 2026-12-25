@@ -35,7 +35,7 @@ There is a one-page agreement below to copy, along with the evidence for having 
 
 Three findings support writing the expectations down instead of leaving each person to fix their own inbox.
 
-**People overestimate how fast a reply is wanted.** Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails assumed senders wanted a faster answer than senders did. A brief note from the sender clarifying expectations reduced the effect. The experiments were mostly based on imagined scenarios, but the remedy they point to is cheap: say the expectation.
+**People overestimate how fast a reply is wanted after hours.** Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster answer than the sender did. A brief note from the sender clarifying expectations reduced the effect. The experiments were mostly based on imagined scenarios, but the remedy they point to is cheap: say the expectation.
 
 **The expectation seems to matter more than the hours.** In a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), organizational expectations to monitor email after hours were associated with emotional exhaustion and lower work-life balance, and the time people actually spent on after-hours email was not the main driver. This is self-reported, correlational data, so treat it as a strong hint.
 

@@ -8,7 +8,7 @@ keywords: [late reply email, apology for delayed response, email guilt, sorry fo
 imageAlt: "A weathered red mailbox leaning on a wooden post beside a country road"
 takeaways:
   - "A late reply is almost always better than none. One short line of acknowledgment is enough, then answer the question."
-  - "In experiments, receivers of non-urgent work email believed senders wanted a faster reply than senders really did, so your sense of lateness is probably inflated."
+  - "In experiments, people who got a non-urgent email outside working hours believed the sender wanted a faster reply than the sender did, so your sense of lateness may be inflated."
   - "Guilt makes the reply harder to write, which makes it later. The way out is a smaller reply, sent now."
   - "Match the apology to the cost: none for a day or two, one line for a week or more, a real apology only when your delay cost the other person something."
   - "Skip long explanations. Give the answer, and a date for anything still outstanding."
@@ -22,7 +22,7 @@ faq:
   - q: "What can I say instead of sorry for the delayed response?"
     a: "Try \"Thanks for your patience\", \"Thanks for bearing with me\", \"Coming back to this now\" or simply start with the answer. For a long gap, \"This got away from me, and I didn't want to leave it unanswered\" is honest without being heavy. Pick one and reuse it so you never have to compose it again."
   - q: "Why do I feel so guilty about replying late?"
-    a: "Partly because you are probably overestimating how fast the sender expected an answer, a pattern researchers call the email urgency bias. Partly because the guilt itself makes the email unpleasant to open, so you avoid it and the delay grows. Sending a short reply is the quickest way out of both."
+    a: "Partly because you may be overestimating how fast the sender expected an answer, a pattern researchers call the email urgency bias. Partly because the guilt itself makes the email unpleasant to open, so you avoid it and the delay grows. Sending a short reply is the quickest way out of both."
 quote: "My default answer to everything used to be \"Sure\", which is a very efficient way to end up owing people things. I've since found that people much prefer clarity to an empty promise. A late \"no, I can't\" is more use to them than a prompt \"leave it with me\" that goes nowhere."
 cta:
   heading: "Keep the replies you owe in one place"
@@ -48,7 +48,7 @@ It does point to a fix. The reply got harder because it grew, so shrink it back 
 
 Probably less, though the best evidence is indirect.
 
-In [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that people receiving non-urgent work email overestimated how quickly senders expected a response. They called this the email urgency bias, and there is a full article on [how the email urgency bias works](/blog/email-urgency-bias/).
+In [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that people who got a non-urgent work email in the evening or at the weekend overestimated how quickly the sender expected a response. For email sent during working hours, the results were mixed. They called this the email urgency bias, and there is a full article on [how the email urgency bias works](/blog/email-urgency-bias/).
 
 That research is about expected speed for non-urgent messages. It did not test how senders feel about a reply that arrives three weeks late, so it does not prove that nobody minds. It does suggest that your sense of "late" may start earlier than the sender's, and that some of the replies you feel guilty about may not look late to them at all.
 

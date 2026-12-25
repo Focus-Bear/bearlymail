@@ -4,7 +4,7 @@ description: "An AI email assistant can prioritize, summarize, draft or act on y
 date: 2026-12-25
 category: ai-email
 keyword: ai email assistant
-keywords: [best ai email assistant, ai for email, ai email assistant for gmail, ai email assistant for outlook]
+keywords: [ai for email, ai email assistant for gmail, ai email assistant for outlook]
 imageAlt: "Close-up of a fountain pen writing on lined paper"
 featured: true
 takeaways:

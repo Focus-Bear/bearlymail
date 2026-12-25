@@ -36,7 +36,7 @@ Do the five steps now, in order. The small routine for the rest of the week can 
 
 **A full inbox is not a character flaw.** Microsoft's data shows the average worker using its software [receives 117 emails a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Read each one for a minute and that is almost two hours before you have answered any.
 
-**Most of it is probably not urgent.** Across [eight experiments with about 4,000 people](https://lbsresearch.london.edu/id/eprint/1928/), those receiving non-urgent work emails assumed the sender wanted a faster reply than the sender really did. The deadline in your head is often tighter than the real one.
+**Most of it is probably not urgent.** Across [eight experiments with about 4,000 people](https://lbsresearch.london.edu/id/eprint/1928/), those who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster reply than the sender really did. The deadline in your head may be tighter than the real one.
 
 **You are not going to catch up today, and you do not need to.** Today's job is smaller: find what matters, make it safe to ignore the rest, and stop.
 

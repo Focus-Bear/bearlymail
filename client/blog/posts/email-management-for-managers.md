@@ -112,7 +112,7 @@ The evidence on whether fixed sessions reduce stress is mixed, and the [email ba
 
 ## Set the norms only a manager can set
 
-Your team reads your behavior as policy. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted a faster reply than the sender did. A brief note clarifying the expectation reduced the gap. When the sender is the boss, it is reasonable to assume the pressure is at least as strong.
+Your team reads your behavior as policy, including the hour you send things. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted a faster reply than the sender did. A brief note clarifying the expectation reduced the gap. When the sender is the boss, it is reasonable to assume the pressure is at least as strong.
 
 Say these four things out loud, then write them down:
 

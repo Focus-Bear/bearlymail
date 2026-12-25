@@ -136,7 +136,7 @@ Yearly figures are our arithmetic from the listed prices, before tax. Vendors lo
 Some free tools are paid for with data taken from commercial emails such as receipts. That can be a fair trade if you know about it.
 
 - **[Edison Mail](https://www.edisonmail.com/privacy)** says it processes commercial emails, removes identifying details and sells that data to business subscribers. You can opt out in the app settings.
-- **[Unroll.Me](https://unroll.me/your-data)** is owned by NielsenIQ and says commercial-email data feeds its market-research products. In 2019 it [settled US Federal Trade Commission allegations](https://www.ftc.gov/node/48064) that it had misled people about how their email was used.
+- **[Unroll.Me](https://unroll.me/your-data)** is owned by NielsenIQ and says commercial-email data feeds its market-research products. In 2019 it [settled US Federal Trade Commission allegations](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) that it had misled people about how their email was used.
 
 Whatever you connect, ask three questions: does it read message content or only sender and date, how long does it keep the data, and how do you revoke access? Our [email privacy checklist](/blog/ai-email-privacy/) covers these in more depth.
 
@@ -167,4 +167,4 @@ If you cannot finish the sentence in step 1, keep a note of every email annoyanc
 - Superhuman (2026). [Mail plans](https://superhuman.com/plans/mail).
 - Edison Software (2026). [Edison Mail privacy policy](https://www.edisonmail.com/privacy).
 - Unroll.Me (2026). [How your data is used](https://unroll.me/your-data).
-- Federal Trade Commission (2019). [Final order against Unrollme Inc.](https://www.ftc.gov/node/48064).
+- Federal Trade Commission (2019). [Final order against Unrollme Inc.](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email).

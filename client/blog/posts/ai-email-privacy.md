@@ -100,7 +100,7 @@ Notice the pattern. Connected data and pasted data can be treated differently, a
 
 ### Free products deserve one more question
 
-Ask how the product makes money. Edison Mail is a free email app whose policy says plainly that it [processes commercial emails, removes identifying details and sells the resulting data](https://www.edisonmail.com/privacy) to business subscribers, with an opt-out in the app's settings. Expectations and practice can also drift apart: in 2019 the unsubscribe service Unrollme [settled US Federal Trade Commission allegations](https://www.ftc.gov/node/48064) that it had misled people about how it used their emailed receipts. There is more on that category in [the best apps to unsubscribe from emails](/blog/best-app-to-unsubscribe-from-emails/).
+Ask how the product makes money. Edison Mail is a free email app whose policy says plainly that it [processes commercial emails, removes identifying details and sells the resulting data](https://www.edisonmail.com/privacy) to business subscribers, with an opt-out in the app's settings. Expectations and practice can also drift apart: in 2019 the unsubscribe service Unrollme [settled US Federal Trade Commission allegations](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) that it had misled people about how it used their emailed receipts. There is more on that category in [the best apps to unsubscribe from emails](/blog/best-app-to-unsubscribe-from-emails/).
 
 ## Question 4: Can it act without you?
 
@@ -171,6 +171,6 @@ Then put a reminder in your calendar to repeat this in six months. For help choo
 - OpenAI (2026). [Google app for ChatGPT data controls FAQ](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq) and [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt).
 - Anthropic (2026). [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors).
 - Edison Mail (2026). [Privacy policy](https://www.edisonmail.com/privacy).
-- Federal Trade Commission (2019). [Final order in the Unrollme case](https://www.ftc.gov/node/48064).
+- Federal Trade Commission (2019). [Final order in the Unrollme case](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email).
 - National Cyber Security Centre (2025). [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection).
 - Reddy, P. and Gujral, A. S. (2025). [EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System](https://arxiv.org/abs/2509.10540v1).

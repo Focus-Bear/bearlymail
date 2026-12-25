@@ -4,7 +4,7 @@ description: "ADHD time blindness and email are a hard mix. Use outside reminder
 date: 2026-12-25
 category: adhd-email
 keyword: adhd time blindness email
-keywords: [adhd forgetting to reply, adhd follow up, time blindness adhd, waiting for list email]
+keywords: [adhd follow up, time blindness adhd, waiting for list email]
 imageAlt: "A black twin-bell alarm clock on a slatted wooden table outdoors"
 takeaways:
   - "Do not rely on noticing that time has passed. Give every open email a date and something that will alert you."
@@ -109,7 +109,7 @@ A list you never open is a record of forgotten things. Give it one fixed appoint
 4. Cross off what has arrived.
 5. Set new dates for the rest.
 
-Allow 15 minutes. Tying the check to something you already do can help you start. Across [94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1), people who made specific if-then plans were more likely to follow through than those who only set a goal. That research was not about email or ADHD in particular, so keep the calendar alert too.
+Allow 15 minutes. Tying the check to something you already do can help you start. A [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that specific if-then plans help people follow through. That research was not about email or ADHD in particular, so keep the calendar alert too.
 
 A chaser can be two lines:
 
@@ -153,7 +153,7 @@ For the rest of the system, see the [ADHD and email guides](/blog/category/adhd-
 - Marx, I., Cortese, S., Koelch, M. G., & Hacker, T. (2022). [Meta-analysis: Altered perceptual timing abilities in attention-deficit/hyperactivity disorder](https://pubmed.ncbi.nlm.nih.gov/34923055/). Journal of the American Academy of Child & Adolescent Psychiatry.
 - Mette, C. (2023). [Time perception in adult ADHD: Findings from a decade - a review](https://pubmed.ncbi.nlm.nih.gov/36833791/). International Journal of Environmental Research and Public Health.
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Solanto, M. V., et al. (2010). [Efficacy of meta-cognitive therapy for adult ADHD](https://pubmed.ncbi.nlm.nih.gov/20231319/). American Journal of Psychiatry.
 - Google. [Gmail Help: snooze emails](https://support.google.com/mail/answer/7622010?hl=en) and [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop).
 - Microsoft. [Organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and [flag email messages for follow-up](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up).

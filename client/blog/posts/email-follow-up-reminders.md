@@ -107,7 +107,7 @@ A reminder set a day later depends on you remembering to set the reminder. Attac
 
 Say you need a signed form by the 20th and signing takes two days. The 20th is too late for a reminder. The 15th gives you time to chase and time to try another route.
 
-This kind of plan has some research behind it. A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found that people who made specific "when X happens, I will do Y" plans were more likely to follow through than people who only set a goal. None of the tests was about email, and results in daily life may be smaller. Still, it is cheap to try: "When I press send on something I need back, I will set the date before I close the window."
+This kind of plan has research behind it. A [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that "when X happens, I will do Y" plans help people follow through, with effects from small to medium-large. We found no test about email. Still, it is cheap to try: "When I press send on something I need back, I will set the date before I close the window."
 
 Writing the plan down may also quiet the background worry. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), making a specific plan for an unfinished goal reduced the intrusive thoughts about it.
 
@@ -169,5 +169,5 @@ That takes less than five minutes. More guides are in [replies and follow-ups](/
 - Boomerang (2026). [Plans and pricing for Gmail](https://www.boomeranggmail.com/subscriptions.html).
 - SaneBox (2026). [Company blog, December 2026 posts](https://blog.sanebox.com/2026/).
 - Superhuman (2026). [Mail plans](https://superhuman.com/plans/mail).
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.

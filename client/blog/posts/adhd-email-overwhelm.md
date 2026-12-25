@@ -4,7 +4,7 @@ description: "A timed plan for ADHD email overwhelm: set a 20-minute timer, sort
 date: 2026-12-25
 category: adhd-email
 keyword: adhd email overwhelm
-keywords: [adhd and email overwhelm, adhd email overload, overwhelmed by email adhd, adhd inbox]
+keywords: [adhd and email overwhelm, adhd email overload, overwhelmed by email adhd]
 imageAlt: "A white kitchen timer shaped like a chef with a mustache, standing on a ledge outdoors"
 takeaways:
   - "The goal of a rescue session is to find what needs you this week, not to empty the inbox."
@@ -44,7 +44,7 @@ Most of those studies involved children and adolescents, and the authors conclud
 
 There is an emotional side as well. A [meta-analysis of 13 studies](https://pubmed.ncbi.nlm.nih.gov/32164655/) found that adults with ADHD report substantially more difficulty regulating emotions than adults without it. An inbox full of possible criticism, forgotten promises and unknown demands can set that off. If that part is the main problem for you, [ADHD and email anxiety](/blog/adhd-email-anxiety/) goes deeper, and [ADHD email paralysis](/blog/adhd-email-paralysis/) covers the frozen feeling at the moment of starting.
 
-One piece of research points toward the fix. In a [workplace study by Barley and colleagues](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906), time spent on email was linked to feeling overloaded, yet getting through more email was linked to feeling better able to cope. It was one organization and the data are correlational, but it is a reason to aim for a little visible progress and leave empty for another day.
+One piece of research points toward the fix. In a [workplace study by Barley and colleagues](https://doi.org/10.1287/orsc.1100.0573), time spent on email was linked to feeling overloaded, yet getting through more email was linked to feeling better able to cope. It was one organization and the data are correlational, but it is a reason to aim for a little visible progress and leave empty for another day.
 
 <!-- quote -->
 
@@ -138,7 +138,7 @@ When the rescue has become routine, the wider system in [ADHD email management](
 
 - Willcutt, E. G., Doyle, A. E., Nigg, J. T., Faraone, S. V., & Pennington, B. F. (2005). [Validity of the executive function theory of attention-deficit/hyperactivity disorder: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/15950006/). Biological Psychiatry.
 - Beheshti, A., Chavanon, M.-L., & Christiansen, H. (2020). [Emotion dysregulation in adults with attention deficit hyperactivity disorder: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/32164655/). BMC Psychiatry.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Marx, I., Cortese, S., Koelch, M. G., & Hacker, T. (2022). [Meta-analysis: Altered perceptual timing abilities in attention-deficit/hyperactivity disorder](https://pubmed.ncbi.nlm.nih.gov/34923055/). Journal of the American Academy of Child & Adolescent Psychiatry.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology.
 - Gollwitzer, P. M. (1999). [Implementation intentions: Strong effects of simple plans](https://doi.org/10.1037/0003-066X.54.7.493). American Psychologist.

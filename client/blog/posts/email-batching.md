@@ -24,7 +24,7 @@ faq:
     a: "Plan for it before you start. Tell colleagues to call or message you for anything that cannot wait a few hours, and keep alerts on for a short list of senders or for mail your email service marks as important. With a separate route for emergencies, the rest of your inbox can safely wait for the next session."
   - q: "Is batch email checking the same as Inbox Zero?"
     a: "No. Batching is about when you look at email, and Inbox Zero is about what you do with each message once you look. They work well together, and scheduled email sessions were part of the original Inbox Zero series in 2006. You can batch without ever emptying your inbox, as long as each session ends with clear decisions."
-quote: "Batching was hard for me to stick to because of what I call fires. A server problem could be hurting customers, and the first sign might be sitting in my inbox. You can't discipline your way past that. The bad news needs some other way to find you."
+quote: "These days my morning batch takes about 25 minutes. Getting there was hard because of what I call fires: a server problem could be hurting customers, and the first sign might be sitting in my inbox. You can't discipline your way past that. The bad news needs some other way to find you."
 cta:
   heading: "Batch your inbox at the times you choose"
   text: "Pick two, three or four delivery times and BearlyMail holds non-urgent email until then. It works on top of Gmail, Microsoft 365 and Zoho Mail, so you keep your address and nothing is migrated."
@@ -144,7 +144,7 @@ Email is a poor emergency channel even when you watch it constantly. Tell the pe
 
 Put a version of that in your email signature, your chat status, or a short note to your team. You may find the phone option is rarely used. Knowing it exists makes the wait easier for them and for you.
 
-Most mail needs less speed than it seems to. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted a faster reply than the sender actually did. A short note about response expectations reduced the gap. The pressure to answer immediately is often something we supply ourselves.
+Most mail needs less speed than it seems to. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted a faster reply than the sender did. For email sent during the working day, the results were mixed. Some of the pressure to answer immediately is pressure we supply ourselves.
 
 ### Keep alerts for a short list only
 

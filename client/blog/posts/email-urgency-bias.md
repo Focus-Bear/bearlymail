@@ -8,15 +8,15 @@ keywords: [do I need to respond to emails right away, email response expectation
 imageAlt: "A small brass hourglass with white sand running through it, on a wooden table against a green wall"
 takeaways:
   - "The email urgency bias is the gap between how fast you think a sender wants a reply and how fast they actually do."
-  - "In eight experiments with 4,004 people, receivers of non-urgent work email overestimated the speed senders expected, most of all for mail sent outside working hours."
+  - "In eight experiments with 4,004 people, receivers of non-urgent work email overestimated the speed senders expected when the mail was sent outside working hours. Results for mail sent during working hours were mixed."
   - "One sentence from the sender about timing (\"no need to reply before Thursday\") reduced the bias."
   - "Read urgency from the content of a message (a stated deadline, a consequence), not from the hour it was sent."
   - "The finding covers non-urgent email. Roles with real response targets, such as support or on-call work, are a different case."
 faq:
   - q: "Do I need to respond to emails right away?"
-    a: "Usually not. For non-urgent work email, research by Laura Giurge and Vanessa Bohns found that receivers assume senders want a faster reply than senders actually expect. Unless the message states a deadline, your job is time-critical, or your team has agreed a response window, a reply later the same day or the next working day is a reasonable default."
+    a: "Usually not. Research by Laura Giurge and Vanessa Bohns found that receivers of non-urgent work email assume senders want a faster reply than they do, most reliably when the email arrives outside working hours. Unless the message states a deadline, your job is time-critical, or your team has agreed a response window, a reply later the same day or the next working day is a reasonable default."
   - q: "What is the email urgency bias?"
-    a: "It is the tendency for people who receive a non-urgent work email to overestimate how quickly the sender expects a response. Giurge and Bohns named it in a 2021 paper based on eight pre-registered experiments with 4,004 participants. The gap was especially clear for email sent outside working hours, and the bias was linked to more stress."
+    a: "It is the tendency for people who receive a non-urgent work email to overestimate how quickly the sender expects a response. Giurge and Bohns named it in a 2021 paper based on eight pre-registered experiments with 4,004 participants. The gap was consistent for email sent outside working hours and mixed for email sent during them, and the bias was linked to more stress."
   - q: "How do I tell someone there is no rush to reply?"
     a: "Say when you need the answer, in the first two lines. For example: \"No rush on this, any time before Friday is fine\" or \"Sending this now while I think of it. Please pick it up during your own working hours.\" A specific day works better than \"no rush\" alone, because the reader does not have to guess."
   - q: "Why do emails sent at night feel more urgent?"
@@ -39,7 +39,7 @@ The term comes from a 2021 paper by Laura Giurge and Vanessa Bohns, titled "You 
 Three findings matter for your inbox:
 
 1. **Receivers overestimated.** People who received a non-urgent work email thought the sender wanted a reply sooner than the sender did.
-2. **Timing made it worse.** The gap was especially marked for email sent outside working hours.
+2. **Timing mattered.** The gap showed up reliably for email sent in the evening or at the weekend. For email sent during working hours the results were mixed: some of the studies found a gap and others did not.
 3. **It had a cost, and a cheap fix.** The bias was linked to lower well-being through greater stress. A brief note from the sender about response expectations reduced it.
 
 ### What the research does not show

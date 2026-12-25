@@ -23,7 +23,7 @@ faq:
     a: "Yes, but out of the inbox. Archive it so it stays searchable and comes back if someone replies. The task holds the action and the archive holds the reference. Keeping the message in the inbox as well gives you two reminders for one job, and before long you stop trusting either."
   - q: "What about emails I am waiting on someone else for?"
     a: "They are not your tasks, so keep them off your to-do list. Put them on a separate waiting list or label and review it once or twice a week. Otherwise they sit among your own actions, you scan past them every day, and the one that needed a nudge gets missed."
-quote: "No lectures from me, because I tend to use my inbox as a to-do list too. My clever fix was giving emails a future date. The date would arrive, they'd all flood back together, and I'd put them off again. A new email has some sparkle. One I've already dodged twice doesn't."
+quote: "No lectures from me, because I've used my inbox as a to-do list too. My clever fix was giving emails a future date. The date would arrive, they'd all flood back together, and I'd put them off again. A new email has some sparkle. One I've already dodged twice doesn't."
 cta:
   heading: "Keep your to-dos out of the pile of new mail"
   text: "BearlyMail puts new mail in a Triage view and the emails you star in a separate Action view, sorted by priority. New arrivals cannot push your tasks down the screen. You still name the next step; it keeps the list in order."

@@ -9,7 +9,7 @@ imageAlt: "A large round station clock with gold hands, mounted on a blue iron a
 takeaways:
   - "No study sets a correct email response time. One business day for routine work email is a sensible convention, not a researched standard."
   - "In a study of 2 million Yahoo Mail users, half of the replies that were sent went out within 47 minutes, but that counts only emails that got a reply."
-  - "Across eight experiments, receivers assumed senders wanted faster replies than senders actually did."
+  - "In eight experiments, people who got non-urgent email outside working hours assumed senders wanted faster replies than they did."
   - "The fix is to state timing: say when you need an answer, and tell people when you usually reply."
 faq:
   - q: "What is a reasonable email response time at work?"
@@ -17,7 +17,7 @@ faq:
   - q: "What is the average email response time?"
     a: "There is no reliable average for workplace email. The largest study we found is a 2015 analysis of Yahoo Mail, where half of replies were sent within 47 minutes and more than 90 percent within a day. Those figures cover personal and commercial mail and only count emails that received a reply."
   - q: "Is it rude to take 24 hours to reply to an email?"
-    a: "Usually not. Experiments by Giurge and Bohns found that people receiving non-urgent work emails overestimated how quickly the sender expected an answer. If a message is truly time-sensitive, the sender should say so. A reply within a business day is normal for most routine requests."
+    a: "Usually not. Experiments by Giurge and Bohns found that people overestimated how quickly senders expected an answer to non-urgent work email, most reliably when it arrived outside working hours. If a message is truly time-sensitive, the sender should say so. A reply within a business day is normal for most routine requests."
   - q: "Should I acknowledge an email if I cannot answer it yet?"
     a: "Yes, when the full answer will take longer than the sender would reasonably expect. A two-line holding reply that names a date, such as telling them you will send the figures by Thursday, removes the guesswork for them and takes the pressure off you."
   - q: "How fast should I reply to my boss or a client?"
@@ -56,9 +56,9 @@ That last point flatters the numbers. The same study found that as people receiv
 
 So quick replies are common, and so is no reply at all.
 
-## Senders expect less speed than you think
+## Senders often expect less speed than you think
 
-For deciding how fast to be, research on expectations is more useful. [Giurge and Bohns (2021)](https://lbsresearch.london.edu/id/eprint/1928/) ran eight pre-registered experiments with 4,004 participants in total. Receivers of non-urgent work emails consistently overestimated how quickly senders expected a reply, especially for emails sent outside working hours. The authors call this the email urgency bias, and it was linked to more stress and lower well-being.
+For deciding how fast to be, research on expectations is more useful. [Giurge and Bohns (2021)](https://lbsresearch.london.edu/id/eprint/1928/) ran eight pre-registered experiments with 4,004 participants in total. Receivers overestimated how quickly senders expected a reply to non-urgent work emails sent in the evening or at the weekend. For emails sent during working hours the results were mixed: some of the studies found the gap and others did not. The authors call this the email urgency bias, and it was linked to more stress and lower well-being.
 
 A brief note from the sender clarifying when a reply was expected reduced the bias.
 

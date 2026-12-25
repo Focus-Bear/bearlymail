@@ -38,7 +38,7 @@ Most email advice assumes the problem is volume. For an executive, a large share
 
 There is some evidence about what a heavy email day does to people who lead. In a [diary study of 48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) followed over 10 workdays, days with higher email demands were days when managers reported less progress on their goals and then showed less leadership behavior, such as setting direction and motivating their teams. It is a small, self-reported study of managers in general, so treat it as a signal.
 
-A second finding is useful because it is counterintuitive. In a study at one organization, [Barley and colleagues](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906) found that time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope. One plausible reading is that clearing the inbox can feel productive even on a day when no strategic work happened.
+A second finding is useful because it is counterintuitive. In a study at one organization, [Barley and colleagues](https://doi.org/10.1287/orsc.1100.0573) found that time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope. One plausible reading is that clearing the inbox can feel productive even on a day when no strategic work happened.
 
 ## Build VIP lanes so the right people always get through
 
@@ -110,7 +110,7 @@ The evidence for set times is mixed. [One two-week experiment with 124 adults](h
 
 ## Your sending habits become everyone's norm
 
-A message you send at 10 pm can read as a request for a 10 pm answer, whatever you meant. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails assumed the sender wanted a faster reply than the sender actually did. A short note about when a reply was expected reduced the effect. And in a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), the expectation of being reachable after hours, more than the time actually spent on email, went with exhaustion and poorer work-life balance.
+A message you send at 10 pm can read as a request for a 10 pm answer, whatever you meant. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted a faster reply than the sender did. A short note about when a reply was expected reduced the effect. And in a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), the expectation of being reachable after hours, more than the time actually spent on email, went with exhaustion and poorer work-life balance.
 
 Three habits help:
 
@@ -139,7 +139,7 @@ If you have no assistant, spend Friday's slot moving one topic to the person who
 ## Sources
 
 - Rosen, C. C., Simon, L. S., Gajendran, R. S., Johnson, R. E., Lee, H. W., & Lin, S.-H. J. (2019). [Boxed in by your inbox: Implications of daily e-mail demands for managers' leadership behaviors](https://pubmed.ncbi.nlm.nih.gov/30221954/). Journal of Applied Psychology.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) (University of British Columbia summary). Computers in Human Behavior.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.

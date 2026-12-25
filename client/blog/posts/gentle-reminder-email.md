@@ -50,7 +50,7 @@ It is fine. In many workplaces, and in many varieties of English, it is a standa
 - **It is a signal of repetition.** By the third one, "gentle" can sound like the opposite.
 - **It delays the point.** "Just a gentle reminder that I'm still waiting to hear about..." uses eleven words before the topic arrives.
 
-How common is the irritation? I could not find a rigorous study of this phrase. The nearest thing is a [2023 survey of 1,006 Americans by the language-learning company Preply](https://preply.com/en/blog/passive-aggressive-workplace-emails), which reported that respondents named unnecessary reminders as the most common style of passive-aggressive message at work. It is a company survey with little published detail on method, and it asked about passive-aggressive email in general. The fair reading is that some people dislike reminders they consider unneeded, whatever the adjective.
+How common is the irritation? We could not find a rigorous study of this phrase. The nearest thing is a [2023 survey of 1,006 Americans by the language-learning company Preply](https://preply.com/en/blog/passive-aggressive-workplace-emails), which reported that respondents named unnecessary reminders as the most common style of passive-aggressive message at work. It is a company survey with little published detail on method, and it asked about passive-aggressive email in general. The fair reading is that some people dislike reminders they consider unneeded, whatever the adjective.
 
 Before you send one, ask whether it makes the task easier: does it carry the date, the link, or a smaller version of the job? If it only says "still waiting", rewrite it.
 
@@ -78,7 +78,7 @@ Four things do more than any adjective.
 3. **An easy path.** Attach the file again. Paste the link again. Offer "a one-word reply is fine".
 4. **No blame.** Leave out "as I mentioned", "I have yet to receive" and any count of earlier emails. The reader may have a good reason, or may have answered while you were typing.
 
-You can also lower the pressure openly when the matter is not urgent. In [experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted a faster reply than the sender did, and a brief note about expectations reduced the gap. "Any time this week is fine" is a short sentence that does this. Only write it if it is true.
+You can also lower the pressure openly when the matter is not urgent. In [experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted a faster reply than the sender did, and a brief note about timing reduced the gap. "Any time this week is fine" is a short sentence that does this. Only write it if it is true.
 
 ## Gentle reminder email examples
 

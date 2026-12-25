@@ -66,7 +66,7 @@ You can, if overnight messages often change your plans. In that case, scan for f
 
 ### What to do between sessions
 
-Close the tab or the app, and turn off email alerts on your computer and phone. A [two-week logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent on average nearly ten minutes on the diversion and another 10 to 15 minutes getting back to focused work on the original task. It is an older, small study with wide variation.
+Close the tab or the app, and turn off email alerts on your computer and phone. A [two-week logging study of 27 office workers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent on average nearly ten minutes on the diversion and another 10 to 15 minutes getting back to focused work on the original task. It is an older, small study with wide variation.
 
 Switching alerts off does not suit everyone. In [another field study](https://doi.org/10.1145/1718918.1718926), some people focused better without them, and some interrupted themselves more to check. If you are in the second group, a visible note with your next session time may help.
 
@@ -162,7 +162,7 @@ At 10 am, open the inbox for the first time and sort everything before you write
 
 - Microsoft (2025). [Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Work Trend Index Special Report.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
-- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
+- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: a field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) (University of British Columbia summary). Computers in Human Behavior.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology.

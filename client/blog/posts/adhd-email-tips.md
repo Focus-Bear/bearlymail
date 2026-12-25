@@ -54,7 +54,7 @@ Pick up to five people whose email should interrupt you. Silence the rest. In th
 
 If the tab is open, you will look at it. Pick two or three times a day, open email then, and close it when you finish.
 
-**Why it helps:** you decide once when email happens instead of deciding every few minutes. The research on checking less is mixed. People in [one experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) felt less stressed with three checks a day, while [a workplace study](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no drop in stress among people who batched. Run your own two-week test.
+**Why it helps:** you decide once when email happens instead of deciding every few minutes. The research on checking less is mixed. People in [one experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) felt less stressed with three checks a day, while [a workplace study](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found that people who habitually batched their email were no less stressed than others. Run your own two-week test.
 
 ### 3. Unsubscribe from one thing per session
 
@@ -102,7 +102,7 @@ Archive everything you are done with. Skip the folders.
 
 Write one if-then plan: "When I put my coffee down at my desk, I open my starred list."
 
-**Why it helps:** the cue does the prompting. Across [94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1), if-then plans had a medium-to-large effect on following through with goals. That is a finding about people in general, and it has not been confirmed for ADHD specifically.
+**Why it helps:** the cue does the prompting. A [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that if-then plans help people follow through, with effects from small to medium-large. A [2026 review of studies in children](https://doi.org/10.1111/bjop.70065) hinted at a bigger benefit for those with ADHD. We found no good test in adults.
 
 ### 10. Answer the question in sentence one
 
@@ -142,7 +142,7 @@ Every Friday, archive everything older than two weeks that is not starred. It st
 
 Ask a friend to sit nearby or join a video call while you both do admin for 30 minutes.
 
-**Why it helps:** many neurodivergent people say another person's presence helps them start and keep going. A [survey of 220 people](https://doi.org/10.1145/3689648) describes how they use the practice, known as body doubling. It has not been tested in controlled trials, so judge it by results.
+**Why it helps:** many neurodivergent people say another person's presence helps them start and keep going. A [survey of 220 people](https://doi.org/10.1145/3689648) describes how they use the practice, known as body doubling. There is little research on whether it works, so judge it by results.
 
 ## A one-week trial you can copy
 
@@ -173,7 +173,8 @@ Look back at the first table, find your problem and choose two tips. Set them up
 
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
 - Eagle, T., Baltaxe-Admony, L. B., & Ringland, K. E. (2024). ["It was something I naturally found worked and heard about later": An investigation of body doubling with neurodivergent participants](https://doi.org/10.1145/3689648). ACM Transactions on Accessible Computing.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
+- Breitwieser, J., & Reinelt, T. (2026). [The effectiveness of implementation intentions in children: A systematic review and meta-analysis](https://doi.org/10.1111/bjop.70065). British Journal of Psychology.
 - Google. [Notifications](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid), [Unsubscribe](https://support.google.com/mail/answer/15433283?hl=en) and [Inbox layouts](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior (university summary).

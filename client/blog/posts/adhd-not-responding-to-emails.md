@@ -4,7 +4,7 @@ description: "ADHD and not responding to emails: find out where your replies get
 date: 2026-12-25
 category: adhd-email
 keyword: adhd not responding to emails
-keywords: [adhd not replying to messages, adhd replying to emails, adhd forgetting to reply]
+keywords: [adhd not replying to messages, adhd forgetting to reply, adhd not answering emails]
 imageAlt: "An ornate old rotary telephone with its receiver in the cradle, standing on a small table"
 takeaways:
   - "Replies usually get lost at one of four points: never seen, seen and forgotten, held back to be perfect, or avoided because they are late."
@@ -129,7 +129,7 @@ If you are standing in a line with no intention of answering anything, do not op
 
 ### Support 1: give the starred list a slot
 
-A marker only works if you look at it. Put one 15-minute slot in your day for starred mail and open that list before you look at new messages. An if-then plan helps some people here: "When I get back from lunch, I answer the top two starred emails." Across 94 tests in the general population, plans in this form had a medium-to-large effect on following through ([Gollwitzer & Sheeran, 2006](https://doi.org/10.1016/S0065-2601(06)38002-1)). None were about email, and we found no confirmation in adults with ADHD.
+A marker only works if you look at it. Put one 15-minute slot in your day for starred mail and open that list before you look at new messages. An if-then plan helps some people here: "When I get back from lunch, I answer the top two starred emails." A review of 642 tests found that plans in this form help people follow through ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)), though we found no test of them with email or in adults with ADHD.
 
 <!-- cta -->
 
@@ -174,7 +174,7 @@ Think of the one person whose message you have been carrying around. Search thei
 - Altgassen, M., Scheres, A., & Edel, M.-A. (2019). [Prospective memory (partially) mediates the link between ADHD symptoms and procrastination](https://pubmed.ncbi.nlm.nih.gov/30927231/). ADHD Attention Deficit and Hyperactivity Disorders.
 - Beheshti, A., Chavanon, M.-L., & Christiansen, H. (2020). [Emotion dysregulation in adults with ADHD: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/32164655/). BMC Psychiatry.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Google. [Snooze emails](https://support.google.com/mail/answer/7622010?hl=en) and [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Microsoft. [Organize your inbox in Outlook on the web](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Microsoft Support.
 - National Institute of Mental Health (2024). [ADHD in Adults: 4 Things to Know](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know).

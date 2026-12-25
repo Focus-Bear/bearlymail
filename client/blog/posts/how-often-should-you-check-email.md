@@ -11,7 +11,7 @@ takeaways:
   - "In one logging study, 40 office workers checked email 77 times a day on average, far more than any guideline suggests."
   - "The best-known experiment tested three checks a day and found lower self-reported stress, though other studies found no stress benefit."
   - "Your right number depends on the slowest reply your colleagues and clients would accept for ordinary mail."
-  - "People usually overestimate how fast senders expect an answer to non-urgent email."
+  - "People tend to overestimate how fast senders expect an answer to a non-urgent email, above all after hours."
 faq:
   - q: "How many times a day should you check email?"
     a: "For most office roles, three to five planned checks a day is a sensible range. The best-known experiment limited people to three checks a day, and Microsoft's own Outlook guidance suggests as few as two. Client-facing and coordinating roles often need a short check about once an hour. Support and assistant roles may need to watch the inbox continuously."
@@ -20,7 +20,7 @@ faq:
   - q: "Is it bad to check email every few minutes?"
     a: "It is common, and it has costs. Each check is a switch away from what you were doing, and research on task switching finds part of your attention stays behind on the previous task. In one study, more daily time in email went with higher measured stress and lower self-rated productivity. Fewer, planned checks mean fewer of those switches."
   - q: "How quickly do people expect a reply to an email?"
-    a: "Usually slower than you think. Across eight experiments with about 4,000 participants, people receiving non-urgent work emails assumed senders wanted a faster reply than the senders actually did. If you are unsure what your team expects, ask directly. In a study of 2 million Yahoo Mail users, more than 90 percent of the replies people sent went out within a day."
+    a: "Often slower than you think. In experiments with about 4,000 participants, people who got a non-urgent work email outside working hours assumed the sender wanted a faster reply than the sender did. If you are unsure what your team expects, ask directly. In a study of 2 million Yahoo Mail users, more than 90 percent of the replies people sent went out within a day."
 quote: "I try not to check email in the breaks between work sessions. It looks like a rest and it isn't one. Washing the dishes, oddly enough, is. So when you count how often you check, count the quick peeks between tasks as well."
 cta:
   heading: "Pick your number and let routine email match it"
@@ -56,7 +56,7 @@ One caution. Fewer checks is not a guaranteed route to feeling calmer. The same 
 
 If a three-hour wait is fine, a check every three hours is fine. So you need to know what other people expect, and two findings help.
 
-First, expectations are usually looser than they feel. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails consistently assumed the sender wanted a faster reply than the sender did. Researchers call this the [email urgency bias](/blog/email-urgency-bias/).
+First, expectations are often looser than they feel. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster reply than the sender did. Email sent in working hours gave mixed results. Researchers call this the [email urgency bias](/blog/email-urgency-bias/).
 
 Second, actual reply times are spread widely. An [analysis of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) found that half of all replies were sent within 47 minutes and more than 90 percent within a day. That was mostly personal mail, collected before 2015, and it only counts emails that got a reply at all. It does suggest that "within the day" is a normal reply time, and that "within the hour" is common but far from universal.
 
@@ -83,7 +83,7 @@ For the last row, the goal flips. If responsiveness is what you are paid for, th
 
 The table is a guess about your job. This five-step test replaces the guess with data from your own week.
 
-1. **Count your current checks for one day.** Keep a tally on paper every time you open your inbox, including on your phone. Do not trust your guess. A [2006 study comparing monitoring software with a survey](https://doi.org/10.1207/s15327590ijhc2103_3) found that email users greatly underestimated how often email disrupted them.
+1. **Count your current checks for one day.** Keep a tally on paper every time you open your inbox, including on your phone. Do not trust your guess. A [2006 study comparing monitoring software with a survey](https://doi.org/10.1207/s15327590ijhc2103_3) found that email users greatly underestimated how disruptive email was for them.
 2. **Write down the slowest acceptable reply time** for ordinary mail in your role. If you do not know, ask.
 3. **Set your longest gap to match it.** If three hours is acceptable, three or four checks covers an eight-hour day.
 4. **Give urgent mail a separate route.** A phone call, a chat message, or alerts for a short list of senders. This is what makes the gaps safe.

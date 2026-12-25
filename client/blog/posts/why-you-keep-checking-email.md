@@ -4,7 +4,7 @@ description: "Why do I keep checking my email? The inbox rewards checking at unp
 date: 2026-12-25
 category: email-psychology
 keyword: why do I keep checking my email
-keywords: [email addiction, inbox slot machine, compulsive email checking, checking email too much]
+keywords: [email addiction, inbox slot machine, checking email too much]
 imageAlt: "Rows of lit slot machines with empty red chairs on a casino floor"
 takeaways:
   - "An inbox pays off at unpredictable moments, and behavior rewarded unpredictably is known to be persistent."
@@ -97,7 +97,7 @@ So the inbox offers a quick, reliable feeling of having done something. When the
 
 ### The felt duty to be fast
 
-Some checking is driven by worry about being slow. Researchers call the urge to respond quickly to work messages ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), and experiments show people [overestimate how fast senders expect a reply](https://lbsresearch.london.edu/id/eprint/1928/) to non-urgent email. If part of your checking is monitoring for things you fear answering late, read about [workplace telepressure](/blog/workplace-telepressure/) and the [email urgency bias](/blog/email-urgency-bias/).
+Some checking is driven by worry about being slow. Researchers call the urge to respond quickly to work messages ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), and experiments show people [overestimate how fast senders expect a reply](https://lbsresearch.london.edu/id/eprint/1928/) to non-urgent email sent outside working hours. If part of your checking is monitoring for things you fear answering late, read about [workplace telepressure](/blog/workplace-telepressure/) and the [email urgency bias](/blog/email-urgency-bias/).
 
 ## Why "just check less" fails
 
@@ -115,7 +115,7 @@ Each change below targets one of the causes above. The companion article on [how
 
 The pull comes from not knowing when something good will arrive. Fixed check times remove the uncertainty: mail gets looked at 9:30, 1:00 and 4:30, and you know it.
 
-Tie each check to a cue with an if-then plan, for example "when I come back from lunch, I open email for 20 minutes". Across [94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1), people who made specific if-then plans were noticeably more likely to follow through than those who only set a goal. None of those tests involved email, so treat the size of the benefit as unknown.
+Tie each check to a cue with an if-then plan, for example "when I come back from lunch, I open email for 20 minutes". A [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that specific if-then plans help people follow through. We found none that involved email, so treat the size of the benefit as unknown.
 
 For schedules by role, see [email batching](/blog/email-batching/).
 
@@ -172,6 +172,6 @@ More on the feelings behind inbox habits is in the [email psychology](/blog/cate
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Read via the [University of British Columbia summary](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).
 - Hagger, M. S., Chatzisarantis, N. L. D., et al. (2016). [A multilab preregistered replication of the ego-depletion effect](https://pubmed.ncbi.nlm.nih.gov/27474142/). Perspectives on Psychological Science, 11(4), 546-573.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
 - Akbar, F., et al. (2019). [Email makes you sweat: Examining email interruptions and stress with thermal imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019, Paper 668.

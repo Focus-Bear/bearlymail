@@ -36,7 +36,7 @@ The fastest version, for a draft you have open now: find the sentence with your 
 
 ## Do shorter emails get more replies?
 
-The clearest test I know of comes from Todd Rogers and Jessica Lasky-Fink, who study how busy people read. They [emailed 7,002 school board members](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/) across the United States asking them to fill in a short online survey. Some got a 127-word email and some got a 49-word email with the same request.
+The clearest test we know of comes from Todd Rogers and Jessica Lasky-Fink, who study how busy people read. They [emailed 7,002 school board members](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/) across the United States asking them to fill in a short online survey. Some got a 127-word email and some got a 49-word email with the same request.
 
 | Version | Words | Response rate |
 | --- | --- | --- |

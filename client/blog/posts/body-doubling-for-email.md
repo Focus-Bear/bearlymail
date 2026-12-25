@@ -14,9 +14,9 @@ takeaways:
   - "Protect privacy: do not share your screen, and take work email to a private spot."
 faq:
   - q: "What is body doubling for ADHD?"
-    a: "It is working on a task while another person is present, to help you start, stay focused or finish. The other person can be in the room or on a video call, and usually does their own work. The idea comes from the ADHD and neurodivergent community. People report finding it useful, but it has not been tested in controlled trials that we could find."
+    a: "It is working on a task while another person is present, to help you start, stay focused or finish. The other person can be in the room or on a video call, and usually does their own work. The idea comes from the ADHD and neurodivergent community. People report finding it useful, but the research is thin, and the one small experiment we found is reported to show no clear effect."
   - q: "Does body doubling actually work?"
-    a: "Nobody has shown that in a controlled trial, as far as we could find. A 2024 survey of 220 people described how and why they use it, and many had been doing it for years before they learned the name. That tells you it is widely valued by people who use it. It does not tell you how likely it is to help you."
+    a: "Nobody has shown that yet, as far as we could find. One small 2025 lab study is reported to have found no significant difference on reading tests with and without a body double. A 2024 survey of 220 people described how and why they use it, and many had been doing it for years before they learned the name. That tells you it is widely valued by people who use it. It does not tell you how likely it is to help you."
   - q: "Can I body double online?"
     a: "Yes. In the survey research, people described body doubles who were in person or remote, live or recorded, and known or unknown to them. For email, a video call with cameras on and microphones off is a simple setup. Say your goal at the start, mute, and unmute at the end to report what you did."
   - q: "What does the body double have to do?"
@@ -42,7 +42,7 @@ Researchers have started to document the practice. In a [2024 survey of 220 peop
 
 ### How strong is the evidence?
 
-Thin. The survey describes what people do and why they value it. It mostly heard from people who already use the strategy, and it did not test whether tasks got done faster or better. We found no controlled trial of body doubling for ADHD, and nothing that looks at email.
+Thin. The survey describes what people do and why they value it. It mostly heard from people who already use the strategy, and it did not test whether tasks got done faster or better. The one experiment we found is a [2025 lab study](https://doi.org/10.1145/3663547.3759743) in which 26 people, with and without ADHD, took reading tests with and without a body double. We could not open the paper itself. [A psychologist's review of the research](https://drlouiselegg.com/learn/does-body-doubling-work.html) says it found no statistically significant difference, with a hint of a benefit for people with unmedicated ADHD. Nothing we found looks at email.
 
 It is a community strategy that costs you 45 minutes to test. Drop it if it does nothing for you.
 

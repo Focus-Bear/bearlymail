@@ -92,7 +92,7 @@ Send, archive, done. If you wrote the reply but left the thread in the inbox, yo
 
 Suppose 40 quick emails arrive during your workday. In one session, they cost you up to 80 minutes. Handled one at a time as they land, they also cost you 40 interruptions.
 
-That second cost can be large. In a [logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), people who responded to an email alert spent nearly 10 minutes on average on the diversion, and another 10 to 15 minutes before they were back in focused work. The study is from 2007, covers one organization, and the times varied widely. Some of that time was people choosing to do other things. Even so, it shows why "it will only take two minutes" is a poor estimate for an email that pulls you out of something else.
+That second cost can be large. In a [logging study of 27 office workers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), people who responded to an email alert spent nearly 10 minutes on average on the diversion, and another 10 to 15 minutes before they were back in focused work. The study is from 2007, covers one organization, and the times varied widely. Some of that time was people choosing to do other things. Even so, it shows why "it will only take two minutes" is a poor estimate for an email that pulls you out of something else.
 
 The rule is for processing a pile. It does not ask you to keep the pile open beside your work. If you find it hard to stay out, [how often you should check email](/blog/how-often-should-you-check-email/) will help you pick a rhythm.
 
@@ -160,5 +160,5 @@ Afterwards, check one number: how many of your quick replies were truly quick. I
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.
 - Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8).
 - Google Workspace Learning Center. [Gmail productivity tips](https://support.google.com/a/users/answer/9282734?hl=en).
-- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and recovery of computing tasks: Field study, analysis, and directions](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
+- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and recovery of computing tasks: Field study, analysis, and directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
 - Sonnentag, S., Reinecke, L., Mata, J., & Vorderer, P. (2018). [Feeling interrupted, being responsive: How online messages relate to affect at work](https://doi.org/10.1002/job.2239). Journal of Organizational Behavior, 39(3), 369-383.

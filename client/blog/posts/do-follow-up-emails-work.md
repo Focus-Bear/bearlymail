@@ -10,7 +10,7 @@ takeaways:
   - "Follow-ups do bring in extra replies. The evidence comes from surveys, fundraising and sales outreach, and almost none from everyday work email."
   - "In two very different datasets, the second follow-up added roughly half as many replies as the first."
   - "Reminders have a cost. In one charity experiment, a single reminder raised unsubscribes from 2.1% to 3.7%."
-  - "No study I found establishes a best number of days to wait or an ideal number of follow-ups for work email."
+  - "No study we found establishes a best number of days to wait or an ideal number of follow-ups for work email."
   - "A sensible default is one or two follow-ups that each make answering easier, then a change of channel or a clear close."
 faq:
   - q: "Do follow-up emails actually increase replies?"
@@ -20,7 +20,7 @@ faq:
   - q: "Is it rude to send a follow-up email?"
     a: "One polite follow-up is normal in most workplaces, and many people are grateful for it because they meant to reply. It becomes rude when messages arrive too close together, when the tone blames the reader, or when someone has already said no. Adding something useful each time keeps it courteous."
   - q: "Is it true that 80% of sales take five follow-ups?"
-    a: "I could not find a primary source for that claim, so I would not rely on it. Figures like this are repeated across sales blogs without a study, a sample or a date attached. If a statistic about follow-ups does not link to its original data, treat it as folklore."
+    a: "We could not find a primary source for that claim, so do not rely on it. Figures like this are repeated across sales blogs without a study, a sample or a date attached. If a statistic about follow-ups does not link to its original data, treat it as folklore."
 quote: "What I've found is that people much prefer a clear answer to an empty promise, even when the clear answer is no. So if you're chasing me, make no easy to say. You'll hear it sooner, and we can both stop thinking about it."
 cta:
   heading: "Know which threads still need a follow-up"
@@ -41,7 +41,7 @@ Almost all of this evidence comes from surveys, charity appeals and cold outreac
 | [Danish charity experiment, 2016](https://repec.econ.au.dk/repec/afn/wp/16/wp16_03.pdf) | Fundraising email to past donors | More donations and more unsubscribes | Few donors in either group |
 | [Backlinko and Pitchbox, 2019](https://backlinko.com/email-outreach-study) | Cold outreach email | 8.5% replied to one message, 17.1% within three | Vendor data, not an experiment |
 
-That is a short list. I looked for a controlled study of follow-ups between colleagues, or between a business and its clients, and did not find one.
+That is a short list. We looked for a controlled study of follow-ups between colleagues, or between a business and its clients, and did not find one.
 
 ## Do follow-up emails work in controlled studies?
 
@@ -92,12 +92,12 @@ Still, look at the shape. In both the Norwegian survey and the outreach data, th
 
 ## What nobody knows
 
-Plenty of articles give precise answers to these questions. I could not find good evidence for any of them:
+Plenty of articles give precise answers to these questions. We could not find good evidence for any of them:
 
 - **The best number of days to wait.** Two or three business days is a convention.
 - **The best number of follow-ups at work.** The data covers strangers and mailing lists.
 - **The best day or hour to send one.** Vendor reports exist, and they describe their own customers.
-- **"Most sales need five follow-ups."** I found this repeated often and never traced to a study.
+- **"Most sales need five follow-ups."** We found this repeated often and never traced to a study.
 
 If a statistic about follow-ups has no link to a sample and a method, leave it out of your planning.
 
@@ -120,7 +120,7 @@ Since the research does not settle it, here is a working rule based on what it s
 | Cold sales or outreach | 1 or 2 | Stop, and stop at once if asked |
 | Unpaid invoice | As your payment terms allow | Follow your formal process |
 
-These numbers are my judgment, not findings. Adjust them to the relationship. For the gaps between messages, see [how long to wait before following up](/blog/how-long-to-wait-before-following-up/).
+These numbers are our judgment, not findings. Adjust them to the relationship. For the gaps between messages, see [how long to wait before following up](/blog/how-long-to-wait-before-following-up/).
 
 If you send marketing or sales email, the law where your recipients live may also set rules about consent and opting out. Check those before you automate anything.
 

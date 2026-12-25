@@ -56,7 +56,7 @@ If all three are covered, send it.
 
 Short replies are normal. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), the median reply was 43 words and the most common reply length was five words. That data came from personal and commercial mail before 2015, so it does not describe your workplace. It does suggest that the three-paragraph reply you think is expected is rarer than it feels.
 
-Speed expectations are also softer than they feel. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails assumed senders wanted a faster reply than senders actually did. A short reply tomorrow beats a perfect one that never leaves your drafts.
+Speed expectations may also be softer than they feel. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster reply than the sender did. A short reply tomorrow beats a perfect one that never leaves your drafts.
 
 ## Step one: say the answer out loud
 

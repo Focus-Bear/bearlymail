@@ -4,7 +4,7 @@ description: "Email overload is too much mail doing too many jobs. See what rese
 date: 2026-12-25
 category: email-overload
 keyword: email overload
-keywords: [email overload at work, email overwhelm, causes of email overload, how to reduce email overload]
+keywords: [email overload at work, causes of email overload, how to reduce email overload]
 imageAlt: "Postal workers sorting letters into racks beside rows of open mailbags in an early 1900s post office"
 featured: true
 takeaways:
@@ -17,14 +17,14 @@ faq:
   - q: "What is email overload?"
     a: "Email overload is when your inbox asks for more time and attention than you can give it, so messages pile up and important ones get buried. The researchers who coined the term in 1996 meant something slightly different: an inbox overloaded with jobs, used for communication, task tracking and filing all at once. Both problems usually show up together."
   - q: "What causes email overload at work?"
-    a: "The main causes are volume you did not ask for (cc lines, mass emails, automated notifications), using the inbox as a to-do list, checking all day instead of in sessions, and an assumption that every message needs a fast reply. Experiments suggest people overestimate how quickly senders expect an answer to non-urgent email, which adds pressure to keep checking."
+    a: "The main causes are volume you did not ask for (cc lines, mass emails, automated notifications), using the inbox as a to-do list, checking all day instead of in sessions, and an assumption that every message needs a fast reply. Experiments suggest people overestimate how quickly senders expect an answer to after-hours email, which adds pressure to keep checking."
   - q: "How many emails a day is too many?"
     a: "No study sets a threshold. Microsoft's 2025 data put the average at 117 emails received a day for Microsoft 365 workers, but the count matters less than the mix. In a 2024 survey, only communication-related emails contributed to the feeling of a high email load; task-related ones did not. Track how many of yours need a real reply."
   - q: "Does email overload cause stress?"
     a: "It is linked to stress, though most studies are small or based on surveys. One study that logged 40 office workers found that more time on email went with higher measured stress. A 2024 two-wave survey found that feeling heavily loaded with email predicted more strain two weeks later, beyond general time pressure."
   - q: "How do I fix email overload quickly?"
     a: "Start with the step that removes the most mail for the least effort: unsubscribe from or filter the ten senders who email you most. Then archive everything older than two weeks, turn off new-mail alerts, and pick two or three times a day to process your inbox. You can do all four in one sitting."
-quote: "My inbox keeps turning into my to-do list. I used to put future dates on emails so they'd come back when I was ready for them. Then the date came, they all flooded in together, and I put them off again. New emails are shiny. Old ones just feel like work."
+quote: "My inbox used to turn into my to-do list. I'd put future dates on emails so they'd come back when I was ready for them. Then the date came, they all flooded in together, and I put them off again. New emails are shiny. Old ones just feel like work."
 cta:
   heading: "Give your inbox one job again"
   text: "BearlyMail separates the jobs an overloaded inbox mixes together: Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone. You keep your current address."
@@ -74,7 +74,7 @@ Look for these five causes. The first is easy to check in your own inbox; the ot
 
 **Checking all day.** In [a study that logged 40 office workers for about two weeks](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), people checked email 77 times a day on average. The median was 58 and the range ran from 1 to 408, so habits vary enormously.
 
-**Assumed urgency.** Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted a faster reply than the sender actually did. Researchers also describe ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), an urge to respond to work messages immediately. People who report more of it also report more burnout and worse sleep.
+**Assumed urgency.** Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster reply than the sender did. Email sent in working hours gave mixed results. Researchers also describe ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), an urge to respond to work messages immediately. People who report more of it also report more burnout and worse sleep.
 
 **A way of working built on messages.** Cal Newport calls this the ["hyperactive hive mind"](https://calnewport.com/a-world-without-email/): work coordinated through a constant stream of unscheduled messages. His argument is about the workflow more than the technology. If every question in your team travels by email, no personal habit will fully fix the volume.
 
@@ -100,7 +100,7 @@ A third finding complicates the picture. [Barley, Meyerson and Grodal](https://d
 
 Email interrupts, and interruptions have a cost that is easy to overstate.
 
-A [two-week logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent nearly 10 minutes on the diversion and another 10 to 15 minutes before getting back to focused work on the original task. The sample was small and the spread was wide.
+A [two-week logging study of 27 office workers](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent nearly 10 minutes on the diversion and another 10 to 15 minutes before getting back to focused work on the original task. The sample was small and the spread was wide.
 
 In [a lab experiment with 48 people](https://ics.uci.edu/~gmark/chi08-mark.pdf), those who were interrupted during an email task finished slightly faster, and reported significantly more stress, frustration and time pressure. The time spent on the interruptions themselves was not counted, so this does not mean interruptions are free. It suggests that people compensate by working faster, and that the work feels worse.
 
@@ -197,7 +197,7 @@ Once the pressure drops, [how to manage email](/blog/how-to-manage-email/) sets 
 - Newport, C. (2021). [A World Without Email: Reimagining Work in an Age of Communication Overload](https://calnewport.com/a-world-without-email/). Portfolio/Penguin.
 - Chui, M., Manyika, J., Bughin, J., et al. (2012). [The social economy: Unlocking value and productivity through social technologies](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-social-economy). McKinsey Global Institute.
 - Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a Source and Symbol of Stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
-- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
+- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
 - Mark, G., Gudith, D., & Klocke, U. (2008). [The Cost of Interrupted Work: More Speed and Stress](https://ics.uci.edu/~gmark/chi08-mark.pdf). Proceedings of CHI 2008.
 - Rosen, C. C., Simon, L. S., Gajendran, R. S., Johnson, R. E., Lee, H. W., & Lin, S.-H. J. (2019). [Boxed in by your inbox: Implications of daily e-mail demands for managers' leadership behaviors](https://pubmed.ncbi.nlm.nih.gov/30221954/). Journal of Applied Psychology.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology.

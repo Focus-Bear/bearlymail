@@ -118,7 +118,7 @@ Sort your inbox by sender and deal with the ten who write most often. Unsubscrib
 
 ### Mostly I: fewer, planned checks
 
-Turn off new-mail alerts and choose two to four times a day to process email. In a [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), teams who batched their email reported fewer email interruptions than teams who did not, and lower emotional exhaustion right after the trial. The benefit was larger for people with a lot of email and for those who believed instant replies were not expected.
+Turn off new-mail alerts and choose two to four times a day to process email. In a [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), teams who batched their email reported fewer email interruptions than teams who did not, and lower emotional exhaustion right after the trial. The benefit was larger for people with a lot of email and for those who believed instant replies were not expected, and it had faded two weeks later.
 
 Two cautions. The effect on exhaustion wore off within two weeks. And other studies have not found that batching lowers stress, as [email batching](/blog/email-batching/) explains. It is a good experiment with an uncertain result.
 
@@ -126,7 +126,7 @@ Two cautions. The effect on exhaustion wore off within two weeks. And other stud
 
 ### Mostly P: agree on reply times
 
-People tend to overestimate the hurry. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails thought the sender wanted a faster reply than the sender did. A short note about expectations reduced the gap.
+People tend to overestimate the hurry, above all after hours. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend thought the sender wanted a faster reply than the sender did. A short note from the sender reduced the gap.
 
 Ask the two or three people you worry about most:
 

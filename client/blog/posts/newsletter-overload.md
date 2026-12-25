@@ -4,7 +4,7 @@ description: "Newsletter overload fix: a 15-minute audit, a reading spot outside
 date: 2026-12-25
 category: email-overload
 keyword: newsletter overload
-keywords: [too many newsletters, email digest, newsletter reader, read later, manage newsletter subscriptions]
+keywords: [too many newsletters, newsletter reader, read later, manage newsletter subscriptions]
 imageAlt: "A towering block of tied-up newspapers in a sunlit room, with a small screen strapped to one side"
 takeaways:
   - "Judge a newsletter by whether you opened it in the last month, not by whether it is good."
@@ -121,7 +121,7 @@ Before you add a tool, check whether the publisher has a weekly edition. Many da
 
 ## Step 4: Give your reading a time and a limit
 
-Without a time slot, any of these options turns into storage. Attach your reading to something that already happens: Saturday coffee, the train on Tuesday, the half hour after lunch on Friday. Plans in the form "when X happens, I will do Y" have a good record in general research. A [review of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found that people who made them were more likely to follow through than those who only set a goal. None of the tests involved newsletters, but a plan like this costs nothing to try.
+Without a time slot, any of these options turns into storage. Attach your reading to something that already happens: Saturday coffee, the train on Tuesday, the half hour after lunch on Friday. Plans in the form "when X happens, I will do Y" [help people follow through](https://doi.org/10.1080/10463283.2024.2334563) in general research. We found no test that involved newsletters, but a plan like this costs nothing to try.
 
 Then let the rest expire:
 
@@ -152,7 +152,7 @@ You can find related guides in the [email overload](/blog/category/email-overloa
 ## Sources
 
 - Newman, N. (2022). [Email news: its contribution to engagement and monetisation](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2022/email-news-its-contribution-to-engagement-and-monetisation). Digital News Report 2022, Reuters Institute.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1). Advances in Experimental Social Psychology, 38.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Google. Gmail Help: [manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) and [create filters](https://support.google.com/mail/answer/6579?hl=en). Accessed December 2026.
 - Microsoft. Microsoft Support: [manage email subscriptions in Outlook.com](https://support.microsoft.com/en-us/outlook/how-to-manage-email-subscriptions-in-outlook-com) and [manage email with rules](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). Accessed December 2026.
 - Apple. [iPhone User Guide: use categories in Mail](https://support.apple.com/guide/iphone/use-categories-iphfe4a36baf/ios). Accessed December 2026.

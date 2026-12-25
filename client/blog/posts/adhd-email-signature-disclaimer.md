@@ -89,7 +89,7 @@ These lines say what to expect and what to do. Pick one. A signature with four i
 | Leeway for brief replies | "I keep replies short so you get them sooner." |
 | Relief for the reader | "I sometimes write outside office hours. No need to reply outside yours." |
 
-The last one has research behind it. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed senders wanted a faster reply than they did, and a brief note about response expectations reduced that gap. Most of the experiments used imagined scenarios, and the notes came from senders, which is what you are when you add this line.
+The last one has research behind it. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got non-urgent work emails outside working hours assumed senders wanted a faster reply than they did, and a brief note about timing narrowed that gap. Most of the experiments used imagined scenarios, and the notes came from senders, which is what you are when you add this line.
 
 Check your sent folder before you promise anything. If "I read email at 10:00 and 3:00" has been true on two of the last five workdays, choose the reminder line instead. [How to build a routine that holds up at work](/blog/adhd-work-email/) can help you find times you will stick to, and [what counts as a reasonable reply time](/blog/email-response-time-expectations/) can help you decide what to promise.
 

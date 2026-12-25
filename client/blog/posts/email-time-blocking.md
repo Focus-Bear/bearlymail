@@ -4,7 +4,7 @@ description: "Email time blocking gives your inbox set slots on your calendar. L
 date: 2026-12-25
 category: focus-and-batching
 keyword: email time blocking
-keywords: [time blocking email, email time management, how long to spend on email, email calendar blocks]
+keywords: [time blocking email, schedule time for email, how long to spend on email, email calendar blocks]
 imageAlt: "Close-up of a circular calendar table with years and dates in black and red lettering"
 takeaways:
   - "Size your blocks from a week of real numbers, then add about a quarter for surprises."

@@ -9,7 +9,7 @@ imageAlt: "A rusty metal mailbox lying on its side on the broken floorboards of 
 featured: true
 takeaways:
   - "Email anxiety is a pattern of dread around opening, answering or sending email. It is not a diagnosis, and it usually shows up as either constant checking or avoidance."
-  - "People tend to overestimate how fast senders expect a reply to non-urgent email. Eight experiments with about 4,000 participants found this gap."
+  - "People overestimate how fast senders expect a reply to a non-urgent email sent in the evening or at the weekend, according to eight experiments with about 4,000 participants."
   - "Avoiding the inbox brings relief today and makes it harder to face tomorrow. Small, repeated, planned exposure works in the other direction."
   - "Checking email on a schedule lowers stress for some people and raises it for others, so test it for a week before you commit."
   - "If worry is constant, makes you avoid things or interferes with daily life, talk to a doctor or therapist. An inbox routine is not treatment."
@@ -17,7 +17,7 @@ faq:
   - q: "Is email anxiety a real condition?"
     a: "Email anxiety is a real and common experience, but it is not a formal diagnosis. It describes dread, tension or worry tied to opening, answering or sending email. For some people it is a reaction to a heavy or high-stakes inbox. For others it is one part of a wider anxiety problem that deserves professional attention."
   - q: "Why do I get anxious when I check my email?"
-    a: "An inbox mixes routine messages with occasional bad news, and you cannot tell which is waiting until you look. Research also shows people overestimate how fast senders expect a reply, and that pressure to be reachable is linked with anxiety. If you have been avoiding email, the backlog itself adds to the dread."
+    a: "An inbox mixes routine messages with occasional bad news, and you cannot tell which is waiting until you look. Research also suggests that people overestimate how fast senders expect a reply to after-hours email, and that pressure to be reachable is linked with anxiety. If you have been avoiding email, the backlog itself adds to the dread."
   - q: "How do I stop email anxiety at work?"
     a: "Start by asking your manager or team what response time they expect, since most people guess too fast. Then pick fixed times to process email, turn off alerts between them, and work through overdue messages from easiest to hardest. If scheduled checking makes you more tense after a week, go back to shorter, more frequent visits."
   - q: "Does checking email less often reduce anxiety?"
@@ -60,7 +60,7 @@ The same unpredictability drives the over-checking pattern. A worthwhile message
 
 ### You assume the sender wants an answer now
 
-Across [eight experiments with a total of 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that people receiving non-urgent work emails overestimated how quickly the sender expected a reply, especially when the email arrived outside working hours. They called this the email urgency bias, and it was linked to more stress and lower well-being. A short note from the sender saying no quick reply was needed reduced it.
+Across [eight experiments with a total of 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that people receiving non-urgent work emails overestimated how quickly the sender expected a reply, most reliably when the email arrived outside working hours. They called this the email urgency bias, and it was linked to more stress and lower well-being. A short note from the sender saying no quick reply was needed reduced it.
 
 The experiments were mostly scenarios that people imagined, not observed inboxes, and they concern non-urgent email. Still, the deadline you feel may well be tighter than the one the sender has in mind. There is more on this in [the email urgency bias](/blog/email-urgency-bias/).
 
@@ -124,7 +124,7 @@ Repeat the rung on a few different days. When it rates around half of where it s
 
 ### Step 3: Open email on a plan, not on an impulse
 
-Decide in advance when you will open the inbox and what you will do there. An if-then plan ties the action to a cue: "When I sit down with my coffee at 9:30, I will open my inbox and sort for ten minutes." A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found that people who made specific if-then plans were noticeably more likely to follow through on a goal than people who only set the goal. None of those tests involved email, and real-world effects may be smaller, but the technique costs nothing to try.
+Decide in advance when you will open the inbox and what you will do there. An if-then plan ties the action to a cue: "When I sit down with my coffee at 9:30, I will open my inbox and sort for ten minutes." Plans like this make people more likely to follow through, according to a [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563). We know of none that involved email, but the technique costs nothing to try.
 
 ### Step 4: Sort before you answer
 
@@ -205,6 +205,6 @@ More articles on the emotional side of email are collected under [email psycholo
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions, 27, 100494.
 - Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
 - Pielot, M., & Rello, L. (2017). [Productive, anxious, lonely: 24 hours without push notifications](https://arxiv.org/pdf/1612.02314). Proceedings of MobileHCI 2017.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
 - Wendsche, J., & Lohmann-Haislah, A. (2016). [A meta-analysis on antecedents and outcomes of detachment from work](https://pubmed.ncbi.nlm.nih.gov/28133454/). Frontiers in Psychology, 7, 2072.

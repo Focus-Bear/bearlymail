@@ -62,11 +62,11 @@ Before you write, check for the explanations you can do something about:
 
 ## When to send a follow up email after no response
 
-Two to three business days is a reasonable default for a routine request at work. It is a convention. I found no study that establishes the right number of days, so be wary of articles that present one as fact. The deadline matters more than any rule: if you need the answer on Friday, following up on Friday afternoon is too late to help either of you.
+Two to three business days is a reasonable default for a routine request at work. It is a convention. We found no study that establishes the right number of days, so be wary of articles that present one as fact. The deadline matters more than any rule: if you need the answer on Friday, following up on Friday afternoon is too late to help either of you.
 
 For job applications, invoices, senior people and cold emails, the sensible gap is different. [How long to wait before following up](/blog/how-long-to-wait-before-following-up/) has a table by situation.
 
-Is it worth sending at all? The best evidence I know of comes from survey research. A [2023 Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5) found that electronic reminders raised the odds of people returning a postal questionnaire (odds ratio 1.60, with a wide margin of uncertainty). Returning a questionnaire is not the same as answering a colleague, so treat this as support for the general idea that reminders help some people act. [Do follow-up emails work?](/blog/do-follow-up-emails-work/) looks at the evidence in more depth.
+Is it worth sending at all? The best evidence we know of comes from survey research. A [2023 Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5) found that electronic reminders raised the odds of people returning a postal questionnaire (odds ratio 1.60, with a wide margin of uncertainty). Returning a questionnaire is not the same as answering a colleague, so treat this as support for the general idea that reminders help some people act. [Do follow-up emails work?](/blog/do-follow-up-emails-work/) looks at the evidence in more depth.
 
 ## What to put in the email
 
@@ -176,7 +176,7 @@ Going over someone's head deserves a warning first. "I need a decision by Thursd
 
 Some silences are answers. Let it go when a cold email has had one follow-up, when the person has already said no in other words, or when the need has passed. If someone has asked you to stop writing, stop.
 
-Consider the clock too. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how fast the sender wanted a reply, and a short note clarifying expectations reduced that. If your follow-up goes out in the evening and is not urgent, add "no need to look at this before Monday", or schedule it for the morning.
+Consider the clock too. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours overestimated how fast the sender wanted a reply, and a short note about timing reduced that. If your follow-up goes out in the evening and is not urgent, add "no need to look at this before Monday", or schedule it for the morning.
 
 ## Keep track so you follow up once, on time
 

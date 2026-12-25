@@ -78,7 +78,7 @@ Each rung is a complete action. Do the first one. You are allowed to stop after 
 6. Read it once. Fix only what would confuse the reader.
 7. Send.
 
-Rung four is the one that matters most, because it gets rid of the blank reply box. A study of workplace email found that getting through more email was linked with feeling better able to cope ([Barley et al., 2011](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906)). That study was correlational and not about ADHD, but it is a reason to try a small action before waiting for motivation.
+Rung four is the one that matters most, because it gets rid of the blank reply box. A study of workplace email found that getting through more email was linked with feeling better able to cope ([Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573)). That study was correlational and not about ADHD, but it is a reason to try a small action before waiting for motivation.
 
 ### Opening lines for when the first sentence will not come
 
@@ -115,8 +115,8 @@ One apology, one clause, then the content. Long explanations of why you are late
 If the ladder does not move you, the task may be fine and the setting may be the problem.
 
 - **Say it instead of typing it.** Use your phone's dictation and talk the reply as if leaving a voicemail. Tidy it afterward. The page is no longer blank by the time you start editing.
-- **Start with an if-then plan.** Decide in advance: "When I close my lunch container, I open the email from Priya and type her name." Plans of this kind tie an action to a cue so that starting takes less deliberate effort ([Gollwitzer, 1999](https://doi.org/10.1037/0003-066X.54.7.493)). Across 94 tests, people who made them were more likely to follow through ([Gollwitzer & Sheeran, 2006](https://doi.org/10.1016/S0065-2601(06)38002-1)). None of those tests involved email, and the approach has not been confirmed in adults with ADHD specifically.
-- **Work next to someone.** Many neurodivergent people say that another person's presence helps them start, a practice known as body doubling. A survey of 220 people documented how they use it ([Eagle et al., 2024](https://doi.org/10.1145/3689648)), though it has not been tested in controlled trials. Here is [how to run a body doubling session for email](/blog/body-doubling-for-email/).
+- **Start with an if-then plan.** Decide in advance: "When I close my lunch container, I open the email from Priya and type her name." Plans of this kind tie an action to a cue so that starting takes less deliberate effort ([Gollwitzer, 1999](https://doi.org/10.1037/0003-066X.54.7.493)). A review of 642 tests found that they help people follow through ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)). We found no test of them with email, or in adults with ADHD.
+- **Work next to someone.** Many neurodivergent people say that another person's presence helps them start, a practice known as body doubling. A survey of 220 people documented how they use it ([Eagle et al., 2024](https://doi.org/10.1145/3689648)), though there is little research on whether it works. Here is [how to run a body doubling session for email](/blog/body-doubling-for-email/).
 - **Lower the stakes of the draft.** Write the reply in a notes app first. A reply box with a send button feels final. A note does not.
 - **Switch channels.** If a two-minute phone call would settle it, call. Then send a one-line email confirming what you agreed, so there is a record.
 
@@ -158,12 +158,12 @@ Pick one stuck email. Find its row in the table. Do the first step in that row a
 
 ## Sources
 
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Bolden, J., & Fillauer, J. P. (2020). ["Tomorrow is the busiest day of the week": Executive functions mediate the relation between procrastination and attention problems](https://pubmed.ncbi.nlm.nih.gov/31241415/). Journal of American College Health.
 - Brown, T. E. (2008). [ADD/ADHD and impaired executive function in clinical practice](https://pubmed.ncbi.nlm.nih.gov/18803914/). Current Psychiatry Reports.
 - Eagle, T., Baltaxe-Admony, L. B., & Ringland, K. E. (2024). ["It was something I naturally found worked and heard about later": An investigation of body doubling with neurodivergent participants](https://doi.org/10.1145/3689648). ACM Transactions on Accessible Computing.
 - Gollwitzer, P. M. (1999). [Implementation intentions: Strong effects of simple plans](https://doi.org/10.1037/0003-066X.54.7.493). American Psychologist.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Niermann, H. C. M., & Scheres, A. (2014). [The relation between procrastination and symptoms of ADHD in undergraduate students](https://pubmed.ncbi.nlm.nih.gov/24992694/). International Journal of Methods in Psychiatric Research.
 - Sirois, F. M., & Pychyl, T. A. (2013). [Procrastination and the priority of short-term mood regulation: Consequences for future self](https://eprints.whiterose.ac.uk/id/eprint/91793/). Social and Personality Psychology Compass.
 - Solanto, M. V., et al. (2010). [Efficacy of meta-cognitive therapy for adult ADHD](https://pubmed.ncbi.nlm.nih.gov/20231319/). American Journal of Psychiatry.

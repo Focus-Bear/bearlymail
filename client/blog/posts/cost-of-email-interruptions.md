@@ -58,7 +58,7 @@ Here are the main studies, including two that looked at email alerts directly.
 | --- | --- | --- | --- |
 | [Jackson, Dawson and Wilson, 2001](https://hdl.handle.net/2134/495) | 15 employees at one UK firm | Time to get back to the same work rate after an email, judged from screen recordings | 64 seconds on average |
 | [Mark, Gonzalez and Harris, 2005](https://ics.uci.edu/~gmark/CHI2005.pdf) | 24 information workers | Time until interrupted work was resumed, for any type of interruption | 25 min 26 sec on average |
-| [Iqbal and Horvitz, 2007](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) | 27 office workers, two weeks of logs | Time away after responding to an email alert, then time to get back to focused work | Nearly 10 minutes, plus another 10 to 15 |
+| [Iqbal and Horvitz, 2007](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) | 27 office workers, two weeks of logs | Time away after responding to an email alert, then time to get back to focused work | Nearly 10 minutes, plus another 10 to 15 |
 | [Mark, Gudith and Klocke, 2008](https://ics.uci.edu/~gmark/chi08-mark.pdf) | 48 people in a lab | Speed, errors and stress on an email task, with and without interruptions | Slightly faster, no clear rise in errors, more stress |
 
 The 64 seconds and the 25 minutes don't contradict each other. One asks how long it takes to get back up to speed once you return. The other asks how long until you return at all. When someone quotes a recovery time, ask which of these they mean.
@@ -83,7 +83,7 @@ Interruptions aren't all bad, either. A [diary study of 174 employees](https://d
 
 ### Quality: the open question
 
-Sophie Leroy's [attention residue experiments](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html) found that people did worse on a new task when part of their attention was still on an unfinished one. That suggests half-read emails can hurt the work that follows. On the other hand, a [lab study with 63 participants](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf) found that getting eight emails one by one, or all at once, made no difference to an essay people were writing at the time.
+Sophie Leroy's [attention residue experiments](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html) found that people did worse on a new task when part of their attention was still on an unfinished one. That suggests half-read emails can hurt the work that follows. On the other hand, a [lab study with 63 participants](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf) found that getting eight emails one by one, or all at once, made no difference to the number of writing errors in an essay people were working on at the time.
 
 The likeliest answer is that it depends on the work. If your job involves holding a lot in your head at once, [email and deep work](/blog/email-and-deep-work/) covers how to protect it.
 
@@ -149,7 +149,7 @@ For what to try after that, see the rest of our [focus and batching guides](/blo
 ## Sources
 
 - Akbar, F., et al. (2019). [Email Makes You Sweat: Examining Email Interruptions and Stress Using Thermal Imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019.
-- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
+- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: a field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Jackson, T., Dawson, R., & Wilson, D. (2001). [The cost of email interruption](https://hdl.handle.net/2134/495). Journal of Systems and Information Technology, 5(1), 81-92.
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.

@@ -4,11 +4,11 @@ description: "How to stop checking email constantly: a two-week plan that finds 
 date: 2026-12-25
 category: focus-and-batching
 keyword: how to stop checking email constantly
-keywords: [compulsive email checking, email addiction, stop checking email, email checking habit]
+keywords: [compulsive email checking, stop checking email, email checking habit]
 imageAlt: "A yellow legal pad with a pencil"
 takeaways:
   - "Start by logging one day of checks and what came just before each one. The trigger tells you which fix to use."
-  - "Write if-then plans. Across 94 tests of many goals, people who made them were noticeably more likely to follow through."
+  - "Write if-then plans. A review of 642 tests found that they help people follow through on their goals."
   - "Give every urge a small replacement, such as writing the thought on paper, so you are not relying on saying no."
   - "Make the inbox slower to reach: signed out, off the home screen, and never open in a background tab."
   - "If checking causes real distress or feels out of your control, talk to a doctor or therapist."
@@ -66,7 +66,7 @@ At the end of day two, count the letters and count the ticks. You now know your 
 
 An if-then plan, which psychologists call an implementation intention, links a specific cue to a specific action: "When X happens, I will do Y." The idea is that [the cue then helps start the behavior](https://doi.org/10.1037/0003-066X.54.7.493), so you do not have to decide in the moment.
 
-A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found a medium-to-large effect on reaching goals. None of those tests involved email, and many were short, so expect some help, and keep the plans you find yourself using.
+A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found effects from small to medium-large, depending on what was measured. We found no test that involved email, so expect some help, and keep the plans you find yourself using.
 
 Write one plan for each of your top triggers. Borrow these if they fit.
 
@@ -122,7 +122,7 @@ If W was your main trigger, you may be checking for reassurance: has she answere
 
 - **Ask what would change.** If you found the reply now, would you do anything before your next session? If not, the check can wait.
 - **Write down the open thread and when you will deal with it.** [Lab experiments](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished goal can stop it intruding on other tasks.
-- **Remember the reply clock runs slower than it feels.** Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed senders wanted faster replies than the senders did.
+- **Remember the reply clock may run slower than it feels.** In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted a faster reply than the sender did.
 
 <!-- quote -->
 
@@ -172,7 +172,7 @@ On day 14, repeat the count from day one. If the number is lower, the plan is wo
 - Akbar, F., et al. (2019). [Email makes you sweat: Examining email interruptions and stress with thermal imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
 - Gollwitzer, P. M. (1999). [Implementation intentions: Strong effects of simple plans](https://doi.org/10.1037/0003-066X.54.7.493). American Psychologist, 54(7), 493-503.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601%2806%2938002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010, 27-30.
 - Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Summarized in the [University of British Columbia release](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.

@@ -4,7 +4,7 @@ description: "Want to check email less? Set up alerts for the few people who mat
 date: 2026-12-25
 category: focus-and-batching
 keyword: check email less
-keywords: [stop checking email constantly, checking email less frequently reduces stress, how to check email less at work, VIP email alerts]
+keywords: [checking email less frequently reduces stress, how to check email less at work]
 imageAlt: "Rows of small closed brass post office boxes lining the walls of a historic post office"
 takeaways:
   - "Build the safety net first: alerts for a short list of senders, plus a phone or chat route for emergencies."
@@ -21,7 +21,7 @@ faq:
     a: "It is a good experiment if your phone is where most of your checks happen and nobody needs you by email outside work. You can still read mail in a browser if you must, which takes long enough to make you think. If deleting feels too drastic, move the app off your home screen and turn off its notifications instead."
   - q: "Why do I check email more when notifications are off?"
     a: "Some people use alerts to stay aware of new mail, so without them they go and look. A field study of office workers found exactly this split: some focused better with alerts off, while others interrupted themselves more often to check. If that is you, keep alerts on for a few key senders so silence tells you something."
-quote: "Work apps are blocked on my devices from 6 pm, because I don't trust my own discipline. I still get what feel like great ideas in the evening. Most of them can wait until morning."
+quote: "Work apps are blocked on my devices from 6 pm, because asking myself nicely didn't work. I still get what feel like great ideas in the evening. Most of them can wait until morning."
 cta:
   heading: "Give yourself fewer reasons to look"
   text: "BearlyMail delivers non-urgent email two, three or four times a day. In between, only high-priority mail and new replies on threads you starred come in, so there is less new mail to check for."
@@ -92,11 +92,11 @@ If your sheet was full of Gs, plan the replacement in advance. An "if-then" plan
 
 > If I get stuck on a paragraph, then I will write one bad sentence before I open anything.
 
-Across [94 tests of plans like these](https://doi.org/10.1016/S0065-2601(06)38002-1), people who made them were noticeably more likely to follow through on a goal than people who only set the goal. None of those tests involved email, so treat it as a promising tool. If the pull feels stronger than a habit you can redirect, [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) looks at the habit itself.
+A [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that plans like these help people follow through on their goals. We found none that involved email, so treat it as a promising tool. If the pull feels stronger than a habit you can redirect, [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) looks at the habit itself.
 
 ## Step 3: Tell people what to expect
 
-Much of the pressure to check comes from guessing what others want. The guess tends to be wrong in a predictable direction. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted a faster reply than the sender did.
+Some of the pressure to check comes from guessing what others want, and outside working hours the guess tends to be wrong in a predictable direction. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend assumed the sender wanted a faster reply than the sender did.
 
 You can replace the guess with a sentence. Send this to your manager or closest colleagues:
 
@@ -151,7 +151,7 @@ For more ways to protect your attention, see the rest of our [focus and batching
 - Akbar, F., et al. (2019). [Email Makes You Sweat: Examining Email Interruptions and Stress Using Thermal Imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019.
 - Apple. [Use mailboxes to organize email messages on your iPhone or iPad](https://support.apple.com/en-us/104971) and [Customize your Mail notifications on your iPhone or iPad](https://support.apple.com/en-us/108412). Apple Support.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Google. Change your Gmail notifications: [Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) and [computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: a field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Summarized in the [University of British Columbia release](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).

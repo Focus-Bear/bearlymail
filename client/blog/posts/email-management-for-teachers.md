@@ -20,7 +20,7 @@ faq:
     a: "Wait until you are calm, then send a short reply that thanks them for raising it, names the concern, and offers a call. Avoid arguing the details in writing. Tell your principal or department head if the message is abusive, threatening or repeated, and keep the emails as a record."
   - q: "Should teachers answer email on weekends?"
     a: "Unless your contract or school policy requires it, you can choose not to. Publishing your email hours at the start of the year makes this much easier, because families know when to expect a reply. If you prefer writing on Sundays, schedule the message to arrive on Monday morning."
-quote: "Willpower never worked for me in the evening. I'd see one work email and get sucked back in. What works is not being able to look: my work apps are blocked after 6 pm, because I don't trust my own discipline."
+quote: "Willpower never worked for me in the evening. I'd see one work email and get sucked back in. What works is not being able to look, so my work apps are blocked after 6 pm."
 cta:
   heading: "Make a 15-minute email session count"
   text: "BearlyMail scores each message from 0 to 100, so you can open the most pressing ones first in a 15-minute planning period. It can draft a reply for you to check and personalize, and nothing is sent until you press send."
@@ -118,7 +118,7 @@ A shorter version for your signature:
 
 > I reply to email within two school days. For urgent matters on the day, please call the office: [number].
 
-Parents may be more relaxed about this than you fear. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how fast the sender wanted a reply. The participants were not specifically teachers or parents, so your published window is still the safer guide.
+Parents may be more relaxed about this than you fear. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend overestimated how fast the sender wanted a reply. The participants were not specifically teachers or parents, so your published window is still the safer guide.
 
 ### Evenings and weekends
 

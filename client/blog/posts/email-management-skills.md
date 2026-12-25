@@ -82,7 +82,7 @@ This skill is mostly about retrieval, and it takes less filing than people expec
 
 Time control means deciding when email gets your attention. Turn off the alerts you do not need, and give email two or three set times a day if your job allows it.
 
-Be realistic about what it does. In [one study of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), more time on email went with lower self-rated productivity and higher measured stress. The same study found no evidence that batching email lowered stress. Expect fewer interruptions, and treat anything else as a bonus.
+Be realistic about what it does. In [one study of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), more time on email went with lower self-rated productivity and higher measured stress. People in that study who habitually batched their email were no less stressed than the others. Expect fewer interruptions, and treat anything else as a bonus.
 
 **Practice:** close your inbox for one 60-minute block tomorrow. The next step is [email batching](/blog/email-batching/).
 
@@ -120,7 +120,7 @@ Change one thing a week, so you can tell what helped.
 
 **Week 4: time control.** Turn off email notifications on your phone and computer, or limit them to the people who matter. Set your checking times.
 
-Tie each practice to something that already happens: "When I sit down with my first coffee, I triage for 15 minutes." Plans in this if-then form help people follow through. A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) found a medium-to-large effect on reaching goals, although none of the tests concerned email and real-life effects may be smaller.
+Tie each practice to something that already happens: "When I sit down with my first coffee, I triage for 15 minutes." Plans in this if-then form [help people follow through](https://doi.org/10.1080/10463283.2024.2334563), with effects that ranged from small to medium-large across 642 tests. We found no test about email.
 
 If you miss a few days, pick up at the same week.
 
@@ -170,4 +170,4 @@ More practical guides are in the [email at work](/blog/category/email-at-work/) 
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., and Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011.
 - Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., and Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
-- Gollwitzer, P. M., and Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology, 38, 69-119.
+- Sheeran, P., Listrom, O., and Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.

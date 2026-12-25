@@ -1,5 +1,5 @@
 ---
-title: "AI for Email Management: 7 Jobs It Does Well and 3 It Doesn't"
+title: "AI for Email Management: 7 Jobs It Does Well, 3 It Doesn't"
 description: "AI for email management works best on sorting, searching and first drafts. See seven jobs to hand over, three to keep, and a safe way to start."
 date: 2026-12-25
 category: ai-email

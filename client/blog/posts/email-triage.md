@@ -172,7 +172,7 @@ Some email apps now do a first sort for you by scoring or labeling new mail. Whi
 
 Two or three passes a day is a workable default. Attach each one to something that already happens: after your first coffee, after lunch, an hour before you finish. If your role involves real emergencies, agree on another channel for them, such as a phone call, so that your inbox does not need watching.
 
-Whether fewer checks will make you calmer is less certain than you may have read. In [one two-week experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less stress when they checked three times a day. A [study of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that batching lowered stress. The case for set passes rests more on fewer interruptions and clearer priorities. Our [email batching](/blog/email-batching/) guide helps you choose the times.
+Whether fewer checks will make you calmer is less certain than you may have read. In [one two-week experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less stress when they checked three times a day. A [study of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found that people who habitually batched were no less stressed than others. The case for set passes rests more on fewer interruptions and clearer priorities. Our [email batching](/blog/email-batching/) guide helps you choose the times.
 
 ## Common email triage mistakes
 

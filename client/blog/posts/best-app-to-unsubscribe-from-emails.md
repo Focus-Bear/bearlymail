@@ -16,7 +16,7 @@ faq:
     a: "The one you already have. Gmail's Manage subscriptions page and the Subscriptions page in Outlook.com's settings both list your senders with an unsubscribe button beside each, at no cost and without a third party. Leave Me Alone lets you try 10 unsubscribes free, and Clean Email's trial includes 25 unsubscribe actions."
   - q: "Is Unroll.Me safe to use?"
     a: "That depends on how you feel about its business model. Unroll.Me is free, and its owner NielsenIQ uses commercial-email data in market-research products. In 2019 it settled FTC allegations that it misled people about access to their e-receipts. Its current privacy notice describes the data use, so read it before you connect an inbox."
-  - q: "Why do I still get emails after unsubscribing?"
+  - q: "How long do emails keep coming after I unsubscribe?"
     a: "Some delay is normal. US law gives senders 10 business days to honor an opt-out. You may also have left only one of several lists the company runs, or the mail may be a receipt or account notice instead of marketing. If messages continue after two weeks, block the sender or filter their mail to Trash."
   - q: "Can I unsubscribe from everything at once?"
     a: "Paid services come closest, because they gather subscriptions from your accounts into one list so you can move through them quickly. Even then, review before you click. A mass unsubscribe can remove things you want, such as school notices, loyalty points or event tickets, and you would have to sign up again."
@@ -113,7 +113,7 @@ It is free because of how its data is used. Unroll.Me [is owned by NielsenIQ](ht
 
 - **2017:** Reports said Uber had bought anonymized Lyft receipt data from Slice Intelligence, then Unroll.Me's owner. Slice confirmed selling anonymized ride-receipt data and did not name buyers, according to [The Intercept](https://theintercept.com/2017/04/24/stop-using-unroll-me-right-now-it-sold-your-data-to-uber/).
 - **2018:** Unroll.Me [withdrew from the EU](https://techcrunch.com/2018/05/05/unroll-me-to-close-to-eu-users-saying-it-cant-comply-with-gdpr/), saying the service was not designed to meet all GDPR requirements.
-- **2019:** The US Federal Trade Commission alleged it had [falsely told people it would not "touch" their personal emails](https://www.ftc.gov/node/47889) while sharing e-receipts with its parent company. The [final order](https://www.ftc.gov/node/48064) barred misrepresentations about data use and required deletion of some users' stored e-receipts unless they consented.
+- **2019:** The US Federal Trade Commission alleged it had [falsely told people it would not "touch" their personal emails](https://www.ftc.gov/news-events/news/press-releases/2019/08/operator-email-management-service-settles-ftc-allegations-it-deceived-consumers-about-how-it) while sharing e-receipts with its parent company. The [final order](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email) barred misrepresentations about data use and required deletion of some users' stored e-receipts unless they consented.
 
 The ownership has changed since then, and the current policy describes the data use openly. Before you connect any free inbox tool, find out who pays for it.
 
@@ -149,7 +149,7 @@ Open your provider's subscriptions page, set a timer for ten minutes and work do
 - Mailstrom (2026). [Home page](https://mailstrom.co/) and [pricing](https://mailstrom.co/pricing/).
 - Unroll.Me (2026). [App page](https://unroll.me/app), [Your data](https://unroll.me/your-data) and [privacy notice](https://unroll.me/legal/privacy).
 - Edison Software (2026). [Edison Mail](https://www.edisonmail.com/) and [privacy policy](https://www.edisonmail.com/privacy).
-- Federal Trade Commission (2019). [Complaint and proposed settlement with Unrollme](https://www.ftc.gov/node/47889) and [final order](https://www.ftc.gov/node/48064).
+- Federal Trade Commission (2019). [Complaint and proposed settlement with Unrollme](https://www.ftc.gov/news-events/news/press-releases/2019/08/operator-email-management-service-settles-ftc-allegations-it-deceived-consumers-about-how-it) and [final order](https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-finalizes-settlement-company-misled-consumers-about-how-it-accesses-uses-their-email).
 - Federal Trade Commission. [CAN-SPAM Act: a compliance guide for business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business).
 - The Intercept (2017). [Report on Unroll.me and Uber](https://theintercept.com/2017/04/24/stop-using-unroll-me-right-now-it-sold-your-data-to-uber/).
 - TechCrunch (2018). [Unroll.me to close to EU users](https://techcrunch.com/2018/05/05/unroll-me-to-close-to-eu-users-saying-it-cant-comply-with-gdpr/).

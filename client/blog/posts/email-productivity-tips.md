@@ -84,7 +84,7 @@ The email productivity tips that pay off most do one of three things: they reduc
 
 **17. Keep it to five sentences when you can.** Designer Mike Davidson [made this his rule in 2007](https://mikeindustries.com/blog/archive/2007/07) for every email he sent. You do not need to be that strict. The limit is useful because it shows you when a message should have been a call or a document.
 
-**18. Say when you do not need a reply.** Add "No reply needed" or "No rush, any time this week is fine". In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people assumed senders of non-urgent work emails wanted a faster answer than they did, and a short note about expectations reduced the gap. You will save other people some worry as well.
+**18. Say when you do not need a reply.** Add "No reply needed" or "No rush, any time this week is fine". In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted a faster answer than the sender did, and a short note about timing reduced the gap. You will save other people some worry as well.
 
 **19. Save the replies you keep rewriting.** If you have typed the same answer three times, store it. Gmail has [Templates](https://support.google.com/mail/answer/14864208?hl=en), which you enable under **Settings > See all settings > Advanced**. Outlook has [My Templates](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) for short snippets. Personalize the first line each time.
 

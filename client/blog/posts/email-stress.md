@@ -36,7 +36,7 @@ A note on terms. Stress is a response to an outside pressure. If you feel dread 
 
 | Study | Who and how | What it found | Main limit |
 | --- | --- | --- | --- |
-| [Barley et al., 2011](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906) | Workers at one organization, numbers and interviews combined | More time on email went with feeling overloaded. Getting through more email went with feeling able to cope. | Correlational, older data |
+| [Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573) | Workers at one organization, numbers and interviews combined | More time on email went with feeling overloaded. Getting through more email went with feeling able to cope. | Correlational, older data |
 | [Mark et al., 2012](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf) | 13 workers, five days without email | Less window switching, signs of lower stress | Tiny, with usable heart data from only 7 people |
 | [Kushlev and Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) | 124 adults, two-week experiment | Less daily stress in the week limited to three checks a day | Self-report, about two-thirds students |
 | [Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) | 40 workers, logged for about 12 workdays | More email time went with higher measured stress. No evidence that batching lowered it. | Observational, one company |
@@ -75,7 +75,7 @@ One reading that fits all four: checking less often takes away interruptions, bu
 
 In a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), employees who were expected to monitor email after hours reported less ability to detach, more emotional exhaustion and poorer work-life balance. The time they actually spent on after-hours email was not the main driver.
 
-We may also add to the expectation ourselves. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how fast the sender wanted an answer. A brief note from the sender about timing reduced the effect. And researchers studying [workplace telepressure](https://pubmed.ncbi.nlm.nih.gov/25365629/), the felt urge to respond quickly, found that people who report more of it also report more burnout and worse sleep. For what that looks like day to day, see [workplace telepressure](/blog/workplace-telepressure/).
+We may also add to the expectation ourselves. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend overestimated how fast the sender wanted an answer. A brief note from the sender about timing reduced the effect. And researchers studying [workplace telepressure](https://pubmed.ncbi.nlm.nih.gov/25365629/), the felt urge to respond quickly, found that people who report more of it also report more burnout and worse sleep. For what that looks like day to day, see [workplace telepressure](/blog/workplace-telepressure/).
 
 <!-- quote -->
 
@@ -126,7 +126,7 @@ If you do not know what reply time is expected of you, ask today. If you do know
 
 ## Sources
 
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science, 22(4), 887-906.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
 - Mark, G., Voida, S., & Cardello, A. (2012). ["A pace not dictated by electrons": An empirical study of work without email](https://onlabor.org/wp-content/uploads/2017/03/CHI202012.pdf). Proceedings of CHI 2012, 555-564. University summary: [UC Irvine news release](https://news.uci.edu/2012/05/03/jettisoning-work-email-reduces-stress).
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior, 43, 220-228 (read via the University of British Columbia summary).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.

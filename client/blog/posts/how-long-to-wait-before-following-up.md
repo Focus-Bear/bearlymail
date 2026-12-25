@@ -10,7 +10,7 @@ takeaways:
   - "Default for routine work email: two to three business days. Shorten it for real deadlines, lengthen it for favors and strangers."
   - "Work backward from your deadline and leave the other person at least one full working day to act on the reminder."
   - "In a study of Yahoo Mail, more than 90 percent of the replies people sent were sent within a day, so silence after a few days suggests your email has slipped."
-  - "No study I found sets a correct number of days. Every waiting rule, including the ones here, is a convention."
+  - "No study we found sets a correct number of days. Every waiting rule, including the ones here, is a convention."
   - "Put a reply-by date in the first email and you no longer have to guess."
 faq:
   - q: "Is 2 days too soon to send a follow-up email?"
@@ -22,7 +22,7 @@ faq:
   - q: "Should I count weekends when deciding when to follow up?"
     a: "No. Count business days, and check for public holidays where the other person lives. An email sent on Friday afternoon has had almost no working time by Monday morning. If you wrote on a Friday and need a two-day gap, follow up on Wednesday."
   - q: "What is the best time of day to send a follow-up?"
-    a: "Send it during the other person's working hours, early enough that they could act on it the same day. I found no independent study showing one best hour. If you write in the evening, schedule the message for the next morning so it does not look like a demand for after-hours work."
+    a: "Send it during the other person's working hours, early enough that they could act on it the same day. We found no independent study showing one best hour. If you write in the evening, schedule the message for the next morning so it does not look like a demand for after-hours work."
 quote: "The trips I enjoy most are the ones where my phone and laptop stay in the bag and an auto-responder tells people I'm offline. Nothing bad happens because a reply took a day or two. That's worth remembering when I'm the one doing the waiting."
 cta:
   heading: "Stop keeping the waiting list in your head"
@@ -30,7 +30,7 @@ cta:
   inline: "Counting business days is simple for one email and hopeless for twenty. BearlyMail gathers the threads where you are waiting on someone into one view, so you can go down the list and decide who is due a nudge."
 ---
 
-If you are wondering how long to wait before following up on an email, two to three business days is a sensible default for routine work messages. Follow up sooner when a real deadline is close, and wait about a week when you are asking a stranger for a favor or waiting on a hiring decision. These are practical conventions. No study I could find establishes a correct number of days.
+If you are wondering how long to wait before following up on an email, two to three business days is a sensible default for routine work messages. Follow up sooner when a real deadline is close, and wait about a week when you are asking a stranger for a favor or waiting on a hiring decision. These are practical conventions. No study we could find establishes a correct number of days.
 
 If you have a deadline, count backward from it. Otherwise, find your situation in the table.
 

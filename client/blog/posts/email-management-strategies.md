@@ -10,7 +10,7 @@ takeaways:
   - "Good first moves: check in planned sessions, open email by choice instead of on alerts, and put a limit on total inbox time."
   - "Batching has mixed evidence: one experiment found lower self-reported stress, while a field study found no stress difference for habitual batchers."
   - "Searching works as well as elaborate filing for finding old messages, according to an IBM study of 345 people."
-  - "People overestimate how fast senders expect replies to non-urgent email, so stating and asking for reply times is a cheap fix."
+  - "People overestimate how fast senders expect replies to non-urgent, after-hours email, so stating and asking for reply times is a cheap fix."
   - "Most of these studies are small or self-reported. Treat each strategy as a one-week experiment on yourself."
 faq:
   - q: "What is the most effective email management strategy?"
@@ -20,7 +20,7 @@ faq:
   - q: "Are email folders worth the effort?"
     a: "For finding messages again, mostly no. An IBM study of 345 people found that complex folder structures did not improve retrieval success compared with search. The study only looked at refinding, so folders or labels can still be useful for other jobs, such as holding messages that need action."
   - q: "How quickly should I reply to work emails?"
-    a: "Usually less quickly than you think. Across eight experiments with about 4,000 participants, people receiving non-urgent work emails overestimated how fast the sender expected a reply. If timing matters, ask. When you send non-urgent email, add a line such as \"no rush, this week is fine\" to remove the guesswork."
+    a: "Often less quickly than you think. In experiments with about 4,000 participants, people who got a non-urgent work email outside working hours overestimated how fast the sender expected a reply. If timing matters, ask. When you send non-urgent email, add a line such as \"no rush, this week is fine\" to remove the guesswork."
 quote: "I've tried the Eisenhower matrix, A/B/C priorities and Getting Things Done. They all helped, and I still ended up making my own: time pressure times opportunity, divided by effort. The useful part is that small jobs with a big payoff float to the top. Borrow bits of a system until you have one that suits you."
 cta:
   heading: "Test these strategies with less setup"
@@ -96,15 +96,15 @@ A quick guide to the kinds of studies cited here:
 
 ## 7. Attach email sessions to a cue
 
-**The study.** A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) by Peter Gollwitzer and Paschal Sheeran found that people who made "if-then" plans were noticeably more likely to follow through on a goal than people who only set the goal (an effect size of d = .65).
+**The study.** A [2024 review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) by Paschal Sheeran and colleagues found that making "if-then" plans helps people follow through on goals, with effects from small to medium-large (d between .27 and .66, depending on the outcome). An [earlier review of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) had put the average effect at .65.
 
-**The limits.** None of the 94 tests involved email, many were short-term, and many predate modern preregistration, so real-world effects may be smaller.
+**The limits.** We found no test that involved email. The newer, larger review reports smaller effects for some outcomes than the older one did, so expect help and not a cure.
 
 **Try it.** Write your sessions as if-then statements tied to things that already happen: "When I get back from lunch, I process email for 25 minutes." "If I catch myself opening the inbox outside a session, I close it and write down what I was looking for."
 
 ## 8. Correct your assumptions about reply speed
 
-**The study.** In [eight preregistered experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that receivers overestimated how quickly senders expected a response to non-urgent work emails, especially those sent outside working hours. A brief note from the sender about response expectations reduced the bias.
+**The study.** In [eight preregistered experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that receivers overestimated how quickly senders expected a response to non-urgent work emails sent outside working hours. For emails sent during working hours, the results were mixed. A brief note from the sender about response expectations reduced the bias.
 
 **The limits.** Mostly scenario-based experiments in which people imagined sending or receiving emails. It applies to non-urgent messages.
 
@@ -112,7 +112,7 @@ A quick guide to the kinds of studies cited here:
 
 ## 9. Cut communication mail at the source, as a team
 
-**The study.** A [2024 survey study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that only the number of communication-related emails people received contributed to feeling a high email load, and that high load predicted strain two weeks later. A [one-month trial in a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) found that batching reduced emotional exhaustion mainly for people who believed instant replies were not expected in their organization.
+**The study.** A [2024 survey study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that only the number of communication-related emails people received contributed to feeling a high email load, and that high load predicted strain two weeks later. A [one-month trial in a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) found that batching briefly reduced emotional exhaustion, mainly for people who believed instant replies were not expected in their organization.
 
 **The limits.** Both relied on self-report. In the Dutch trial, teams (not individuals) were assigned to batching, and the benefit wore off within two weeks.
 
@@ -155,6 +155,7 @@ For a complete routine that combines several of these, read [how to manage email
 - Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI '96.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology.
 - Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
 - Kern, M., Ohly, S., Duranova, L., & Friedrichs, J. (2024). [Drowning in emails: Investigating email classes and work stressors as antecedents of high email load and implications for well-being](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/). Frontiers in Psychology.
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions.

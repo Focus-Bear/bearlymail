@@ -4,7 +4,7 @@ description: "Learn how to manage email with a four-part daily system: batch you
 date: 2026-12-25
 category: email-overload
 keyword: how to manage email
-keywords: [email management tips, best way to manage work emails, email management best practices, email management system]
+keywords: [email management tips, email management best practices, managing emails, simple email system]
 imageAlt: "Close-up of a wooden library card catalog with rows of small drawers and metal label holders"
 featured: true
 takeaways:
@@ -14,14 +14,14 @@ takeaways:
   - "A deferred email needs a time attached, or it becomes a message you reread every day."
   - "The system needs about 15 minutes to set up and three sessions a day to run. Adjust the number of sessions to your role."
 faq:
-  - q: "What is the best way to manage work emails?"
+  - q: "What is the simplest way to manage email?"
     a: "Process email in a few planned sessions a day instead of leaving it open. In each session, sort new messages quickly, make one decision per message (delete, do, delegate or defer), and keep two short lists: replies you owe and replies you are waiting for. That covers most desk jobs without any special software."
   - q: "How many times a day should I check email?"
     a: "Two to four planned sessions is a sensible start for most desk jobs, and Microsoft's Outlook guidance suggests trying as few as two. In one two-week experiment, people reported less stress in the week they checked three times a day. Roles built on fast responses, such as support or executive assistance, need shorter sessions more often."
   - q: "How long should managing email take each day?"
     a: "There is no researched ideal. In one study that logged 40 office workers, people averaged 1 hour 23 minutes a day in email, and more time went with higher stress. A practical target is three sessions of 20 to 30 minutes. If you regularly need much more, look at reducing what arrives."
   - q: "Should I use folders to manage email?"
-    a: "A few, at most. An IBM study of 345 people found that filing messages into complex folder structures did not make them easier to find again than searching. Most people only need a way to mark mail that needs action, a way to mark mail they are waiting on, and one archive."
+    a: "A few, at most. An IBM study of 345 people found that filing messages into complex folder structures did not make people better at finding them again. Most people only need a way to mark mail that needs action, a way to mark mail they are waiting on, and one archive."
   - q: "What do I do with emails I can't answer yet?"
     a: "Mark the email as an action item and attach a time: snooze it to the day you can deal with it, or put a block on your calendar. If you need something from someone else first, ask for it now and mark the thread as waiting. A deferred email with a time attached is one you can stop rereading."
 quote: "Flagging emails is almost fun. There's novelty, you feel organized, and you haven't answered anything. Going back to the flagged ones is the work, and by then the novelty has gone. I set a timer for that part. It's a lot less overwhelming when I know it's going to end."
@@ -55,7 +55,7 @@ You need three places for email to go, and one setting changed.
 3. **The archive.** Everything you have dealt with goes here. Archived mail is out of the inbox and still searchable.
 4. **New-mail alerts off.** Switch off the sound, banner and badge for new email on your computer and phone. [Turn off email notifications](/blog/turn-off-email-notifications/) has device-by-device steps.
 
-Skip the elaborate folder tree. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that people who filed email into complex folders were no more successful at finding messages again than people who searched.
+Skip the elaborate folder tree. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that complex folders did not make people more successful at finding messages again. Search and threaded conversations worked better.
 
 If your inbox already holds thousands of messages, move everything older than two weeks to the archive first. [How to clean up your inbox in one afternoon](/blog/how-to-clean-up-your-inbox/) covers that step.
 
@@ -84,7 +84,7 @@ Fear of missing something urgent is a common reason people give up on batching. 
 
 - Tell the people who depend on you how to reach you fast: "I check email at 11, 2 and 4:30. For anything that can't wait, call or message me."
 - Keep alerts on for a very short list of senders (your manager, a key client) if your email program supports it.
-- Remember that senders usually expect less speed than you assume. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender wanted a reply.
+- Remember that senders often expect less speed than you assume. [Eight experiments](https://lbsresearch.london.edu/id/eprint/1928/) found that people overestimate the hurry when a non-urgent email arrives in the evening or at the weekend.
 
 ## Step 2: Triage. Sort new mail in minutes
 

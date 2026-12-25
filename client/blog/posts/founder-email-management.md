@@ -67,7 +67,7 @@ In Gmail, create one label per lane and use filters for the predictable senders:
 
 ### Beware the urge to answer the easy ones
 
-Vendors and well-wishers are pleasant to answer. The customer who cannot export data is not. One study found that [time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). It was one organization, before smartphones were everywhere. Still, it is a fair warning that forty quick replies can feel like progress while lane 1 waits. Work the lanes in order, even when lane 1 is uncomfortable.
+Vendors and well-wishers are pleasant to answer. The customer who cannot export data is not. One study found that [time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). It was one organization, before smartphones were everywhere. Still, it is a fair warning that forty quick replies can feel like progress while lane 1 waits. Work the lanes in order, even when lane 1 is uncomfortable.
 
 <!-- quote -->
 
@@ -117,7 +117,7 @@ The research on checking less is encouraging and incomplete. In a [two-week expe
 
 ### Watch what your evening emails do
 
-Your team is small, and you write at 11 pm because that is when the day goes quiet. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails assumed a faster reply was wanted than the sender had in mind. A short note about timing narrowed the gap. Use schedule send, or start with "for tomorrow".
+Your team is small, and you write at 11 pm because that is when the day goes quiet. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed a faster reply was wanted than the sender had in mind. A short note about timing narrowed the gap. Use schedule send, or start with "for tomorrow".
 
 ## Send one investor update instead of ten answers
 
@@ -149,7 +149,7 @@ Create the six labels. Filter your bank, payment processor, accountant and curre
 
 ## Sources
 
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) (University of British Columbia summary). Computers in Human Behavior.
 - Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes.
 - Google. [Tips to manage your inbox, including delegation and group inboxes](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.

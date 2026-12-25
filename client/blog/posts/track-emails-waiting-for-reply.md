@@ -4,7 +4,7 @@ description: "Sent a request and waiting for a reply? Email won't track it by de
 date: 2026-12-25
 category: replies-and-follow-ups
 keyword: waiting for reply email
-keywords: [track email replies, email follow up reminder, waiting for label gmail, outlook flag for follow up]
+keywords: [track email replies, track emails awaiting response, waiting for label gmail]
 imageAlt: "Three empty metal mesh inbox trays stacked on a dark wooden surface"
 takeaways:
   - "Pick one place for everything you are waiting on. A single Waiting label, flag list or note beats several clever ones."

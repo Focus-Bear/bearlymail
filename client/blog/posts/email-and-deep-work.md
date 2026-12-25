@@ -48,13 +48,13 @@ A Florida State University [experiment](https://www.eurekalert.org/news-releases
 
 ### Short trips turn into long ones
 
-Researchers who [logged 27 office workers for two weeks](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent nearly 10 minutes on the diversion on average, then another 10 to 15 minutes before getting back to focused work on the original task. That data is from the mid-2000s, it comes from one organization, and some of the time was people choosing to do other things. We go through the numbers behind claims like this in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
+Researchers who [logged 27 office workers for two weeks](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent nearly 10 minutes on the diversion on average, then another 10 to 15 minutes before getting back to focused work on the original task. That data is from the mid-2000s, it comes from one organization, and some of the time was people choosing to do other things. We go through the numbers behind claims like this in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
 
 ## What the evidence doesn't show
 
 It would be easy to stop there and call email the enemy of good work. The research is less tidy.
 
-- **Interruptions don't always damage the work.** In a [lab study of 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), mostly students, participants wrote an essay while eight emails arrived either all together or one at a time. The pattern made no difference to how well they did on the essay.
+- **Interruptions don't always damage the work.** In a [lab study of 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), mostly students, participants wrote an essay while eight emails arrived either all together or one at a time. The pattern made no difference to the number of writing errors in the essay.
 - **Leroy's experiments weren't about email.** They used lab tasks. Applying the idea to your inbox is reasonable, but it is an extension.
 - **Protecting focus has costs of its own.** In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), blocking online distractions raised self-rated focus and productivity. People who already felt in control of their work also reported more workload, and more stress from working longer without breaks.
 
@@ -157,7 +157,7 @@ There is more on this in our [focus and batching guides](/blog/category/focus-an
 ## Sources
 
 - Akbar, F., et al. (2019). [Email Makes You Sweat: Examining Email Interruptions and Stress Using Thermal Imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019.
-- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
+- Iqbal, S. T., & Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007, 677-686.
 - Leroy, S. (2009). [Why is it so hard to do my work? The challenge of attention residue when switching between work tasks](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). Organizational Behavior and Human Decision Processes, 109(2), 168-181.
 - Mark, G., Czerwinski, M., & Iqbal, S. T. (2018). [Effects of Individual Differences in Blocking Workplace Distractions](https://doi.org/10.1145/3173574.3173666). Proceedings of CHI 2018.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.

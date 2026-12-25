@@ -117,7 +117,7 @@ A default helps too, where you have the authority to act: "If I don't hear by We
 - "Before the 12th, so it makes the board pack."
 - "No rush on this. Any time this month is fine."
 
-The third one is also useful. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted an answer sooner than the sender did, and a short note about expectations reduced that. Being honest when something can wait may also make your real deadlines more believable.
+The third one is also useful. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email outside working hours assumed the sender wanted an answer sooner than the sender did, and a short note about timing reduced that. Being honest when something can wait may also make your real deadlines more believable.
 
 <!-- cta -->
 
@@ -135,7 +135,7 @@ Advice about the ideal number of words in a subject line mostly comes from compa
 
 ## Keep it short, with everything they need
 
-Short emails did better in both controlled comparisons I found. As well as the 49-word test above, the [Cochrane review](https://doi.org/10.1002/14651858.MR000008.pub5) reported that a brief cover letter beat a detailed one for electronic questionnaires.
+Short emails did better in both controlled comparisons we found. As well as the 49-word test above, the [Cochrane review](https://doi.org/10.1002/14651858.MR000008.pub5) reported that a brief cover letter beat a detailed one for electronic questionnaires.
 
 Boomerang's data put the best response rates between 50 and 125 words, with very short emails doing worse. That is vendor data from people using a tool to track replies, so it shows a pattern among its customers and cannot show cause. It does match common sense: twelve words often leave out something the reader needs.
 

@@ -23,7 +23,7 @@ faq:
     a: "It can be a sensible reset if the old mail is no longer relevant. Before you do it, search for unread messages from people you work with and anything recent, and deal with those first. After that, marking the rest as read makes the count meaningful again without deleting anything."
   - q: "Will hiding the badge make me miss something important?"
     a: "It could, if the badge is your only prompt to look. Set fixed times to check email before you hide it, and give urgent contacts another route, such as a phone call. If you notice you are opening the app more often to make sure, turn the badge back on or add a scheduled check."
-quote: "While I'm clearing a backlog, I go straight to my starred list so I can't see the new mail, and I wrote a browser extension to hide the unread count. That's a lot of engineering to avoid looking at a number. It's also a fair assessment of how I behave when I can see one."
+quote: "While I'm clearing a backlog, I go straight to my starred list so I can't see the new mail, and I wrote a browser extension to hide the unread count. Someone else might just not look at the number. I know how I behave when I can see one, so I wrote code."
 cta:
   heading: "Replace the total with a list you can act on"
   text: "BearlyMail separates new mail from the emails you starred for action and the threads where you are waiting on someone. You can see what needs doing in priority order, which one unread total cannot tell you."

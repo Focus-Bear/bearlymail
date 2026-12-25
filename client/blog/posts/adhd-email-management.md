@@ -19,7 +19,7 @@ faq:
   - q: "What is the best email system for ADHD?"
     a: "One with very few rules that lives outside your memory. A workable version has two or three set times for email, three sorting decisions (answer now, star, archive), a single starred list of replies you owe, and reminders for anything you are waiting on. It should survive a missed week without needing a full rebuild."
   - q: "Should people with ADHD use email folders?"
-    a: "Most people can skip them. An IBM study of 345 email users found that elaborate folder structures did not improve success at finding messages compared with search. Each folder is another decision per message. One or two working labels, such as Action and Waiting, plus search usually covers it. Keep folders your job requires."
+    a: "Most people can skip them. An IBM study of 345 email users found that elaborate folder structures did not make people more successful at finding messages again. Each folder is another decision per message. One or two working labels, such as Action and Waiting, plus search usually covers it. Keep folders your job requires."
   - q: "How often should I check email if I have ADHD?"
     a: "There is no researched number for ADHD specifically. Two to four planned sessions a day works for many jobs, and one experiment found people reported less stress when limited to three checks a day. Other studies found no stress benefit, so treat it as a trial. Keep an alert on for the few senders who cannot wait."
   - q: "Can an email app treat or fix ADHD?"
@@ -82,7 +82,7 @@ Pick two or three windows a day. For many office jobs, something like 9:30, 1:00
 
 The evidence for this is mixed, and worth knowing. In one two-week experiment with 124 adults, people reported less daily stress in the week they were limited to three checks a day, and most found the limit hard to keep ([Kushlev & Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/)). A study that logged 40 office workers found no evidence that people who batched were less stressed ([Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf)). Neither study was about ADHD. So run it as an experiment for two weeks and keep it if your days feel better. The case for [email batching](/blog/email-batching/) has its own guide, and so does [which notifications to turn off first](/blog/adhd-email-notifications/).
 
-To make the windows stick, attach each one to something that already happens. "When I sit down with my first coffee, I open my email and start the timer." Plans in this if-then form had a medium-to-large effect on follow-through across 94 tests in the general population ([Gollwitzer & Sheeran, 2006](https://doi.org/10.1016/S0065-2601(06)38002-1)). They have not been shown to work for ADHD specifically, so count it as worth trying.
+To make the windows stick, attach each one to something that already happens. "When I sit down with my first coffee, I open my email and start the timer." Plans in this if-then form help people follow through, according to a review of 642 tests ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)). There is early evidence in children with ADHD ([Breitwieser & Reinelt, 2026](https://doi.org/10.1111/bjop.70065)), and we found none in adults, so count it as worth trying.
 
 ### 2. Sort with three decisions
 
@@ -96,7 +96,7 @@ In each window, start with new mail and make one of three decisions per message.
 
 The two-minute cutoff comes from David Allen, who argues that storing and re-reading a tiny task [costs more than doing it](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). The trap is using it all day as a reason to stay in the inbox. Use it only inside your windows.
 
-Archive, do not file. An IBM study of 345 people found that building elaborate folders did not improve success at finding messages again compared with search ([Whittaker et al., 2011](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding)). That study was about finding old mail, so if your workplace requires project folders, keep those. Just do not add more.
+Archive, do not file. An IBM study of 345 people found that building elaborate folders did not make people more successful at finding messages again, while search and threaded conversations worked better ([Whittaker et al., 2011](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding)). That study was about finding old mail, so if your workplace requires project folders, keep those. Just do not add more.
 
 ### 3. Keep one visible list of what you owe
 
@@ -184,7 +184,8 @@ Do the smallest version first: star the five replies you know you owe, set one 2
 - Barkley, R. A. (1997). [Behavioral inhibition, sustained attention, and executive functions](https://pubmed.ncbi.nlm.nih.gov/9000892/). Psychological Bulletin.
 - Beheshti, A., Chavanon, M.-L., & Christiansen, H. (2020). [Emotion dysregulation in adults with ADHD: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/32164655/). BMC Psychiatry.
 - Brown, T. E. (2008). [ADD/ADHD and impaired executive function in clinical practice](https://pubmed.ncbi.nlm.nih.gov/18803914/). Current Psychiatry Reports.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
+- Breitwieser, J., & Reinelt, T. (2026). [The effectiveness of implementation intentions in children: A systematic review and meta-analysis](https://doi.org/10.1111/bjop.70065). British Journal of Psychology.
 - Google. [Choose your inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop), Gmail notifications on [computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop) and [Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) and [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior (university summary).
 - Lopez, P. L., et al. (2018). [Cognitive-behavioural interventions for ADHD in adults](https://pubmed.ncbi.nlm.nih.gov/29566425/). Cochrane Database of Systematic Reviews.

@@ -92,7 +92,7 @@ It is much easier to set expectations at the start than to change them in month 
 
 Three details make it work. It names times, it gives a real route for emergencies, and it asks for something specific in return.
 
-Many clients will never have thought about your reply speed. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender wanted an answer. Those were mostly imagined workplace scenarios and not freelance contracts, so ask each client directly: "Is a reply by the next working day fine for routine questions?"
+Many clients will never have thought about your reply speed. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who got a non-urgent work email in the evening or at the weekend overestimated how quickly the sender wanted an answer. Those were mostly imagined workplace scenarios and not freelance contracts, so ask each client directly: "Is a reply by the next working day fine for routine questions?"
 
 ### When a client emails at night
 

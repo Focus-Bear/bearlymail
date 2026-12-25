@@ -96,7 +96,7 @@ The matrix exists because people do not sort this way by instinct. In 2018, Zhu,
 
 Those were choices between tasks in experiments, not real inboxes, so the link to email is an inference. In the example above, it would look like this: the training profile with today's date on it gets done at 9:05, and the unhappy customer is still waiting on Friday.
 
-Email adds a second distortion. In eight experiments, mostly imagined scenarios, people who received non-urgent work messages [overestimated how fast the sender expected a reply](https://lbsresearch.london.edu/id/eprint/1928/). So quadrants 1 and 3 fill up with messages that belong in 2 and 4. The fix is to look for the date. If there is none, the email is not urgent until someone gives you one. There is more on this in [the email urgency bias](/blog/email-urgency-bias/).
+Email adds a second distortion. In eight experiments, mostly imagined scenarios, people who received non-urgent work messages outside working hours [overestimated how fast the sender expected a reply](https://lbsresearch.london.edu/id/eprint/1928/). So quadrants 1 and 3 fill up with messages that belong in 2 and 4. The fix is to look for the date. If there is none, the email is not urgent until someone gives you one. There is more on this in [the email urgency bias](/blog/email-urgency-bias/).
 
 <!-- cta -->
 

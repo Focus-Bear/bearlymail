@@ -4,7 +4,7 @@ description: "ADHD and Inbox Zero can be a poor match: the goal resets daily and
 date: 2026-12-25
 category: adhd-email
 keyword: adhd inbox zero
-keywords: [inbox zero adhd, adhd inbox, inbox zero alternative adhd]
+keywords: [inbox zero adhd, does inbox zero work for adhd, inbox zero alternative adhd]
 imageAlt: "A small white desk stacked with books in an otherwise almost empty room"
 takeaways:
   - "Inbox Zero asks for steady daily upkeep, which is the part many adults with ADHD find hardest."
@@ -74,7 +74,7 @@ You can reach zero by filing everything and answering nobody. Elaborate filing m
 
 ## The case for Inbox Zero, fairly stated
 
-Some people with ADHD love it. An empty screen has nothing on it to distract you, and "everything visible needs action" is a simple rule. There is also some evidence that getting through mail feels good: in one workplace study, the more email people processed, the better able to cope they felt, even though more time spent on email went with feeling more overloaded ([Barley et al., 2011](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906)).
+Some people with ADHD love it. An empty screen has nothing on it to distract you, and "everything visible needs action" is a simple rule. There is also some evidence that getting through mail feels good: in one workplace study, the more email people processed, the better able to cope they felt, even though more time spent on email went with feeling more overloaded ([Barley et al., 2011](https://doi.org/10.1287/orsc.1100.0573)).
 
 Keep Inbox Zero if all three are true:
 
@@ -124,7 +124,7 @@ All-or-nothing habits swing between zero effort and too much. Limits at both end
 
 The floor keeps the habit alive. The ceiling is for the night you feel the urge to reorganize all your labels at 11:00.
 
-An if-then plan can help the floor stick: "If I have not opened email by 3:00, I do the five-minute version." Plans like this helped people follow through on goals across 94 tests in the general population ([Gollwitzer & Sheeran, 2006](https://doi.org/10.1016/S0065-2601(06)38002-1)). They have not been confirmed for ADHD in particular.
+An if-then plan can help the floor stick: "If I have not opened email by 3:00, I do the five-minute version." A review of 642 tests found that plans like this help people follow through ([Sheeran et al., 2024](https://doi.org/10.1080/10463283.2024.2334563)). Studies in children hint at a bigger benefit for those with ADHD ([Breitwieser & Reinelt, 2026](https://doi.org/10.1111/bjop.70065)). We found no good test in adults with ADHD.
 
 ## A week with the forgiving version
 
@@ -162,10 +162,11 @@ Write the new goal on a sticky note: "Nobody waiting in the dark." Set a five-mi
 
 ## Sources
 
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). Organization Science.
+- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science.
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html). Blog post listing the original 43 Folders series.
 - Fuermaier, A. B. M., et al. (2021). [ADHD at the workplace: ADHD symptoms, diagnostic status, and work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/). Journal of Neural Transmission.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology.
+- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
+- Breitwieser, J., & Reinelt, T. (2026). [The effectiveness of implementation intentions in children: A systematic review and meta-analysis](https://doi.org/10.1111/bjop.70065). British Journal of Psychology.
 - Google. [Choose your inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Gruber, J. (2007). [Rethinking email](https://daringfireball.net/2007/08/rethinking_email). Daring Fireball.
 - Lopez, P. L., et al. (2018). [Cognitive-behavioural interventions for ADHD in adults](https://pubmed.ncbi.nlm.nih.gov/29566425/). Cochrane Database of Systematic Reviews.

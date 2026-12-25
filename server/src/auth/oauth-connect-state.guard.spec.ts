@@ -12,7 +12,10 @@ import { ZohoAuthGuard } from "./zoho-auth.guard";
  */
 const contextWithQuery = (query: Record<string, unknown>): ExecutionContext =>
   ({
-    switchToHttp: () => ({ getRequest: () => ({ query }) }),
+    switchToHttp: () => ({
+      getRequest: () => ({ query }),
+      getResponse: () => ({ clearCookie: jest.fn() }),
+    }),
   }) as unknown as ExecutionContext;
 
 describe("OAuth connect-state forwarding", () => {

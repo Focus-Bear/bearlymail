@@ -4,7 +4,7 @@ import { GOOGLE_SIGN_IN_CONSENT } from "../constants/google-oauth-scopes";
 import { GoogleAuthGuard } from "./google-auth.guard";
 
 function contextFor(query: Record<string, string>) {
-  const response = { cookie: jest.fn() };
+  const response = { cookie: jest.fn(), clearCookie: jest.fn() };
   const context = {
     switchToHttp: () => ({
       getRequest: () => ({ query }),
@@ -22,6 +22,16 @@ describe("GoogleAuthGuard.getAuthenticateOptions", () => {
 
     expect(guard.getAuthenticateOptions(context)).toEqual({});
     expect(response.cookie).not.toHaveBeenCalled();
+  });
+
+  it("forgets a consent screen the user left, so this sign-in can still ask for it", () => {
+    const { context, response } = contextFor({});
+
+    guard.getAuthenticateOptions(context);
+
+    expect(response.clearCookie).toHaveBeenCalledWith(
+      GOOGLE_SIGN_IN_CONSENT.COOKIE_NAME,
+    );
   });
 
   it("asks for consent and remembers it when the sign-in requests consent", () => {

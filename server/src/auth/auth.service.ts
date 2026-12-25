@@ -350,13 +350,19 @@ export class AuthService {
    * callback normally carries no refresh token and the stored one is kept.
    * When there is no usable stored token (new user, none stored, or the last
    * one was rejected) only the consent screen can issue one, so ask for it.
+   * A rejected token shows as `gmailAccessIssue` first: `needsRelogin` stays
+   * off for five minutes after any change to the user (`markNeedsRelogin`).
    */
   private assertUsableRefreshToken(
     user: User | null,
     refreshToken: string,
   ): void {
     if (refreshToken) return;
-    if (!user || !user.googleCalendarRefreshToken || user.needsRelogin) {
+    if (
+      !user?.googleCalendarRefreshToken ||
+      user.needsRelogin ||
+      user.gmailAccessIssue
+    ) {
       this.logger.warn(
         `[LOGIN] Google sent no refresh token and ${user ? `user ${user.id} has no usable one` : "the account is new"}; asking for consent`,
       );

@@ -4,6 +4,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import * as bcrypt from "bcrypt";
 import type { PgBoss } from "pg-boss";
 
+import { GMAIL_ACCESS_ISSUE } from "../constants/domain-statuses";
 import { GOOGLE_CONSENT_REQUIRED_MESSAGE } from "../constants/google-oauth-scopes";
 import {
   DeletedAccount,
@@ -540,6 +541,23 @@ describe("AuthService", () => {
         service.validateGoogleUser(mockProfile, "access-token", ""),
       ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     });
+
+    it.each([GMAIL_ACCESS_ISSUE.REVOKED, GMAIL_ACCESS_ISSUE.MISSING])(
+      "asks for consent when Gmail access is %s, before needsRelogin is set",
+      async (gmailAccessIssue) => {
+        usersService.findByEmail.mockResolvedValue({
+          ...mockUser,
+          googleCalendarRefreshToken: "dead-refresh-token",
+          needsRelogin: false,
+          gmailAccessIssue,
+        });
+
+        await expect(
+          service.validateGoogleUser(mockProfile, "access-token", ""),
+        ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
+        expect(usersService.update).not.toHaveBeenCalled();
+      },
+    );
 
     it("should auto-approve a legacy unapproved user on login (no waitlist gate)", async () => {
       const unapprovedUser = { ...mockUser, isApproved: false };

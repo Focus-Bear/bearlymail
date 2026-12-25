@@ -41,6 +41,10 @@ export class GoogleAuthGuard extends AuthGuard("google") {
       query[GOOGLE_SIGN_IN_CONSENT.QUERY_PARAM] !==
       GOOGLE_SIGN_IN_CONSENT.QUERY_VALUE
     ) {
+      // A consent screen the user left must not use up this sign-in's one retry.
+      http
+        .getResponse<Response>()
+        .clearCookie(GOOGLE_SIGN_IN_CONSENT.COOKIE_NAME);
       return {};
     }
     http

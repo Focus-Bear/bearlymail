@@ -1,7 +1,14 @@
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import type { PgBoss } from "pg-boss";
-import { EntityManager, IsNull, LessThan, MoreThan, Repository } from "typeorm";
+import {
+  EntityManager,
+  IsNull,
+  LessThan,
+  MoreThan,
+  Repository,
+  SelectQueryBuilder,
+} from "typeorm";
 
 import { writeDebugLog } from "../auth/auth-logger";
 import {
@@ -394,7 +401,41 @@ export class UsersService {
    * Selects id + the Focus Bear credentials only, for the Focus Bear task suggestions.
    */
   async findOneWithFocusBearCredentials(id: string): Promise<User | null> {
-    return this.userRepository
+    return this.focusBearCredentialsQuery(this.userRepository, id).getOne();
+  }
+
+  /**
+   * Changes the Focus Bear credentials. `decide` gets the stored ones while the
+   * row is locked and returns the columns to write, or null to leave them; the
+   * result is what was stored before. Use this, not `update()`, for these
+   * columns: they aren't loaded with the user (see User.focusBearApiToken), so
+   * save() would take a null for "unchanged".
+   */
+  async updateFocusBearCredentials(
+    id: string,
+    decide: (stored: User) => Partial<User> | null,
+  ): Promise<User> {
+    return this.userRepository.manager.transaction(async (manager) => {
+      const users = manager.getRepository(User);
+      const stored = await this.focusBearCredentialsQuery(users, id)
+        .setLock("pessimistic_write")
+        .getOne();
+      if (!stored) {
+        throw new Error(`User with id ${id} not found`);
+      }
+      const updates = decide(stored);
+      if (updates) {
+        await users.update(id, updates);
+      }
+      return stored;
+    });
+  }
+
+  private focusBearCredentialsQuery(
+    users: Repository<User>,
+    id: string,
+  ): SelectQueryBuilder<User> {
+    return users
       .createQueryBuilder("user")
       .select([
         "user.id",
@@ -403,8 +444,7 @@ export class UsersService {
         "user.focusBearAccessToken",
         "user.focusBearAccessTokenRenewAt",
       ])
-      .where("user.id = :id", { id })
-      .getOne();
+      .where("user.id = :id", { id });
   }
 
   /**

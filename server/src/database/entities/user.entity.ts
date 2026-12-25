@@ -256,9 +256,16 @@ export class User {
   })
   githubToken: string;
 
+  /**
+   * The Focus Bear credentials are `select: false`: saving a loaded user writes
+   * every encrypted column back as it was read, so an email sync that overlapped
+   * a disconnect or a token renewal would restore the old ones. Only
+   * UsersService.updateFocusBearCredentials writes these four columns.
+   */
   @Column({
     type: "text",
     nullable: true,
+    select: false,
     transformer: makeGlobalEncryptedColumnTransformer(
       "users.focusBearApiToken",
     ),
@@ -270,6 +277,7 @@ export class User {
   @Column({
     type: "text",
     nullable: true,
+    select: false,
     transformer: makeGlobalEncryptedColumnTransformer(
       "users.focusBearRefreshToken",
     ),
@@ -281,6 +289,7 @@ export class User {
   @Column({
     type: "text",
     nullable: true,
+    select: false,
     transformer: makeGlobalEncryptedColumnTransformer(
       "users.focusBearAccessToken",
     ),
@@ -292,6 +301,7 @@ export class User {
   @Column({
     type: "timestamptz",
     nullable: true,
+    select: false,
     comment:
       "When the cached Focus Bear access token is next renewed with the refresh token",
   })

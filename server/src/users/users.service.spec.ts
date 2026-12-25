@@ -465,6 +465,64 @@ describe("UsersService", () => {
     });
   });
 
+  describe("updateFocusBearCredentials", () => {
+    const stored = {
+      id: "user-1",
+      focusBearRefreshToken: "refresh-1",
+    } as User;
+    let query: Record<"select" | "where" | "setLock" | "getOne", jest.Mock>;
+    let updateRow: jest.Mock;
+
+    beforeEach(() => {
+      query = {
+        select: jest.fn().mockReturnThis(),
+        where: jest.fn().mockReturnThis(),
+        setLock: jest.fn().mockReturnThis(),
+        getOne: jest.fn().mockResolvedValue(stored),
+      };
+      updateRow = jest.fn().mockResolvedValue({ affected: 1 });
+      const manager = {
+        getRepository: () => ({
+          createQueryBuilder: () => query,
+          update: updateRow,
+        }),
+      };
+      (repository as unknown as { manager: unknown }).manager = {
+        transaction: (work: (m: typeof manager) => Promise<User>) =>
+          work(manager),
+      };
+    });
+
+    it("decides on the credentials it locked and returns what was stored before", async () => {
+      const decide = jest.fn(() => ({ focusBearRefreshToken: null }));
+
+      await expect(
+        service.updateFocusBearCredentials("user-1", decide),
+      ).resolves.toBe(stored);
+
+      expect(query.setLock).toHaveBeenCalledWith("pessimistic_write");
+      expect(decide).toHaveBeenCalledWith(stored);
+      expect(updateRow).toHaveBeenCalledWith("user-1", {
+        focusBearRefreshToken: null,
+      });
+    });
+
+    it("writes nothing when the decision is to leave them", async () => {
+      await service.updateFocusBearCredentials("user-1", () => null);
+
+      expect(updateRow).not.toHaveBeenCalled();
+    });
+
+    it("fails for a user that no longer exists", async () => {
+      query.getOne.mockResolvedValue(null);
+
+      await expect(
+        service.updateFocusBearCredentials("user-1", () => ({})),
+      ).rejects.toThrow("User with id user-1 not found");
+      expect(updateRow).not.toHaveBeenCalled();
+    });
+  });
+
   describe("completeOnboarding", () => {
     it("marks onboarding and history-scan done but leaves hasSeenTour so the tour still fires (#300)", async () => {
       repository.update.mockResolvedValue({ affected: 1 } as never);

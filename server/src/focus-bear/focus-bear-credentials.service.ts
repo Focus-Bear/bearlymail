@@ -37,6 +37,16 @@ const CLEARED_SIGN_IN_COLUMNS: Omit<
 const decrypt = (value: string | null | undefined): string | null =>
   EncryptionHelper.tryDecrypt(value) || null;
 
+/** The Focus Bear account an access token is for (its JWT `sub`); null when it can't be read. */
+const accountOf = (accessToken: string | null): string | null => {
+  try {
+    const payload = Buffer.from(accessToken.split(".")[1], "base64url");
+    return JSON.parse(payload.toString()).sub ?? null;
+  } catch {
+    return null;
+  }
+};
+
 const errorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
@@ -104,29 +114,20 @@ export class FocusBearCredentialsService {
         "Focus Bear issued no refresh token; is offline access allowed for this app?",
       );
     }
-    await this.usersService.update(userId, {
+    await this.usersService.updateFocusBearCredentials(userId, () => ({
       focusBearApiToken: null,
       focusBearRefreshToken: tokens.refresh_token,
       ...this.accessTokenColumns(tokens),
-    });
+    }));
   }
 
   /** Revokes the refresh token at Focus Bear on a best-effort basis; the local copy goes regardless. */
   async disconnect(userId: string): Promise<void> {
-    const refreshToken = decrypt(
-      (await this.load(userId))?.focusBearRefreshToken,
+    const removed = await this.usersService.updateFocusBearCredentials(
+      userId,
+      () => ({ focusBearApiToken: null, ...CLEARED_SIGN_IN_COLUMNS }),
     );
-    await this.usersService.update(userId, {
-      focusBearApiToken: null,
-      ...CLEARED_SIGN_IN_COLUMNS,
-    });
-    if (refreshToken) {
-      await this.oauthClient.revoke(refreshToken).catch((error: unknown) => {
-        this.logger.warn(
-          `Couldn't revoke the Focus Bear refresh token: ${errorMessage(error)}`,
-        );
-      });
-    }
+    await this.revoke(decrypt(removed.focusBearRefreshToken));
   }
 
   private async resolveOAuth(
@@ -174,11 +175,7 @@ export class FocusBearCredentialsService {
   ): Promise<string | null> {
     try {
       const tokens = await this.oauthClient.refresh(refreshToken);
-      await this.usersService.update(userId, {
-        focusBearRefreshToken: tokens.refresh_token ?? refreshToken,
-        ...this.accessTokenColumns(tokens),
-      });
-      return tokens.access_token;
+      return await this.saveRenewal(userId, refreshToken, tokens);
     } catch (error) {
       if (
         error instanceof FocusBearOAuthError &&
@@ -200,15 +197,69 @@ export class FocusBearCredentialsService {
     userId: string,
     refusedRefreshToken: string,
   ): Promise<string | null> {
-    const stored = await this.load(userId);
-    if (decrypt(stored?.focusBearRefreshToken) !== refusedRefreshToken) {
+    const wasRefused = (columns: FocusBearCredentialColumns): boolean =>
+      decrypt(columns.focusBearRefreshToken) === refusedRefreshToken;
+    const stored = await this.usersService.updateFocusBearCredentials(
+      userId,
+      (columns) => (wasRefused(columns) ? CLEARED_SIGN_IN_COLUMNS : null),
+    );
+    if (!wasRefused(stored)) {
       return this.freshAccessToken(stored);
     }
     this.logger.warn(
       `Focus Bear refused the refresh token for user ${userId}; the user must connect again`,
     );
-    await this.usersService.update(userId, CLEARED_SIGN_IN_COLUMNS);
     return null;
+  }
+
+  /**
+   * The user can disconnect, or sign in to another Focus Bear account, while
+   * Focus Bear is still answering a renewal: its tokens must not come back
+   * then. After a disconnect nobody else holds them, so they are revoked. When
+   * another server task renewed the same account, the last tokens issued stay.
+   */
+  private async saveRenewal(
+    userId: string,
+    usedRefreshToken: string,
+    tokens: FocusBearOAuthTokenResponse,
+  ): Promise<string | null> {
+    const account = accountOf(tokens.access_token);
+    const isSameConnection = (columns: FocusBearCredentialColumns): boolean => {
+      const storedToken = decrypt(columns.focusBearRefreshToken);
+      return (
+        storedToken === usedRefreshToken ||
+        (storedToken !== null &&
+          accountOf(decrypt(columns.focusBearAccessToken)) === account)
+      );
+    };
+    const stored = await this.usersService.updateFocusBearCredentials(
+      userId,
+      (columns) =>
+        isSameConnection(columns)
+          ? {
+              focusBearRefreshToken: tokens.refresh_token ?? usedRefreshToken,
+              ...this.accessTokenColumns(tokens),
+            }
+          : null,
+    );
+    if (isSameConnection(stored)) {
+      return tokens.access_token;
+    }
+    if (!decrypt(stored.focusBearRefreshToken)) {
+      await this.revoke(tokens.refresh_token);
+    }
+    return this.freshAccessToken(stored);
+  }
+
+  private async revoke(refreshToken: string | null | undefined): Promise<void> {
+    if (!refreshToken) {
+      return;
+    }
+    await this.oauthClient.revoke(refreshToken).catch((error: unknown) => {
+      this.logger.warn(
+        `Couldn't revoke the Focus Bear refresh token: ${errorMessage(error)}`,
+      );
+    });
   }
 
   /** The stored access token, unless it's missing or due for renewal. */

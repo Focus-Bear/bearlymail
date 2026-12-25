@@ -140,6 +140,21 @@ describe("FocusBearOAuthService", () => {
       expect(authClient.exchangeCode).not.toHaveBeenCalled();
     });
 
+    it("leaves a sign-in started in a newer tab usable when the older tab comes back first", async () => {
+      const older = startFlow();
+      authClient.authorizationUrl.mockClear();
+      const newer = startFlow();
+      const res = fakeResponse();
+
+      await expect(
+        complete({ code: "code-1", state: older.state }, newer.verifier, res),
+      ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.EXPIRED);
+      expect(res.clearCookie).not.toHaveBeenCalled();
+      await expect(
+        complete({ code: "code-2", state: newer.state }, newer.verifier),
+      ).resolves.toBe(FOCUS_BEAR_CONNECT_RESULTS.CONNECTED);
+    });
+
     it("rejects a state whose user was swapped", async () => {
       const { verifier, state } = startFlow();
       const [body, signature] = state.split(".");

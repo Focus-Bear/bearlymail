@@ -93,6 +93,44 @@ function useConnectResult(): FocusBearConnectResult | null {
   return result;
 }
 
+/** How the sign-in the browser came back from went. A success is out of date once the user disconnects. */
+const ConnectResult: React.FC<{ isConnected: boolean }> = ({ isConnected }) => {
+  const { t } = useTranslation();
+  const result = useConnectResult();
+  const isSuccess = result === FOCUS_BEAR_CONNECT_RESULTS.CONNECTED;
+  if (!result || (isSuccess && !isConnected)) {
+    return null;
+  }
+  return (
+    <span
+      role={isSuccess ? 'status' : 'alert'}
+      style={messageStyle(isSuccess ? theme.colors.accent.success : theme.colors.accent.error)}
+    >
+      {t(RESULT_MESSAGE_KEYS[result])}
+    </span>
+  );
+};
+
+/**
+ * Whether the browser is on its way to Focus Bear's sign-in. Back from there can
+ * restore this page exactly as it was left, so that ends it too.
+ */
+function useIsStarting(): [boolean, (isStarting: boolean) => void] {
+  const [isStarting, setIsStarting] = useState(false);
+
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setIsStarting(false);
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, []);
+
+  return [isStarting, setIsStarting];
+}
+
 /**
  * Connects the user's Focus Bear account by signing in to Focus Bear (OAuth),
  * so "Save to Focus Bear" can suggest a project and a free day. The tokens stay
@@ -102,8 +140,7 @@ export const FocusBearConnectionSection: React.FC = () => {
   const { t } = useTranslation();
   const { data: connection } = useFocusBearConnectionQuery();
   const disconnect = useDisconnectFocusBear();
-  const connectResult = useConnectResult();
-  const [isStarting, setIsStarting] = useState(false);
+  const [isStarting, setIsStarting] = useIsStarting();
   const [hasStartFailed, setHasStartFailed] = useState(false);
 
   const isConnected = connection?.connected === true;
@@ -111,9 +148,8 @@ export const FocusBearConnectionSection: React.FC = () => {
   const isOAuthAvailable = connection?.oauthAvailable === true;
   const canConnect = isOAuthAvailable && !isStarting;
   const showConnectButton = !isConnected || isPastedToken;
-  const isResultSuccess = connectResult === FOCUS_BEAR_CONNECT_RESULTS.CONNECTED;
 
-  // On success the browser leaves for Focus Bear, so only a failure re-enables the button.
+  // On success the browser leaves for Focus Bear, so only a failure (or Back) re-enables the button.
   const connect = async () => {
     setIsStarting(true);
     setHasStartFailed(false);
@@ -137,14 +173,7 @@ return t('settings.focusBear.notConnected');
       <h2 style={titleStyle}>{t('settings.focusBear.title')}</h2>
       <p style={descriptionStyle}>{t('settings.focusBear.description')}</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.md }}>
-        {connectResult && (
-          <span
-            role={isResultSuccess ? 'status' : 'alert'}
-            style={messageStyle(isResultSuccess ? theme.colors.accent.success : theme.colors.accent.error)}
-          >
-            {t(RESULT_MESSAGE_KEYS[connectResult])}
-          </span>
-        )}
+        <ConnectResult isConnected={isConnected} />
         {isPastedToken && <p style={{ ...descriptionStyle, margin: 0 }}>{t('settings.focusBear.pastedTokenHint')}</p>}
         <div style={{ display: 'flex', gap: theme.spacing.md, alignItems: 'center', flexWrap: 'wrap' }}>
           {showConnectButton && (

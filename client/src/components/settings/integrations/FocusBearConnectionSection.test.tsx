@@ -79,6 +79,20 @@ describe('FocusBearConnectionSection', () => {
     expect(axios.get).toHaveBeenCalledWith(CONNECT_URL);
   });
 
+  it('offers Connect again when Back returns from the Focus Bear sign-in page', async () => {
+    mockConnection(NOT_CONNECTED);
+    renderSection();
+
+    await screen.findByText('settings.focusBear.notConnected');
+    fireEvent.click(screen.getByRole('button', { name: 'settings.focusBear.connect' }));
+    await waitFor(() => expect(assign).toHaveBeenCalled());
+    expect(screen.getByRole('button', { name: 'settings.focusBear.connecting' })).toBeDisabled();
+
+    fireEvent(window, Object.assign(new Event('pageshow'), { persisted: true }));
+
+    expect(screen.getByRole('button', { name: 'settings.focusBear.connect' })).toBeEnabled();
+  });
+
   it('says so, and lets the user try again, when the sign-in cannot start', async () => {
     vi.mocked(axios.get).mockImplementation(async (url: string) => {
       if (url === CONNECT_URL) {
@@ -135,6 +149,18 @@ throw new Error('503');
     expect(await screen.findByText('settings.focusBear.result.connected')).toBeInTheDocument();
     expect(captureEvent).toHaveBeenCalledWith(ANALYTICS_EVENTS.FOCUS_BEAR_CONNECTED);
     expect(window.history.replaceState).toHaveBeenCalledWith({}, '', '/settings#focus-bear');
+  });
+
+  it('drops the success message once the user disconnects', async () => {
+    window.location.search = '?focusBear=connected';
+    mockConnection(SIGNED_IN);
+    renderSection();
+
+    await screen.findByText('settings.focusBear.result.connected');
+    fireEvent.click(screen.getByRole('button', { name: 'settings.focusBear.disconnect' }));
+
+    expect(await screen.findByText('settings.focusBear.notConnected')).toBeInTheDocument();
+    expect(screen.queryByText('settings.focusBear.result.connected')).not.toBeInTheDocument();
   });
 
   it('explains a failed return from Focus Bear as an alert', async () => {

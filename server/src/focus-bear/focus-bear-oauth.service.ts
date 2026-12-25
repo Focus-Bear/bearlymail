@@ -82,12 +82,19 @@ export class FocusBearOAuthService {
     res: Response,
   ): Promise<FocusBearConnectResult> {
     const codeVerifier = readCookie(req, FOCUS_BEAR_PKCE.VERIFIER_COOKIE);
-    res.clearCookie(FOCUS_BEAR_PKCE.VERIFIER_COOKIE, this.clearCookieOptions());
+    const userId = this.userIdForCallback(asString(query.state), codeVerifier);
+    // Connect pressed in a second tab replaced the cookie: a callback from the
+    // first tab must leave it for the second.
+    if (userId) {
+      res.clearCookie(
+        FOCUS_BEAR_PKCE.VERIFIER_COOKIE,
+        this.clearCookieOptions(),
+      );
+    }
     const error = asString(query.error);
     if (error === FOCUS_BEAR_OAUTH.ACCESS_DENIED_ERROR) {
       return FOCUS_BEAR_CONNECT_RESULTS.CANCELLED;
     }
-    const userId = this.userIdForCallback(asString(query.state), codeVerifier);
     if (!userId || !codeVerifier) {
       return FOCUS_BEAR_CONNECT_RESULTS.EXPIRED;
     }

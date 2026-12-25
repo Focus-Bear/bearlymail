@@ -24,7 +24,7 @@ faq:
     a: "Yes. Summaries, drafting, coaching and chat are available in classic Outlook for Windows with Microsoft 365, as well as new Outlook, the web, Mac and mobile. Some meeting features reached new Outlook first and are arriving in classic Outlook in phases. Legacy Outlook for Mac is not supported."
   - q: "Can Copilot read encrypted emails?"
     a: "No. Microsoft says Copilot in Outlook cannot access messages protected with S/MIME or Double Key Encryption. Its features are also not supported on signed emails, emails with rights management restrictions, or some emails with sensitivity labels. You will need to read and answer those messages yourself."
-quote: "My accountant once got a panicked email from me because a chatbot had me convinced I owed a lot of extra tax. It had misread the tax code. I'm still happy for AI to explain a long email to me. I'd just go and read the original before I did anything about it."
+quote: "My own attempt at this was SleepOnIt, a browser extension meant to stop people sending angry emails. It flopped. So I have some sympathy for any button whose job is to say 'maybe don't'. If the coaching makes you reread one angry reply before it goes out, it has already beaten mine."
 cta:
   heading: "If sorting is the part you struggle with"
   text: "BearlyMail holds non-urgent mail back and delivers it two, three or four times a day, at times you choose. It is a separate product with its own subscription, so first check what your Copilot plan already covers."
@@ -61,6 +61,8 @@ In new Outlook or on the web, go to **Home > New mail**, select the **Copilot** 
 ### Coaching
 
 Write the email yourself, then choose **Coaching by Copilot** from the same icon. You get [suggestions on tone, clarity and how the reader may feel](https://support.microsoft.com/en-us/outlook/copilot-pages/get-email-coaching-with-copilot-in-outlook), and you can apply all of them or pick by hand. Use it for a message you are nervous about, such as a complaint or a no to your manager. The thinking stays yours, and you can ignore any suggestion that makes you sound like someone else.
+
+<!-- quote -->
 
 ## Who gets Copilot in Outlook, and on which plan
 
@@ -146,8 +148,6 @@ Watch the confirmation rule: an action on more than five emails shows a **Confir
 - **It does not know what you left out.** A draft can sound confident about a decision you have not made. Decide first, then prompt: "say yes to the budget, no to the date" beats "reply to this".
 - **A hostile email can try to give it orders.** Copilot reads whatever is in a message, including text written to trick it. In 2025 Microsoft repaired a flaw that let a single email draw private data out of Microsoft 365 Copilot. Be wary of links or buttons you did not ask for in an answer, and read [what to check before AI reads your email](/blog/ai-email-privacy/).
 - **Previews are not products.** In April 2026 Microsoft announced more [agentic features](https://techcommunity.microsoft.com/blog/outlook/copilot-in-outlook-new-agentic-experiences-for-email-and-calendar/4514601), such as drafting follow-ups and resolving calendar conflicts, through its Frontier early access program. They may change before a wider release.
-
-<!-- quote -->
 
 If you are choosing between ecosystems, [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/) compares the two.
 

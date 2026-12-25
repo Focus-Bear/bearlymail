@@ -23,7 +23,7 @@ faq:
     a: "On a computer, open Settings, See all settings, General. Next to Google Workspace smart features, click Manage Workspace smart feature settings, turn off Smart features in Google Workspace, and save. That removes several features together, including AI writing help in other Workspace apps. To hide only AI Inbox, uncheck Show AI Inbox on the Inbox settings tab."
   - q: "Does Gemini send emails on its own?"
     a: "Google says no. On eligible work accounts you can hand Gemini a to-do from AI Inbox, and it stops for your approval before it sends an email, shares a file or changes anything. It also refuses to-dos where you would agree to terms, open an account, approve something or pay. Read every draft before you send it, because it goes out under your name."
-quote: "An AI chatbot once misread the tax code with complete confidence, and I emailed my accountant in a panic. I still ask AI to explain things. I just don't act on the answer until I've checked it with the source, or with a human who knows."
+quote: "Being told I replied fast gives me a ridiculous amount of pleasure, so a button that writes replies would be a bit dangerous in my hands. I could clear twenty easy emails and feel wonderful. Point it at the one you've been avoiding. A mediocre first draft is a lot easier to face than a blank reply."
 cta:
   heading: "Put the whole inbox in order"
   text: "BearlyMail holds non-urgent email and delivers it at times you choose, while mail scoring 75 or more comes straight through. It also summarizes threads and drafts replies, and a draft is sent only when you press send. Try Gmail's free features first."

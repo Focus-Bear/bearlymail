@@ -26,8 +26,8 @@ faq:
 quote: "An email I get might be from a customer or an investor, and neither of them agreed to my choice of AI tool. So it isn't only my privacy on the line when I click Allow. If a company can't explain in plain words where the mail goes and who can read it, I'd leave the button alone."
 cta:
   heading: "Put the ten questions to us too"
-  text: "BearlyMail is a paid product, and it works on top of the Gmail, Outlook or Zoho account you already have. Its privacy page lists every AI provider that processes your email, what each one receives and how long it is kept."
-  inline: "BearlyMail's answers to three of these: mail data is stored on AWS in Sydney and encrypted at rest, drafts are only sent when you press send, and there is an open-source version you can host yourself."
+  text: "BearlyMail is a paid product, and it works on top of the Gmail, Outlook or Zoho account you already have. Its privacy page lists every AI provider that processes your email, what each one receives and where it runs."
+  inline: "BearlyMail's answers to three of these: mail data is stored on AWS in Sydney and encrypted at rest, drafts wait for you to press send unless you turn on automatic replies, and the code is public, so you can inspect it or self-host it for non-commercial use."
 ---
 
 Is AI email safe? It can be, but the answer depends on the tool and the mailbox, not on AI in general. Four things decide it: what the software can access, where your mail is stored and for how long, whether it is used to train models, and whether the software can send or delete anything without you.

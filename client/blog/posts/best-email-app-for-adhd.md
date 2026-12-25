@@ -98,7 +98,7 @@ One caution. If the sentence ends "...feel sick about opening it", an app will n
 | Spark | Separate app | Sorts people from newsletters | Sender screening needs a paid plan | Free tier; Plus $10/month |
 | HEY | Separate email service | Strong structure by default | New address, not a layer on Gmail | $99/year |
 | Superhuman Mail | Separate app | Speed, reminders, split inbox | Cost, keyboard-first style | From $25/month billed annually |
-| BearlyMail | Separate app | Priority scores, batched delivery | Paid after a 7-day trial | From $5/month |
+| BearlyMail | Separate app | Priority scores, batched delivery | 7-day trial, then AI on 100 emails a month unless you pay | From $5/month |
 
 ## Start with what you already have
 
@@ -158,7 +158,7 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 BearlyMail was built by a founder with ADHD, Jeremy Nagel. It works on top of Gmail, Microsoft 365 or Zoho Mail, so you keep your address. It gives each email a priority score from 0 to 100, holds non-urgent mail and delivers it in batches two to four times a day, and lets anything scoring 75 or more through at once. Separate views hold new mail, starred to-dos and threads where you are waiting on someone. Plans start at $5 a month for 3,000 AI-processed emails, with a 7-day trial and no card.
 
-**Watch for:** there is no permanent free plan, though an open-source version can be self-hosted. AI scoring can also misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
+**Watch for:** after the 7-day trial, only the first 100 emails a month are processed with AI unless you pay for a plan. AI scoring can also misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
 
 <!-- cta -->
 

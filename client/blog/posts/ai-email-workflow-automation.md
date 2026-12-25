@@ -26,7 +26,7 @@ faq:
 quote: "Automation can be a trap, and it's a fun one. Some jobs take hardly any time and are horribly hard to automate, but building the robot feels so much better than doing the boring thing. If it takes a minute, you're allowed to just do it by hand."
 cta:
   heading: "Skip building the sorting workflow"
-  text: "BearlyMail runs on top of Gmail, Outlook and Zoho Mail. Email scoring 75 or more comes through right away. Replies can be drafted for you to check, and nothing is sent until you press send."
+  text: "BearlyMail runs on top of Gmail, Outlook and Zoho Mail. Email scoring 75 or more comes through right away. Replies can be drafted for you to check, and a draft is only sent when you press send."
   inline: "If the workflow you keep sketching is \"sort my mail and stop interrupting me\", you may not need to build it. BearlyMail scores and categorizes each email and delivers the non-urgent part in batches."
 ---
 

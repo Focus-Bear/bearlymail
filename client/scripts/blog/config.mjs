@@ -13,7 +13,7 @@ export const BLOG_DESCRIPTION =
   'Practical, research-backed guides to email overload, inbox triage, batching, ADHD-friendly email habits and AI email tools, from the team behind BearlyMail.';
 export const BLOG_BASE_PATH = '/blog';
 export const SIGNUP_PATH = '/login';
-export const PUBLISHER_LOGO_PATH = '/logo512.png';
+export const PUBLISHER_LOGO_PATH = '/landing/bearlymail-logo.png';
 export const BRAND_MARK_PATH = '/landing/bearlymail-mark.svg';
 
 export const POSTS_DIR = path.join(CLIENT_ROOT, 'blog', 'posts');

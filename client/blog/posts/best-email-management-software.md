@@ -98,7 +98,7 @@ Set up three things: one rule that files automated notifications, importance sor
 
 BearlyMail (our product) is an AI email client on top of Gmail or Google Workspace, Microsoft 365 or Outlook, and Zoho Mail. It scores each email from 0 to 100 and learns categories from your mail. Non-urgent mail is delivered in 2, 3 or 4 batches a day, while mail scoring 75 or more and new replies on starred threads arrive immediately. It also summarizes threads and drafts replies for you to approve. Plans start at $5 a month for 3,000 AI-processed emails, with a 7-day trial.
 
-**Limits:** it does not list support for iCloud, Yahoo or plain IMAP accounts, and the monthly email allowance means a very busy mailbox needs a higher plan.
+**Limits:** it runs in a web browser, with no phone or desktop app, and the monthly email allowance means a very busy mailbox needs a higher plan.
 
 ### Best free desktop program: Thunderbird
 

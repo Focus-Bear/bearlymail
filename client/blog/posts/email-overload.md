@@ -39,7 +39,7 @@ If you want the fix now, go to [the seven steps](#how-to-fix-email-overload-seve
 
 Most people use "email overload" to mean too many emails. The phrase started out meaning something more specific.
 
-In 1996, researchers Steve Whittaker and Candace Sidner [interviewed 20 office workers and examined 18 of their mailboxes](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). They found email being used for three jobs at once: communicating, managing tasks and archiving information. They called that "email overload", meaning an inbox overloaded with functions. The average inbox in their small sample already held 2,482 items, and people received 49 messages a day.
+In 1996, researchers Steve Whittaker and Candace Sidner [interviewed 20 office workers and examined 18 of their mailboxes](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). They found email being used for three jobs at once: communicating, managing tasks and archiving information. They called that "email overload", meaning an inbox overloaded with functions. The average inbox in their small sample already held about 1,600 items, and people received 49 messages a day.
 
 A 2006 follow-up that [analyzed 600 mailboxes at one technology company](https://doi.org/10.1145/1180875.1180922) found inboxes about the same size as a decade earlier, with archives roughly ten times larger.
 

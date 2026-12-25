@@ -19,12 +19,12 @@ faq:
   - q: "Are there free AI email assistants?"
     a: "Yes, with limits. Gmail offers AI thread summaries and Help me write to personal accounts at no cost. Shortwave's documentation describes a free plan that includes its AI assistant. Fyxer has a free plan too, but it does not sort your inbox or draft replies. Most other assistants offer a trial of 7 to 14 days."
   - q: "Will an AI assistant send emails without my approval?"
-    a: "Usually not by default. Cora says it never sends for you, Fyxer leaves drafts in your drafts folder, and BearlyMail sends only when you press send. Jace AI has an auto-send option that you must switch on. Read the settings before you connect an account, and keep sending under your own control."
+    a: "Usually not by default. Cora says it never sends for you, and Fyxer leaves drafts in your drafts folder. BearlyMail sends only when you press send, unless you turn on automatic replies, and Jace AI has an auto-send option that you must switch on. Read the settings before you connect an account, and keep sending under your own control."
 quote: "An AI chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the bot had misunderstood the tax code. So I'm happy to have AI explain things to me. I just don't let it have the last word."
 cta:
   heading: "An assistant that knows what can wait"
   text: "BearlyMail scores each email from 0 to 100, learns categories from your own mail and saves the non-urgent messages for set times of day. Long threads come with a summary. It works with Gmail, Microsoft 365 and Zoho Mail."
-  inline: "On this scale, BearlyMail works at the first two levels. It suggests summaries and drafts, and it delays mail that scores as non-urgent until your next batch. It does not send a draft until you press send."
+  inline: "On this scale, BearlyMail works at the first two levels by default. It suggests summaries and drafts, and it delays mail that scores as non-urgent until your next batch. It does not send a draft until you press send."
 ---
 
 The best AI email assistant to try first is the one already in your mailbox: Gemini in Gmail, which has free summaries and drafting, or Copilot in Outlook, which many Microsoft 365 plans include. Pay for another only when you can name the job the built-in one fails at.

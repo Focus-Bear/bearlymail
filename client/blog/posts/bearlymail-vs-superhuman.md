@@ -38,7 +38,7 @@ A disclosure: this blog is published by BearlyMail, so we have an obvious intere
 | | Superhuman Mail | BearlyMail |
 | --- | --- | --- |
 | Core idea | Process email faster | Let less email interrupt you |
-| Works with | Gmail and Outlook | Gmail / Google Workspace, Microsoft 365 / Outlook, Zoho Mail |
+| Works with | Gmail and Outlook | Gmail / Google Workspace, Microsoft 365 / Outlook, Zoho Mail, other accounts over IMAP |
 | How mail is sorted | Split Inbox views, Auto Labels, Auto Archive | A 0 to 100 priority score on every email, plus categories it learns from your mail |
 | When mail arrives | No batched delivery listed on its product page | Non-urgent mail held and delivered in 2, 3 or 4 batches a day. Scores of 75 or more, and replies on starred threads, come straight through |
 | Replies | Instant Reply, Snippets, Auto Drafts (Business plan) | Thread summaries and drafted replies, sent only when you press send |
@@ -70,7 +70,7 @@ BearlyMail assumes that the main cost of email is how often it pulls you away. I
 - **Three views.** Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone.
 - **Summaries and drafts.** It summarizes threads and drafts replies. A draft is only sent when you press send.
 
-It works on top of Gmail or Google Workspace, Microsoft 365 or Outlook, and Zoho Mail. You keep your address and nothing is migrated. Data is stored on AWS in Sydney, encrypted at rest, and an open-source version exists that you can host yourself. The founder, Jeremy Nagel, has ADHD and built it because his inbox "was a slot machine".
+It works on top of Gmail or Google Workspace, Microsoft 365 or Outlook, and Zoho Mail. You keep your address and nothing is migrated. Data is stored on AWS in Sydney, encrypted at rest. The source code is public, and you can host it yourself for free if your use is non-commercial. The founder, Jeremy Nagel, has ADHD and built it because his inbox "was a slot machine".
 
 BearlyMail is not a speed client. If you want the fastest possible route from keystroke to archive, that is Superhuman's home ground.
 
@@ -123,7 +123,7 @@ Batching has a cost too. A message that scores below 75 waits for the next deliv
 
 ## When neither fits
 
-Both products are layers on top of an existing mailbox, and both support a limited list of providers. If your email is on iCloud, Yahoo or a plain IMAP host, neither lists it, and a client such as Spark or a filtering service such as SaneBox is a better place to start. Our roundups of [Superhuman alternatives](/blog/superhuman-alternatives/) and [SaneBox alternatives](/blog/sanebox-alternatives/) cover both kinds of tool.
+Both products are layers on top of an existing mailbox. If your email is on iCloud, Yahoo or a plain IMAP host, Superhuman does not list it. BearlyMail can connect those accounts over IMAP, but it runs only in a web browser. If you want a phone or desktop app for them, a client such as Spark is a better place to start, and a filtering service such as SaneBox works with the app you already use. Our roundups of [Superhuman alternatives](/blog/superhuman-alternatives/) and [SaneBox alternatives](/blog/sanebox-alternatives/) cover both kinds of tool.
 
 If you do not want to pay at all, try what you already have first. Gmail's Priority Inbox and Outlook's Focused Inbox both sort mail for free, and you can get much of the speed benefit from [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/).
 

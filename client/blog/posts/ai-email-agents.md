@@ -27,7 +27,7 @@ quote: "When I hired people to watch our support inbox, the instruction was shor
 cta:
   heading: "Get help with email and keep the send button"
   text: "BearlyMail stays at the cautious end of the scale. It scores each email from 0 to 100, sorts it into categories, and holds non-urgent mail until the times you choose. It works on top of Gmail, Outlook and Zoho Mail."
-  inline: "If you want help with replies but not an agent that can send them, BearlyMail prepares the draft and waits. Nothing goes out until you press send."
+  inline: "If you want help with replies but not an agent that can send them, BearlyMail prepares the draft and waits. Nothing goes out until you press send, unless you choose to turn on automatic replies."
 ---
 
 An AI email agent can safely handle work on its own when its actions are easy to undo and nobody outside your mailbox sees them. Sorting, labeling and preparing drafts fit that description. Sending, deleting, forwarding, sharing files and anything involving money do not, and should wait for your approval.

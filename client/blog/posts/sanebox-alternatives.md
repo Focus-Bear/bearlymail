@@ -110,7 +110,7 @@ BearlyMail (our product) is an email client that sits on top of Gmail or Google 
 
 Plans are $5 per month for 3,000 AI-processed emails, $15 for 10,000, and $40 for 30,000 with up to five people. The 7-day trial needs no card.
 
-**Stay with SaneBox if** you want to keep your current email app, or your account is on iCloud, Yahoo, Fastmail or a plain IMAP server.
+**Stay with SaneBox if** you want to keep your current email app, or you need one on your phone. BearlyMail runs in a web browser.
 
 ## How to pick between apps like SaneBox
 

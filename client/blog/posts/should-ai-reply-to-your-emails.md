@@ -27,7 +27,7 @@ quote: "If I'm about to type \"like I told you last time\", no draft is going to
 cta:
   heading: "Get the draft and keep the send button"
   text: "BearlyMail also scores incoming mail, so the messages most likely to need you come first, and its Follow Up view lists threads where you are waiting on someone. Works with Gmail, Outlook and Zoho Mail."
-  inline: "BearlyMail takes the draft-only side of this line. It prepares replies for you to check and edit, and a draft is only sent when you press send."
+  inline: "By default, BearlyMail takes the draft-only side of this line. It prepares replies for you to check and edit, and a draft is only sent when you press send. Automatic replies exist, but you have to turn them on."
 ---
 
 Let AI draft your email replies, but read and send them yourself. An AI email reply works well when the message is routine and the answer is already known: confirming a time, sending a file, declining a sales pitch. Write the reply yourself when the message concerns a person's feelings, a relationship under strain, or a commitment you would have to honor.

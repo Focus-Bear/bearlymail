@@ -94,7 +94,7 @@ The same Apple page notes that you can set how long deleted mail is kept, though
 
 In Gmail, no. Your free 15 GB is [shared across Gmail, Google Drive and Google Photos](https://support.google.com/mail/answer/6374270?hl=en), and an archived message takes the same space as one in your inbox. Even deleted mail counts until it leaves the Trash.
 
-Outlook.com gives free accounts [15 GB of mail storage](https://support.microsoft.com/en-us/outlook/storage-limits-in-outlook-com), and Deleted Items counts toward it until the folder is emptied. Its Archive folder is part of the same mailbox. We did not find a Microsoft page that says so directly, but it is sensible to assume that archived mail counts as well.
+Outlook.com gives free accounts [15 GB of mail storage](https://support.microsoft.com/en-us/outlook/storage-limits-in-outlook-com), and Deleted Items counts toward it until the folder is emptied. Its Archive folder is part of the same mailbox, so archived mail counts as well. Microsoft says that archiving in Outlook [does not reduce your mailbox size](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows).
 
 If either mailbox fills up, you cannot send or receive. When you are close to the limit, a few large messages matter more than thousands of small ones:
 
@@ -148,6 +148,6 @@ You will find more ways to get your inbox under control in the [email overload](
 
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). CHI 2011.
 - Google. Gmail Help: [archive messages](https://support.google.com/mail/answer/6576?hl=en), [mute messages](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop), [delete or recover messages](https://support.google.com/mail/answer/7401?hl=en) and [manage storage](https://support.google.com/mail/answer/6374270?hl=en). Accessed December 2026.
-- Microsoft. Microsoft Support: [organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox), [storage limits in Outlook.com](https://support.microsoft.com/en-us/outlook/storage-limits-in-outlook-com) and [archive items manually](https://support.microsoft.com/en-us/outlook/archive-items-manually). Accessed December 2026.
+- Microsoft. Microsoft Support: [organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox), [storage limits in Outlook.com](https://support.microsoft.com/en-us/outlook/storage-limits-in-outlook-com), [archive in Outlook for Windows](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) and [archive items manually](https://support.microsoft.com/en-us/outlook/archive-items-manually). Accessed December 2026.
 - Apple. [iPhone User Guide: delete and recover emails](https://support.apple.com/guide/iphone/delete-and-recover-emails-iphb02be90ba/ios) and [iCloud User Guide: archive email](https://support.apple.com/guide/icloud/archive-email-mm6b1a18bd/icloud). Accessed December 2026.
 - Internal Revenue Service. [How long should I keep records?](https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records) Accessed December 2026.

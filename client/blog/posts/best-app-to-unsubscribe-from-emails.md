@@ -23,13 +23,13 @@ faq:
 quote: "At one point I was on more than 500 newsletters and archiving at least 50 emails a day without opening them. Deciding about each one was the tiring part. I didn't do a grand purge. I unsubscribed from a few a day, and about two weeks later the flow had dropped right off."
 cta:
   heading: "For the subscriptions you decide to keep"
-  text: "BearlyMail is not an unsubscribe tool. It sorts the mail you still receive into categories it learns from your inbox and gives each message a priority score, so a store's sale notice does not sit level with a client's question."
+  text: "BearlyMail can unsubscribe you from newsletters, but its main job is the mail you still receive. It sorts that into categories it learns from your inbox and scores each message, so a store's sale notice does not sit level with a client's question."
   inline: "Newsletters you chose to keep still do not need to land one at a time. BearlyMail holds non-urgent email and delivers it in batches, 2, 3 or 4 times a day, at hours you set."
 ---
 
 The best app to unsubscribe from emails is probably the one you already use. Gmail and Outlook.com each have a page that lists your subscriptions with an unsubscribe button beside most senders, so start with your ten most frequent senders. If you want help across several accounts, Leave Me Alone is the most focused paid service, and Clean Email is the better pick if you also want ongoing clean-up rules.
 
-The comparison uses published features, policies and pricing, read on 25 December 2026. We have not tested the apps. BearlyMail, an email client, publishes this blog. It is not an unsubscribe service, so it is not in the list.
+The comparison uses published features, policies and pricing, read on 25 December 2026. We have not tested the apps. BearlyMail, an email client, publishes this blog. It can unsubscribe you from newsletters too, but that is not its main job, so it is not in the list.
 
 ## Start with the free unsubscribe tools you have
 

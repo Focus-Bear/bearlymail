@@ -22,14 +22,14 @@ faq:
     a: "It means the code can be inspected, which is useful but different. Privacy still depends on where your mail is stored, which outside services the app calls, and how well the server is maintained. A neglected self-hosted server can be riskier than a well-run commercial service. Look at the data flow as well as the license."
 quote: "Automation can be a trap, and I say that as someone who builds it. Some jobs take a few minutes by hand and are horribly hard to automate. Before you set up a server to sort your email, time how long the sorting takes you now. If it's five minutes, close the terminal."
 cta:
-  heading: "Open source, with or without the server"
-  text: "BearlyMail gives every email a priority score, sorts it into categories it learns from your mail and holds the non-urgent messages for set delivery times. Host the open-source version yourself, or use a hosted plan from $5 a month."
-  inline: "If you like code you can inspect but not server upkeep, BearlyMail comes both ways: an open-source version you can self-host, and a hosted service that stores data on AWS in Sydney, encrypted at rest."
+  heading: "AI sorting, with or without the server"
+  text: "BearlyMail gives every email a priority score, sorts it into categories it learns from your mail and holds the non-urgent messages for set delivery times. Host it yourself for non-commercial use, or use a hosted plan from $5 a month."
+  inline: "If you like code you can inspect but not server upkeep, BearlyMail comes both ways: public source code you can self-host for non-commercial use, and a hosted service that stores data on AWS in Sydney, encrypted at rest."
 ---
 
 The best open source email client for most people is Thunderbird. It is free, carries no ads, and runs on Windows, macOS, Linux and Android. Mailspring is the main alternative with a more modern desktop design. If you want your inbox on your own server, look at Roundcube or Nextcloud Mail, and for AI sorting you can host yourself, Inbox Zero.
 
-If you do not already run a server, stop at Thunderbird or Mailspring: installing either and adding one account is a job for this afternoon. The self-hosted options are a commitment to maintenance. Licenses and status below come from each project's own site or repository, checked on 25 December 2026. We have not tested them against each other. This blog is published by BearlyMail, one of the self-hosted options.
+If you do not already run a server, stop at Thunderbird or Mailspring: installing either and adding one account is a job for this afternoon. The self-hosted options are a commitment to maintenance. Licenses and status below come from each project's own site or repository, checked on 25 December 2026. We have not tested them against each other. This blog is published by BearlyMail, one of the self-hosted options, which is source-available rather than open source.
 
 ## Three kinds of open-source email software
 
@@ -101,7 +101,7 @@ Read the [license](https://github.com/elie222/inbox-zero/blob/main/LICENSE) befo
 
 ### BearlyMail
 
-BearlyMail (our product) also has an open-source version you can host yourself, alongside its paid hosted service. It works on top of Gmail, Microsoft 365 and Zoho Mail, scores email by priority, and holds non-urgent messages for scheduled delivery.
+BearlyMail (our product) is source-available, not open source. The [code is public](https://github.com/Focus-Bear/bearlymail) and you can host it yourself, free for personal and other non-commercial use. Commercial use needs a paid license. There is also a paid hosted service. It works on top of Gmail, Microsoft 365 and Zoho Mail, scores email by priority, and holds non-urgent messages for scheduled delivery.
 
 ### A project to treat with caution
 

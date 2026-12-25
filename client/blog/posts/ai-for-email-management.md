@@ -25,7 +25,7 @@ quote: "Checking and flagging email is almost fun for me. Processing what I've f
 cta:
   heading: "Hand over the sorting, keep the decisions"
   text: "BearlyMail scores each new email from 0 to 100 and delivers the non-urgent ones in batches, at two, three or four times a day that you choose. It works on top of Gmail, Outlook and Zoho Mail."
-  inline: "BearlyMail takes on three of these seven jobs: sorting new mail, summarizing threads and drafting replies. The deciding and the sending stay with you."
+  inline: "BearlyMail takes on several of these seven jobs, including sorting new mail, summarizing threads and drafting replies. By default, the deciding and the sending stay with you."
 ---
 
 AI for email management is most useful for seven jobs: sorting new mail, summarizing threads, finding things, drafting routine replies, writing rules, clearing backlogs, and pulling tasks out of messages. It is a poor fit for three: making the decision inside an email, handling sensitive conversations, and reducing how much mail you receive.

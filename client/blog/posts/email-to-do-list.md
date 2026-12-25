@@ -36,7 +36,7 @@ In Gmail that can be one shortcut (Shift + T), and in Outlook one flag. The step
 
 ## How the inbox became an email to-do list
 
-The habit is at least three decades old. In 1996, Steve Whittaker and Candace Sidner interviewed 20 office workers and examined their mailboxes. They found email being used for three jobs at once: communicating, managing tasks and keeping an archive. In this small sample at one company, the average inbox held 2,482 items ([Whittaker and Sidner, 1996](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html)).
+The habit is at least three decades old. In 1996, Steve Whittaker and Candace Sidner interviewed 20 office workers and examined their mailboxes. They found email being used for three jobs at once: communicating, managing tasks and keeping an archive. In this small sample at one company, the average inbox held about 1,600 items ([Whittaker and Sidner, 1996](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html)).
 
 People leave messages in the inbox as reminders because it is the one screen they are sure to look at. That works until the reminders outnumber what fits on one screen.
 

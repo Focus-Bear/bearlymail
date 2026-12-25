@@ -110,7 +110,7 @@ Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl
 
 BearlyMail (our product) sits on top of Gmail or Google Workspace, Microsoft 365 or Outlook, and Zoho Mail. It scores every email from 0 to 100 and holds non-urgent mail for delivery 2, 3 or 4 times a day. Email scoring 75 or more, and new replies on starred threads, arrive immediately. Work is split into Triage, Action and Follow Up views, and it can summarize threads and draft replies for you to send. Plans run from $5 to $40 per month, based on how many emails the AI processes, with a 7-day trial.
 
-**Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a keyboard-first speed client, use iCloud, Yahoo or plain IMAP, or do a job where every message needs a quick answer.
+**Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a keyboard-first speed client, need a phone or desktop app, or do a job where every message needs a quick answer.
 
 ## A five-minute way to decide
 

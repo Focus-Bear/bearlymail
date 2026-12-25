@@ -202,7 +202,7 @@ describe("AuthController OAuth callbacks", () => {
       expect(res.redirect).toHaveBeenCalledWith(
         expectedErrorRedirect(
           "Your account is pending approval.",
-          "pending_approval",
+          "auth_error",
         ),
       );
     });
@@ -494,10 +494,7 @@ describe("AuthController OAuth callbacks", () => {
 
       expect(mockAuthService.login).not.toHaveBeenCalled();
       expect(res.redirect).toHaveBeenCalledWith(
-        expectedErrorRedirect(
-          "Please join the waitlist first.",
-          "not_on_waitlist",
-        ),
+        expectedErrorRedirect("Please join the waitlist first.", "auth_error"),
       );
     });
 

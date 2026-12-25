@@ -401,8 +401,6 @@ export const SCROLL_BEHAVIOR_SMOOTH = 'smooth' as const;
 export const SCROLL_BLOCK_START = 'start' as const;
 
 // Auth Error Types
-export const ERROR_TYPE_PENDING_APPROVAL = 'pending_approval' as const;
-export const ERROR_TYPE_NOT_ON_WAITLIST = 'not_on_waitlist' as const;
 export const ERROR_TYPE_MISSING_GMAIL_PERMISSION = 'missing_gmail_permission' as const;
 export const ERROR_TYPE_MICROSOFT_CONSENT_NEEDED = 'microsoft_consent_needed' as const;
 export const ERROR_TYPE_AUTH_ERROR = 'auth_error' as const;
@@ -473,7 +471,6 @@ export const BOOKING_SUCCESS = 'success' as const;
 export const BOOKING_ERROR = 'error' as const;
 
 // Common Strings
-export const STRING_WAITLIST = 'waitlist' as const;
 export const STRING_TYPE = 'type' as const;
 export const STRING_MESSAGE = 'message' as const;
 export const STRING_TRANSPARENT = 'transparent' as const;
@@ -610,6 +607,3 @@ export const ENV_PRODUCTION = 'production' as const;
 
 // Role filter sentinel
 export const FILTER_ROLE_ALL = 'all' as const;
-
-// Waitlist signup response status (returned by POST /waitlist)
-export const WAITLIST_STATUS_ALREADY_ON_LIST = 'already_on_waitlist' as const;

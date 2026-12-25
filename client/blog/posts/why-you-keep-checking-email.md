@@ -1,177 +1,163 @@
 ---
 title: "Why You Keep Checking Email (It's Not Weak Willpower)"
-description: "Why do I keep checking my email? The inbox rewards checking at unpredictable moments. See how that works and what weakens the pull."
+description: "Why do I keep checking my email? Rewards you can't predict, alerts, habit and worry all pull you back. Find out which one is yours and what loosens it."
 date: 2026-12-25
 category: email-psychology
 keyword: why do I keep checking my email
 keywords: [email addiction, inbox slot machine, checking email too much]
 imageAlt: "Rows of lit slot machines with empty red chairs on a casino floor"
 takeaways:
-  - "An inbox pays off at unpredictable moments, and behavior rewarded unpredictably is known to be persistent."
-  - "The slot machine comparison is half right. Mail arrives with time, so extra checks do not produce extra mail. You only see the same mail sooner."
-  - "The \"dopamine hit\" idea is plausible but untested for email. Social media research points the same way: people there do respond to social rewards."
-  - "In one study that logged 40 office workers, people checked email 77 times a day on average, and other research found people underestimate how much email disrupts them."
-  - "Change the setup instead of relying on restraint: fewer cues, fixed check times, and a separate route for urgent mail."
+  - "An inbox rewards you at times you can't predict, and behavior rewarded that way tends to carry on at a steady rate."
+  - "The slot machine comparison is half right. More pulls bring more wins, but more looks only show you the same email a little sooner."
+  - "The \"dopamine hit\" idea is untested for email. We found no study that measured it, so it hasn't been shown to be right or wrong."
+  - "Many checks have no alert behind them, which is why turning alerts off helps some people and not others."
+  - "Alerts, habit, escape and worry each need a different fix. Work out which one drives most of your checks before you change anything."
 faq:
-  - q: "Why do I keep checking my email?"
-    a: "A likely reason is that checking is occasionally rewarded and you cannot predict when. A useful or pleasant message can arrive at any moment, so each look might pay off. Psychology has long known that unpredictably rewarded behavior is hard to stop. Alerts, unread counts and worry about slow replies add further prompts on top."
+  - q: "Why do I check my email when I know there's nothing new?"
+    a: "You can be nearly sure and still feel the pull, because now and then a look does turn something up. Habit plays a part as well. If you always open your inbox when a task ends or a page loads, the pause itself can set you off. Try giving that pause another job, such as writing down your next task."
   - q: "Is email addiction real?"
-    a: "People search for the phrase, but the studies cited here describe habits, reinforcement and felt pressure, and they do not use it as a clinical term. If checking feels out of your control, causes you distress or is harming your work or relationships, a doctor or mental health professional is the right person to talk to."
+    a: "The studies we read don't use it as a diagnosis. They talk about habits, rewards and the pressure to reply. The problem can still be a serious one. If checking feels out of your control, or it is hurting your sleep, work or relationships, describe what happens to a doctor or a mental health professional, whatever you call it."
   - q: "Does checking email give you a dopamine hit?"
-    a: "Possibly, but we found no study that measured dopamine while people checked email. The closest evidence is from social media, where people's posting follows the likes they get, and one small brain-scan study linked social app use to the dopamine system. Dopamine is also tied more to wanting than to pleasure, so \"hit\" is best read as a figure of speech."
-  - q: "How many times a day do people check email?"
-    a: "It varies enormously. In one study that logged 40 office workers at a technology company for about 12 workdays, people checked email 77 times a day on average. The median was 58 and the range ran from 1 to 408. That is one workplace, so treat it as an illustration and not a norm."
-  - q: "Will turning off notifications stop me checking?"
-    a: "It helps some people and not others. A Microsoft field study found that with email alerts switched off, some workers focused better while others interrupted themselves more often to look. If you are in the second group, pair silent alerts with fixed check times so you know when the next look is coming."
-quote: "Any new email might have been a customer or an investor, so every new email got a look. Mostly it was something that needed effort, so I left it there and went back later to check for a better one. Written down like that, it doesn't sound like much of a system."
+    a: "Nobody seems to know. We found no study that measured dopamine while people checked email or messages, so the claim is untested, and it hasn't been ruled out. Studies of social media suggest that rewards shape how people use it. Dopamine is also linked more closely to wanting something than to enjoying it, so \"hit\" may be the wrong word for the pull you feel."
+  - q: "Will turning off notifications stop me checking my email?"
+    a: "It may not, although it is a sensible first step. In a Microsoft study, some office workers focused better without email alerts and others looked more often. In a 2025 trial, young adults who silenced every app for a week checked their phones as much as before. If your checks begin with boredom or worry, silence won't reach them. Add planned check times."
+  - q: "Is checking email a way of avoiding work?"
+    a: "It can be. An email is short and has a clear end, so it feels like progress when the job in front of you is long or unclear. Note what you were doing just before your next few checks. If it was the hard part of something, write down the smallest next step of that task and do it before you look."
+quote: "Any new email might have been a customer or an investor, so every new email got a look. Usually it was just more work. I'd leave it there and go back a bit later to see if anything better had turned up. Written down like that, it doesn't sound like much of a system."
 cta:
   heading: "Know when the next email is coming"
   text: "Founder Jeremy Nagel has ADHD and built BearlyMail because his inbox \"was a slot machine\". You choose the two, three or four times a day that non-urgent email arrives, so between deliveries there is less new mail to look for."
-  inline: "BearlyMail builds that separate route in. Email it scores 75 or more out of 100 comes through immediately, and so do new replies on threads you starred. Everything else waits for the next delivery time you picked."
+  inline: "BearlyMail has that other route built in. It scores every email from 0 to 100, and anything at 75 or above reaches you straight away, along with new replies on threads you've starred. Everything else waits for a delivery time you picked."
 ---
 
-You probably keep checking your email because the inbox rewards checking at unpredictable moments. Most looks turn up nothing of value, a few turn up something that matters, and you cannot tell in advance which kind this one will be. Behavior that is rewarded on that kind of schedule is known to be persistent. If you have asked yourself "why do I keep checking my email?", weak willpower is a poor answer. Change the setup instead: fixed times to look, fewer alerts, and a separate route for anything urgent.
+You probably keep checking your email because it pays off now and then, and you can't tell when. Alerts, habit and worry about being slow add to the pull. If you have been asking yourself "why do I keep checking my email?", weak willpower is a poor answer. Find out which of these drives most of your checks, and change that first.
 
-## Why do I keep checking my email? The reward schedule
+## Why do I keep checking my email? Rewards you can't predict
 
-Psychologists who study learning describe how often and how predictably a behavior is rewarded as its "reinforcement schedule". The classic findings, summarized in the open textbook [OpenStax Psychology 2e](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning), include this one: behavior rewarded after an unpredictable number of tries is the hardest to extinguish.
+Psychologists who study learning look at when a behavior gets rewarded, and call the pattern a reinforcement schedule. An open textbook, [OpenStax Psychology 2e](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning), describes several. Three of them help explain an inbox.
 
-Two of those schedules matter here:
+| The reward comes | Textbook example | What usually follows |
+| --- | --- | --- |
+| After an unpredictable number of tries (variable ratio) | Gambling | A high, steady rate, and the behavior that is hardest to stop |
+| After an unpredictable amount of time (variable interval) | Checking social media | A moderate, steady rate |
+| After a set amount of time (fixed interval) | Pain relief that a hospital patient can release once an hour | A clear pause after each reward |
 
-| Schedule | How reward arrives | Textbook example | Typical pattern |
-| --- | --- | --- | --- |
-| Variable ratio | After an unpredictable number of responses | Gambling | Described as the most productive and the most resistant to stopping |
-| Variable interval | After an unpredictable amount of time | Checking social media | Moderate, steady responding |
+Your inbox looks most like the middle row. Something useful can land at any time, so there is always a reason to look again. The bottom row matters too, because it is what you move toward when email arrives, or gets opened, at set times.
 
-A worthwhile email can land at any time, so every check has some chance of paying off.
+This is a comparison. The schedules were worked out in experiments with animals, mostly rats and pigeons, and we found no study that tested them on email.
 
-Reinforcement schedules were established in animal experiments. Applying them to inboxes is an analogy that fits well, and nobody has measured it as a fact about email.
+## The inbox slot machine: where the comparison breaks down
 
-## The inbox slot machine: what the comparison gets right and wrong
+Pull the handle, mostly nothing, now and then a win. It is easy to see why people call the inbox a slot machine, but the two pay out differently.
 
-The slot machine comparison captures the feeling well: pull, look, mostly nothing, occasionally something. The mechanics differ in one useful way.
+A slot machine pays by the pull. Play more and you win more often, and lose more often too. An inbox fills up with time, whether you look or not. If three emails that matter arrive between 9:00 and noon, you will read the same three whether you look forty times or once. Looking forty times gets you to them a little sooner and costs you forty interruptions.
 
-A slot machine runs on a variable-ratio schedule. Rewards depend on how many times you play, so more pulls mean more wins (and more losses). An inbox is closer to a variable-interval schedule. New mail arrives with the passing of time, whether or not you look.
-
-So checking more often does not produce more email. If three messages that matter arrive between 9 am and noon, you will read the same three whether you check forty times or once at noon. The forty checks only moved their arrival earlier, at the cost of forty interruptions.
-
-That gives you a practical test for any check you are tempted to make: would seeing this an hour sooner change what I do? If the answer is no, the check can wait for your next set time.
+That gives you a quick test for any check: would seeing this an hour sooner change what I do? If not, it can wait for your next planned look.
 
 <!-- quote -->
 
-## Is it a dopamine hit?
+## Is checking email a dopamine hit?
 
-As a description of how checking feels, "dopamine hit" is fair enough. As a claim about brain chemistry, it is plausible and untested: we found no study that measured dopamine while people checked email.
+As a way to describe the feeling, it is fair enough. As a claim about your brain, it is untested. We found no study that measured dopamine while people checked email or messages. Nobody has shown that it happens, and nobody has shown that it doesn't.
 
-The closest evidence comes from social media, which also delivers small social rewards at unpredictable moments:
+The nearest evidence comes from social media:
 
-- **Rewards shape what people do.** An [analysis of over one million posts](https://doi.org/10.1038/s41467-020-19607-x) from more than 4,000 people found that they timed their posts in the way reward learning predicts. In a follow-up experiment with 176 people, changing the social rewards changed the behavior.
-- **Likes go with activity in reward regions.** When teenagers in a [brain-scan study](https://doi.org/10.1177/0956797616645673) saw photos with many likes, areas involved in reward processing were more active than for photos with few. That type of scan does not measure dopamine.
-- **We found one direct link to dopamine, and it is a loose one.** A [study of 22 adults](https://doi.org/10.1016/j.isci.2021.102497) found that people who spent a larger share of their phone activity in social apps had a lower capacity to make dopamine in one part of the brain. It is a correlation, and it did not measure what happens when a message arrives.
+- **People post the way rewards predict.** Researchers [analyzed over one million posts](https://doi.org/10.1038/s41467-020-19607-x) by more than 4,000 people on several platforms. The time people left between posts fitted a model of learning from rewards, with likes as the reward. In a follow-up experiment with 176 people, the rewards they were given changed what they did. All of this was about posting, not checking.
+- **A reward area responded to likes, some of the time.** In a [2016 brain-scan study](https://doi.org/10.1177/0956797616645673), 34 teenagers (32 in the results) looked through Instagram-style photos with like counts made up by the researchers. An area tied to reward was more active when their own photos had many likes. When the photos showed other people doing risky things, the number of likes made no difference there. This kind of scan doesn't measure dopamine.
+- **The one dopamine study we found shows a loose link.** Among [22 healthy adults](https://doi.org/10.1016/j.isci.2021.102497), those who spent a larger share of their phone activity in social apps had a lower capacity to make dopamine in one part of the brain. That is a correlation, and it says nothing about the moment a message arrives.
 
-Email is not social media, and none of these studies tested it. They do make the reward explanation for checking more believable.
+None of these studies looked at email. They make it more believable that rewards shape checking, and they leave the dopamine question open.
 
-The word "hit" is the weaker part, because it suggests pleasure. A well-known review by [Schultz, Dayan and Montague (1997)](https://pubmed.ncbi.nlm.nih.gov/9054347/) reported that dopamine neurons in primates signal changes or errors in the prediction of reward, and not pleasure itself. [Berridge and Robinson (2016)](https://pubmed.ncbi.nlm.nih.gov/27977239/) distinguish "wanting" (motivation, the urge triggered by a cue), which dopamine systems underlie, from "liking" (pleasure), which relies on other systems.
+The word "hit" can mislead you as well, because it suggests pleasure. In primates, [dopamine cells seem to signal](https://pubmed.ncbi.nlm.nih.gov/9054347/) that a reward was not what had been predicted. And [a 2016 review](https://pubmed.ncbi.nlm.nih.gov/27977239/) separates wanting, which involves dopamine, from liking, which doesn't depend on it. That fits an experience you may know: a strong pull to open the inbox, and no enjoyment once you are in.
 
-That distinction matches a common experience. You can feel a strong pull to open the inbox and get no enjoyment from doing it. The urge and the pleasure are separate things.
+## Four other things that pull you back
 
-## What else keeps you checking
+### Alerts and badges
 
-Unpredictable reward is one part of the explanation. Alerts, habit and worry push the same way.
+An alert can bring an almost instant reaction. When researchers [logged 15 employees at one UK company](https://hdl.handle.net/2134/495) around 2000, 70% of new emails got a reaction within six seconds of arriving. Badges can steer you too. In a [2022 online experiment](https://doi.org/10.1371/journal.pone.0270888), people saw a picture of a phone screen and were asked what they would click first. Gmail was picked about three times as often when it carried a [badge](/blog/unread-email-badge-stress/).
 
-### Cues are everywhere
+Alerts don't explain everything, though. In a [study of 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), 41% said they mostly checked on their own and 31% said an alert usually sent them there. The others said it was about even.
 
-In a small study of [15 office workers at one UK company around 2000](https://ndownloader.figshare.com/files/17018798), 70% of new emails were reacted to within six seconds of the alert, meaning people switched to their mail program almost at once. The technology is old and the sample tiny, but it shows how reliably a cue produces a check.
+### Habit
 
-Removing the cue does not always remove the check. A Microsoft [field study of email alerts](https://doi.org/10.1145/1718918.1718926) found that with notifications turned off, some people focused better and others interrupted themselves more to look. In a study that [logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one technology company for about 12 workdays, people checked email 77 times a day on average, with a median of 58 and a range from 1 to 408.
+If you open your inbox every time a task ends or a page loads, the pause alone can be enough to set you off. No alert is needed. When a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) switched off email alerts for a group of office workers, part of the group concentrated better and part went looking for new mail more often. Phones tell a similar story. For a [2025 trial](https://doi.org/10.1080/15213269.2024.2334025), some of 205 young adults who wanted to cut their screen time turned off every app notification for a week. Checking felt less automatic to them, but they did it no less often.
 
-### You notice less of it than you think
+### Email as an easy win
 
-A 2006 study that [compared monitoring software with a survey](https://doi.org/10.1207/s15327590ijhc2103_3) found that email users greatly underestimated how disruptive email was for them. This is a strong argument against relying on willpower. It is hard to restrain a behavior you only partly notice.
+An email is short, and it has an end. A lot of other work has neither. In a [daily survey of 174 employees](https://doi.org/10.1002/job.2239), days with more message interruptions were also days with more time pressure and a worse mood. Answering the messages, though, went with a feeling of having got things done, and with a better mood.
 
-### Answering feels like progress
+So the inbox offers a quick finish just when a hard, open-ended task doesn't.
 
-Email is one of the few parts of knowledge work with a clear finish. A [diary study of 174 employees](https://doi.org/10.1002/job.2239) found that message interruptions raised time pressure and negative mood, and that responding to them also gave people a sense of accomplishment. An older study found that [the more email people processed, the better able to cope they felt](https://doi.org/10.1287/orsc.1100.0573), even as time spent on email went with feeling overloaded.
+### Worry about being slow
 
-So the inbox offers a quick, reliable feeling of having done something. When the alternative is a hard, open-ended task, a quick check is an appealing escape. Putting off an unpleasant task to feel better now is how researchers describe procrastination, which is covered in [email procrastination](/blog/email-procrastination/).
+Some checks are there to make sure you aren't keeping anyone waiting. The urge to answer work messages at once has a name, [workplace telepressure](/blog/workplace-telepressure/). It can rest on a wrong guess: when email comes in the evening or on a weekend, readers [imagine more hurry than the sender meant](/blog/email-urgency-bias/). In some jobs the hurry is real, and then only a conversation with your manager or clients will change it.
 
-### The felt duty to be fast
+## Which one is yours?
 
-Some checking is driven by worry about being slow. Researchers call the urge to respond quickly to work messages ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), and experiments show people [overestimate how fast senders expect a reply](https://lbsresearch.london.edu/id/eprint/1928/) to non-urgent email sent outside working hours. If part of your checking is monitoring for things you fear answering late, read about [workplace telepressure](/blog/workplace-telepressure/) and the [email urgency bias](/blog/email-urgency-bias/).
+Think back over your last five checks, and find the row that fits most of them.
 
-## Why "just check less" fails
+| What happened just before | Likely driver | Change this first |
+| --- | --- | --- |
+| Nothing much. You had looked, found nothing, and looked again | Unpredictable reward | Decide when you will look next, and write it down |
+| A sound, a banner or a number on an icon | Alerts and badges | Turn that alert off |
+| A task ended or a page was loading, and the inbox was open before you thought about it | Habit | Unpin the mail tab, or move the app off your first screen |
+| The work got difficult or dull | An easy win | Write down the smallest next step of the hard task, and do that |
+| You wondered who might be waiting | Worry | Agree on a normal reply time, and give urgent messages another route |
 
-In a two-week experiment with 124 adults, about two thirds of them students, people reported less daily stress during the week they were asked to check email only three times a day. According to the [university's summary of the study](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), most also found the limit hard to stick to.
+If habit is your main row, [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) has a two-week plan that begins with logging these moments on paper.
 
-So people reported feeling better when they checked less, and still struggled to do it. (Other studies have not found that checking in batches lowers stress, so the benefit is not settled.) A habit kept going by unpredictable reward, constant cues and worry rarely yields to a resolution alone.
+## Why deciding to check less isn't enough
 
-One popular explanation for this should be dropped as well. The idea that willpower drains like a battery has not held up: a [23-laboratory replication with over 2,000 participants](https://pubmed.ncbi.nlm.nih.gov/27474142/) found essentially no depletion effect. That does not mean you never get mentally tired. It does make "I ran out of willpower" a shaky explanation for the fortieth check of the day. An environment that prompts the same behavior dozens of times a day is a more useful place to look.
+Researchers once asked 124 adults to spend a week checking their email no more than three times a day. They reported less stress than in a week of checking as often as they could, and most still found the limit "quite difficult", says the [university's summary](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). (Other studies saw no such relief. [Email batching](/blog/email-batching/) compares them.)
 
-## What to change
+You may have heard that willpower runs down like a battery. That idea did badly in a [test across 23 laboratories](https://pubmed.ncbi.nlm.nih.gov/27474142/) with more than 2,000 people, where the effect was close to zero. You can still be tired by the end of the day. But when you look for the reason behind a fortieth check, the prompts around you are a better place to start than your character.
 
-Each change below targets one of the causes above. The companion article on [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) turns them into a step-by-step habit plan, so this is the short version.
+## What loosens the pull
 
-### 1. Make the reward predictable
+### 1. Make the timing predictable
 
-The pull comes from not knowing when something good will arrive. Fixed check times remove the uncertainty: mail gets looked at 9:30, 1:00 and 4:30, and you know it.
+You can't know what will be in your inbox, but you can know when you will find out. Pick fixed times, such as 10:00, 1:00 and 4:00, and tie each one to something you already do: "When I sit down after lunch, I open email for 20 minutes." If three doesn't suit your job, see [how often you should check email](/blog/how-often-should-you-check-email/).
 
-Tie each check to a cue with an if-then plan, for example "when I come back from lunch, I open email for 20 minutes". A [review of 642 tests](https://doi.org/10.1080/10463283.2024.2334563) found that specific if-then plans help people follow through. We found none that involved email, so treat the size of the benefit as unknown.
+Holding email back goes a step further. If nothing new can arrive before 1:00, a look at 11:00 has little to pay you with, which is the bottom row of the first table. [Boomerang's Inbox Pause](https://www.boomeranggmail.com/) does this for Gmail, and our own product, BearlyMail, does it for non-urgent email in Gmail, Microsoft 365 and Zoho Mail. Set up step 3 first, because a pause can hold back something urgent too.
 
-For schedules by role, see [email batching](/blog/email-batching/).
+### 2. Take away the prompts
 
-### 2. Remove cues, and add a little friction
+Turn off new-mail sounds, banners and badges on your computer and phone, apart from the few people who matter. Close the mail tab between checks. [Email notification settings](/blog/email-notification-best-practices/) covers which alerts to keep.
 
-- Turn off new-mail sounds, banners and badges on your computer and phone.
-- Close the email tab between checks instead of leaving it open.
-- Move the mail app off your phone's first screen.
+### 3. Give urgent email its own route
 
-A caution about going to zero: in a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), delivering phone notifications in three daily batches was associated with lower stress, while switching notifications off entirely increased anxiety and fear of missing out. In that study, batches worked better than silence. The article on [email notification settings](/blog/email-notification-best-practices/) covers which alerts to keep.
-
-### 3. Give urgent mail its own route
-
-Checking "in case something important came in" is rational if email is the only way important things reach you. Remove that reason. Allow alerts from a handful of key senders only, and tell colleagues to phone if something cannot wait.
-
-You could send this today: "I'm checking email at 9:30, 1:00 and 4:30. If something can't wait, please call."
+Checking in case something important has come makes sense if email is the only way it can reach you. So give it another way. Ask the people who might need you quickly to call, and let only a handful of senders set off an alert. [How to check email less](/blog/how-to-check-email-less/) has the settings and a message to send.
 
 <!-- cta -->
 
-### 4. Run a one-day count
-
-Tomorrow, keep a tally on paper of every time you open your inbox. People tend to underestimate how much email disrupts them, so the number may surprise you. Next to each tally, mark whether the check found anything you needed within the hour. That second column is your personal evidence about what frequent checking earns you.
-
 ## Where this explanation falls short
 
-- **Some jobs are the inbox.** In support, dispatch, recruiting and sales roles, fast responses are the work. Frequent checking there is the job description, and the useful changes are about queues and handoffs.
-- **Batching is not calming for everyone.** A lab study of 63 people found no overall difference in stress between batched and steady email, and people prone to anxiety were [more stressed when email was held back and delivered in a batch](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). If fixed times make you tense, try more frequent but still scheduled checks.
-- **Checking can be a symptom.** If the urge to check comes with persistent worry, low mood or trouble sleeping, the inbox may be where a wider problem shows up. See [email anxiety](/blog/email-anxiety/), and consider speaking to your doctor or a mental health professional. This article is general information, not medical advice.
+- **Some jobs are the inbox.** In support, dispatch and many sales roles, answering fast is the work. Checking often is fine there, and the useful changes are about who covers when.
+- **Fixed times don't calm everyone.** Some people get tenser when email is held back. If that is you, keep the planned times and move them closer together.
+- **Checking can be a sign of something else.** If the urge comes with constant worry, low mood or poor sleep, the inbox may only be where it shows. [Email anxiety](/blog/email-anxiety/) may help, and so can a doctor or mental health professional. This article is general information, not medical advice.
 
 ## What to do in the next five minutes
 
-1. Turn off new-mail banners and sounds on the device in front of you.
-2. Put three email times in tomorrow's calendar.
-3. Close the email tab.
-4. Leave a piece of paper next to your keyboard for tomorrow's tally.
+1. Use the second table to name your main driver.
+2. Make the one change in its row now.
+3. Write down the time you will next open your inbox.
 
-More on the feelings behind inbox habits is in the [email psychology](/blog/category/email-psychology/) category.
+There is more on the feelings behind inbox habits in [email psychology](/blog/category/email-psychology/).
 
 ## Sources
 
+- Bartoli, L., & Benedetto, S. (2022). [Driven by notifications: Exploring the effects of badge notifications on user experience](https://doi.org/10.1371/journal.pone.0270888). PLOS ONE, 17(6), e0270888.
+- Berridge, K. C., & Robinson, T. E. (2016). [Liking, wanting, and the incentive-sensitization theory of addiction](https://pubmed.ncbi.nlm.nih.gov/27977239/). American Psychologist, 71(8), 670-679.
+- Boomerang. [Boomerang for Gmail](https://www.boomeranggmail.com/).
+- Dekker, C. A., Baumgartner, S. E., Sumter, S. R., & Ohme, J. (2025). [Beyond the buzz: Investigating the effects of a notification-disabling intervention on smartphone behavior and digital well-being](https://doi.org/10.1080/15213269.2024.2334025). Media Psychology, 28(1), 162-188.
+- Hagger, M. S., Chatzisarantis, N. L. D., et al. (2016). [A multilab preregistered replication of the ego-depletion effect](https://pubmed.ncbi.nlm.nih.gov/27474142/). Perspectives on Psychological Science, 11(4), 546-573.
+- Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010, 27-30.
+- Jackson, T., Dawson, R., & Wilson, D. (2001). [The cost of email interruption](https://hdl.handle.net/2134/495). Journal of Systems and Information Technology, 5(1), 81-92.
+- Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Read via the [University of British Columbia summary](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).
+- Lindström, B., Bellander, M., Schultner, D. T., Chang, A., Tobler, P. N., & Amodio, D. M. (2021). [A computational reward learning account of social media engagement](https://doi.org/10.1038/s41467-020-19607-x). Nature Communications, 12, 1311.
+- Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
 - OpenStax. [Psychology 2e, section 6.3: Operant conditioning](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning).
 - Schultz, W., Dayan, P., & Montague, P. R. (1997). [A neural substrate of prediction and reward](https://pubmed.ncbi.nlm.nih.gov/9054347/). Science, 275(5306), 1593-1599.
-- Berridge, K. C., & Robinson, T. E. (2016). [Liking, wanting, and the incentive-sensitization theory of addiction](https://pubmed.ncbi.nlm.nih.gov/27977239/). American Psychologist, 71(8), 670-679.
-- Lindström, B., Bellander, M., Schultner, D. T., Chang, A., Tobler, P. N., & Amodio, D. M. (2021). [A computational reward learning account of social media engagement](https://doi.org/10.1038/s41467-020-19607-x). Nature Communications, 12, 1311.
 - Sherman, L. E., Payton, A. A., Hernandez, L. M., Greenfield, P. M., & Dapretto, M. (2016). [The power of the like in adolescence](https://doi.org/10.1177/0956797616645673). Psychological Science, 27(7), 1027-1035.
-- Westbrook, A., Ghosh, A., van den Bosch, R., Määttä, J. I., Hofmans, L., & Cools, R. (2021). [Striatal dopamine synthesis capacity reflects smartphone social activity](https://doi.org/10.1016/j.isci.2021.102497). iScience, 24(5), 102497.
-- Jackson, T., Dawson, R., & Wilson, D. (2001). [The cost of email interruption](https://ndownloader.figshare.com/files/17018798). Journal of Systems and Information Technology, 5(1), 81-92.
-- Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: A field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010, 27-30.
-- Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email duration, batching and self-interruption: Patterns of email use on productivity and stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016, 1717-1728.
-- Renaud, K., Ramsay, J., & Hair, M. (2006). ["You've got e-mail!" ... Shall I deal with it now? Electronic mail from the recipient's perspective](https://doi.org/10.1207/s15327590ijhc2103_3). International Journal of Human-Computer Interaction, 21(3), 313-332.
 - Sonnentag, S., Reinecke, L., Mata, J., & Vorderer, P. (2018). [Feeling interrupted - being responsive: How online messages relate to affect at work](https://doi.org/10.1002/job.2239). Journal of Organizational Behavior, 39(3), 369-383.
-- Barley, S. R., Meyerson, D. E., & Grodal, S. (2011). [E-mail as a source and symbol of stress](https://doi.org/10.1287/orsc.1100.0573). Organization Science, 22(4), 887-906.
-- Barber, L. K., & Santuzzi, A. M. (2015). [Please respond ASAP: Workplace telepressure and employee recovery](https://pubmed.ncbi.nlm.nih.gov/25365629/). Journal of Occupational Health Psychology, 20(2), 172-189.
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
-- Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Read via the [University of British Columbia summary](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).
-- Hagger, M. S., Chatzisarantis, N. L. D., et al. (2016). [A multilab preregistered replication of the ego-depletion effect](https://pubmed.ncbi.nlm.nih.gov/27474142/). Perspectives on Psychological Science, 11(4), 546-573.
-- Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). [The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests](https://doi.org/10.1080/10463283.2024.2334563). European Review of Social Psychology, 36(1), 162-194.
-- Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). [Batching smartphone notifications can improve well-being](https://doi.org/10.1016/j.chb.2019.07.016). Computers in Human Behavior, 101, 84-94.
-- Akbar, F., et al. (2019). [Email makes you sweat: Examining email interruptions and stress with thermal imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019, Paper 668.
+- Westbrook, A., Ghosh, A., van den Bosch, R., Määttä, J. I., Hofmans, L., & Cools, R. (2021). [Striatal dopamine synthesis capacity reflects smartphone social activity](https://doi.org/10.1016/j.isci.2021.102497). iScience, 24(5), 102497.

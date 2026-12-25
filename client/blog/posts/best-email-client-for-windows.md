@@ -24,7 +24,7 @@ quote: "Having the same inbox on every screen is great until about dinner time. 
 cta:
   heading: "No install, fewer interruptions"
   text: "BearlyMail opens in any browser on your Windows PC. It scores every new message out of 100, shows you the urgent ones right away and keeps the others back until the delivery times you set. Your address and mailbox stay where they are."
-  inline: "There is nothing to install on Windows, because BearlyMail is a web app. It sits on your existing Gmail, Microsoft 365, Zoho Mail or other IMAP account, and mail that can wait arrives in 2, 3 or 4 deliveries a day."
+  inline: "There is nothing to install on Windows, because BearlyMail is a web app. It sits on your existing Gmail, Microsoft 365 or Zoho Mail account, and mail that can wait arrives in 2, 3 or 4 deliveries a day."
 ---
 
 The best email client for Windows depends on your account. Use Outlook if your work runs on Microsoft 365, Thunderbird if you want something free without ads, Mailbird or eM Client if you want a polished desktop app for several accounts, and Spark if you want the same app on your phone.
@@ -118,7 +118,7 @@ The [free license](https://www.emclient.com/pricing) is for home use on one devi
 
 Gmail and Outlook both work in a browser, and some tools exist only there. Nothing needs installing, though your IT team may still have to approve a connection to a work mailbox. The cost is weaker offline access. Gmail does offer an [offline mode](https://support.google.com/mail/answer/1306849?hl=en), in Chrome only.
 
-BearlyMail, our own product, belongs to this group. It works with Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, holds non-urgent mail and delivers it in batches. Plans start at $5 a month after a 7-day trial. Without one, its AI covers only the first 100 emails each month. It is the wrong choice if you want an installed Windows program, desktop alerts or mail stored on your PC.
+BearlyMail, our own product, belongs to this group. It works with Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, holds non-urgent mail and delivers it in batches. You sign up with a Google, Microsoft or Zoho account and add any other mailbox in Settings. Plans start at $5 a month after a 7-day trial. Without one, its AI covers only the first 100 emails each month. It is the wrong choice if you want an installed Windows program, desktop alerts or mail stored on your PC.
 
 <!-- cta -->
 

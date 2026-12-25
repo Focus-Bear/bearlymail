@@ -22,6 +22,9 @@ const DEFAULT_CTA = {
   text: `${SITE_NAME} scores every email by importance, groups the rest into categories and delivers non-urgent mail in batches at the times you choose. It works with Gmail, Microsoft 365 and Zoho.`,
 };
 const TRIAL_LINK_TEXT = `Try ${SITE_NAME} free for 7 days`;
+/** The app has no sign-up with just an email address, so readers must learn here which accounts let them in. */
+const SIGNUP_NOTE =
+  'No card needed to start. You sign up with a Google, Microsoft or Zoho account, and can add other mailboxes, such as iCloud or Yahoo, in Settings.';
 const MIN_TOC_ENTRIES = 3;
 const OG_TYPE_ARTICLE = 'article';
 const OG_TYPE_WEBSITE = 'website';
@@ -117,7 +120,7 @@ function renderCta(campaign, { heading, text } = DEFAULT_CTA) {
 <h2>${escapeHtml(heading)}</h2>
 <p>${escapeHtml(text)}</p>
 <a class="btn btn-sun" href="${signupHref(campaign, CTA_PLACEMENTS.end)}">${TRIAL_LINK_TEXT}</a>
-<p class="cta-note">No card needed to start.</p>
+<p class="cta-note">${SIGNUP_NOTE}</p>
 </aside>`;
 }
 

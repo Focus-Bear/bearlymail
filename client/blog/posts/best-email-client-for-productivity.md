@@ -108,7 +108,7 @@ Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl
 
 ### BearlyMail: for fewer interruptions
 
-This one is ours. BearlyMail is a web app for the Gmail, Microsoft 365, Zoho Mail or IMAP account you already have, and it gives each message a score out of 100. Anything at 75 or above shows up without a wait, as do new replies on threads you starred. Other mail waits for 2, 3 or 4 deliveries a day, at times you choose. Work is split into Triage, Action and Follow Up views, and it can summarize threads and draft replies for you to send. Plans run from $5 to $40 a month, based on how many emails the AI processes. After a 7-day trial, an account without a plan keeps working, with AI on its first 100 emails each month.
+This one is ours. BearlyMail is a web app for the Gmail, Microsoft 365, Zoho Mail or IMAP account you already have, and it gives each message a score out of 100. Anything at 75 or above shows up without a wait, as do new replies on threads you starred. Other mail waits for 2, 3 or 4 deliveries a day, at times you choose. Work is split into Triage, Action and Follow Up views, and it can summarize threads and draft replies for you to send. Plans run from $5 to $40 a month, based on how many emails the AI processes. After a 7-day trial, an account without a plan keeps working, with AI on its first 100 emails each month. You need a Google, Microsoft or Zoho account to sign up.
 
 **Choose it if** you check email constantly or struggle to see what matters. **Skip it if** you want a desktop app, new-mail alerts or a keyboard-first client, or do a job where every message needs a quick answer.
 

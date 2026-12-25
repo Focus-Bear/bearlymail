@@ -105,7 +105,7 @@ Pick one parking place. Two of them means checking both, and you will stop trust
 Some people reach zero at 10 a.m. and have 25 new messages by 11. Clearing faster does not help much here. Two changes to timing can:
 
 1. **Check at set times.** Two or three sessions a day gives you a moment when the work is finished. See [email batching](/blog/email-batching/) for schedules.
-2. **Have non-urgent mail held.** [Boomerang](https://www.boomeranggmail.com/) adds an Inbox Pause to Gmail, and lists it on [every plan, the free one included](https://www.boomeranggmail.com/subscriptions.html). BearlyMail (our product) is a separate app that runs in the browser, for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts. It starts at $5 a month after a 7-day trial. Without a plan, its AI handles only the first 100 emails of each month. It is not a bulk cleaner, so clear an old backlog first.
+2. **Have non-urgent mail held.** [Boomerang](https://www.boomeranggmail.com/) adds an Inbox Pause to Gmail, and lists it on [every plan, the free one included](https://www.boomeranggmail.com/subscriptions.html). BearlyMail (our product) is a separate app that runs in the browser, for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts. It starts at $5 a month after a 7-day trial, and you sign up with a Google, Microsoft or Zoho account. Without a plan, its AI handles only the first 100 emails of each month. It is not a bulk cleaner, so clear an old backlog first.
 
 <!-- cta -->
 

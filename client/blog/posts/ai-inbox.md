@@ -86,7 +86,7 @@ The same words cover very different products. We took this table from each compa
 | [Superhuman Mail](https://superhuman.com/products/mail) | Split views you choose, such as your team | The other views. Low-value mail can be archived automatically |
 | BearlyMail (our own product) | New mail in a Triage view, scored from 0 to 100 | Non-urgent mail is held for your next delivery time |
 
-SaneBox, Fyxer and Cora reorganize the mailbox you already have. The four below them are apps that replace the screen you look at. BearlyMail runs in the browser, for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts. Its trial lasts 7 days, and if you do not subscribe after that, the AI stops at 100 emails a month.
+SaneBox, Fyxer and Cora reorganize the mailbox you already have. The four below them are apps that replace the screen you look at. BearlyMail runs in the browser, for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts, and you sign up with a Google, Microsoft or Zoho account. Its trial lasts 7 days, and if you do not subscribe after that, the AI stops at 100 emails a month.
 
 One name to skip in older lists is Notion Mail, which [shut down in September 2026](https://9to5mac.com/2026/06/25/notion-shutting-down-its-ai-powered-email-client-including-mac-and-ios-apps/). For prices and supported accounts, see [how to choose an AI email assistant](/blog/ai-email-assistant/) or our longer [comparison of the best ones](/blog/best-ai-email-assistants/).
 

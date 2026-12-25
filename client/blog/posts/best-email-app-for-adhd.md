@@ -27,7 +27,7 @@ quote: "My system was Gmail stars: blue for urgent replies, yellow for lower pri
 cta:
   heading: "If noise and constant checking are your sticking point"
   text: "BearlyMail is aimed at that problem: priority scores, batched delivery, and separate views for new mail, starred to-dos and threads awaiting a reply. If reminders or raw speed matter more to you, another option above may fit better."
-  inline: "You can try BearlyMail on the address you have now, with Gmail, Microsoft 365, Zoho Mail or another IMAP provider. The trial lasts seven days and needs no card. Choose your one measure first, and leave if the number does not move."
+  inline: "You can try BearlyMail on the address you have now, with Gmail, Microsoft 365 or Zoho Mail. The trial lasts seven days and needs no card. Choose your one measure first, and leave if the number does not move."
 ---
 
 The best email app for ADHD is the one that takes over the specific step you keep missing. If noise is the problem, use built-in sorting or SaneBox. If you check constantly, look at an app that delivers mail in batches, such as Boomerang or BearlyMail (our own product). If you forget to follow up, look for automatic reminders. The free settings in Gmail, Outlook or Apple Mail may be all you need. Not sure which problem is yours? [Finish one sentence](#which-criterion-matters-most-for-you) to find out.

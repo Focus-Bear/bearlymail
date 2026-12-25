@@ -21,6 +21,24 @@ describe('parseDurationToDate', () => {
     expect(parseDurationToDate('2w', now)).toEqual(new Date(2026, 5, 10, 8, 0, 0));
   });
 
+  it.each([
+    ['30 minutes', '30m'],
+    ['24 hours', '24h'],
+    ['1 day', '1d'],
+    ['3 days', '3d'],
+    ['2 weeks', '2w'],
+    ['2 months', '2mo'],
+  ])('reads "%s" like "%s"', (written, short) => {
+    const expected = parseDurationToDate(short, now);
+    expect(expected).not.toBeNull();
+    expect(parseDurationToDate(written, now)).toEqual(expected);
+  });
+
+  it('leaves a number with another word after it to chrono', () => {
+    expect(parseDurationToDate('3 people', now)).toBeNull();
+    expect(parseDurationToDate('5pm', now)).toEqual(new Date(2026, 4, 27, 17, 0, 0));
+  });
+
   it('snaps date-only phrases to the default 8am instead of the current time', () => {
     // chrono copies the reference clock into a date-only phrase, so "tomorrow"
     // typed at 10:00 would otherwise mean "tomorrow at 10:00".
@@ -64,6 +82,19 @@ describe('parseDurationToDate', () => {
     expect(parseDurationToDate('27th', now)).toEqual(new Date(2026, 5, 27, 8, 0, 0));
   });
 
+  it('keeps the day when a day of month comes with a time', () => {
+    expect(parseDurationToDate('the 15th 9am', now)).toEqual(new Date(2026, 5, 15, 9, 0, 0));
+    expect(parseDurationToDate('15th at 2:30pm', now)).toEqual(new Date(2026, 5, 15, 14, 30, 0));
+    expect(parseDurationToDate('on the 15th at noon', now)).toEqual(new Date(2026, 5, 15, 12, 0, 0));
+    // now is the 27th, 10:00: 3pm is still ahead today, 9am is not.
+    expect(parseDurationToDate('the 27th 3pm', now)).toEqual(new Date(2026, 4, 27, 15, 0, 0));
+    expect(parseDurationToDate('the 27th 9am', now)).toEqual(new Date(2026, 5, 27, 9, 0, 0));
+  });
+
+  it('leaves a day of month that names its month to chrono', () => {
+    expect(parseDurationToDate('15th of July 9am', now)).toEqual(new Date(2026, 6, 15, 9, 0, 0));
+  });
+
   it('skips months without the requested day', () => {
     // June has 30 days, so "31st" typed on 27 June lands on 31 July.
     const lateJune = new Date(2026, 5, 27, 10, 0, 0);
@@ -88,6 +119,24 @@ describe('parseDurationToDate', () => {
   it('returns null for unparseable input', () => {
     expect(parseDurationToDate('asdf qwerty', now)).toBeNull();
   });
+
+  it('treats a day name in full like its abbreviation', () => {
+    const nextMonday = new Date(2026, 5, 1, 8, 0, 0);
+    expect(parseDurationToDate('Mon', now)).toEqual(nextMonday);
+    expect(parseDurationToDate('Monday', now)).toEqual(nextMonday);
+  });
+
+  it('takes a weekday with a time as the one to come', () => {
+    // now is Wed 27 May, 10:00: the nearest Monday was two days ago.
+    expect(parseDurationToDate('Mon 9am', now)).toEqual(new Date(2026, 5, 1, 9, 0, 0));
+    expect(parseDurationToDate('Wed 9am', now)).toEqual(new Date(2026, 5, 3, 9, 0, 0));
+    expect(parseDurationToDate('Wed 3pm', now)).toEqual(new Date(2026, 4, 27, 15, 0, 0));
+    expect(parseDurationToDate('Thu 9am', now)).toEqual(new Date(2026, 4, 28, 9, 0, 0));
+  });
+
+  it('leaves a clock time that has passed in the past', () => {
+    expect(parseDurationToDate('9am', now)).toEqual(new Date(2026, 4, 27, 9, 0, 0));
+  });
 });
 
 describe('parseDurationToDate (Spanish locale)', () => {
@@ -102,6 +151,8 @@ describe('parseDurationToDate (Spanish locale)', () => {
   it('parses accented Spanish day names', () => {
     // "mié" (Wednesday); now is Wednesday → next Wednesday 2026-06-03 at 08:00
     expect(parseDurationToDate('mié', now, 'es')).toEqual(new Date(2026, 5, 3, 8, 0, 0));
+    expect(parseDurationToDate('miércoles', now, 'es')).toEqual(new Date(2026, 5, 3, 8, 0, 0));
+    expect(parseDurationToDate('lun 9am', now, 'es')).toEqual(new Date(2026, 5, 1, 9, 0, 0));
   });
 
   it('parses Spanish natural language via chrono', () => {
@@ -113,6 +164,13 @@ describe('parseDurationToDate (Spanish locale)', () => {
 
   it('still parses locale-neutral relative durations under es', () => {
     expect(parseDurationToDate('48h', now, 'es')).toEqual(new Date(2026, 4, 29, 10, 0, 0));
+  });
+
+  it('reads durations written out in Spanish, with or without the accent', () => {
+    const threeDays = new Date(2026, 4, 30, 8, 0, 0);
+    expect(parseDurationToDate('3 días', now, 'es')).toEqual(threeDays);
+    expect(parseDurationToDate('3 dias', now, 'es')).toEqual(threeDays);
+    expect(parseDurationToDate('2 semanas', now, 'es')).toEqual(new Date(2026, 5, 10, 8, 0, 0));
   });
 
   it('does not treat English day names as Spanish ones', () => {

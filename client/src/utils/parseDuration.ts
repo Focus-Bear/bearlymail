@@ -2,13 +2,15 @@ import * as chrono from 'chrono-node';
 
 import { MS_PER_DAY, MS_PER_HOUR, MS_PER_MINUTE } from 'constants/numbers';
 
-// Day names (accent-stripped, lowercase) per supported UI language. Mirrors the
-// server's parser (server/src/snooze/parse-duration.ts) so the preview matches
-// the follow-up time the backend will schedule.
-const DAY_NAMES_BY_LOCALE: { [locale: string]: { [day: string]: number } } = {
-  en: { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 },
-  es: { dom: 0, lun: 1, mar: 2, mie: 3, jue: 4, vie: 5, sab: 6 },
+// Day names (accent-stripped, lowercase) per supported UI language, in
+// Date.getDay() order. Mirrors the server's parser
+// (server/src/snooze/parse-duration.ts) so the preview matches the follow-up
+// time the backend will schedule.
+const DAY_NAMES_BY_LOCALE: { [locale: string]: string[] } = {
+  en: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
+  es: ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'],
 };
+const DAY_ABBREVIATION_LENGTH = 3;
 
 // chrono ships locale-specific parsers; fall back to the default (English) one.
 const CHRONO_BY_LOCALE: { [locale: string]: chrono.Chrono } = {
@@ -20,13 +22,22 @@ const DAYS_IN_WEEK = 7;
 const DEFAULT_SNOOZE_HOUR = 8;
 const NOON_HOUR = 12;
 
-const RELATIVE_DURATION_REGEX = /^(\d+)\s*(mo|m|min|h|hr|d|w)$/;
+const NUMBER_AND_WORD_REGEX = /^(\d+)\s*([a-z]+)$/;
+
+interface ClockTime {
+  hours: number;
+  minutes: number;
+}
+
+const DEFAULT_SNOOZE_TIME: ClockTime = { hours: DEFAULT_SNOOZE_HOUR, minutes: 0 };
 
 // Day-of-month shorthand chrono doesn't parse on its own: "15th", "the 15th",
-// "on the 15th", "the 15". A bare number without "the" or a suffix is left
-// alone so it can't be mistaken for a duration or a time. Mirrors the server
-// parser (server/src/snooze/parse-duration.ts).
-const DAY_OF_MONTH_REGEX = /^(?:on\s+)?(?:the\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{1,2})(?:st|nd|rd|th))$/;
+// "on the 15th", "the 15", with or without a time ("the 15th at 9am"). A bare
+// number without "the" or a suffix is left alone so it can't be mistaken for a
+// duration or a time. Mirrors the server parser
+// (server/src/snooze/parse-duration.ts).
+const DAY_OF_MONTH_REGEX =
+  /^(?:on\s+)?(?:the\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{1,2})(?:st|nd|rd|th))(?:\s+(?:at\s+)?(.+))?$/;
 const MIN_DAY_OF_MONTH = 1;
 const MAX_DAY_OF_MONTH = 31;
 /** Months to look ahead for a day that exists (e.g. "31st" typed in April). */
@@ -47,14 +58,6 @@ const WORD_ALIASES: { [alias: string]: string } = {
 };
 
 const ALIAS_REGEX = /\b(tom|tomo|tomorow|2morrow|2moro|tod)\b/g;
-
-const UNIT_MONTHS = 'mo';
-const UNIT_MINUTES = 'm';
-const UNIT_MINUTES_LONG = 'min';
-const UNIT_HOURS = 'h';
-const UNIT_HOURS_LONG = 'hr';
-const UNIT_DAYS = 'd';
-const UNIT_WEEKS = 'w';
 
 function baseLocale(locale: string): string {
   return locale.toLowerCase().split('-')[0];
@@ -77,16 +80,16 @@ function addMonths(from: Date, months: number): Date {
 }
 
 /**
- * Next occurrence of `day` at the default snooze hour: this month if that is
- * still ahead of `now`, otherwise the next month that actually has that day.
- * Returns null for a day outside 1–31.
+ * Next occurrence of `day` at `time`: this month if that is still ahead of
+ * `now`, otherwise the next month that actually has that day. Returns null for
+ * a day outside 1–31.
  */
-function nextDayOfMonth(now: Date, day: number): Date | null {
+function nextDayOfMonth(now: Date, day: number, time: ClockTime): Date | null {
   if (day < MIN_DAY_OF_MONTH || day > MAX_DAY_OF_MONTH) {
     return null;
   }
   for (let offset = 0; offset <= DAY_OF_MONTH_LOOKAHEAD_MONTHS; offset++) {
-    const candidate = new Date(now.getFullYear(), now.getMonth() + offset, day, DEFAULT_SNOOZE_HOUR, 0, 0, 0);
+    const candidate = new Date(now.getFullYear(), now.getMonth() + offset, day, time.hours, time.minutes, 0, 0);
     // Date overflow (e.g. 31 in a 30-day month) rolls into the next month;
     // skip those so "31st" lands on a real 31st.
     if (candidate.getDate() !== day) {
@@ -99,14 +102,36 @@ function nextDayOfMonth(now: Date, day: number): Date | null {
   return null;
 }
 
-/** "15th" / "the 15th" / "on the 15th" / "the 15" → next such day, else null. */
-function parseDayOfMonth(normalized: string, now: Date): Date | null {
+/** "Mon" or "Monday" → 1; undefined when the word is not a day name. */
+function findDayOfWeek(word: string, dayNames: string[]): number | undefined {
+  const index = dayNames.findIndex(name => word === name || word === name.slice(0, DAY_ABBREVIATION_LENGTH));
+  return index === -1 ? undefined : index;
+}
+
+/** "9am" / "2:30pm" → its hours and minutes; null when `text` says anything else. */
+function parseClockTime(text: string, now: Date, parser: chrono.Chrono): ClockTime | null {
+  const [result] = parser.parse(text, now);
+  const isClockTimeOnly =
+    result?.text === text && result.start.isCertain('hour') && !result.start.isCertain('day');
+  if (!isClockTimeOnly) {
+    return null;
+  }
+  const date = result.start.date();
+  return { hours: date.getHours(), minutes: date.getMinutes() };
+}
+
+/**
+ * "15th" / "the 15th" / "on the 15th" / "the 15" / "the 15th 9am" → next such
+ * day, else null. Left to chrono, "the 15th 9am" keeps the time and loses the day.
+ */
+function parseDayOfMonth(normalized: string, now: Date, parser: chrono.Chrono): Date | null {
   const match = normalized.match(DAY_OF_MONTH_REGEX);
   if (!match) {
     return null;
   }
-  const day = parseInt(match[1] ?? match[2], 10);
-  return nextDayOfMonth(now, day);
+  const [, dayAfterThe, dayWithSuffix, timeText] = match;
+  const time = timeText ? parseClockTime(timeText, now, parser) : DEFAULT_SNOOZE_TIME;
+  return time && nextDayOfMonth(now, parseInt(dayAfterThe ?? dayWithSuffix, 10), time);
 }
 
 function addCalendarDays(from: Date, days: number): Date {
@@ -116,11 +141,39 @@ function addCalendarDays(from: Date, days: number): Date {
   return result;
 }
 
-/**
- * Mirrors the server's `parseDurationToDate` (server/src/snooze/parse-duration.ts)
- * so the inline preview matches the follow-up time the backend will actually use.
- * Returns null when the input is blank or cannot be parsed (no follow-up).
- */
+interface DurationUnit {
+  words: string[];
+  addTo: (from: Date, amount: number) => Date;
+}
+
+// What people type after a number, short ("3d") or as a word ("3 days",
+// "3 días" once the accent is stripped). A bare "m" is always minutes; months
+// need "mo" or the word. Mirrors the server's parser
+// (server/src/snooze/parse-duration.ts).
+const DURATION_UNITS: DurationUnit[] = [
+  {
+    words: ['m', 'min', 'mins', 'minute', 'minutes', 'minuto', 'minutos'],
+    addTo: (from, amount) => new Date(from.getTime() + amount * MS_PER_MINUTE),
+  },
+  {
+    words: ['h', 'hr', 'hrs', 'hour', 'hours', 'hora', 'horas'],
+    addTo: (from, amount) => new Date(from.getTime() + amount * MS_PER_HOUR),
+  },
+  { words: ['d', 'day', 'days', 'dia', 'dias'], addTo: addCalendarDays },
+  {
+    words: ['w', 'week', 'weeks', 'semana', 'semanas'],
+    addTo: (from, amount) => addCalendarDays(from, amount * DAYS_IN_WEEK),
+  },
+  { words: ['mo', 'month', 'months', 'mes', 'meses'], addTo: addMonths },
+];
+
+/** "3d" / "3 days" → that long after `now`; null when `text` says anything else. */
+function parseRelativeDuration(text: string, now: Date): Date | null {
+  const [, amount, word] = text.match(NUMBER_AND_WORD_REGEX) ?? [];
+  const unit = DURATION_UNITS.find(({ words }) => words.includes(word));
+  return unit ? unit.addTo(now, parseInt(amount, 10)) : null;
+}
+
 /**
  * chrono fills a date-only phrase ("tomorrow", "next week", "in 2 days") with
  * the reference clock time, so "tomorrow" typed at 16:29 means "tomorrow at
@@ -143,6 +196,26 @@ const snapDateOnlyResultToDefaultHour = (result: chrono.ParsedResult, now: Date)
   return parsed;
 };
 
+/**
+ * chrono takes a weekday as the nearest one, so "Mon 9am" typed on a Wednesday
+ * was two days ago; people mean the one to come. A clock time on its own ("1pm"
+ * typed at 3pm) stays in the past, so a form can say that it has passed.
+ */
+const moveToComingWeekday = (date: Date, result: chrono.ParsedResult, now: Date): Date => {
+  const isWeekdayOnly = result.start.isCertain('weekday') && !result.start.isCertain('day');
+  if (!isWeekdayOnly || date > now) {
+    return date;
+  }
+  const comingWeekday = new Date(date);
+  comingWeekday.setDate(date.getDate() + DAYS_IN_WEEK);
+  return comingWeekday;
+};
+
+/**
+ * Mirrors the server's `parseDurationToDate` (server/src/snooze/parse-duration.ts)
+ * so the inline preview matches the follow-up time the backend will actually use.
+ * Returns null when the input is blank or cannot be parsed (no follow-up).
+ */
 export function parseDurationToDate(
   duration: string,
   now: Date = new Date(),
@@ -156,7 +229,8 @@ export function parseDurationToDate(
 
   const base = baseLocale(locale);
   const dayNames = DAY_NAMES_BY_LOCALE[base] ?? DAY_NAMES_BY_LOCALE.en;
-  const targetDay = dayNames[deaccent(normalized)];
+  const withoutAccents = deaccent(normalized);
+  const targetDay = findDayOfWeek(withoutAccents, dayNames);
   if (targetDay !== undefined) {
     const currentDay = now.getDay();
     let daysUntil = targetDay - currentDay;
@@ -169,37 +243,22 @@ export function parseDurationToDate(
     return nextDate;
   }
 
-  // Match shorthand durations before chrono so "3d" / "2w" aren't
-  // interpreted as ordinal day-of-month ("3rd" / "2nd").
-  const match = normalized.match(RELATIVE_DURATION_REGEX);
-  if (match) {
-    const value = parseInt(match[1], 10);
-    const unit = match[2];
-    switch (unit) {
-      case UNIT_MONTHS:
-        return addMonths(now, value);
-      case UNIT_MINUTES:
-      case UNIT_MINUTES_LONG:
-        return new Date(now.getTime() + value * MS_PER_MINUTE);
-      case UNIT_HOURS:
-      case UNIT_HOURS_LONG:
-        return new Date(now.getTime() + value * MS_PER_HOUR);
-      case UNIT_DAYS:
-        return addCalendarDays(now, value);
-      case UNIT_WEEKS:
-        return addCalendarDays(now, value * DAYS_IN_WEEK);
-    }
+  // Match durations before chrono so "3d" / "2w" aren't interpreted as an
+  // ordinal day-of-month ("3rd" / "2nd").
+  const relativeDate = parseRelativeDuration(withoutAccents, now);
+  if (relativeDate) {
+    return relativeDate;
   }
 
-  const dayOfMonth = parseDayOfMonth(normalized, now);
+  const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
+  const dayOfMonth = parseDayOfMonth(normalized, now, parser);
   if (dayOfMonth) {
     return dayOfMonth;
   }
 
-  const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
   const [result] = parser.parse(normalized, now);
   if (result) {
-    return snapDateOnlyResultToDefaultHour(result, now);
+    return moveToComingWeekday(snapDateOnlyResultToDefaultHour(result, now), result, now);
   }
 
   return null;

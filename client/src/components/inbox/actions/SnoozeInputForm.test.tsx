@@ -86,7 +86,7 @@ describe('SnoozeInputForm confirm gate (#539)', () => {
       vi.useRealTimers();
     });
 
-    it.each(['1pm', 'yesterday', 'monday'])('refuses "%s", which has already passed', value => {
+    it.each(['1pm', 'yesterday'])('refuses "%s", which has already passed', value => {
       const { onConfirm } = renderForm(value);
 
       fireEvent.keyDown(screen.getByPlaceholderText('emailActions.snoozePlaceholder'), { key: 'Enter' });
@@ -95,6 +95,16 @@ describe('SnoozeInputForm confirm gate (#539)', () => {
       expect(screen.getByRole('button', { name: 'common.confirm' })).toBeDisabled();
       expect(screen.getByTestId('snooze-hint')).toHaveTextContent('emailActions.snoozeInPast');
       expect(screen.queryByTestId('snooze-humanized-preview')).toBeNull();
+    });
+
+    it.each(['monday', 'mon 9am'])('takes "%s" as the Monday to come', value => {
+      const { onConfirm } = renderForm(value);
+
+      fireEvent.keyDown(screen.getByPlaceholderText('emailActions.snoozePlaceholder'), { key: 'Enter' });
+
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      expect(screen.getByTestId('snooze-humanized-preview')).toHaveTextContent('emailActions.snoozePreviewDate');
+      expect(screen.queryByTestId('snooze-hint')).toBeNull();
     });
 
     it('accepts a time later the same day', () => {

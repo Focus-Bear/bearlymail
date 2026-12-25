@@ -62,6 +62,21 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("2w", now)).toEqual(twoWeeks);
     });
 
+    it.each([
+      ["30 minutes", "30m"],
+      ["24 hours", "24h"],
+      ["3 days", "3d"],
+      ["3 días", "3d"],
+      ["2 weeks", "2w"],
+      ["2 semanas", "2w"],
+      ["2 months", "2mo"],
+    ])("reads '%s' like '%s'", (written, short) => {
+      expect(parseDurationToDate(written, now)).toEqual(
+        parseDurationToDate(short, now),
+      );
+      expect(mockedParse).not.toHaveBeenCalled();
+    });
+
     it("parses day-of-month ordinals to the next occurrence at 8am", () => {
       // now is 26 May → "15th" is next month; "27th" is tomorrow; "26th" (today) rolls a month.
       const june15 = new Date(now);
@@ -192,6 +207,42 @@ describe("parse-duration", () => {
       expect(parseDurationToDate("zzzzz", now).getTime()).toBe(
         now.getTime() + MILLISECONDS.HOUR,
       );
+    });
+
+    it("keeps the day when a day of month comes with a time", () => {
+      const { en } = jest.requireActual<typeof chrono>("chrono-node");
+      mockedParse.mockImplementation(en.casual.parse.bind(en.casual));
+
+      // now is 26 May: the next 15th is in June.
+      const june15 = new Date(now);
+      june15.setMonth(5, 15);
+      june15.setHours(14, 30, 0, 0);
+      expect(parseDurationToDate("the 15th 2:30pm", now)).toEqual(june15);
+      expect(parseDurationToDate("15th at 2:30pm", now)).toEqual(june15);
+
+      const july15 = new Date(june15);
+      july15.setMonth(6, 15);
+      expect(parseDurationToDate("15th of July 2:30pm", now)).toEqual(july15);
+    });
+
+    it("treats a day name in full like its abbreviation", () => {
+      const nextMonday = parseDurationToDate("mon", now);
+      expect(nextMonday.getDay()).toBe(1);
+      expect(nextMonday.getTime()).toBeGreaterThan(now.getTime());
+      expect(parseDurationToDate("Monday", now)).toEqual(nextMonday);
+      expect(mockedParse).not.toHaveBeenCalled();
+    });
+
+    it("takes a weekday with a time as the one to come", () => {
+      const { en } = jest.requireActual<typeof chrono>("chrono-node");
+      mockedParse.mockImplementation(en.casual.parse.bind(en.casual));
+
+      // now is a Tuesday: the nearest Monday was yesterday.
+      const comingMonday = parseDurationToDate("mon 9am", now);
+      expect(comingMonday.getDay()).toBe(1);
+      expect(comingMonday.getHours()).toBe(9);
+      expect(comingMonday.getTime()).toBeGreaterThan(now.getTime());
+      expect(durationToHours("mon 9am", now)).toBe(143);
     });
 
     it("resolves Spanish day names when locale is es", () => {

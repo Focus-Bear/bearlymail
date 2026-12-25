@@ -25,7 +25,7 @@ const TRIAL_LINK_TEXT = `Try ${SITE_NAME} free for 7 days`;
 const MIN_TOC_ENTRIES = 3;
 const OG_TYPE_ARTICLE = 'article';
 const OG_TYPE_WEBSITE = 'website';
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const DATE_FORMAT = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const CATEGORY_BY_SLUG = new Map(CATEGORIES.map(category => [category.slug, category]));
 
 export function categoryUrlPath(categorySlug) {
@@ -141,21 +141,25 @@ function fillBodyMarkers(html, post) {
     .replace(BODY_MARKERS.cta, () => renderInlineCta(post));
 }
 
-function renderPostCard(post) {
+/** Cards sit one level below the heading above them: a section heading, or the page title on category pages. */
+const CARD_TITLE_TAG = { underSection: 'h3', underPageTitle: 'h2' };
+
+function renderPostCard(post, titleTag) {
   const category = CATEGORY_BY_SLUG.get(post.category);
   return `<article class="card">
 <a class="card-image" href="${post.urlPath}" tabindex="-1" aria-hidden="true"><img src="${post.imageUrlPath}" alt="" width="${post.credit.width}" height="${post.credit.height}" loading="lazy" decoding="async"></a>
 <div class="card-body">
 <a class="eyebrow" href="${categoryUrlPath(category.slug)}">${escapeHtml(category.name)}</a>
-<h3><a href="${post.urlPath}">${escapeHtml(post.title)}</a></h3>
+<${titleTag} class="card-title"><a href="${post.urlPath}">${escapeHtml(post.title)}</a></${titleTag}>
 <p>${escapeHtml(post.description)}</p>
 <span class="meta">${post.readingMinutes} min read</span>
 </div>
 </article>`;
 }
 
-function renderCardGrid(posts) {
-  return `<div class="card-grid">\n${posts.map(renderPostCard).join('\n')}\n</div>`;
+function renderCardGrid(posts, titleTag = CARD_TITLE_TAG.underSection) {
+  const cards = posts.map(post => renderPostCard(post, titleTag));
+  return `<div class="card-grid">\n${cards.join('\n')}\n</div>`;
 }
 
 function renderPage({ head, campaign, main, categories }) {
@@ -386,7 +390,7 @@ ${renderBreadcrumb(trail)}
 ${renderCategoryNav(categories, category.slug)}
 </section>
 <section class="wrap">
-${renderCardGrid(posts)}
+${renderCardGrid(posts, CARD_TITLE_TAG.underPageTitle)}
 </section>
 <div class="wrap-narrow">${renderCta(`category-${category.slug}`)}</div>`;
 

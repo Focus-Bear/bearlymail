@@ -35,7 +35,8 @@ function uniqueId(baseId, usedIds) {
 export function renderMarkdown(markdown) {
   const usedIds = new Set();
   const tocEntries = [];
-  const marked = new Marked({ gfm: true });
+  // Email templates in block quotes put each line on its own row. Without `breaks` they run together.
+  const marked = new Marked({ gfm: true, breaks: true });
 
   marked.use({
     renderer: {

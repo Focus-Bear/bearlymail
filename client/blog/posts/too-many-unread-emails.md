@@ -9,26 +9,26 @@ imageAlt: "A neat stack of white window envelopes on a dark surface"
 takeaways:
   - "The number itself is not a task. A few of those emails may matter, and you can find them without reading the rest."
   - "Search the backlog for real people first, then mark everything older than 30 days as read in one action."
-  - "Marking as read is reversible and deletes nothing, so it is the safest bulk action to start with."
+  - "Marking as read deletes nothing, but no search will tell you later which emails you had never opened. Label the batch first."
   - "Decide what unread means from now on: not seen yet, or still to do. Using it for both is how the count grows."
   - "Unsubscribe from or filter your five noisiest senders, or the number will climb again."
 faq:
   - q: "Is it bad to have thousands of unread emails?"
-    a: "Not in itself. A large count is often mostly promotions, notifications and newsletters that never needed reading. It becomes a problem when messages from real people get lost in the pile, when your storage fills up, or when the number makes you avoid opening your inbox. Fix those three things and the count matters much less."
+    a: "Not in itself. A large count can be almost all promotions, notifications and newsletters that never needed reading. It becomes a problem when messages from real people get lost in the pile, when your storage fills up, or when the number makes you avoid opening your inbox. Fix those three things and the count matters much less."
   - q: "Should I mark all my emails as read?"
-    a: "Yes, once you have checked for messages that still need you. Search the unread mail for people you know and for the last 30 days, star or flag what is live, then mark the rest as read. Nothing is deleted and everything stays searchable, so the risk is low."
+    a: "Yes, once you have checked for messages that still need you. Search the unread mail for people, bills and deadlines, go through the last 30 days, and star what is live. Then mark the others as read. Nothing is deleted, but afterward you cannot tell which ones you had never opened, so give them a label before you do it."
   - q: "How do I find important emails among thousands of unread ones?"
-    a: "Search instead of scrolling. Combine unread with a person's name, a client's domain, or words such as invoice, contract, deadline and appointment. In Gmail, is:unread from:name works well. Ten searches usually tell you more than an hour of scrolling, because they skip the automated mail that makes up the bulk."
+    a: "Search instead of scrolling. Combine unread with a person's name, a client's domain, or words such as invoice, overdue, contract and appointment. In Gmail, a search for one person looks like is:unread from:name. Allow a quarter of an hour for about ten searches. They skip the automated mail that you would otherwise have to scroll past."
   - q: "Why do I have so many unread emails?"
-    a: "Usually because mail arrives faster than it deserves your attention. Shops, apps and mailing lists send automatically, and you sensibly skip most of it. Each skipped message stays unread. If you also leave messages unread as reminders, real tasks end up mixed in with the mail you meant to ignore."
+    a: "Look at who sent them. Shops, apps and mailing lists write automatically, you sensibly skip most of it, and each skipped message stays unread. The other common cause is keeping messages unread as reminders. That mixes real tasks in with mail you meant to ignore, and then the count tells you nothing."
 quote: "My answer to the unread count was to write a browser extension that hides it. That's a lot of engineering to avoid looking at a number. But when I'm working through old mail, I don't need a counter in the corner telling me what else has turned up."
 cta:
   heading: "Keep new mail and to-dos in separate lists"
-  text: "BearlyMail shows new mail in a Triage view and starred to-dos in an Action view sorted by priority, so 'not seen yet' and 'still to do' are two lists instead of one count. It works on top of Gmail, Outlook or Zoho Mail."
-  inline: "BearlyMail works on the first cause. It scores each message from 0 to 100 and holds the non-urgent ones for delivery two, three or four times a day, so routine mail does not trickle in all day."
+  text: "BearlyMail shows new mail in a Triage view and starred to-dos in an Action view sorted by priority, so 'not seen yet' and 'still to do' are two lists instead of one count. You connect the account you already have, such as Gmail, Outlook or Yahoo."
+  inline: "BearlyMail works on the first cause. Each email is scored for urgency, and routine mail stays back until your next delivery (you can set two, three or four a day) instead of trickling in while you do something else."
 ---
 
-If you have too many unread emails, do not start reading them. Search the unread pile for messages from real people, star the few that still need you, then mark everything older than 30 days as read in one action. That takes about half an hour, deletes nothing, and leaves you with a list short enough to work through.
+If you have too many unread emails, do not start reading them. Search the unread pile for messages from real people, star the few that still need you, then label everything older than 30 days and mark it as read in one go. That takes about half an hour, deletes nothing, and leaves you with a list short enough to work through.
 
 To stop the count rebuilding, you then need one rule about what "unread" means and five fewer noisy senders.
 
@@ -36,7 +36,7 @@ To stop the count rebuilding, you then need one rule about what "unread" means a
 
 Less than it feels like it does. An unread count adds up everything you have not opened: a shop's sale from March, 40 login alerts, a newsletter you skim on the subject line alone, and possibly one question from a client. It treats them all as equal.
 
-Skipping mail is also a normal response to volume. A study of [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) found that as the daily load went up, people replied to a smaller share of it: roughly 25% of emails at low volume and under 5% at about 100 emails a day. That was personal and commercial mail from before 2015, not office inboxes, and it counted replies, not opens. Still, it suggests that ignoring most of what arrives is what people with full inboxes do.
+Skipping mail is also a normal response to volume. Among [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), people replied to about 25% of the day's email when little arrived, and to under 5% when it was about 100 messages. That count includes newsletters and ads, these were not office inboxes, and replying is not the same as opening. Still, letting most of it go by is what people with full inboxes do.
 
 There are three cases where a big count does deserve attention:
 
@@ -60,11 +60,10 @@ Scrolling shows you what is newest. Searching shows you what matters. Run these 
 | --- | --- |
 | Your manager, main clients, family | `is:unread from:name` |
 | A whole company or school | `is:unread from:example.com` |
-| Money | `is:unread {invoice payment refund}` |
-| Commitments | `is:unread {contract deadline appointment}` |
-| Anything recent | `is:unread newer_than:30d category:primary` |
+| Money | `is:unread {invoice overdue payment refund}` |
+| Commitments | `is:unread {contract deadline appointment renewal}` |
 
-The operators are all on [Google's list of search operators](https://support.google.com/mail/answer/7190?hl=en); curly brackets mean "any of these words". In other mail apps, filter the inbox to unread, then search by sender name. The `category:` search only helps if your Gmail sorts mail into categories.
+The operators are all on [Google's list of search operators](https://support.google.com/mail/answer/7190?hl=en); curly brackets mean "any of these words". In other mail apps, filter the inbox to unread, then search by sender name.
 
 Swap in words from your own life. A landlord would search for "lease". A parent would search for the school's name.
 
@@ -72,22 +71,23 @@ Do not answer anything yet. Replying to the first message you find is how a 30-m
 
 ### Step 2: Mark the old ones as read (5 minutes)
 
-Now clear the rest. In Gmail on a computer:
+Now clear what is left. In Gmail on a computer:
 
-1. Search `is:unread older_than:30d`.
-2. Check the **Select** box above the list. This selects the messages on the page.
-3. Click the link that offers to select every conversation matching the search ([Gmail Help](https://support.google.com/mail/answer/7401?hl=en) describes it).
-4. Click **Mark as read** at the top ([Gmail Help](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop)).
+1. Make [a label](https://support.google.com/mail/answer/118708?hl=en) called "Was unread". The **Create new label** button is beside "Labels" on the left of the screen. Enter the name and click **Create**.
+2. Search `is:unread older_than:30d` and look down the first page. A thread from the spring may hold a reply from this week. Star any that do.
+3. Click the **Select** box above the results. A link appears that [offers every conversation matching the search](https://support.google.com/mail/answer/7401?hl=en). Click that too.
+4. Click the **Labels** icon and choose "Was unread".
+5. Click [**Mark as read**](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop) at the top. If your selection has cleared, repeat step 3 first.
 
-Do this on a computer if the pile is large, since selecting everything that matches a search is the part that saves you time.
+The label is your way back. Nothing is deleted, but once these messages are read, Gmail cannot show you which ones you had never opened. Remove the label in a few months if nobody has asked about anything in it.
 
-In new Outlook or Outlook on the web, right-click the folder and choose **Mark all as read** ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)). That covers the whole folder, including this month's mail, so in Outlook do step 3 before this one.
+**In Outlook, skim the last 30 days first,** as described in the next step. The command covers the whole folder, so this month's mail would be marked as well. In new Outlook or on the web, right-click the folder and choose [**Mark all as read**](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Classic Outlook has **Mark All as Read** in the same menu, and Microsoft says [there is no way to undo it](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read). To keep a record, first use **Filter** to show only unread mail, select it, and give it a category with **Categorize**.
 
 There is more detail for Gmail, including the mobile apps, in [how to find, filter and clear unread emails](/blog/gmail-unread-emails/).
 
 ### Step 3: Skim the last 30 days (10 minutes)
 
-What remains is a month of mail at most. Read sender names and subject lines only. For each message, pick one:
+What remains is a month of mail at most. If your Gmail sorts mail into categories, search `is:unread category:primary` to see the personal part first. Read sender names and subject lines only. For each message, pick one:
 
 - **Needs me:** star or flag it, and leave it.
 - **Does not need me:** mark it as read, or archive it.
@@ -98,15 +98,13 @@ If the starred set is still far more than you can answer, you have a different p
 
 ## Mark as read, archive or delete?
 
-People get stuck choosing between these, so here is the short version.
-
 | Action | What happens | Best for |
 | --- | --- | --- |
-| Mark as read | Nothing moves. The count drops. | A fast reset with no risk |
+| Mark as read | Nothing moves. The count drops, and so does your record of what was unread | A fast reset, after you have searched and labeled |
 | Archive | Leaves the inbox, stays searchable | Clearing the inbox as well as the count |
 | Delete | Goes to the trash, then gone for good after a time limit | Promotions, expired alerts, low storage |
 
-Start with marking as read. If you later want an empty inbox, the same searches work again with a different button. [Archive vs delete](/blog/archive-vs-delete-email/) explains the limits for each email service.
+Mark as read first. If you want an empty inbox as well, open the "Was unread" label later, select everything and choose **Archive**. Gmail archives a whole thread at once, so finish by searching `in:archive newer_than:14d`, and send anything still live back with **Move to Inbox**. [Archive vs delete](/blog/archive-vs-delete-email/) has the details for each mail program.
 
 ## Why the count climbs back
 
@@ -114,7 +112,7 @@ Two things will undo your reset.
 
 **Automated mail outpaces you.** If 60 automated messages arrive each day and you skip them all, you will have 1,800 unread emails a month from now without having ignored a single person.
 
-**"Unread" is doing two jobs.** For some messages it means "I have not seen this". For others it means "I saw this and must come back to it", because you marked it unread again as a reminder. Once those are mixed, you cannot trust the count, so you stop looking at it. Researchers noticed this kind of overlap long ago: a [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) coined "email overload" to describe inboxes that were serving as to-do list and filing cabinet as well as mailbox.
+**"Unread" is doing two jobs.** For some messages it means "I have not seen this". For others it means "I saw this and must come back to it", because you marked it unread again as a reminder. Once those are mixed, you cannot trust the count, so you stop looking at it. An inbox with too many jobs is also what the phrase [email overload](/blog/email-overload/) first described.
 
 <!-- cta -->
 
@@ -131,7 +129,7 @@ When you open a message that needs work, star or flag it so it has its own marke
 Look at who sent the mail you just cleared. For the five most frequent names, choose one:
 
 - Unsubscribe, if you never want it. In Gmail, **More**, then **Manage subscriptions** lists senders by how often they write ([Gmail Help](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop)). [The best way to unsubscribe](/blog/how-to-unsubscribe-from-emails/) covers the safety side.
-- Filter it out of the inbox, if you need a record but not a notification. Receipts are the classic case.
+- Filter it out of the inbox, if you need a record but not a notification. Receipts are the usual example. Do not let that filter catch the word "invoice", because a bill you have not paid yet would be filed with them.
 - Keep it, if you do read it.
 
 ### Put unread mail where you can see it
@@ -146,21 +144,22 @@ Once a week, repeat step 3 on that week's mail: skim the unread names and subjec
 
 - **A shared mailbox.** In a team inbox, unread often means "nobody has picked this up". Marking it all as read could hide work from colleagues. Agree on it first.
 - **Work you may be asked about.** If you think you missed something formal, such as a legal notice or an HR request, search for it by name before you clear anything.
-- **When opening the inbox makes you anxious.** Half an hour can be too much. Try one search, for one person, and stop there. [Five smaller steps](/blog/feeling-overwhelmed-by-emails/) starts at that level. If dread about messages is affecting your work or sleep, it is worth talking to a doctor or therapist.
+- **When opening the inbox makes you anxious.** Half an hour can be too much. Try one search, for one person, and stop there. [Five smaller steps](/blog/feeling-overwhelmed-by-emails/) starts at that level. If dread about messages is affecting your work or sleep, talk to a doctor or therapist.
 
 ## What to do in the next five minutes
 
-Run one search: unread mail from the person whose message you would most hate to have missed. Star anything live. Then search for unread mail older than a year and mark all of it as read. That deals with the biggest worry and the oldest clutter first.
+Run one search: unread mail from the person whose message you would most hate to have missed. Star anything live. Then do step 2 with `is:unread older_than:1y`, so that only mail more than a year old is labeled and marked as read. That deals with the biggest worry and the oldest clutter first.
 
 You will find more ways to dig out in our [email overload](/blog/category/email-overload/) guides.
 
 ## Sources
 
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of conversations in the age of email overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW 2015.
-- Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI 1996.
-- Google. [Gmail Help: search operators](https://support.google.com/mail/answer/7190?hl=en). Accessed December 2026.
-- Google. [Gmail Help: deleting messages and selecting in bulk](https://support.google.com/mail/answer/7401?hl=en). Accessed December 2026.
-- Google. [Gmail Help: mark messages as read or unread](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
-- Google. [Gmail Help: Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
-- Google. [Gmail Help: inbox types](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
+- Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Mark messages as read or unread](https://support.google.com/mail/answer/12516?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
+- Google. [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help. Accessed December 2026.
+- Google. [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
+- Google. [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help. Accessed December 2026.
 - Microsoft. [Microsoft Support: organize your inbox in Outlook](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Accessed December 2026.
+- Microsoft. [Microsoft Learn: you cannot undo the changes if you mark all messages as read](https://learn.microsoft.com/en-us/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read). Accessed December 2026.

@@ -26,8 +26,8 @@ faq:
 quote: "When I was supporting customers in the US, Europe and Australia, I'd check email last thing at night and again as soon as I woke up. My sleep suffered, and willpower was no help. Once I'd seen a work email I was back at work. The only version that holds for me is not seeing it in the first place."
 cta:
   heading: "Choose when the last email of the day arrives"
-  text: "BearlyMail delivers non-urgent email in batches at two, three or four times a day that you choose. Set the last one before your stop time. Anything it scores 75 or higher out of 100 still comes through right away, so it helps to agree on a phone route too."
-  inline: "A stop time is easier to keep when less mail lands after it. BearlyMail can hold non-urgent messages overnight and hand them over in the morning, at a delivery time you set, on top of your existing Gmail, Microsoft 365 or Zoho account."
+  text: "BearlyMail delivers non-urgent email in batches at two, three or four times a day that you choose. Set the last one before your stop time. Anything it scores 75 or higher out of 100 still comes in, but nothing alerts you to it, so agree on a phone route too."
+  inline: "A stop time is easier to keep when less mail lands after it. BearlyMail can hold non-urgent messages overnight and hand them over in the morning, at a delivery time you set, on top of the email account you already have."
 ---
 
 Email after hours wears people down mostly through expectation. In a survey of 570 working adults, exhaustion went with being expected to keep watching the inbox, more than with the time spent answering it. So the fix starts with a question to your manager ("is next morning fine unless someone calls?"), a stop time, and work alerts switched off for the evening. If you are the one sending late, a line saying no reply is needed until morning does most of the job.
@@ -66,7 +66,7 @@ In general, yes. None of the rules described below makes it unlawful to send an 
 
 There is also a practical reason not to feel guilty about your own late sending. Many people work flexible hours by choice, and an evening session can be what makes a school pickup possible. The considerate move is to remove the expectation. Use schedule send, or put this at the top: "Sending this now because it suits my day. Please don't reply until yours starts."
 
-Receivers do tend to read more urgency into an out-of-hours message than the sender intended. That gap is the subject of the article on the [email urgency bias](/blog/email-urgency-bias/).
+The line matters because receivers tend to read more urgency into an out-of-hours message than the sender intended. Our article on the [email urgency bias](/blog/email-urgency-bias/) covers that gap, and the experiments in which a short note like this one closed it.
 
 ## What right-to-disconnect laws actually say
 
@@ -74,14 +74,14 @@ This section summarizes official sources for four places. It is not legal advice
 
 | Place | What the official source says | What it does not do |
 | --- | --- | --- |
-| Australia | Employees can [refuse to monitor, read or respond to contact outside working hours](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect) unless the refusal is unreasonable. It started on 26 August 2024 for employers with 15 or more employees and on 26 August 2025 for small businesses. | It does not make out-of-hours contact unlawful. |
+| Australia | Employees can [refuse to monitor, read or respond to contact outside working hours](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect) unless the refusal is unreasonable. It started on August 26, 2024, for employers with 15 or more employees and on August 26, 2025, for small businesses. | It does not make out-of-hours contact unlawful. |
 | Ireland | A 2021 [Code of Practice](https://www.workplacerelations.ie/media/ck1pycc1/wrc-code-of-practice-right-to-disconnect.pdf) sets out a right not to routinely work outside normal hours, a right not to be penalized for refusing to attend to work matters then, and a duty to respect other people's right to disconnect (for example, by not routinely emailing them out of hours). | Failing to follow the code is not an offense in itself, though the code can be used as evidence in proceedings. |
 | Ontario, Canada | Employers with 25 or more employees must have a [written policy on disconnecting from work](https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work) and give staff a copy. | It does not create a new right to disconnect. |
 | France | The Labour Code recognizes a right to disconnect (Article L2242-17), described by the [French government's business site](https://entreprendre.service-public.gouv.fr/actualites/A18871?lang=en) as the employee's right not to connect to a professional digital tool outside working time. | It does not ban evening email. |
 
 In Australia, whether a refusal is unreasonable depends on factors such as the reason for the contact, how disruptive it is, whether you are paid to be available, your role and level of responsibility, and your personal circumstances.
 
-You will often read that France made it illegal to email staff after 6 pm. That is a myth. In a March 2026 ruling reported on the same government page, the Cour de cassation found no violation where an employee on sick leave had, on his own initiative, checked and answered email outside working hours, the employer had not required a reply, and the messages were automatic notifications. We could not confirm the start dates and company-size thresholds often quoted for the French law from an official page, so they are not in the table.
+You may have read that France banned work email after 6 pm. The right described on the French government's page is narrower than that: employees do not have to connect to work tools outside working time. The same page reports a March 2026 ruling by the Cour de cassation, France's top court for labor disputes. It found no violation, because the employee had chosen to answer email while on sick leave, the messages were automatic notifications, and the employer had not required a reply. We left out the start date and company size often quoted for the French law because we could not confirm them on an official page.
 
 ## How to set your own boundary tonight
 
@@ -105,11 +105,11 @@ Turn off work email alerts for the evening. Most phones have a scheduled do-not-
 
 ### 5. Write a shutdown note
 
-Evening checking is often an attempt to quiet a worry about something unfinished. Before you close the laptop, write tomorrow's first three email tasks and when you will do them. Lab experiments by [Masicampo and Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished task can stop it intruding on your attention. Those were student lab tasks, not inboxes, so try it for a week and see whether your evenings are quieter.
+Evening checking is often an attempt to quiet a worry about something unfinished. Before you close the laptop, write down tomorrow's first three email tasks and when you will do each one. The times matter as much as the list, because "later" is the part that nags. [Getting Things Done for email](/blog/getting-things-done-email/) explains the idea and the research behind it. Try it for a week and see whether your evenings are quieter.
 
 ### 6. If you do work in the evening, keep it from spreading
 
-Write your replies and schedule them to send in the morning. You clear them tonight, and nobody else gets a late message to wonder about. Set a timer for the session, 30 minutes for example, and close the inbox when it rings.
+Write your replies and schedule them to send in the morning. Outlook and Gmail can both do it, and our guide to [Gmail Schedule send](/blog/gmail-snooze-and-schedule-send/) has the steps. You clear them tonight, and nobody else gets a late message to wonder about. Set a timer for the session, 30 minutes for example, and close the inbox when it rings.
 
 <!-- cta -->
 
@@ -118,7 +118,7 @@ Write your replies and schedule them to send in the morning. You clear them toni
 Since the studies point to expectation, a manager's first job is to state a different one, then act as if it were true.
 
 - **Say the rule out loud.** For example: "Nobody is expected to read email between 6 pm and 8 am or on weekends. If it can't wait, phone."
-- **Label timing in messages.** "For Thursday" or "no reply needed" in the first line. A brief note of this kind reduced overestimated urgency in [experiments by Giurge and Bohns](https://lbsresearch.london.edu/id/eprint/1928/).
+- **Label timing in messages.** Put "for Thursday" or "no reply needed" in the first line, where nobody can miss it.
 - **Schedule late messages for the morning,** especially when writing to people who report to you.
 - **Define what counts as urgent** and which channel carries it.
 - **Do not praise the midnight reply.** The whole team notices what gets praised.
@@ -130,7 +130,7 @@ For a fuller set of agreements, including response windows and cc rules, see [te
 - **On-call and emergency roles.** Availability is the job. The useful questions there are rotation, compensation and a clear end to each shift.
 - **Teams across time zones.** Someone's morning is always someone's night. Agree response windows by local working hours and lean on scheduled sending.
 - **People who prefer a split day.** If an hour of email at 9 pm buys you a free afternoon and you can stop thinking about it afterward, the research does not say you are harming yourself. Watch the expectation and whether you can switch off.
-- **Owners and freelancers.** Nobody else sets your expectations, which helps and hurts. A stated reply window in your onboarding email does the work a team rule would.
+- **Owners and freelancers.** Nobody else sets your expectations, which helps and hurts. A stated reply window in your onboarding email does the work a team rule would, and [email management for freelancers](/blog/email-management-for-freelancers/) has one to copy.
 
 ## A short plan for this week
 
@@ -139,7 +139,7 @@ For a fuller set of agreements, including response windows and cc rules, see [te
 3. Tell your team how to reach you if something is truly urgent.
 4. Send your next evening email on a morning schedule.
 
-If work worries are regularly keeping you awake, or you feel anxious most evenings, the cause may go beyond email settings. Talking to your doctor or a mental health professional is a reasonable next step. This article is general information, not medical or legal advice. There is more on the wider picture in [email stress at work](/blog/email-stress/) and the other [email psychology](/blog/category/email-psychology/) articles.
+If work worries are regularly keeping you awake, or you feel anxious most evenings, the cause may go beyond email settings. Talking to your doctor or a mental health professional is a reasonable next step. This article is general information, not medical or legal advice. For the daytime side of the problem, read about [email stress at work](/blog/email-stress/) or [email fatigue](/blog/email-fatigue/). Both are in our [email psychology](/blog/category/email-psychology/) category.
 
 ## Sources
 
@@ -147,11 +147,9 @@ If work worries are regularly keeping you awake, or you feel anxious most evenin
 - Becker, W. J., Belkin, L. Y., Conroy, S. A., & Tuskey, S. (2021). [Killing me softly: Organizational e-mail monitoring expectations' impact on employee and significant other well-being](https://doi.org/10.1177/0149206319890655). Journal of Management, 47(4), 1024-1052.
 - Sonnentag, S. (2012). [Psychological detachment from work during leisure time: The benefits of mentally disengaging from work](https://doi.org/10.1177/0963721411434979). Current Directions in Psychological Science, 21(2), 114-118.
 - Wendsche, J., & Lohmann-Haislah, A. (2016). [A meta-analysis on antecedents and outcomes of detachment from work](https://pubmed.ncbi.nlm.nih.gov/28133454/). Frontiers in Psychology, 7, 2072.
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
-- Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
 - Microsoft (2025). [Work Trend Index Special Report: Breaking down the infinite workday](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday).
 - Fair Work Ombudsman, Australian Government (2026). [Right to disconnect](https://www.fairwork.gov.au/employment-conditions/right-to-disconnect).
 - Workplace Relations Commission, Ireland (2021). [Code of Practice for Employers and Employees on the Right to Disconnect](https://www.workplacerelations.ie/media/ck1pycc1/wrc-code-of-practice-right-to-disconnect.pdf).
 - Government of Ontario (2026). [Written policy on disconnecting from work](https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work). Your guide to the Employment Standards Act.
-- Service-Public Entreprendre, French Government (2026). [News item on the right to disconnect and the Cour de cassation ruling of 25 March 2026](https://entreprendre.service-public.gouv.fr/actualites/A18871?lang=en).
+- Service-Public Entreprendre, French Government (2026). [News item on the right to disconnect and the Cour de cassation ruling of March 25, 2026](https://entreprendre.service-public.gouv.fr/actualites/A18871?lang=en).
 - Microsoft (2026). [Microsoft Support page on Do not disturb in Outlook mobile](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working).

@@ -48,10 +48,13 @@ related: [inbox-zero, email-batching] # optional: slugs to show first under "Kee
 - Link to other posts as `/blog/<slug>/` and to categories as `/blog/category/<slug>/`. The
   build fails on links to posts that do not exist.
 - Put `<!-- quote -->` and `<!-- cta -->` once each on a line of their own, where the founder quote
-  and the mid-article call to action should appear. Quotes are attributed to a real person, so he
+  and the mid-article call to action should appear. Quotes are attributed to a real person, who
   has to approve new ones before they are published.
 - End with a `## Sources` list. Link every study or statistic to its original source.
 - Tables, lists, blockquotes and inline code are styled. Raw HTML is passed through.
+- Keep each paragraph on one line. A line break in the markdown is a line break on the page, so
+  that a sign-off in an email template stays on its own line.
+- Write in American English, including dates ("December 25, 2026").
 
 ## Hero images
 

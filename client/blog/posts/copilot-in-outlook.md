@@ -10,6 +10,7 @@ takeaways:
   - "Copilot in Outlook can summarize threads, draft and coach emails, act on messages from chat, and create inbox rules."
   - "On work accounts, some Copilot features come without the paid add-on license. The add-on brings in chats, documents and wider company data."
   - "For personal accounts, Copilot in Outlook comes with Microsoft 365 Personal, Family and Premium. Copilot Pro is no longer sold."
+  - "In a six-month trial run by Microsoft, workers given an early Copilot spent about 1.4 fewer hours a week in Outlook."
   - "Prioritize my inbox is reported to be on its way out by the end of March 2027, so do not build a routine around it."
   - "Commands that affect five or fewer emails run without a confirmation step, so word them carefully."
 faq:
@@ -23,7 +24,7 @@ faq:
     a: "Yes. Summaries, drafting, coaching and chat are available in classic Outlook for Windows with Microsoft 365, as well as new Outlook, the web, Mac and mobile. Some meeting features reached new Outlook first and are arriving in classic Outlook in phases. Legacy Outlook for Mac is not supported."
   - q: "Can Copilot read encrypted emails?"
     a: "No. Microsoft says Copilot in Outlook cannot access messages protected with S/MIME or Double Key Encryption. Its features are also not supported on signed emails, emails with rights management restrictions, or some emails with sensitivity labels. You will need to read and answer those messages yourself."
-quote: "An AI chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the chatbot had misunderstood the tax code. So I'm happy for AI to explain a long email to me. I'm just not going to act on the explanation until I've read the original."
+quote: "My own attempt at this was SleepOnIt, a browser extension meant to stop people sending angry emails. It flopped. So I have some sympathy for any button whose job is to say 'maybe don't'. If the coaching makes you reread one angry reply before it goes out, it has already beaten mine."
 cta:
   heading: "If sorting is the part you struggle with"
   text: "BearlyMail holds non-urgent mail back and delivers it two, three or four times a day, at times you choose. It is a separate product with its own subscription, so first check what your Copilot plan already covers."
@@ -61,6 +62,8 @@ In new Outlook or on the web, go to **Home > New mail**, select the **Copilot** 
 
 Write the email yourself, then choose **Coaching by Copilot** from the same icon. You get [suggestions on tone, clarity and how the reader may feel](https://support.microsoft.com/en-us/outlook/copilot-pages/get-email-coaching-with-copilot-in-outlook), and you can apply all of them or pick by hand. Use it for a message you are nervous about, such as a complaint or a no to your manager. The thinking stays yours, and you can ignore any suggestion that makes you sound like someone else.
 
+<!-- quote -->
+
 ## Who gets Copilot in Outlook, and on which plan
 
 **Work and school accounts.** Microsoft states that [all subscribers have access to Copilot in Outlook](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have). Your tier appears under your name in the Copilot app:
@@ -71,7 +74,7 @@ Write the email yourself, then choose **Coaching by Copilot** from the same icon
 
 Without the add-on, Copilot Chat in Outlook can still [answer questions about your inbox and calendar and take actions](https://support.microsoft.com/en-us/outlook/copilot-outlook/chat-with-copilot-in-outlook). With it, chat can reason across Teams chats and documents as well. Microsoft's pages describe the limits of the unlicensed version slightly differently from one another, and your admin controls what is assigned, so test it on your own account.
 
-The enterprise add-on is listed at [$30 per user per month, paid yearly](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise), on top of a qualifying Microsoft 365 license, at the time of writing (December 2026).
+The enterprise add-on is listed at [$30 per user per month, paid yearly](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise), on top of a qualifying Microsoft 365 license. Microsoft's plans for small businesses include Copilot Business at [$21 per user per month, paid yearly](https://www.microsoft.com/en-us/copilot/pricing/business), and that price does not include the Microsoft 365 apps either. Both are US prices from December 2026.
 
 **Personal accounts.** Copilot in Outlook comes with these [consumer plans](https://www.microsoft.com/en-us/copilot/pricing/individuals), at US prices at the time of writing (December 2026):
 
@@ -81,7 +84,7 @@ The enterprise add-on is listed at [$30 per user per month, paid yearly](https:/
 | Microsoft 365 Family | $12.99 | The subscription owner only |
 | Microsoft 365 Premium | $19.99 | The subscription owner only |
 
-Microsoft also lists a Pro plan at $99.99 a month with the highest usage limits. **Copilot Pro**, the older consumer add-on, [is no longer sold](https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/01/meet-microsoft-365-premium-your-ai-and-productivity-powerhouse/). Premium is the current step up for individuals.
+The last column comes from [Microsoft's subscription FAQ](https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-copilot-in-microsoft-365-subscriptions), which says the AI features cannot be shared with the rest of the family. Microsoft also lists a Pro plan at $99.99 a month with the highest usage limits. **Copilot Pro**, the older consumer add-on, [is no longer sold](https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/01/meet-microsoft-365-premium-your-ai-and-productivity-powerhouse/). Premium is the current step up for individuals.
 
 One difference catches people out: Microsoft's FAQ says chatting with Copilot in Outlook is only available with a work or school account. On a personal plan, do not count on the chat, triage and rules sections below.
 
@@ -89,7 +92,7 @@ One difference catches people out: Microsoft's FAQ says chatting with Copilot in
 
 It can, but the dedicated feature is a poor thing to rely on now. [Prioritize my inbox](https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox) rates arriving mail as high, normal or low priority, using signals such as the people on the thread, their job titles and the content.
 
-Microsoft's support page still describes it. However, a Message Center notice, [MC1519861](https://mc.merill.net/message/MC1519861), says it is being retired, with removal starting on 26 October 2026 and due to finish by the end of March 2027. The Message Center needs an admin sign-in, so we read the notice through a public archive. If you have the feature today, plan for it to go.
+Microsoft's support page still describes it. However, a Message Center notice, [MC1519861](https://mc.merill.net/message/MC1519861), says it is being retired, with removal starting on October 26, 2026 and due to finish by the end of March 2027. The Message Center needs an admin sign-in, so we read the notice through a public archive. If you have the feature today, plan for it to go.
 
 What you can use in its place:
 
@@ -100,6 +103,14 @@ What you can use in its place:
 A dedicated email tool is another route, at the cost of another subscription. [How to prioritize emails](/blog/how-to-prioritize-emails/) covers doing it by hand.
 
 <!-- cta -->
+
+## Does Copilot save time on email?
+
+There is one large test, and it was run by the company that sells the product. Between September 2023 and October 2024, Microsoft worked with 66 large firms and picked at random which office workers got a Copilot license. In [the last three months of the six-month trial](https://arxiv.org/abs/2504.11436), the workers with a license spent 1.4 fewer hours a week in Outlook than the others. That is about 12% of the 11.7 hours they had been spending. Among people who used it, the estimate is two hours.
+
+The licensed workers read slightly fewer emails, answered as many threads as the others, and replied no faster or slower. Whether their replies were better or worse, the researchers could not see. There was no clear change in the time spent in Teams meetings.
+
+Three things to keep in mind before you put that number in a budget request. Three of the four authors work at Microsoft. The Copilot they tested was an early version, so today's may save more or less. And an average hides a lot, because many workers with a license did not use it in a given week. The short test at the end of this article will tell you more about your own inbox.
 
 ## Copilot prompts for Outlook email
 
@@ -135,11 +146,10 @@ Watch the confirmation rule: an action on more than five emails shows a **Confir
 - **The mailbox must be hosted by Microsoft.** For work accounts, that means Exchange Online. Shared and delegate mailboxes you can access are covered. Group mailboxes are not.
 - **It makes mistakes.** Microsoft's own advice is to review, edit and verify whatever it creates.
 - **It does not know what you left out.** A draft can sound confident about a decision you have not made. Decide first, then prompt: "say yes to the budget, no to the date" beats "reply to this".
+- **A hostile email can try to give it orders.** Copilot reads whatever is in a message, including text written to trick it. In 2025 Microsoft repaired a flaw that let a single email draw private data out of Microsoft 365 Copilot. Be wary of links or buttons you did not ask for in an answer, and read [what to check before AI reads your email](/blog/ai-email-privacy/).
 - **Previews are not products.** In April 2026 Microsoft announced more [agentic features](https://techcommunity.microsoft.com/blog/outlook/copilot-in-outlook-new-agentic-experiences-for-email-and-calendar/4514601), such as drafting follow-ups and resolving calendar conflicts, through its Frontier early access program. They may change before a wider release.
 
-<!-- quote -->
-
-If you are choosing between ecosystems, [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/) compares the two. For the privacy side, start with [questions to ask before AI reads your email](/blog/ai-email-privacy/).
+If you are choosing between ecosystems, [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/) compares the two.
 
 ## A 10-minute test
 
@@ -149,7 +159,7 @@ If you are choosing between ecosystems, [Gemini vs Copilot for email](/blog/gemi
 4. On a work account, ask chat which unread emails contain a direct question to you.
 5. Keep a feature only if it saved you time in this test, after counting the checking.
 
-If you have five minutes, do steps 1 and 2. A summary that misses something in a thread you know will miss things in threads you do not. For the folders and rules underneath, see the [Outlook guides](/blog/category/outlook/).
+If you have five minutes, do steps 1 and 2. If a summary misses something in a thread you know well, expect the same in threads you do not know. For the folders and rules underneath, read [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/).
 
 ## Sources
 
@@ -158,8 +168,8 @@ If you have five minutes, do steps 1 and 2. A summary that misses something in a
 - Microsoft Support (2026). [Draft an email message with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/copilot-pages/draft-an-email-message-with-copilot-in-outlook).
 - Microsoft Support (2026). [Get email coaching with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/copilot-pages/get-email-coaching-with-copilot-in-outlook).
 - Microsoft Support (2026). [Chat with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/copilot-outlook/chat-with-copilot-in-outlook).
-- Microsoft Support (2026). [Triage email with Microsoft 365 Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook).
-- Microsoft Support (2026). [Create and view Outlook rules with Microsoft 365 Copilot](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot).
+- Microsoft Support (2026). [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook).
+- Microsoft Support (2026). [Create, view, update, and delete Outlook rules with Microsoft Copilot](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot).
 - Microsoft Support (2026). [Prioritize my inbox](https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox).
 - Microsoft 365 Message Center, via public archive (October 2026). [MC1519861: Copilot Prioritize feature will be retired](https://mc.merill.net/message/MC1519861).
 - Microsoft Support (updated April 2026). [What Copilot license do I have?](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have).
@@ -167,5 +177,7 @@ If you have five minutes, do steps 1 and 2. A summary that misses something in a
 - Microsoft Support (2026). [Frequently asked questions about Copilot in Microsoft 365 subscriptions](https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-copilot-in-microsoft-365-subscriptions).
 - Microsoft (2026). [Copilot pricing for individuals](https://www.microsoft.com/en-us/copilot/pricing/individuals).
 - Microsoft (2026). [Microsoft 365 Copilot for enterprise](https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise).
+- Microsoft (2026). [Microsoft Copilot plans and pricing: AI for business](https://www.microsoft.com/en-us/copilot/pricing/business).
+- Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.
 - Microsoft (2025). [Meet Microsoft 365 Premium](https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/01/meet-microsoft-365-premium-your-ai-and-productivity-powerhouse/).
 - Microsoft Outlook Blog (2026). [Copilot in Outlook: new agentic experiences for email and calendar](https://techcommunity.microsoft.com/blog/outlook/copilot-in-outlook-new-agentic-experiences-for-email-and-calendar/4514601).

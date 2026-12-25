@@ -11,12 +11,12 @@ takeaways:
   - "In a field experiment with 7,002 school board members, a 49-word email drew a 4.8 percent response and a 127-word version drew 2.7 percent."
   - "One email, one ask. Extra questions give the reader more reasons to put it off."
   - "Aim for five sentences or fewer as a habit, and break the rule when the reader would have to write back for a missing fact."
-  - "Cut from the top. The first two sentences of a draft are often warm-up."
+  - "Cut from the top, because that is where the warm-up sits."
 faq:
   - q: "How long should an email be?"
     a: "For a simple request, aim for about 50 to 125 words, or roughly five sentences. That range comes from an analysis by the email company Boomerang of messages its own users sent, so treat it as a guide and not a law. Longer is fine when the reader needs the detail to act."
   - q: "What is the five-sentence email rule?"
-    a: "It is a personal policy that designer Mike Davidson described in 2007: every email he sends, whatever the subject, is five sentences or fewer. Many people use it as a target, not a strict limit. Its main value is that it makes you decide what the message is for before you write it."
+    a: "It is a personal policy that designer Mike Davidson described in 2007: every email he sends, whatever the subject, is five sentences or fewer. It works better as a target than as a strict limit. Its main value is that it makes you decide what the message is for before you write it."
   - q: "What does BLUF mean in an email?"
     a: "BLUF stands for bottom line up front. You put the conclusion or request in the first line and the background after it. The idea comes from US Army writing standards for correspondence. In an email it might look like this: 'Please approve the $400 repair by Friday. Details below.'"
   - q: "How do I write short emails without sounding rude?"
@@ -26,7 +26,7 @@ faq:
 quote: "Early in my career I emailed someone some critical feedback and BCC'd a colleague. It went about as well as you'd imagine. Trimming it wouldn't have helped, and neither would a kinder second paragraph. It needed to be a conversation."
 cta:
   heading: "Less to read before you write a short reply"
-  text: "BearlyMail summarizes long threads, so you can get to the question sooner. It also drafts replies you can cut down to the ask, the date and a thank-you, and nothing is sent until you press send."
+  text: "BearlyMail summarizes long threads, so you can get to the question sooner. It also drafts replies you can cut down to the ask, the date and a thank-you, and a draft is only sent when you press send."
   inline: "You can only control the length of the emails you send. For the long ones that land on you, BearlyMail summarizes the thread, so you can find the request without reading the history first."
 ---
 
@@ -36,7 +36,7 @@ The fastest version, for a draft you have open now: find the sentence with your 
 
 ## Do shorter emails get more replies?
 
-The clearest test I know of comes from Todd Rogers and Jessica Lasky-Fink, who study how busy people read. They [emailed 7,002 school board members](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/) across the United States asking them to fill in a short online survey. Some got a 127-word email and some got a 49-word email with the same request.
+The clearest test we know of comes from Todd Rogers and Jessica Lasky-Fink, who study how busy people read. They [emailed 7,002 school board members](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/) across the United States asking them to fill in a short online survey. Some got a 127-word email and some got a 49-word email with the same request.
 
 | Version | Words | Response rate |
 | --- | --- | --- |
@@ -48,13 +48,13 @@ Length also changed what people expected. In a separate study, 29 percent of tho
 Two other sources point the same way, with caveats:
 
 - A [Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5) found that sending a brief letter with an electronic questionnaire, instead of a detailed one, roughly tripled the odds of a response (odds ratio 3.26, with a wide range of uncertainty).
-- The email company [Boomerang looked at more than 40 million emails](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/) from its own users in 2016. Messages of 50 to 125 words had the highest response rates, at just above 50 percent. Very short ones did worse: about 44 percent for a 25-word email.
+- The email company [Boomerang looked at more than 40 million emails](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/) from its own users in 2016. Messages of 50 to 125 words had the highest response rates, at just above 50 percent. The rate fell slowly after that, to about 44 percent at 500 words, and fast in the other direction: a 25-word email also got 44 percent.
 
-The first two are about survey requests, which are not the same as asking a colleague for a decision. The third is vendor data from people who had asked to be reminded if nobody replied, and it shows a pattern, not a cause. Together they support a modest claim: shorter usually helps, and an email can be too short to act on.
+The school board test and the Cochrane trials were about surveys, which are not the same as asking a colleague for a decision. The Boomerang figures come from people who had asked to be reminded if nobody replied, and they show a pattern, not a cause. Together they support a modest claim: shorter usually helps, and an email can be too short to act on.
 
 ## Why we write long emails
 
-Two habits do most of the damage.
+Two habits make emails long.
 
 **We write in the order we thought.** The background comes first because that is how we arrived at the question. The reader needs the reverse.
 
@@ -64,11 +64,11 @@ Two habits do most of the damage.
 
 ### 1. Finish this sentence before you type
 
-"When they have read this, I want them to ____." Approve the quote. Send the file. Know that Friday is cancelled. If you cannot fill the gap, you are not ready to write yet. A long draft is often a sign of that.
+"When they have read this, I want them to ____." Approve the quote. Send the file. Know that Friday is canceled. If you cannot fill the gap, you are not ready to write yet, and the draft will ramble.
 
 ### 2. Put the bottom line up front
 
-BLUF, short for bottom line up front, comes from [US Army writing standards](https://en.wikipedia.org/wiki/BLUF_%28communication%29) that call for the main point first. In an email, the first line after the greeting is the request or the news:
+BLUF, short for bottom line up front, comes from [US Army writing standards](https://en.wikipedia.org/wiki/BLUF_(communication)) that call for the main point first. In an email, the first line after the greeting is the request or the news:
 
 > Could you approve the $400 boiler repair by Friday?
 
@@ -126,7 +126,7 @@ After:
 >
 > Happy to send the other quotes.
 
-The new version is about half the length, and it adds two facts the first one left out: why it matters and when.
+The new version has 46 words where the old one had 80, and it adds two facts the first one left out: why it matters and when.
 
 ### Sharing bad news
 
@@ -192,7 +192,7 @@ Tone deserves a check too. Brevity goes wrong when it drops the name, the reason
 4. Count your sentences. If there are more than five, cut one that the reader would not miss.
 5. Read the subject line. Does it say what you want?
 
-Do this with one email today that you would normally let run long. If the answer still does not come, [following up after no response](/blog/follow-up-email-after-no-response/) has the next message. For subject lines, deadlines and other ways to make replying easy, see [how to write emails that get replies](/blog/emails-that-get-replies/), or keep a few finished versions as [reply templates](/blog/email-templates-for-common-replies/). The full series is in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Do this with one email today that you would normally let run long. If the answer still does not come, [following up after no response](/blog/follow-up-email-after-no-response/) has the next message. For subject lines, deadlines and other ways to make replying easy, see [how to write emails that get replies](/blog/emails-that-get-replies/), or keep a few finished versions as [reply templates](/blog/email-templates-for-common-replies/). You can browse everything on [replies and follow-ups](/blog/category/replies-and-follow-ups/) too.
 
 ## Sources
 
@@ -200,4 +200,4 @@ Do this with one email today that you would normally let run long. If the answer
 - Edwards, P. J., Roberts, I., Clarke, M. J., DiGuiseppi, C., Woolf, B., & Perkins, C. (2023). [Methods to increase response to postal and electronic questionnaires](https://doi.org/10.1002/14651858.MR000008.pub5). Cochrane Database of Systematic Reviews.
 - Moore, A. (2016). [7 Tips for Getting More Responses to Your Emails (With Data!)](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/). Boomerang blog, vendor data.
 - Davidson, M. (2007). [A Low-Fi Solution to E-Mail Overload: Sentenc.es](https://mikeindustries.com/blog/archive/2007/07/fight-email-overload-with-sentences). Mike Industries.
-- Wikipedia. [BLUF (communication)](https://en.wikipedia.org/wiki/BLUF_%28communication%29), on US Army Regulation 25-50.
+- Wikipedia. [BLUF (communication)](https://en.wikipedia.org/wiki/BLUF_(communication)), on US Army Regulation 25-50.

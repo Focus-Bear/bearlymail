@@ -18,19 +18,19 @@ faq:
   - q: "What is the best email management system?"
     a: "The one that fits your reply deadlines and that you still follow on a bad week. No research we found compares the well-known systems with each other. If you are unsure, start with triage plus one action list. It takes the least upkeep, and you can grow it into Inbox Zero or GTD later."
   - q: "Is Inbox Zero or GTD better for email?"
-    a: "They overlap. Both ask you to decide on every message and keep an empty inbox as the result. Inbox Zero covers only email. Getting Things Done covers all your commitments, with email as one input, and adds regular reviews. Choose GTD if your tasks come from many places, and Inbox Zero if email is the main one."
+    a: "They overlap. Both ask you to decide on every message, with an empty inbox as the result. Inbox Zero covers only email. Getting Things Done covers all your commitments, with email as one input, and adds regular reviews. Choose GTD if your tasks come from many places, and Inbox Zero if email is the main one."
   - q: "How long does it take to get used to a new email system?"
     a: "Plan on two weeks before you judge it. The first few days are slower because you are building lists and clearing leftovers. That period is our suggestion and not a research finding. If it still feels like extra work after two weeks of honest use, remove a step or try a lighter system."
   - q: "Do I need an app to manage my email?"
     a: "No. All the systems in this article work in standard Gmail or Outlook with two labels or folders and a calendar. An app can help when sorting takes too long or when you cannot resist checking. Pick the method first, then look for a tool that supports it."
-quote: "Inbox zero, filters, fancy email clients: I've had a go at all of them. They helped a bit. What they missed is that email turns up when somebody else wants my attention, not when I have any to give. So I'd answer the 'when do you look' question first."
+quote: "Before BearlyMail I'd had a go at inbox zero, filters and fancy email clients, and they helped a bit. What they missed is that email turns up when somebody else wants my attention, not when I have any to give. So I'd answer the 'when do you look' question first."
 cta:
   heading: "Give your email system a schedule it can keep"
-  text: "BearlyMail fits a triage-style system. It holds non-urgent email for two, three or four deliveries a day and separates new mail, to-dos and follow-ups into three views. If your job means watching every message land, it will help less."
+  text: "BearlyMail fits a triage-style system. It settles question one by delivering non-urgent email two, three or four times a day, and it gives new mail, to-dos and follow-ups a view each. If your job means watching every message land, it will help less."
   inline: "Low upkeep is what gets a system through a bad week. BearlyMail does the first sort itself: it scores each email from 0 to 100 and files it into categories learned from your mail, so you start from a ranked list."
 ---
 
-The email management system that sticks is the one that matches three facts about your work: how fast people need replies, how much mail you get, and how much upkeep you will tolerate on a bad day. For most people that means one of four choices: Inbox Zero, Getting Things Done, Yesterbox or simple triage. If you cannot decide, start with triage plus one action list. It needs the least upkeep, and you can build on it later.
+The email management system that sticks is the one that matches three facts about your work: how fast people need replies, how much mail you get, and how much upkeep you will tolerate on a bad day. The main choices are Inbox Zero, Getting Things Done, Yesterbox and simple triage. If you cannot decide, start with triage plus one action list. It needs the least upkeep, and you can build on it later.
 
 The comparison, a matching table and a two-week test are below. For a ready-made routine without the comparison, go to [how to manage email](/blog/how-to-manage-email/).
 
@@ -52,18 +52,18 @@ They also help explain why your last attempt failed, because often one of the fo
 | | Inbox Zero | Getting Things Done | Yesterbox | Triage |
 | --- | --- | --- | --- | --- |
 | **In one line** | Decide on every message until none are left undecided | Turn every message into a next action, a waiting item or reference | Deal only with yesterday's mail today | Sort quickly, act on the few that matter |
-| **When you look** | At set times | Whenever you process your inboxes | One daily block | One to three short passes |
+| **When you look** | At set times | Whenever you process your inboxes | One daily block | In short passes, as many as the job needs |
 | **How you decide** | Delete, delegate, respond, defer or do | Is there an action? Under two minutes, do it | Could it cause harm to wait 48 hours? | Does this need something from me? |
 | **Where tasks live** | An action list | Action and Waiting For lists | Yesterday's list | Stars, flags or a short list |
 | **Finding old mail** | Archive and search | Simple reference folders | Not specified | Archive and search |
 | **Upkeep** | Medium | High | Low | Low |
-| **How it usually fails** | The count becomes a score to defend | The weekly review gets skipped | The daily block gets cancelled | Flags pile up and are ignored |
+| **How it usually fails** | The count becomes a score to defend | The weekly review gets skipped | The daily block gets canceled | Flags pile up and are ignored |
 
 The upkeep and failure rows are our judgment. The sources for the rest are below.
 
 ### Inbox Zero
 
-Merlin Mann coined the term in 2006. According to [John Gruber's 2007 summary](https://daringfireball.net/2007/08/rethinking_email), the central claim is that if you are not regularly getting your inbox to empty, your system is broken. Mann's original articles are offline, so the five actions in the table are the commonly reported version. Start with [Inbox Zero explained](/blog/inbox-zero/).
+The term dates from 2006, when Merlin Mann ran a series of articles that borrowed from Getting Things Done. You decide what every message needs, at set times, so nothing undecided is left waiting in the inbox. [Excerpts saved by Ed Batista](https://edbatista.com/2006/04/inbox_zero.html) show that Mann recommended one big archive over nested folders. The five actions in the table are the popular version and do not appear in those excerpts. The method is set out step by step in [Inbox Zero explained](/blog/inbox-zero/).
 
 ### Getting Things Done (GTD)
 
@@ -83,17 +83,17 @@ There are lighter options still, including giving up on seeing everything. They 
 
 We found no study that compares these systems with each other, so be wary of anyone who says one has been proven best. There is evidence about some of the parts.
 
-**How you manage email matters, along with how much you get.** A US survey published in 2006 found that higher volume went with feeling more overloaded, and that certain [management strategies changed the strength of that link](https://doi.org/10.1145/1180875.1180941). The summary available to us does not name the strategies.
+**How you manage email matters, along with how much you get.** A nationwide survey published in 2006 found that higher volume went with feeling more overloaded, and that certain [management strategies changed the strength of that link](https://doi.org/10.1145/1180875.1180941). The summary available to us does not name the strategies.
 
-**Elaborate folders do not pay off for finding things.** In [a field study of 345 users at IBM](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), complex folder structures did not improve success at finding messages again. Choose a system with few folders.
+**Elaborate folders do not pay off for finding things.** [IBM researchers](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) tracked 345 people looking for old emails, and complicated folders gave them no advantage. Choose a system with few folders. The exceptions are in [folders or search](/blog/email-folders-vs-search/).
 
-**Batching is not a guaranteed calm-maker.** Studies of checking email at set times disagree about stress. In a one-month trial with [112 workers at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), batching reduced emotional exhaustion at first, mainly for people with a lot of email and for those who believed instant replies were not expected. The benefit wore off after two weeks. The authors concluded that batching should fit the job and its response norms.
+**Set email times help some people and not others.** In a month-long test at [a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), 73 people were encouraged to batch their email and 39 were not. When the month ended, exhaustion was lower in the batching teams, mostly among people with heavy inboxes and people who did not think an instant reply was expected. The gap closed within two weeks. HR had picked the teams by location, which makes this a hint and not proof. The authors would only encourage batching where it fits the job and the reply times people expect.
 
 ## How to match a system to your work
 
-Go down this list and stop at the first line that describes you.
+Read from the top and take the first row that describes you.
 
-| If this is you | Start with | Because |
+| If this is you | Try | Because |
 | --- | --- | --- |
 | People need replies within an hour or two | Triage, several short passes | Anything slower breaks your job |
 | You get more mail than you could ever answer | Triage plus filters | Deciding on every message costs too much |
@@ -146,15 +146,15 @@ Change one part, then run it again. Replacing the whole system every time makes 
 
 Choose the method first. Software then helps with a specific weak point: Gmail filters and Outlook rules if too much arrives, Priority Inbox or Focused Inbox if sorting takes too long, a task app if your lists fall apart.
 
-If timing and sorting are both the problem, some email clients handle the two together. They are less useful if your job means watching every message as it arrives. Options are compared in [the best email management software for individuals](/blog/best-email-management-software/).
+If timing and sorting are both the problem, some email clients handle the two together. We compare them in [the best email management software for individuals](/blog/best-email-management-software/).
 
 ## Pick one today
 
-Write down your answers to the four questions as they stand right now. If one has no clear answer, fix that first. It takes five minutes and may be all you need. Then choose a row from the matching table, put your email times in tomorrow's calendar and give it two weeks. Detailed guides to each method are in the [inbox systems](/blog/category/inbox-systems/) section.
+Write down your answers to the four questions as they stand right now. If one has no clear answer, fix that first. It takes five minutes and may be all you need. Then choose a row from the matching table, put your email times in tomorrow's calendar and give it two weeks. Once the system holds, [an email workflow](/blog/email-workflow/) can hand some of its steps to Gmail or Outlook. Detailed guides to each method are in the [inbox systems](/blog/category/inbox-systems/) section.
 
 ## Sources
 
-- Gruber, J. (2007). [Rethinking Email](https://daringfireball.net/2007/08/rethinking_email). Daring Fireball.
+- Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html). Long excerpts from Merlin Mann's 43 Folders series.
 - Getting Things Done (n.d.). [What is GTD?](https://gettingthingsdone.com/what-is-gtd/). David Allen Company.
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.
 - Dwyer, L. (2017). [Why this CEO says you shouldn't check your email today](https://www.nbcnews.com/better/money/why-ceo-says-you-shouldn-t-check-your-email-today-n709156). NBC News.

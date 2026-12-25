@@ -1,160 +1,156 @@
 ---
 title: "How to Check Email Less (Without Missing Anything)"
-description: "Want to check email less? Set up alerts for the few people who matter, make the inbox slower to open, and tell colleagues what to expect. Steps inside."
+description: "Check email less without missing anything: set a target, keep alerts for a few key senders, and work down to three checks a day with a five-week plan."
 date: 2026-12-25
 category: focus-and-batching
 keyword: check email less
-keywords: [stop checking email constantly, checking email less frequently reduces stress, how to check email less at work, VIP email alerts]
+keywords: [checking email less frequently reduces stress, how to check email less at work]
 imageAlt: "Rows of small closed brass post office boxes lining the walls of a historic post office"
 takeaways:
-  - "Build the safety net first: alerts for a short list of senders, plus a phone or chat route for emergencies."
-  - "Then add friction, so opening your inbox takes a decision instead of a reflex."
-  - "Tell the people who email you most when you look and how to reach you sooner."
-  - "Turning off alerts helps some people focus and leads others to check more, so watch which one you are."
-  - "Cut a few checks a week. You don't have to jump straight to three a day."
+  - "Pick a target before you cut anything. Three planned checks a day suits most desk jobs."
+  - "Build the safety net first: alerts for about five senders, and a phone number or chat for emergencies."
+  - "Some checks have an ordinary reason, such as finding a file or sending a note. Remove the reason and the check goes with it."
+  - "Add a few seconds of friction, so opening your inbox takes a decision."
+  - "Work down over five weeks, and stop at the week that suits your job."
 faq:
   - q: "How do I check email less without missing something important?"
-    a: "Set up a separate route for important mail before you cut back. Choose the handful of senders who can't wait and give them alerts, using VIP alerts in Apple Mail or label notifications in Gmail on Android. Then tell close colleagues to call or message you for emergencies. Everything else can wait for your next planned check."
-  - q: "Does checking email less frequently reduce stress?"
-    a: "It might. In a two-week experiment with 124 adults, people reported less daily stress in the week they were asked to check only three times a day. Other studies found no stress benefit, and one found that people prone to worry were more stressed when email was held back. Try it for two weeks and see how you feel."
-  - q: "Should I delete my email app from my phone?"
-    a: "It is a good experiment if your phone is where most of your checks happen and nobody needs you by email outside work. You can still read mail in a browser if you must, which takes long enough to make you think. If deleting feels too drastic, move the app off your home screen and turn off its notifications instead."
-  - q: "Why do I check email more when notifications are off?"
-    a: "Some people use alerts to stay aware of new mail, so without them they go and look. A field study of office workers found exactly this split: some focused better with alerts off, while others interrupted themselves more often to check. If that is you, keep alerts on for a few key senders so silence tells you something."
-quote: "Work apps are blocked on my devices from 6 pm, because I don't trust my own discipline. I still get what feel like great ideas in the evening. Most of them can wait until morning."
+    a: "Give important mail another way to reach you before you cut any checks. List the few senders who can't wait, set alerts for them if your mail app can do that, and ask close colleagues to call or message in an emergency. Everyone else can wait for your next planned check. If something still slips past, add that sender to the list."
+  - q: "How can I check email less at work without annoying my manager?"
+    a: "Ask first. Say that you want longer stretches for your main work, name the times when you will look at email, and ask how long an ordinary message can wait. Offer a faster route, such as a call or a chat message, for anything urgent. Suggest it as a two-week trial, which is easy to agree to and easy to undo."
+  - q: "Should I delete the email app from my phone?"
+    a: "It's a good one-week experiment if your phone accounts for most of your checks and nobody needs you by email outside work. You can still read mail in a browser, which is slow enough to make you think. Keep the app if you are on call, or need it for travel or sign-in codes. If you keep it, switch off its alerts and bury it in a folder."
+  - q: "How do I send an email without getting pulled into my inbox?"
+    a: "Write it somewhere else. Draft it in a notes app, then paste it into an email at your next planned check. If it has to go now, send it and close the inbox without reading the list. A running note called \"To send\" helps too: add to it whenever a message comes to mind, and empty it each time you open your email."
+quote: "Asking myself nicely to stop checking email didn't work. Blocking did. From 6 pm my devices won't open a work app, so there's nothing left for me to decide. I still get what feel like great ideas in the evening. They keep until morning."
 cta:
   heading: "Give yourself fewer reasons to look"
-  text: "BearlyMail delivers non-urgent email two, three or four times a day. In between, only high-priority mail and new replies on threads you starred come in, so there is less new mail to check for."
+  text: "BearlyMail delivers non-urgent email in batches, two, three or four times a day, at times you choose. Set them just before your planned checks, and each one has its batch ready and waiting."
   inline: "Your colleagues now know what to expect, but strangers and new clients don't. BearlyMail scores email from all of them, lets anything at 75 or above out of 100 through right away, and holds the rest for the delivery times you choose."
 ---
 
-To check email less without missing anything, do three things in this order: give important senders their own alert, make the rest of your inbox slower to open, and tell people when you will see their messages. The order matters. If you cut checks before you have a safety net, worry is likely to send you straight back to the inbox.
+To check email less without missing anything, set a target, give urgent mail another way to reach you, and then work down to that number over a few weeks. Three planned checks a day is a realistic target for most desk jobs. The order matters. If you cut checks before the safety net is in place, worry is likely to send you straight back to the inbox.
 
-## Find out where your checks come from
+This plan is about the number. If you keep finding yourself in the inbox without having decided to open it, read [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) as well, which is about the habit.
 
-Before you change anything, spend half a day noticing what sends you to your inbox. Put a mark on paper each time you open it, with one letter:
+## Step 1: Count one day, then pick a target
 
-- **A** for alert: a banner, sound or badge pulled you in.
-- **G** for gap: you finished something, got stuck, or were waiting for a page to load.
-- **W** for waiting: you were hoping for one specific reply.
-- **T** for task: you needed something from an old email to do your work.
+For one ordinary day, make a mark on paper each time you open your inbox, on your phone as well. Beside each mark, write a word or two about what you went in for: "anything new", "Dana's reply", "find the invoice", "send the agenda". You will need those notes in step 3.
 
-Each letter has its own fix, and people often treat the wrong one. Turning off notifications does nothing for a person whose sheet is full of Gs.
+Then choose where you want to end up:
 
-| Mostly | What is going on | Start with |
-| --- | --- | --- |
-| A | Your settings decide when you look | Alerts for a short list only |
-| G | The inbox is your default filler | Friction, and a different filler |
-| W | One message is worth watching for | A single-sender alert |
-| T | Your work lives inside your inbox | Copy what you need out of it |
+- **Three a day** suits most desk jobs: mid-morning, after lunch and late afternoon.
+- **Four or five** suits you better if other people can't carry on until you answer.
+- **About one an hour** is realistic if you have promised clients a quick reply.
 
-If your total surprises you, you have company. A study that [logged 40 office workers at one company](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) counted 77 email checks a day on average, with a median of 58.
+If you aren't sure, [how often should you check email](/blog/how-often-should-you-check-email/) has a table by role and a way to test your number.
 
-## Step 1: Set up alerts for the people who can't wait
+## Step 2: Make sure urgent mail can still reach you
 
-Write a list of senders whose email would be a problem to see three hours late. Aim for ten or fewer. A manager, two or three clients, your child's school. If the list keeps growing, ask what would really happen if each one waited until your next check.
+Write a list of people whose email would be a problem to see three hours late: a manager, two or three clients, your child's school. Aim for about five. If the list keeps growing, ask what would really happen if each one waited until your next check.
 
-Then give those senders an alert and silence everything else.
+What you can do for them depends on the app.
 
-**Apple Mail on iPhone or iPad.** Open a message from the person, tap their name in the header, tap **View Contact Card**, then **Add to VIP**. To set the alert, open Mail, tap the info button next to VIP, then **VIP Alerts** ([Apple's instructions](https://support.apple.com/en-us/104971)). Regular alerts are controlled separately, under **Settings > Apps > Mail > Notifications > Customize Notifications** ([Apple's instructions](https://support.apple.com/en-us/108412)).
+- **Apple Mail on an iPhone or iPad.** Open a message from the person, tap their name at the top, tap **View Contact Card**, then **Add to VIP**. In the list of mailboxes, tap the Info button next to **VIP**, then **VIP Alerts**, and [choose an alert](https://support.apple.com/en-us/104971). To quiet everyone else, open the **Settings** app, go to **Apps > Mail > Notifications > Customize Notifications**, tap your account and [turn **Alerts** off](https://support.apple.com/en-us/108412).
+- **Outlook on a phone.** It can limit its alerts to people you have marked as favorites. See [Outlook notifications](/blog/outlook-notifications/) for the steps.
+- **Gmail on Android.** It can alert you for a single label, but you need a filter and several settings to keep your other mail quiet. Follow the recipe in [Gmail notifications](/blog/gmail-notifications/).
+- **Gmail on an iPhone.** It has no alert for chosen people. Add the account to Apple's Mail app and use VIPs there.
+- **A computer.** Turn new-mail alerts off. [Here are the steps for each app](/blog/turn-off-email-notifications/).
 
-**Gmail on Android.** Create a filter in Gmail on your computer that applies a label, such as "VIP", to mail from your list. On the phone, go to **Menu > Settings > Email notifications > Manage labels**, choose the label, set it to sync, and check **Label notifications** ([Google's instructions](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid)). Don't combine this with the "High priority only" level, because that setting overrides the ones for individual labels.
+Ask one person on the list to send you a test message, so you know that it works.
 
-**Gmail on a computer.** Go to **Settings > See all settings**, scroll to "Desktop notifications", and pick **Important mail notifications on** or **Mail notifications off**. Click **Save Changes** ([Google's instructions](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop)).
+Then add a backstop, because alerts only cover people you thought of. Tell your closest colleagues and anyone at home to call if something can't wait.
 
-For Outlook and other devices, follow our guide to [turning off email notifications](/blog/turn-off-email-notifications/).
+### Why not switch off every alert?
 
-### Why keep any alerts at all?
+You can, and it suits some people. Others go and look more often. In a [two-week field study](https://doi.org/10.1145/1718918.1718926), office workers had their email alerts switched off. The quiet helped some of them focus and sent others to the inbox more often than before. If that sounds like you, keep a few well-chosen alerts on. A quiet phone then tells you that nobody on your list has written.
 
-Because total silence backfires for some people. In a [two-week field study](https://doi.org/10.1145/1718918.1718926) of workers whose email notifications were switched off, some focused better and others interrupted themselves more often to look. A few well-chosen alerts mean that a quiet phone carries information: nobody on your list has written.
+## Step 3: Take away the reasons to open your inbox
 
-## Step 2: Make the inbox slower to open
+Look at the notes beside your marks. Some of those visits had an ordinary reason, and you can deal with the reason somewhere else.
 
-A check you make without thinking depends on the inbox being one click away. Add a few seconds and you get a chance to decide. Pick two of these to start with.
+| You went in to... | Do this instead |
+| --- | --- |
+| Look for one particular reply | Search for the sender, read that one message and close the inbox. If you are waiting all day, add them to your alerts until it arrives |
+| Find a detail in an old email | Copy the address, file or instructions into the task, document or calendar entry where you will use them |
+| Send something | Draft it in a notes app and send it at your next check |
+| See what you had to do | Keep tasks on a list outside your email. [Email to-do list](/blog/email-to-do-list/) shows how to move them |
+| Join a meeting | Open your calendar in its own window, and paste the link into the event when you accept it |
+| See if there was anything new | Leave it for the next check. Your alerts cover the mail that can't wait |
 
-1. **Close the tab.** Quit the mail app or close the browser tab after each session. A pinned tab with an unread count is an invitation.
-2. **Change what opens at startup.** If your browser or computer launches email automatically, remove it. Let your first screen be the document you are working on.
-3. **Sign out between sessions.** Typing a password is enough to stop many idle checks.
-4. **Move the phone app.** Take it off your home screen and put it in a folder on the last page. Turn off its badge.
-5. **Take work email off your phone** for evenings or for good, if your job allows it.
-6. **Write without the inbox.** Draft long emails in a notes app and paste them in at your next session. You avoid seeing new mail just because you had something to send.
-7. **Use a focus session.** On Windows 11, open the **Clock** app, choose **Focus sessions**, then **Start focus session**. It [turns on Do not disturb and hides taskbar badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) until the timer ends.
+If most of your notes say "anything new", the next step matters most.
 
-There is modest evidence for making distractions harder to reach. In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), blocking online distractions raised people's ratings of their own focus and productivity. The gains went mostly to people who felt less control over their work. Those who already felt in control reported a higher workload, and some more stress from working longer without breaks. So keep taking breaks.
+## Step 4: Make the inbox slower to open
+
+Opening your inbox is easy when it is one click away. Add a few seconds and you get a chance to decide. Pick two of these to begin with.
+
+1. **Close it.** Quit the mail app or close the browser tab after each check. A pinned tab with an unread count is an invitation.
+2. **Change what opens first.** If your browser or computer launches email at startup, stop it. Let the first thing you see be the document you are working on.
+3. **Sign out between checks.** Having to type a password gives you a moment to ask why you came. If signing out also closes your calendar or files, keep email in a separate browser instead.
+4. **Move the phone app.** Take it off your home screen, put it in a folder on the last page, and turn off its badge.
+5. **Take work email off your phone** in the evening, or for good, if your job allows it.
+6. **Use a focus session.** On Windows 11, open the **Clock** app, choose **Focus sessions**, set a length and select **Start focus session**. Until it ends, Windows [turns on Do not disturb and hides the badges on the taskbar](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
+
+There is modest evidence that this kind of barrier helps. In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), people rated their focus and productivity higher while software blocked online distractions in general, not email in particular. Those who felt less in control of their work gained most. People who already felt in control reported a heavier workload, worked longer without a break and were more stressed for it. So keep taking breaks.
 
 <!-- quote -->
 
-### Give the gap something else
+## Step 5: Tell people what to expect
 
-If your sheet was full of Gs, plan the replacement in advance. An "if-then" plan works well here:
+Send this to your manager and your closest colleagues before you go below hourly checks:
 
-> If I finish a task and reach for my inbox, then I will stand up and refill my water first.
+> I'm going to check email a few times a day instead of all the time, so I can get longer stretches on the project work. I'll still reply within one business day. If something can't wait a couple of hours, please call or message me. Tell me if this causes you any problems.
 
-> If I get stuck on a paragraph, then I will write one bad sentence before I open anything.
+For people outside your team, a line in your signature does the job without giving out your number:
 
-Across [94 tests of plans like these](https://doi.org/10.1016/S0065-2601(06)38002-1), people who made them were noticeably more likely to follow through on a goal than people who only set the goal. None of those tests involved email, so treat it as a promising tool. If the pull feels stronger than a habit you can redirect, [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) looks at the habit itself.
+> I check email in the morning, after lunch and in the late afternoon, and reply within one business day.
 
-## Step 3: Tell people what to expect
-
-Much of the pressure to check comes from guessing what others want. The guess tends to be wrong in a predictable direction. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted a faster reply than the sender did.
-
-You can replace the guess with a sentence. Send this to your manager or closest colleagues:
-
-> I'm trying to check email a few times a day instead of constantly, so I can get longer stretches on the project work. I'll reply the same day. If something can't wait a couple of hours, call or message me and I'll see it straight away. Shout if that causes you any problems.
-
-And for your signature, if you like:
-
-> I check email in the morning, after lunch and late afternoon. For anything urgent, please call.
-
-You can help the people you write to in the same way. A line such as "No rush, any time this week is fine" gives them permission to look less too. If your whole team treats email like chat, that needs a group agreement, and [team email norms](/blog/team-email-norms/) covers how to set one up.
+You can help the people you write to in the same way. Something like "No rush, any time this week is fine" lets them check less too, and it corrects a common mistake: people [tend to read more hurry into evening and weekend email](/blog/email-urgency-bias/) than the sender meant. If your whole team treats email like chat, you need an agreement as a group, and [team email norms](/blog/team-email-norms/) covers how to reach one.
 
 <!-- cta -->
 
-## Step 4: Cut down gradually
+## Step 6: Work down over five weeks
 
-Going from dozens of checks to three is hard. In the [best-known experiment on checking email less](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), most people struggled to stay within three a day, even though they reported less stress that week. Try a slower ramp:
+Going from dozens of checks to three overnight is hard. In the [best-known experiment on this](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), most people struggled to stay within three a day for a week. A slower ramp gives you time to fix what goes wrong:
 
-- **Week 1:** No email during one 60-minute stretch each day. Everything else stays the same.
-- **Week 2:** Two protected stretches, one in the morning and one in the afternoon.
-- **Week 3:** Check only at the top of each hour.
-- **Week 4:** Move to four or five set times.
+- **Week 1:** Keep the inbox closed for one 60-minute stretch each day. Change nothing else.
+- **Week 2:** Two closed stretches, one in the morning and one in the afternoon.
+- **Week 3:** Open it only at the top of each hour, for about ten minutes.
+- **Week 4:** Four set times, such as 9:30, 11:30, 2:00 and 4:30.
+- **Week 5:** Three set times, such as 10:00, 1:00 and 4:00.
 
-Stop wherever it works. If you want a target, [how often should you check email](/blog/how-often-should-you-check-email/) gives starting points by role, and [email batching](/blog/email-batching/) explains how to run each session once you have set times.
+Stop at the week that suits your job. Once your times are settled, [email batching](/blog/email-batching/) explains how to run each session so that it doesn't overrun.
 
-## What if you still miss something?
+Will checking email less frequently reduce your stress? It did for the people in that experiment, who said that their limited week was the less stressful of the two. Other studies found no difference, and some people get tenser while they wait. If that happens to you, go back a week in the plan and stay there for a while.
 
-At some point you will see a message later than you wish you had. Treat it as information about your setup.
+## What if you check email less and still miss something?
+
+At some point you will see a message later than you wish you had. Use it to improve the setup:
 
 - **Was the sender on your alert list?** If not, and it could happen again, add them.
 - **Did they know another way to reach you?** If not, tell them.
-- **Did the delay cause harm, or only discomfort?** A slightly awkward reply is a small price for an uninterrupted morning.
+- **Did the delay cause harm, or only discomfort?** An apology for a slow answer is a small price for an uninterrupted morning.
 
-One late reply a month from a new sender does not mean the system failed. Three from the same person means a setting needs to change.
+One late reply a month to a new sender doesn't mean the system failed. Three to the same person means that a setting needs to change.
 
-## When checking less is the wrong goal
+## When a lower number is the wrong goal
 
-Some jobs pay you to watch the inbox. If you work in support or dispatch, or you run someone else's calendar, protect a short block or two and leave the rest alone.
+Some jobs pay you to watch the inbox. If you work in support or dispatch, protect a short stretch or two each day while a colleague covers, and leave your other hours as they are.
 
-Checking less can also feel worse for some people. A [lab study of 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf) found no overall difference in stress between email in one batch and email arriving steadily, and people higher in neuroticism were more stressed by the batch. If holding off makes you tense after a fair trial, check a little more often and keep the friction. If worry about email is affecting your sleep or health, talk to a doctor or therapist. This article is general information, and it can't replace that.
+The same goes for a day when one message matters more than your plan, such as a contract or a job offer. Search for that thread as often as you like, and pick the plan up again tomorrow.
 
 ## Your first five minutes
 
-1. Write down up to ten senders who can't wait.
-2. Turn off alerts for everyone else on the device you check most.
+1. Write down the five or so senders who can't wait.
+2. Turn off new-mail alerts on the device you check most. For today, let the people on your list know that they can call.
 3. Close your inbox tab.
-4. Decide when you will next open it, and write the time where you can see it.
+4. Decide when you will open it next, and write the time where you can see it.
 
-For more ways to protect your attention, see the rest of our [focus and batching guides](/blog/category/focus-and-batching/).
+There are more ways to protect your attention in our [focus and batching guides](/blog/category/focus-and-batching/).
 
 ## Sources
 
-- Akbar, F., et al. (2019). [Email Makes You Sweat: Examining Email Interruptions and Stress Using Thermal Imaging](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). Proceedings of CHI 2019.
 - Apple. [Use mailboxes to organize email messages on your iPhone or iPad](https://support.apple.com/en-us/104971) and [Customize your Mail notifications on your iPhone or iPad](https://support.apple.com/en-us/108412). Apple Support.
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167, 114-128.
-- Gollwitzer, P. M., & Sheeran, P. (2006). [Implementation intentions and goal achievement: A meta-analysis of effects and processes](https://doi.org/10.1016/S0065-2601(06)38002-1). Advances in Experimental Social Psychology, 38, 69-119.
-- Google. Change your Gmail notifications: [Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) and [computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
 - Iqbal, S. T., & Horvitz, E. (2010). [Notifications and awareness: a field study of alert usage and preferences](https://doi.org/10.1145/1718918.1718926). Proceedings of CSCW 2010.
 - Kushlev, K., & Dunn, E. W. (2015). Checking email less frequently reduces stress. Computers in Human Behavior, 43, 220-228. Summarized in the [University of British Columbia release](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/).
 - Mark, G., Czerwinski, M., & Iqbal, S. T. (2018). [Effects of Individual Differences in Blocking Workplace Distractions](https://doi.org/10.1145/3173574.3173666). Proceedings of CHI 2018.
-- Mark, G., et al. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
 - Microsoft. [Focus: stay on task without distractions in Windows](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows). Microsoft Support.

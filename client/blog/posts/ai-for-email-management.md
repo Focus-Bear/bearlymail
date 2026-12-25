@@ -1,5 +1,5 @@
 ---
-title: "AI for Email Management: 7 Jobs It Does Well and 3 It Doesn't"
+title: "AI for Email Management: 7 Jobs It Does Well, 3 It Doesn't"
 description: "AI for email management works best on sorting, searching and first drafts. See seven jobs to hand over, three to keep, and a safe way to start."
 date: 2026-12-25
 category: ai-email
@@ -7,35 +7,35 @@ keyword: ai for email management
 keywords: [ai and email management, ai tools for inbox management, ai email management]
 imageAlt: "Rows of dark wooden library card catalog drawers with brass handles and small labels"
 takeaways:
-  - "Hand AI the jobs where a mistake is cheap and easy to spot: sorting, summarizing, searching, drafting, writing rules, bulk clean-up and pulling out tasks."
+  - "Hand AI the jobs where you can check the result and undo a mistake: sorting, summarizing, searching, drafting, writing rules, bulk clean-up and pulling out tasks."
   - "Keep three jobs yourself: deciding, handling sensitive conversations, and reducing the amount of email you get in the first place."
   - "For any new job, ask two questions: would I notice an error, and could I undo it?"
-  - "Start with one job for one week. Turning everything on together makes problems hard to trace."
+  - "Try one job for one week. Turning everything on together makes problems hard to trace."
   - "Plain rules and unsubscribing still beat AI for predictable mail, and they cost nothing."
 faq:
   - q: "How can I use AI to manage my email?"
-    a: "Start with one low-risk job. Ask the AI built into Gmail or Outlook to summarize long threads or draft routine replies, and check the output against the original. Next, let a tool sort new mail into important and less important groups while you review the second group daily. Leave sending, deleting and anything sensitive in your own hands."
+    a: "Pick one low-risk job. Ask the AI built into Gmail or Outlook to summarize long threads or draft routine replies, and check the output against the original. Next, let a tool sort new mail into important and less important groups while you review the second group daily. Leave sending, deleting and anything sensitive in your own hands."
   - q: "Can AI clean up my inbox?"
     a: "Yes, with supervision. Some assistants can archive, label or delete groups of messages from a plain-English request, and dedicated clean-up tools group mail by sender for bulk action. Ask to see what matches before anything happens, choose archive over delete, and begin with one sender or category. Unsubscribing prevents the same mail from building up again."
-  - q: "Is there a free AI tool for managing email?"
-    a: "Several free options exist as of December 2026. Personal Gmail accounts include thread summaries and Help me write without a paid plan. Apple Mail offers summaries and priority messages on supported devices. Spark and Shortwave have free plans, with limits. Check which AI features the free tier includes, because sorting and drafting are often paid."
+  - q: "What should I not let AI do with my email?"
+    a: "Do not let it send, delete or pay without your approval, because those mistakes are hard or impossible to undo. Write sensitive messages yourself, such as complaints or anything about pay or health. Do not paste confidential mail into a tool your employer has not approved, because the text then leaves your mailbox. Everything else can start as a supervised trial."
   - q: "Will AI reduce the number of emails I get?"
     a: "Not by itself. AI changes how much incoming mail you see and how long it takes to process, while senders keep sending. To receive less, unsubscribe from lists, turn off app notifications, ask to be removed from cc lines, and agree team norms about when email is needed. Those steps also make any AI tool's job easier."
-quote: "Checking and flagging email is almost fun for me. Processing what I've flagged is the actual work, and by then all the novelty has gone. So watch which half you hand to the machine. If it only takes the sorting, the hard bit is still sitting there, and you may want a timer for that."
+quote: "Ask which half of email you want the machine to do. Sorting is the half I'd happily do myself, because it's almost fun. The half I avoid is going back to the emails that need an answer, once they've stopped being new. If AI only takes the sorting, the hard bit is still sitting there waiting for you."
 cta:
   heading: "Hand over the sorting, keep the decisions"
-  text: "BearlyMail scores each new email from 0 to 100 and delivers the non-urgent ones in batches, at two, three or four times a day that you choose. It works on top of Gmail, Outlook and Zoho Mail."
-  inline: "BearlyMail takes on several of these seven jobs, including sorting new mail, summarizing threads and drafting replies. By default, the deciding and the sending stay with you."
+  text: "BearlyMail does the first sort by priority and saves what can wait for fixed delivery times. The 7-day trial is long enough for the sorting week in the plan above. It takes Gmail, Microsoft 365, Zoho Mail and other IMAP accounts."
+  inline: "BearlyMail, our own app, takes on five of these seven jobs: sorting, summarizing, finding, drafting and pulling out tasks. The deciding stays with you, and a draft leaves only when you press send."
 ---
 
 AI for email management is most useful for seven jobs: sorting new mail, summarizing threads, finding things, drafting routine replies, writing rules, clearing backlogs, and pulling tasks out of messages. It is a poor fit for three: making the decision inside an email, handling sensitive conversations, and reducing how much mail you receive.
 
-The dividing line is the cost of a mistake. AI does well where an error is easy to notice and easy to undo. It does badly where an error is hidden, permanent or hurtful. Pick one job from the table and try only that this week. Product details are as of December 2026.
+The dividing line is the cost of a mistake. AI does well where you can check the result and undo an error. It does badly where an error is permanent or hurtful. Each job below comes with its check. Pick one and try only that this week. Product details are as of December 2026.
 
 | Job | Hand over? | Your check |
 | --- | --- | --- |
 | 1. Sort new mail | Yes | Look through the low-priority pile daily |
-| 2. Summarize threads | Yes | Confirm names, dates, amounts and decisions |
+| 2. Summarize threads | Yes | Confirm names, numbers, dates, decisions and requests to you |
 | 3. Find information | Yes | Open the source email |
 | 4. Draft routine replies | Yes, you send | Read every line before sending |
 | 5. Write filters and rules | Yes | Read the rule and test it |
@@ -60,12 +60,12 @@ Software can read each message as it arrives and separate what probably needs yo
 Being copied into message 23 of a discussion is a good moment for a summary. Gmail and Outlook can both produce one from a button at the top of the thread, if your account includes the feature.
 
 - **Hand over:** the first read of long threads and newsletters.
-- **Check:** names, numbers, dates, decisions and anything asked of you. Google's own help page warns that Gemini [may suggest inaccurate information](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop).
+- **Check:** five things. Names, numbers, dates, decisions and anything asked of you. A dropped date is easy to miss, because nothing in the summary looks wrong. Google's own help page warns that Gemini [may suggest inaccurate information](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop).
 - **More:** [when to trust AI email summaries](/blog/ai-email-summary/) lists six errors to look for.
 
 ### 3. Finding information in old mail
 
-Searching by keyword works when you remember the words. AI search lets you ask a question instead. In Gmail, eligible paid accounts can type something like "When is the next meeting with my manager?" into the search box and [see an answer above the results](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop).
+Searching by keyword works when you remember the words. AI search lets you ask a question instead. In Gmail, eligible paid accounts can type something like "When is the next meeting with my manager?" into the search box and [see an answer above the results](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop). Personal accounts in the EEA, Japan, Switzerland and the UK do not get it, and [Google's pages disagree about other countries](/blog/gmail-ai-inbox-and-gemini/).
 
 - **Hand over:** "What was the order number?" and "Which hotel did we book?"
 - **Check:** open the email the answer came from, particularly if you will act on it. An answer may draw on an old version of the plan.
@@ -85,25 +85,31 @@ A prompt to adapt:
 
 ### 5. Writing filters and rules
 
-You describe what you want in plain English, the AI writes the rule once, and from then on an ordinary rule does the work the same way every time. In Outlook, Copilot chat can [create inbox rules from a request](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot). It shows a summary and asks you to confirm before saving. For Gmail, you can ask a chatbot to write the search query and paste it into the filter form.
+You describe what you want in plain English, the AI writes the rule once, and from then on an ordinary rule does the work the same way every time.
+
+**In Outlook,** Copilot chat can [create inbox rules from a request](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot) on a work or school account. It shows a summary, waits for you to confirm, and applies the rule to future mail only.
+
+**In Gmail,** ask a chatbot to write a search using Gmail's operators. On a computer, paste it into the Gmail search box and look at what it finds. If the results are right, click **Show search options**, then **Create filter**. Check **Apply the label**, pick a label, and click **Create filter** again.
 
 - **Hand over:** turning "receipts from online shops" into precise conditions.
-- **Check:** read the conditions, then run them as a search first to see what they catch.
+- **Check:** read the conditions, and run them as a search before you save them. Leave the word `invoice` out of a receipts filter, because an invoice may still need paying. Use a label for the first weeks, so a wrong match stays in the inbox.
 
 ### 6. Clearing a backlog
 
 Old mail is repetitive, which suits software. Clean-up tools group thousands of messages by sender or type so you can act on each group once. Some assistants accept requests such as "archive all newsletters older than six months".
 
 - **Hand over:** finding and grouping.
-- **Check:** the list of matches before you approve it. Archive instead of deleting, so a mistake can be reversed. Know the safeguards of your tool too. In Outlook, Copilot chat asks for [confirmation only when an action affects more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). In Gmail, the Gemini side panel [waits for your confirmation and then gives you 60 seconds to undo](https://support.google.com/mail/answer/14199860?hl=en&co=GENIE.Platform%3DDesktop).
+- **Check:** the list of matches before you approve it. Archive instead of deleting, so a mistake can be reversed.
+- **Rescue live threads:** Gmail archives the full conversation, so an old thread with a reply from today goes too. After archiving by age, search `in:archive newer_than:14d`, select anything still active and click **Move to Inbox**.
+- **Know your tool's safeguards:** in Outlook, Copilot chat asks for [confirmation only when an action affects more than five emails](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). The Gemini side panel in Gmail, on eligible plans, [waits for your confirmation and then gives you 60 seconds to undo](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop). It will not process a request that matches more than 10,000 threads.
 
 ### 7. Pulling out tasks
 
-Requests hide in the middle of long messages. AI can list them: who asked, for what, and by when. Gmail's AI Inbox does this with a section of suggested to-dos, for US users on eligible plans.
+Requests hide in the middle of long messages. AI can list them: who asked, for what, and by when. [Gmail's AI Inbox](/blog/ai-inbox/) does this with a section of suggested to-dos, in the US and in English, on eligible plans.
 
 - **Hand over:** the first list.
 - **Check:** the original wording. "Could you look at this at some point?" and "I need this by Friday" should not become the same task.
-- **Then:** move real tasks to wherever you keep your list. An inbox makes a poor to-do list, with or without AI.
+- **Then:** move real tasks to wherever you keep your list, with the date.
 
 <!-- cta -->
 
@@ -123,9 +129,7 @@ You can still use AI around the edges. Write the message yourself, then ask whet
 
 ### 10. Reducing how much email you get
 
-AI helps you process mail. It does not stop people sending it. If 40 newsletters arrive each week, a clever filter hides 40 newsletters each week, and you still have to check the filter.
-
-Some fixes work at the source:
+AI helps you process mail. It does not stop people sending it. If 40 newsletters arrive each week, a clever filter hides 40 newsletters each week, and you still have to check the filter. These fixes work at the source:
 
 - [Unsubscribe](/blog/how-to-unsubscribe-from-emails/) from anything you have ignored three times in a row.
 - Turn off email notifications inside the apps that send them.
@@ -138,7 +142,7 @@ Do these first. The less noise there is, the less any tool has to judge, and you
 
 ## Two questions to ask before you hand over any job
 
-Products change every few months, so a rule for judging new features will last longer than a list.
+Use them on any new feature, including the ones that did not exist when we wrote this.
 
 1. **Would I notice if it got this wrong?** A clumsy draft is in front of you. A wrongly archived email is not.
 2. **Could I undo it?** Archiving, labeling and drafting can be reversed. Sending cannot, beyond a short undo window, and deletion may not be.
@@ -148,28 +152,33 @@ Products change every few months, so a rule for judging new features will last l
 | **Easy to notice** | Hand it over | Hand it over, but approve each one |
 | **Hard to notice** | Hand it over with a scheduled check | Do it yourself |
 
-Sorting is in the lower left: reversible, but silent when it fails, so it needs the daily check. Sending without review is in the lower right. Apply the same test to AI agents, which take several steps without you.
+Sorting is in the lower left: reversible, but silent when it fails, so it needs the daily check. Sending without review is in the lower right. An email can also contain text written to steer the AI that reads it, which is one more reason to approve anything that sends or deletes.
+
+Apply the same test to [automations that connect several steps](/blog/ai-email-workflow-automation/) and to [AI agents](/blog/ai-email-agents/), which take those steps without you.
 
 ## What do you need to start?
 
-Possibly nothing new. Gmail, Outlook, Apple Mail and Zoho Mail all include some AI features, and [some are free](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise). A separate tool makes sense when you want a job your provider does not do well, most often stronger sorting.
+Possibly nothing new. Gmail, Outlook, Apple Mail and Zoho Mail all have some AI features, though many depend on your plan, device or country. A free Gmail account includes [thread summaries and Help me write](https://support.google.com/mail/answer/16831098?hl=en). If you use a general chatbot instead, whatever you paste goes to the company behind it, so take out names and account numbers first.
 
-BearlyMail, which publishes this blog, is one such tool. Others take different approaches, and [how to choose an AI email assistant](/blog/ai-email-assistant/) compares the main designs.
+A separate tool makes sense when you want a job your provider does not do well. BearlyMail is one, and it is our own product. It covers jobs 1 to 4 and job 7, for Gmail, Microsoft 365, Zoho Mail and other IMAP accounts. If you do not pay when the 7-day trial is over, it goes on doing those jobs for 100 emails a month and no more. [How to choose an AI email assistant](/blog/ai-email-assistant/) compares it with eight others.
 
 ## A four-week plan
 
 Add one job at a time. If something goes wrong, you will know where it came from.
 
-- **Week 1: Summaries.** Use them on long threads and run the five checks each time.
+- **Week 1: Summaries.** Use them on long threads and check the five things each time.
 - **Week 2: Drafts.** Use them for one type of routine reply. Notice whether editing takes less time than writing did.
 - **Week 3: Sorting.** Turn on importance sorting, and review the low-priority group daily.
 - **Week 4: Review.** Keep what helped and turn off the rest.
 
 Be honest in week 4. If you spend as long checking the output as you used to spend on the job, the tool is not helping with that job. Drop it and keep the others.
 
-To begin in the next five minutes, choose the longest unread thread in your inbox, ask for a summary, and compare it with the last two messages. That gives you a first sense of how far to trust it. More guides are in the [AI and email](/blog/category/ai-email/) section.
+How much time is realistic? When Microsoft tested its own Copilot in [66 large firms](https://arxiv.org/abs/2504.11436) for six months, staff chosen by lot to receive it spent 12% less time in Outlook during the second half, or 1.4 hours a week. They did not answer more threads, and the researchers had no way to judge the answers. Another tool may save you more, or less.
+
+To begin in the next five minutes, pick the job in the first table that annoys you most and put the two questions to it. If you would notice a mistake and could undo it, try the job today. Then add the check from the third column to your calendar, at the same time every day this week. More guides are in the [AI and email](/blog/category/ai-email/) section.
 
 ## Sources
 
-- Google (2026). [AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop), [AI Overviews in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop), [Gemini side panel in Gmail](https://support.google.com/mail/answer/14199860?hl=en&co=GENIE.Platform%3DDesktop) and [Gemini features by plan](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise). Gmail Help.
-- Microsoft (2026). [Create and view Outlook rules with Microsoft 365 Copilot](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot) and [Triage email with Microsoft 365 Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). Microsoft Support.
+- Dillon, E. W., Jaffe, S., Immorlica, N., & Stanton, C. T. (2025). [Shifting work patterns with generative AI](https://arxiv.org/abs/2504.11436). arXiv:2504.11436, version 4.
+- Google (2026). [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop), [Get an AI Overview in Gmail search](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop), [Collaborate with Gemini in Gmail](https://support.google.com/mail/answer/14355636?hl=en&co=GENIE.Platform%3DDesktop) and [Learn about Gemini features in Gmail](https://support.google.com/mail/answer/16831098?hl=en). Gmail Help.
+- Microsoft (2026). [Create, view, update, and delete Outlook rules with Microsoft Copilot](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot) and [Triage email with Microsoft Copilot in Outlook](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook). Microsoft Support.

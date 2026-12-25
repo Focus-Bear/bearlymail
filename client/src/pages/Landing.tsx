@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import {
   CompareSection,
@@ -18,14 +18,11 @@ import {
 
 import { LANDING_STYLES } from './Landing.styles';
 import { useLandingFonts } from './useLandingFonts';
+import { useScrollToLinkedSection } from './useScrollToLinkedSection';
 
 const Landing: React.FC = () => {
   useLandingFonts();
-
-  // This page renders after the browser has looked for the URL's #section, so go to it here.
-  useEffect(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, []);
+  useScrollToLinkedSection();
 
   return (
     <div className="bearlymail-landing">

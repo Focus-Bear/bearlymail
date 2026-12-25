@@ -10,29 +10,29 @@ takeaways:
   - "Priority Inbox splits one inbox into sections, normally Important and unread, Starred, and Everything else."
   - "Gmail predicts importance from who you email, what you open and reply to, keywords, and what you star, archive or delete."
   - "Click the importance marker on wrong guesses. That corrects the message and teaches Gmail."
-  - "Use filters for people who must always be marked important, and leave the guessing to Gmail for the rest."
-  - "Check Everything else once a day, because a new sender has no history with you."
+  - "Use filters for people who must always be marked important, and let Gmail guess about everyone else."
+  - "Check Everything else once a day. New senders have no history with you, and mail you have opened drops down there too."
 faq:
   - q: "How do I turn on Priority Inbox in Gmail?"
-    a: "On a computer, click Settings, and under Inbox type select Priority Inbox. Click Customize to choose the sections, then click Save Changes. In the Gmail app on Android or iPhone, tap Menu, then Settings, then Inbox type, and choose Priority Inbox. Your messages stay where they are. Only the way the inbox is arranged changes."
+    a: "Open Settings on a computer and select Priority Inbox under Inbox type. To choose the sections, click Customize, make your picks and click Save Changes. In the Gmail app on Android or iPhone, tap Menu, then Settings, then Inbox type, and choose Priority Inbox. Your messages stay where they are. Only the way the inbox is arranged changes."
   - q: "What is the difference between Priority Inbox and Important first?"
     a: "Important first has two fixed sections: Important on top and Everything else below. Priority Inbox gives you several sections and lets you choose what they show, including Important and unread, Starred or one of your labels. Both rely on the same importance markers, so any training you do carries over if you switch."
   - q: "What does the yellow marker mean in Gmail?"
     a: "A yellow importance marker next to an email means Gmail has judged it important. An empty marker means it has not. Hover over the marker to see the reason. If Gmail got it wrong, click the marker to change it, which also helps Gmail learn. Search is:important to see everything marked this way."
   - q: "How do I stop Gmail marking emails as important?"
-    a: "For one message, click its marker. For one sender, create a filter and choose Never mark it as important. To stop Gmail learning from your behavior, open Settings, See all settings, Inbox, and under Importance markers select the option not to use your past actions. You can also select No markers to hide them."
+    a: "For one message, click its marker. For one sender, create a filter and choose Never mark it as important. To stop Gmail learning from your behavior, open Settings, See all settings, Inbox, and under Importance markers select the option not to use your past actions. Select No markers if you only want to hide them. Click Save Changes either way."
   - q: "How do I turn off Priority Inbox?"
     a: "Click Settings on a computer and choose another layout under Inbox type. Default brings back the category tabs, and Unread first gives you a plain unread section with everything else below. No email is moved or deleted when you switch, so you can try a layout for a week and go back if you dislike it."
 quote: "At one point I built a spreadsheet that pulled in my flagged emails and scored them by sender and keyword, with extra points the longer someone had been waiting. Slightly unhinged, I know. But a flag only told me an email mattered. I needed to know which one came first."
 cta:
   heading: "When yes or no is not enough"
-  text: "BearlyMail works on top of Gmail and also handles timing. Mail scoring 75 or more comes through immediately, and non-urgent mail waits for delivery times you choose. Starred to-dos sit in their own view, sorted by priority."
+  text: "BearlyMail runs on top of Gmail and uses its score for timing too. Email scoring 75 or more comes in straight away, and anything that can wait is held for the delivery times you pick. Your starred to-dos are listed in order of priority."
   inline: "BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a score from 0 to 100 instead of a yes or no, so a borderline email can look borderline."
 ---
 
 Gmail Priority Inbox divides your inbox into sections so that important unread mail sits at the top, starred mail comes next, and everything else goes below. Gmail decides what counts as important from your past behavior, and you improve it by correcting its mistakes.
 
-It works best for people whose inbox is mostly messages from other people. It works less well if you hear from strangers who matter, such as new customers. This guide covers how it makes its choices, how to set it up, and how to tune it over two weeks.
+To turn it on, open **Settings** on a computer or in the Gmail app and choose **Priority Inbox** as your inbox type. It works best if most of your mail comes from people you already deal with. It works less well if you hear from strangers who matter, such as new customers.
 
 ## How does Gmail Priority Inbox work?
 
@@ -50,7 +50,7 @@ According to Google, the [signals behind the markers](https://support.google.com
 - Keywords in emails you usually read
 - Which emails you star, archive or delete
 
-Look at what those have in common. They describe your habits. Gmail is estimating how you will probably treat a message, based on how you treated similar ones. It does not know that a contract is due on Friday or that the unknown sender is your new landlord.
+Look at what those have in common. They describe your habits. Gmail is estimating how you will probably treat a message, based on how you treated similar ones. Nothing on that list tells it that a contract is due on Friday or that an unknown sender is your new landlord.
 
 You can see its reasoning. Hover over any marker and Gmail shows why it was applied.
 
@@ -72,9 +72,13 @@ You can see its reasoning. Hover over any marker and Gmail shows why it was appl
 
 ### Change the sections
 
-The three standard sections are a starting point. To edit them on a computer, go to **Settings** > **See all settings** > **Inbox**. Next to a section, click **Options** and pick a different one. "Everything else" always stays last.
+The three standard sections are a starting point. To edit them on a computer:
 
-You can also use a label as a section. Create the label, return to the same page, click **Options** or **Add section**, then **More options**, choose the label and save.
+1. Go to **Settings** > **See all settings** > **Inbox**.
+2. Under "Inbox sections", click **Options** next to a section and pick a different one. "Everything else" always stays last.
+3. Click **Save Changes** at the bottom of the page.
+
+You can also use a label as a section. Create the label first. Then, on the same page, click **Options** or **Add section**, then **More options**, choose the label and click **Save Changes**.
 
 | If you... | Try these sections |
 | --- | --- |
@@ -83,7 +87,15 @@ You can also use a label as a section. Create the label, return to the same page
 | Track replies you are owed | Important and unread, a `waiting` label, Everything else |
 | Work for one main person | A label for that person, Important and unread, Everything else |
 
+A label section shows only mail that carries the label. You add `waiting` by hand, but for one main person, make a filter that labels their email as it arrives.
+
 Two or three sections above "Everything else" is enough. More than that and you are back to scanning a long page.
+
+### What happens after you open a message
+
+The top section is for mail that is important and unread. Open a message and it stops being unread, so it leaves that section and drops down into "Everything else", whether or not you have dealt with it.
+
+If it still needs work, star it before you move on, and it will show under Starred. You can also mark it unread again, which is `Shift + u` with shortcuts on.
 
 ## Priority Inbox, Important first or Default?
 
@@ -109,19 +121,24 @@ Spend two minutes a day on this:
 2. Skim "Everything else". If something there mattered, click its empty marker.
 3. Hover over a marker that surprises you and read the reason.
 
-With [keyboard shortcuts](/blog/gmail-keyboard-shortcuts/) on, `+` or `=` marks a message important and `-` marks it not important, so you can correct several quickly.
+To correct several quickly, turn on [keyboard shortcuts](/blog/gmail-keyboard-shortcuts/). In [Google's list](https://support.google.com/mail/answer/6594?hl=en), `+` or `=` marks a message important and `-` marks it not important.
 
 Correct errors only. You do not need to confirm the good guesses.
 
 ### Week two: add certainty with filters
 
-Some mail should not be left to prediction. Filters settle those cases for good.
+Some mail should not be left to prediction. [Filters](https://support.google.com/mail/answer/6579?hl=en) settle those cases for good. On a computer:
 
-**Always important.** Search `from:(manager@example.com OR client@example.com)`, create a filter from it, and tick **Always mark it as important**.
+1. Type one of the searches below into the Gmail search box, with your own addresses, and press Enter.
+2. Click **Show search options** in the search box, then **Create filter**.
+3. Check the action named below.
+4. Click **Create filter** again.
 
-**Never important.** Search for the sender, such as `from:alerts@example.com`, and tick **Never mark it as important**. This suits automated mail you open often, because opening it is one of the signals Gmail reads.
+**Always important.** Search `from:(manager@example.com OR client@example.com)` and check **Always mark it as important**.
 
-Both options are in [Gmail's list of filter actions](https://support.google.com/mail/answer/90559?hl=en). For the steps and more recipes, see [12 Gmail filters](/blog/best-gmail-filters/).
+**Never important.** Search `from:alerts@example.com` and check **Never mark it as important**. This suits automated mail you open often, because opening it is one of the signals Gmail reads.
+
+Gmail's [other filter actions](https://support.google.com/mail/answer/90559?hl=en) can label or archive mail too. There are more searches to copy in [12 Gmail filters](/blog/best-gmail-filters/).
 
 ### After that: a monthly check
 
@@ -142,50 +159,51 @@ The second search can include threads where only one message was unmarked, becau
 
 **Urgency.** Important and urgent are different things. The markers do not claim to tell you what is due today. For that decision, see [how to prioritize emails](/blog/how-to-prioritize-emails/).
 
-These gaps lead to one firm rule: open "Everything else" at least once a day. Priority Inbox changes the order in which you read. It should not decide what you never read.
+These gaps lead to one firm rule: open "Everything else" at least once a day. Let Priority Inbox decide what you read first, not what you never see.
 
 <!-- cta -->
 
 ## Use it to quiet your notifications
 
-The markers can also control alerts. On a computer, go to **Settings** > **See all settings**, scroll to "Desktop notifications", and select [**Important mail notifications on**](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). You are then notified only about mail Gmail marks as important.
+On a computer, the markers can also decide which emails alert you. Open **Settings** > **See all settings**, find "Desktop notifications", choose [**Important mail notifications on**](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop) and click **Save Changes**. Do this after your two weeks of training, or you will be interrupted by its early mistakes.
 
-Do this after your two weeks of training, or you will be interrupted by its early mistakes. In the phone apps, the similar setting is called **High priority only**. Google notes on its Android page that you cannot control which emails qualify.
+Do not count on that training on your phone. The nearest setting in the app is **High priority only**, and Google's [Android page](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) says it overrides your settings for Important mail and that you cannot control which emails qualify. Our guide to [Gmail notifications](/blog/gmail-notifications/) has other ways to do it.
 
 ## How to turn off importance markers
 
 If you would rather sort by hand, there are two levels. In a browser, go to **Settings** > **See all settings** > **Inbox** and find "Importance markers".
 
-- **No markers** hides them.
+- **No markers** hides them. You then have nothing to click when a guess is wrong, so keep them visible if you stay with Priority Inbox.
 - **Don't use my past actions to predict which messages are important** stops Gmail from using your behavior for this.
 
-Click **Save Changes**. You can only change these in a browser, but [the choice applies in the Gmail app too](https://support.google.com/mail/answer/186543?hl=en).
+Click **Save Changes**. You can only change these in a browser, but [the choice applies in the Gmail app too](https://support.google.com/mail/answer/186543?hl=en). If you later turn on notifications for important mail, the markers come back.
 
 ## Is Priority Inbox enough?
 
-For many people, yes. It is built in, it takes five minutes to set up, and correcting it is one click.
+It can be. It is built in, it takes five minutes to set up, and correcting it is one click.
 
-It has a ceiling, though. The marker is yes or no, so 40 important messages come with no order among them. It also changes nothing about when mail arrives. If "Important and unread" regularly holds more than you can answer in a day, star the three that matter most each morning and start with the Starred section.
+It has a ceiling, though. The marker is yes or no, so with 40 important messages, nothing tells you which comes first. It also changes nothing about when mail arrives. If "Important and unread" regularly holds more than you can answer in a day, star the three that matter most each morning and start with the Starred section.
 
 <!-- quote -->
 
-Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach, listing suggested to-dos, for eligible accounts in the US. Whichever you use, pick a system whose mistakes you can see and correct.
+Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach and lists suggested to-dos. For now it is limited to paid plans in the US, in English.
 
 ## Set it up in five minutes
 
 1. Switch the inbox type to **Priority Inbox** and keep the standard three sections.
 2. Create one filter that always marks your three to five key people as important.
 3. Correct wrong markers for two minutes a day.
-4. Put a reminder in your calendar for two weeks from now. If "Important and unread" is mostly right, keep it. If not, try Default or Unread first.
+4. Judge it after two weeks, with a calendar reminder so that you do. If "Important and unread" is mostly right, keep it. If not, try Default or Unread first.
 
 You will find guides to the other layouts and tools in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 
 - Google (2026). [Importance markers in Gmail](https://support.google.com/mail/answer/186543?hl=en). Gmail Help.
-- Google (2026). [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (2026). [Change your Gmail inbox layout: computer](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop) and [Android](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (2026). [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Google (2026). [Use Gmail with a screen reader](https://support.google.com/mail/answer/90559?hl=en) (lists filter actions). Gmail Help.
-- Google (2026). [Turn Gmail notifications on or off](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (2026). [Turn Gmail notifications on or off: computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop) and [Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
 - Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.

@@ -14,7 +14,7 @@ takeaways:
   - "If you know the answer is no, send it today. The other person needs the time to find someone else."
 faq:
   - q: "How do you politely say no in an email?"
-    a: "Thank the person for something specific, say no in plain words, give one short reason, and offer an alternative if you have a real one. For example: \"Thanks for asking me. I can't join the panel this year because I'm committed to a project until June. Dana ran a similar session and may be interested.\" Four sentences are enough."
+    a: "Thank the person for something specific, say no in plain words, give one short reason, and offer an alternative if you have a real one. For example: \"Thanks for asking me. I can't join the panel this year because I'm committed to a project until June. Dana ran a similar session and may be interested.\" Three or four sentences are enough."
   - q: "Do I have to give a reason when I decline?"
     a: "No. A reason helps with people you work with regularly, because it shows the decision is about the request and not about them. Keep it to one line. With cold sales emails and strangers, \"This isn't something I can help with\" is complete. Long explanations tend to read as an opening for negotiation."
   - q: "How do I say no to my boss by email?"
@@ -38,7 +38,7 @@ Here is how to say no in an email: thank the person, state the no in the first t
 >
 > I hope it goes through.
 
-That works for colleagues, clients, invitations and strangers. If you already know which request you are declining, skip to the 12 examples, copy the closest one and send it.
+That works for colleagues, clients, invitations and strangers. If you already know which request you are declining, skip to [the 12 examples](#examples-for-saying-no-at-work), copy the closest one and send it.
 
 ## Why saying no by email feels so hard
 
@@ -46,11 +46,11 @@ Part of the difficulty is a prediction error. In a [2024 paper in the Journal of
 
 Those studies were about social invitations such as lunches and sports events, so they do not prove your client will shrug off a no. They do suggest your forecast may be too gloomy.
 
-There is a matching blind spot on the other side. In [six studies from 2008](https://doi.org/10.1037/0022-3514.95.1.128), people asking for help underestimated how likely others were to agree, partly because they did not appreciate how uncomfortable it is to refuse. The person who emailed you probably has no idea that their "quick favor" has been bothering you for three days.
+There is a matching blind spot on the other side. In [six studies from 2008](https://doi.org/10.1037/0022-3514.95.1.128), people asking for help underestimated how likely others were to agree, partly because they did not appreciate how uncomfortable it is to refuse. The person who emailed you may have no idea that their "quick favor" has been bothering you for three days.
 
 ## Why a fast no helps everyone
 
-A no is useful information, and it is worth most early. If you answer today, the organizer has two weeks to find another speaker. If you answer in ten days, they have four.
+A no is useful information, and it is worth most early. Say an event is two weeks away. If you answer today, the organizer has 14 days to find another speaker. If you answer in ten days, they have four.
 
 A slow no costs you too. The email sits in your inbox, you reread it, a reminder arrives, and now the reply needs an apology as well as a decision. There is more about that pattern in [email procrastination](/blog/email-procrastination/).
 

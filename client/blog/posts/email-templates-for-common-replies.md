@@ -10,21 +10,21 @@ takeaways:
   - "Save a template for any reply you have written three times in the past month. Your Sent folder will show you which ones."
   - "Leave one gap in every template for a line that could only be written to this person."
   - "In Gmail, templates are switched on under Settings, See all settings, Advanced, and only work on a computer."
-  - "Outlook has two options: My Templates for short snippets and Mail Templates for whole emails."
+  - "In Outlook, save replies in My Templates. Mail Templates open as a new message, so they suit emails you start yourself."
   - "Never use a template for bad news, complaints or condolences. Use a short holding reply and write the real one yourself."
 faq:
   - q: "What is an email reply template?"
     a: "It is a saved piece of text you insert into a reply and then adjust, so you do not retype the same message every week. A good one contains the fixed information, a gap for the person's name, a gap for one specific line, and a clear next step. People also call them canned responses or snippets."
   - q: "How do I create a reply template in Gmail?"
-    a: "On a computer, open Settings, See all settings, Advanced, and enable Templates. Then compose an email, write the text, and open More options at the bottom of the window. Choose Templates, Save draft as template, Save as new template. To use it later, open the same menu and pick it under Insert template."
+    a: "On a computer, open Settings, See all settings, Advanced, enable Templates and save the changes. Then write the reply in a new email and open More options at the bottom of the window. Choose Templates, Save draft as template, Save as new template. The same menu lists it under Insert template when you need it."
   - q: "Can I use Gmail templates on my phone?"
     a: "Google's help page says templates can only be turned on and used in Gmail on a computer. On a phone, a workaround is to keep your most-used replies in a notes app and paste them in, or to create a text replacement shortcut in your phone's keyboard settings if your phone offers one."
   - q: "Do email templates sound impersonal?"
-    a: "They do when nothing in the message shows you read what the person wrote. Fix that by editing the first line every time: mention their question, their project or something they sent. The rest can stay the same, because readers rarely mind standard wording for standard information such as directions, forms or opening hours."
-quote: "Whole-email templates rarely survive contact with a real email, in my experience. What I use a lot is snippets: a link, a line or two of text. The part they save me is hunting for the link, because once I go hunting, I've lost my flow."
+    a: "They do when nothing in the message shows you read what the person wrote. Fix that by editing the first line every time: mention their question, their project or something they sent. Standard information, such as directions, forms or business hours, can stay word for word."
+quote: "Whole-email templates rarely survive contact with a real email, in my experience. Snippets do. Mine are links and small bits of text, and I use them all the time. What they save me is the hunting, because once I go off to hunt for a link, I've lost my flow."
 cta:
   heading: "For the replies a template can't cover"
-  text: "BearlyMail sorts incoming email by priority and drafts replies for you to edit, so you start from the message in front of you. Nothing is sent until you press send."
+  text: "BearlyMail sorts incoming email by priority and drafts replies for you to edit, so you start from the message in front of you. A draft is only sent when you press send."
   inline: "Templates suit answers that never change. For the ones that do, BearlyMail summarizes the thread and drafts a reply, which you can correct, add a personal line to, or throw away."
 ---
 
@@ -34,9 +34,9 @@ Before you copy all 15, open your Sent folder and scroll back a month. Any reply
 
 ## What makes a reply template work
 
-Most of the templates below have three parts: the answer, any detail the reader needs, and what happens next. Add one line that could only have been written to this person, even where the template has no slot for it. "Hope the move to Leeds went smoothly" stops the message reading like a form letter.
+Most of the templates below have three parts: the answer, any detail the reader needs, and what happens next. Add one line that could only have been written to this person, even where the template has no slot for it. "Hope the move to Denver went smoothly" stops the message reading like a form letter.
 
-Short is fine. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), the median reply was 43 words. That was mostly personal and commercial mail from before 2015, so it says little about your office. It does suggest a brief reply is ordinary.
+Short is fine. A brief reply feels cold when the answer or the human line is missing, and [how to answer emails faster](/blog/how-to-answer-emails-faster/) shows how to fit both into a few sentences.
 
 ## Templates for buying time
 
@@ -44,7 +44,7 @@ Short is fine. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/
 
 > Hi [name],
 >
-> Got this, thank you. I'll read it properly on [day] and come back to you if I have questions.
+> Got this, thank you. I'll read it properly on [day] and get back to you if I have questions.
 
 ### 2. I need longer to answer
 
@@ -58,7 +58,7 @@ Short is fine. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/
 >
 > Sorry for the slow reply. The answer is [answer].
 >
-> [One line of detail.] If the delay has caused a problem at your end, let me know and I'll help sort it out.
+> [One line of detail.] If the delay has caused a problem on your end, let me know and I'll help fix it.
 
 One apology is enough. If the guilt is what stops you replying, [getting past late-reply email guilt](/blog/sorry-for-the-late-reply/) goes into that.
 
@@ -96,7 +96,7 @@ One apology is enough. If the guilt is what stops you replying, [getting past la
 >
 > Here's [document], attached. The part that answers your question is [section or page].
 >
-> [One specific line about their request.] Shout if you need it in another format.
+> [One specific line about their request.] Let me know if you need it in another format.
 
 ### 8. The question you get every week
 
@@ -135,7 +135,7 @@ The last sentence saves a round of email, so include it whenever it is true.
 
 > Hi [name],
 >
-> [Colleague] looks after this, so I've copied them in. [Colleague], [name] is asking about [one-line summary].
+> [Colleague] handles this, so I'm adding them here. [Colleague], [name] is asking about [one-line summary].
 >
 > I'll drop off the thread from here.
 
@@ -143,7 +143,7 @@ The last sentence saves a round of email, so include it whenever it is true.
 
 > Hi [name],
 >
-> Thanks for thinking of me. I can't take this on, so I'd rather tell you now than hold you up. [Optional: name or resource] may be able to help.
+> Thanks for thinking of me. I can't take this on, and I'd rather tell you now than hold you up. [Optional: name or resource] may be able to help.
 
 This covers most requests. For your boss, a client or a friend, use the longer set in [how to say no by email](/blog/how-to-say-no-by-email/).
 
@@ -167,7 +167,7 @@ Only send this to a real person at a company you recognize. For bulk mail, use t
 > - [Who] will [do what] by [date]
 > - [Who] will [do what] by [date]
 >
-> If I've got anything wrong, tell me by [day]. Otherwise we'll go ahead on this basis.
+> If I got anything wrong, tell me by [day]. Otherwise we'll go ahead on this basis.
 
 ### 15. Closing the loop
 
@@ -176,6 +176,8 @@ Only send this to a real person at a company you recognize. For bulk mail, use t
 > That's done: [what was finished]. Nothing else needed from you. Thanks for [specific thing they did].
 
 For chasing people who have gone quiet, see [follow-up emails after no response](/blog/follow-up-email-after-no-response/), which has a set of examples of its own.
+
+Some jobs need a set of their own too. [Email management for teachers](/blog/email-management-for-teachers/) has five replies for parents, and [email management for freelancers](/blog/email-management-for-freelancers/) has wording for setting reply hours with clients and pricing the "one quick thing" they add later.
 
 <!-- cta -->
 
@@ -202,20 +204,31 @@ Gmail can also send a template automatically. When you create a filter, there is
 
 ## How to save email templates in Outlook
 
-Outlook has two features with similar names. [Microsoft's support page](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) describes both, and says new Outlook needs an account with a qualifying Microsoft 365 subscription.
+Outlook has two features with similar names. [Microsoft's support page](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) recommends My Templates for standard replies and Mail Templates for whole emails that repeat.
 
 | | My Templates | Mail Templates |
 | --- | --- | --- |
-| Best for | Short replies you drop into a message | Whole emails you send repeatedly |
-| What it saves | Text with basic styling | Recipients, subject, body, formatting and attachments |
-| Create it in new Outlook | New mail, **Message** tab, **My Templates**, **+Template** | New mail, **Message** ribbon, **Mail template**, **Save email as template** |
-| Manage it | In the My Templates pane | **Settings**, **Mail**, **Templates** |
+| Best for | Replies like the ones in this article | Emails you start yourself, such as a monthly update |
+| What it saves | Short text with basic styling | Recipients, subject, body, formatting and attachments |
+| Where it opens | In a pane next to the email you are writing | As [a new message](https://support.microsoft.com/en-us/outlook/send-an-email-message-based-on-a-template) |
 
-For the replies in this article, My Templates is the better fit. In classic Outlook, open it from the **Message** tab with **View Templates**. If the button is missing, your organization may have add-ins turned off.
+**Save a reply in My Templates:**
+
+1. Start a new email and open the **Message** tab.
+2. Click **My Templates**. In classic Outlook for Windows, the button is **View Templates**.
+3. In the pane, click **+Template**, then enter a title and the text.
+4. Click **Save**.
+
+Open the same pane while you are answering someone and pick the one you need. These templates are stored in your main mailbox, so they also show up in Outlook on the web, on Windows and on a Mac.
+
+**Save a whole email:** in new Outlook or on the web, write the email, open the **Message** ribbon, choose **Mail template**, then **Save email as template**, name it and click **Save**. It opens again from **New**, then **Mail from template**. In classic Outlook, use **File**, **Save As** and choose **Outlook Template** as the type.
+
+Two things can stop you. In new Outlook and on the web, Microsoft says both features need an account with a qualifying Microsoft 365 subscription. And if the My Templates button is missing, your organization may have add-ins turned off.
 
 ## How to keep templates from sounding canned
 
-- **Rewrite the first line every time.** It takes ten seconds and does most of the work.
+- **Rewrite the first line every time.** It takes a few seconds and does most of the work.
+- **Save pieces as well as whole emails.** A link, an address or a set of directions can be a template of its own.
 - **Search for square brackets before you send.** A leftover "[name]" is worse than no template.
 - **Name templates by situation.** "Decline: speaking" is easier to find than "Template 4."
 - **Reread them every few months.** Links break, prices change and people leave.
@@ -233,15 +246,16 @@ AI drafts need the same caution. Before you send one, check two things: is every
 
 ## Set up your first three in five minutes
 
-1. Open your Sent folder and find one reply you have written at least three times.
-2. Paste the closest template above into a new message and adjust it to your voice.
-3. Save it with the steps for Gmail or Outlook.
-4. Do the same for template 2 and template 12, which nearly everyone needs.
+1. If you use Gmail, turn templates on first.
+2. Open your Sent folder and find one reply you have written at least three times.
+3. Paste the closest template above into a new message and adjust it to your voice.
+4. Save it with the steps for Gmail or Outlook.
+5. Do the same for template 2 (more time) and template 12 (a polite no).
 
-Add others only when you catch yourself retyping something. If replies still take too long, [how to answer emails faster](/blog/how-to-answer-emails-faster/) covers the deciding part, and [how to write shorter emails](/blog/how-to-write-shorter-emails/) covers trimming. The rest of the series is in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Add others only when you catch yourself retyping something. If replies still take too long, [how to answer emails faster](/blog/how-to-answer-emails-faster/) covers the deciding part, and [how to write shorter emails](/blog/how-to-write-shorter-emails/) covers trimming. For chasing, declining and asking, browse [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 
-- Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
-- Google (2026). [Create email templates in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google (2026). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
 - Microsoft (2026). [Create email templates in Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook). Microsoft Support.
+- Microsoft (2026). [Send an email message based on a template in Outlook](https://support.microsoft.com/en-us/outlook/send-an-email-message-based-on-a-template). Microsoft Support.

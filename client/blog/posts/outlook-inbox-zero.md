@@ -10,20 +10,20 @@ takeaways:
   - "Inbox zero in Outlook means every message gets a decision and leaves the inbox. It does not mean every message gets a reply."
   - "Archive the backlog in one move first, then process only recent mail."
   - "Flag work that takes longer than two minutes, then archive the message. The flag puts it on a task list."
-  - "In classic Outlook, Backspace archives the selected message. In new Outlook and on the web, give a Quick Step a shortcut."
-  - "Process at set times. The empty inbox is a by-product, and once a day or once a week is enough for many people."
+  - "To archive with one key, press Backspace in classic Outlook or E on the web. In new Outlook, give a Quick Step a shortcut."
+  - "Process at set times and let mail collect in between. Reaching zero once a day, or even once a week, is enough."
 faq:
   - q: "How do I get to inbox zero in Outlook?"
-    a: "Archive everything older than a cutoff date so you start with recent mail. Then open each remaining message once and decide: delete it, reply if it takes under two minutes, forward it to the right person, or flag it for later. After the decision, archive the message so that the inbox only holds undecided mail."
+    a: "Search the backlog for requests and bills that are still open and flag them. Then archive everything older than a cutoff date. Open each remaining message once and decide: delete it, reply if it takes under two minutes, forward it to the right person, or flag it for later. After the decision, archive the message, so that the inbox only holds undecided mail."
   - q: "What is the keyboard shortcut to archive in Outlook?"
-    a: "In classic Outlook for Windows, press Backspace with the message selected in the list. It does not work when the message is open in its own window. Microsoft's shortcut list for new Outlook does not include an archive key, but you can create a Quick Step that moves mail to Archive and assign it a shortcut from Ctrl+Shift+1 to Ctrl+Shift+9."
+    a: "In classic Outlook for Windows, press Backspace with the message selected. It does nothing if the message is open in its own window. In Outlook on the web and Outlook.com, press E. Microsoft lists no archive key for new Outlook, but you can make a Quick Step that moves mail to Archive and give it a shortcut from Ctrl+Shift+1 to Ctrl+Shift+9."
   - q: "Do flagged emails still show up if I archive them?"
     a: "Yes, in the task list. A flag creates a task in the Flagged email list in Microsoft To Do for accounts hosted by Microsoft, and the task has an Open in Outlook link. In Outlook itself, a Flagged for follow-up Search Folder gathers flagged mail from across your folders. Flags in shared mailboxes do not sync to To Do."
   - q: "Should I turn off Focused Inbox for inbox zero?"
     a: "Usually, yes. Focused Inbox splits the inbox into two tabs, so you have two lists to empty. If you like the split, treat Focused as the inbox you process several times a day, and clear Other in one quick pass at the end of the day. The mobile app has its own setting for it."
   - q: "Is inbox zero worth it in Outlook?"
     a: "It helps if you lose track of requests among mail you have already read. It is less useful if you keep a reliable task list already, or if sorting mail becomes a way to postpone harder work. Try it for two weeks. If the processing takes longer than the time it saves you searching and rereading, use a lighter system."
-quote: "Flagging is the fun bit. I can check and flag my way through an inbox quite happily. Then there's the pile of flagged emails, which has no novelty left and is the actual work. What helps me is a timer, because 'do this until it rings' is far less overwhelming than 'do all of this'."
+quote: "A pile of flagged email is where my enthusiasm runs out. Finding them was the fun part, and now they're just work. What gets me through is a timer, because 'do this until it rings' is far less overwhelming than 'do all of this'."
 cta:
   heading: "Give each email session a clear pile to work through"
   text: "BearlyMail runs on top of your Outlook or Microsoft 365 account. New mail waits in a Triage view, and the emails you star move to a separate Action view sorted by priority, so undecided mail and owed work stay apart."
@@ -36,7 +36,7 @@ Two Outlook features make this quick: Quick Steps, which bundle several actions 
 
 ## What inbox zero in Outlook means
 
-Merlin Mann popularized the term in [a series of articles in 2006](https://edbatista.com/2006/04/inbox_zero.html). The series was about processing mail to a decision and checking it in scheduled "dashes". It has since been read as a demand to answer everything all day long, which is a much more tiring idea. [Inbox Zero](/blog/inbox-zero/) covers the history and the method in general.
+Merlin Mann coined the term in 2006. In [the excerpts that survive](https://edbatista.com/2006/04/inbox_zero.html), he tells readers to check mail in short scheduled "dashes" and to give each message a decision. It has since been read as a demand to answer everything all day long, which is a much more tiring idea. [Inbox Zero](/blog/inbox-zero/) covers the history and the method in general.
 
 For Outlook, a practical definition is: **no message stays in the inbox after you have read it.** A message you flagged and archived counts as processed. So does one you deleted without replying.
 
@@ -44,11 +44,15 @@ Microsoft's own advice is close to this. Its [best practices guide for Outlook](
 
 ## Step 1: Clear the backlog in one move
 
-Do not process 4,000 old messages one by one. Pick a cutoff, such as two weeks ago, select everything older and choose **Archive**.
+Do not process 4,000 old messages one by one. Microsoft's guide tells anyone with more than 20 messages in the inbox to [process the last week and move all the rest](https://support.microsoft.com/en-us/outlook/best-practices-for-outlook) to a single folder. "Yes, you can do this," it adds, "and it will feel great."
 
-[Every Outlook account has access to an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), and archived mail remains searchable. Then search the archive for your manager and your two or three most important contacts, and flag any request that is still open.
+1. Pick a cutoff. We suggest two weeks, which leaves a little more room for slow threads.
+2. Search the older mail for what may still be open: your manager, your most important contacts, and words such as "invoice" and "due". Flag what you find.
+3. Sort the inbox by date, select everything older than the cutoff (click the first message, hold **Shift**, click the last) and choose **Archive**.
 
-Want to thin the pile as you go, or low on storage? [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/) covers Sweep, Clean Up Conversation and Mailbox Cleanup.
+Every account [has an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) or can be given one, and what you put there still turns up in search.
+
+If you would like to delete some of the pile, or you are low on storage, [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/) explains the tools for that.
 
 ## Step 2: Set up two Quick Steps
 
@@ -71,7 +75,7 @@ Want to thin the pile as you go, or low on storage? [How to Clean Up Your Outloo
 1. In **Mail**, on the **Home** tab, select **Create New** in the **Quick Steps** gallery.
 2. Name it, choose the actions with **Add Action**, and pick a **Shortcut key**.
 
-Three cautions. Microsoft lists Quick Steps as only partially available in new Outlook, so the action menu may be shorter than in classic. If you cannot find a flag action, flag the message by hand and use Finished. Personal Outlook.com accounts need a Microsoft 365 subscription for the feature. And a Quick Step cannot be undone with Ctrl+Z, so leave permanent deletion out of them.
+Three cautions. Microsoft [lists Quick Steps as only partially available](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) in new Outlook, so the action menu may be shorter than in classic. If you cannot find a flag action, flag the message by hand and use Finished. Personal Outlook.com accounts need a Microsoft 365 subscription for the feature. And a Quick Step cannot be undone with Ctrl+Z, so leave permanent deletion out of them.
 
 More combinations are in [Outlook Quick Steps](/blog/outlook-quick-steps/).
 
@@ -79,15 +83,17 @@ More combinations are in [Outlook Quick Steps](/blog/outlook-quick-steps/).
 
 These come from [Microsoft's shortcut list](https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook) and its archive page.
 
-| Action | Classic Outlook | New Outlook |
-| --- | --- | --- |
-| Archive the selected message | Backspace | Your Finished Quick Step |
-| Delete | Delete | Delete |
-| Reply | Ctrl+R | Ctrl+R |
-| Forward | Ctrl+F | Ctrl+F |
-| Flag | Insert | Insert |
+| Action | Classic Outlook | New Outlook | Web and Outlook.com |
+| --- | --- | --- | --- |
+| Archive the selected message | Backspace | Your Finished Quick Step | E |
+| Delete | Delete | Delete | Delete |
+| Reply | Ctrl+R | Ctrl+R | R |
+| Forward | Ctrl+F | Ctrl+F | Shift+F |
+| Flag | Insert | Insert | Insert |
 
 Backspace archives from the message list and the reading pane. It does nothing for a message open in its own window.
+
+On the web you can choose between several sets of shortcuts. If the keys in the last column do nothing, open **Settings > General > Accessibility** and pick the Outlook set.
 
 ## Step 4: Process from the top, one decision each
 
@@ -113,7 +119,7 @@ Five messages, one real task. [The 4 Ds of Email Management](/blog/4-ds-of-email
 
 ## Step 5: Work from the flag list
 
-If you archive flagged messages and never open the flag list, you have only hidden the work. So give the list its own slot, separate from processing. A 25-minute block straight after your first email pass is a good start.
+If you archive flagged messages and never open the flag list, you have only hidden the work. So give the list its own slot, separate from processing. Try a 25-minute block straight after your first email pass.
 
 <!-- quote -->
 
@@ -123,14 +129,14 @@ Set it up so that you will trust it:
 
 - **Rename the task to the next action.** "Re: Re: Q1 numbers" becomes "Send Priya the Q1 total".
 - **Give it a date you mean.** A list where everything is due today tells you nothing.
-- **Look at it before the inbox each morning.** Pick the one item that has to happen today, then open your mail.
+- **Look at it for a minute before you open the inbox.** Choose the one item that has to happen today, so that new mail does not choose for you. The work itself waits for its block.
 - **Review it weekly.** Clear flags for anything finished or no longer needed.
 
 There are two limits: only flags in your primary mailbox sync, so shared mailboxes are left out, and when the list is first enabled it brings in at most 100 recently flagged messages from the last 30 days. [How to Turn an Outlook Email Into a Task](/blog/outlook-email-to-task/) has other routes.
 
 ## Step 6: Decide how often to empty the inbox
 
-You do not need to be at zero all day. Microsoft's guide suggests setting aside time to process mail, and Mann's early articles recommended scheduled sessions. Try two or three passes a day. Research on fewer checks is mixed. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less stress in the week they were asked to check only three times a day. A [study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that those who naturally batched their email were less stressed. Pick a rhythm your colleagues can live with.
+You do not need to be at zero all day. Microsoft's guide suggests putting time for messages on your calendar like any other appointment. Try two or three passes a day, at times your colleagues can live with. Whether fewer checks also lower stress is less settled, and [Email Batching](/blog/email-batching/) goes through the studies.
 
 If your days are unpredictable, aim for zero once a week, on Friday afternoon for example, and let the inbox fill in between.
 
@@ -139,14 +145,16 @@ If your days are unpredictable, aim for zero once a week, on Friday afternoon fo
 ## Where inbox zero in Outlook goes wrong
 
 - **Too many folders.** If Finished asks you to choose among twenty folders, you will stop using it. One Archive folder and search is enough for most mail.
-- **Using read and unread as a to-do list.** One accidental click and the reminder is gone. Use flags.
+- **Using read and unread as a to-do list.** Microsoft's guide calls the unread state unreliable, because moving to the next message, or a glance on your phone, marks mail as read. Use flags.
 - **Sorting in place of working.** If the inbox is empty and the flag list has not moved in three days, skip processing today and do two flagged items first.
 - **Too much mail that should never arrive.** If most of a session goes on newsletters and notifications, fix that first with [Outlook rules](/blog/best-outlook-rules/).
-- **It makes you anxious.** For some people the count becomes one more thing to fail at. A lighter system is a legitimate choice.
+- **It makes you anxious.** The count can become one more thing to fail at. If that happens, one of the [alternatives to inbox zero](/blog/inbox-zero-alternatives/) may suit you better.
 
 ## Your first session
 
-Set a timer for 30 minutes. Archive everything older than two weeks, create the Finished and Later Quick Steps, and process from the top until the timer ends. If you do not reach zero, stop there and pick up at the same place tomorrow. Then open the flag list and choose the one item you will do first. More guides are in the [Outlook category](/blog/category/outlook/).
+Set a timer for 30 minutes. Do the quick search from step 1, archive everything older than two weeks, create the Finished and Later Quick Steps, and process from the top until the timer ends. If you do not reach zero, stop there and pick up at the same place tomorrow. Then open the flag list and choose the one item you will do first.
+
+Once the method feels normal, our [14 Outlook tips](/blog/outlook-email-management-tips/) cover the smaller things around it, such as search folders and delayed sending.
 
 ## Sources
 
@@ -158,5 +166,3 @@ Set a timer for 30 minutes. Archive everything older than two weeks, create the 
 - Microsoft Support. [Using Microsoft To Do with flagged email from Outlook](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).
 - Microsoft Support (2026). [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook).
 - Batista, E. (2006). [Inbox Zero](https://edbatista.com/2006/04/inbox_zero.html).
-- Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior, 43, 220-228 (read through the university's release).
-- Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.

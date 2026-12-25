@@ -4,27 +4,27 @@ description: "Email time blocking gives your inbox set slots on your calendar. L
 date: 2026-12-25
 category: focus-and-batching
 keyword: email time blocking
-keywords: [time blocking email, email time management, how long to spend on email, email calendar blocks]
+keywords: [time blocking email, schedule time for email, how long to spend on email, email calendar blocks]
 imageAlt: "Close-up of a circular calendar table with years and dates in black and red lettering"
 takeaways:
-  - "Size your blocks from a week of real numbers, then add about a quarter for surprises."
-  - "Two to four blocks suit most days. Put them at natural breaks, such as before lunch or after a meeting."
+  - "Size your blocks from a few days of real numbers, then add about a quarter for surprises."
+  - "The longest gap between two blocks is the longest a new email sits unseen. Let that decide how many you need."
   - "Protect the hour when you think best, and give email the hours when you don't."
   - "Plan an overflow block, so one heavy day doesn't break the whole system."
-  - "If blocks keep overrunning, the answer is usually less email or a bigger block. Working faster rarely fixes it."
+  - "If a block overruns three times in a week, make it ten minutes longer or cut the amount of email you get."
 faq:
   - q: "What is email time blocking?"
     a: "Email time blocking means reserving specific slots on your calendar for reading and answering email, and leaving the inbox closed outside them. It applies the wider idea of time blocking, where each part of the workday gets a planned job, to your inbox. The calendar entry protects the time and gives email a clear end point."
   - q: "How long should an email block be?"
-    a: "Long enough to clear a normal batch, which for many people is 20 to 45 minutes. Work it out from your own numbers: track your email time for a week, take the daily average, divide it by the number of blocks you want, and add about a quarter. Adjust after a week if you keep finishing early or running over."
+    a: "Long enough to clear a normal batch. In our sample days that is between 20 and 45 minutes. Work out yours by dividing your daily email minutes by the number of blocks you want, then adding about a quarter. After a week, lengthen any block that keeps running over and shorten any that you keep finishing early."
   - q: "Should I show email blocks as busy on my calendar?"
-    a: "Mark at least one as busy if colleagues book meetings straight into your calendar, because an open slot will be taken. Leave the others as free if you can move them easily. A plain title such as 'Email and admin' tells people what the time is for and lets them judge whether to ask for it."
+    a: "Mark at least one as busy if colleagues book meetings straight into your calendar, because an open slot is easy to take. Leave the others as free if you can move them without trouble. A plain title such as 'Email and admin' tells people what the time is for and lets them judge whether to ask for it."
   - q: "What is the difference between time blocking and email batching?"
     a: "Batching is the decision to handle email in groups instead of one message at a time. Time blocking is how you give those groups a place in your day. You can batch without a calendar by checking at lunch and at four, but blocks help when meetings and other work keep crowding email into the evening."
 quote: "Three hours of my workday are meant to be blank. It looks like slacking on a calendar, but something always comes up, and the blank space is where it goes. Fill every slot and the first surprise wrecks the whole plan."
 cta:
   heading: "Have routine email arrive in time for your block"
-  text: "BearlyMail delivers non-urgent email two, three or four times a day, at times you choose. Match those times to your email blocks and the routine mail comes in when you have time set aside for it."
+  text: "Set BearlyMail's two, three or four daily deliveries to match your email blocks. Routine mail then comes in when you have time set aside for it, and high-priority mail still comes in right away."
   inline: "The sorting quarter is the part software can help with. BearlyMail scores each email from 0 to 100, and its Action view lists the messages you starred in priority order, so you know which reply to start with."
 ---
 
@@ -34,23 +34,23 @@ If you would rather start than measure, book one 30-minute block late morning an
 
 ## Why put email on a calendar at all?
 
-Email takes time whether you plan for it or not. In a study that [logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one company, people averaged 1 hour 23 minutes a day in email, spread over dozens of short visits. If your calendar shows a free afternoon but you owe 80 minutes of replies, the calendar is wrong, and you will find out at 5:30.
+Email takes time whether you plan for it or not. When researchers [tracked 40 workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) in one company's research division, the average came to 1 hour 23 minutes of email a day, spread over dozens of short visits. If your calendar shows a free afternoon but you owe 80 minutes of replies, the calendar is wrong, and you will find out at 5:30.
 
-Blocking fixes the record. It also gives each session an edge. Cal Newport, the best-known modern advocate of [time blocking](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/), describes giving every hour of the workday a labeled job, including reactive work such as email, and contrasts that with letting the inbox drive the day.
+Blocking fixes the record. It also gives each session an end. The author Cal Newport, who has described [planning every hour of his workday](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/) this way, says that open-ended, reactive work can have blocks of its own like any other job. He sets that against using your inbox to drive the day.
 
-The research on scheduled email is encouraging and limited. A [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) encouraged teams to schedule up to three email blocks a day. They reported fewer interruptions than the comparison teams, and less emotional exhaustion right after the trial. The benefit faded within two weeks, and it depended on workload and on how fast colleagues expected replies. Our guide to [email batching](/blog/email-batching/) covers the wider evidence, including studies that found no effect on stress.
+The closest research we have comes from a [Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/). For one month, some teams were encouraged to put up to three email blocks in their online calendars and to swap live alerts for batched ones. They reported slightly fewer email interruptions than teams who carried on as usual, and less emotional exhaustion right after the month ended. It helped most where inboxes were full, and where people felt no pressure to answer at once. Two weeks later the benefit had faded. Teams were also assigned by location, with no random draw, so the result is encouraging but far from proof. Our guide to [email batching](/blog/email-batching/) covers the wider evidence, including studies that found no effect on stress.
 
-## Step 1: Measure one normal week
+## Step 1: Find your daily number
 
-You can't size a block from a guess. For five workdays, note the start and end of each email session, or use a time-tracking app if you already have one. Rough numbers are fine.
+You can't size a block from a guess. Note the start and end of each email session for three ordinary workdays. A full week is better, because it also shows you which day is heaviest. Rough numbers are fine, and a time-tracking app will do if you already have one.
 
-At the end of the week, write down three figures:
+Write down three figures:
 
 - **Your average minutes per day** on email.
-- **Your heaviest day.** For many people it is Monday or the day after time off.
+- **Your heaviest day.** It may be Monday, or the day after time off.
 - **How many messages needed a real reply,** meaning more than a sentence or two.
 
-If tracking for a week sounds like too much, track today and tomorrow, and start with those.
+If you want to bring the number down before you schedule it, [email time management](/blog/email-time-management/) shows how to log what the minutes go on and set a daily cap. If you set one, divide it evenly and leave out the extra quarter in step 2, because a cap is a limit.
 
 ## Step 2: Size the blocks
 
@@ -67,31 +67,38 @@ The extra quarter covers the message that turns out to be complicated. It is a r
 | 90 minutes | 55 min each | 40 min | 30 min |
 | 2 hours | 75 min each | 50 min | 40 min |
 
-Two cautions about these numbers. A block longer than an hour is hard to protect and tiring to sit through, so split it if you can. And if you are at two hours or more a day, scheduling alone won't solve it. Look at [email time management](/blog/email-time-management/) for ways to bring the total down first.
+Two cautions about these numbers. A block longer than an hour is hard to protect and tiring to sit through, so split it if you can. And if you are at two hours or more a day, scheduling alone won't solve it. Bring the total down first.
 
 ### How many blocks?
 
-Count back from reply times. If people can wait half a day for an ordinary answer, two or three blocks will do. If they need to hear from you within two hours, you need four or more. There is a role-by-role table in [how often should you check email](/blog/how-often-should-you-check-email/).
+Look at the longest gap between two blocks. That is how long a new message can sit before you see it, so match it to the wait people would accept for an ordinary answer:
+
+- **Until the end of the day:** two blocks.
+- **About half a day:** three blocks.
+- **Two to three hours:** four or five short blocks.
+- **Less than that:** fixed blocks will not work on their own. See who should skip this, further down.
+
+There is a role-by-role table in [how often should you check email](/blog/how-often-should-you-check-email/).
 
 ## Step 3: Place the blocks
 
-Four rules cover most days.
+Four rules will settle most of it.
 
 **Keep email out of your best hour.** Notice when you do your clearest thinking and give that time to your hardest work. Put email in the slot where you usually fade.
 
-**Use the edges that already exist.** Before lunch, after a standing meeting, or in the last hour of the day. You are switching tasks at those points anyway, so email adds less disruption.
+**Use the breaks that already exist.** Before lunch, after a standing meeting, or in the last hour of the day. You are switching tasks at those points anyway, so email adds less disruption.
 
 **Put a hard stop behind each block.** A meeting, lunch, or the school run will end a session far more reliably than good intentions.
 
-**Leave a gap before you finish work.** End the last block at least 15 minutes before you leave, so a surprise at 4:50 has somewhere to go.
+**Leave a gap before you finish work.** End the last block at least 15 minutes before you leave, so a surprise at 4:45 has somewhere to go.
 
-Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://www.paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers need half-day stretches. He was writing about meetings, but the same logic can be applied to email. If you make things, put two blocks at the edges of the day. If you manage people, tuck several short ones between meetings.
+Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers prefer units of half a day at least. He was writing about meetings, but the same logic can be applied to email. If you make things, use two blocks and put them where a long stretch ends anyway, such as just before lunch and late in the afternoon. If you manage people, tuck several short ones between meetings.
 
 <!-- quote -->
 
 ## Four sample calendars
 
-Copy the closest one and move it around.
+Copy the closest one and move it around. The first three set aside 85 to 90 minutes, which suits about 70 minutes of email a day. Stretch or shrink the blocks to match your own number.
 
 ### The focused maker (two blocks)
 
@@ -129,7 +136,7 @@ Copy the closest one and move it around.
 | --- | --- |
 | First 20 minutes | Sort everything, answer what is blocking others |
 | Middle of the shift | Focused work, inbox closed |
-| Last 30 minutes | Longer replies, then a note about when you are next online |
+| From 45 to 15 minutes before you stop | Longer replies, then a note about when you are next online |
 
 ## What to do inside a block
 
@@ -139,7 +146,7 @@ Have a set order, so you spend the time on mail and not on deciding where to sta
 2. **Middle half: reply,** starting with the message where a delay hurts someone most.
 3. **Last quarter: schedule the leftovers.** Anything that needs more than ten minutes becomes its own calendar entry, with a time.
 
-That last step has some research behind it. In [lab experiments on unfinished goals](https://pubmed.ncbi.nlm.nih.gov/21688924/), making a specific plan for the task stopped it from intruding on people's attention during other work. "Reply to Sam's contract questions, Thursday 2:00" counts as a plan. Leaving the message unread and hoping does not.
+The last step is what stops a block from growing. "Compare the two venue quotes for Sam, Thursday 2:00" is a plan, and you can close the message. Leaving it unread and hoping is not.
 
 If you write replies outside working hours, use your email program's schedule-send option so they arrive in the morning. Nobody else gets a 9 p.m. message.
 
@@ -151,30 +158,31 @@ If you write replies outside working hours, use your email program's schedule-se
 
 **You run out of time.** Stop anyway and note what is left. If this happens three times in a week, increase that block by ten minutes. You measured a real need.
 
-**You finish early.** Close the inbox and take the time back. Filling the slot with old newsletters teaches you to stretch email to fit.
+**You finish early.** Close the inbox and take the time back. Filling the slot with old newsletters teaches you to stretch email to fit. Newport's advice for reactive blocks is to give them a second purpose in advance, so write the name of a small task in the calendar entry.
 
 **Monday is always worse.** Give it a different shape. Add one 30-minute overflow block on Monday, or on the first day back after leave, and delete it if you don't need it.
 
 **You peek between blocks.** The calendar tells you when to look, but it can't stop you from looking. [How to check email less](/blog/how-to-check-email-less/) has ways to make the inbox harder to open and to keep alerts for the few senders who matter.
 
-**The plan slips after a few weeks.** That is normal, and it matches what the Dutch trial found. Book ten minutes on the first of each month to look at your blocks and reset them.
+**The plan slips after a few weeks.** Expect it. In the Dutch project, only about half the group said they kept batching once the month was over. Book ten minutes on the first of each month to look at your blocks and reset them.
 
 ## Who should skip this
 
 Time blocking suits people who control at least some of their day. It is a poor match if your job is to respond quickly, such as support, reception or dispatch. It can also frustrate people whose days are rearranged by others every hour. In that case, try a looser rule tied to events: check email after each patient, class or site visit, and skip the clock times.
 
-Some people also find a tightly packed calendar stressful. If that is you, block only the first and last email sessions and let the middle of the day float.
+If people need you within an hour or two but not within minutes, try a ten-minute look once an hour and block only your one best hour as closed.
+
+Some people also find a tightly packed calendar stressful. If you do, block only the first and last email sessions and let the middle of the day float.
 
 ## Set it up now
 
-Open your calendar and create two repeating 30-minute entries for the rest of this week, one late morning and one late afternoon. Name them "Email". Close your inbox until the first one starts. On Friday, compare how long you needed with how long you booked, and adjust from there.
+Open your calendar and create two repeating 30-minute entries, one late morning and one late afternoon. Name them "Email". Close your inbox until the first one starts. On Friday, compare how long you needed with how long you booked, and adjust from there.
 
 You can find more ways to structure your day in our [focus and batching guides](/blog/category/focus-and-batching/).
 
 ## Sources
 
-- Graham, P. (2009). [Maker's Schedule, Manager's Schedule](https://www.paulgraham.com/makersschedule.html).
+- Graham, P. (2009). [Maker's Schedule, Manager's Schedule](https://paulgraham.com/makersschedule.html).
 - Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.
-- Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
 - Newport, C. (2013). [Deep Habits: The Importance of Planning Every Minute of Your Work Day](https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/).
 - Wijngaards, I., Pronk, F. R., & Burger, M. J. (2022). [For whom and under what circumstances does email message batching work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) Internet Interventions, 27, 100494.

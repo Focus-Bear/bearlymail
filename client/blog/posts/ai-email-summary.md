@@ -14,18 +14,18 @@ takeaways:
   - "Read the whole email yourself when it involves money, contracts, health, conflict or someone's feelings."
 faq:
   - q: "How do I get an AI summary of an email in Gmail?"
-    a: "Open a thread on a computer and click Summarize this email at the top. Google says the feature is available to work, school and personal accounts in supported languages, with smart features turned on. As of December 2026, personal accounts do not need a paid plan for thread summaries. They are also available in the Android and iPhone apps."
+    a: "On a computer, open the thread and choose Summarize this email above the messages. Google offers it to work, school and personal accounts in eight languages, and personal accounts did not need a paid plan in December 2026. Smart features must be on, both for Gmail, Chat and Meet and for Google Workspace. The Android and iPhone apps have summaries too."
   - q: "How do I summarize an email thread in Outlook?"
-    a: "Open the conversation and select Summary by Copilot, which may appear as Summarize, at the top of the thread. The summary can include numbered citations that link to the relevant message. On a phone, open the conversation and tap the Copilot icon. You need an account or plan that includes Copilot in Outlook."
+    a: "Choose the conversation and look at the top of the thread for Summary by Copilot, which some versions label Summarize. The result may carry numbered citations, and selecting one opens the message it came from. On a phone, tap the Copilot icon in the toolbar. You need an account or plan that includes Copilot in Outlook."
   - q: "Are AI email summaries accurate?"
-    a: "Often accurate enough to tell you what a thread is about, but not dependable for details. Google warns that Gemini may suggest inaccurate information, and Microsoft tells people to verify what Copilot creates. We found no independent error rate for email summaries, so check names, numbers, dates and decisions against the original before you act on them."
+    a: "They can tell you what a thread is about, but do not rely on them for details. Google warns that Gemini may suggest inaccurate information, and Microsoft tells people to verify what Copilot creates. We found no independent error rate for email summaries, so check names, numbers, dates and decisions against the original before you act on them."
   - q: "Can AI summarize email attachments?"
     a: "Sometimes. In new Outlook and Outlook on the web, Copilot offers Summarize a file for PDF, Word and PowerPoint attachments. Elsewhere, support varies by product, and a thread summary may leave out what the attachment says. If the important content is in a contract or spreadsheet, open the file and read the relevant section yourself."
-quote: "A chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the thing had misunderstood the tax code. I still like asking AI to explain things to me. I just want a second source before I panic."
+quote: "I like asking AI to explain things, and I've learned to ask someone else as well. One chatbot was so sure I owed a lot of extra tax that I wrote to my accountant in a panic. It had the tax code wrong. A summary is the same kind of help. Lovely to have, and I'd open the email before I panicked about it."
 cta:
   heading: "Less to read, with the original still there"
   text: "BearlyMail ranks new email by priority and delivers the non-urgent part in batches, so you decide what to open from a shorter list. When a reply is needed it can draft one, and you press send."
-  inline: "BearlyMail summarizes threads too, and the same checks apply. It works on top of your Gmail, Outlook or Zoho account, so the original email stays where it is for you to compare."
+  inline: "BearlyMail, our own product, summarizes threads too, and the same checks apply to it. It works on top of the mailbox you already have, so the original email stays where it is for you to compare."
 ---
 
 You can trust an AI email summary to tell you roughly what a thread is about and whether it deserves your time. Do not trust it as a record of what was agreed, when something is due, or how much it costs. For those details, open the original. A useful rule is that the summary decides whether you open the thread, and the thread decides what you do.
@@ -49,10 +49,10 @@ The companies that make them are open about the limits. Google's help page for [
 
 We did not find an independent study measuring how often email summaries are wrong. Research on neighboring tasks gives reasons for care:
 
-- **Dropped limits.** A 2025 study compared [4,900 AI summaries of scientific texts](https://arxiv.org/abs/2504.00025) with the originals. Most of the ten models tested made broader claims than the source did, even when told to be accurate. AI summaries were nearly five times as likely as human-written ones to contain broad generalizations.
+- **Dropped limits.** A 2025 study compared [4,900 AI summaries of scientific texts](https://arxiv.org/abs/2504.00025) with the originals. Most of the ten models tested made broader claims than the source did, even when told to be accurate. The odds of a broad generalization were nearly five times higher in AI summaries than in human-written ones. Newer models tended to do worse than older ones, so a recent version is no guarantee.
 - **Confident errors in short summaries.** In January 2025, Apple [suspended AI-generated summaries of news alerts](https://www.bbc.com/news/articles/cq5ggew08eyo) after repeated mistakes. One alert, credited to the BBC, falsely said that the suspect in a murder case had shot himself.
 
-Neither case involved email, and models change quickly, so these findings do not give you an error rate for your inbox. They do show the pattern to look for: the sentence reads well and a qualification has gone missing.
+Neither case involved email, and models change quickly, so these findings do not give you an error rate for your inbox. They do show what to look for. A qualification has gone missing, or a fact is simply wrong, and either way the sentence reads well.
 
 ### Six errors to look for in email
 
@@ -81,9 +81,9 @@ Before you reply, pay, agree, forward or schedule anything on the strength of a 
 4. **Decisions.** Find the sentence where somebody agreed. Look for "if", "unless", "subject to" and "pending" close by.
 5. **Requests to you.** Search the thread for your name and for question marks.
 
-Read the newest message in full as well. In most threads it holds the current state of things, and it is usually short.
+Read the newest message in full as well, because it is the likeliest to hold the current state of things.
 
-If your tool provides links to its sources, start with those. Copilot summaries in Outlook [may include numbered citations](https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook) that take you to the relevant message. A citation shows you where to look. It does not prove that the summary read the message correctly, so click through for anything that matters.
+If your tool links to its sources, use those first. Copilot summaries in Outlook [may include numbered citations](https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook) that take you to the relevant message. A citation shows you where to look. It does not prove that the summary read the message correctly, so click through for anything that matters. Google's help page for Gmail summaries does not mention links like these, so in Gmail expect to search the thread yourself.
 
 ## When to skip the summary
 
@@ -102,7 +102,7 @@ There is a security angle too. Because the software reads whatever the sender wr
 
 A **thread summary** condenses one conversation that you chose to open. The original is on the same screen, so checking takes little effort.
 
-A **digest summary** covers many messages you have not opened, often in place of showing them to you. [Cora](https://cora.computer/), for example, archives mail that does not need a reply and describes it in a morning and an afternoon brief. [SaneBox](https://www.sanebox.com/) sends a daily digest of unimportant unread mail. Digests can take a lot of noise away, and they also make two decisions for you: what to leave out of the inbox, and what to say about it.
+A **digest summary** covers many messages you have not opened, often in place of showing them to you. [Cora](https://cora.computer/), for example, archives mail that does not need a reply and describes it in a morning and an afternoon brief. [SaneBox](https://blog.sanebox.com/2026/11/17/the-power-users-guide-to-getting-more-done-with-sanebox-ai/) sends a daily digest of lower-priority mail, and its Digest Plus upgrade adds a one-line summary of every message. Digests can take a lot of noise away. They also make two decisions for you: what to leave out of the inbox, and what to say about it.
 
 That makes a missed item harder to notice. If you use digests, scan the sender names as well as the text, and once a week open a few of the originals to see what was left out. The [guide to email digests](/blog/email-digest/) covers setting them up, and [AI email triage](/blog/ai-email-triage/) covers auditing what a tool has hidden.
 
@@ -112,9 +112,9 @@ That makes a missed item harder to notice. If you use digests, scan the sender n
 
 These steps are current as of December 2026.
 
-**Gmail on a computer.** Open the thread and click **Summarize this email** at the top. Google lists summaries for [personal accounts at no charge](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise), along with paid plans, in eight languages including English and Spanish.
+**Gmail.** On a computer, open a long thread and choose **Summarize this email** above the messages. Summaries [cost nothing on personal accounts](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) and work in eight languages, including English and Spanish. If the button is missing, smart features may be off, which is the default in the UK, Switzerland, Japan and the European Economic Area. [Our guide to Gemini in Gmail](/blog/gmail-ai-inbox-and-gemini/) shows the switches.
 
-**Outlook.** Open the conversation and select **Summary by Copilot** (it may say **Summarize**). In new Outlook and on the web, **Summarize a file** appears for PDF, Word and PowerPoint attachments. Copilot does not work on encrypted messages, and access depends on your account. See [Copilot in Outlook](/blog/copilot-in-outlook/).
+**Outlook.** At the top of a conversation, choose **Summary by Copilot**, labeled **Summarize** in some versions. For attached PDF, Word and PowerPoint files, new Outlook and the web version also offer **Summarize a file**. Signed or encrypted messages are not supported. Access depends on your account and plan, which [Copilot in Outlook](/blog/copilot-in-outlook/) sets out.
 
 **Apple Mail.** On devices that support Apple Intelligence, open a message and tap **Summarize**. Short summaries also appear in the message list, and [you can turn those previews off](https://support.apple.com/guide/iphone/iph9ae667055/26/ios/26) in Mail settings.
 
@@ -143,7 +143,7 @@ Repeat with two more threads of different kinds, such as a customer conversation
 
 - Peters, U., and Chin-Yee, B. (2025). [Generalization Bias in Large Language Model Summarization of Scientific Research](https://arxiv.org/abs/2504.00025). arXiv.
 - Sherman, N., and Rahman-Jones, I. (2025). [Apple suspends error-strewn AI generated news alerts](https://www.bbc.com/news/articles/cq5ggew08eyo). BBC News.
-- Google (2026). [AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop) and [Gemini features by plan](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise). Gmail Help.
+- Google (2026). [Catch up on email threads with AI Overview conversation summaries](https://support.google.com/mail/answer/16561387?hl=en&co=GENIE.Platform%3DDesktop) and [Get started with Google Workspace with Gemini](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise) (features by plan). Gmail Help.
 - Microsoft (2026). [Summarize an email thread with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook) and [Frequently asked questions about Copilot in Outlook](https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook). Microsoft Support.
 - Apple. [Use Apple Intelligence in Mail on iPhone](https://support.apple.com/guide/iphone/iph9ae667055/26/ios/26) (iOS 26 version of the page).
-- Vendor pages, read December 2026: [Cora](https://cora.computer/) and [SaneBox](https://www.sanebox.com/).
+- Vendor pages, read December 2026: [Cora](https://cora.computer/) and [SaneBox's guide to its AI features](https://blog.sanebox.com/2026/11/17/the-power-users-guide-to-getting-more-done-with-sanebox-ai/).

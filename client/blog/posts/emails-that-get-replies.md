@@ -8,8 +8,8 @@ keywords: [email that gets a response, how to get people to reply to emails, ema
 imageAlt: "Row of six mismatched numbered mailboxes on a wooden rail in front of dense green plants"
 takeaways:
   - "Put one specific question in the first two lines. If the reader can answer it with \"yes\" or \"Tuesday,\" you have made it easy."
-  - "Write to one person by name. In one experiment, 36% of people replied when they thought few others were asked, against 14% when many were."
-  - "Shorter emails did better in the trials available, but most of those trials asked strangers to fill in surveys."
+  - "Write to one person by name. In one small experiment, 18 of 50 students helped when the email went to them alone, against 5 of 40 when 14 others were on it."
+  - "Shorter emails did better in the trials we found, but those trials asked people to fill in surveys, not to answer a colleague."
   - "Give a date and the reason for it. Avoid \"ASAP.\""
   - "Some silence has nothing to do with your writing. If the answer matters, ask in person or call."
 faq:
@@ -20,8 +20,8 @@ faq:
   - q: "How long should an email be to get a response?"
     a: "As short as it can be while still letting the person answer without asking you anything. For a simple request, that is often 50 to 125 words. Boomerang, an email add-on company, reported its best response rates in that range, though that is vendor data. Leave out details the reader does not need to decide."
   - q: "Why do people not reply to my emails?"
-    a: "Common reasons are practical: the question was buried, several people received it and each assumed another would answer, or replying needed work they had no time for. Busy inboxes play a part too. In one large study, people who received more email replied to a smaller share of it, so silence is rarely personal."
-quote: "A 20-minute video task of mine once sat undone for months because I hadn't worked out what the steps were. A vague email does the same thing to whoever opens it. If I have to figure out what you want before I can answer, you've given me two jobs."
+    a: "Common reasons are practical: the question was buried, several people received it and each assumed another would answer, or replying needed work they had no time for. Busy inboxes play a part too. In one large study, people who received more email replied to a smaller share of it, so silence may have nothing to do with you."
+quote: "I can leave a 20-minute job alone for months if I can't see where it starts. A vague email does that to whoever opens it. If I have to figure out what you want before I can answer, you've given me two jobs, and I'll probably do neither."
 cta:
   heading: "You wrote a good email. Now see who answered"
   text: "BearlyMail has a Follow Up view for threads where you are waiting on someone. Star a thread that matters and new replies on it come through immediately, even while other mail is held for later."
@@ -43,24 +43,24 @@ Here is the pattern:
 > Thanks,
 > Leo
 
-If you have an email open now, move your question to line one and add the date. Those two changes take a minute. The rest of this guide covers the other parts and how good the evidence is for each.
+If you have an email open now, move your question to line one and add the date. Those two changes take a minute. Below are the other parts, with how good the evidence is for each.
 
 ## What does research say about emails that get replies?
 
-There is very little research on ordinary work email. Most controlled trials ask strangers to complete a survey, because that is easy to count. Those studies are useful for direction. They will not tell you how your finance director will react.
+There is very little research on ordinary work email. Most controlled trials ask people to complete a survey, where a reply is easy to count. Those studies are useful for direction. They will not tell you how your finance director will react.
 
 | What was tested | What happened | How far to trust it |
 | --- | --- | --- |
-| Asking few people or many | [36% replied when told 0 or 1 others were asked, 14% when told 14 or 49 were](https://doi.org/10.1207/s15324834basp2702_8) | Randomized experiment, 400 graduate students, one small favor |
-| A 49-word or 127-word email | [4.8% completed a survey after the short one, 2.7% after the long one](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/) | Randomized, 7,002 school board members, request from a Harvard professor |
-| A deadline in the request | [Odds of response up by about 18%](https://doi.org/10.1002/14651858.MR000008.pub5) | Cochrane review of trials, electronic questionnaires |
-| Personalized materials | [Odds of response up by about 24%](https://doi.org/10.1002/14651858.MR000008.pub5) | Same review |
+| Asking one person or fifteen | [18 of 50 students helped when the email went to them alone, 5 of 40 when 14 others were in the To line](https://doi.org/10.3389/fpsyg.2022.945630) | Randomized but small, one favor. The gap vanished when the email first talked about helping others |
+| A 49-word or 127-word email | [4.8% completed a survey after the short one, 2.7% after the long one](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/) | One experiment, 7,002 school board members, request from a Harvard professor |
+| The reader's name or another personal touch | [Odds of response up by about 24%](https://doi.org/10.1002/14651858.MR000008.pub5) | Cochrane review, 12 trials with 48,910 people, online questionnaires |
+| A deadline in the request | [Odds of response up by about 18%](https://doi.org/10.1002/14651858.MR000008.pub5) | Same review, but only one trial, 8,586 people |
 
 An 18 percent rise in odds is modest. If 20 in 100 people would have replied without a deadline, that is about 23 in 100 with one. Treat each technique as a small edge.
 
 ## Send it to one person, by name
 
-This is the largest effect in the table. The [2005 study](https://doi.org/10.1207/s15324834basp2702_8) asked students for something tiny, a library web address, and people who thought many others had been asked were still far less likely to reply. When everyone can answer, everyone can assume someone else will. So:
+This is the largest effect in the table. The favor was small, sending over some lecture slides, and a crowded To line cut the share who helped by about two thirds. An [earlier experiment with 400 students](https://doi.org/10.1207/s15324834basp2702_8) also got fewer replies when many others had been asked, although the drop did not grow in step with the size of the group. When everyone can answer, everyone can leave it to someone else. So:
 
 - Put one person in the To line and use their name.
 - If you need answers from three people, send three emails, or give each person their own question.
@@ -85,11 +85,11 @@ Before:
 
 After:
 
-> Hi Marcus, should we move the sales report from monthly to weekly from April? I'd say yes, because the regional leads are already asking for numbers mid-month. If you agree, I'll set it up this week.
+> Hi Marcus, should we move the sales report from monthly to weekly, starting in April? I'd say yes, because the regional leads are already asking for numbers mid-month. If you agree, I'll set it up this week.
 
-"Let me know your thoughts" is hard to answer because it sets no limits. "Should we do X from April?" can be answered with one word.
+"Let me know your thoughts" is hard to answer because it sets no limits. "Should we do X, starting in April?" can be answered with one word.
 
-If you have more than one question, number them. If you have more than three, you probably need a meeting, a document or separate emails.
+If you have more than one question, number them. If you have more than three, you probably need a meeting, a document or separate emails. Boomerang, an email add-on company, saw the same pattern in [its customers' mail](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/): emails with one to three questions got more replies than emails with none, and eight or more did worse than three.
 
 <!-- quote -->
 
@@ -114,10 +114,10 @@ A default helps too, where you have the authority to act: "If I don't hear by We
 "ASAP" and "when you get a chance" both leave the reader guessing. A date with a reason lets them plan:
 
 - "By Thursday noon, because the printer closes at one."
-- "Before the 12th, so it makes the board pack."
+- "Before the 12th, so it makes the board packet."
 - "No rush on this. Any time this month is fine."
 
-The third one is also useful. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted an answer sooner than the sender did, and a short note about expectations reduced that. Being honest when something can wait may also make your real deadlines more believable.
+The third one matters most when you write in the evening or on a weekend, because people tend to [read more urgency into that email](/blog/email-urgency-bias/) than the sender meant. Being honest when something can wait may also make your real deadlines more believable.
 
 <!-- cta -->
 
@@ -129,15 +129,15 @@ Name the topic, then the action:
 - "Interview on the 14th: can you still make 3 pm?"
 - "For information: office closed Friday"
 
-Avoid "Hello," "Quick question" and "Following up." They tell the reader nothing, and they are impossible to find later. Skip false urgency too. The Cochrane review found no evidence that a subject line of "Action Required" did better than a plain one, based on limited data.
+Avoid "Hello," "Quick question" and "Following up." They tell the reader nothing, and they are impossible to find later. Skip false urgency too. In one small trial in the Cochrane review, "Action Required" did no better than a plain reminder as a subject line.
 
-Advice about the ideal number of words in a subject line mostly comes from companies that sell email software, and it conflicts. One [analysis of about 40 million emails by Boomerang](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/) favored three or four words. [Another by Backlinko and Pitchbox](https://backlinko.com/email-outreach-study), covering 12 million outreach emails, found longer subject lines did better. Clear beats either.
+Advice about the ideal number of words in a subject line mostly comes from companies that sell email software, and it conflicts. Boomerang's analysis of about 40 million emails favored three or four words. [Another by Backlinko and Pitchbox](https://backlinko.com/email-outreach-study), covering 12 million outreach emails, found longer subject lines did better. Aim for clear and ignore the count.
 
 ## Keep it short, with everything they need
 
-Short emails did better in both controlled comparisons I found. As well as the 49-word test above, the [Cochrane review](https://doi.org/10.1002/14651858.MR000008.pub5) reported that a brief cover letter beat a detailed one for electronic questionnaires.
+Short emails did better in both controlled comparisons we found. As well as the 49-word test above, the [Cochrane review](https://doi.org/10.1002/14651858.MR000008.pub5) reported that a brief cover letter beat a detailed one for electronic questionnaires.
 
-Boomerang's data put the best response rates between 50 and 125 words, with very short emails doing worse. That is vendor data from people using a tool to track replies, so it shows a pattern among its customers and cannot show cause. It does match common sense: twelve words often leave out something the reader needs.
+Boomerang's data put the best response rates between 50 and 125 words, with very short emails doing worse. Its customers were tracking replies with its tool, so this shows a pattern among them and cannot show cause. It does match common sense: twelve words can leave out something the reader needs.
 
 A quick test: could the reader answer without asking you anything? If yes, stop adding. [How to write shorter emails](/blog/how-to-write-shorter-emails/) has a method for cutting.
 
@@ -172,14 +172,14 @@ And a version for someone you have never met:
 >
 > May I reuse question 6 from your 2025 survey in a student project, with credit?
 >
-> I'm a master's student studying local budgets, and yours is the clearest wording I've found. If you're not the right person to ask, a name would help just as much.
+> I'm a master's student studying local budgets, and yours is the clearest wording I've found. If someone else looks after the survey now, could you tell me who?
 >
 > Thank you,
 > Rosa
 
 ## When good writing is not enough
 
-You can do all of this and still hear nothing. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), people replied to about a quarter of their email when they received little, and under 5 percent at around 100 emails a day. Some of that extra mail needed no answer, and this was not workplace data, but a crowded inbox is outside your control.
+You can do all of this and still hear nothing. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), the share of email that people answered fell from about a quarter on light days to under 5 percent at around 100 emails a day. Plenty of mail needs no answer, and these were not work accounts, but a crowded inbox is outside your control.
 
 Email may also be the wrong channel. In a [2021 set of experiments](https://doi.org/10.1177/19485506211063259), people asking for help did better face to face than through any other channel, and they underestimated how big that advantage was. If you need a favor, a hard decision or a fast answer, walk over or call.
 
@@ -195,15 +195,15 @@ Before you press send, ask:
 4. Is there a date, with a reason?
 5. Does the subject line name the topic and the action?
 
-Fix the first "no" you reach, then send it. There are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Fix any "no", starting with the first, then send it. There are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 
-- Blair, C. A., Thompson, L. F., & Wuensch, K. L. (2005). [Electronic Helping Behavior: The Virtual Presence of Others Makes a Difference](https://doi.org/10.1207/s15324834basp2702_8). Basic and Applied Social Psychology, 27(2), 171-178.
+- Scaffidi Abbate, C., Misuraca, R., Vaccaro, C., Roccella, M., Vetri, L., & Miceli, S. (2022). [Prosocial priming and bystander effect in an online context](https://doi.org/10.3389/fpsyg.2022.945630). Frontiers in Psychology, 13, 945630.
+- Blair, C. A., Thompson, L. F., & Wuensch, K. L. (2005). [Electronic Helping Behavior: The Virtual Presence of Others Makes a Difference](https://doi.org/10.1207/s15324834basp2702_8). Basic and Applied Social Psychology, 27(2), 171-178. (Abstract read.)
 - Rogers, T., & Lasky-Fink, J. (2023). [When Writing for Busy Readers, Less Is More](https://behavioralscientist.org/when-writing-for-busy-readers-less-is-more/). Behavioral Scientist.
 - Edwards, P. J., et al. (2023). [Methods to increase response to postal and electronic questionnaires](https://doi.org/10.1002/14651858.MR000008.pub5). Cochrane Database of Systematic Reviews.
 - Sarrafzadeh, B., et al. (2019). [Characterizing and Predicting Email Deferral Behavior](https://doi.org/10.1145/3289600.3291028). Proceedings of WSDM '19. (Abstract read.)
-- Giurge, L. M., & Bohns, V. K. (2021). [You don't need to answer right away! Receivers overestimate how quickly senders expect responses to non-urgent work emails](https://lbsresearch.london.edu/id/eprint/1928/). Organizational Behavior and Human Decision Processes, 167.
 - Kooti, F., Aiello, L. M., Grbovic, M., Lerman, K., & Mantrach, A. (2015). [Evolution of Conversations in the Age of Email Overload](https://arxiv.org/abs/1504.00704). Proceedings of WWW '15.
 - Roghanizad, M., & Bohns, V. K. (2021). [Should I Ask Over Zoom, Phone, Email, or In-Person? Communication Channel and Predicted Versus Actual Compliance](https://doi.org/10.1177/19485506211063259). Social Psychological and Personality Science, 13(7). (Abstract read.)
 - Moore, A. (2016). [7 Tips for Getting More Responses to Your Emails](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/). Boomerang. (Vendor data.)

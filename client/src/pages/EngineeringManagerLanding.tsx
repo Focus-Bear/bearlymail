@@ -18,6 +18,7 @@ import {
 
 import { LANDING_STYLES } from './Landing.styles';
 import { useLandingFonts } from './useLandingFonts';
+import { useScrollToLinkedSection } from './useScrollToLinkedSection';
 
 /**
  * Role-specific landing page for engineering managers. Reuses every shared
@@ -28,6 +29,7 @@ import { useLandingFonts } from './useLandingFonts';
  */
 const EngineeringManagerLanding: React.FC = () => {
   useLandingFonts();
+  useScrollToLinkedSection();
 
   return (
     <div className="bearlymail-landing">

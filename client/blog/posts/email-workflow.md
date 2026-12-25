@@ -16,17 +16,17 @@ faq:
   - q: "What is an email workflow?"
     a: "It is the fixed path a message follows from arrival to archive. A simple version has five stages: capture, triage, act, wait and archive. The term is also used in marketing for automated campaign sequences sent to customers. This article is about the personal kind, meaning how you handle the email you receive."
   - q: "What is the best email workflow?"
-    a: "The one with the fewest stages you will keep using. For most people that means set times for checking mail, one quick sorting pass, a single action list, a single waiting list and one archive. Add a stage only when you can name the messages that keep falling through the current ones."
+    a: "The one with the fewest stages you will keep using. A good first version has set times for checking mail, one quick sorting pass, a single action list, a single waiting list and one archive. Add a stage only when you can name the messages that keep falling through the current ones."
   - q: "Can I fully automate my email?"
     a: "No, and it is risky to try. Rules handle predictable mail well, such as receipts, newsletters and system notifications. They cannot tell whether a new situation matters. Automate the sorting and storing of routine mail, keep the decisions and the sending of replies in your own hands, and review what the rules moved every week."
-  - q: "Do email rules run when my computer is off?"
-    a: "Outlook's server-side rules do, because they run on the mail server. Client-side rules need classic Outlook to be open and signed in. New Outlook and Outlook on the web only create server-side rules, so if you build your rules there you do not need to think about the difference."
+  - q: "Which part of my email should I automate first?"
+    a: "Mail that arrives in a predictable form and can wait a day: newsletters, receipts and routine alerts from tools. Make one rule for the noisiest sender, look at what it catches for a week, then add the next. Leave out anything that can carry a deadline, a meeting change, a complaint or a problem with a payment."
   - q: "How many filters or rules should I have?"
     a: "Start with three to five and add one when the same manual step annoys you repeatedly. There is no ideal number. What matters is that you can remember what each rule does. If you find mail in a folder and cannot say how it got there, you have too many."
 quote: "Whole-email templates sound great, and I can hardly ever use one as written. Snippets I use constantly: a link, a line or two of text. The typing was never the slow bit. The slow bit is going off to find a link and coming back with no idea what I was saying."
 cta:
   heading: "Automate the sorting and keep the decisions"
-  text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and nothing is sent until you press send."
+  text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and a draft waits until you press send."
   inline: "Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail scores each email from 0 to 100, lets anything at 75 or above through at once, and delivers the rest in batches two to four times a day."
 ---
 
@@ -46,11 +46,11 @@ If you only have five minutes, build one rule for your noisiest newsletter using
 
 The rule that holds it together: **every message is in one stage at a time.** In a messy inbox all five stages sit in one pile, and you reread everything because nothing tells you which stage a message has reached.
 
-If you prefer to choose a method before building anything, start with [how to choose an email management system](/blog/email-management-system/). What follows works with most of them.
+If you would rather choose a method first, see [how to choose an email management system](/blog/email-management-system/). What follows works with most of them.
 
 ## Stage 1: Capture. Keep routine mail out of the inbox
 
-The cheapest email to process is one that never reaches your inbox. Look at your last 50 messages and mark the ones you did not need to see on arrival. They usually fall into a few groups: newsletters, receipts, calendar notices, and alerts from tools.
+The cheapest email to process is one that never reaches your inbox. Look at your last 50 messages and mark the ones you did not need to see on arrival. Expect a few groups to keep coming up: newsletters, receipts, "Accepted" replies to meeting invitations, and alerts from tools.
 
 **In Gmail,** build a filter from an example:
 
@@ -61,7 +61,7 @@ The cheapest email to process is one that never reaches your inbox. Look at your
 
 These steps are for Gmail on a computer ([Gmail Help](https://support.google.com/mail/answer/6579?hl=en)).
 
-**In new Outlook,** right-click a message, hover over "Rules", select "Create rule" and choose a folder. "More options" lets you add conditions and exceptions ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook)). One limit to know: new Outlook does not support rules for third-party accounts such as Gmail, so set those up with the provider. For ready-made recipes, see [12 Gmail filters](/blog/best-gmail-filters/) and [10 Outlook rules](/blog/best-outlook-rules/).
+**In new Outlook,** right-click a message, hover over "Rules", select "Create rule" and choose a folder. "More options" lets you add conditions and exceptions ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook)). One limit to know: if you read Gmail, Yahoo or iCloud mail in new Outlook, its rules do not cover that account. Use the provider's own filters instead. For ready-made recipes, see [12 Gmail filters](/blog/best-gmail-filters/) and [10 Outlook rules](/blog/best-outlook-rules/).
 
 For mail you never read at all, unsubscribing beats filtering.
 
@@ -72,17 +72,17 @@ Triage is a fast pass over what is left, done at times you choose. Each message 
 You can speed up the pass without automating the decision:
 
 - **Let the app pre-sort.** Gmail's Priority Inbox puts important and unread mail in its own section, and Outlook's Focused Inbox splits likely important mail from the rest.
-- **Use one-click bundles.** Outlook Quick Steps apply several actions at once, for example move to a folder and mark as read. In new Outlook, go to the Home tab, open the drop-down next to "Quick steps" and select "Create new quick step". You can assign a shortcut from Ctrl+Shift+1 to Ctrl+Shift+9 ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook)). Quick Steps cannot be undone with Ctrl+Z, so test yours on something unimportant.
+- **Use one-click bundles.** Outlook Quick Steps apply several actions at once, for example move to a folder and mark as read. In new Outlook, go to the Home tab, open the drop-down next to "Quick steps" and select "Create new quick step". Give it a shortcut, Ctrl+Shift+1 to 9, if you want one ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook)). There is no undo for a Quick Step, so try a new one on a message you do not care about.
 - **Use the keyboard.** In Gmail, turn on keyboard shortcuts in settings, then `e` archives, `l` opens the label menu and `r` replies ([Gmail Help](https://support.google.com/mail/answer/6594?hl=en)).
 
-Between sessions, close the tab and turn off alerts, so that new mail waits for the next pass.
+Between sessions, close the tab and turn off alerts, so that new mail waits for the next pass. If a boss or client sometimes needs you within the hour, agree on a phone call or a chat message for that.
 
 ## Stage 3: Act. Make the common replies cheap
 
 This stage is your work, so automation can only trim the edges.
 
-1. **Templates.** If you have typed the same answer three times, save it. Both Gmail and Outlook have a templates feature. To find your first one, scan your last 30 sent emails for a sentence that keeps coming back.
-2. **A single action list.** One label, one folder or one task app. The options are compared in [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
+1. **Templates.** If you have typed the same answer three times, save it. Both Gmail and Outlook have templates. Gmail's work on a computer only, and you have to turn them on under Settings, "See all settings", "Advanced" ([Gmail Help](https://support.google.com/mail/answer/14864208?hl=en)). To find your first one, scan your last 30 sent emails for a sentence that keeps coming back, or borrow from our [templates for common replies](/blog/email-templates-for-common-replies/).
+2. **A single action list.** One label, one folder or one task app. If you are torn between them, read [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
 3. **Send and archive together.** Gmail can show a "Send & Archive" button: Settings, "See all settings", then the "Send and Archive" section ([Google Workspace Learning Center](https://support.google.com/a/users/answer/9282734?hl=en)). One click finishes the reply and moves the thread to stage 5.
 
 Be careful about automatic replies. A canned message triggered by a rule goes out whether or not it fits. Drafts that wait for your approval are a safer use of automation.
@@ -93,17 +93,17 @@ Be careful about automatic replies. A canned message triggered by a rule goes ou
 
 A thread enters this stage when the next move belongs to someone else. It leaves when they reply or when you chase them.
 
-- **Label it when you send it.** Create a Waiting label or folder and make applying it part of sending.
-- **Turn on Gmail's Nudges.** Under Settings, "See all settings", "General", the option "Suggest emails to follow up on" brings back sent emails that may need a chase ([Gmail Help](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). Gmail decides which ones, so treat it as a safety net and not as your list.
+- **Label it when you send it.** Create a Waiting label or folder and make applying it part of sending. In Gmail you can do that while you write, under "More options", then "Label" ([Gmail Help](https://support.google.com/mail/answer/118708?hl=en)).
+- **Turn on Gmail's Nudges.** Under Settings, "See all settings", "General", the option "Suggest emails to follow up on" brings back sent emails that may need a chase ([Gmail Help](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). Conversation view has to be on. Gmail decides which emails to show, so keep your own Waiting list as well.
 - **Snooze with a date.** Snoozing your own sent thread to Thursday is a simple reminder to check on Thursday. Snooze exists in Gmail and new Outlook, and is not supported in classic Outlook ([Microsoft Support](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook)).
 
 More methods are in [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 
 ## Stage 5: Archive. One place, found by search
 
-Archiving should take one key and no thought. A study of 345 users of an email client at IBM found that people with complex folder structures were [no more successful at finding messages again](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), and that search and threading supported more effective finding. That is one company and one program, but it is reason enough to skip the tree of 40 folders.
+Archiving should take one key and no thought. You do not need a tree of 40 folders to find things again. [The research on folders and search](/blog/email-folders-vs-search/) suggests that elaborate filing does not help.
 
-If you need project labels for shared work or compliance, let a rule apply them at stage 1, when the criteria are clear, and not by hand at the end.
+If you do need labels, for shared projects, compliance or records you must keep, let a rule apply them at stage 1, when the criteria are clear, and not by hand at the end.
 
 <!-- cta -->
 
@@ -129,7 +129,7 @@ If you need project labels for shared work or compliance, let a rule apply them 
 | Wait | Only for disputed invoices | You |
 | Archive | Already archived by the filter | Filter |
 
-Only filter senders whose timing you know. An invoice from a new supplier should reach your inbox.
+Only filter senders whose timing you know. An invoice from a new supplier should reach your inbox, and so should anything that says "overdue" or "payment failed", because Friday may be too late. In Gmail, adding `-overdue` to the filter's search [leaves out mail with that word](https://support.google.com/mail/answer/7190?hl=en). In Outlook, add an exception to the rule.
 
 ### Tool notifications
 
@@ -137,13 +137,13 @@ Only filter senders whose timing you know. An invoice from a new supplier should
 | --- | --- | --- |
 | Capture | A rule moves routine alerts to one folder; alerts that mention you by name stay in the inbox | Rule with an exception |
 | Triage | Skim the folder once a day by subject line | You |
-| Act, wait | Rarely needed | |
+| Act, wait | Rarely needed | You, if at all |
 | Archive | Delete or archive the lot after the skim | You |
 
 ## Where automated workflows go wrong
 
 - **Rules that hide important mail.** A filter on the word "invoice" will also catch "I never received your invoice". Filter by sender first and by keyword only when you must.
-- **Rules that only run sometimes.** In classic Outlook, rules with certain conditions or actions, such as playing a sound, are client-side: they do not run until you sign in to classic Outlook. New Outlook and Outlook on the web support server-side rules only, and those run whether or not you are signed in ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook)).
+- **Rules that only run sometimes.** In classic Outlook, some conditions and actions make a rule client-side, such as looking for words in the body, marking mail as read or playing a sound. Those rules wait until you sign in to classic Outlook. New Outlook and Outlook on the web make server-side rules only, which run whether or not you are signed in ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook)).
 - **Automating before you have a habit.** If you have not done the step by hand at least five times in the same way, you do not know the rule yet.
 - **Never checking.** Put five minutes on Friday to skim everything your rules moved. Fix or delete any rule that caught something it should not have.
 
@@ -164,10 +164,12 @@ Run it for two weeks before adding anything. When a manual step starts to annoy 
 
 - Google (n.d.). [Create rules to filter your emails](https://support.google.com/mail/answer/6579?hl=en). Gmail Help.
 - Google (n.d.). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
-- Google (n.d.). [Gmail productivity tips](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
-- Google (n.d.). [Nudges and other general Gmail settings](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop). Gmail Help.
+- Google (n.d.). [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
+- Google (n.d.). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
+- Google (n.d.). [Create a template in Gmail](https://support.google.com/mail/answer/14864208?hl=en). Gmail Help.
+- Google (n.d.). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
+- Google (n.d.). [Reply to messages in Gmail](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) (Nudges). Gmail Help.
 - Microsoft (n.d.). [Manage email messages by using rules in Outlook](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). Microsoft Support.
 - Microsoft (n.d.). [Edit or fix a broken rule in Outlook](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook). Microsoft Support.
 - Microsoft (n.d.). [Automate common or repetitive tasks with Quick Steps in Outlook](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook). Microsoft Support.
 - Microsoft (n.d.). [Feature comparison between new Outlook and classic Outlook](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook). Microsoft Support.
-- Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.

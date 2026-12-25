@@ -16,7 +16,7 @@ faq:
   - q: "What folders do I need for GTD email?"
     a: "Two for action and one or more for reference. David Allen suggests an Action folder for emails that need more than two minutes of your time, and a Waiting For folder for things you expect from others. Put an @ or hyphen in front of the names so they sort to the top. Everything else is archive or reference."
   - q: "What is the difference between processing and doing email?"
-    a: "Processing is deciding what each message means and where it goes. Doing is the work the message asks for. In GTD you process the inbox to empty, finishing only what takes under two minutes, then do the longer work from your Action list. Mixing the two is why many email sessions run long and end with a full inbox."
+    a: "Processing is deciding what each message means and where it goes. Doing is the work the message asks for. In GTD you process the inbox to empty, finishing only what takes under two minutes, then do the longer work from your Action list. Mix the two and a session can run for an hour and still end with a full inbox."
   - q: "Should I keep GTD actions in email or in a task manager?"
     a: "Use email folders if most of your work arrives by email, because setup is quick and the message stays attached. Use a task manager if work also comes from meetings, chat and your own ideas, so you have one list to trust. Avoid splitting actions between both without a rule about which holds what."
   - q: "How often should I empty my inbox in GTD?"
@@ -31,7 +31,9 @@ cta:
 
 To use Getting Things Done for email, treat your inbox as a place where messages get decided, then move on. Delete or file what needs nothing, finish anything that takes under two minutes, and put the rest into one of two folders: @Action for work that is yours, and @Waiting For for things you expect from other people. Then review those folders on a schedule.
 
-Setting it up in Gmail or Outlook takes about 15 minutes, and the steps are below. Keeping it going takes a five-minute look at @Action each day and a longer review each week. Skip those and the folders fill up with things you have forgotten.
+Creating the folders in Gmail or Outlook takes about 15 minutes, and the steps are below. Clearing the mail you already have takes longer. After that, plan on a five-minute look at @Action each day and a longer review each week. Skip those and the folders fill up with things you have forgotten.
+
+Choose GTD if you sort your mail well enough and then lose track of what you promised, or if tasks also reach you from meetings, calls and chat. If the pile itself is the problem, do an [email triage](/blog/email-triage/) pass first. For a quick choice on each message and no lists to maintain, use [the 4 Ds](/blog/4-ds-of-email-management/).
 
 ## How GTD applies to email
 
@@ -45,7 +47,7 @@ Getting Things Done, or GTD, is David Allen's personal productivity method. The 
 | Reflect | You review the action folders often enough to trust them |
 | Engage | You do the work, chosen from the list and not from the inbox |
 
-Allen has written about email specifically. In [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf), a short paper from 2008, he says inboxes should be processing stations and not storage bins. He is also clear that an empty inbox does not mean the work in your emails is finished. It means you have decided what each message is. The folders and two-minute advice below follow that paper. The Gmail and Outlook steps and the timings are ours.
+Allen has written about email specifically. In [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf), a short paper from 2008, he says inboxes should be processing stations and not storage bins. He is also clear about what an empty inbox proves. Every message has been decided on, and the work itself may still be waiting. The folders and two-minute advice below follow that paper. The Gmail and Outlook steps and the timings are ours.
 
 ## Processing vs doing: the distinction that makes it work
 
@@ -72,7 +74,7 @@ This holds emails where the next move belongs to someone else: things you delega
 
 Everything you want to keep that needs no action. Allen suggests a single, flat, alphabetical list of folders by topic, theme or person, and advises against nested folders you have to click open. He also notes that search can find almost anything by keyword.
 
-You can go simpler still and use one archive. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that complex folders did not help people find messages again any more successfully. We compare the options in [folders or search](/blog/email-folders-vs-search/).
+You can go simpler still, keep one archive and let search do the finding. We compare the two in [folders or search](/blog/email-folders-vs-search/).
 
 ### Optional: @Read
 
@@ -87,11 +89,11 @@ Gmail uses labels in place of folders. We suggest one-word names here, because y
 1. In the left sidebar, next to Labels, click **Create new label**. Name it `Action` and click **Create**. Repeat for `Waiting`. ([Google's label instructions](https://support.google.com/mail/answer/118708?hl=en))
 2. Click **Settings** and choose **Multiple inboxes** as the inbox type, then **Customize**. ([Google's guide to multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en))
 3. Add a section with the search `label:action` and the name "Action". Add a second with `label:waiting` and the name "Waiting for". Save your changes.
-4. Click **Settings**, then **See all settings**, and turn on **Keyboard shortcuts**.
+4. Click **Settings**, then **See all settings**. Select **Keyboard shortcuts on** and click **Save Changes**.
 
-Your action lists now appear on the same screen as your inbox, so nothing needs an @ to be seen. Multiple inboxes can only be set up on a computer.
+Your action lists now appear on the same screen as your inbox, so nothing needs an @ to be seen. This works in a browser on a computer. The phone apps do not offer multiple inboxes.
 
-To process a message, press `l` to label it, then `e` to archive it ([shortcut list](https://support.google.com/mail/answer/6594?hl=en)). It leaves the inbox and stays in its section. When the work is done, remove the label.
+To process a message, open it, press `l` and choose the label, then press `e` to archive it ([shortcut list](https://support.google.com/mail/answer/6594?hl=en)). In the inbox list, press `x` first to select it. The message leaves the inbox and stays in its section until you remove the label, so take the label off when the work is done.
 
 Google describes a close cousin of this setup in its own [Gmail productivity tips](https://support.google.com/a/users/answer/9282734?hl=en), with labels called action, follow-up and later. For more on labels, see [our Gmail labels guide](/blog/gmail-labels/).
 
@@ -102,17 +104,17 @@ You can do this with folders, or with flags and Microsoft To Do. Choose one.
 ### Option A: folders
 
 1. Create two mail folders called `@Action` and `@Waiting For`.
-2. Create a Quick Step for each. In new Outlook, on the **Home** tab, open the menu next to **Quick steps** and select **Create new quick step**. Name it, choose the action that moves the message to your folder, and assign a shortcut if you like. ([Microsoft's instructions](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook), which also cover classic Outlook)
+2. Create a Quick Step for each. In new Outlook, on the **Home** tab, open the menu next to **Quick steps** and select **Create new quick step**. Name it, choose the action that moves the message to your folder, assign a shortcut if you like, and select **Save**. ([Microsoft's instructions](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook), which also cover classic Outlook)
 3. Send everything else to **Archive**.
 
-Quick Steps cannot be undone with Ctrl+Z, so test yours on an unimportant message first.
+There is no undo for a Quick Step, not even Ctrl+Z. Try each one on a message that does not matter before you rely on it.
 
 ### Option B: flags and To Do
 
 1. Flag any message that needs action, then archive it.
 2. Open Microsoft To Do and find the **Flagged email** list. Each flagged message [appears there as a task](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), with a link back to the email.
 3. Rename the task to the next action, and add a due date if there is a real one.
-4. Create a separate list for things you are waiting for.
+4. Create a separate list for things you are waiting for, and add those yourself.
 
 Option B gives you proper task names and dates. It works only with mailboxes hosted by Microsoft, and flags in shared mailboxes do not sync.
 
@@ -129,24 +131,34 @@ Start at one end and take every message in order.
 5. **Is someone else better placed?** Forward it and file it in @Waiting For.
 6. **Otherwise,** move it to @Action.
 
-Step 3 is where GTD differs from simple sorting. Compare these:
+GTD asks about two minutes before it asks about other people. If you often end up doing everyone's small jobs, swap steps 4 and 5.
+
+Step 3 is where GTD asks for more than sorting does. Compare these:
 
 | Vague reminder | Next action |
 | --- | --- |
 | Lease renewal | Call Omar to ask about the notice period |
-| Conference | Check March dates with Ines, then reply |
+| Conference | Ask Ines which dates in March she can do |
 | Q2 report | Draft the two-paragraph summary |
 | Website feedback | List the three changes I agree with |
 
 Allen notes that some people edit the subject lines of stored emails to show the action. If your email app does not allow that, use a task name or a note.
 
-There is indirect evidence for being this specific. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts during other tasks, and making a specific plan removed the effect. Those studies did not involve email, so they are a reason to try the habit and not proof of it.
+### Why the next action has to be specific
+
+There is some evidence behind this step. In 2011, E. J. Masicampo and Roy Baumeister published [a set of lab experiments on unfinished goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). An open goal kept interrupting people's thoughts while they read an unrelated text, and in another experiment it hurt their scores on word puzzles. When people were allowed to plan exactly how they would reach the goal, the interference stopped, with the goal itself still not met. The plan had to be meant. Those who later carried it out were the ones whose minds had gone quiet.
+
+Two cautions apply. Most of the participants were students, and there was no inbox in sight, so this is a reason to try the habit and not proof that it works for email. And it was the plan that helped, not the filing. Dragging a message into @Action only moves it. "Call Omar about the notice period, Thursday after lunch" is a plan.
 
 <!-- quote -->
 
 ## The review that keeps it alive
 
-Allen warns about this directly: once emails are out of the inbox, they are out of sight, and an action folder nobody reviews starts to worry you. Two short reviews prevent that.
+Allen warns about this directly: once emails are out of the inbox, they are out of sight, and an action folder nobody reviews starts to worry you.
+
+It is an old problem. In a [study of 20 office workers published in 1996](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html), five had tried keeping unfinished mail in an "action" or "to do" folder. Four gave it up, because they had to remember to go and open it. The fifth had arranged her mailbox so that the folder sat directly above her first new message, and she saw it every time she read her mail. That is five people at one software company, long ago, but the lesson is cheap to apply. Put @Action where you will see it without trying. The Gmail setup above does that. In Outlook, the @ should keep it near the top of your folder list.
+
+Then protect two short reviews.
 
 **Daily, five minutes.** Open @Action before you open your inbox. Choose up to three things you will work on today.
 
@@ -158,33 +170,41 @@ Allen warns about this directly: once emails are out of the inbox, they are out 
 
 If you miss a week, do the review on the next day you can. Do not wait for the usual day.
 
-## Where GTD email struggles
+## Where GTD email struggles, and what to do
 
 **High volume.** GTD assumes you will decide about every message. At several hundred a day, that alone is a job. Filter and unsubscribe first.
 
 **No built-in priority.** @Action is a flat list. With 40 emails in it, picking three is hard. Use the scoring approach in [how to prioritize emails](/blog/how-to-prioritize-emails/).
 
-**Out of sight, out of mind.** If moving an email to a folder means you will never think of it again, folders are the wrong container. Keep actions visible on the main screen, as in the Gmail setup, or in a task app with reminders.
+**A folder cannot remind you.** If you still never open @Action after two weeks of trying, move your actions to a task app that can send you a reminder.
 
-**Two lists.** If you already use a task manager, an @Action folder gives you a second place to check. Send emails to the task manager and use the folder only as storage. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) covers that handover.
+**Two lists.** If you already use a task manager, an @Action folder gives you a second place to check. Send emails to the task manager and use the folder only as storage. For the handover itself, see [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
 
-If you want a lighter method, the [4 Ds of email management](/blog/4-ds-of-email-management/) use nearly the same decisions without the folders and reviews. You can compare more in [inbox systems](/blog/category/inbox-systems/).
+You can compare GTD with lighter methods in [inbox systems](/blog/category/inbox-systems/).
 
-## Set it up in 15 minutes
+## Set it up today, clear the backlog later
 
-1. Create the two action folders or labels.
-2. Archive everything in your inbox older than two weeks.
-3. Process the rest, one message at a time, with the six questions above.
-4. Put a daily five-minute review and a weekly 20-minute review on your calendar.
-5. Tomorrow, open @Action before your inbox.
+Keep the two jobs apart, or the backlog will swallow the setup.
 
-If you only have five minutes now, create the two folders and move your three oldest open requests into them, each with a next action written down. Run the setup for two weeks before you add anything. Allen's own advice is to use the simplest approach you can get by with.
+**In the first 15 minutes:**
+
+1. Create the two action folders or labels, with their Gmail sections or Outlook Quick Steps.
+2. Move your three oldest open requests into them, each with a next action written down.
+3. Put a daily five-minute review and a weekly 20-minute review on your calendar.
+
+**Over the next few days:**
+
+1. Clear the old mail first. Scroll back past two weeks, skim the senders and subjects, move what still needs you into a folder, and archive the others.
+2. If you did that in bulk with Gmail's `older_than:14d` search, it may have swept up an old thread with a new reply. Search `in:archive newer_than:14d` right afterward, select anything live and click **Move to Inbox**.
+3. Then take the last two weeks through the six steps above, one message at a time. At 30 seconds each, 100 messages need 50 minutes, plus any two-minute replies, so split them over a few sessions.
+
+From tomorrow, open @Action before your inbox. Run the setup for two weeks before you add anything. Allen's own advice is to use the simplest approach you can get by with.
 
 ## Sources
 
 - Allen, D. (2008). [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf). David Allen Company.
 - Getting Things Done. [What is GTD?](https://gettingthingsdone.com/what-is-gtd/)
-- Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.
 - Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
-- Google. [Create labels to organize Gmail](https://support.google.com/mail/answer/118708?hl=en), [Multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en), [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en) and [Gmail productivity tips](https://support.google.com/a/users/answer/9282734?hl=en).
+- Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI 1996, 276-283.
+- Google. [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en), [Manage your emails with multiple inboxes](https://support.google.com/mail/answer/9694882?hl=en), [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en) and [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en).
 - Microsoft Support. [Automate repetitive tasks with Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook) and [Using Microsoft To Do with flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook).

@@ -10,39 +10,39 @@ takeaways:
   - "Gmail suits inbox zero because archiving is one key and archived mail stays searchable."
   - "Turn on four things first: keyboard shortcuts, Send & Archive, auto-advance and a longer Undo Send."
   - "Give each email one decision: archive, reply, label, snooze or delete. Then it leaves the inbox."
-  - "Move an old backlog out with one search and one archive. You do not have to read it first."
+  - "Move an old backlog out with one search and one archive, then check that no recent reply went with it."
   - "Empty is a state to reach at the end of a session. It is not something to defend all day."
 faq:
   - q: "How do I get to inbox zero in Gmail?"
-    a: "Archive everything older than two weeks with one search, in:inbox older_than:14d, then process what is left from the top. Give each message one decision: archive it, reply and archive, label it for action, snooze it, or delete it. Turn on keyboard shortcuts and Send & Archive first, because both cut the clicks per message."
+    a: "Look through mail older than two weeks for anything still live, then archive it with one search, in:inbox older_than:14d. Process what is left from the top. Give each message one decision: archive it, reply and archive, label it for action, snooze it, or delete it. Turn on keyboard shortcuts and Send & Archive first, because both cut the clicks per message."
   - q: "What is email bankruptcy in Gmail?"
-    a: "It means clearing a backlog you will never answer, usually by archiving it all, and telling people if they need to know. In Gmail, search in:inbox older_than:1m, tick Select, click the link to select all matching conversations, then click Archive. Nothing is deleted, so anything important can still be found with search."
+    a: "It means clearing a backlog you will never answer, usually by archiving it all, and telling people if they need to know. In Gmail, search in:inbox older_than:14d, select all the results and click Archive. Then search in:archive newer_than:14d and move back any live conversation that went with them. Nothing is deleted, so search can still find the rest."
   - q: "Where do emails go when you archive them in Gmail?"
     a: "They leave the inbox and stay in All Mail. On a computer, find that under More in the left menu, or search with in:archive. Any labels stay attached. If somebody replies to an archived conversation, it returns to your inbox, so archiving does not mean you will miss the answer."
   - q: "Does inbox zero mean having no emails?"
-    a: "It means no undecided emails in the inbox. The messages still exist in your archive, under labels such as action or waiting, or in snooze. The term came from a series by Merlin Mann in 2006, and it is often explained as being about how much of your attention the inbox holds, not the message count."
+    a: "It means no undecided emails in the inbox. The messages still exist in your archive, under labels such as action or waiting, or in snooze. The term comes from articles Merlin Mann wrote in 2006. He said in 2020 that it has been misunderstood, and that he does not keep his own inbox empty."
   - q: "How long does inbox zero take each day?"
-    a: "It depends on your volume, and there is no reliable average. Google's own tips suggest setting aside 30 minutes in the morning to triage. Try two fixed sessions for a week and time them. If you cannot reach empty in that time, reduce what arrives before you add more sessions."
+    a: "We know of no reliable average, because it varies with how much mail you get. Google's own tips suggest setting aside 30 minutes in the morning to triage. Try two fixed sessions for a week and time them. If you cannot reach empty in that time, reduce what arrives before you add more sessions."
 quote: "Ten minutes a day is how I get long projects done, and an old backlog is a long project wearing an inbox costume. Ten minutes doesn't scare me off, and stopping before I'm finished makes it easier to start again the next day."
 cta:
   heading: "Get to zero at set times, then stop"
-  text: "BearlyMail holds non-urgent email and delivers it in batches two, three or four times a day. You process what has arrived, then leave it until the next delivery. High-scoring mail and new replies on threads you starred still come through right away."
+  text: "In BearlyMail you pick two, three or four times a day, and mail that can wait is held until then. You process what has come in, then leave it until the next delivery. High-scoring mail and new replies on threads you starred still come through right away."
   inline: "Every one of those decisions is still yours to make. BearlyMail does a first pass on top of Gmail, scoring each email from 0 to 100 and sorting it into categories, so you start with some idea of what needs your judgment."
 ---
 
 To reach inbox zero in Gmail, archive the old backlog in one action, then give every remaining email a single decision that takes it out of the inbox: archive, reply, label, snooze or delete. Four settings make this quick enough to repeat daily. The setup takes about 15 minutes.
 
-Inbox zero in Gmail is easier than in most mail systems for one reason. Archiving takes a single key, and archived mail stays searchable. You can clear a message without deciding where to file it.
+Gmail suits the method for one reason. Archiving takes a single key, and archived mail stays searchable, so you can clear a message without deciding where to file it.
 
-If you want the history and the arguments about the method, read [what inbox zero really means](/blog/inbox-zero/). This guide is the Gmail version: which buttons, in which order.
+[Merlin Mann](https://en.wikipedia.org/wiki/Merlin_Mann) came up with the name in 2006. For the history and the arguments about the method, read [what inbox zero really means](/blog/inbox-zero/). This guide is the Gmail version: which buttons, in which order.
 
 ## Step 1: Change four Gmail settings
 
-Do these on a computer. In Gmail, click **Settings**, then **See all settings**.
+Do these on a computer. In Gmail, click **Settings**, then **See all settings**. Shortcuts, Send & Archive and Undo Send are all on the page that opens, so you can change the three together. Then click **Save Changes** at the bottom, or none of it sticks.
 
 ### Keyboard shortcuts
 
-Scroll to "Keyboard shortcuts", select **Keyboard shortcuts on** and click **Save Changes**. You need [six keys](https://support.google.com/mail/answer/6594?hl=en) for this method:
+Under "Keyboard shortcuts", choose **Keyboard shortcuts on**. You need [six keys](https://support.google.com/mail/answer/6594?hl=en) for this method:
 
 | Key | What it does |
 | --- | --- |
@@ -55,7 +55,7 @@ Scroll to "Keyboard shortcuts", select **Keyboard shortcuts on** and click **Sav
 
 ### Send & Archive
 
-In the "Send and Archive" section, select [**Show "Send & Archive" button in reply**](https://support.google.com/a/users/answer/9282734?hl=en) and save. When you reply with this button, Gmail sends the message and archives the thread together. If the person answers, the thread comes back to your inbox.
+Under "Send and Archive", choose [**Show "Send & Archive" button in reply**](https://support.google.com/a/users/answer/9282734?hl=en). When you reply with this button, Gmail sends the message and archives the thread together. If the person answers, [the thread comes back to your inbox](https://support.google.com/mail/answer/6576?hl=en).
 
 If you change only one setting, make it this one. Without it, every reply leaves a finished thread behind for you to clear.
 
@@ -63,13 +63,13 @@ If you change only one setting, make it this one. Without it, every reply leaves
 
 Auto-advance controls what you see after you archive or delete an open message. You want the next message, not the list, because the list invites you to pick the easy ones.
 
-On a computer, the simplest way is to use two keys. With shortcuts on, `[` and `]` archive the open conversation and move to the next or previous one in a single press. There is also an "Auto-advance" option in the full settings, but Google's help pages do not say which tab it is on, so you may have to look for it.
+On a computer, open the **Advanced** tab in the full settings, choose **Enable** next to "Auto-advance" and save. Then go back to the **General** tab and choose the older conversation if you work from the top of your inbox down. Google's help pages skip this one, so the steps come from [Tom's Guide](https://www.tomsguide.com/computing/email/theres-a-hidden-gmail-feature-i-use-daily-and-it-drastically-cut-my-inbox-chaos). One key does the same job without the setting: with shortcuts on, `[` archives the open conversation and moves to the next. (`]` archives and goes to the previous one.)
 
-In the Android app, [Auto-advance](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) is in the general settings, with a choice of an older message, a newer message or the conversation list.
+In the Android app, [Auto-advance](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) is under **Settings** > **Inbox customizations** if you have the new menu that Google began rolling out in November 2026. If not, look in **General settings**.
 
 ### Undo Send
 
-Fast processing causes mistakes. Next to "Undo Send", set the [cancellation period](https://support.google.com/mail/answer/2819488?hl=en) to 30 seconds, the longest option, and save.
+Fast processing causes mistakes. Next to "Undo Send", set the [cancellation period](https://support.google.com/mail/answer/2819488?hl=en) to 30 seconds, the longest option. Save your changes before you leave the page.
 
 ## Step 2: Create three labels
 
@@ -79,22 +79,28 @@ Some email needs more than a quick reply. It has to go somewhere that is not the
 - `waiting`: someone owes you something
 - `read-later`: optional reading
 
-Google describes [a similar "zero inbox" setup](https://support.google.com/a/users/answer/9282734?hl=en) with labels called action, follow-up and later, each shown as its own section. To put yours on screen, follow the guide to [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/). To see them in the sidebar only, creating the labels is enough.
+To make one, go to the left sidebar, click [**Create new label**](https://support.google.com/mail/answer/118708?hl=en) next to "Labels", type the name and click **Create**. Our guide to [Gmail labels](/blog/gmail-labels/) covers colors and phones.
+
+Google suggests much the same in its own "zero inbox" tips, with labels for action, follow-up and later. It also gives every label a separate panel on the inbox page. If you would like that, set up [Gmail multiple inboxes](/blog/gmail-multiple-inboxes/). If the sidebar is enough for you, you are done.
 
 ## Step 3: Clear the backlog (or declare email bankruptcy)
 
 Do not process thousands of old messages one by one. If something from last spring were still urgent, you would probably have heard about it again.
 
-1. Search `in:inbox older_than:14d is:starred`. These are messages you once marked as mattering. Label the live ones `action` and remove the star from the rest.
-2. Search `in:inbox older_than:14d`.
-3. Tick **Select** above the list, then click the link that offers to [select all matching conversations](https://support.google.com/mail/answer/7401?hl=en).
-4. Click **Archive**.
+1. Search `in:inbox older_than:14d is:starred`. These are messages you once marked as mattering. Label the live ones `action` and remove the star from the others.
+2. Search `in:inbox older_than:14d newer_than:2m` and skim the subjects. Label any bill, booking or promise that is still open.
+3. Search `in:inbox older_than:14d` for the whole backlog.
+4. Check the **Select** box above the list. If there is more than one page, a notice appears with [a link to select every conversation](https://support.google.com/mail/answer/7401?hl=en). Click it.
+5. Click **Archive**.
+6. Search `in:archive newer_than:14d`. If a live thread was swept up, select it and click **Move to Inbox**.
+
+Do not skip step 6. Gmail [matches single messages and then shows the whole conversation](https://support.google.com/mail/answer/7190?hl=en), so a conversation that began in the fall and had a new message an hour ago still counts as older than 14 days. It gets archived with the others.
 
 Everything is still in All Mail. You have changed where it sits, and nothing else.
 
 When people do this to a backlog that contains real unanswered messages, it is called declaring email bankruptcy. The term is [usually credited to Lawrence Lessig](https://en.wikipedia.org/wiki/Email_bankruptcy), who wrote to his correspondents in 2004 to [apologize and say he could not respond](https://creditslips.org/2007/05/04/email_bankruptc/) to everything waiting for him. If you owe people replies, a short note is fair:
 
-> I'm behind on email and have archived older messages without answering them all. If you still need something from me, please reply to this and I'll deal with it first.
+> I'm behind on email and have archived older messages without answering them all. If one of them was yours and it still matters, reply here and I'll deal with it first.
 
 Send that only to people who are likely to be waiting. For when it is reasonable and what else to say, see [email bankruptcy](/blog/email-bankruptcy/).
 
@@ -111,14 +117,17 @@ You now have two weeks of mail or less. Open the first message and choose one li
 | Answerable in under two minutes | Reply with Send & Archive | `r` |
 | Real work | Label `action`, then archive | `l`, then `e` |
 | Waiting on someone | Label `waiting`, then archive | `l`, then `e` |
+| Good to read, no deadline | Label `read-later`, then archive | `l`, then `e` |
 | Relevant on a known day | Snooze to that day | `b` |
 
-Then take the next one. Two rules keep it moving:
+Then take the next one. If you are reading messages one after another, press `[` in place of `e`, and the next one opens by itself. When your reply asks for something, label the thread `waiting` before you send and archive it.
+
+Two rules keep it moving:
 
 - **Go in order.** Picking the pleasant ones leaves a sediment of difficult mail at the bottom.
 - **Do not start the work.** If a message needs an hour, label it. You are sorting.
 
-The two-minute cutoff comes from David Allen, whose reasoning is that [storing and re-reading a tiny task costs more](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) than finishing it. Google's version allows five minutes. Use the shorter one if you get a lot of mail, because 30 five-minute replies is a morning.
+The two-minute cutoff comes from David Allen. His argument is that [looking at a tiny task again later](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) takes longer than doing it now. Google's version allows five minutes. Use the shorter one if you get a lot of mail, because 30 five-minute replies take two and a half hours.
 
 <!-- cta -->
 
@@ -130,14 +139,14 @@ Everyone has a few. If you have opened one three times, the decision is probably
 - Snooze it to a specific time you have free, such as tomorrow at 9:30.
 - Say no.
 
-A specific plan may also help it stop nagging at you. In lab experiments with students, [making a concrete plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) removed the intrusive thoughts that the task otherwise caused. Those were not email studies, so take this as a reasonable idea to test.
+Naming a time may also stop the email from nagging at you in between. The research behind that is in [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
 
 ## Step 5: Keep it empty without watching it
 
 Reaching zero once is a cleanup. Repeating it is a routine.
 
 1. **Process at set times.** Two or three sessions a day is a good start. Close the tab between them.
-2. **Work from `action`, not the inbox.** Open the label when you sit down to do tasks. When a task is done, take the label off.
+2. **Work from `action`, not the inbox.** Open the label when you sit down to do tasks. When a task is done, take the label off: select the thread in that list and [press `y`](https://support.google.com/mail/answer/90559?hl=en).
 3. **Check `waiting` weekly.** Search `label:waiting older_than:7d` and chase what is late.
 4. **Add a filter when you archive the same sender three times running.** Let Gmail do it next time.
 
@@ -145,7 +154,7 @@ Expect to miss days. When you return to 200 messages, archive the oldest in bulk
 
 <!-- quote -->
 
-The evidence on set times is mixed. In one two-week experiment, 124 adults [reported less stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) in the week they limited checking to three times a day. A study of 40 office workers [found no evidence](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) that people who already batched their email were less stressed. If your job depends on quick replies, check more often and keep the one-decision rule.
+Research on set times is mixed. People in one experiment felt less stressed when they checked less often, but a study of office workers found that those who batched their email were no less stressed than anyone else. [Email batching](/blog/email-batching/) goes through both. If your job depends on quick replies, check more often and keep the one-decision rule.
 
 ## When inbox zero in Gmail is the wrong goal
 
@@ -157,13 +166,15 @@ The evidence on set times is mixed. In one two-week experiment, 124 adults [repo
 
 **When your volume is too high.** A steady 200 messages a day cannot all get careful decisions. Cut the inflow with [Gmail filters](/blog/best-gmail-filters/) and unsubscribing first.
 
+**When one step keeps beating you.** If you always stall in the same place, such as the backlog or the deciding, another Gmail setting may not help. [The best apps for reaching inbox zero](/blog/best-inbox-zero-apps/) are grouped by the step they fix.
+
 If the idea of zero makes you tense, you can use everything here except the target. An inbox of 15 decided messages works too.
 
 ## Try it with one session today
 
-1. Turn on shortcuts and Send & Archive (3 minutes).
+1. Change the settings from step 1 and save them (5 minutes).
 2. Create the three labels (2 minutes).
-3. Archive everything older than 14 days (2 minutes).
+3. Archive everything older than 14 days, with the checks in step 3 (8 minutes).
 4. Set a timer for 20 minutes and process from the top.
 
 Whatever is left when the timer ends, leave it. Tomorrow's session starts with a much shorter list. For more on each tool, browse the [Gmail category](/blog/category/gmail/).
@@ -173,12 +184,13 @@ Whatever is left when the timer ends, leave it. Tomorrow's session starts with a
 - Google (2026). [Tips to optimize your Gmail inbox](https://support.google.com/a/users/answer/9282734?hl=en). Google Workspace Learning Center.
 - Google (2026). [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en). Gmail Help.
 - Google (2026). [Change your Gmail settings (Android)](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid). Gmail Help.
+- Hill, K. (2026). [I discovered this hidden Gmail feature by accident](https://www.tomsguide.com/computing/email/theres-a-hidden-gmail-feature-i-use-daily-and-it-drastically-cut-my-inbox-chaos). Tom's Guide.
 - Google (2026). [Send or unsend Gmail messages](https://support.google.com/mail/answer/2819488?hl=en). Gmail Help.
 - Google (2026). [Delete messages in Gmail](https://support.google.com/mail/answer/7401?hl=en). Gmail Help.
 - Google (2026). [Archive Gmail messages](https://support.google.com/mail/answer/6576?hl=en). Gmail Help.
+- Google (2026). [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en). Gmail Help.
+- Google (2026). [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en). Gmail Help.
+- Google (2026). [Use Gmail with a screen reader](https://support.google.com/mail/answer/90559?hl=en). Gmail Help.
 - Wikipedia. [Merlin Mann](https://en.wikipedia.org/wiki/Merlin_Mann) (origin of the term inbox zero) and [Email bankruptcy](https://en.wikipedia.org/wiki/Email_bankruptcy).
-- Lawless, R. (2007). [Email bankruptcy](https://creditslips.org/2007/05/04/email_bankruptc/). Credit Slips.
+- Lawless, B. (2007). [E-mail bankruptcy](https://creditslips.org/2007/05/04/email_bankruptc/). Credit Slips.
 - Allen, D. (2020). [The two-minute rule](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/). Getting Things Done podcast, episode 79.
-- Masicampo, E. J., & Baumeister, R. F. (2011). [Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals](https://pubmed.ncbi.nlm.nih.gov/21688924/). Journal of Personality and Social Psychology, 101(4), 667-683.
-- Kushlev, K., & Dunn, E. W. (2015). [Checking email less frequently reduces stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/). Computers in Human Behavior, 43, 220-228 (university release).
-- Mark, G., Iqbal, S. T., Czerwinski, M., Johns, P., Sano, A., & Lutchyn, Y. (2016). [Email Duration, Batching and Self-interruption: Patterns of Email Use on Productivity and Stress](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf). Proceedings of CHI 2016.

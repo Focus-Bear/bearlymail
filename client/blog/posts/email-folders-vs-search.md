@@ -9,12 +9,12 @@ imageAlt: "A wooden library card catalog with rows of small labeled drawers, one
 takeaways:
   - "In a field study of 345 people, complex folders did not improve success at finding emails again. Search and threading did better."
   - "The study was about finding messages. It does not show that folders are useless for reminders or shared records."
-  - "In an older study, about a third of people's folders held only one or two messages."
+  - "Records you must keep may be different. In a survey about bills, insurance and the like, people who sorted them into folders were more often satisfied (74 percent against 54)."
   - "Default to one archive plus search, and keep a folder only when it does a job that search cannot."
   - "Learning four or five search operators is a better first step than building a filing scheme."
 faq:
   - q: "Should I use email folders at all?"
-    a: "Use a few, for jobs that search cannot do: a list of emails that need action, a list of things you are waiting for, and any set of messages you must keep together for legal, client or handover reasons. For general storage, one archive and a good search are enough for most people."
+    a: "Use a few, for jobs that search cannot do: a list of emails that need action, a list of things you are waiting for, and any set of messages you must keep together for legal, client or handover reasons. For everything else, one archive and a good search will usually do."
   - q: "What is the difference between email folders and labels?"
     a: "A message sits in one folder at a time, like paper in a drawer. A label is a tag, so one message can carry several. Gmail uses labels. Outlook uses folders and adds color categories, which work like tags. Labels suit messages that belong to two projects. Folders suit people who want one definite location."
   - q: "Is searching for email faster than using folders?"
@@ -25,11 +25,11 @@ related: [email-folder-structure, gmail-search-operators, does-inbox-zero-work]
 quote: "Filing scratches the same itch as automating a tiny chore. It's very satisfying, and you can easily spend longer building the system than the job was ever going to take. Some things are quick enough that the sensible move is to leave them a bit messy."
 cta:
   heading: "One archive, plus the few lists search cannot give you"
-  text: "BearlyMail sorts incoming email into categories it learns from your mail, so grouping does not cost you a decision per message. It works on top of Gmail, Outlook or Zoho Mail, and your old folders can stay as they are."
-  inline: "Search cannot tell you what you meant to do. BearlyMail covers that part with two views: Action, for the emails you star, and Follow Up, for threads where you are waiting on someone."
+  text: "BearlyMail sorts incoming email into categories it learns from your mail, so grouping does not cost you a decision per message. It connects to Gmail, Outlook, Zoho Mail and other IMAP accounts, and your old folders can stay as they are."
+  inline: "Search cannot tell you what you meant to do. BearlyMail covers that part with two views: Action, for the emails you star, and Follow Up, for threads where the next move belongs to someone else."
 ---
 
-On email folders vs search, the best evidence favors search. In a field study of 345 people, building complex folder structures did not make people more successful at finding old messages, while search and conversation threads did support better finding. For most mail, one archive and a decent search will serve you better than a filing scheme.
+On email folders vs search, the best evidence we found favors search. In a field study of 345 people, building complex folder structures did not make people more successful at finding old messages, while search and conversation threads did support better finding. For most mail, one archive and a decent search will serve you better than a filing scheme.
 
 Folders still earn a place for jobs that have nothing to do with finding: reminding you, keeping a full record and handing work over. If you want to know whether search is good enough for you, test it now. Think of three emails you had to dig for recently and try to find each one with a sender and one word.
 
@@ -42,13 +42,13 @@ The published summary reports four things:
 1. **People with complex folders depended on them.** Having done the filing, they went back to the folders to find things.
 2. **The preparation was inefficient and did not improve success.** Filing did not lead to finding messages more often.
 3. **Search and threading both supported more effective finding.**
-4. **Scrolling was the most common method of all.** Many people simply look down the list.
+4. **Scrolling was the most common method of all.** More often than anything else, people looked down the list.
 
 You may have seen articles claim that filing wastes a specific number of hours a year, credited to this study. We could not find any such figure in the published summary, so we do not repeat it.
 
 ### What the study does not show
 
-The participants were at one company and used one program, and the behavior was recorded over a decade ago. We also worked from the published abstract, not the full data.
+It covered one email program, and it is from 2011. We also worked from the published abstract, not the full paper.
 
 More importantly, the study measured finding messages again. It did not test whether an Action folder helps you remember to do something, or whether a client folder helps a colleague take over your work. "Folders are useless" goes further than the evidence.
 
@@ -58,17 +58,25 @@ In 1996, [Whittaker and Sidner](https://www.chi1996.chistatic.hosting.acm.org/pr
 
 | Type | Behavior | Average inbox |
 | --- | --- | --- |
-| No filers | Did not use folders, relied on the inbox | About 3,094 items |
-| Spring cleaners | Cleared up every so often | About 1,492 items |
-| Frequent filers | Filed constantly | About 43 items |
+| No filers (6 people) | Stopped using folders, relied on full-text search | About 3,094 items |
+| Spring cleaners (7) | Cleared up every one to three months | About 1,492 items |
+| Frequent filers (5) | Went through the inbox daily | About 43 items |
 
-Frequent filing went with small inboxes. It was less clear that it created useful folders. On average, about 35 percent of a person's folders were what the authors called failed folders, holding only one or two messages. People with more folders also had more failed ones.
+The authors also counted "failed folders", the ones holding only one or two messages. On average, about 35 percent of a person's folders had failed, and people with more folders had more failed ones. The frequent filers did best, at 21 percent. For the spring cleaners it was over half.
 
-Check your own account. A folder called "Misc 2019" with two emails in it is a failed folder.
+These are tiny groups, but the pattern is useful. If you file at all, a little every day seems to work better than a big sort every few months. Check your own account: a folder called "Misc 2019" with two emails in it has failed.
 
 Ten years later, [Fisher and colleagues (2006)](https://doi.org/10.1145/1180875.1180922) examined 600 mailboxes at a technology company. Inboxes were about the same size as in 1996, but archives had grown roughly tenfold. They also found little sign of three neat types. Most people were somewhere in the middle.
 
-Ever larger archives are one more reason to lean on search. A folder scheme that works for 500 stored messages strains at 50,000.
+Growing archives are one more reason to lean on search. A folder scheme you can keep up for 500 stored messages is much harder to keep up for 50,000.
+
+## Records you have to keep may be different
+
+Everything above is about email. [Balogh and colleagues (2024)](https://doi.org/10.47989/ir291604) asked about something else: the bills, insurance papers and other records that people deal with at home. They surveyed 333 people recruited through social media. Satisfaction with how they managed those records stood at 74 percent among people who sorted them into folders and 54 percent among people who did not. Among people who often could not find a document when they needed it, sorting into folders was less common than in the whole group.
+
+A survey cannot show that the folders caused any of this, and the authors say their results cannot be generalized. It did not measure finding emails either. Their advice is still practical: save the records you need to keep outside your email, in sorted folders.
+
+That points to a split. Use search for ordinary mail. Use a few folders, or files saved outside email, for the documents you must be able to produce.
 
 ## Why filing feels better than it performs
 
@@ -91,9 +99,9 @@ These are our explanations, not findings from the studies above.
 | Good for reminders | Yes | Yes | No |
 | Good for handing over a set of messages | Yes | Yes | Partly |
 
-[Gmail](https://support.google.com/mail/answer/118708?hl=en) uses labels, and a message can have several. Outlook uses folders plus [color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook), and an item can have more than one category.
+[Gmail](https://support.google.com/mail/answer/118708?hl=en) uses labels, and a message can have several. Our [Gmail labels](/blog/gmail-labels/) guide has a scheme that needs little filing by hand. Outlook uses folders plus [color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook), and an item can have more than one category.
 
-Outlook also has a useful hybrid. A [Search Folder](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items) looks like a folder and shows every message that matches a rule, such as mail from certain people, without moving anything. You get a place to look with no filing.
+Outlook also has a useful hybrid. A [Search Folder](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items) looks like a folder and shows every message that matches a rule, such as mail from certain people, without moving anything. You get a place to look with no filing. New Outlook offers ready-made types only, and custom ones need classic Outlook.
 
 ## When folders still make sense
 
@@ -128,7 +136,11 @@ These come from [Google's list of search operators](https://support.google.com/m
 | An exact phrase | `"notice period"` |
 | It was a big attachment | `has:attachment larger:10M` |
 
-You can combine them. `from:amy has:attachment older_than:6m` finds files Amy sent more than six months ago. There are more in our guide to [Gmail search operators](/blog/gmail-search-operators/).
+You can combine them. `from:amy filename:pdf older_than:1y` finds PDFs that Amy sent more than a year ago. There are more in our guide to [Gmail search operators](/blog/gmail-search-operators/).
+
+### When Outlook cannot find a message
+
+Check where it is looking. In classic Outlook, click in the search box, open the drop-down menu and choose **Current Mailbox**, so that it searches every folder and not only the one you are in. To make that the default, go to **File > Options > Search**. The From and Has Attachments buttons on the Search tab can be combined to narrow the results. These steps are from [Microsoft's Outlook guide](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8).
 
 ### Make future searches easier
 
@@ -149,14 +161,15 @@ You do not have to reorganize anything. Leave your existing folders as they are,
 
 If search fails you more than once or twice, look at which messages it missed. They may share something, such as scanned attachments or one vague sender. Make a single folder or filter for that group and leave the rest to search.
 
-## The short version
+## Practice on your own mail
 
-Stop filing for the sake of finding. Keep folders that remind, protect or hand over. Archive everything else. Then spend five minutes on the table of searches above: run `from:`, `filename:pdf`, `older_than:` and a phrase in quotation marks against your own mail, so they come to mind when you need them. For systems that work well with a single archive, start with [Inbox Zero](/blog/inbox-zero/) or browse our [inbox systems](/blog/category/inbox-systems/) guides.
+Spend five minutes with the Gmail table above, or the Outlook search box. Look for one sender, one PDF, one message from last year and one exact phrase, so the searches come to mind when you need them. [Inbox Zero](/blog/inbox-zero/) is one routine that works well with a single archive, and there are others in our [inbox systems](/blog/category/inbox-systems/) section.
 
 ## Sources
 
 - Whittaker, S., Matthews, T., Cerruti, J., Badenes, H., & Tang, J. (2011). [Am I wasting my time organizing email? A study of email refinding](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Proceedings of CHI 2011, 3449-3458.
 - Whittaker, S., & Sidner, C. (1996). [Email overload: Exploring personal information management of email](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html). Proceedings of CHI '96, 276-283.
 - Fisher, D., Brush, A. J., Gleave, E., & Smith, M. A. (2006). [Revisiting Whittaker & Sidner's "email overload" ten years later](https://doi.org/10.1145/1180875.1180922). Proceedings of CSCW '06, 309-312.
-- Google. [Search operators you can use with Gmail](https://support.google.com/mail/answer/7190?hl=en) and [Create labels to organize Gmail](https://support.google.com/mail/answer/118708?hl=en).
-- Microsoft Support. [Use Search Folders](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items) and [Create and assign color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook).
+- Balogh, M., Billingsley, W., Paul, D., Kennan, M. A., & Robertson-Dean, M. (2024). [Practices and pain points in personal records](https://doi.org/10.47989/ir291604). Information Research, 29(1), 73-96.
+- Google. [Refine searches in Gmail](https://support.google.com/mail/answer/7190?hl=en) and [Create & manage labels in Gmail](https://support.google.com/mail/answer/118708?hl=en).
+- Microsoft Support. [Best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8), [Use Search Folders](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items) and [Create and assign color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook).

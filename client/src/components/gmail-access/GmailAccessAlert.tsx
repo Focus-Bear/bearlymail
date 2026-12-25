@@ -4,7 +4,7 @@ import { theme } from 'theme/theme';
 
 import { API_URL } from 'config/api';
 import { COLOR_NAMED_WHITE } from 'constants/colors';
-import { GOOGLE_OAUTH_START_PATH, STRING_NONE } from 'constants/strings';
+import { GOOGLE_OAUTH_CONSENT_PATH, STRING_NONE } from 'constants/strings';
 
 /**
  * `BANNER` spans the top of the inbox (every mode); `PANEL` is a card for the
@@ -21,12 +21,12 @@ interface GmailAccessAlertProps {
 }
 
 /**
- * Restarts Google sign-in. The server always forces Google's consent screen,
- * so the user gets the Gmail checkboxes again; the callback refreshes the
- * tokens on this same account.
+ * Restarts Google sign-in with Google's consent screen, so the user gets the
+ * Gmail checkboxes again; the callback refreshes the tokens on this same
+ * account. A plain sign-in would skip that screen and keep the broken grant.
  */
 export function startGoogleReconnect(): void {
-  window.location.href = `${API_URL}${GOOGLE_OAUTH_START_PATH}`;
+  window.location.href = `${API_URL}${GOOGLE_OAUTH_CONSENT_PATH}`;
 }
 
 /**

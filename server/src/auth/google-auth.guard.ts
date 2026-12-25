@@ -1,5 +1,9 @@
 import { ExecutionContext, Injectable, Logger, Optional } from "@nestjs/common";
 import { AuthGuard, AuthModuleOptions } from "@nestjs/passport";
+import { Request, Response } from "express";
+
+import { NODE_ENV_VALUES } from "../constants/domain-types";
+import { GOOGLE_SIGN_IN_CONSENT } from "../constants/google-oauth-scopes";
 
 @Injectable()
 export class GoogleAuthGuard extends AuthGuard("google") {
@@ -25,8 +29,38 @@ export class GoogleAuthGuard extends AuthGuard("google") {
    * `state`, so it is unaffected.
    */
   getAuthenticateOptions(context: ExecutionContext) {
-    const { state } = context.switchToHttp().getRequest().query ?? {};
-    return typeof state === "string" && state.length > 0 ? { state } : {};
+    const http = context.switchToHttp();
+    const query = http.getRequest<Request>().query ?? {};
+    const { state } = query;
+    if (typeof state === "string" && state.length > 0) {
+      // Linking a mailbox stores its refresh token, which Google only sends
+      // from the consent screen.
+      return { state, prompt: GOOGLE_SIGN_IN_CONSENT.PROMPT };
+    }
+    if (
+      query[GOOGLE_SIGN_IN_CONSENT.QUERY_PARAM] !==
+      GOOGLE_SIGN_IN_CONSENT.QUERY_VALUE
+    ) {
+      // A consent screen the user left must not use up this sign-in's one retry.
+      http
+        .getResponse<Response>()
+        .clearCookie(GOOGLE_SIGN_IN_CONSENT.COOKIE_NAME);
+      return {};
+    }
+    http
+      .getResponse<Response>()
+      .cookie(
+        GOOGLE_SIGN_IN_CONSENT.COOKIE_NAME,
+        GOOGLE_SIGN_IN_CONSENT.QUERY_VALUE,
+        {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === NODE_ENV_VALUES.PRODUCTION,
+          // Lax: the cookie must ride along on Google's top-level redirect back.
+          sameSite: "lax",
+          maxAge: GOOGLE_SIGN_IN_CONSENT.COOKIE_MAX_AGE_MS,
+        },
+      );
+    return { prompt: GOOGLE_SIGN_IN_CONSENT.PROMPT };
   }
 
   canActivate(context: ExecutionContext) {

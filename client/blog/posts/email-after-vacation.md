@@ -9,28 +9,28 @@ imageAlt: "A vintage striped suitcase with dark leather edges, on a white backgr
 takeaways:
   - "Sort before you answer. Reply to nothing for the first 45 minutes."
   - "Read newest first. The latest message in a thread often tells you the earlier ones no longer need you."
-  - "Ask one colleague what mattered. Ten minutes of talking can replace an hour of reading."
-  - "Set your out-of-office to end a day after you return, so you have cover while you catch up."
+  - "Ask one colleague what mattered. Ten minutes of talking can save you a lot of reading."
+  - "Keep the auto-reply on through your first day back, and give the day after as the date you will be answering again."
   - "Say in the auto-reply what will happen to messages sent while you are away, and who to contact instead."
 faq:
   - q: "How do I catch up on email after vacation?"
     a: "Clear automated mail in bulk, then sort the rest from newest to oldest without replying. Mark only what still needs you, and archive threads that finished without you. When the sorting is done, answer the marked messages in order of consequence. For about a week of email, plan on two blocks of 45 minutes."
   - q: "Should I read old emails first or newest first after vacation?"
-    a: "Newest first. The most recent message in a thread usually shows where things stand, and often the question has already been answered. Reading oldest first means working through problems that have since been solved. Once you have sorted everything, you can answer the oldest open requests first if fairness matters."
+    a: "Newest first. The most recent message in a thread tells you where things stand now, and the question may already have been answered. Reading oldest first means working through problems that have since been solved. Once you have sorted everything, you can answer the oldest open requests first if fairness matters."
   - q: "Should I check email the night before I go back to work?"
-    a: "Only if a short look would settle your nerves more than it would stir them. If you do, spend 20 minutes deleting automated mail and reply to nobody. If you know you will get pulled in, leave it closed and block the first 90 minutes of your first day instead."
+    a: "Only if a short look would settle your nerves more than it would stir them. If you do, spend 20 minutes archiving automated mail and reply to nobody. If you know you will get pulled in, leave it closed and keep the start of your first morning free instead."
   - q: "What should an out-of-office message say after vacation dates?"
-    a: "Give the date you will be reading email again, name a person to contact for urgent matters, and say what happens to messages sent in the meantime. For example, ask people to write again after your return if the matter is still open. Keep it to three or four sentences."
+    a: "Give the date you will be answering email again, name a person to contact for urgent matters, and say what happens to messages sent in the meantime. For example, ask people to write again after your return if the matter is still open. Keep it to three or four sentences, and leave out where you are going."
   - q: "Is it okay to delete all my emails after vacation?"
-    a: "It can be, if you warned people first. Some companies have offered this: Daimler let staff in Germany have incoming mail deleted while they were on leave, with senders told and given another contact. Without a warning, archive instead of deleting, and search the pile for your manager and key clients first."
-quote: "The trips I enjoy most are the ones where the phone and laptop stay in the bag and an auto-responder says I'm offline. I've also done the other kind, sneaking a look at my email while waiting for a train. Nothing bad comes of a reply taking a day or two, and the train was coming anyway."
+    a: "It can be, if your employer agrees and you warned people first. Daimler offered staff in Germany something like it in 2014: mail that arrived during their leave was deleted, and senders were told and given another contact. Without a warning, archive instead of deleting, after searching the pile for your manager, key clients and unpaid bills."
+quote: "I've done the bad kind of trip, sneaking a look at my email while I waited for a train. On the good kind, the phone and laptop stay in the bag and an auto-responder says I'm offline. Nothing bad comes of a reply taking a day or two, and the train was coming anyway."
 cta:
   heading: "Know where to start when you get back"
-  text: "BearlyMail puts new mail in Triage, starred to-dos in Action and threads where you are waiting on someone in Follow Up. While you catch up, non-urgent email keeps to the delivery times you choose."
-  inline: "Sorting is the slow part of coming back. BearlyMail gives every email a priority score from 0 to 100 and summarizes threads, so the pile has an order besides the one it arrived in."
+  text: "New mail keeps arriving while you work through the old. BearlyMail holds whatever is not urgent until your next delivery time (you choose two, three or four a day) and lets high-scoring email through at once."
+  inline: "Sorting is the slow part of coming back. BearlyMail scores each email for priority and can sum up a long thread, which gives you a place to begin. What you star goes to an Action list for the answering block."
 ---
 
-The fastest way to handle email after returning from vacation is to sort everything before you answer anything, starting with the newest message. Clear the automated mail in bulk, archive threads that finished without you, and mark the few that still need a reply. For a week away, allow about 90 minutes, split into two blocks.
+To handle email after returning from vacation, sort everything before you answer anything, and begin with the newest message. Clear the automated mail in bulk, archive threads that finished without you, and mark the few that still need a reply. For a week away, allow about 90 minutes, split into two blocks.
 
 The plan for your first morning back comes first. If you have not left yet, skip to [the setup that makes the pile smaller](#before-you-leave-make-the-pile-smaller).
 
@@ -46,7 +46,7 @@ Say you return to 400 emails. Read one a minute and that is almost seven hours. 
 | Break | 10 | Away from the screen |
 | Answer | 45 | Reply to marked messages by consequence |
 
-That is 90 minutes of work plus a break. Block it in your calendar before you leave, or first thing on the day. A meeting at 9:15 will push all of it into the evening.
+With the break, it takes 100 minutes. Block them in your calendar before you leave, or first thing on the day. A meeting at 9:15 will push all of it into the evening.
 
 ### 1. Ask a person first (10 minutes)
 
@@ -56,16 +56,15 @@ The answers tell you what to look for. If you worked alone and had nobody coveri
 
 ### 2. Clear the automated mail (10 minutes)
 
-Newsletters, tool notifications, calendar notices and promotions from last week have mostly expired. Take them out in groups:
+Newsletters, promotions and tool notifications from last week have mostly expired. Calendar invitations have not, since some of those meetings are still ahead, so leave them for the next step. Take the others out in groups:
 
-- In Gmail, search `category:promotions newer_than:8d` and then `category:updates newer_than:8d`, selecting all and archiving each time. Glance down the Updates list first, because it can contain bills and bookings. The search terms are in [Google's operator list](https://support.google.com/mail/answer/7190?hl=en).
-- In new Outlook or Outlook on the web, select a message from a noisy sender and use **Sweep** to move everything from them at once ([Microsoft Support](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web)).
-
-Adjust the number of days to the length of your trip.
+- **Gmail, on a computer:** search `category:promotions newer_than:8d` and check the box at the top of the results. When they run to a second page, a link appears that selects every match, so click that too. Then click **Archive**. Repeat with `category:updates newer_than:8d`, but read down that list first and star any bill, booking or security alert. These terms are from [Google's operator list](https://support.google.com/mail/answer/7190?hl=en) and need the category tabs switched on. Change the number of days to fit your trip.
+- **New Outlook and Outlook on the web:** select a message from a noisy sender, select **Sweep**, choose to [move everything from that sender](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) to the Archive folder, and confirm with **OK**. Pick the one-time option if you still want their future mail in your inbox.
+- **Classic Outlook:** it has no Sweep. Sort the inbox by sender and archive one group at a time.
 
 ### 3. Sort in reverse order (25 minutes)
 
-Now start with the newest message and work back. This feels unfair to the people who wrote first, but it is quicker for a simple reason: threads settle themselves. A question asked on Monday has often been answered by Thursday, and the Thursday message tells you so. Begin on Monday and you will spend time on a problem that no longer exists.
+Go to the newest message and work back. This feels unfair to the people who wrote first, but it is quicker for a simple reason: threads settle themselves. A question asked on Monday has often been answered by Thursday, and the Thursday message tells you so. Begin on Monday and you will spend time on a problem that no longer exists.
 
 For each message or thread, open the latest reply only, then choose:
 
@@ -74,7 +73,9 @@ For each message or thread, open the latest reply only, then choose:
 - **Still needs me:** star or flag it. Do not reply yet.
 - **Needs someone else:** forward it with one line, then archive.
 
-Holding back on replies is the hardest part. If you answer message three and message 90 contains the decision, you have added confusion to a closed thread and made more email for yourself. The only exception is something that will go wrong within the hour.
+If 150 messages are left after the clearing, you have ten seconds for each. It is enough for a subject line and a glance at the latest reply. When the timer runs out before the pile does, stop there. You have seen the newest mail, and the older part can have a second round in the afternoon.
+
+Holding back on replies is the hardest part. Answer too early and you may reopen a question that a colleague settled in another thread, which makes more email for everyone. The only exception is something that will go wrong within the hour.
 
 This is ordinary [email triage](/blog/email-triage/) with one change: the pile is older, so more of it can go.
 
@@ -95,17 +96,21 @@ Skip the long apology. You were on vacation, and your auto-reply said so. If som
 
 ### If you were away for two weeks or more
 
-Run the same plan with a cut-off. Sort the most recent seven days properly. For anything older, search for your manager, main clients and any project with a deadline, then archive the rest. After a long leave, a public reset may be the more honest choice, and [email bankruptcy](/blog/email-bankruptcy/) explains how to do that politely.
+Run the same plan with a cut-off. Sort the most recent seven days properly. For anything older, search for your manager, your main clients, any project with a deadline, and words such as `invoice` and `overdue`. Star what is still open, then archive the older mail in one go.
+
+In Gmail, finish by searching `in:archive newer_than:14d`. Archiving there takes whole conversations, so an old thread that had a reply yesterday will have left the inbox too. Select it and click **Move to Inbox**.
+
+After a long leave, a public reset may be the more honest choice, and [email bankruptcy](/blog/email-bankruptcy/) explains how to do that politely.
 
 <!-- cta -->
 
 ## Why the first week back matters
 
-The good effects of time off are real, but they do not last long. A [2023 meta-analysis of 13 studies](https://doi.org/10.1027/1016-9040/a000518) covering 1,428 employees found that vacations improved well-being, and that after the first week back at work there was no significant difference from before the trip. Longer vacations did not hold up better.
+The good effects of time off are real, but they do not last long. A [2023 meta-analysis of 13 studies](https://doi.org/10.1027/1016-9040/a000518) covering 1,428 employees found that vacations improved well-being, and that after the first week back at work there was no significant difference from before the trip. Longer vacations did no better.
 
-Unfinished work may play a part. Researchers who followed [145 white-collar workers](https://www.rug.nl/feb/blog/all-i-want-for-christmas-is-recovery-18-12-2018?lang=en) before and after a Christmas break reported that having fewer unfinished tasks went with a slower fade in well-being, with both work and personal tasks playing some role. That is a link, not proof that a clean inbox will preserve your vacation. Neither study looked at email.
+Unfinished work may play a part. Researchers who followed [145 white-collar workers](https://www.rug.nl/feb/blog/all-i-want-for-christmas-is-recovery-18-12-2018?lang=en) before and after a Christmas break reported that having fewer unfinished tasks went with a slower fade in well-being. It is a link, not proof that a clean inbox will preserve your vacation, and neither study looked at email.
 
-A fair reading is that your first few days back are worth protecting. Do the backlog in one planned session instead of grazing on it for a week, and keep meetings off your first day if you can.
+We would still guard the first few days. Do the backlog in one planned session instead of grazing on it for a week, and keep meetings off your first day if you can.
 
 ## Before you leave: make the pile smaller
 
@@ -115,45 +120,51 @@ Allow half an hour, spread over your last few days. The aim is fewer messages wa
 
 - Email the people you work with most. Tell them your dates and ask what they need from you before you go. Requests arrive while you can still answer them.
 - Agree who covers what. "Ask Priya about invoices and Tom about the launch" works. "Contact the team" does not.
-- Unsubscribe from a few of the lists you skip anyway. [The safe way to do it](/blog/how-to-unsubscribe-from-emails/) takes ten minutes.
+- Unsubscribe from a few of the lists you skip anyway. Our guide covers [how to do it safely](/blog/how-to-unsubscribe-from-emails/).
 
 ### The day before
 
 - Reply to anything that will be late by the time you return, even if the reply is only a date.
 - Write down the three things you need to pick up first when you are back.
-- Block 90 minutes on your first morning, titled "Email catch-up".
+- Block 100 minutes on your first morning, titled "Email catch-up".
 - Set your out-of-office reply.
 - Turn off work email notifications on your phone, or remove the account until you are home.
 
 ### Where to set the out-of-office reply
 
-**Gmail:** on a computer, click **Settings**, then **See all settings**. On the **General** tab, scroll to **Vacation responder**, switch it on, add your dates and message, and click **Save Changes**. You can limit replies to people in your contacts. Each sender usually gets it once, and again if they write after more than four days ([Gmail Help](https://support.google.com/mail/answer/25922?hl=en&co=GENIE.Platform%3DDesktop)).
+**Gmail:** on a computer, click **Settings**, then **See all settings**. On the **General** tab, scroll to **Vacation responder** and select **Vacation responder on**. Add your dates, a subject and the message, then click **Save Changes**. Each sender usually gets it once, and again if they write after four days ([Gmail Help](https://support.google.com/mail/answer/25922?hl=en&co=GENIE.Platform%3DDesktop)).
 
-**Outlook:** in new Outlook, open **View settings** from the View tab, then **Accounts**, then **Automatic Replies**. In classic Outlook, use **File**, then **Automatic Replies**. On the web, go to **Settings**, **Account**, **Automatic replies**. With a work account you can write separate messages for people inside and outside your organization ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook)).
+**Outlook:** the setting is called **Automatic Replies**, and [Microsoft](https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook) gives a different route for each version.
 
-**Set it to end one day after you return.** People will expect slower answers while you sort, and you get a morning without new follow-ups.
+- **New Outlook:** on the **View** tab, select **View settings** > **Accounts** > **Automatic Replies**. Turn the toggle on, set a time period, write the message and select **Save**.
+- **On the web:** go to **Settings** > **Account** > **Automatic replies**, then do the same.
+- **Classic Outlook:** select **File** > **Automatic Replies** > **Send automatic replies**. Set a date range, type the message and select **OK**.
+
+**Keep it on through your first day back.** Say you are at your desk again on Monday, July 12. Make that Monday the last day of the auto-reply (Gmail's runs until 11:59 PM), and give Tuesday, July 13 in the message as the day you will be answering email again. Then nobody expects an answer while you are still sorting.
 
 ## Out-of-office wording that reduces the backlog
 
-The usual message says you are away and will "respond on your return". That is a promise to work through everything. These versions ask for a little more from the sender.
+The usual message says you are away and will "respond on your return", which is a promise to work through everything. These versions promise less.
 
 **Standard, for most jobs:**
 
-> Thanks for your email. I'm away until Monday, July 12, and not reading messages. For anything urgent, contact Priya Shah at priya@example.com. If your question has been resolved by the time I'm back, a quick note to say so would help me.
+> Hi, thanks for your email. I'm on vacation and not reading messages. I'll start answering them on Tuesday, July 13, so a reply may take a few days. If it can't wait, Priya Shah (priya@example.com) is covering for me.
 
 **Resend, when you expect a large volume:**
 
-> I'm on leave until Monday, July 12. I won't be able to go through everything sent while I'm away. If this still matters after that date, please send it again and I'll see it right away. For urgent matters, contact Tom Reyes at tom@example.com.
+> Hi, I'm on leave and not reading email. There will be more waiting for me than I can answer, so if this still matters when I'm back, please send it again on or after Tuesday, July 13. I'll read those messages first. If it can't wait until then, Tom Reyes (tom@example.com) can help.
 
 **Short, for clients:**
 
-> I'm out of the office until July 12. Tom Reyes (tom@example.com) has full details of your project and can help before then. I'll be back in touch that week.
+> I'm away at the moment and will be back on email on Tuesday, July 13. Until then, Tom Reyes (tom@example.com) is looking after my projects and can help you. I'll be in touch that week.
 
-The resend version is a milder form of something large companies have tried. In 2014, Daimler gave about 100,000 employees in Germany the [option of having incoming mail deleted](https://www.irishtimes.com/business/daimler-staff-can-opt-to-have-emails-deleted-while-on-holiday-1.1896259) during their leave. Senders were told the message had not been received and given a substitute to contact. Check with your manager before you use anything this firm, particularly with customers.
+With a work account in classic Outlook, you can write one message for people inside your organization and another for people outside it. The resend version suits colleagues, and the short one suits everyone else.
+
+The resend version is a milder form of something the carmaker Daimler tried. In 2014, it gave about 100,000 employees in Germany the [option of having incoming mail deleted](https://www.irishtimes.com/business/daimler-staff-can-opt-to-have-emails-deleted-while-on-holiday-1.1896259) during their leave. Senders were told the message had not been received and given a substitute to contact. Check with your manager before you use anything this firm, particularly with customers.
+
+For people outside your organization, leave out travel details. Microsoft also recommends replying only to people in your contacts, because the auto-reply otherwise goes to newsletters and possibly junk senders too. The catch is that a new customer who is not in your contacts will hear nothing.
 
 <!-- quote -->
-
-One safety point: for people outside your organization, leave out travel details, and consider limiting replies to your contacts, as Microsoft suggests.
 
 ## When this plan does not fit
 
@@ -165,7 +176,7 @@ One safety point: for people outside your organization, leave out travel details
 
 If you are already back, close your inbox and message one colleague: "What do I need to know from last week?" Then set a timer for 25 minutes and sort from the top, replying to nothing.
 
-If you are leaving soon, copy one of the messages above into your auto-reply and set the end date a day later than you planned.
+If you are leaving soon, copy one of the messages above into your auto-reply, and leave it on through your first day back.
 
 More help with digging out is in the [email overload](/blog/category/email-overload/) section.
 
@@ -175,4 +186,4 @@ More help with digging out is in the [email overload](/blog/category/email-overl
 - de Bloom, J. (December 17, 2018). [All I want for Christmas is... recovery](https://www.rug.nl/feb/blog/all-i-want-for-christmas-is-recovery-18-12-2018?lang=en). University of Groningen. The author's summary of Syrek, Weigelt, Kühnel & de Bloom (2018), Work & Stress.
 - The Irish Times (August 14, 2014). [Daimler staff can opt to have emails deleted while on holiday](https://www.irishtimes.com/business/daimler-staff-can-opt-to-have-emails-deleted-while-on-holiday-1.1896259).
 - Google. Gmail Help: [vacation responder](https://support.google.com/mail/answer/25922?hl=en&co=GENIE.Platform%3DDesktop) and [search operators](https://support.google.com/mail/answer/7190?hl=en). Accessed December 2026.
-- Microsoft. Microsoft Support: [automatic replies in Outlook](https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook) and [Archive, Sweep and other tools](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web). Accessed December 2026.
+- Microsoft. Microsoft Support: [automatic replies in Outlook](https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook) and [organize your inbox](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox). Accessed December 2026.

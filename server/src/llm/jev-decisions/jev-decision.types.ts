@@ -15,6 +15,12 @@ export interface JevDecisionDefinition<Input> {
   minConfidence: number;
   questions(input: Input): Record<string, JevQuestion>;
   compose(input: Input, answers: Record<string, JevAnswer>): JevDecisionOutcome;
+  /**
+   * Contract output returned instead of the LLM fallback when Jev answers
+   * below threshold, for decisions with a safe default that costs less than
+   * the fallback call. Jev errors still run the fallback.
+   */
+  unsureOutput?(input: Input): unknown;
   /** Opt-in calibration logging; never changes what is accepted. */
   shadow?: JevDecisionShadow;
 }

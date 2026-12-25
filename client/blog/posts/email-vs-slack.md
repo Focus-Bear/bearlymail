@@ -161,4 +161,4 @@ More guides on working with colleagues are in the [email at work](/blog/category
 - Iqbal, S. T., and Horvitz, E. (2007). [Disruption and Recovery of Computing Tasks: Field Study, Analysis, and Directions](https://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf). Proceedings of CHI 2007.
 - Mark, G., Gudith, D., and Klocke, U. (2008). [The Cost of Interrupted Work: More Speed and Stress](https://ics.uci.edu/~gmark/chi08-mark.pdf). Proceedings of CHI 2008, 107-110.
 - Sonnentag, S., Reinecke, L., Mata, J., and Vorderer, P. (2018). [Feeling interrupted - being responsive: How online messages relate to affect at work](https://doi.org/10.1002/job.2239). Journal of Organizational Behavior, 39(3), 369-383.
-- Jones, B. (2021). [Review of Cal Newport's A World Without Email](https://www.city-journal.org/article/inboxed). City Journal.
+- Jones, B. (2021). [Inboxed](https://www.city-journal.org/article/inboxed). City Journal. A review of Cal Newport's A World Without Email.

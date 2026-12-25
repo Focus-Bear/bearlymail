@@ -95,7 +95,7 @@ One caution. If the sentence ends "...feel sick about opening it", an app will n
 | Apple Mail | Built in on Apple devices | Automatic categories | AI features need newer devices | Included |
 | SaneBox | Add-on service | Moves low-priority mail out of the inbox | Another folder to glance at | From $5.42/month billed annually |
 | Boomerang | Add-on | Pauses the inbox, reminds you to follow up | Gmail and Outlook accounts only | Free tier; from $4.98/month billed annually ($14.98 for Google Workspace) |
-| Spark | Separate app | Sorts people from newsletters | Sender screening needs a paid plan | Free tier; Plus $10/month or $99/year |
+| Spark | Separate app | Filters out newsletters | Sender screening needs a paid plan | Free tier; Plus $10/month or $99/year |
 | HEY | Separate email service | Strong structure by default | New address, not a layer on Gmail | $99/year |
 | Superhuman Mail | Separate app | Speed, reminders, split inbox | Cost, keyboard-first style | From $25/month billed annually |
 | BearlyMail | Separate app, made by us | Priority scores, batched delivery | Gmail, Microsoft 365 and Zoho Mail only | From $5/month; without a plan, AI covers 100 emails a month |
@@ -144,7 +144,7 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 ### Spark
 
-[Spark](https://sparkmailapp.com/) sorts your inbox so that messages from people come before newsletters and notifications. It handles Gmail, Outlook, iCloud and other accounts together. That sorting, called Smart Inbox, is in the free plan. Gatekeeper, which asks you to approve senders you have not heard from before, comes with the [paid plans](https://sparkmailapp.com/pricing), from $10 a month or $99 a year.
+[Spark](https://sparkmailapp.com/) is meant to put important email in front of you and filter out noisy newsletters. It handles Gmail, Outlook, iCloud and other accounts together. That sorting, called Smart Inbox, is in the free plan. Gatekeeper, which asks you to approve senders you have not heard from before, comes with the [paid plans](https://sparkmailapp.com/pricing), from $10 a month or $99 a year.
 
 **Watch for:** it also does calendar, meeting notes and AI features. Turn off what you do not need.
 

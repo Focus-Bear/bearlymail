@@ -50,7 +50,7 @@ It does not answer "what should I say?" That comes later, in time you set aside 
 
 ### Why sort before you answer?
 
-First, much of your email needs nothing. An [analysis of how 2 million people used Yahoo Mail](https://arxiv.org/abs/1504.00704) found that they answered about a quarter of what arrived on a light day, and less than 5 percent at around 100 emails a day. Those were mostly personal accounts, not work inboxes, and newsletters and receipts explain part of the drop. Still, it suggests that the busier an inbox gets, the more triage is about finding the few messages that count.
+First, much of your email needs nothing. An [analysis of how 2 million people used Yahoo Mail](https://arxiv.org/abs/1504.00704) found that they answered about a quarter of what arrived on a light day, and less than 5 percent at around 100 emails a day. Those were Yahoo Mail accounts, not office inboxes, and newsletters and receipts explain part of the drop. Still, it suggests that the busier an inbox gets, the more triage is about finding the few messages that count.
 
 Second, an email can feel more urgent than its sender meant, particularly one that lands in the evening or on a weekend. [Email urgency bias](/blog/email-urgency-bias/) explains why. During triage you check the feeling against the facts: is there a date, and what happens if you miss it?
 

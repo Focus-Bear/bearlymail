@@ -60,7 +60,7 @@ Gmail sends the request for you. It can take a few days for mail to stop, and yo
 1. On the left, click **More**, then **Manage subscriptions**. In the Android app, tap **Menu**, then **Manage subscriptions**.
 2. Click **Unsubscribe** beside each sender you are finished with.
 
-The page shows how many emails each sender has sent in the past few weeks, and [Google says](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/) it puts the most frequent ones first. That makes the top of the list the best place to spend your time. Google announced it for select countries, so you may not have it yet.
+The page shows how many emails each sender has sent in the past few weeks, and [Google says](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/) it puts the most frequent ones first. That makes the top of the list the best place to spend your time. According to [Google's Workspace blog](https://workspaceupdates.googleblog.com/2025/07/manage-email-subscriptions-in-gmail.html), the page is available to personal accounts as well as work ones.
 
 **Watch for receipts.** Until the sender takes you off its list, which can take a few days, [Gmail sends its new mail to Spam](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). An order update or a bill from the same address goes there too. If you are expecting one, wait until it has come. If one is in Spam already, open it and click **Report not spam**.
 
@@ -164,6 +164,7 @@ There are more ways to shrink the flow in the [email overload](/blog/category/em
 - Fadilpašić, S. (June 13, 2025). [Experts warn clicking "unsubscribe" could be a security risk](https://www.techradar.com/pro/security/experts-warn-clicking-unsubscribe-on-that-boring-email-could-actually-be-a-security-risk-heres-why). TechRadar.
 - Google. Gmail Help: [unsubscribe from an email](https://support.google.com/mail/answer/15433283?hl=en) and [manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). Accessed December 2026.
 - Google (October 3, 2023). [New Gmail protections for a safer, less spammy inbox](https://blog.google/products-and-platforms/products/gmail/gmail-security-authentication-spam-protection/).
+- Google Workspace Updates (July 2025). [Manage email subscriptions from a single location in Gmail](https://workspaceupdates.googleblog.com/2025/07/manage-email-subscriptions-in-gmail.html).
 - Google (July 8, 2025). [New ways to manage subscriptions in Gmail](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/).
 - Microsoft. Microsoft Support: [manage email subscriptions in Outlook.com](https://support.microsoft.com/en-us/outlook/how-to-manage-email-subscriptions-in-outlook-com) and [Archive, Sweep and other tools](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web). Accessed December 2026.
 - Apple. [iPhone User Guide: automatically clean up your iCloud Mail inbox](https://support.apple.com/guide/iphone/automatically-clean-up-icloud-mail-iphb48813489/ios). Accessed December 2026.

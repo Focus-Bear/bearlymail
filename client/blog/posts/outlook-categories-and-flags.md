@@ -22,13 +22,18 @@ faq:
     a: "The most common reason is the account type. Microsoft states that if you use Outlook with an IMAP account you cannot assign categories to an item. If the Categorize command is missing for one account but works for another, check how the first account was added."
   - q: "How many Outlook categories should I have?"
     a: "There is no official limit to aim for, but fewer works better in practice. The Categorize menu shows only your most recently used categories (ten in classic Outlook), with the rest behind a second click. Five or six categories that you apply consistently are more useful than twenty you have to hunt for."
+quote: "My old system was Gmail stars: blue for urgent replies, yellow for lower priority. It looked very organized. It just didn't tell me enough about priority, because a row of blue stars is still only a row of blue stars. Colors are good at saying what something is and bad at saying what to do next."
+cta:
+  heading: "When everything is flagged Today"
+  text: "BearlyMail puts the emails you star in an Action view sorted by priority, so your list of things to do comes with an order. It works on top of your existing Outlook or Microsoft 365 account."
+  inline: "To Do shows what you flagged, and you still have to decide what comes first. BearlyMail scores each email from 0 to 100 and keeps threads where you are waiting on someone in a separate Follow Up view."
 ---
 
-Outlook categories and flags do two different jobs, and the system works once you stop using them interchangeably. Use a category to say what kind of email this is (a client, a project, a receipt). Use a flag to say "I owe something on this", ideally with a date. Everything below builds on that one split, with the exact steps for new Outlook, classic Outlook and Outlook on the web.
+Use Outlook categories to say what kind of email something is (a client, a project, a receipt), and flags to say "I owe something on this", ideally with a date. An invoice you have to approve by Friday gets both: the **Receipts and admin** category and a flag for Friday. Once you approve it, the flag is marked complete and the category stays. Below are a six-category setup and the exact steps for new Outlook, classic Outlook and Outlook on the web.
 
 ## What Outlook categories and flags actually are
 
-Microsoft describes [color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook) as a way to identify and group related items. They are not limited to mail: the same category can sit on an email, a calendar item, a contact and a note. One item can carry more than one category, and you can rename and recolor them. The defaults have generic names such as "Red Category" and "Blue Category", which tells you nothing, so renaming is the first job.
+Microsoft describes [color categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook) as a way to identify and group related items. They are not limited to mail: the same category can sit on an email, a calendar item, a contact and a note. One item can carry more than one category, and you can rename and recolor them. The defaults have generic names such as "Red Category" and "Blue Category", so renaming them is the first job.
 
 A [flag](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-follow-up) is narrower. It marks a message for follow-up and can include a reminder. A flag has a state (flagged, complete, cleared), which a category does not.
 
@@ -41,11 +46,11 @@ A [flag](https://support.microsoft.com/en-us/outlook/flag-email-messages-for-fol
 | Appears in Microsoft To Do | No | Yes, in the Flagged email list |
 | Works on IMAP accounts | No | Partly (classic Outlook cannot set dates or change flag text) |
 
-The IMAP row matters if one of your accounts is connected to Outlook over IMAP. Microsoft's categories page says plainly that with an IMAP account you cannot assign categories to an item, and its flags page says you cannot change the flag text or set start and due dates on one.
+If one of your accounts is connected over IMAP, plan around that last row. Microsoft says you cannot assign categories to items in an IMAP account at all.
 
 ## A simple system: categories describe, flags commit
 
-Here is a setup that fits most work inboxes. It is a suggestion, not a Microsoft recommendation, so adjust the names.
+This is our suggestion and not a Microsoft recommendation, so adjust the names.
 
 **Categories (five or six, no more):**
 
@@ -58,11 +63,13 @@ Here is a setup that fits most work inboxes. It is a suggestion, not a Microsoft
 
 - Flag only when you personally have to do something.
 - Pick a date (Today, Tomorrow, This Week) where your version offers one. In classic Outlook, a plain click on the flag column sets today's date unless you have changed the default.
-- Mark the flag complete when the thing is done. A flagged list that only grows stops being a list you trust.
+- Mark the flag complete when the thing is done. If a flag has been overdue for two weeks, either book time for it or clear it and tell the person.
 
-The reason to cap the category list is practical. In classic Outlook the Categorize menu shows the ten most recently used categories and puts the rest behind **All Categories**. New Outlook and the web also show recently used ones first, with the rest behind **Manage categories**. Every category beyond the visible set costs an extra click each time you use it.
+Why cap the list? In classic Outlook the Categorize menu shows the ten most recently used categories and puts the rest behind **All Categories**. New Outlook and the web also show recently used ones first, with the rest behind **Manage categories**. Every category beyond the visible set costs an extra click each time you use it.
 
 If you find yourself wanting a category called "Urgent" or "To do", that is a flag. If you want to flag something "just so I can find it again", that is a category, or a search. For the wider question of whether to file at all, see [email folders vs search](/blog/email-folders-vs-search/).
+
+<!-- quote -->
 
 ## How to set up color categories in each Outlook version
 
@@ -95,20 +102,20 @@ Classic Outlook has a richer flag menu. Click the flag column next to a message,
 
 ## How flags connect to Microsoft To Do
 
-This is the part that turns a flag from a red icon into a task list. [Microsoft To Do has a Flagged email list](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) that mirrors your flagged messages:
+[Microsoft To Do has a Flagged email list](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) that mirrors your flagged messages:
 
 - Sign in to To Do with the same account you use for email. For new users with a supported mailbox, the list is on automatically. Otherwise switch it on in the To Do app under **Settings > Flagged email**, or in the To Do page inside new Outlook or Outlook on the web under **To Do Settings > Connected apps**.
 - Each task is named after the email subject and includes a preview of the text. **Open in Outlook** takes you back to the original message.
 - You can rename the task, give it a due date and reminder, add it to My Day and mark it important.
 - When first enabled, the list fills with the 100 most recently flagged emails from the last 30 days. After that, every newly flagged email is added.
 
-The limits are worth knowing before you rely on it. It only works for accounts hosted by Microsoft (Outlook.com, Hotmail, Live, or a Microsoft-hosted work, school or custom domain). Only flags in your primary mailbox sync, so flags in shared mailboxes and shared folders do not appear, and flagged calendar events are not converted.
+It only works for accounts hosted by Microsoft (Outlook.com, Hotmail, Live, or a Microsoft-hosted work, school or custom domain). Only flags in your primary mailbox sync, so flags in shared mailboxes and shared folders do not appear, and flagged calendar events are not converted.
 
 Rename the task as soon as it lands. "RE: RE: Q3 numbers" is a subject line. "Send Dana the corrected Q3 table" is a task. The step-by-step version of this, including dragging an email to My Day, is in [how to turn an Outlook email into a task](/blog/outlook-email-to-task/).
 
-## Let Outlook apply categories and flags for you
+<!-- cta -->
 
-Three features build on categories and flags once they are set up.
+## Let Outlook apply categories and flags for you
 
 **Rules.** A rule can assign a category or flag as mail arrives. There is a catch in classic Outlook: Microsoft lists "assign it to the category" and "flag message for follow up at this time" among the actions that make a rule client-side, which means it only runs while classic Outlook is open on your computer. In new Outlook, "Assign to specific category" is listed as partially available. The details and ten ready-made recipes are in [the best Outlook rules](/blog/best-outlook-rules/).
 
@@ -120,13 +127,13 @@ Three features build on categories and flags once they are set up.
 
 Your "Client: Acme" category is a personal filing choice, so it is no substitute for a shared tracker when a team needs the same picture.
 
-Flags have no priority order beyond their dates. Twenty emails all flagged "Today" tell you nothing about which to do first. If that is your normal day, the issue is prioritization, and [how to prioritize emails](/blog/how-to-prioritize-emails/) is the better starting point.
+Flags have no priority order beyond their dates. If twenty emails are flagged "Today", keep the flag on the three you will really do and move the rest to a later date. If that is your normal day, the issue is prioritization, and [how to prioritize emails](/blog/how-to-prioritize-emails/) is the better starting point.
 
-And any labeling system depends on you applying it at the moment you read the message. If you know you will not, use fewer categories, or lean on rules to apply them for you.
+Labels also depend on you applying them at the moment you read the message. If you know you will not, drop to two categories, such as **Waiting on** and **Read later**, and let rules or search handle the rest.
 
 ## Set it up in ten minutes
 
-1. Rename the default color categories to the five or six names you chose. Leave the rest alone.
+1. Rename the default color categories to the five or six names you chose. If you only have five minutes, rename one to **Waiting on**, apply it to three threads where you are owed a reply, and stop there.
 2. In classic Outlook, give your most-used category a shortcut key or make it the Quick Click category.
 3. Open Microsoft To Do, confirm the Flagged email list is on, and rename the first few tasks into real actions.
 4. Create a Search Folder for Categorized mail or Flagged for follow-up.

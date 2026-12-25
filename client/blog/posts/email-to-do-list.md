@@ -23,17 +23,22 @@ faq:
     a: "Yes, but out of the inbox. Archive it so it stays searchable and comes back if someone replies. The task holds the action and the archive holds the reference. Keeping the message in the inbox as well gives you two reminders for one job, and before long you stop trusting either."
   - q: "What about emails I am waiting on someone else for?"
     a: "They are not your tasks, so keep them off your to-do list. Put them on a separate waiting list or label and review it once or twice a week. Otherwise they sit among your own actions, you scan past them every day, and the one that needed a nudge gets missed."
+quote: "No lectures from me, because I tend to use my inbox as a to-do list too. My clever fix was giving emails a future date. The date would arrive, they'd all flood back together, and I'd put them off again. A new email has some sparkle. One I've already dodged twice doesn't."
+cta:
+  heading: "Keep your to-dos out of the pile of new mail"
+  text: "BearlyMail puts new mail in a Triage view and the emails you star in a separate Action view, sorted by priority. New arrivals cannot push your tasks down the screen. You still name the next step; it keeps the list in order."
+  inline: "If most of your tasks arrive by email, the list can live beside them. In BearlyMail you star an email to make it a to-do, and it moves to a list ranked by priority score and separate from whatever arrived this morning."
 ---
 
 Your inbox makes a poor email to do list because you do not control what goes on it. Anyone with your address can add an item, the items arrive in order of time and not importance, and none of them says what you need to do. The fix is small: when an email contains a task, write the task down somewhere built for tasks, and get the email out of the way.
 
-This article explains why the inbox fails at the job, when it is acceptable anyway, and how to turn emails into tasks with the tools already in Gmail and Outlook.
+In Gmail that can be one shortcut (Shift + T), and in Outlook one flag. The steps for both are below. First, the part that decides whether it works: naming the task.
 
 ## How the inbox became an email to-do list
 
-This is an old habit. In 1996, Steve Whittaker and Candace Sidner interviewed 20 office workers and examined their mailboxes. They found email being used for three jobs at once: communicating, managing tasks and keeping an archive. They called this "email overload," meaning the inbox was overloaded with functions. In their sample the average inbox held 2,482 items ([Whittaker and Sidner, 1996](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html)). It was a small study at one company, three decades ago. The pattern it described is still easy to recognize.
+The habit is at least three decades old. In 1996, Steve Whittaker and Candace Sidner interviewed 20 office workers and examined their mailboxes. They found email being used for three jobs at once: communicating, managing tasks and keeping an archive. In this small sample at one company, the average inbox held 2,482 items ([Whittaker and Sidner, 1996](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html)).
 
-People leave messages in the inbox as reminders because it is the one screen they are sure to look at. That is a reasonable instinct, and it works until the reminders outnumber what fits on one screen.
+People leave messages in the inbox as reminders because it is the one screen they are sure to look at. That works until the reminders outnumber what fits on one screen.
 
 ## Five reasons the inbox fails as a task list
 
@@ -43,9 +48,9 @@ People leave messages in the inbox as reminders because it is the one screen the
 4. **Tasks get buried.** Each new message pushes your reminders further down, and items below the first screen might as well not exist.
 5. **One email can hold three tasks, or none.** A list needs one line per task.
 
-There is also the cost of looking. David Allen, who wrote *Getting Things Done*, makes a related point about small tasks: storing an item, tracking it and re-reading it later costs more than finishing it when the job takes under two minutes ([Allen, 2020](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/)). An inbox used as a list makes you pay that re-reading cost again and again, for large tasks as well as small ones.
+There is also the cost of looking. David Allen, who wrote *Getting Things Done*, argues that for a job under two minutes, storing it, tracking it and re-reading it costs more than doing it ([Allen, 2020](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/)). An inbox used as a list charges you for that re-reading again and again, on large tasks too.
 
-A related finding from the lab: in a series of experiments with students, unfinished goals kept intruding on people's attention during unrelated work, and letting them make a specific plan for the goal removed the effect ([Masicampo and Baumeister, 2011](https://pubmed.ncbi.nlm.nih.gov/21688924/)). These were lab tasks, not inboxes, so treat the link as suggestive. It does point to the plan as the thing that helps, and a message sitting in the inbox with a star on it is not a plan.
+A star does not solve this. In lab experiments with students, unfinished goals kept intruding on people's attention during unrelated work until they made a specific plan for the goal ([Masicampo and Baumeister, 2011](https://pubmed.ncbi.nlm.nih.gov/21688924/)). Those were lab tasks, not inboxes, so treat the link as suggestive. Still, "send three comments by Thursday" is a plan, and a starred message is only a reminder that you need one.
 
 ## When using the inbox as a list is fine
 
@@ -53,11 +58,13 @@ If you receive a couple of dozen emails a day and can see every open item withou
 
 The sign that you have outgrown it is re-reading. If you open the same message three times in a week to remind yourself what it wants, the inbox has stopped working as a list.
 
+<!-- quote -->
+
 ## How to turn an email into a task
 
 ### Step 1: Name the next action
 
-Before you move anything, answer one question: what is the very next physical thing to do? Write it starting with a verb.
+What is the very next physical thing to do? Write it down, starting with a verb.
 
 | The email says | The task is |
 | --- | --- |
@@ -67,7 +74,7 @@ Before you move anything, answer one question: what is the very next physical th
 | "FYI, the launch moved to March" | No task. Update the calendar entry and archive |
 | "Could you look into why the report is wrong?" | Ask Sam which report and which numbers look wrong |
 
-The last row is the common trap. Vague emails stall because the first action is unclear, and often the first action is a question back to the sender.
+The last row is the common trap. When an email is vague, the first action is often a question back to the sender.
 
 If the action takes a couple of minutes, do it now instead of recording it. The article on the [two-minute rule for email](/blog/two-minute-rule-for-email/) covers when that helps and when it backfires.
 
@@ -83,7 +90,9 @@ Pick one. If you run stars, an action folder and a task app at the same time, yo
 
 ### Step 3: Get the email out of the inbox
 
-Archive it. In Gmail, an archived message stays under All Mail and returns to the inbox if someone replies ([Gmail Help](https://support.google.com/mail/answer/6576?hl=en)). The task now carries the reminder, so the message does not need to.
+Archive it. In Gmail, an archived message stays under All Mail and returns to the inbox if someone replies ([Gmail Help](https://support.google.com/mail/answer/6576?hl=en)). The task now carries the reminder. If you worry about finding the message again, put the sender's name in the task and search for it.
+
+<!-- cta -->
 
 ## Email to task list tools in Gmail
 
@@ -100,8 +109,6 @@ Archive it. In Gmail, an archived message stays under All Mail and returns to th
 **Drag to My Day.** In new Outlook you can drag an email onto My Day to turn it into a task ([Microsoft Support](https://support.microsoft.com/en-us/outlook/create-and-manage-task-lists-with-my-day-in-outlook)).
 
 The step-by-step version, including classic Outlook, is in [how to turn an Outlook email into a task](/blog/outlook-email-to-task/).
-
-Some email clients build the action list in. BearlyMail, for example, has an Action view that shows the emails you starred as to-dos, sorted by priority score, separate from the Triage view where new mail arrives.
 
 ## Keep "waiting for" separate
 

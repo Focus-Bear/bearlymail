@@ -1,5 +1,5 @@
 ---
-title: "Time Blindness and Email: Never Miss a Follow-Up Again"
+title: "Time Blindness and Email: How to Miss Fewer Follow-Ups"
 description: "ADHD time blindness and email are a hard mix. Use outside reminders, a waiting-for list and a weekly check so replies and follow-ups come back to you."
 date: 2026-12-25
 category: adhd-email
@@ -23,22 +23,27 @@ faq:
     a: "It depends on the deadline and the relationship. If you gave a date, follow up the day after it passes. If you did not, a few working days is a common choice for ordinary requests. Working backward from the date you truly need the answer is more reliable than any fixed rule."
   - q: "Can an app fix time blindness?"
     a: "No app treats ADHD or changes how you perceive time. What a reminder can do is remove the need to notice time passing for one particular email. Choose the tool you already look at every day, because a reminder in an app you never open will not reach you. For wider difficulty with time, talk to a clinician."
+quote: "I once kept coding through a hissing pressure cooker until it blew lentil stew on the ceiling. So a polite little calendar pop-up was never going to be enough for me. I'm time blind, and standard alerts are too easy to ignore. I use louder ones and add big buffers."
+cta:
+  heading: "Follow-ups that do not rely on your sense of time"
+  text: "BearlyMail scores each email for priority and holds the non-urgent ones for the two to four delivery times you set. Those deliveries can double as your cue to open the inbox, and your cue to check what is still open."
+  inline: "If keeping a list by hand is the part that slips, BearlyMail has a Follow Up view that gathers the threads where you are waiting on someone. You still choose when to chase."
 ---
 
-If time blindness makes you miss email follow-ups, stop relying on the feeling that it has been a while. Give every open email a date and an alert outside your head: snooze the ones you owe, and put the ones you are waiting on in a list you check weekly. No system catches everything, but this one does not depend on you noticing that two weeks have gone by.
+If time blindness makes you miss email follow-ups, stop relying on the feeling that it has been a while. Give every open email a date and an alert outside your head: snooze the ones you owe, and put the ones you are waiting on in a list you check weekly. No system catches everything, but this one does not depend on you noticing that two weeks have gone by. It takes about 15 minutes to set up. If you have five, open your sent folder and write down three things you are still waiting for.
 
-Here is what the research says about ADHD and time, followed by a setup you can finish in about 15 minutes. This is general information, not medical advice.
+This is general information, not medical advice.
 
 ## What is time blindness, and is it real?
 
 "Time blindness" is everyday language for losing track of how much time has passed or misjudging how long things take. Many adults with ADHD recognize it. It is not a diagnosis, and it is not one of the official criteria for ADHD.
 
-The research nearby is about timing. A [meta-analysis of 55 studies](https://pubmed.ncbi.nlm.nih.gov/34923055/) found that people with ADHD had more trouble telling very short durations apart and were less accurate at estimating and producing short intervals. There are two limits to keep in mind:
+The research nearby is about timing. A [meta-analysis of 55 studies](https://pubmed.ncbi.nlm.nih.gov/34923055/) found that people with ADHD had more trouble telling very short durations apart and were less accurate at estimating and producing short intervals. It has two limits:
 
 - **The tasks were tiny.** They covered milliseconds to several seconds. They do not measure whether "I'll reply this afternoon" turns into Thursday.
 - **Adult evidence is scarce.** A [review of a decade of adult studies](https://pubmed.ncbi.nlm.nih.gov/36833791/) found that some show clear difficulties with time estimation and time management, and others do not.
 
-So the honest version is that lab findings fit what many people describe, without explaining it fully.
+Lab findings fit what many people describe, then, without fully explaining it.
 
 ### Forgetting to reply is a memory problem too
 
@@ -55,7 +60,7 @@ They need different fixes, so separate them first.
 | You owe them | "I never answered Priya" | A read message looks finished | Snooze it to a set time |
 | They owe you | "Did the supplier ever confirm?" | Nothing arrives, so nothing reminds you | A waiting-for list with chase dates |
 
-The second type is harder to notice. A late reply from you eventually earns a nudge. A reply that never comes makes no sound at all.
+The second type is harder to notice. If you are late, the other person may nudge you. If they are late, nothing happens at all.
 
 ## Fix 1: give every email you owe a return time
 
@@ -80,17 +85,19 @@ The chase date is the part people leave out, and it is the part that beats time 
 
 ### How to choose a chase date
 
-Work backward. If you need the contract on the 20th, and Marcus will need two days after your reminder, chase on the 15th to leave some slack. If there is no real deadline, pick a day next week. [How long to wait before following up](/blog/how-long-to-wait-before-following-up/) covers trickier cases.
+Work backward. If you need the contract on the 20th, and Marcus will need two days after your reminder, chase on the 15th to leave some slack. If there is no real deadline, pick a day next week and write it down anyway. [How long to wait before following up](/blog/how-long-to-wait-before-following-up/) covers trickier cases.
 
 ### Put the date in the email as well
 
-Asking for a date makes your chase easier: "Could you send this by Friday the 12th? I'll check in on Monday if I haven't seen it." Now the follow-up is expected, and you do not have to work up the nerve to send it.
+Asking for a date makes your chase easier: "Could you send this by Friday? I'll check in on Monday if I haven't seen it." Now the follow-up is expected, and you do not have to work up the nerve to send it.
 
 ### Let software hold part of it
 
 Gmail can suggest sent emails that may need a follow-up. Turn it on under **Settings > See all settings > General > Nudges**, with **Suggest emails to follow up on** ([Google's page](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). It chooses which emails to suggest, so treat it as a safety net and keep your own list for anything important.
 
-BearlyMail has a Follow Up view that gathers threads where you are waiting on someone. For a comparison of approaches, see [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
+For a comparison of approaches, see [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
+
+<!-- cta -->
 
 ## Fix 3: check the list once a week
 
@@ -117,9 +124,11 @@ Follow-ups are one half of the problem. The other is opening email for five minu
 - **Use a timer you can see or hear.** Start it before you open the inbox.
 - **Set an alarm for the thing after email.** "Leave for the school run" is a better alarm label than "stop".
 - **Guess, then check.** Write down how long you think a reply will take, then note how long it took. After a week you will have real numbers to plan with.
-- **Do not open email in the ten minutes before you have to leave.**
+- **Do not open email in the ten minutes before you have to leave.** The message that needs twenty will be sitting there.
 
-These are practical habits that many people find useful, not tested treatments. If email regularly swallows your workday, the session structure in [managing work email with ADHD](/blog/adhd-work-email/) may help.
+These are practical habits, not tested treatments. If email regularly swallows your workday, the session structure in [managing work email with ADHD](/blog/adhd-work-email/) may help.
+
+<!-- quote -->
 
 ## When this system fails
 

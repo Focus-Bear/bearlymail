@@ -23,11 +23,18 @@ faq:
     a: "They solve different problems. Inbox Zero asks you to empty an inbox that keeps refilling. Yesterbox gives you a list that stops growing, which many people find easier to finish. Yesterbox builds in a delay of up to a day, so it is a poor fit if people expect same-day answers from you."
   - q: "How long does Yesterbox take each day?"
     a: "It depends on your volume, and that is one of its uses. After a week you will know roughly how many emails a normal day brings and how long they take, so you can book a block of the right size. If the block needs to be three hours, the method has shown you a volume problem."
+quote: "Clearing my inbox has always felt a bit sisyphean, because the replies start rolling in before I've finished pushing. I can cope with a big pile. What wears me down is a pile that grows while I'm working on it, so an email list with an actual end appeals to me."
+cta:
+  heading: "Stop today's email from interrupting yesterday's"
+  text: "BearlyMail does not run Yesterbox for you, but it helps with the same problem. Non-urgent email is held and delivered two to four times a day at times you set, and each delivery is a fixed list you can finish."
+  inline: "Skimming today's mail can easily turn into an hour. BearlyMail holds most of it back between batches: only email it scores at 75 or above out of 100, and new replies on threads you starred, comes through early."
 ---
 
 Yesterbox is an email method with one rule at its center: today, you deal with yesterday's email. Yesterday's inbox cannot get any longer, so you start the day knowing how many messages there are, and you can reach the end of them. The method comes from Tony Hsieh, the late chief executive of Zappos.
 
-A note on sources before the details. Hsieh published the method on his own site, yesterbox.com, which could not be opened when this article was researched. The rules below are as reported by [NBC News in 2017](https://www.nbcnews.com/better/money/why-ceo-says-you-shouldn-t-check-your-email-today-n709156), in a piece [republished by CNBC](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html). Where this article goes beyond that reporting, it says so.
+To see what it would ask of you, count the emails that arrived yesterday. That number is today's whole job, and the search in step 1 below finds it in a minute.
+
+Hsieh published the method on yesterbox.com, which we could not open while researching this article. The rules here are as reported by [NBC News in 2017](https://www.nbcnews.com/better/money/why-ceo-says-you-shouldn-t-check-your-email-today-n709156), in a piece [republished by CNBC](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html). Where we go beyond that reporting, we say so.
 
 ## What is the Yesterbox method?
 
@@ -41,7 +48,9 @@ According to that reporting, the method has five parts:
 
 The article says Hsieh had used the routine for about five years by 2017.
 
-The appeal is the finish line. A normal inbox is a list that other people add to while you work on it, so "done" never arrives. With Yesterbox, if 60 messages came in yesterday, your job today is 60 messages. When you have dealt with the last one, email is finished for the day.
+The appeal is the finish line. Other people add to a normal inbox while you work on it. With Yesterbox, if 60 messages came in yesterday, your job today is 60 messages. When you have dealt with the last one, email is finished for the day.
+
+<!-- quote -->
 
 ## How to set up Yesterbox in five minutes
 
@@ -55,11 +64,11 @@ Change the dates each morning. If a message from late in the evening shows up on
 
 In Outlook, the reported tip is the simplest one: when the message list is grouped by date, collapse the "Today" group so only older groups are visible.
 
-In any other mail app, sort by date and scroll past today. It is less tidy, but it works.
+In any other mail app, sort by date and scroll past today. Write down the time of the last message from yesterday, so you know where to stop.
 
 ### Step 2: Book the block
 
-Put a recurring appointment in your calendar. Start with 45 minutes and adjust after a week. The method does not work without this step, because a list you never get time to finish is only yesterday's backlog with a new name. If putting email on the calendar is new to you, see the guide to [email time blocking](/blog/email-time-blocking/).
+Put a recurring appointment in your calendar. Start with 45 minutes and adjust after a week. Do not skip this step. A list you never get time to finish is only a backlog with a new name. If putting email on the calendar is new to you, see the guide to [email time blocking](/blog/email-time-blocking/).
 
 ### Step 3: Decide your urgent test in advance
 
@@ -90,11 +99,13 @@ This schedule is an illustration, not something from Hsieh's own description.
 
 Tasks that take real work do not have to be finished inside the block. The message leaves the list once you have decided what happens to it and written that down somewhere you trust.
 
+<!-- cta -->
+
 ## Yesterbox pros and cons
 
 | Strength | Weakness |
 | --- | --- |
-| The list is finite, so you can finish it | Every reply is up to a day slower |
+| The list is finite, so you can finish it | Most replies go out about a day later |
 | You learn your true daily volume and can plan for it | Requires a protected block most days |
 | Replies do not trigger instant back-and-forth, because your reply arrives a day later | A day off creates two days of mail for the next session |
 | Simple enough to explain in one sentence | Hiding today's mail takes discipline in most mail apps |
@@ -108,7 +119,7 @@ We found no study that tested Yesterbox itself. It is one executive's routine, d
 
 **Finishing feels different from chipping away.** In a study of workers at a high-tech firm, [Barley, Meyerson and Grodal (2011)](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906) found that more time spent on email went with feeling more overloaded, while processing more email went with feeling better able to cope. The study is correlational and from one organization. It fits the experience Yesterbox aims for, which is getting through the pile.
 
-**The research on batching is mixed.** Yesterbox is a strict form of batching, so this matters. In a two-week experiment with 124 adults, about two thirds of them students, [Kushlev and Dunn (2015)](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) found that people reported lower daily stress in the week they were asked to check email three times a day. A study that logged 40 office workers, [Mark and colleagues (2016)](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), found no evidence that people who batched were less stressed. Neither study looked at a full day's delay. The full picture is in the guide to [email batching](/blog/email-batching/).
+**The research on batching is mixed.** Yesterbox is a strict form of batching, so this matters. In a two-week experiment with 124 adults, about two thirds of them students, [Kushlev and Dunn (2015)](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) found that people reported lower daily stress in the week they were asked to check email three times a day. A study that logged 40 office workers, [Mark and colleagues (2016)](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), found no evidence that people who batched were less stressed. Neither study looked at a full day's delay. More of the research is in the guide to [email batching](/blog/email-batching/).
 
 ## Who Yesterbox suits, and who should skip it
 
@@ -131,11 +142,13 @@ If a full day's delay is too much, keep the principle and shorten the window. Wo
 
 ### Mondays and time off
 
-Monday's "yesterday" is Friday afternoon plus the weekend. After a vacation, yesterday is every day you were away. The reported rules do not cover this, so plan a longer first block, or handle the backlog separately using the steps for [email after a vacation](/blog/email-after-vacation/).
+If you do not work weekends, Monday's "yesterday" is all of Friday plus Saturday and Sunday. In the Gmail search, set `after:` to Friday's date. After a vacation, yesterday is every day you were away. The reported rules do not cover this, so plan a longer first block, or handle the backlog separately using the steps for [email after a vacation](/blog/email-after-vacation/).
 
-## The short version
+## Start with yesterday's number
 
-Yesterbox swaps an inbox that never ends for a list that does. Build a view of yesterday's mail, book a block, define what harm-if-it-waits means in your job, and stop when the list is empty. Try it for two weeks before judging it, and tell the people who rely on you what to expect. If it does not fit, there are other [alternatives to Inbox Zero](/blog/inbox-zero-alternatives/), and more methods in the [inbox systems](/blog/category/inbox-systems/) section.
+Run the yesterday search now and note the number. If it is under about 60, book a 45-minute block for tomorrow morning. If it is far higher, filter and unsubscribe first. Then write your two or three examples of mail that cannot wait 48 hours, and tell the people who rely on you: "I answer most email the next working day. If something is urgent, call me."
+
+Try it for two weeks before judging it. If it does not fit, there are other [alternatives to Inbox Zero](/blog/inbox-zero-alternatives/), and more methods in the [inbox systems](/blog/category/inbox-systems/) section.
 
 ## Sources
 

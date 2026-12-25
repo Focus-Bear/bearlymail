@@ -21,11 +21,16 @@ faq:
     a: "They overlap. Procrastination is delaying something you mean to do, often because it feels unpleasant. Paralysis describes the moment of being unable to begin, commonly when everything seems equally urgent. You can put off one awkward reply while happily answering others. With paralysis, even the easy messages stop moving because you cannot choose among them."
   - q: "Can email paralysis be a sign of something else?"
     a: "Sometimes. Trouble starting tasks can come with burnout, depression, anxiety or ADHD, and it can also just mean you have too much to do. One frozen inbox does not tell you which. If the difficulty shows up across your life, lasts for weeks or affects work and relationships, a doctor or licensed therapist can assess it."
+quote: "When I'm overwhelmed I don't sit still, I bounce: five minutes on this, five on that, nothing finished. From the inside it feels like work. Pushing harder doesn't fix it. A ten-minute timer on one thing does, or a lap around the block with a piece of paper until I know which thing."
+cta:
+  heading: "Fewer choices when you open your inbox"
+  text: "BearlyMail splits your email into three views: Triage for new mail, Action for the emails you starred, sorted by priority, and Follow Up for threads where you are waiting on someone. You face one kind of decision at a time."
+  inline: "If picking the three names is where you stall, BearlyMail gives every email a priority score from 0 to 100, so you have a suggested order before you start. A score is only a suggestion. Keep your own rule as the tiebreaker."
 ---
 
 Email paralysis is what happens when you open your inbox with every intention of dealing with it, then freeze. You scroll up, scroll down, open something, close it and leave with nothing done. The usual cause is too many undecided messages competing at once. The way to start is to decide where you will begin before you look, and to work from a list of three messages with the rest out of sight.
 
-Below you will find what the term means, why a full inbox stops people, and a 15-minute starting ritual you can use today. This is general information, not medical advice.
+If you are frozen right now, skip to the [15-minute starting ritual](#how-to-get-past-email-paralysis-a-15-minute-starting-ritual). You need a pen, some paper and a timer. This is general information, not medical advice.
 
 ## What does email paralysis mean?
 
@@ -42,7 +47,7 @@ It helps to tell it apart from its neighbors.
 
 ## Why do you freeze in front of your inbox?
 
-### Every message is an undecided decision
+### Every message is a decision you have not made
 
 A classic 1996 study of [20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) found that people were using email for three jobs at once: communicating, managing tasks and keeping records. The researchers called this "email overload," and they meant overloaded with functions as well as messages.
 
@@ -54,21 +59,23 @@ You may have read that too many options shut people down. In well-known experime
 
 The later evidence is less tidy. A [2010 meta-analysis](https://doi.org/10.1086/651235) of 50 experiments found an average effect of virtually zero, with big differences between studies. A [later meta-analysis](https://doi.org/10.1016/j.jcps.2014.08.002) looked at when the effect does appear. Four conditions made it more likely: the options are complex, the decision is difficult, you are unsure what you prefer, and you want to spend as little effort as possible.
 
-So a large number of options does not reliably freeze people. A large number of complicated options, with no clear preference and little energy, is a different matter, and that is a reasonable description of a neglected inbox on a tired afternoon. The studies covered things like consumer choices and not email, so this is an analogy. It does point to a useful target. You may not be able to cut the number of messages, but you can make the choice simpler and settle your preference ahead of time.
+So a large number of options does not reliably freeze people. A large number of complicated options, with no clear preference and little energy, is a different matter, and that is a reasonable description of a neglected inbox on a tired afternoon. The studies covered things like consumer choices, not email, so this is an analogy. It does suggest what to change: make the choice simpler, and settle your preference before you look.
 
 ### Waiting for certainty
 
-The other common brake is wanting to choose correctly. If you start with the wrong email, you might miss the urgent one. If you reply badly, you might make things worse. A [meta-analysis of procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) found that unpleasant tasks and low confidence in your own ability both go with delay, though much of its data comes from students.
+Another brake is wanting to choose correctly. If you start with the wrong email, you might miss the urgent one. If you reply badly, you might make things worse. A [meta-analysis of procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) found that unpleasant tasks and low confidence in your own ability both go with delay, though much of its data comes from students.
 
 Scrolling feels like a way to get certain. It rarely works, because the information you want (which of these matters most?) is mostly inside the messages.
 
+<!-- quote -->
+
 ### What about running out of willpower?
 
-You will see this explained as "decision fatigue," the idea that each choice drains a limited supply. Be cautious. A [replication across 23 labs](https://pubmed.ncbi.nlm.nih.gov/27474142/) with more than 2,000 people found essentially no willpower-depletion effect in the standard lab task. Many of us do feel worn down after a long day of choices, and that is a fine reason to do email when you are fresher. It is no reason to believe you have used up something that cannot come back until tomorrow.
+You will see this explained as "decision fatigue," the idea that each choice drains a limited supply. The evidence for that is weak. A [replication across 23 labs](https://pubmed.ncbi.nlm.nih.gov/27474142/) with more than 2,000 people found essentially no willpower-depletion effect in the standard lab task. Feeling worn down after a long day is still a fine reason to do email when you are fresher. It does not mean today is a write-off.
 
 ## How to get past email paralysis: a 15-minute starting ritual
 
-The point of a ritual is that it contains no choices. Do the same steps in the same order until they are dull.
+Do the same steps in the same order every time, so there is nothing left to choose.
 
 **Before you open the inbox**
 
@@ -108,6 +115,8 @@ Three messages may sound like very little. On a day when the alternative was non
 - **Stuck on the first sentence?** Type the answer as you would say it aloud: "Yes, Tuesday works." Then add a greeting.
 - **Stuck and tense?** Stand up for a minute, then restart at message 2. If it keeps happening, stop for today and come back at a different hour.
 
+<!-- cta -->
+
 ## Make the next start easier
 
 **Attach the ritual to a cue.** "When I sit down after lunch, I get the paper and start the timer." An if-then plan [hands the start over to a situation](https://doi.org/10.1037/0003-066X.54.7.493), so you do not have to decide again each day whether now is the time.
@@ -116,7 +125,7 @@ Three messages may sound like very little. On a day when the alternative was non
 
 **Separate sorting from answering.** Freezing is more likely when you try to do both in one pass. Once the ritual feels easy, add a daily sorting round using [email triage](/blog/email-triage/).
 
-**Shrink what you see.** Fewer visible messages means less to compare. Move everything older than a month out of the inbox, and unsubscribe from what you never read. Software that ranks your mail can take over part of the "which one?" question. BearlyMail, for instance, gives each email a priority score from 0 to 100 and keeps new mail, starred to-dos and threads awaiting a reply in three separate views. A score is a suggestion, so keep your own rule as the tiebreaker.
+**Shrink what you see.** Fewer visible messages means less to compare. Move everything older than a month out of the inbox, and unsubscribe from what you never read.
 
 **Do it while you are fresh.** If your hardest freezes come at 5 pm, move the ritual to late morning and see whether anything changes.
 
@@ -124,7 +133,7 @@ Three messages may sound like very little. On a day when the alternative was non
 
 This approach assumes the inbox is workable and you are mostly well. Sometimes neither is true.
 
-**Everything on the list is a big job.** If each of your three messages needs hours, you are looking at a workload question. Take the list to whoever sets your priorities.
+**Everything on the list is a big job.** If each of your three messages needs hours, you are looking at a workload question. Take the list to whoever sets your priorities and ask: "I can do one of these today. Which one?"
 
 **The pile is beyond sorting.** With thousands of unread messages, begin with a cutoff date and archive everything before it, then run the ritual on what remains.
 

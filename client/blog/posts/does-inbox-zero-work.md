@@ -22,11 +22,16 @@ faq:
   - q: "What is a good alternative to Inbox Zero?"
     a: "If you like a finish line, try Yesterbox, where you work through yesterday's email today. If you dislike clearing things altogether, sort by priority, deal with what matters and let the rest scroll away. If volume is the real problem, unsubscribe and filter before you adopt any method at all."
 related: [inbox-zero, inbox-zero-alternatives, email-folders-vs-search]
+quote: "Most days I don't get to zero. The harder skill for me was leaving it like that: knowing there are unanswered emails in there and not going back in to poke at them. I remind myself that if something were truly urgent, somebody would have called."
+cta:
+  heading: "Keep the useful half of Inbox Zero"
+  text: "BearlyMail suits the version that does not chase a number. It scores each email from 0 to 100 and lets urgent mail through, while the rest arrives in batches two, three or four times a day. Mail that lands between batches is the next batch's job."
+  inline: "If you empty your inbox into a list, the list has to stay in view. BearlyMail keeps starred emails in an Action view sorted by priority, and threads where you are waiting on someone in a separate Follow Up view."
 ---
 
 Does Inbox Zero work? Parts of it probably do. We found no study that tests the whole method, but research on its separate habits points in a fairly clear direction: short, decisive passes through email look useful, elaborate filing does not help you find things, and keeping the count at zero all day risks making the problem worse.
 
-So a fair answer depends on which version you mean. This article takes the method apart, puts the available evidence next to each piece, and ends with a two-week test you can run on yourself. If you want the method explained first, start with [what Inbox Zero really means](/blog/inbox-zero/).
+If you want the verdict in one line: keep the deciding, drop the filing, and stop defending the number between sessions. The evidence for each part is below, followed by a two-week test you can start today. For the method itself, see [what Inbox Zero really means](/blog/inbox-zero/).
 
 ## Does Inbox Zero work as a complete method?
 
@@ -34,7 +39,7 @@ Nobody can say with confidence. A proper test would assign some people to Inbox 
 
 Be wary of articles that claim otherwise. They usually borrow a finding about one habit, such as checking email less often, and credit it to the entire method.
 
-What we can do is split Inbox Zero into four claims:
+The parts can be checked one at a time. Inbox Zero makes four claims:
 
 | Claim inside Inbox Zero | What the research suggests | Strength |
 | --- | --- | --- |
@@ -49,13 +54,13 @@ What we can do is split Inbox Zero into four claims:
 
 [Barley, Meyerson and Grodal (2011)](https://doi.org/10.1287/orsc.1100.0573) studied how people in one organization dealt with email. They found two things that seem to pull against each other. The more time people spent handling email, the more overloaded they felt. The more email they processed, the more able to cope they felt.
 
-Read together, those findings fit the best version of Inbox Zero: get through a lot of messages, in little time, and stop. They also fit poorly with long evenings spent polishing the inbox. This was one organization and a correlation, so it cannot prove that processing causes the feeling of control. People who feel in control may simply process more.
+That favors getting through a lot of messages in little time, then stopping. It does not favor long evenings spent polishing the inbox. This was one organization and a correlation, so it cannot prove that processing causes the feeling of control. People who feel in control may simply process more.
 
 ### A specific plan can quiet an unfinished task
 
 Inbox Zero asks you to decide the next step for each email even when you cannot do the work yet. Lab experiments by [Masicampo and Baumeister (2011)](https://pubmed.ncbi.nlm.nih.gov/21688924/) offer some support for that. Unfinished goals intruded on people's thoughts during other tasks. Letting them make a specific plan for the goal removed the effect, even though the goal was still unfinished.
 
-The participants were students doing lab tasks, not workers with inboxes. The careful takeaway is that "reply to Dana on Thursday after the budget meeting" is likely to sit more quietly in your mind than a flag with no plan attached.
+The participants were students doing lab tasks, not workers with inboxes. If the effect carries over, "reply to Dana on Thursday after the budget meeting" should sit more quietly in your mind than a flag with no plan attached.
 
 ## The case against Inbox Zero
 
@@ -63,7 +68,7 @@ The participants were students doing lab tasks, not workers with inboxes. The ca
 
 [Mark and colleagues (2016)](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) logged 40 office workers for about 12 workdays each. The longer someone spent on email in a day, the lower they rated their productivity and the higher their measured stress.
 
-If Inbox Zero cuts your time in email, that is an argument for it. If it adds a second daily hour of tidying, it is an argument against. The method itself does not decide which one happens. Your version of it does.
+If Inbox Zero cuts your time in email, that is an argument for it. If it adds a second daily hour of tidying, it is an argument against.
 
 ### Filing does not make email easier to find
 
@@ -80,15 +85,17 @@ Checking at intervals was part of Inbox Zero from the start: one of the original
 - A [lab experiment with 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf) found no overall stress difference between batched and steady email. People high in neuroticism, a tendency toward worry and negative emotion, were more stressed by the batch.
 - A [one-month workplace trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) at a Dutch financial firm found that batching reduced interruptions and briefly lowered emotional exhaustion, mainly for people with heavy inboxes whose colleagues did not expect instant replies. The benefit wore off after two weeks.
 
-If you want to go further into that question, read our guide to [email batching](/blog/email-batching/).
+Schedules, and what to do about urgent mail, are in our guide to [email batching](/blog/email-batching/).
 
 ### An empty inbox can hide unfinished work
 
-This criticism is about logic more than data. Moving 20 emails to an Action folder empties the inbox and completes nothing. If you never open the folder, you have made the work harder to see. It is the reason any Inbox Zero routine needs a regular review of the action list.
+Moving 20 emails to an Action folder empties the inbox and completes nothing. If you never open the folder, you have made the work harder to see. No study is needed for this one. If you empty the inbox, book a time to work through the list you moved things to.
+
+<!-- cta -->
 
 ## Is Inbox Zero worth it for you?
 
-The studies cannot answer that, but the pattern above suggests some sensible guesses. Treat this table as our judgment, not a finding.
+The studies cannot answer that. This table is our judgment, not a finding.
 
 | Likely to help if you... | Likely to frustrate you if you... |
 | --- | --- |
@@ -100,11 +107,13 @@ The studies cannot answer that, but the pattern above suggests some sensible gue
 
 The last two rows matter most. Some people find that a target of zero turns email into a score. Others lose track of anything that leaves the screen, which many adults with ADHD describe. If that is you, [ADHD and Inbox Zero](/blog/adhd-and-inbox-zero/) covers adjustments. This is general information, not medical advice. If worry about email is affecting your sleep or your daily life, it is worth talking to a doctor or therapist.
 
-It is also worth knowing that the person who coined the term does not hold himself to it. According to [Wikipedia's summary](https://en.wikipedia.org/wiki/Merlin_Mann) of a 2020 Wired UK piece, Merlin Mann said he does not keep his own inbox empty and that the idea has been misunderstood.
+The person who coined the term does not hold himself to it. According to [Wikipedia's summary](https://en.wikipedia.org/wiki/Merlin_Mann) of a 2020 Wired UK piece, Merlin Mann said he does not keep his own inbox empty and that the idea has been misunderstood.
+
+<!-- quote -->
 
 ## What to keep and what to drop
 
-If you follow the evidence, a sensible version of Inbox Zero looks like this:
+A version that follows the evidence:
 
 1. **Keep** the habit of deciding on every message the first time you read it.
 2. **Keep** a small number of set passes, if your job allows it.
@@ -117,7 +126,7 @@ If what is left still sounds unpleasant, choose something else. [Alternatives to
 
 ## Test it on yourself for two weeks
 
-Your own data will beat a general verdict. The test takes about two minutes a day.
+The test takes about two minutes a day. Start it now: open a note, write today's date and fill in the three numbers below for the day so far.
 
 **Week one: change nothing.** At the end of each workday, write down three things:
 

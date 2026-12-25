@@ -23,11 +23,16 @@ faq:
     a: "For Google accounts, open your linked apps page at myaccount.google.com, select the app, review its access and remove it. For work or school Microsoft accounts, use the My Apps portal and choose to revoke permissions. Then ask the vendor to delete stored data, because removing access does not necessarily erase existing copies."
   - q: "Can I use an AI email tool with my work account?"
     a: "Only if your employer allows it. Work email can contain client information, personal data and material covered by contracts or regulation. Ask your IT or security team before connecting anything, even a free trial. Many organizations block third-party connections or require an administrator to approve them first."
+quote: "An email I get might be from a customer or an investor, and neither of them agreed to my choice of AI tool. So it isn't only my privacy on the line when I click Allow. If a company can't explain in plain words where the mail goes and who can read it, I'd leave the button alone."
+cta:
+  heading: "Put the ten questions to us too"
+  text: "BearlyMail is a paid product, and it works on top of the Gmail, Outlook or Zoho account you already have. Its privacy page lists every AI provider that processes your email, what each one receives and how long it is kept."
+  inline: "BearlyMail's answers to three of these: mail data is stored on AWS in Sydney and encrypted at rest, drafts are only sent when you press send, and there is an open-source version you can host yourself."
 ---
 
 Is AI email safe? It can be, but the answer depends on the tool and the mailbox, not on AI in general. Four things decide it: what the software can access, where your mail is stored and for how long, whether it is used to train models, and whether the software can send or delete anything without you.
 
-You can find out all four before you connect an account, usually in about fifteen minutes. This article explains what to look for and where, then gives you a checklist to run on any tool. It is general information, not legal advice. If your mail is covered by confidentiality duties or regulation, ask whoever is responsible for compliance.
+You can look up all four before you connect an account, using the vendor's privacy policy, its security page and the permission screen. If you connected something years ago, start with [what already has access](#five-minutes-see-what-already-has-access). This is general information, not legal advice. If your mail is covered by confidentiality duties or regulation, ask whoever is responsible for compliance.
 
 ## What happens when AI reads your email
 
@@ -38,6 +43,8 @@ You can find out all four before you connect an account, usually in about fiftee
 5. **An action may follow**, such as archiving or sending.
 
 A feature built into your mailbox may add no new company to that chain. A third-party assistant adds at least itself, and often a model provider behind it. That means more policies to read.
+
+<!-- quote -->
 
 ## Question 1: What can it access?
 
@@ -87,6 +94,7 @@ Policies differ between vendors, and sometimes between two products from one ven
 | Microsoft, Copilot for work accounts | Prompts, responses and data reached through Microsoft Graph [are not used to train foundation models](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) | Your organization's administrator |
 | OpenAI, ChatGPT with Google apps | It [does not train generalized models on data directly from connected Google apps](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), with exceptions such as text you paste. Its general page says app data [may be used on personal plans if "Improve the model for everyone" is on](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt) | Settings, then Data controls |
 | Anthropic, Claude with Gmail | It [does not train on Gmail connector data](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). On consumer plans with training allowed, content you copy from Gmail into a chat may be used | Settings, then Privacy |
+| BearlyMail (our product) | Its AI providers, listed on the [privacy page](/privacy), commit not to train their models on your email. BearlyMail may train a small model from your mail for your account only | The privacy page, sections 3.2 and 5.1 |
 
 Notice the pattern. Connected data and pasted data can be treated differently, and personal and business plans can be too. Check the page for your plan and the way you will use the tool. With a smaller vendor, search its policy for "train", "improve" and "aggregate", and email the company if the answer is unclear.
 
@@ -133,7 +141,9 @@ Copy this into a note and fill it in from the vendor's own pages.
 9. Has it had an independent security audit, such as SOC 2 or ISO 27001?
 10. How does the company make money?
 
-To show how that looks in practice, here are the answers this blog's publisher can give for BearlyMail on three of them. Data is stored on AWS in Sydney and encrypted at rest. Drafts are only sent when you press send. It is a paid product, from $5 a month at the time of writing (December 2026), and an open-source version exists that you can host yourself. Ask us, and anyone else, for the other seven.
+Questions 2, 5 and 8 are the ones to insist on. If you cannot find a clear answer to any of them, email the vendor, and hold off connecting until you get a reply. For the rest, note the gap and weigh it against how sensitive your mail is.
+
+<!-- cta -->
 
 Self-hosting lets you choose where data lives, and makes updates and security your job. [Open-source email clients and self-hosted AI inboxes](/blog/open-source-email-clients/) explains what that involves.
 

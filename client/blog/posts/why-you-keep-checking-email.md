@@ -23,15 +23,18 @@ faq:
     a: "It varies enormously. In one study that logged 40 office workers at a technology company for about 12 workdays, people checked email 77 times a day on average. The median was 58 and the range ran from 1 to 408. That is one workplace, so treat it as an illustration and not a norm."
   - q: "Will turning off notifications stop me checking?"
     a: "It helps some people and not others. A Microsoft field study found that with email alerts switched off, some workers focused better while others interrupted themselves more often to look. If you are in the second group, pair silent alerts with fixed check times so you know when the next look is coming."
+quote: "Any new email might have been a customer or an investor, so every new email got a look. Mostly it was something that needed effort, so I left it there and went back later to check for a better one. Written down like that, it doesn't sound like much of a system."
+cta:
+  heading: "Know when the next email is coming"
+  text: "Founder Jeremy Nagel has ADHD and built BearlyMail because his inbox \"was a slot machine\". You choose the two, three or four times a day that non-urgent email arrives, so between deliveries there is less new mail to look for."
+  inline: "BearlyMail builds that separate route in. Email it scores 75 or more out of 100 comes through immediately, and so do new replies on threads you starred. Everything else waits for the next delivery time you picked."
 ---
 
-You probably keep checking your email because the inbox rewards checking at unpredictable moments. Most looks turn up nothing of value, a few turn up something that matters, and you cannot tell in advance which kind this one will be. Behavior that is rewarded on that kind of schedule is known to be persistent. If you have asked yourself "why do I keep checking my email?", weak willpower is a poor answer. Look at the setup you are working in first.
-
-This article explains the mechanism, corrects two popular versions of it, and then covers what to change.
+You probably keep checking your email because the inbox rewards checking at unpredictable moments. Most looks turn up nothing of value, a few turn up something that matters, and you cannot tell in advance which kind this one will be. Behavior that is rewarded on that kind of schedule is known to be persistent. If you have asked yourself "why do I keep checking my email?", weak willpower is a poor answer. Change the setup instead: fixed times to look, fewer alerts, and a separate route for anything urgent.
 
 ## Why do I keep checking my email? The reward schedule
 
-Psychologists who study learning describe how often and how predictably a behavior is rewarded as its "reinforcement schedule". The classic findings, summarized in the open textbook [OpenStax Psychology 2e](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning), include a striking one: behavior rewarded after an unpredictable number of tries is the hardest to extinguish.
+Psychologists who study learning describe how often and how predictably a behavior is rewarded as its "reinforcement schedule". The classic findings, summarized in the open textbook [OpenStax Psychology 2e](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning), include this one: behavior rewarded after an unpredictable number of tries is the hardest to extinguish.
 
 Two of those schedules matter here:
 
@@ -40,25 +43,25 @@ Two of those schedules matter here:
 | Variable ratio | After an unpredictable number of responses | Gambling | Described as the most productive and the most resistant to stopping |
 | Variable interval | After an unpredictable amount of time | Checking social media | Moderate, steady responding |
 
-A worthwhile email can land at any time. You do not know when, so every check has some chance of paying off. That uncertainty helps keep the habit alive.
+A worthwhile email can land at any time, so every check has some chance of paying off.
 
-One caveat. Reinforcement schedules were established in animal experiments. Applying them to inboxes is an analogy that fits well. It has not been measured as a fact about email.
+Reinforcement schedules were established in animal experiments. Applying them to inboxes is an analogy that fits well, and nobody has measured it as a fact about email.
 
 ## The inbox slot machine: what the comparison gets right and wrong
 
-The inbox is often called a slot machine. The comparison captures the feeling well: pull, look, mostly nothing, occasionally something.
-
-The mechanics differ in one way that turns out to be useful.
+The slot machine comparison captures the feeling well: pull, look, mostly nothing, occasionally something. The mechanics differ in one useful way.
 
 A slot machine runs on a variable-ratio schedule. Rewards depend on how many times you play, so more pulls mean more wins (and more losses). An inbox is closer to a variable-interval schedule. New mail arrives with the passing of time, whether or not you look.
 
 So checking more often does not produce more email. If three messages that matter arrive between 9 am and noon, you will read the same three whether you check forty times or once at noon. The forty checks only moved their arrival earlier, at the cost of forty interruptions.
 
-That gives you a practical test for any check you are tempted to make: would seeing this an hour sooner change what I do? For most mail, on most days, it would not.
+That gives you a practical test for any check you are tempted to make: would seeing this an hour sooner change what I do? If the answer is no, the check can wait for your next set time.
+
+<!-- quote -->
 
 ## Is it a dopamine hit?
 
-You will often read that every new email delivers a "dopamine hit". Leave that one alone. No study that measured dopamine during email checking was found for this article.
+You will often read that every new email delivers a "dopamine hit". We found no study that measured dopamine during email checking, so leave that claim alone.
 
 What the neuroscience does say is narrower. A well-known review by [Schultz, Dayan and Montague (1997)](https://pubmed.ncbi.nlm.nih.gov/9054347/) reported that dopamine neurons in primates signal changes or errors in the prediction of reward, and not pleasure itself. [Berridge and Robinson (2016)](https://pubmed.ncbi.nlm.nih.gov/27977239/) distinguish "wanting" (motivation, the urge triggered by a cue), which dopamine systems underlie, from "liking" (pleasure), which relies on other systems.
 
@@ -66,7 +69,7 @@ That distinction matches a common experience. You can feel a strong pull to open
 
 ## What else keeps you checking
 
-Unpredictable reward is one part of the explanation. Several other forces push in the same direction.
+Unpredictable reward is one part of the explanation. Alerts, habit and worry push the same way.
 
 ### Cues are everywhere
 
@@ -120,7 +123,9 @@ A caution about going to zero: in a [randomized experiment with 237 people](http
 
 Checking "in case something important came in" is rational if email is the only way important things reach you. Remove that reason. Allow alerts from a handful of key senders only, and tell colleagues to phone if something cannot wait.
 
-Some email clients build this in. BearlyMail holds non-urgent email and delivers it in batches at two, three or four times a day that you choose, while email it scores 75 or more out of 100 for priority comes through immediately. Whatever tool you use, the principle is the same: when urgent mail has its own path, there is less reason to keep looking.
+You could send this today: "I'm checking email at 9:30, 1:00 and 4:30. If something can't wait, please call."
+
+<!-- cta -->
 
 ### 4. Run a one-day count
 
@@ -132,9 +137,12 @@ Tomorrow, keep a tally on paper of every time you open your inbox. People tend t
 - **Batching is not calming for everyone.** A lab study of 63 people found no overall difference in stress between batched and steady email, and people prone to anxiety were [more stressed when email was held back and delivered in a batch](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf). If fixed times make you tense, try more frequent but still scheduled checks.
 - **Checking can be a symptom.** If the urge to check comes with persistent worry, low mood or trouble sleeping, the inbox may be where a wider problem shows up. See [email anxiety](/blog/email-anxiety/), and consider speaking to your doctor or a mental health professional. This article is general information, not medical advice.
 
-## The short version
+## What to do in the next five minutes
 
-The inbox pays out unpredictably, prompts you constantly and offers quick relief from harder work. More checks do not bring more mail. Make the reward predictable with fixed times, cut the cues, and give urgent messages another way to reach you. Then count your checks for a day and see what they return.
+1. Turn off new-mail banners and sounds on the device in front of you.
+2. Put three email times in tomorrow's calendar.
+3. Close the email tab.
+4. Leave a piece of paper next to your keyboard for tomorrow's tally.
 
 More on the feelings behind inbox habits is in the [email psychology](/blog/category/email-psychology/) category.
 

@@ -20,11 +20,16 @@ faq:
     a: "It can replace much of a team's internal email, but clients, suppliers, banks and job applicants will still write to your inbox. You also need somewhere durable for decisions. On Slack's free plan, for example, you can only see the most recent 90 days of messages and files."
   - q: "How quickly should you reply on Slack?"
     a: "There is no researched standard, so your team has to choose one. A reasonable starting point is within half a working day for channel messages and a few hours for direct messages, with phone calls for emergencies. Write it down, because people otherwise tend to assume chat means now."
+quote: "I used to love Slack, and I was proud of keeping the unread badge at zero. Then I noticed I'd rebuilt the same habit I already had with email. Now I use a stripped-down web version with the channel list hidden, so I can message one person without seeing what everybody else is up to."
+cta:
+  heading: "Make email the calm channel"
+  text: "BearlyMail sorts the client, supplier and formal mail that stays in email. It scores each message from 0 to 100, summarizes long threads, and shows which ones are waiting on somebody else."
+  inline: "If email is the channel for things that can wait a day, it should behave that way. BearlyMail holds non-urgent email and delivers it two to four times a day, while anything it scores 75 or more comes through immediately."
 ---
 
 The short answer to email vs Slack: use email for people outside your company, for decisions and records, and for anything that can wait a day. Use Slack (or Teams, or any chat tool) for quick internal questions and for coordinating something that is happening now. If it is an emergency, use neither and call.
 
-The harder part is agreeing on it as a team, because a tool only works the way the people on it expect. Below is a decision table, a look at what the interruption research does and does not show, and a channel agreement you can paste into a shared document.
+The harder part is getting a team to agree on it. Below are a decision table, what the interruption research does and does not show, and a channel agreement you can paste into a shared document. With only five minutes, settle [one kind of message](#try-this-today).
 
 ## Email vs Slack: the decision table
 
@@ -64,15 +69,17 @@ Both tools let you reply whenever you like. The difference is social: chat looks
 
 ## Does Slack reduce interruptions?
 
-Moving messages to Slack can shrink an inbox. It does not follow that it shrinks the total number of things asking for your attention.
+Moving messages to Slack can shrink your inbox while the total number of things asking for your attention stays the same.
 
-Microsoft's [2025 analysis of Microsoft 365 usage](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) found that the average worker received 117 emails a day and 153 Teams messages per weekday. That is vendor data about its own customers, and it covers Teams, not Slack. It does show chat sitting beside email in large volumes.
+Microsoft's [2025 analysis of Microsoft 365 usage](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) found that the average worker received 117 emails a day and 153 Teams messages per weekday. That is vendor data about its own customers, and it covers Teams, not Slack. It does show chat arriving on top of a full inbox.
 
 Interruptions also carry a cost that is separate from the time they take. In a [lab experiment with 48 people](https://ics.uci.edu/~gmark/chi08-mark.pdf), participants handled email tasks while being interrupted by phone or instant message. The interrupted groups finished slightly faster, and reported significantly more stress, frustration and time pressure. Most participants were students and the session was short, so it is a clue about chat at work and no more than that.
 
-There is a counterweight. A [diary study of 174 employees](https://doi.org/10.1002/job.2239) found that feeling interrupted by online messages went with time pressure and worse mood, while being responsive to them also gave people a sense of accomplishment. Being quick to help colleagues feels good, which is one reason chat is hard to close.
+There is a counterweight. A [diary study of 174 employees](https://doi.org/10.1002/job.2239) found that feeling interrupted by online messages went with time pressure and worse mood, while being responsive to them also gave people a sense of accomplishment. That may be one reason chat is hard to close.
 
-Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](https://www.city-journal.org/article/inboxed): work run through a constant flow of unscheduled messages. By that argument, swapping email for Slack changes the container and leaves the way of working alone. More on the research is in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
+<!-- quote -->
+
+Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](https://www.city-journal.org/article/inboxed): work run through a constant flow of unscheduled messages. By that argument, swapping email for Slack leaves the way of working alone. More on the research is in [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
 
 ## A channel agreement you can copy
 
@@ -90,7 +97,9 @@ Cal Newport's name for the underlying pattern is the ["hyperactive hive mind"](h
 >
 > **@channel and @here:** only when most of the people in the channel need to act today.
 
-Change the time windows before you adopt it. They are starting points. The email half of the agreement, including subject tags and after-hours rules, is covered in [team email norms](/blog/team-email-norms/), and the reasoning behind response windows is in [email response time](/blog/email-response-time-expectations/).
+Change the time windows to ones your team believes. The email half of the agreement, including subject tags and after-hours rules, is covered in [team email norms](/blog/team-email-norms/), and the reasoning behind response windows is in [email response time](/blog/email-response-time-expectations/).
+
+<!-- cta -->
 
 ## How to use Slack without living in it
 
@@ -103,7 +112,7 @@ If you want chat to behave more like email, with replies in batches, four habits
 
 Then check chat at set points in the day, the way you would with [email batching](/blog/email-batching/). For someone who needs two quiet hours each morning, that might mean Slack paused until 11 am, with a status that says so and a phone number for emergencies.
 
-One tip for messages about messages: do not send an email and then a chat asking whether the person saw the email. Pick the channel that matches the urgency and trust it.
+And do not send an email, then a chat asking whether the person saw the email. Pick the channel that matches the urgency and trust it.
 
 ## How to move a conversation from one to the other
 
@@ -135,7 +144,7 @@ If Slack itself is filling your inbox with notification emails, those can be tur
 
 ## Try this today
 
-Pick the one kind of message your team argues about most, such as status updates or urgent requests. Post this in your main channel: "Can we agree that [type of message] goes in [place], and that a reply by [time] is fine?" One settled category is a better start than a ten-page policy.
+Pick the one kind of message your team argues about most, such as status updates or urgent requests. Post this in your main channel: "Can we agree that [type of message] goes in [place], and that a reply by [time] is fine?" If nobody objects by tomorrow, add it to the agreement and pick the next one.
 
 More guides on working with colleagues are in the [email at work](/blog/category/email-at-work/) section.
 

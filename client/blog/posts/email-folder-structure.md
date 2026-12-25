@@ -22,19 +22,22 @@ faq:
   - q: "Do these folders work in both Gmail and Outlook?"
     a: "Yes. In Outlook, create folders called Action, Waiting and Reference, and use the built-in Archive folder. In Gmail, create labels with the same names and use Archive to take messages out of the inbox. In Gmail one message can carry several labels, so something can be both Waiting and Reference."
 related: [email-folders-vs-search, getting-things-done-email, gmail-labels]
+quote: "Once I've asked someone for something, I don't trust myself to remember that I asked. So I snooze my own sent request, and it pops back up if they haven't answered. It's a bit silly, nagging myself about nagging other people, but it beats finding out a month later."
+cta:
+  heading: "Action and Waiting, without the filing"
+  text: "BearlyMail has the two working folders built in as views: Action for emails you star, Follow Up for threads where someone owes you a reply. It runs on top of Gmail, Outlook or Zoho Mail, so your existing folders stay where they are."
+  inline: "Two folders in the app you already use will do this job, as long as you keep moving mail into them. If the moving is the part that lapses, BearlyMail sorts incoming email into categories it learns from your own mail."
 ---
 
 The simplest email folder structure that works has four places: **Action** for mail that needs work from you, **Waiting** for mail where someone else has the next move, **Reference** for the few things you look up often, and **Archive** for everything else. Your inbox holds only what you have not looked at yet.
 
-That is enough for most jobs. This guide explains what goes where, how to name the folders, how to adapt the structure to your role, and when an extra folder is worth having.
+If four sounds like a lot, make Action and Waiting now. They take two minutes to create and do most of the work, because they show you what happens next. Search can find an old message. It cannot tell you that you owe someone an answer.
 
 ## Why so few folders?
 
 Every folder adds a small decision to each message you file. With four, the decision is nearly automatic. With 40, it becomes work.
 
 The effort also returns little. A [study of 345 people at IBM](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that complex folder structures did not make people more successful at finding messages again. An older [study of office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) found that around 35 percent of their folders, on average, held just one or two items. We go through that research, including its limits, in [folders or search](/blog/email-folders-vs-search/).
-
-So this structure uses folders for something search cannot do, which is to show you what needs to happen next.
 
 ## The four-part email folder structure
 
@@ -49,13 +52,15 @@ So this structure uses folders for something search cannot do, which is to show 
 
 A message belongs here if you must write, decide, make or check something and it will take more than a couple of minutes. Quick replies should never get this far. Answer them on the spot, as described in [the 2-minute rule for email](/blog/two-minute-rule-for-email/).
 
-Keep it short enough to read in one glance. If Action holds 80 messages, it has become a second inbox. Remove whatever you will realistically never do.
+Keep it short enough to read in one glance. If Action holds 80 messages, it has become a second inbox. Take out whatever you will realistically never do, and tell the sender if they are still expecting it.
 
 ### Waiting
 
 Use this for work you have delegated, questions you have asked, and orders, approvals or refunds on their way. The easiest method is to file your own sent message, since it shows what you asked and when.
 
-This is the folder people skip, and it may save the most trouble. Without it, you find out that a supplier never replied on the day you needed the parts. Check it twice a week and send reminders in one go. There is wording in [how to write a gentle reminder email](/blog/gentle-reminder-email/).
+This is the folder people skip. Without it, you find out that a supplier never replied on the day you needed the parts. Check it twice a week and send reminders in one go. There is wording in [how to write a gentle reminder email](/blog/gentle-reminder-email/).
+
+<!-- quote -->
 
 ### Reference
 
@@ -70,8 +75,6 @@ One folder, no subfolders. [Gmail](https://support.google.com/mail/answer/6576?h
 If you are not sure what to keep, [archive vs delete](/blog/archive-vs-delete-email/) offers a simple rule.
 
 ## How to name email folders
-
-Names decide whether you will use a structure after the first week.
 
 - **Name the job, not the topic.** "Action" tells you what to do. "Marketing" only tells you what the mail is about.
 - **Use verbs or states if they help.** "To do", "Waiting on others" and "Look up" work just as well as the names above.
@@ -107,13 +110,14 @@ One yes is enough. With three noes, use the archive.
 
 Then set an end date where you can. Project folders should be archived with the project. Once a quarter, look down your list and remove any folder that you have not opened since the last check.
 
+<!-- cta -->
+
 ## Email folder management best practices
 
 - **Touch folders when you process, not all day.** Move messages during your planned email sessions. [Email triage](/blog/email-triage/) shows how to do it in ten minutes.
 - **Automate the boring part.** Let filters handle anything that arrives in a predictable form. See [the best Gmail filters](/blog/best-gmail-filters/) or [the best Outlook rules](/blog/best-outlook-rules/).
 - **Review weekly.** Open Action and Waiting from top to bottom, close what is finished and chase what is late.
 - **Never file unread mail you should read.** A folder full of unread messages is a hidden inbox. Decide first, then file.
-- **Use the same names everywhere.** If your notes app, cloud drive and inbox all have an "Action" list, you will spend less effort remembering where things are.
 
 ## How to set it up
 
@@ -134,7 +138,7 @@ Remember that a Gmail label is a tag. A message with the Action label stays in y
 
 ### What to do with your old folders
 
-Nothing. Search still covers them, and re-sorting years of mail is a poor use of a weekend. If the long list distracts you, move the old folders under a single parent called "Old". From today, new mail follows the new structure.
+Leave them. Search still covers them, and re-sorting years of mail is a poor use of a weekend. If the long list distracts you, move the old folders under a single parent called "Old". From today, new mail follows the new structure.
 
 ## When this structure will not suit you
 
@@ -142,13 +146,9 @@ If moving a message out of sight means you will forget it, Action may not work a
 
 Shared mailboxes need agreements about who owns each message, which a personal folder scheme does not provide. And if you enjoy detailed folders and they cost you little time, there is no need to change. The research says elaborate filing is inefficient for finding things. It does not say you are doing something wrong.
 
-Some email apps build the split in, so you do not have to create it. BearlyMail, which publishes this blog, has separate views for new mail, starred to-dos and threads where you are waiting on someone, and it works on top of Gmail, Microsoft 365 and Zoho Mail. Two folders in the app you already use will do the same basic job.
-
 ## Start with two
 
-If four sounds like a lot, begin with Action and Waiting.
-
-1. Create both now.
+1. Create Action and Waiting now.
 2. Move the emails that need real work into Action. Aim for fewer than 15.
 3. Search your sent mail from the past two weeks for questions nobody has answered, and put those in Waiting.
 4. Archive the rest of what you have already read.

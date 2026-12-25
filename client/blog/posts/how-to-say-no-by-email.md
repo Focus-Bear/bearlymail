@@ -23,11 +23,14 @@ faq:
     a: "Repeat the answer without adding new reasons: \"I understand this matters, and my answer is still no.\" New reasons give the other person something to solve. If a third request arrives, you can leave it unanswered or, at work, raise it with your manager. Repeating yourself calmly is not rude."
   - q: "Is it rude to ignore a request instead of saying no?"
     a: "For bulk mail and cold sales pitches, silence is normal. For someone you know, or anyone who wrote to you personally and is waiting on you, a two-line no is better. It lets them move on, and it stops the reminders that arrive when they are unsure whether you saw the message."
+quote: "My default answer used to be 'Sure'. Now it's 'Let me get back to you', and anything that would take more than 30 minutes waits a day before I commit. The me who says yes on the spot is very generous with the time of the me who has to do it."
+cta:
+  heading: "Find the no you have been putting off"
+  text: "Star the request and BearlyMail puts it in your Action view, sorted by priority with the rest of your to-dos. The no you owe someone stays visible, and it doesn't sink under newer mail while you work up to it."
+  inline: "If you have made the decision and the wording is what's holding you up, BearlyMail can draft the reply for you to edit. It stays a draft until you press send."
 ---
 
-Here is how to say no in an email: thank the person, state the no in the first two sentences, give one short reason, and offer an alternative only if you mean it. Then stop. Four lines are usually enough, and they work for colleagues, clients, invitations and strangers.
-
-Here is the whole thing:
+Here is how to say no in an email: thank the person, state the no in the first two sentences, give one short reason, and offer an alternative only if you mean it. Then stop. Four lines are usually enough:
 
 > Hi Priya,
 >
@@ -35,7 +38,7 @@ Here is the whole thing:
 >
 > I hope it goes through.
 
-The rest of this article covers why that structure works, what the research says about how declines land, and 12 examples to copy.
+That works for colleagues, clients, invitations and strangers. If you already know which request you are declining, skip to the 12 examples, copy the closest one and send it.
 
 ## Why saying no by email feels so hard
 
@@ -55,7 +58,9 @@ Use this rule: if you already know the answer is no, send it in the same sitting
 
 > Hi Tom, I need to check my commitments before I answer. I'll give you a yes or no by Thursday.
 
-Use that only when you are undecided. Saying "let me think about it" when you mean no passes the discomfort to a later week.
+Use that only when you are undecided. Saying "let me think about it" when you mean no only moves the discomfort to a later week.
+
+<!-- quote -->
 
 ## The four-line structure for a polite decline
 
@@ -88,7 +93,7 @@ Three details matter more than the rest.
 >
 > I can take on the vendor report. I'm also working on the onboarding guide (due the 12th) and the budget review (due the 15th), and I can't finish all three well in that time. Which one should move?
 
-This is a no to the workload and a yes to the conversation. It leaves the decision with the person whose job it is.
+You have shown the cost of a yes and left the choice with the person whose job it is to make it.
 
 ### To a meeting
 
@@ -121,6 +126,8 @@ Check your organization's hiring process before adding feedback to a message lik
 > Hi Renee,
 >
 > Thank you for the offer and for how clear you were throughout. I've decided not to accept. I enjoyed meeting the team, and I hope you find the right person quickly.
+
+<!-- cta -->
 
 ## Examples for invitations, favors and strangers
 
@@ -161,7 +168,7 @@ You owe nothing to bulk pitches. Unsubscribe or archive them. For everything you
 - **"Sorry" more than once.** One is polite. Four asks the reader to comfort you.
 - **"Unfortunately, due to unforeseen circumstances."** Say the circumstance or leave it out.
 - **"I would love to, but."** Fine if true. If you would not love to, they may offer another date.
-- **"Let me see what I can do."** This is a yes in most people's inboxes.
+- **"Let me see what I can do."** Most readers will hear a yes.
 - **Three reasons in a row.** Each one is something to argue with.
 
 Here is a before and after:
@@ -192,7 +199,7 @@ Some requests at work are not optional, and this wording will not change that. T
 4. Delete every apology after the first, and any offer you do not mean.
 5. Send it now.
 
-It should take about three minutes. If you catch yourself polishing, [how to write shorter emails](/blog/how-to-write-shorter-emails/) may help, and there are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Give yourself three minutes. If you catch yourself polishing, [how to write shorter emails](/blog/how-to-write-shorter-emails/) may help, and there are more guides in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 

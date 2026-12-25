@@ -21,11 +21,16 @@ faq:
     a: "Search instead of scrolling. Combine unread with a person's name, a client's domain, or words such as invoice, contract, deadline and appointment. In Gmail, is:unread from:name works well. Ten searches usually tell you more than an hour of scrolling, because they skip the automated mail that makes up the bulk."
   - q: "Why do I have so many unread emails?"
     a: "Usually because mail arrives faster than it deserves your attention. Shops, apps and mailing lists send automatically, and you sensibly skip most of it. Each skipped message stays unread. If you also leave messages unread as reminders, real tasks end up mixed in with the mail you meant to ignore."
+quote: "My answer to the unread count was to write a browser extension that hides it. That's a lot of engineering to avoid looking at a number. But when I'm working through old mail, I don't need a counter in the corner telling me what else has turned up."
+cta:
+  heading: "Keep new mail and to-dos in separate lists"
+  text: "BearlyMail shows new mail in a Triage view and starred to-dos in an Action view sorted by priority, so 'not seen yet' and 'still to do' are two lists instead of one count. It works on top of Gmail, Outlook or Zoho Mail."
+  inline: "BearlyMail works on the first cause. It scores each message from 0 to 100 and holds the non-urgent ones for delivery two, three or four times a day, so routine mail does not trickle in all day."
 ---
 
 If you have too many unread emails, do not start reading them. Search the unread pile for messages from real people, star the few that still need you, then mark everything older than 30 days as read in one action. That takes about half an hour, deletes nothing, and leaves you with a list short enough to work through.
 
-After that, the job is to stop the count from rebuilding. That part depends on one decision about what "unread" means, which most of us have never made.
+To stop the count rebuilding, you then need one rule about what "unread" means and five fewer noisy senders.
 
 ## Does the number of unread emails matter?
 
@@ -40,6 +45,8 @@ There are three cases where a big count does deserve attention:
 - **The number puts you off opening the inbox.** If the badge makes you look away, it is getting in the way of the messages you do care about. We look at that effect in [does your unread count matter?](/blog/unread-email-badge-stress/)
 
 If none of those apply, you are allowed to leave it alone.
+
+<!-- quote -->
 
 ## How to deal with thousands of unread emails in 30 minutes
 
@@ -74,7 +81,7 @@ Now clear the rest. In Gmail on a computer:
 
 Do this on a computer if the pile is large, since selecting everything that matches a search is the part that saves you time.
 
-In new Outlook or Outlook on the web, right-click the folder and choose **Mark all as read** ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)). That covers the whole folder, including this month's mail, so flag your recent items first.
+In new Outlook or Outlook on the web, right-click the folder and choose **Mark all as read** ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)). That covers the whole folder, including this month's mail, so in Outlook do step 3 before this one.
 
 There is more detail for Gmail, including the mobile apps, in [how to find, filter and clear unread emails](/blog/gmail-unread-emails/).
 
@@ -103,11 +110,13 @@ Start with marking as read. If you later want an empty inbox, the same searches 
 
 ## Why the count climbs back
 
-A reset fixes the past. Two causes will undo it.
+Two things will undo your reset.
 
 **Automated mail outpaces you.** If 60 automated messages arrive each day and you skip them all, you will have 1,800 unread emails a month from now without having ignored a single person.
 
 **"Unread" is doing two jobs.** For some messages it means "I have not seen this". For others it means "I saw this and must come back to it", because you marked it unread again as a reminder. Once those are mixed, you cannot trust the count, so you stop looking at it. Researchers noticed this kind of overlap long ago: a [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) coined "email overload" to describe inboxes that were serving as to-do list and filing cabinet as well as mailbox.
+
+<!-- cta -->
 
 ## How to stay reset
 
@@ -131,9 +140,7 @@ Gmail has an **Unread first** inbox type, which puts unread mail in its own sect
 
 ### Do a weekly sweep
 
-Once a week, repeat steps 2 and 3 on that week's mail. Friday afternoon is a natural slot. A week of skipped mail takes a few minutes, and the count never gets old enough to feel like a verdict.
-
-If you would rather have software decide what deserves to be seen, that is one of the problems BearlyMail works on. It sits on top of Gmail, Outlook or Zoho Mail, scores each message from 0 to 100, and holds the non-urgent ones for batches at times you choose, so routine mail does not arrive one alert at a time.
+Once a week, repeat step 3 on that week's mail: skim the unread names and subjects, star what needs you, and mark the rest as read. Allow ten minutes. Friday afternoon is a natural slot.
 
 ## When a reset is not the right move
 

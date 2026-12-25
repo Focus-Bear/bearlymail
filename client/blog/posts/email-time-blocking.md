@@ -21,11 +21,16 @@ faq:
     a: "Mark at least one as busy if colleagues book meetings straight into your calendar, because an open slot will be taken. Leave the others as free if you can move them easily. A plain title such as 'Email and admin' tells people what the time is for and lets them judge whether to ask for it."
   - q: "What is the difference between time blocking and email batching?"
     a: "Batching is the decision to handle email in groups instead of one message at a time. Time blocking is how you give those groups a place in your day. You can batch without a calendar by checking at lunch and at four, but blocks help when meetings and other work keep crowding email into the evening."
+quote: "Three hours of my workday are meant to be blank. It looks like slacking on a calendar, but something always comes up, and the blank space is where it goes. Fill every slot and the first surprise wrecks the whole plan."
+cta:
+  heading: "Have routine email arrive in time for your block"
+  text: "BearlyMail delivers non-urgent email two, three or four times a day, at times you choose. Match those times to your email blocks and the routine mail comes in when you have time set aside for it."
+  inline: "The sorting quarter is the part software can help with. BearlyMail scores each email from 0 to 100, and its Action view lists the messages you starred in priority order, so you know which reply to start with."
 ---
 
-Email time blocking means giving your inbox set slots on your calendar, usually two to four a day, and keeping it closed in between. To set it up, measure how long you spend on email now, divide that by the number of blocks you want, add about a quarter for surprises, and place the blocks where your energy is lowest or your day already has a break.
+Email time blocking means giving your inbox set slots on your calendar, usually two to four a day, and keeping it closed in between. To set it up, measure how long you spend on email now, divide that by the number of blocks you want, add about a quarter for surprises, and place the blocks where your energy is lowest or your day already has a break. For example, 60 minutes a day in three blocks comes to 25 minutes each.
 
-The rest of this guide covers the sizing, the placement, four sample days, and what to do when a block falls apart.
+If you would rather start than measure, book one 30-minute block late morning and one late afternoon, and correct the size on Friday.
 
 ## Why put email on a calendar at all?
 
@@ -62,7 +67,7 @@ The extra quarter covers the message that turns out to be complicated. It is a r
 | 90 minutes | 55 min each | 40 min | 30 min |
 | 2 hours | 75 min each | 50 min | 40 min |
 
-Two cautions about these numbers. Attention tends to sag in blocks longer than about an hour, so split them if you can. And if you are at two hours or more a day, scheduling alone won't solve it. Look at [email time management](/blog/email-time-management/) for ways to bring the total down first.
+Two cautions about these numbers. A block longer than an hour is hard to protect and tiring to sit through, so split it if you can. And if you are at two hours or more a day, scheduling alone won't solve it. Look at [email time management](/blog/email-time-management/) for ways to bring the total down first.
 
 ### How many blocks?
 
@@ -70,7 +75,7 @@ Count back from reply times. If people can wait half a day for an ordinary answe
 
 ## Step 3: Place the blocks
 
-Good placement does more for you than perfect sizing. Four rules cover most days.
+Four rules cover most days.
 
 **Keep email out of your best hour.** Notice when you do your clearest thinking and give that time to your hardest work. Put email in the slot where you usually fade.
 
@@ -81,6 +86,8 @@ Good placement does more for you than perfect sizing. Four rules cover most days
 **Leave a gap before you finish work.** End the last block at least 15 minutes before you leave, so a surprise at 4:50 has somewhere to go.
 
 Your type of work matters too. Paul Graham's essay on [maker's and manager's schedules](https://www.paulgraham.com/makersschedule.html) points out that managers run their day in one-hour slots, while programmers and writers need half-day stretches. He was writing about meetings, but the same logic can be applied to email. If you make things, put two blocks at the edges of the day. If you manage people, tuck several short ones between meetings.
+
+<!-- quote -->
 
 ## Four sample calendars
 
@@ -134,7 +141,9 @@ Have a set order, so you spend the time on mail and not on deciding where to sta
 
 That last step has some research behind it. In [lab experiments on unfinished goals](https://pubmed.ncbi.nlm.nih.gov/21688924/), making a specific plan for the task stopped it from intruding on people's attention during other work. "Reply to Sam's contract questions, Thursday 2:00" counts as a plan. Leaving the message unread and hoping does not.
 
-If you write replies outside working hours, use your email program's schedule-send option so they arrive in the morning. Your calendar stays yours, and nobody else gets a 9 p.m. message.
+If you write replies outside working hours, use your email program's schedule-send option so they arrive in the morning. Nobody else gets a 9 p.m. message.
+
+<!-- cta -->
 
 ## When a block breaks
 

@@ -23,9 +23,16 @@ faq:
     a: "Yes. Summaries, drafting, coaching and chat are available in classic Outlook for Windows with Microsoft 365, as well as new Outlook, the web, Mac and mobile. Some meeting features reached new Outlook first and are arriving in classic Outlook in phases. Legacy Outlook for Mac is not supported."
   - q: "Can Copilot read encrypted emails?"
     a: "No. Microsoft says Copilot in Outlook cannot access messages protected with S/MIME or Double Key Encryption. Its features are also not supported on signed emails, emails with rights management restrictions, or some emails with sensitivity labels. You will need to read and answer those messages yourself."
+quote: "An AI chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the chatbot had misunderstood the tax code. So I'm happy for AI to explain a long email to me. I'm just not going to act on the explanation until I've read the original."
+cta:
+  heading: "If sorting is the part you struggle with"
+  text: "BearlyMail holds non-urgent mail back and delivers it two, three or four times a day, at times you choose. It is a separate product with its own subscription, so first check what your Copilot plan already covers."
+  inline: "Copilot chat ranks your unread mail when you ask it to. BearlyMail, which works with Microsoft 365 and Outlook accounts, gives every email a priority score from 0 to 100 without a prompt."
 ---
 
-Copilot can handle a fair amount of Outlook email work: it summarizes long threads, drafts and critiques replies, answers questions about your inbox, and can flag, file or delete messages when you ask. What you get depends on your account and license. It is weaker as a judge of what matters to you, and its dedicated prioritizing feature is reported to be going away. Everything here reflects Microsoft's pages as of December 2026.
+Copilot in Outlook can summarize a long email thread, draft or critique a reply, answer questions about your inbox, and flag, file or delete messages when you ask. Chat and the commands that act on your mail need a work or school account. Personal Microsoft 365 plans get summaries, drafting and coaching.
+
+Do not count on it to decide what matters to you: its dedicated prioritizing feature is reported to be going away. Everything here reflects Microsoft's pages as of December 2026.
 
 ## What Copilot in Outlook does with email
 
@@ -40,8 +47,6 @@ Microsoft's [Copilot in Outlook FAQ](https://support.microsoft.com/en-us/outlook
 | Triage actions | Pins, flags, archives, deletes and more | Copilot chat |
 | Rules | Creates and edits inbox rules in plain language | Copilot chat |
 
-There are calendar features too, including scheduling and meeting preparation, which this article leaves aside.
-
 ### Summaries
 
 Open a conversation and select **Summary by Copilot** (it may say **Summarize**) at the top. On iPhone and Android, tap the **Copilot** icon in the toolbar. The summary may include [numbered citations](https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook) that link to the message each point came from. In new Outlook and on the web, **Summarize a file** covers PDF, Word and PowerPoint attachments.
@@ -54,11 +59,9 @@ In new Outlook or on the web, go to **Home > New mail**, select the **Copilot** 
 
 ### Coaching
 
-Write the email yourself, then choose **Coaching by Copilot** from the same icon. You get [suggestions on tone, clarity and how the reader may feel](https://support.microsoft.com/en-us/outlook/copilot-pages/get-email-coaching-with-copilot-in-outlook), and you can apply all of them or pick by hand. This suits a message you are nervous about, because the thinking and the wording stay yours.
+Write the email yourself, then choose **Coaching by Copilot** from the same icon. You get [suggestions on tone, clarity and how the reader may feel](https://support.microsoft.com/en-us/outlook/copilot-pages/get-email-coaching-with-copilot-in-outlook), and you can apply all of them or pick by hand. Use it for a message you are nervous about, such as a complaint or a no to your manager. The thinking stays yours, and you can ignore any suggestion that makes you sound like someone else.
 
 ## Who gets Copilot in Outlook, and on which plan
-
-The names are confusing, so here is the position as of December 2026.
 
 **Work and school accounts.** Microsoft states that [all subscribers have access to Copilot in Outlook](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have). Your tier appears under your name in the Copilot app:
 
@@ -94,11 +97,13 @@ What you can use in its place:
 - **Rules** handle senders you can name, such as your manager. See [the best Outlook rules](/blog/best-outlook-rules/).
 - **Copilot chat** can rank unread mail when you ask. Microsoft gives that prompt as an example for people with the paid add-on license, and you have to ask each time.
 
-A dedicated email tool is another route. BearlyMail, for example, works with Microsoft 365 and Outlook accounts, gives every email a priority score from 0 to 100, and holds non-urgent mail for delivery at set times. It is a separate product with its own subscription, so it makes sense only if sorting is the part you struggle with.
+A dedicated email tool is another route, at the cost of another subscription. [How to prioritize emails](/blog/how-to-prioritize-emails/) covers doing it by hand.
+
+<!-- cta -->
 
 ## Copilot prompts for Outlook email
 
-Open chat from the **Copilot** button at the top of Outlook. Specific prompts work better than broad ones: name a person, a period and the form you want the answer in.
+Open chat from the **Copilot** button at the top of Outlook. Name a person, a period and the form you want the answer in. "What did I miss?" gives Copilot nothing to aim at.
 
 **To catch up**
 
@@ -122,15 +127,17 @@ Open chat from the **Copilot** button at the top of Outlook. Specific prompts wo
 
 Microsoft's [triage page](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook) says chat commands can also mark mail as read, set categories, move messages and create folders. They are English only for now. Rules [ask for confirmation](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot) and apply to future mail only.
 
-Pay attention to one detail: an action on more than five emails shows a **Confirm** or **Cancel** card. An action on five or fewer goes ahead without asking. Until you trust your wording, say "show me the emails first", check the list, and prefer archive over delete.
+Watch the confirmation rule: an action on more than five emails shows a **Confirm** or **Cancel** card. An action on five or fewer goes ahead without asking. Until you trust your wording, say "show me the emails first", check the list, and prefer archive over delete.
 
 ## Limits to know about
 
 - **Protected mail is off limits.** Copilot cannot read S/MIME or Double Key Encryption messages, and it does not support signed mail, rights-managed mail or some labeled mail.
 - **The mailbox must be hosted by Microsoft.** For work accounts, that means Exchange Online. Shared and delegate mailboxes you can access are covered. Group mailboxes are not.
 - **It makes mistakes.** Microsoft's own advice is to review, edit and verify whatever it creates.
-- **It does not know what you left out.** A draft can sound confident about a decision you have not made. Decide first, then prompt.
+- **It does not know what you left out.** A draft can sound confident about a decision you have not made. Decide first, then prompt: "say yes to the budget, no to the date" beats "reply to this".
 - **Previews are not products.** In April 2026 Microsoft announced more [agentic features](https://techcommunity.microsoft.com/blog/outlook/copilot-in-outlook-new-agentic-experiences-for-email-and-calendar/4514601), such as drafting follow-ups and resolving calendar conflicts, through its Frontier early access program. They may change before a wider release.
+
+<!-- quote -->
 
 If you are choosing between ecosystems, [Gemini vs Copilot for email](/blog/gemini-vs-copilot-for-email/) compares the two. For the privacy side, start with [questions to ask before AI reads your email](/blog/ai-email-privacy/).
 
@@ -140,9 +147,9 @@ If you are choosing between ecosystems, [Gemini vs Copilot for email](/blog/gemi
 2. Summarize a thread you already know well. Compare it with what happened, and note what it missed.
 3. Draft one low-stakes reply. Time how long the edit takes against writing it yourself.
 4. On a work account, ask chat which unread emails contain a direct question to you.
-5. Keep the features that saved effort and ignore the rest.
+5. Keep a feature only if it saved you time in this test, after counting the checking.
 
-Copilot sits on top of the inbox you already have, so a few folders and rules still help. The [Outlook guides](/blog/category/outlook/) cover those.
+If you have five minutes, do steps 1 and 2. A summary that misses something in a thread you know will miss things in threads you do not. For the folders and rules underneath, see the [Outlook guides](/blog/category/outlook/).
 
 ## Sources
 

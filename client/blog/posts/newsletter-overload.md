@@ -21,11 +21,16 @@ faq:
     a: "Yes, through a third-party service. Leave Me Alone, for example, can combine newsletters into a daily or weekly digest it calls a Rollup. These tools need access to your mailbox, so check how each one is funded and what it does with your data before you connect an account."
   - q: "What is the best way to read newsletters outside my inbox?"
     a: "Use a reading app that gives you its own email address, then subscribe with that address. Readwise Reader, Inoreader and Feedly all offer this, some only on paid plans. A free option is Kill the Newsletter, which turns a newsletter into a feed for whichever feed reader you already use."
+quote: "What wore me out wasn't reading newsletters, it was deciding whether to read them. I was archiving at least 50 emails a day unopened, and every one of them still had to be looked at and judged first. A newsletter you never open isn't free. You're paying in decisions."
+cta:
+  heading: "Keep long reads away from urgent mail"
+  text: "BearlyMail learns categories from your own mail and gives every message a priority score from 0 to 100, so a 2,000-word essay does not compete with a client question. You keep your address and the subscriptions you chose."
+  inline: "BearlyMail can hold newsletters with your other non-urgent email and deliver them at two, three or four set times a day. The audit is still yours to do, since software cannot tell you which ones you would miss."
 ---
 
 Newsletter overload is what happens when you subscribe to more than you have time to read, and it all lands beside mail from real people. The fix has three parts. Keep only what you have opened in the past month, move those issues out of your inbox to a place meant for reading, and give that place a weekly time slot. You can do the first two in under an hour.
 
-This is not an argument for unsubscribing from everything. Some newsletters are among the best things that arrive by email. The aim is to read those, and to stop feeling behind on the others.
+Some newsletters are among the best things that arrive by email. The aim is to read those, and to stop feeling behind on the others.
 
 ## Why too many newsletters feels worse than other clutter
 
@@ -33,11 +38,11 @@ You can delete a shop's sale email without a thought. A newsletter is harder, be
 
 It also arrives in the wrong place. Email's great strength for newsletters is that you do not have to go anywhere: in the [2022 Digital News Report](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2022/email-news-its-contribution-to-engagement-and-monetisation), 65% of people who use email newsletters for news said they enjoy the convenience of the format. But the inbox is where you go to deal with things. A 2,000-word essay sitting between a client question and a delivery notice will nearly always lose, and it will lose while still marked unread.
 
-So there are two separate problems: too many subscriptions, and good ones in a bad spot. Solve them in that order.
+That makes two problems: too many subscriptions, and good ones in a bad spot. Solve them in that order.
 
 ## Step 1: Work out how much you can read
 
-Do this before you look at a single newsletter, because it settles most of the arguments you are about to have with yourself.
+Do this before you look at a single newsletter. A number makes the cuts in step 2 easier.
 
 1. Pick an honest weekly figure for reading time. Most people reach for the week they wish they had. Use last week instead.
 2. Divide by six minutes, a fair allowance for an issue of average length. Time yourself on two issues if you want your own number.
@@ -61,6 +66,8 @@ Then ask these questions of each one, in order, and stop at the first answer tha
 3. **Would I notice if it stopped?** If yes, keep it. If you are unsure, put it on a trial.
 
 **The trial list.** For each "maybe", write the name down with a date one month away. If you have not chosen to read it by then, drop it. This is easier than arguing with yourself today.
+
+<!-- quote -->
 
 Some subscriptions feel compulsory. Three common ones:
 
@@ -110,6 +117,8 @@ Before you add a tool, check whether the publisher has a weekly edition. Many da
 | Skim headlines and rarely read in full | A digest |
 | Mostly read on your phone in spare moments | An app, on your home screen |
 
+<!-- cta -->
+
 ## Step 4: Give your reading a time and a limit
 
 Without a time slot, any of these options turns into storage. Attach your reading to something that already happens: Saturday coffee, the train on Tuesday, the half hour after lunch on Friday. Plans in the form "when X happens, I will do Y" have a good record in general research. A [review of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found that people who made them were more likely to follow through than those who only set a goal. None of the tests involved newsletters, but a plan like this costs nothing to try.
@@ -119,10 +128,6 @@ Then let the rest expire:
 - **Read newest first.** An issue from this week beats one from last month.
 - **When the slot ends, archive whatever is left.** You are not saving it for later. It is still searchable if you need it.
 - **Skim on purpose.** Reading one section and closing the issue counts as reading it.
-
-This is the difference between a newspaper and a to-do list.
-
-If you would like the sorting done for you, BearlyMail learns categories from your own mail and holds non-urgent email for delivery at two, three or four set times a day. Newsletters can then arrive in a batch when you have time to look at them. It does not replace the audit, since software cannot tell you which ones you would miss.
 
 ## How to stop the overload coming back
 

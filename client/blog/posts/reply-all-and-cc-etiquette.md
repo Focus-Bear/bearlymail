@@ -20,15 +20,20 @@ faq:
     a: "It can read as an escalation, even when you mean it as an update. If the manager needs to know, say so openly in the message and give the reason. If you are copying them to apply pressure, try a direct conversation with the person first, and escalate separately if that does not work."
   - q: "What is the difference between cc and bcc?"
     a: "Everyone on an email can see who is in cc. People in bcc are hidden from the other recipients. In Gmail, bcc recipients can see the To and Cc lines, cannot see other bcc recipients, and do not receive later replies when someone chooses reply all."
+quote: "Early in my career I sent someone critical feedback by email and bcc'd a colleague. It went badly. If I feel the urge to have a secret witness now, I take it as a sign that the message shouldn't be an email at all."
+cta:
+  heading: "For the copies that keep arriving anyway"
+  text: "BearlyMail scores each email from 0 to 100 and sorts it into categories, so you can read by priority instead of by arrival time. It also summarizes long threads, including the ones you joined at reply fourteen."
+  inline: "You cannot make everyone follow these rules. BearlyMail can hold the email that is not urgent and deliver it two to four times a day at times you choose, so a chatty thread can wait for your next session."
 ---
 
 Good cc email etiquette comes down to three rules. Put people who need to act in the To line. Cc people who need to know and do not need to reply. Reply all only when everyone on the thread needs your answer. Bcc is for hiding addresses from each other on a group email, and for very little else.
 
-Each extra name costs the sender nothing and costs every recipient a decision. The rules below are conventions, and they work best when a whole team uses the same ones.
+These are conventions, and they work best when a whole team uses the same ones. If you have five minutes, change the [two Gmail settings](#two-settings-that-prevent-accidents) that prevent accidental reply-alls, then use the "because" test on your next message.
 
 ## What do To, cc and bcc mean?
 
-The meanings are older than most office habits. The [technical standard for email](https://www.rfc-editor.org/rfc/rfc5322.txt) explains "Cc" as "carbon copy", from making a copy on a typewriter with carbon paper. It describes cc recipients as people who are to receive the message although its content may not be directed at them. Bcc, "blind carbon copy", is for recipients whose addresses are not to be revealed to the others.
+The [technical standard for email](https://www.rfc-editor.org/rfc/rfc5322.txt) explains "Cc" as "carbon copy", from making a copy on a typewriter with carbon paper. It describes cc recipients as people who are to receive the message although its content may not be directed at them. Bcc, "blind carbon copy", is for recipients whose addresses are not to be revealed to the others.
 
 | Field | What it tells the recipient | Reply expected? |
 | --- | --- | --- |
@@ -58,7 +63,7 @@ Weak endings:
 - "...everyone was on the last one."
 - "...it will make the other person answer."
 
-If you have a weak ending, leave the name off. You can always forward the email later, and a forward with one line of context is more useful than being copied on fourteen replies.
+If you have a weak ending, leave the name off. You can always forward the outcome later with one line of context, and spare them the fourteen replies in between.
 
 ### Tell people why they are copied
 
@@ -112,15 +117,19 @@ Ana sees that you followed up. In Gmail, [people in bcc do not see later reply-a
 
 Avoid bcc for letting a manager or colleague watch a conversation without the other person knowing. The hidden reader only has to press reply all once for it to come out, and it is hard to rebuild trust afterward. If someone needs to see it, cc them openly or forward it with a note.
 
+<!-- quote -->
+
 ## What does all this copying cost?
 
-We looked for a solid study that puts a price on a cc and did not find one, so be wary of articles that quote a figure. Some related evidence is worth knowing.
+We looked for a solid study that puts a price on a cc and did not find one, so be wary of articles that quote a figure. The related evidence is thinner:
 
 - **Mass email is rising in at least one large data set.** Microsoft's [2025 analysis of Microsoft 365 usage](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) found that emails with 20 or more recipients were up 7 percent in a year, while one-to-one threads were down 5 percent. This is vendor data and excludes education and EU customers.
 - **More volume goes with feeling more overloaded.** A [2006 US survey](https://doi.org/10.1145/1180875.1180941) found that link, though the way people managed their email changed how strong it was.
 - **Higher load goes with fewer answers.** In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), people replied to a smaller share of their email as they received more. Some of that extra mail needed no answer, and these were mostly not corporate inboxes.
 
 The third point is the practical one. If your team is copied on everything, the message that needs an answer looks like all the others.
+
+<!-- cta -->
 
 ## How to get yourself off cc
 
@@ -144,7 +153,7 @@ Paste this into your team's shared document and edit it.
 > - Thanks go to the sender only.
 > - Anyone can remove themselves from a thread without explaining.
 
-The second line does the heavy lifting. Once cc carries no obligation, people can stop reading copies defensively. For the rest of the agreement, including response windows and subject tags, see [team email norms](/blog/team-email-norms/).
+The second line matters most. Once cc carries no obligation, people can stop reading copies just in case. For the rest of the agreement, including response windows and subject tags, see [team email norms](/blog/team-email-norms/).
 
 ## When to break the rules
 

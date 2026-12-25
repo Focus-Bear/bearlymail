@@ -20,11 +20,22 @@ faq:
     a: "Yes, with limits. Gmail offers AI thread summaries and Help me write to personal accounts at no cost. Shortwave's documentation describes a free plan that includes its AI assistant. Fyxer has a free plan too, but it does not sort your inbox or draft replies. Most other assistants offer a trial of 7 to 14 days."
   - q: "Will an AI assistant send emails without my approval?"
     a: "Usually not by default. Cora says it never sends for you, Fyxer leaves drafts in your drafts folder, and BearlyMail sends only when you press send. Jace AI has an auto-send option that you must switch on. Read the settings before you connect an account, and keep sending under your own control."
+quote: "An AI chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the bot had misunderstood the tax code. So I'm happy to have AI explain things to me. I just don't let it have the last word."
+cta:
+  heading: "An assistant that knows what can wait"
+  text: "BearlyMail scores each email from 0 to 100, learns categories from your own mail and saves the non-urgent messages for set times of day. Long threads come with a summary. It works with Gmail, Microsoft 365 and Zoho Mail."
+  inline: "On this scale, BearlyMail works at the first two levels. It suggests summaries and drafts, and it delays mail that scores as non-urgent until your next batch. It does not send a draft until you press send."
 ---
 
-The best AI email assistant is the one that automates the step you find hardest, in the mailbox you already use. For free help with summaries and drafts, start with Gemini in Gmail or Copilot in Outlook. For drafted replies waiting in your mailbox, look at Fyxer or Jace AI. For rules in plain English, Inbox Zero. For a summary of everything unimportant, Cora. For a full AI-first client, Shortwave or Superhuman Mail. For priority scoring and batched delivery, BearlyMail.
+The best AI email assistant to try first is the one already in your mailbox: Gemini in Gmail, which has free summaries and drafting, or Copilot in Outlook, which many Microsoft 365 plans include. Pay for another only when you can name the job the built-in one fails at.
 
-This comparison uses vendors' published features and prices as read on 25 December 2026. We did not test the products or measure their accuracy, and there are no scores. The blog is published by BearlyMail, one of the products listed. If you are new to the topic, read [what AI email assistants do](/blog/ai-email-assistant/) first.
+- **Replies drafted before you open the thread:** Fyxer or Jace AI
+- **Sorting by rules you write in plain English:** Inbox Zero
+- **A summary in place of low-priority mail:** Cora
+- **A whole new AI-first client:** Shortwave or Superhuman Mail
+- **Fewer interruptions:** BearlyMail
+
+This comparison uses vendors' published features and prices as read on 25 December 2026. We did not test the products or measure their accuracy. The blog is published by BearlyMail, one of the products listed. If you are new to the topic, read [what AI email assistants do](/blog/ai-email-assistant/) first.
 
 ## The best AI email assistants at a glance
 
@@ -106,7 +117,7 @@ BearlyMail (our product) uses AI mainly to decide what can wait. Each email gets
 
 ## How much should the assistant do alone?
 
-Features matter less than permission. Sort what you are considering into three levels.
+Before you compare features, decide what you will let the tool do without asking. There are three levels.
 
 | Level | Example | If it is wrong | Sensible default |
 | --- | --- | --- | --- |
@@ -116,15 +127,19 @@ Features matter less than permission. Sort what you are considering into three l
 
 A tool that reads untrusted email and can also act on it carries an extra risk: a message can contain hidden instructions aimed at the AI. Our article on [AI email agents](/blog/ai-email-agents/) explains the safeguards to look for.
 
+<!-- cta -->
+
 ## How to choose and test one
 
 1. **Write down one job.** For example: "Draft replies to routine client questions."
 2. **Check the provider and your employer's rules.** Many workplaces need to approve any app that reads mail.
 3. **Read the privacy page.** Look for what is stored, for how long, and whether your email trains models. The [AI email privacy checklist](/blog/ai-email-privacy/) lists the questions.
 4. **Run a 20-email check.** On day two of the trial, take 20 recent messages. Mark each label, summary or draft as right, fixable or wrong.
-5. **Decide on the wrong ones.** A clumsy draft is cheap. An important email filed out of sight is expensive, so one of those should count for more than five weak drafts.
+5. **Weigh the mistakes.** A clumsy draft costs you a minute of editing. An important email filed out of sight can cost you a client. If you find even one of those in the 20, turn off automatic archiving or drop the tool.
 
-If the built-in assistant passes that check, you can stop there and pay nothing extra. If it fails on sorting, try a tool from the second or third group for one week. The [email tools category](/blog/category/email-tools/) has narrower comparisons.
+<!-- quote -->
+
+You can run the same check on a built-in assistant in five minutes: summarize three long threads you have already read and see what it missed. If the misses would not have mattered, stop there and pay nothing extra. If your real trouble is sorting, trial one tool from the second or third group for a week. The [email tools category](/blog/category/email-tools/) has narrower comparisons.
 
 ## Sources
 

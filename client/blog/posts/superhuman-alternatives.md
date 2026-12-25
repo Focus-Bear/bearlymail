@@ -20,11 +20,16 @@ faq:
     a: "Superhuman does not publish a cost breakdown, so nobody outside the company can say. What its pages show is that each Mail plan bundles Mail with Grammarly, Docs and Go, and that the client includes AI features, native apps and team tools. Whether that bundle is worth $25 or more per user is a personal call."
   - q: "Do Superhuman alternatives work with Outlook?"
     a: "Some do. Spark, Canary Mail, Missive, Inbox Zero and BearlyMail all list Outlook or Microsoft 365 support. Shortwave, Mimestream and Tatem are built for Gmail and Google Workspace accounts, and Shortwave's docs state that Microsoft 365 and Exchange are not supported."
+quote: "I get a proper thrill when someone writes back to say that was a fast reply. It's also how whole hours of my day have disappeared into email. So before you pay for speed, or go hunting for a cheaper version of it, ask who needs you to be that quick. Sometimes it's a customer. Sometimes it's just me."
+cta:
+  heading: "If you were hoping speed would fix the checking"
+  text: "BearlyMail takes a different route from fast clients. It decides what is urgent, delivers the remainder at times you choose, and keeps Triage, Action and Follow Up in separate views. It works with Gmail, Microsoft 365 and Zoho Mail, from $5 a month."
+  inline: "Shortcuts help with the time each email takes. If the bigger cost is how often you look, BearlyMail scores incoming mail and holds the non-urgent messages for 2, 3 or 4 batches a day."
 ---
 
-The best Superhuman alternatives depend on which part of Superhuman you want. For an AI-first inbox on Gmail, look at Shortwave. For a cheaper client on every device, Spark or Canary Mail. For a native Mac app on Gmail, Mimestream. For a free keyboard-driven client, Tatem. For teams, Missive. For open-source AI sorting, Inbox Zero. If your main problem is interruption, BearlyMail.
+The best Superhuman alternatives for most people are Spark, if you want a cheaper client for Mac, Windows, iPhone and Android, and Shortwave, if you want an AI-first inbox on Gmail and price is not the issue. Mimestream suits Gmail users on a Mac, and Tatem is a free keyboard-driven client. Canary Mail, Missive, Inbox Zero and BearlyMail each fit a narrower need: low-cost AI, teams, open source and fewer interruptions.
 
-Two notes on how this list was made. It is based on each vendor's published features and pricing as read on 25 December 2026. We did not test the apps side by side, and each entry says who it fits, with no scores. Also, this blog is published by BearlyMail, which appears as the last entry, so read that one knowing our interest.
+This list is based on each vendor's published features and pricing as read on 25 December 2026, without side-by-side testing. BearlyMail publishes this blog and is the last entry, so read that one knowing our interest.
 
 ## What Superhuman does well (and who should stay)
 
@@ -32,7 +37,9 @@ Superhuman Mail is a paid, speed-focused client for Gmail and Outlook. Its [prod
 
 Superhuman's own comparison page says Mail starts at [$25 per user per month billed annually](https://superhuman.com/products/mail/superhuman-vs-shortwave). The [Mail plans page](https://superhuman.com/plans/mail) lists Business at $33 per member per month billed annually, with each plan bundling Mail, Grammarly, Docs and Go. (The company formerly called Grammarly now goes by Superhuman, which is why older reviews look out of date.)
 
-If you use the whole bundle, live on the keyboard, and rely on the team or CRM features, staying put is reasonable. Most alternatives below replace part of Superhuman, not all of it.
+If you use the whole bundle, live on the keyboard, and rely on the team or CRM features, staying put is reasonable. Most alternatives below replace only part of it.
+
+<!-- quote -->
 
 ## Superhuman alternatives compared
 
@@ -47,7 +54,7 @@ If you use the whole bundle, live on the keyboard, and rely on the team or CRM f
 | Inbox Zero | Open-source AI sorting | Gmail, Outlook | $20 per user per month, billed annually |
 | BearlyMail | Fewer interruptions | Gmail, Microsoft 365, Zoho Mail | $5 per month |
 
-Prices are as displayed on each vendor's page. Most showed a bare "$" without naming the currency. Vendors localize prices, so treat these as "from about" figures and open the linked pricing page before you decide.
+Prices are as displayed on each vendor's page. Most showed a bare "$" without naming the currency. Vendors localize prices, so open the linked pricing page before you decide.
 
 ## The 8 alternatives in detail
 
@@ -65,7 +72,7 @@ The [pricing page](https://sparkmailapp.com/pricing) lists a Free plan with Smar
 
 ### 3. Mimestream: best native Mac app for Gmail
 
-[Mimestream](https://mimestream.com/) is a macOS client built only for Gmail. It talks to the Gmail API directly, so Gmail categories, labels, server-side filters and search work as they do on the web. It lists snooze, templates, send-and-archive, undo send and tracker blocking. It does not advertise AI triage, which some people will count as a plus.
+[Mimestream](https://mimestream.com/) is a macOS client built only for Gmail. It talks to the Gmail API directly, so Gmail categories, labels, server-side filters and search work as they do on the web. It lists snooze, templates, send-and-archive, undo send and tracker blocking. It does not advertise AI triage.
 
 [Pricing](https://mimestream.com/pricing) is $4.99 per month or $49.99 per year, with a 14-day free trial and no card. The limits are clear: Gmail accounts only, Mac only, and the iOS app is in TestFlight beta. Our guide to [the best email clients for Mac](/blog/best-email-client-for-mac/) compares it with other Mac options.
 
@@ -73,7 +80,7 @@ The [pricing page](https://sparkmailapp.com/pricing) lists a Free plan with Smar
 
 [Tatem](https://www.tatem.com/) is a browser-based client for Gmail with keyboard shortcuts and a split inbox that sorts mail into groups such as Important, Team, Calendar and Receipts. Its [pricing page](https://www.tatem.com/pricing) lists the core product at $0, described as free forever, with a paid tier marked "Coming soon".
 
-Be realistic about maturity. Tatem is labeled early access, and its site footer carried a 2025 date when checked, so it is hard to tell how actively it is updated. It suits someone who wants the Superhuman feel for free and can live with a young product.
+Tatem is labeled early access, and its site footer carried a 2025 date when checked, so it is hard to tell how actively it is updated. It suits someone who wants the Superhuman feel for free and can live with a young product.
 
 ### 5. Canary Mail: best low-cost AI across providers
 
@@ -99,7 +106,9 @@ Plans are $5 per month for 3,000 AI-processed emails, $15 for 10,000 and $40 for
 
 ## Before you pay for anything
 
-You may already have a rough Superhuman substitute. In Gmail on a computer, open **Settings**, then **See all settings**, scroll to "Keyboard shortcuts", select **Keyboard shortcuts on** and click **Save Changes**. After that, **j** and **k** move between conversations, **e** archives, **r** replies and **b** snoozes, according to [Gmail Help](https://support.google.com/mail/answer/6594?hl=en). Pair that with Gmail's Multiple inboxes layout and you have a free split inbox. The full list is in our guide to [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/).
+You may already have a rough Superhuman substitute. In Gmail on a computer, open **Settings**, then **See all settings**, scroll to "Keyboard shortcuts", select **Keyboard shortcuts on** and click **Save Changes**. After that, **j** and **k** move between conversations, **e** archives, **r** replies and **b** snoozes, according to [Gmail Help](https://support.google.com/mail/answer/6594?hl=en). Use only those five for a day. If you keep reaching for them, a keyboard-first client may be worth paying for. If you forget they exist, speed was probably not what you were missing. Add Gmail's Multiple inboxes layout and you have a rough version of a split inbox too. The full list is in our guide to [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/).
+
+<!-- cta -->
 
 ## How to choose in five minutes
 

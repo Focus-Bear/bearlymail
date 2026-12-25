@@ -23,11 +23,16 @@ faq:
     a: "State your routine instead of a reason. 'I read email at 10:00 and 3:00. If it's urgent, please call' tells people when to expect you and what to do in an emergency. Nobody needs to know why you work that way, and plenty of people without ADHD use the same line."
   - q: "What is a good email sign-off if I have ADHD?"
     a: "Choose one sign-off and use it every time, so it is never a decision. 'Thanks' or 'Best' suits nearly any message. If you like to close with something useful, end with the next step and a date, such as 'I'll send the draft Friday. Thanks, Sam.' That helps you as much as the reader."
+quote: "My ADHD is public, so I've got nothing against the label. It just doesn't tell the other person what to do next. People much prefer clarity to empty promises, in my experience. Given one line, I'd use it to say when I'll reply, and only if I was going to stick to it."
+cta:
+  heading: "Make your signature line easier to live up to"
+  text: "If late replies are what you wanted the line to explain, BearlyMail keeps starred emails in an Action view sorted by priority and drafts replies for you to check. The signature can then say when you read email, and stop there."
+  inline: "A line about reading email at set times is easier to keep when email also arrives at set times. BearlyMail delivers non-urgent mail in batches, two to four times a day, at hours you pick."
 ---
 
 You can put an ADHD disclaimer in your email signature, but for most people a line about how you work does the same job without sharing a diagnosis. "I check email twice a day, so please call if it's urgent" sets expectations just as well as "I have ADHD". Mention ADHD if you want to be open about it and are comfortable with everyone you email knowing, including people you have never met.
 
-Below are the arguments on each side, wording for every option, and a short test to help you decide. This is general information, not medical or legal advice.
+This is general information, not medical or legal advice.
 
 ## Why do people add an ADHD email disclaimer?
 
@@ -52,11 +57,13 @@ These are reasons people give, not measured effects. We found no study that test
 
 - **You cannot choose who reads it.** A signature goes to clients, recruiters, suppliers and anyone your message is forwarded to.
 - **You cannot take it back.** Old emails stay in other people's inboxes after you change the signature.
-- **Stigma exists.** A [2026 review of 17 studies](https://doi.org/10.3389/fpsyt.2026.1783271) found that adults with ADHD face several kinds of stigma, and that expecting it affected whether people disclosed.
+- **Stigma exists.** A [2026 review of 17 studies](https://doi.org/10.3389/fpsyt.2026.1783271) describes several kinds of stigma that adults with ADHD face.
 - **It can be read as an advance excuse.** "Sorry for any typos, I have ADHD" asks the reader to look for typos.
 - **It does not get you support.** A signature is not an accommodation request, and no one is obliged to act on it.
 
-Whether disclosure feels safe also depends on where you are. In a [survey of 166 working adults with ADHD](https://doi.org/10.1108/EDI-02-2022-0033), people who were more conscious of stigma were less likely to disclose proactively, and people who felt psychologically safe at work were more likely to. The study was a survey, so it cannot show cause, but it matches common sense: the same sentence carries a different risk on a different team.
+Whether disclosure feels safe also depends on where you are. In a [survey of 166 working adults with ADHD](https://doi.org/10.1108/EDI-02-2022-0033), people who were more conscious of stigma were less likely to disclose proactively, and people who felt psychologically safe at work were more likely to. A survey cannot show cause. Still, look around before you decide: the same sentence carries a different risk on a different team.
+
+<!-- quote -->
 
 ## A quick test: should you mention it?
 
@@ -64,7 +71,7 @@ Answer these in order and stop at the first "no".
 
 1. Would I be comfortable if this line were forwarded to a stranger, a future employer or a difficult client?
 2. Does it tell the reader something they can act on?
-3. Is a signature the best place, compared with telling a few people directly?
+3. Is a signature a better place for it than a private message to the few people who need to know?
 4. Does my employer allow personal lines in signatures?
 
 Four yeses suggest it is a reasonable choice. Any "no" points to one of the alternatives below.
@@ -82,9 +89,11 @@ These lines say what to expect and what to do. Pick one. A signature with four i
 | Leeway for brief replies | "I keep replies short so you get them sooner." |
 | Relief for the reader | "I sometimes write outside office hours. No need to reply outside yours." |
 
-The last one has research behind it. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed senders wanted a faster reply than they did, and a brief note about response expectations reduced that gap. The experiments looked at notes from senders and were mostly imagined scenarios, but the principle is simple: say what you expect, and people guess less.
+The last one has research behind it. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed senders wanted a faster reply than they did, and a brief note about response expectations reduced that gap. Most of the experiments used imagined scenarios, and the notes came from senders, which is what you are when you add this line.
 
-Only promise what you can keep. If "I read email at 10:00 and 3:00" is true two days a week, choose the reminder line instead. [How to build a routine that holds up at work](/blog/adhd-work-email/) can help you find times you will stick to, and [what counts as a reasonable reply time](/blog/email-response-time-expectations/) can help you decide what to promise.
+Check your sent folder before you promise anything. If "I read email at 10:00 and 3:00" has been true on two of the last five workdays, choose the reminder line instead. [How to build a routine that holds up at work](/blog/adhd-work-email/) can help you find times you will stick to, and [what counts as a reasonable reply time](/blog/email-response-time-expectations/) can help you decide what to promise.
+
+<!-- cta -->
 
 ## If you do want to mention ADHD
 
@@ -111,7 +120,7 @@ A short message to the people you work with most gives you control over who know
 
 > A quick note on how I work best: I have ADHD, and long threads are where I lose things. If you need something from me, a separate email with the deadline in the subject line works well. If I go quiet, please nudge me. I won't mind.
 
-You can remove "I have ADHD, and" from that message and it still works.
+Delete "I have ADHD, and" and the message still works.
 
 ### Ask for an accommodation if you need one
 

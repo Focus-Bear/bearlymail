@@ -21,11 +21,16 @@ faq:
     a: "The evidence is mixed. In one lab experiment with 48 people, those who were interrupted finished an email task slightly faster with no clear rise in errors, but reported more stress and effort. In other experiments, switching away from unfinished work hurt performance on the next task. The felt cost is better supported than a fixed loss of output."
   - q: "How do I reduce email interruptions at work?"
     a: "Turn off alerts for everything except a short list of senders, close your inbox between planned checks, and agree on another channel for urgent questions. Before you leave a task, write one line about your next step so it is easier to pick up again. Then watch your own checking, since many interruptions come from you and not from an alert."
+quote: "Nobody has to interrupt me. When I'm overwhelmed I do it to myself, switching tasks every five minutes and finishing none of them. What gets me out is pretty low-tech: a ten-minute timer on one task, or a short walk around the block with a piece of paper."
+cta:
+  heading: "Have fewer emails arrive mid-task"
+  text: "BearlyMail holds non-urgent email and delivers it in batches two, three or four times a day, at times you pick. Fewer messages turn up while you are in the middle of something else."
+  inline: "If your log shows that the long detours began with mail that could have waited, change what gets through. BearlyMail scores each email for priority and lets the high scorers in immediately, along with new replies on threads you starred."
 ---
 
 Email interruptions have a real cost, but it isn't the "23 minutes each" you have probably read. The studies show time spent on diversions, slow returns to the original task, and more stress and effort. They don't show that every email destroys 23 minutes of work. In one experiment, interrupted people even finished faster.
 
-This article goes through what the best-known studies measured, corrects the numbers that get passed around, and ends with changes that make sense given what we know.
+Here is what the best-known studies measured, which numbers get misquoted, and six changes that make sense given the evidence.
 
 ## Where the 23 minutes came from
 
@@ -43,7 +48,7 @@ Three more details tend to get lost:
 - **It covered all kinds of interruptions.** Email was only part of the picture.
 - **Most work did get picked up again.** About 77 percent of interrupted work was resumed the same day.
 
-A fair version is: "In a study of 24 office workers, people returned to interrupted work about 25 minutes later on average, after doing other things in between." It is less quotable, and still worth knowing. A long detour through two other jobs is a real disruption.
+A fair version is: "In a study of 24 office workers, people returned to interrupted work about 25 minutes later on average, after doing other things in between." It is less quotable, but a long detour through two other jobs is a real disruption.
 
 ## What email interruptions cost, study by study
 
@@ -62,7 +67,7 @@ The 64 seconds and the 25 minutes don't contradict each other. One asks how long
 
 The Iqbal and Horvitz study is the most useful one on email. Software logged what 27 people did on their main computers for two weeks. About 41 percent of email alerts got a response within 15 seconds.
 
-The message itself wasn't the only cost. Having left their work, people often went on to do other things before coming back. More than a quarter of the suspended tasks waited over two hours.
+The message was only part of the cost. Having left their work, people often went on to do other things before coming back. More than a quarter of the suspended tasks waited over two hours.
 
 It has limits. The people all worked at one organization, the software is from the mid-2000s, and the times varied widely. Some of those detours were also sensible choices, since the email may have mattered more than the document.
 
@@ -97,7 +102,9 @@ These turn up in articles and slide decks about email distractions at work. Each
 
 You may have seen sums like "77 checks a day × 23 minutes". That comes to over 29 hours, which shows the problem. People don't pay the full cost each time, many checks happen at natural breaks, and detours overlap.
 
-If you want a number for your own work, collect it yourself. For one day, each time email pulls you away, write down the time you left and the time you were properly back. Ten entries will tell you more about your job than any average. You will probably find that a few long detours account for most of the lost time.
+If you want a number for your own work, collect it yourself. For one day, each time email pulls you away, write down the time you left and the time you were properly back. Ten entries will tell you more about your job than any average. Look for the longest detours first and note what started each one.
+
+<!-- cta -->
 
 ## How to cut the cost of email interruptions
 
@@ -111,13 +118,15 @@ If 41 percent of alerts pull people away within seconds, fewer alerts means fewe
 
 Alerts are only half the story. In the 2005 study, people also interrupted themselves, and they took longer to return to that work: about 29 minutes, compared with about 23 when someone or something else interrupted them. A [later field study](https://doi.org/10.1145/1718918.1718926) found that with email alerts off, some people simply checked more. If that sounds familiar, [how to check email less](/blog/how-to-check-email-less/) covers ways to add friction.
 
+<!-- quote -->
+
 ### 3. Leave yourself a note before you switch
 
 When you do have to stop, take ten seconds to write down your next step: "Check the March figure, then finish paragraph three." The studies above show that returning is slow, and a visible next step gives you an easy way in. Leave the document open on top, so it is the first thing you see.
 
 ### 4. Finish the message you opened
 
-A half-read email is the worst outcome, because you have paid for the switch and still have the task. If you open one, decide on it: reply, delete, or give it a time.
+With a half-read email you have paid for the switch and still have the task. If you open one, decide on it before you leave: reply, delete, or give it a time ("Dana's invoice, 3:30").
 
 ### 5. Group the rest
 
@@ -129,9 +138,13 @@ Every email you send is someone else's alert. Before you hit send, check whether
 
 ## What to take from all this
 
-Interruptions have a cost, and it shows up more reliably in detours and strain than in a neat number of lost minutes. When you next see "23 minutes", you will know what it measured.
+The cost of an interruption shows up more reliably in detours and strain than in a neat number of lost minutes. You can start on both in the next five minutes:
 
-For a practical start, log your detours tomorrow, turn off the alerts behind the longest ones, and write a next-step note each time you have to leave a task. Then see the rest of our [focus and batching guides](/blog/category/focus-and-batching/) for what to try next.
+1. Draw two columns on a sheet of paper, "left" and "properly back", and keep it by your keyboard until you have ten entries.
+2. Turn off one alert you already know you don't need.
+3. Write one line about the next step on whatever you were doing before you opened this page.
+
+For what to try after that, see the rest of our [focus and batching guides](/blog/category/focus-and-batching/).
 
 ## Sources
 

@@ -21,11 +21,14 @@ faq:
     a: "Start with 60 minutes, which almost any job can absorb, and move to 90 if it goes well. The right length depends on how long colleagues can wait and how demanding the task is. Two hours without email is reasonable in many roles, provided people have another way to reach you when something is urgent."
   - q: "Is email deep work or shallow work?"
     a: "Most email is shallow work in Cal Newport's sense: useful, but not demanding. Some messages are an exception. A careful proposal, a difficult piece of feedback or a decision that affects a project needs real thought. Treat those as deep work, write them outside your inbox in a focus session, and paste the result in later."
+quote: "You can tell which days I made real progress by looking for one thing: at least two hours in a row without an interruption. It doesn't sound like much to ask of a workday. It's surprisingly hard to get."
+cta:
+  heading: "Keep routine mail out of your focus session"
+  text: "With BearlyMail you choose two, three or four delivery times a day for non-urgent email. Set them for after your focus sessions, and the routine mail turns up once the hard work is done."
+  inline: "It is easier to leave the inbox alone when you know how urgent mail is handled. In BearlyMail, email scoring 75 or more out of 100 and new replies on threads you starred come through immediately. The rest waits for your next delivery time."
 ---
 
 Email and deep work compete for the same attention, and email usually wins because it is easier. To protect your focus, do your most demanding work before you open the inbox, close email completely while you work, and write down a time for every open message so it stops tugging at you. One protected hour a day is enough to start.
-
-Here is why that arrangement helps, what the research can and can't tell you, and how to set up a session you can defend.
 
 ## Why email and deep work clash
 
@@ -35,7 +38,7 @@ The two clash in three ways.
 
 ### Email leaves unfinished business behind
 
-This is the big one. In 2009 Sophie Leroy published experiments on what she called [attention residue](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). When people moved from one task to another, part of their attention stayed on the first, especially if it was unfinished, and they did worse on the second.
+In 2009 Sophie Leroy published experiments on what she called [attention residue](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html). When people moved from one task to another, part of their attention stayed on the first, especially if it was unfinished, and they did worse on the second.
 
 An inbox is a list of unfinished things. A two-minute look can hand you five open questions: a client who sounds annoyed, a meeting you should probably move, a form due Friday. You close the tab, but the questions come along.
 
@@ -55,7 +58,7 @@ It would be easy to stop there and call email the enemy of good work. The resear
 - **Leroy's experiments weren't about email.** They used lab tasks. Applying the idea to your inbox is reasonable, but it is an extension.
 - **Protecting focus has costs of its own.** In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), blocking online distractions raised self-rated focus and productivity. People who already felt in control of their work also reported more workload, and more stress from working longer without breaks.
 
-So you have good reasons to try this, and no guarantee. Your own output over two weeks will tell you more than any single study.
+So you have good reasons to try this, and no guarantee. Compare what you finish over two weeks with and without a protected hour.
 
 It is also worth being fair to email itself. In his later book, [A World Without Email](https://calnewport.com/a-world-without-email/), Newport aims his criticism at a way of working he calls the "hyperactive hive mind": constant, unscheduled messages that keep everyone half-available all day. If your team works like that, moving to a chat app won't help, and personal habits will only take you part of the way.
 
@@ -69,7 +72,7 @@ If you can, put the session before your first look at the inbox. You start with 
 
 ### 2. Pull what you need out of the inbox
 
-The most common reason to open email mid-session is honest: the file or the figure you need is in there. Beforehand, save attachments, paste key details into a document, and copy any instructions you will refer to. Then the work has no reason to send you back.
+Some mid-session trips to the inbox are honest: the file or the figure you need is in there. Beforehand, save attachments, paste key details into a document, and copy any instructions you will refer to. Then the work has no reason to send you back.
 
 ### 3. Park every open message
 
@@ -79,7 +82,7 @@ If you have already seen your inbox, take three minutes and write down what is o
 > Room booking: ask Tom at lunch.
 > Invoice: Friday admin hour.
 
-This is the most useful step for attention. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts during a later task, and making a specific plan for those goals removed the effect. The plan has to be real, with a time you intend to keep.
+If you only do one step on this list, do this one. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts during a later task, and making a specific plan for those goals removed the effect. The plan has to be real, with a time you intend to keep.
 
 ### 4. Close it properly
 
@@ -108,9 +111,11 @@ The simplest approach is to keep the two apart. Pick the pattern closest to your
 | Midday session | Email at the start of the day, focus during a quiet lunchtime or early afternoon | Managers with busy mornings |
 | One deep day | One meeting-light day a week with two email checks | Roles where most days belong to other people |
 
+<!-- quote -->
+
 Then give the rest of your email a home. Two to four set sessions are plenty for most desk jobs. [Email time blocking](/blog/email-time-blocking/) shows how to size them, and [email batching](/blog/email-batching/) covers how to run each one.
 
-If you worry about missing something while the inbox is closed, a filter can take over part of the watching. BearlyMail, which publishes this blog, holds non-urgent mail for delivery at set times and lets high-priority messages through immediately. VIP alerts in your current mail app can do a simpler version of the same job.
+If you worry about missing something while the inbox is closed, set VIP alerts for two or three senders in your mail app. A silent phone then means none of them has written.
 
 ## Defend the session without annoying anyone
 
@@ -126,6 +131,8 @@ An email-free hour only works if the people around you can live with it.
 
 **Ask for a shared quiet hour.** If several of you need focus time, agree on one hour a day when nobody expects a reply. It is far easier to hold than five separate private rules.
 
+<!-- cta -->
+
 ## When deep work isn't the point
 
 Some jobs are made of short, responsive work, and doing that well takes skill too. If you coordinate shifts, support customers or manage a crisis desk, long stretches without email may do more harm than good. Aim for one short session a week for the work that needs thought, such as planning or a review.
@@ -136,7 +143,14 @@ And if you struggle to focus even with email closed, look at sleep, workload and
 
 ## Try one session tomorrow
 
-Before you finish today, choose tomorrow's task and write its first step. Save any files it needs. Block 60 minutes before your first email check, and tell one colleague when you will be back. Afterward, note what you finished. Repeat it for two weeks, then decide whether to lengthen it.
+The setup takes about five minutes, so do it now:
+
+1. Choose tomorrow's task and write its first step.
+2. Save any files it needs outside your inbox.
+3. Block 60 minutes before your first email check.
+4. Tell one colleague when you will be back.
+
+Afterward, write down what you finished. Repeat it for two weeks, then decide whether to lengthen it.
 
 There is more on this in our [focus and batching guides](/blog/category/focus-and-batching/).
 

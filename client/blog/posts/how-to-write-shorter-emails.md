@@ -23,11 +23,16 @@ faq:
     a: "Keep the greeting, the reader's name, a reason for the request and a thank-you. Cut the throat-clearing, repeated points and background instead. Brief emails sound cold when they drop the courtesy or give an order with no reason, and those take only a few words to include."
   - q: "How do I shorten an email I have already written?"
     a: "Find the sentence that contains your request and move it to the top. Delete everything before it. Then remove any sentence the reader could do without and still act, and turn remaining lists into bullets. If there is more than one request, split them or number them."
+quote: "Early in my career I emailed someone some critical feedback and BCC'd a colleague. It went about as well as you'd imagine. Trimming it wouldn't have helped, and neither would a kinder second paragraph. It needed to be a conversation."
+cta:
+  heading: "Less to read before you write a short reply"
+  text: "BearlyMail summarizes long threads, so you can get to the question sooner. It also drafts replies you can cut down to the ask, the date and a thank-you, and nothing is sent until you press send."
+  inline: "You can only control the length of the emails you send. For the long ones that land on you, BearlyMail summarizes the thread, so you can find the request without reading the history first."
 ---
 
 Here is how to write shorter emails: put your request in the first sentence, give only the context the reader needs to act on it, and stop. Aim for five sentences or fewer and one ask per message. Then read it once and delete anything the reader would not miss.
 
-Shorter emails are also more likely to be answered, as far as the evidence goes. Below is that evidence, a method you can use on your next draft, and three before-and-after examples.
+The fastest version, for a draft you have open now: find the sentence with your request, move it to the top, and delete whatever came before it.
 
 ## Do shorter emails get more replies?
 
@@ -38,7 +43,7 @@ The clearest test I know of comes from Todd Rogers and Jessica Lasky-Fink, who s
 | Wordy | 127 | 2.7% |
 | Concise | 49 | 4.8% |
 
-Length also changed what people expected. In a separate study, 29 percent of those shown the short email thought the survey would take under five minutes, against 15 percent of those shown the long one. It was the same survey. A long email makes the task look bigger.
+Length also changed what people expected. In a separate study, 29 percent of those shown the short email thought the survey would take under five minutes, against 15 percent of those shown the long one. It was the same survey.
 
 Two other sources point the same way, with caveats:
 
@@ -59,7 +64,7 @@ Two habits do most of the damage.
 
 ### 1. Finish this sentence before you type
 
-"When they have read this, I want them to ____." Approve the quote. Send the file. Know that Friday is cancelled. If you cannot fill the gap, the email is not ready, and that is often why the draft is long.
+"When they have read this, I want them to ____." Approve the quote. Send the file. Know that Friday is cancelled. If you cannot fill the gap, you are not ready to write yet. A long draft is often a sign of that.
 
 ### 2. Put the bottom line up front
 
@@ -121,7 +126,7 @@ After:
 >
 > Happy to send the other quotes.
 
-The new version is shorter, and it also contains facts the first one left out: why it matters and when. Cutting makes room for the useful parts.
+The new version is about half the length, and it adds two facts the first one left out: why it matters and when.
 
 ### Sharing bad news
 
@@ -133,7 +138,7 @@ After:
 
 > Hi all,
 >
-> The launch is moving from 4 March to 18 March because the supplier is two weeks late.
+> The launch is moving from March 4 to March 18 because the supplier is two weeks late.
 >
 > Nothing changes for your tasks this week. I'll send a new schedule on Thursday.
 
@@ -153,6 +158,8 @@ After:
 >
 > Aisha Rahman
 
+<!-- cta -->
+
 ## Format it so it can be skimmed
 
 - **Write the subject line as a summary.** "Approve projector by Wed ($750)" beats "Projector".
@@ -163,7 +170,7 @@ After:
 
 ## When a longer email is the right choice
 
-Short is a means. Write more when:
+Add words when leaving them out would cost the reader something:
 
 - **The reader would have to reply with a question.** One extra sentence is cheaper than another round trip.
 - **You are giving instructions** that someone will follow step by step.
@@ -172,6 +179,8 @@ Short is a means. Write more when:
 - **You are writing to someone who expects more formality.** Follow the custom of the workplace or culture you are writing into.
 
 If a message keeps growing because the issue is tangled, a ten-minute call may serve you both better.
+
+<!-- quote -->
 
 Tone deserves a check too. Brevity goes wrong when it drops the name, the reason and the thank-you. [How to answer emails faster without sounding curt](/blog/how-to-answer-emails-faster/) covers short replies that still sound warm.
 

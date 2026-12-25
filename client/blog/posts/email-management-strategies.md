@@ -21,9 +21,14 @@ faq:
     a: "For finding messages again, mostly no. An IBM study of 345 people found that complex folder structures did not improve retrieval success compared with search. The study only looked at refinding, so folders or labels can still be useful for other jobs, such as holding messages that need action."
   - q: "How quickly should I reply to work emails?"
     a: "Usually less quickly than you think. Across eight experiments with about 4,000 participants, people receiving non-urgent work emails overestimated how fast the sender expected a reply. If timing matters, ask. When you send non-urgent email, add a line such as \"no rush, this week is fine\" to remove the guesswork."
+quote: "I've tried the Eisenhower matrix, A/B/C priorities and Getting Things Done. They all helped, and I still ended up making my own: time pressure times opportunity, divided by effort. The useful part is that small jobs with a big payoff float to the top. Borrow bits of a system until you have one that suits you."
+cta:
+  heading: "Test these strategies with less setup"
+  text: "BearlyMail covers three jobs from this list: it scores mail by priority, keeps starred to-dos in an Action view, and shows threads where you are waiting on someone in Follow Up. It works with your existing Gmail, Outlook or Zoho Mail address."
+  inline: "Strategies 1 to 3 are easier when new mail stays out of sight between sessions. BearlyMail holds non-urgent email for two, three or four delivery times a day that you choose, and lets email scoring 75 or more through."
 ---
 
-The email management strategies with the best research support are simple: handle email in planned sessions, check on your own initiative instead of reacting to alerts, limit total time in the inbox, search instead of filing, move tasks out of the inbox with a specific plan, and agree on reply times with the people you work with. None of them is proven beyond doubt. Most email studies are small, and several rely on self-report.
+The email management strategies with the best research support are to handle email in planned sessions, turn off alerts, cap your total time in the inbox, search instead of filing, and agree on reply times with the people you work with. None is proven beyond doubt. Most email studies are small, and several rely on self-report.
 
 Below are nine strategies. Each one names the study behind it, says what the study could not show, and gives you one thing to try this week.
 
@@ -37,7 +42,7 @@ A quick guide to the kinds of studies cited here:
 | Field or logging study | What people really do at work | Small samples, cannot show cause |
 | Survey | How habits and feelings go together across many people | Self-reported, cannot show cause |
 
-Keep that table in mind. "Linked to" below means the two things moved together, not that one caused the other.
+"Linked to" below means the two things moved together, not that one caused the other.
 
 ## 1. Check email in planned sessions
 
@@ -63,13 +68,15 @@ Keep that table in mind. "Linked to" below means the two things moved together, 
 
 **Try it.** Set a daily budget, for example three sessions of 25 minutes, and use a timer. When the timer ends, mark what is left and stop. Note your current total for a day or two first, so you know what you are cutting.
 
+<!-- cta -->
+
 ## 4. Process mail to a decision, because clearing it helps you cope
 
 **The study.** [Barley, Meyerson and Grodal](https://doi.org/10.1287/orsc.1100.0573) found two things at once: the more time people spent handling email, the more overloaded they felt, and the more email they processed, the more they felt able to cope.
 
 **The limits.** One organization, data from before smartphones and workplace chat. The authors also found that email had become a symbol of overload that drew attention away from other causes.
 
-**Try it.** In each session, aim for decisions per minute, not minutes in the inbox. Give every message one outcome: archive, reply, hand off or schedule. The [4 Ds of email management](/blog/4-ds-of-email-management/) describes that decision in detail.
+**Try it.** In your next session, give every message one outcome before you open another: archive, reply, hand off or schedule. If you catch yourself closing a message with no outcome, go back and pick one. The [4 Ds of email management](/blog/4-ds-of-email-management/) describes that decision in detail.
 
 ## 5. Search instead of filing
 
@@ -122,15 +129,19 @@ Keep that table in mind. "Linked to" below means the two things moved together, 
 | Pressure to reply instantly | 8 and 9 |
 | Good intentions that do not stick | 7 |
 
+<!-- quote -->
+
 ## Who these strategies do not suit
 
-Strategies 1 to 3 assume you can be unavailable for an hour or two. Support staff, assistants and people on call often cannot, and should shorten the gaps instead of removing the habit.
+Strategies 1 to 3 assume you can be unavailable for an hour or two. Support staff, assistants and people on call often cannot. They can use shorter gaps, such as ten minutes at the top of each hour.
 
 Batching is also not calming for everyone. In a [lab study of 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), participants higher in neuroticism were more stressed when email was delivered in a batch than when it arrived steadily. If holding mail back makes you uneasy, strategies 4 to 9 still apply.
 
 ## Putting it into practice
 
 Choose one strategy from the table and run it for five working days. Note two numbers at the end of each day: roughly how long you spent in email, and how the day felt on a scale of 1 to 5. Keep what helps and drop what does not.
+
+If you cannot choose, start with strategy 8, because it takes one line. Open the next non-urgent email you were going to send and add: "No rush, any time this week."
 
 For a complete routine that combines several of these, read [how to manage email](/blog/how-to-manage-email/), or browse the other [email overload guides](/blog/category/email-overload/).
 

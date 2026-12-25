@@ -21,15 +21,20 @@ faq:
     a: "For current investors, one working day is a sensible target, and a short holding reply is fine if you need numbers. A regular monthly update prevents many one-off questions. For investors who write to you cold, reply when you are ready to talk about raising. A brief note saying when that will be is enough until then."
   - q: "When should a founder hire someone to manage email?"
     a: "When you can describe at least one lane clearly enough that another person could handle it without asking you, and that lane takes up time you need elsewhere. Start with scheduling, vendor mail and cold inbound. Keep customer escalations, investors, and anything about people or legal matters until the person has worked with you for a while."
+quote: "Every new email used to give me a small buzz, because it might be a customer or an investor. Mostly it was something that needed effort, so I left it there and went looking for the next one. The sender's name tells you how exciting an email is. It's a terrible guide to what happens if you ignore it."
+cta:
+  heading: "Six lanes, and one founder to read them all"
+  text: "BearlyMail learns categories from your mail and drafts replies to the messages that repeat, and you press send on each one. The Follow Up view keeps track of who still owes you an answer, from lawyers to candidates."
+  inline: "BearlyMail gives each email a priority score from 0 to 100, holds the non-urgent ones for two to four deliveries a day, and lets anything at 75 or more straight through. It runs on Gmail, Microsoft 365 or Zoho Mail."
 ---
 
-Founder email works best as a set of lanes with a fixed order: customers and money first, then hiring, then investors and partners, then cold inbound at the end of the week. Each lane gets a reply target and a stock response. Once a lane's rules fit on a page, you can hand it to someone else.
+Founder email works best as a set of lanes with a fixed order: customers and money first, then hiring and your team, then investors and partners, then cold inbound at the end of the week. Each lane gets a reply target and a stock response. Once a lane's rules fit on a page, you can hand it to someone else.
 
-This guide sets out the lanes, a schedule, replies for unsolicited mail, and a way to tell when delegation will save time instead of costing it.
+For a five-minute start, scan your inbox for one thing only: a message that will cost you a customer or a payment if it waits until Thursday. Answer that one, then come back and set up the rest.
 
 ## Why founder email is hard to prioritize
 
-Everyone who writes to a company employee is writing to a role. Everyone who writes to a founder is writing to all of them. Here is one hypothetical morning for the founder of a six-person software company:
+An employee gets email for one role. A founder gets email for all of them. Here is one hypothetical morning for the founder of a six-person software company:
 
 - A customer on the largest plan cannot export their data.
 - The payment processor wants a document by Friday or payouts pause.
@@ -39,7 +44,7 @@ Everyone who writes to a company employee is writing to a role. Everyone who wri
 - Eleven vendors offer lead generation, outsourced development and office snacks.
 - A teammate asks which of two logos to put on the conference stand.
 
-The messages look alike in a list. The cost of leaving each one until Thursday is wildly different, and that cost is what should set the order. A famous name on a "love to connect" email costs nothing to ignore for a week. A dull notice from the payment processor could stop your income.
+The messages look alike in a list, so rank them by what it would cost to leave each one until Thursday. A famous name on a "love to connect" email costs nothing to ignore for a week. A dull notice from the payment processor could stop your income.
 
 ## Set up your founder email lanes
 
@@ -63,6 +68,8 @@ In Gmail, create one label per lane and use filters for the predictable senders:
 ### Beware the urge to answer the easy ones
 
 Vendors and well-wishers are pleasant to answer. The customer who cannot export data is not. One study found that [time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906). It was one organization, before smartphones were everywhere. Still, it is a fair warning that forty quick replies can feel like progress while lane 1 waits. Work the lanes in order, even when lane 1 is uncomfortable.
+
+<!-- quote -->
 
 ## Take shared addresses out of your inbox early
 
@@ -102,11 +109,11 @@ Run this lane once a week, on a day when your energy is low anyway. Thirty minut
 | 5:00 | 1, then anything promised for today | 20 minutes |
 | Friday, 3:00 | 6 | 30 minutes |
 
-Give customers a way to raise a true emergency that is not your email, such as a status page or a phone number for large accounts. Without that, you will feel you have to watch the inbox, and the schedule will not last a week.
+Give customers a way to raise a true emergency that is not your email, such as a phone number for large accounts. Without that, you will feel you have to watch the inbox.
 
 The research on checking less is encouraging and incomplete. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less daily stress in the week they were asked to check only three times a day. Most of them were students, many found the limit hard to keep, and other studies have not found the same benefit. Try it for two weeks and judge for yourself.
 
-BearlyMail does a version of this automatically. It gives each email a priority score from 0 to 100, holds the non-urgent ones for two to four deliveries a day, and lets anything scoring 75 or more through straight away. It runs on top of Gmail, Microsoft 365 or Zoho Mail.
+<!-- cta -->
 
 ### Watch what your evening emails do
 
@@ -138,7 +145,7 @@ Use the delegate access built into Gmail or Outlook. Do not share your password.
 
 ## Your first half hour
 
-Create the six labels. Filter your bank, payment processor, accountant and current investors into theirs. Save the three cold replies. Set up support@ if you do not have it. Then open lane 1 and answer the customer message you have been avoiding. More guides for specific roles are in [email at work](/blog/category/email-at-work/).
+Create the six labels. Filter your bank, payment processor, accountant and current investors into theirs. Save the three cold replies. Set up support@ if you do not have it. Then open lane 1 and answer the customer message you least want to answer. More guides for specific roles are in [email at work](/blog/category/email-at-work/).
 
 ## Sources
 

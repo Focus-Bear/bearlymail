@@ -21,11 +21,16 @@ faq:
     a: "It rarely helps. You can read a problem but can't do much about it, so you carry it through breakfast. In a UK survey of nearly 2,000 workers, checking early in the morning and late at night was linked with more stress, though the survey can't show which caused which. Waiting until you are at your desk is an easy first change."
   - q: "What should I do in the morning instead of checking email?"
     a: "Start the task you chose the evening before, and make its first step small enough to begin without thinking, such as opening the document at the right page. If you have less than an hour before meetings, use 20 minutes to plan the day or prepare for the first one. Then open email with your priorities already set."
+quote: "Nobody decides to spend a whole morning on email. During a stressful patch I'd open it as soon as I woke up, get absorbed, and suddenly it was midday. Part of the reason I built Focus Bear, my other app, was to keep me out of my inbox until I'd exercised and journaled. Good intentions weren't doing it."
+cta:
+  heading: "Start with the overnight email that matters"
+  text: "BearlyMail scores each email from 0 to 100, so an early look can begin with the high scores. Star what needs a proper answer and it goes to your Action view, sorted by priority, for your mid-morning session."
+  inline: "A 10-minute scan is easier to keep to when the routine mail hasn't landed yet. BearlyMail holds non-urgent email for the delivery times you choose and lets high-priority messages through immediately."
 ---
 
-Should you check email first thing in the morning? If your work needs concentration and nobody is waiting on you, no: do one important task first and open email mid-morning. If people are blocked until you answer, or something may have broken overnight, take a quick look, but limit it to 10 minutes and act only on emergencies.
+Skip checking email first thing in the morning if your work needs concentration and nobody is waiting on you: do one important task, then open the inbox around 10:00. If people are blocked until you answer, or something may have broken overnight, look first, but stop after 10 minutes and act only on emergencies.
 
-No study we found has compared the two directly, so this is a judgment about your job. Here are the arguments on each side, a way to decide, and a routine that gives you most of both.
+We found no study that compares the two directly, so this is a judgment about your job. Four questions about your last two weeks will usually settle it.
 
 ## The case against checking email first
 
@@ -37,6 +42,8 @@ No study we found has compared the two directly, so this is a judgment about you
 
 **Checking very early is linked with stress.** In a [UK survey of nearly 2,000 workers](https://www.sciencedaily.com/releases/2016/01/160104081249.htm) by the Future Work Centre, people who checked email early in the morning and late at night tended to report more stress and pressure. A survey can't tell you which came first. People in stressful jobs may simply check earlier.
 
+<!-- quote -->
+
 ## The case for checking email first
 
 **Some work depends on it.** If you lead a team in another time zone, run a site, or look after customers, an overnight message can change your whole day. Finding out at 11:00 that a client moved the 9:30 meeting helps no one.
@@ -45,9 +52,9 @@ No study we found has compared the two directly, so this is a judgment about you
 
 **Not knowing can be distracting too.** Some people can't settle until they have looked. In a [lab study of 63 people](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf), those higher in neuroticism, a trait linked with worry, were more stressed when email came in one batch than when it arrived steadily. That study wasn't about mornings, but it is a reminder that holding back doesn't calm everyone.
 
-**Early email can be a method.** Tony Hsieh, the late Zappos CEO, [generally used the morning](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html) for his "Yesterbox" approach: work through yesterday's messages, and leave today's for tomorrow unless they can't wait. The list has an end, which is what makes it work. [Yesterbox](/blog/yesterbox/) explains how to run it. Google also [suggests a 30-minute morning triage](https://support.google.com/a/users/answer/9282734?hl=en) in its advice on keeping an empty Gmail inbox.
+**Early email can be a method.** Tony Hsieh, the late Zappos CEO, [generally used the morning](https://www.cnbc.com/2017/02/20/why-this-ceo-says-you-shouldnt-check-your-email-today.html) for his "Yesterbox" approach: work through yesterday's messages, and leave today's for tomorrow unless they can't wait. Yesterday's list has an end, which an open inbox never does. [Yesterbox](/blog/yesterbox/) explains how to run it. Google also [suggests a 30-minute morning triage](https://support.google.com/a/users/answer/9282734?hl=en) in its advice on keeping an empty Gmail inbox.
 
-The two sides agree on more than it seems. Both dislike an open-ended morning scroll. They differ on whether a short, limited look is better at 8:45 or 10:30.
+Neither side defends an open-ended morning scroll. The disagreement is about whether a short, limited look is better at 8:45 or 10:30.
 
 ## How to decide for your job
 
@@ -90,7 +97,9 @@ Write down anything still on your mind, with a time: "Supplier complaint, 11:15.
 
 Your proper email session comes later in the morning, when you sort and answer the rest. [How often should you check email](/blog/how-often-should-you-check-email/) can help you decide how many more sessions the day needs.
 
-Software can shorten the scan. BearlyMail, which publishes this blog, scores each email for priority and holds the less urgent ones for set delivery times, so an early look shows you a shorter list. A VIP mailbox or a filter for key senders does something similar in most mail apps.
+If your mail app has a VIP mailbox, or you can filter key senders into a label, scan that first. If it is empty, you can often stop there.
+
+<!-- cta -->
 
 ## A morning email routine to copy
 
@@ -104,15 +113,15 @@ Here is the "work first" version for a 9:00 start. Shift the times to fit your d
 | 10:15 to 10:25 | Break |
 | 10:25 to 11:00 | First email session: sort, reply, schedule the rest |
 
-The evening step does most of the work. If you sit down without a decision already made, email will make one for you.
+Don't skip the evening step. If you sit down without a decision already made, email will make one for you.
 
 An if-then plan helps on the days your hand reaches for the phone: "If I wake up and want to check email, then I'll put the kettle on first." A review of [94 tests of plans like this](https://doi.org/10.1016/S0065-2601(06)38002-1) found that they help people follow through on goals, though none of the tests involved email.
 
 ## What about checking email in bed?
 
-Treat this as a separate habit. A look at your desk can lead to action. A look under the covers mostly can't. You find out about the problem, and then you shower, eat breakfast and travel with it.
+Treat this as a separate habit. A look at your desk can lead to action. A look under the covers mostly can't: you find out about the problem, then shower, eat breakfast and travel with it.
 
-You would have company. Microsoft's 2025 data shows that [40 percent of the people online at 6 a.m.](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) in its workplace apps are reviewing email. That is a share of the people already online at that hour, not of all workers.
+If you do it, you have company. Microsoft's 2025 data shows that [40 percent of the people online at 6 a.m.](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday) in its workplace apps are reviewing email. That is a share of the people already online at that hour, not of all workers.
 
 To make it easier to skip:
 
@@ -130,9 +139,9 @@ Work first on Monday, Tuesday and Wednesday. Do the 10-minute scan first on Thur
 
 Five days won't prove anything, but the pattern is often clear enough to act on. If your main task moved on the work-first days and nobody was stuck, you have your answer. If someone was stuck, note who it was, give them a faster way to reach you, and try again.
 
-## The short answer
+## Do this tonight
 
-Decide what matters before you see what everyone else wants. For most people that means one task first, then email. For some it means a strict 10-minute scan. Tonight, write down tomorrow's first task and leave it where you will see it before your phone.
+Take two minutes to write down tomorrow's first task and its first step, such as "Pricing page: rewrite the first paragraph." Leave the note where you will see it before your phone, with the time of your first email check underneath. Tomorrow you only have to follow it.
 
 You can find more routines like this in our [focus and batching guides](/blog/category/focus-and-batching/).
 

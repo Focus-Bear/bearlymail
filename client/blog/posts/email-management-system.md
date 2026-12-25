@@ -23,11 +23,16 @@ faq:
     a: "Plan on two weeks before you judge it. The first few days are slower because you are building lists and clearing leftovers. That period is our suggestion and not a research finding. If it still feels like extra work after two weeks of honest use, remove a step or try a lighter system."
   - q: "Do I need an app to manage my email?"
     a: "No. All the systems in this article work in standard Gmail or Outlook with two labels or folders and a calendar. An app can help when sorting takes too long or when you cannot resist checking. Pick the method first, then look for a tool that supports it."
+quote: "Inbox zero, filters, fancy email clients: I've had a go at all of them. They helped a bit. What they missed is that email turns up when somebody else wants my attention, not when I have any to give. So I'd answer the 'when do you look' question first."
+cta:
+  heading: "Give your email system a schedule it can keep"
+  text: "BearlyMail fits a triage-style system. It holds non-urgent email for two, three or four deliveries a day and separates new mail, to-dos and follow-ups into three views. If your job means watching every message land, it will help less."
+  inline: "Low upkeep is what gets a system through a bad week. BearlyMail does the first sort itself: it scores each email from 0 to 100 and files it into categories learned from your mail, so you start from a ranked list."
 ---
 
-The email management system that sticks is the one that matches three facts about your work: how fast people need replies, how much mail you get, and how much upkeep you will tolerate on a bad day. For most people that means one of four choices: Inbox Zero, Getting Things Done, Yesterbox or simple triage. This guide compares them, matches each to a way of working, and shows you how to test one in two weeks.
+The email management system that sticks is the one that matches three facts about your work: how fast people need replies, how much mail you get, and how much upkeep you will tolerate on a bad day. For most people that means one of four choices: Inbox Zero, Getting Things Done, Yesterbox or simple triage. If you cannot decide, start with triage plus one action list. It needs the least upkeep, and you can build on it later.
 
-If you want a ready-made routine without the comparison, go to [how to manage email](/blog/how-to-manage-email/).
+The comparison, a matching table and a two-week test are below. For a ready-made routine without the comparison, go to [how to manage email](/blog/how-to-manage-email/).
 
 ## What every email management system has to answer
 
@@ -38,7 +43,9 @@ Underneath the brand names, each system is a set of answers to the same four que
 3. **Where do unfinished things live?** The inbox, a label, a task app, the calendar.
 4. **How do you find old mail?** Folders, or an archive and search.
 
-This is useful for two reasons. It lets you compare methods that use different vocabulary. It also shows you why your last attempt failed, because usually one of the four had no answer. An inbox full of starred messages from last spring, for example, has a problem with question 3.
+They also help explain why your last attempt failed, because often one of the four had no answer. An inbox full of starred messages from last spring has a problem with question 3. If you check all day and still miss things, look at questions 1 and 2.
+
+<!-- quote -->
 
 ## The main email management systems compared
 
@@ -64,7 +71,7 @@ David Allen's method covers all your commitments in [five steps](https://getting
 
 ### Yesterbox
 
-The late Zappos CEO Tony Hsieh worked through yesterday's messages each day and left today's for tomorrow unless waiting 48 hours would cause harm, as [NBC News reported in 2017](https://www.nbcnews.com/better/money/why-ceo-says-you-shouldn-t-check-your-email-today-n709156). The list is finite, which is the attraction. Details are in the [Yesterbox guide](/blog/yesterbox/).
+The late Zappos CEO Tony Hsieh worked through yesterday's messages each day and left today's for tomorrow unless waiting 48 hours would cause harm, as [NBC News reported in 2017](https://www.nbcnews.com/better/money/why-ceo-says-you-shouldn-t-check-your-email-today-n709156). The list is finite, so you can finish it. Details are in the [Yesterbox guide](/blog/yesterbox/).
 
 ### Triage
 
@@ -78,9 +85,9 @@ We found no study that compares these systems with each other, so be wary of any
 
 **How you manage email matters, along with how much you get.** A US survey published in 2006 found that higher volume went with feeling more overloaded, and that certain [management strategies changed the strength of that link](https://doi.org/10.1145/1180875.1180941). The summary available to us does not name the strategies.
 
-**Elaborate folders do not pay off for finding things.** In [a field study of 345 users at IBM](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), complex folder structures did not improve success at finding messages again. Favor systems with few folders.
+**Elaborate folders do not pay off for finding things.** In [a field study of 345 users at IBM](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), complex folder structures did not improve success at finding messages again. Choose a system with few folders.
 
-**Batching is not a guaranteed calm-maker.** Studies of checking email at set times disagree about stress. In a one-month trial with [112 workers at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), batching reduced emotional exhaustion at first, mainly for people with a lot of email and for those who believed instant replies were not expected. The benefit wore off after two weeks. The authors concluded that batching should fit the job and its response norms. The same caution applies to any system.
+**Batching is not a guaranteed calm-maker.** Studies of checking email at set times disagree about stress. In a one-month trial with [112 workers at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), batching reduced emotional exhaustion at first, mainly for people with a lot of email and for those who believed instant replies were not expected. The benefit wore off after two weeks. The authors concluded that batching should fit the job and its response norms.
 
 ## How to match a system to your work
 
@@ -101,12 +108,14 @@ Two checks before you commit.
 
 **Does it fit the people around you?** A system built on next-day replies will not last if your manager expects answers in 20 minutes. Agree on response times first.
 
+<!-- cta -->
+
 ## How to test an email management system in two weeks
 
 ### Before you start
 
 1. Write your answers to the four questions, one line each.
-2. Move the backlog out of sight: archive everything older than two weeks. You can still search it.
+2. Move the backlog out of sight. Skim the last month for promises you still owe someone, then archive everything older than two weeks. You can still search it.
 3. Create at most two labels or folders, Action and Waiting.
 4. Put your email times in the calendar.
 
@@ -137,11 +146,11 @@ Change one part, then run it again. Replacing the whole system every time makes 
 
 Choose the method first. Software then helps with a specific weak point: Gmail filters and Outlook rules if too much arrives, Priority Inbox or Focused Inbox if sorting takes too long, a task app if your lists fall apart.
 
-If timing and sorting are both the problem, some email clients combine them. BearlyMail, which publishes this blog, works on top of Gmail, Outlook and Zoho Mail, delivers non-urgent email in batches two to four times a day and separates new mail, to-dos and follow-ups into three views. That suits a triage-style system. It is less useful if your job means watching every message as it arrives. Other options are compared in [the best email management software for individuals](/blog/best-email-management-software/).
+If timing and sorting are both the problem, some email clients handle the two together. They are less useful if your job means watching every message as it arrives. Options are compared in [the best email management software for individuals](/blog/best-email-management-software/).
 
 ## Pick one today
 
-Write down your answers to the four questions as they stand right now. Whichever has no clear answer is the reason email feels messy, and it is the first thing to fix. Then choose a row from the matching table, put your email times in tomorrow's calendar and give it two weeks. Detailed guides to each method are in the [inbox systems](/blog/category/inbox-systems/) section.
+Write down your answers to the four questions as they stand right now. If one has no clear answer, fix that first. It takes five minutes and may be all you need. Then choose a row from the matching table, put your email times in tomorrow's calendar and give it two weeks. Detailed guides to each method are in the [inbox systems](/blog/category/inbox-systems/) section.
 
 ## Sources
 

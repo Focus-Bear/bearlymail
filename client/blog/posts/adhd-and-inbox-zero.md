@@ -9,7 +9,7 @@ imageAlt: "A small white desk stacked with books in an otherwise almost empty ro
 takeaways:
   - "Inbox Zero asks for steady daily upkeep, which is the part many adults with ADHD find hardest."
   - "An all-or-nothing target turns one missed week into a reason to quit."
-  - "Swap the goal: aim for zero people waiting without knowing it, and let the rest sit."
+  - "Swap the goal: make sure nobody who needs you is wondering whether you saw their message, and let the rest sit."
   - "Set a floor (five minutes), a normal day and a ceiling (stop at 30 minutes), so both skipping and overdoing are covered."
   - "If you enjoy an empty inbox and it lasts, keep doing it. No rule says ADHD and Inbox Zero cannot mix."
 faq:
@@ -23,29 +23,36 @@ faq:
     a: "It is usually read that way, but the idea was broader. Merlin Mann wrote the original articles in 2006, and he is widely reported to have meant the attention your inbox takes up, more than the number of messages in it. In later years he has said the term was misunderstood, according to published summaries."
   - q: "Is it bad to have a full inbox if I have ADHD?"
     a: "Not in itself. A full inbox is a problem when it hides messages that matter or makes you dread opening it. If you can find what you need by searching and you know who is waiting for a reply, the total is just storage. Fix the hiding first, and tidy only as much as helps."
+quote: "Reaching inbox zero mostly taught me that people reply to replies. I'd get it empty, feel pleased with myself, and it would start filling up again. Most days I don't get there now. I had to learn to sit with that, and it helps to remember that if something were really urgent, they'd call."
+cta:
+  heading: "Know who is waiting, without emptying the inbox"
+  text: "BearlyMail keeps starred to-dos in one view, sorted by priority, and threads where you are waiting on someone in another. You can see what you owe while the rest of the inbox stays as full as it likes."
+  inline: "Step 3 is easier when less turns up. BearlyMail holds non-urgent email and delivers it in batches at two, three or four times a day you choose, so newsletters do not sit between you and the people you are looking for."
 ---
 
-ADHD and Inbox Zero often clash because the method depends on steady, daily upkeep and treats anything short of empty as unfinished. You clear the inbox in one heroic session, miss a few days, and the pile that returns looks like proof that you failed. A better target for many people is "nobody is waiting on me without knowing it", which you can meet with 300 unread newsletters on the screen.
+ADHD and Inbox Zero often clash because the method depends on steady, daily upkeep and treats anything short of empty as unfinished. You clear the inbox in one heroic session, miss a few days, and the pile that returns looks like proof that you failed. A better target for many people is "nobody who needs me is wondering whether I saw their message". You can hit that in five minutes on a bad day, with 300 unread newsletters still on the screen.
 
-This article explains where Inbox Zero tends to break, who should keep using it, and how to run the more forgiving version. It is general information, not medical advice.
+This is general information, not medical advice.
 
 ## What Inbox Zero asks of you
 
 Merlin Mann popularized the term in a series of articles in 2006 ([a list from the time](https://edbatista.com/2006/04/inbox_zero.html) shows titles such as "Schedule Email Dashes" and "Processing to Zero"). John Gruber's summary of Mann's 2007 talk put the standard bluntly: if you are not regularly getting your inbox to empty, your system is broken, with daily as the ideal ([Daring Fireball, 2007](https://daringfireball.net/2007/08/rethinking_email)).
 
-Mann is widely reported to have meant the attention an inbox takes from you, more than the message count, and later summaries say he considered the term misunderstood ([Wikipedia](https://en.wikipedia.org/wiki/Merlin_Mann)). The popular version kept the number and lost the nuance. For the full method and its history, see the guide to [Inbox Zero](/blog/inbox-zero/). Here the question is what happens when you try the popular version with ADHD.
+Mann is widely reported to have meant the attention an inbox takes from you, more than the message count, and later summaries say he considered the term misunderstood ([Wikipedia](https://en.wikipedia.org/wiki/Merlin_Mann)). The popular version kept the number and lost the nuance. The guide to [Inbox Zero](/blog/inbox-zero/) has the full method and its history.
 
-In practice it demands four things: process every message, decide on each one, do it most days, and keep at it indefinitely.
+In practice the popular version demands four things: process every message, decide on each one, do it most days, and keep at it indefinitely.
 
 ## Why does Inbox Zero often fail with ADHD?
 
-No study we could find has tested Inbox Zero in adults with ADHD. The reasons below combine related research with common experience, and each is labeled.
+No study we could find has tested Inbox Zero in adults with ADHD. The reasons below mix related research, which is linked, with common experience.
 
 ### It measures upkeep, and upkeep is the hard part
 
 Inbox Zero is never finished. You reach empty at 4:00 and by 4:10 it is wrong again. Success means repeating a low-interest task every day with no lasting result to show for it.
 
 The US National Institute of Mental Health lists organization, keeping appointments and finishing large projects among the things adults with ADHD may struggle with ([NIMH, 2024](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know)). A maintenance job with no end date asks for the same kind of consistency. This link is our reasoning, not a tested finding.
+
+<!-- quote -->
 
 ### It is all or nothing
 
@@ -75,13 +82,13 @@ Keep Inbox Zero if all three are true:
 - Your inbox has been at or near empty for most of the last two months.
 - Reaching zero takes you minutes and does not eat the time you meant to spend on other work.
 
-If you are at two out of three, loosen it to once a week. If it is none, the version below is likely to serve you better. There is a wider look at the evidence in [Does Inbox Zero work?](/blog/does-inbox-zero-work/)
+If two are true, loosen it to once a week. If one or none is, try the version below. There is a wider look at the evidence in [Does Inbox Zero work?](/blog/does-inbox-zero-work/)
 
 ## What to try instead: nobody waiting in the dark
 
 The replacement goal is one sentence: **no person who needs something from me is wondering whether I saw their message.**
 
-It is a better measure for three reasons. It counts the thing that affects your life. A holding reply meets it, so you can succeed without finishing the work. And it ignores newsletters completely.
+A holding reply meets that goal, so you can succeed without finishing the work. Newsletters do not count at all.
 
 ### Step 1: look for people first
 
@@ -97,11 +104,13 @@ Open the inbox and scan the sender column only. Skip anything sent by a company 
 
 ### Step 3: let the rest sit
 
-This is the uncomfortable part. Close the inbox with things still in it. They are not tasks. They are mail.
+This is the uncomfortable part. Close the inbox with things still in it. Nobody is waiting on a shipping update.
 
 ### Step 4: sweep once a week
 
 On Friday, archive everything older than two weeks that has no star. It takes about two minutes with a bulk select, and everything stays searchable. Miss a Friday and the next one takes the same two minutes.
+
+<!-- cta -->
 
 ## Set a floor and a ceiling
 
@@ -113,7 +122,7 @@ All-or-nothing habits swing between zero effort and too much. Limits at both end
 | **Normal** | Two 20-minute sessions. People first, then starred replies | Most days |
 | **Ceiling** | 30 minutes in one sitting, then stop, however well it is going | Days when you want to purge everything |
 
-The floor keeps the habit alive. The ceiling protects the rest of your day, and tomorrow, from the marathon. If you feel the urge to reorganize all your labels at 11 at night, that is the ceiling's moment.
+The floor keeps the habit alive. The ceiling is for the night you feel the urge to reorganize all your labels at 11:00.
 
 An if-then plan can help the floor stick: "If I have not opened email by 3:00, I do the five-minute version." Plans like this helped people follow through on goals across 94 tests in the general population ([Gollwitzer & Sheeran, 2006](https://doi.org/10.1016/S0065-2601(06)38002-1)). They have not been confirmed for ADHD in particular.
 
@@ -137,8 +146,6 @@ If clutter bothers you, change what you see instead of processing everything.
 - **Hide the unread badge** on your phone, so that the number stops grading you.
 - **Send bulk mail elsewhere** with one or two filters, so the inbox is mostly people.
 - **Declare a one-time fresh start.** If thousands of old messages are the problem, do a [shame-free reset](/blog/adhd-unread-emails/) and switch to the new goal the same day. A reset without a new goal only restarts the cycle.
-
-BearlyMail, which publishes this blog, takes the same approach in software: new mail, starred to-dos and threads awaiting a reply live in three separate views, and non-urgent mail arrives in batches at times you choose. The four steps above work in any email app.
 
 If you want other models, there are [six alternatives to Inbox Zero](/blog/inbox-zero-alternatives/), including one that only asks you to deal with yesterday's mail.
 

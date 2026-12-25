@@ -23,9 +23,14 @@ faq:
     a: "Yes, in classic Outlook. Right-click the message, drag it to the task list, and choose Copy Here as Task with Attachment when the menu appears. An ordinary drag pastes the message text into the task body instead. In Microsoft To Do, flagged emails have an Open in Outlook option that takes you to the original."
   - q: "Why are my flagged emails not showing in Microsoft To Do?"
     a: "Check three things. The Flagged email list may be off, so look in To Do under Settings. You may be signed in with a different account from the one you use for mail. Or the message may be in a shared mailbox, a shared folder or an account that Microsoft does not host."
+quote: "A 20-minute video task once sat undone for months. The trouble was that I had no clear next step. It got done once I broke it into steps. If an email keeps getting put off, I'd look at how the task is worded before blaming your discipline."
+cta:
+  heading: "Keep what you owe apart from what just arrived"
+  text: "In BearlyMail, emails you star go to an Action view sorted by priority, and new mail stays in Triage. It works on top of your Outlook or Microsoft 365 account, so there is nothing to migrate."
+  inline: "Outlook tasks cover the work you do yourself and leave the waiting to you. BearlyMail has a view for each: Action for emails you star as to-dos, and Follow Up for threads where someone else owes you a reply."
 ---
 
-To add an email to your task list in Outlook, flag it or drag it. A flag is quickest, and with a Microsoft-hosted account the message can then show up in Microsoft To Do. Dragging creates a task: onto the **To Do** tab in the My Day pane in new Outlook and on the web, or onto the **To-Do Bar** or **Tasks** icon in classic Outlook. The steps for each are below, followed by how to choose and which emails deserve a task at all.
+The quickest way to add an email to your task list in Outlook is to flag it. With a Microsoft-hosted account, the flagged message can then show up as a task in Microsoft To Do. To make a task yourself, drag the message: onto the **To Do** tab of the My Day pane in new Outlook and on the web, or onto the **To-Do Bar** or **Tasks** icon in classic Outlook.
 
 ## Which method to use
 
@@ -36,7 +41,7 @@ To add an email to your task list in Outlook, flag it or drag it. A flag is quic
 | Drag to Tasks or the To-Do Bar | Classic Outlook | Tasks that should outlive the email | The task and the email are no longer connected |
 | Type a new task | All of the above | Emails that contain several jobs | You add the context yourself |
 
-If you are unsure, start with flags. They take one click, and you can switch to dragging for bigger pieces of work.
+If you are unsure, start with flags and drag only the bigger pieces of work. In classic Outlook, reverse that if you delete mail freely, for the reason in the table.
 
 ## Method 1: Flag the email and let To Do collect it
 
@@ -53,7 +58,7 @@ To see those flags as a task list, use the [Flagged email list in Microsoft To D
 
 Each task takes its name from the email subject, and **Open in Outlook** returns you to the original message. You can rename the task, add a due date and reminder, and put it in My Day.
 
-Know the limits before you depend on it:
+Three limits:
 
 - The account has to be hosted by Microsoft, such as Outlook.com or Microsoft 365 at work.
 - Only your primary mailbox syncs. Flags in shared mailboxes and shared folders do not appear.
@@ -85,7 +90,7 @@ If the To-Do Bar is hidden, turn it on from the **View** tab: in the **Layout** 
 
 A plain drag pastes the message text into the body of the task. To keep the message itself, right-click it, drag it to the task list, and choose **Copy Here as Task with Attachment**.
 
-The difference from flagging is worth remembering. A flagged message appears in your to-do list, but no separate task exists, so deleting the email removes it from the list. A task made by dragging survives, with its copy of the contents. If you delete mail freely, drag the important ones.
+Flagging works differently. A flagged message appears in your to-do list, but no separate task exists, so deleting the email removes it from the list. A task made by dragging survives, with its copy of the contents.
 
 Microsoft also says that classic Outlook tasks made this way [sync to Microsoft To Do](https://support.microsoft.com/en-us/todo/adding-an-email-as-a-task-in-outlook-on-windows). If you prefer the To Do interface inside classic Outlook, select **File > Options > Tasks > Open tasks in the To Do app**.
 
@@ -101,6 +106,8 @@ Turning every message into a task gives you a second inbox. These rules keep the
 
 The first rule has its own trap, which is that small jobs can eat the whole session. The [2-minute rule for email](/blog/two-minute-rule-for-email/) explains when to apply it.
 
+<!-- cta -->
+
 ## Write the task so you can start it
 
 A task called "RE: RE: Budget" makes you reopen the thread to remember what it wants. Rewrite the title while the message is fresh. Start with a verb, name the thing, and add the person or date if it helps.
@@ -112,21 +119,23 @@ A task called "RE: RE: Budget" makes you reopen the thread to remember what it w
 | FW: Contract v4 FINAL | Read section 3 of the contract and list objections |
 | Checking in | Decide whether to renew the design tool |
 
-If an email holds three requests, create three tasks. Type them by hand and paste in the relevant line from each.
+If the job will take more than half an hour, name only the first step: "List the three clauses to query" is easier to start than "Review contract". If an email holds three requests, create three tasks. Type them by hand and paste in the relevant line for each.
 
-Then decide when you will do it. [Lab experiments by Masicampo and Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished goal can stop it intruding on your attention. Those studies used students and laboratory tasks, so treat the finding as encouragement. A due date you mean to keep is a reasonable place to start.
+Then decide when you will do it. [Lab experiments by Masicampo and Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished goal can stop it intruding on your attention. Those studies used students and laboratory tasks, so do not expect a due date to work like a switch. Do pick a day and a rough time, such as "Tuesday after the team call".
+
+<!-- quote -->
 
 ## Where this breaks down
 
-**Flags pile up.** A list of 80 flagged emails is an inbox with a different name. Review it once a week, and clear flags on anything you will realistically never do.
+**Flags pile up.** A list of 80 flagged emails is an inbox with a different name. Review it once a week. Clear the flag on anything you will realistically never do, and if someone is waiting for it, tell them so.
 
 **Two lists compete.** If your team already tracks work in Planner, Jira or a shared spreadsheet, put the task there. Use To Do for your own commitments.
 
 **The email is archived and the task lacks context.** Before you file the message, make sure the task says enough to start without it, or that **Open in Outlook** takes you back to it.
 
-**The inbox stays full anyway.** Once the task exists, the email has done its job. Move it out of the inbox. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) covers the reasons in more depth.
+**The inbox stays full anyway.** Once the task exists, archive the email. Leaving it in the inbox means deciding about it again every time you scroll past. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) covers the reasons in more depth.
 
-## Try it on three emails
+## Try it on three emails (five minutes)
 
 1. Open your inbox and pick three messages that need real work.
 2. Flag one. Drag the second to My Day, or to Tasks in classic Outlook. Type the third by hand.

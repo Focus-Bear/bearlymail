@@ -21,11 +21,16 @@ faq:
     a: "There is no reliable number for email. Give this plan two weeks, because the first few days are often the hardest and a single good or bad day tells you little. Judge it by comparing your count of unplanned checks at the end with the count from day one. A clear drop is success, even if some checks remain."
   - q: "Should I delete the email app from my phone?"
     a: "It is one of the stronger steps, and worth a one-week trial if most of your checks happen on your phone. You can still reach your inbox through a computer. Keep the app if you are on call, travel for work, or need sign-in codes sent to that address. In that case, silence it and move it off the home screen."
+quote: "I hired people to watch our support inbox and asked them to call me if something bad happened. That should have fixed it, and I still kept checking compulsively for a while. It took a lot of journaling and talking to my coach before I could let go and trust that the phone would ring."
+cta:
+  heading: "Make the unplanned check less rewarding"
+  text: "BearlyMail delivers non-urgent email in two, three or four batches a day, at times you set. An unplanned look between batches has less to offer, and your planned session has the whole batch waiting."
+  inline: "That covers the people you thought to tell. For everyone else, BearlyMail scores each email for priority and lets the high scorers through immediately, so what waits for your next session is the ordinary mail."
 ---
 
 To stop checking email constantly, find out what triggers each check, decide in advance what you will do when that trigger appears, and make the inbox slower to open. Unplanned checks often follow a prompt such as an alert, a finished task or a hard paragraph. Changing the prompt and the setup works better than telling yourself to stop.
 
-This is a two-week plan. It takes about 15 minutes to set up and a minute or two a day after that. If you want to understand the mechanism first, read [why you keep checking email](/blog/why-you-keep-checking-email/).
+This is a two-week plan. It takes about 15 minutes to set up and a minute or two a day after that. You can start the log in the next five minutes. If you want to understand the mechanism first, read [why you keep checking email](/blog/why-you-keep-checking-email/).
 
 ## Is it really a habit?
 
@@ -35,7 +40,7 @@ Two different things look the same from the outside.
 
 **Checking that you did not decide to do.** You open the tab and only then notice you have. Nothing was expected. You close it and are back four minutes later. That is what this plan is for.
 
-Plenty of people do a lot of the second kind. In a study that [logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one company, people checked email 77 times a day on average. The median was 58, and the range ran from 1 to 408. It was one workplace, so use it as company, not as a benchmark.
+If you check a lot, you have company. In a study that [logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) at one company, people checked email 77 times a day on average. The median was 58, and the range ran from 1 to 408. It was one workplace, and the study counted all checks, needed or not, so don't use it as a benchmark.
 
 You will see this called "email addiction". It is a figure of speech here. This article treats it as a habit, which is a more useful starting point because habits have parts you can change.
 
@@ -61,7 +66,7 @@ At the end of day two, count the letters and count the ticks. You now know your 
 
 An if-then plan, which psychologists call an implementation intention, links a specific cue to a specific action: "When X happens, I will do Y." The idea is that [the cue then helps start the behavior](https://doi.org/10.1037/0003-066X.54.7.493), so you do not have to decide in the moment.
 
-A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found a medium-to-large effect on reaching goals. None of those tests involved email, and many were short, so expect help and not magic.
+A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601%2806%2938002-1) found a medium-to-large effect on reaching goals. None of those tests involved email, and many were short, so expect some help, and keep the plans you find yourself using.
 
 Write one plan for each of your top triggers. Borrow these if they fit.
 
@@ -119,6 +124,8 @@ If W was your main trigger, you may be checking for reassurance: has she answere
 - **Write down the open thread and when you will deal with it.** [Lab experiments](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished goal can stop it intruding on other tasks.
 - **Remember the reply clock runs slower than it feels.** Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed senders wanted faster replies than the senders did.
 
+<!-- quote -->
+
 If the inbox brings on dread more than curiosity, [email anxiety](/blog/email-anxiety/) will help you more than this page.
 
 ### When the urge is about escape
@@ -137,7 +144,7 @@ Part of the pull is reasonable. If email is the only way your boss can reach you
 
 Send that to the two or three people it concerns. Then set a VIP alert for them if your mail app allows it. The [notification settings guide](/blog/email-notification-best-practices/) shows how.
 
-A tool can carry some of this too. BearlyMail, which publishes this blog, holds non-urgent email and delivers it two, three or four times a day at times you set, while high-priority mail comes through straight away. When nothing new appears between batches, a look at the inbox has less to offer.
+<!-- cta -->
 
 ## Will checking less make you feel better?
 
@@ -158,7 +165,7 @@ Consider talking to a doctor or therapist if you feel strong distress when you c
 3. Write one if-then plan for the trigger you already suspect.
 4. Pick the time of your next check and write it down.
 
-On day 14, repeat the count from day one. A lower number is the whole goal. When you are ready to turn the new pattern into a permanent schedule, [email batching](/blog/email-batching/) covers the long run, and there is more in [focus and batching](/blog/category/focus-and-batching/).
+On day 14, repeat the count from day one. If the number is lower, the plan is working. When you are ready to turn the new pattern into a permanent schedule, [email batching](/blog/email-batching/) covers the long run, and there is more in [focus and batching](/blog/category/focus-and-batching/).
 
 ## Sources
 

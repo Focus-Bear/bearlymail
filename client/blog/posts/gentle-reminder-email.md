@@ -23,6 +23,11 @@ faq:
     a: "Make it quick to act on. Put the decision in the first line, give your recommendation, and say when you need an answer to keep the work on track. For example: 'Could you approve the travel budget by Wednesday? I suggest option B, and fares are held until then.'"
   - q: "When should I send a reminder before a deadline?"
     a: "Early enough that the person can still do the task calmly. One or two working days ahead suits small tasks, and a week suits anything that needs real preparation. These are practical conventions, not researched figures. For events, one reminder the day before is common."
+quote: "If I'm tempted to type 'like I told you last time', no amount of 'gentle' is going to rescue that email. It's time for a call. I've criticized someone in chat before and then found out they had a perfectly good reason."
+cta:
+  heading: "Send the reminder while it is still early"
+  text: "BearlyMail's Follow Up view shows the threads where you are waiting on someone, so you can send a calm note before the deadline. It can draft the message too, and you edit it before anything is sent."
+  inline: "An early reminder is easier to keep gentle, and that means spotting the silence in time. BearlyMail collects the threads where you are waiting on someone in one Follow Up view."
 ---
 
 A gentle reminder email works best when it leaves out the words "gentle reminder". The phrase is polite, but it describes your tone when the reader needs the task and the date. Write "The feedback form closes on Friday; it takes about three minutes" and you have been just as gentle, and more useful.
@@ -39,7 +44,7 @@ A polite reminder you can copy:
 
 ## Is "gentle reminder" a good phrase?
 
-It is fine, and you do not need to panic about having used it. In many workplaces, and in many varieties of English, it is a standard courtesy. Some readers do find it grating, for three understandable reasons:
+It is fine. In many workplaces, and in many varieties of English, it is a standard courtesy. Some readers do find it grating, for three understandable reasons:
 
 - **It tells the reader how to feel.** Whether a reminder is gentle is for them to judge.
 - **It is a signal of repetition.** By the third one, "gentle" can sound like the opposite.
@@ -47,17 +52,17 @@ It is fine, and you do not need to panic about having used it. In many workplace
 
 How common is the irritation? I could not find a rigorous study of this phrase. The nearest thing is a [2023 survey of 1,006 Americans by the language-learning company Preply](https://preply.com/en/blog/passive-aggressive-workplace-emails), which reported that respondents named unnecessary reminders as the most common style of passive-aggressive message at work. It is a company survey with little published detail on method, and it asked about passive-aggressive email in general. The fair reading is that some people dislike reminders they consider unneeded, whatever the adjective.
 
-So the wording matters less than whether the reminder helps. Ask yourself whether this message makes the task easier for the reader. If it does, almost any polite wording will work.
+Before you send one, ask whether it makes the task easier: does it carry the date, the link, or a smaller version of the job? If it only says "still waiting", rewrite it.
 
 ## What to write instead of "gentle reminder"
 
 | You were about to write | Try this |
 | --- | --- |
 | "Just a gentle reminder about the report." | "The report is due Thursday at noon." |
-| "Gentle reminder to complete your training." | "Your safety training expires on 30 June. The renewal takes 20 minutes." |
+| "Gentle reminder to complete your training." | "Your safety training expires on June 30. The renewal takes 20 minutes." |
 | "Friendly reminder that we have a meeting." | "See you tomorrow at 2 pm in Room 4. Please bring the draft." |
 | "A gentle nudge on the below." | "Can you approve the quote below by Tuesday?" |
-| "Kind reminder: payment is overdue." | "Invoice 1042 for $600 was due on 1 May." |
+| "Kind reminder: payment is overdue." | "Invoice 1042 for $600 was due on May 1." |
 | "Bumping this to the top of your inbox." | "I still need a yes or no on the venue." |
 
 The pattern is to swap the label for a noun, a verb and a date. If a bare fact feels abrupt to you, soften the edges around it with a greeting, a reason and a thank-you. Keep the fact intact.
@@ -121,7 +126,7 @@ The second version gives him an honorable way out. That can get a quicker answer
 
 > Hi Jo,
 >
-> Invoice 1042 for $600 was due on 1 May and is still showing as unpaid. I've attached a copy.
+> Invoice 1042 for $600 was due on May 1 and is still showing as unpaid. I've attached a copy.
 >
 > Could you let me know when it's scheduled? If it has already gone out, please ignore this.
 >
@@ -142,17 +147,21 @@ Plain facts suit money. There is no need to apologize for asking to be paid.
 
 ### To a large group
 
-> Subject: Parking permits: renew by 28 February
+> Subject: Parking permits: renew by February 28
 >
-> Permits expire on 28 February. Renew here: [link]. You need your plate number, and it takes two minutes.
+> Permits expire on February 28. Renew here: [link]. You need your plate number, and it takes two minutes.
 >
 > Already renewed? Nothing more to do.
 
 If you can, send a group reminder only to the people who have not finished. Everyone else will learn to skip your messages.
 
+<!-- cta -->
+
 ## How to get firmer without getting sharp
 
-When a gentle reminder email gets no answer, add detail. Keep your tone level and change what you say about dates and consequences.
+One unanswered reminder does not mean the next is pointless. A [Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5) found electronic reminders raised the odds of people returning postal questionnaires. That is some way from office email, so expect better odds and no guarantee.
+
+For the next message, keep your tone level and add detail about dates and consequences.
 
 1. **First reminder:** the task and the date. "The draft is due Thursday."
 2. **Second reminder:** add what depends on it. "Without the draft by Thursday, the printer slot goes to another team."
@@ -167,9 +176,9 @@ Copying in someone's manager is a big step. Tell the person first, and do it bec
 - **You need an answer in an hour.** Call.
 - **The person has been slow several times.** Ask what is getting in the way. "Is there anything you need from me to finish this?" may uncover a real obstacle.
 - **The task was never agreed.** Someone who did not say yes does not need reminding. They need to be asked, clearly, for the first time.
-- **You are annoyed.** Write it, leave it for an hour, then delete the first sentence.
+- **You are annoyed.** Write it, leave it for an hour, then reread it as if it had been sent to you. Delete anything that is about your patience.
 
-Do reminders work at all? They seem to help in at least one well-studied setting. A [Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5) found electronic reminders raised the odds of people returning postal questionnaires. That is some way from office email, so expect a reminder to improve your chances without counting on it.
+<!-- quote -->
 
 ## Rewrite one reminder now
 

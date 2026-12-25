@@ -20,13 +20,18 @@ faq:
     a: "Not yet. Microsoft says existing installations of classic Outlook will be supported until at least 2029. From March 2027 it recommends that organizations start making new Outlook the default, with people still able to switch back. No date has been given for the final cutover, and administrators are promised at least 12 months' notice."
   - q: "Can I use Gmail in a Windows email client?"
     a: "Yes. New Outlook, classic Outlook, Mailbird, eM Client, Spark, Shortwave and Superhuman Mail all list Gmail support. Before you install anything, check how the client treats Gmail labels, and whether it copies mail to its own servers. New Outlook, for example, can sync a copy of Gmail data to Microsoft's cloud."
+quote: "Having the same inbox on every screen is great until about dinner time. Mine are set so work apps are blocked after 6 pm, because I don't trust my own discipline. Most of my brilliant evening ideas turn out to be perfectly fine the next morning."
+cta:
+  heading: "No install, fewer interruptions"
+  text: "BearlyMail opens in any browser on your Windows PC. It gives each message a score from 0 to 100, lets the high scorers through at once and saves the others for your chosen delivery times. Your address and mailbox stay where they are."
+  inline: "BearlyMail is a web app, so there is nothing to install on Windows. It works on top of Gmail, Microsoft 365 or Zoho Mail and holds non-urgent mail for delivery 2, 3 or 4 times a day."
 ---
 
 The best email client for Windows depends on your account. Use Outlook if your work runs on Microsoft 365, Thunderbird if you want something free without ads, Mailbird or eM Client if you want a polished desktop app for several accounts, and Spark if you want the same app on your phone.
 
 If you are here because Windows Mail stopped working, that is expected. Microsoft [ended support for Windows Mail, Calendar and People](https://support.microsoft.com/en-us/office/windows-mail-calendar-and-people-become-outlook-773ecb94-5b16-4155-96e1-bc9afdc08e31) on 31 December 2024 and replaced them with the new Outlook.
 
-This list draws on published features and pricing read on 25 December 2026. We did not run the apps side by side. BearlyMail publishes this blog and appears below only as a browser-based option, since it has no Windows app.
+The list draws on published features and pricing read on 25 December 2026, without side-by-side testing. BearlyMail publishes this blog and appears below only as a browser-based option, since it has no Windows app.
 
 ## The best email clients for Windows compared
 
@@ -44,7 +49,7 @@ Mailbird's page displayed Australian dollars when we opened it, and eM Client's 
 
 ## Outlook: which version should you use?
 
-Two apps called Outlook run on Windows, and the difference is bigger than the look.
+Two apps called Outlook run on Windows. The quick test: if you use a macro, a COM add-in or an on-premises Exchange server, stay on classic. Otherwise start with new Outlook.
 
 **New Outlook** adds things classic never had, including Snooze, Pin, Sweep, scheduled send and undo send. **Classic Outlook** keeps deeper features. According to Microsoft's [feature comparison](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook), last updated in October 2026:
 
@@ -95,7 +100,9 @@ The [free license](https://www.emclient.com/pricing) is for home use on one devi
 
 [Spark](https://sparkmailapp.com/) runs on Windows, Mac, iPhone, iPad and Android. The Smart Inbox highlights mail from people and moves newsletters and notifications out of the way. The [Free plan](https://sparkmailapp.com/pricing) includes unlimited accounts. Plus, at $10 per user a month or $99 a year, adds AI summaries and replies.
 
-**Who should pick it:** people who want one habit across a PC and a phone.
+**Who should pick it:** people who want the same app on a PC and a phone.
+
+<!-- quote -->
 
 ### Superhuman Mail and Shortwave: best for heavy email days
 
@@ -107,9 +114,11 @@ The [free license](https://www.emclient.com/pricing) is for home use on one devi
 
 ## Could you skip the desktop app?
 
-Gmail and Outlook both work well in a browser, and some tools exist only there. A web app needs no installation and looks the same on every PC. The cost is weaker offline access. Gmail does offer an [offline mode](https://support.google.com/mail/answer/1306849?hl=en), in Chrome only.
+Gmail and Outlook both work well in a browser, and some tools exist only there. A web app needs no installation and looks the same on every PC, though your IT team may still have to approve connecting it to a work mailbox. The cost is weaker offline access. Gmail does offer an [offline mode](https://support.google.com/mail/answer/1306849?hl=en), in Chrome only.
 
-BearlyMail (our product) is a web app in this group. It works on top of Gmail, Microsoft 365 or Zoho Mail, gives each message a priority score, and holds non-urgent mail for delivery two to four times a day. It is for people who want fewer interruptions, and it is the wrong choice if you want an installed Windows program or local mail storage.
+BearlyMail (our product) belongs to this group. It is for people who want fewer interruptions, and it is the wrong choice if you want an installed Windows program or local mail storage.
+
+<!-- cta -->
 
 ## How to choose: match the client to your account
 
@@ -122,11 +131,11 @@ Work down this list and stop at the first line that fits.
 5. **You have several accounts and want more polish.** Trial Mailbird or eM Client.
 6. **You need your PC and phone to match.** Start with Spark's free plan.
 
-Run the new client alongside the old one for a week before you delete anything. With IMAP and similar connections, your mail stays on the provider's server, so trying a second client does not mean moving house. The exception is mail saved only on your PC, such as local folders or .pst files. Back those up first.
+Run the new client alongside the old one for a week before you delete anything. With IMAP and similar connections, your mail stays on the provider's server, so trying a second client does not move anything. The exception is mail saved only on your PC, such as local folders or .pst files. Back those up first.
 
 ## Where to start today
 
-If Windows Mail was your app, open new Outlook, add one account and see whether the ads bother you. If they do, install Thunderbird. If neither fits, trial one paid client, and compare it against [the best email clients for productivity](/blog/best-email-client-for-productivity/) or the rest of our [email tools articles](/blog/category/email-tools/).
+If Windows Mail was your app, open new Outlook, add one account and read ten emails. If the ads bother you by the tenth, install Thunderbird. If neither fits, trial one paid client, and compare it against [the best email clients for productivity](/blog/best-email-client-for-productivity/) or the rest of our [email tools articles](/blog/category/email-tools/).
 
 ## Sources
 

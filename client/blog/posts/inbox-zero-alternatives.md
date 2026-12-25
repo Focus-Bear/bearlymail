@@ -23,11 +23,18 @@ faq:
     a: "Priority-only is the quickest to set up. Turn on a layout that puts important mail on top, such as Priority Inbox in Gmail or Focused Inbox in Outlook, and read that section only. Skim the rest once a week in case something was sorted wrongly. There is no filing and no daily count."
   - q: "Can I combine these methods?"
     a: "Yes, and most people end up doing so. Batching sets when you look, and it pairs with any method that sets what you look at. A common combination is two or three email sessions a day, with priority-only reading inside each one. Email bankruptcy works as a one-time start to any of them."
+quote: "The trips I enjoy most are the ones where the laptop stays in the bag and an auto-reply tells people I'm offline. Nothing bad has come of anyone waiting a day or two for me. That's good for my stress and slightly bad for my ego."
+cta:
+  heading: "Let the inbox fill up and still see what matters"
+  text: "BearlyMail combines two of these alternatives, priority-only and batching. It scores each email from 0 to 100, lets the high scores through at once and delivers the rest at set times. No filing, and no zero to reach."
+  inline: "The hard part of leaving mail unread is trusting that nothing important is in it. BearlyMail gives each email a priority score, so you can skim the low end now and then and see what was held back."
 ---
 
-The main inbox zero alternatives are Inbox Infinity, Yesterbox, triage-only, priority-only, batching and, when things are far gone, email bankruptcy. None of them asks you to file messages or keep the count at zero. They replace "deal with everything" with a smaller promise you can keep: notice what matters, answer it at a set time and leave the rest where it is.
+The main inbox zero alternatives are Inbox Infinity, Yesterbox, triage-only, priority-only, batching and, when things are far gone, email bankruptcy. None of them asks you to file messages or keep the count at zero. They replace "deal with everything" with a smaller promise: notice what matters, answer it at a set time and leave the rest where it is.
 
-If you have tried [Inbox Zero](/blog/inbox-zero/) and hated it, that does not mean you are disorganized. People have handled email in different ways for as long as it has been studied. In [a 1996 study](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) that analyzed the mailboxes of 18 office workers, six were "no filers" who kept everything in the inbox, five filed often, and seven cleaned up in occasional bursts. Filing had its own costs: about 35% of folders on average held only one or two items.
+The quickest one to try is priority-only. Switch on Priority Inbox in Gmail or Focused Inbox in Outlook and read that section first. If you already know what bothers you most about email, skip to [how to choose](#how-to-choose).
+
+If you have tried [Inbox Zero](/blog/inbox-zero/) and hated it, you are in old company. In [a 1996 study](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) that analyzed the mailboxes of 18 office workers, six were "no filers" who kept everything in the inbox, five filed often, and seven cleaned up in occasional bursts. Filing had its own costs: about 35% of folders on average held only one or two items.
 
 ## Six Inbox Zero alternatives at a glance
 
@@ -46,9 +53,11 @@ The name comes from Taylor Lorenz's January 2019 article in The Atlantic, subtit
 
 **How to run it.** Read the inbox from the top when you choose to. Answer what deserves an answer. Archive nothing and file nothing. Use search when you need something old. If you have regular contacts, tell them how to reach you quickly.
 
-**Inbox Zero vs Inbox Infinity.** Zero catches nearly everything and charges you a decision for every message. Infinity charges you almost nothing and will drop things. Which one is right depends on what a dropped message costs. For a writer flooded with pitches, very little. For an accountant in tax season, a great deal.
+**Inbox Zero vs Inbox Infinity.** Zero catches nearly everything and charges you a decision for every message. Infinity charges you almost nothing and will drop things. Choose by what a dropped message would cost you. For a writer flooded with pitches, very little. For an accountant in tax season, a great deal.
 
 **Skip it if** customers, patients, students or colleagues depend on your replies.
+
+<!-- quote -->
 
 ## 2. Yesterbox: only do yesterday's email
 
@@ -79,29 +88,29 @@ Here software makes the first cut. You read the mail it marks as important and i
 
 **How to run it.** In Gmail, choose Priority Inbox or "Important first" as the inbox type. In Outlook, turn on Focused Inbox and stay in the Focused tab. When the app gets one wrong, correct it, because both systems learn from corrections. Then set a weekly reminder to skim what was ranked low.
 
-**What to watch for.** Automatic sorting makes mistakes in both directions, and the ones you do not see are the ones that hurt. The weekly skim is part of the method.
-
-BearlyMail, which publishes this blog, takes a similar approach: it scores every email from 0 to 100, lets mail scoring 75 or more through straight away, and delivers the rest in batches at times you pick.
+**What to watch for.** Automatic sorting makes mistakes in both directions, and you will not notice an important message it ranked low unless you look. Put the weekly skim in your calendar, because the method depends on it.
 
 **Skip it if** a single missed message could cause serious harm. Use triage-only instead, where a human sees every subject line.
 
 ## 5. Batching: change when, not how
 
-Batching does not care what state your inbox is in. You open email two, three or four times a day, work for a fixed period, and close it. If 40 messages are left at the end, they are left.
+You open email two, three or four times a day, work for a fixed period, and close it. If 40 messages are left at the end, they wait for the next session.
 
-**How to run it.** Put sessions in your calendar, turn off notifications between them and give a few people another way to reach you in an emergency.
+**How to run it.** Put two 30-minute sessions in tomorrow's calendar, turn off notifications between them and give a few people another way to reach you in an emergency. Add a third session only if something slips.
 
 **What the evidence says.** It is mixed. In [a two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), mostly students, people reported less daily stress in the week they were asked to check only three times a day. [A study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that people who batch are less stressed. Schedules and a fuller review are in [email batching](/blog/email-batching/).
 
 **Skip it if** your job is to respond quickly. You may be able to batch some types of mail and not others.
 
+<!-- cta -->
+
 ## 6. Email bankruptcy: start over
 
 Sometimes the backlog itself is what stops you. Email bankruptcy means archiving or deleting the lot without reading it, usually with a note asking people to resend anything that still matters. The term was popularized by the law professor Lawrence Lessig in 2004, when he told his correspondents he would never catch up ([Lawless, 2007](https://creditslips.org/2007/05/04/email_bankruptc/)).
 
-**How to run it.** Archive, do not delete, so everything stays searchable. Check the last couple of weeks for live commitments first. Then send a short message to the people most likely to be waiting. Wording and timing are in the guide to [email bankruptcy](/blog/email-bankruptcy/).
+**How to run it.** Archive, do not delete, so everything stays searchable. Check the last couple of weeks for live commitments first. Then send a short message to the people most likely to be waiting: "I have cleared a large email backlog without reading all of it. If you still need something from me, please send it again." More wording and the timing are in the guide to [email bankruptcy](/blog/email-bankruptcy/).
 
-**What to watch for.** Bankruptcy clears the pile and leaves the cause alone. Without one of the other five methods afterward, the pile is likely to come back.
+**What to watch for.** Bankruptcy clears the pile and leaves the cause alone. Pick one of the other five methods the same day, or the pile is likely to come back.
 
 ## How to choose
 

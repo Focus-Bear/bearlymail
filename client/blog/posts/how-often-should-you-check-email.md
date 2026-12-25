@@ -21,11 +21,16 @@ faq:
     a: "It is common, and it has costs. Each check is a switch away from what you were doing, and research on task switching finds part of your attention stays behind on the previous task. In one study, more daily time in email went with higher measured stress and lower self-rated productivity. Fewer, planned checks mean fewer of those switches."
   - q: "How quickly do people expect a reply to an email?"
     a: "Usually slower than you think. Across eight experiments with about 4,000 participants, people receiving non-urgent work emails assumed senders wanted a faster reply than the senders actually did. If you are unsure what your team expects, ask directly. In a study of 2 million Yahoo Mail users, more than 90 percent of the replies people sent went out within a day."
+quote: "I try not to check email in the breaks between work sessions. It looks like a rest and it isn't one. Washing the dishes, oddly enough, is. So when you count how often you check, count the quick peeks between tasks as well."
+cta:
+  heading: "Pick your number and let routine email match it"
+  text: "BearlyMail delivers non-urgent email two, three or four times a day, at the times you choose, so routine mail arrives on the schedule you settled on. It works on top of Gmail, Outlook and Zoho Mail."
+  inline: "Longer gaps are easier to live with when urgent mail doesn't have to wait for them. BearlyMail scores every email from 0 to 100, and anything at 75 or more comes through immediately, as do new replies on threads you starred."
 ---
 
-How often should you check email? No study has found a single correct number. A sensible range for most desk jobs is three to five planned checks a day, and the best-known experiment on the question used three. Roles that depend on quick replies can justify a short check about once an hour. Very few jobs need more than that.
+For most desk jobs, three to five planned checks a day is enough. If clients or colleagues depend on quick replies, a short check about once an hour is reasonable, and very few jobs need more than that. How often you should check email comes down to one thing: the slowest reply people would accept for ordinary mail.
 
-The rest of this article shows where those numbers come from, gives a starting point by role, and walks through how to find the number that fits your own work.
+No study has found a single correct number, though the best-known experiment used three. The table by role below gives you a starting point, and a one-week test corrects it.
 
 ## What the studies suggest
 
@@ -49,15 +54,15 @@ One caution. Fewer checks is not a guaranteed route to feeling calmer. The same 
 
 ## How fast do people actually expect a reply?
 
-Your checking frequency only needs to be as high as your slowest acceptable reply time. So the real question is what other people expect.
-
-Two findings help here.
+If a three-hour wait is fine, a check every three hours is fine. So you need to know what other people expect, and two findings help.
 
 First, expectations are usually looser than they feel. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails consistently assumed the sender wanted a faster reply than the sender did. Researchers call this the [email urgency bias](/blog/email-urgency-bias/).
 
 Second, actual reply times are spread widely. An [analysis of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) found that half of all replies were sent within 47 minutes and more than 90 percent within a day. That was mostly personal mail, collected before 2015, and it only counts emails that got a reply at all. It does suggest that "within the day" is a normal reply time, and that "within the hour" is common but far from universal.
 
 If you have never asked your manager or main clients what they expect, do that before choosing a number. Suggested wording and typical norms are in [email response time: what's reasonable](/blog/email-response-time-expectations/).
+
+<!-- quote -->
 
 ## How many times a day should you check email, by role?
 
@@ -88,13 +93,13 @@ At the end of the week, look at the second tally. If it is empty, try one fewer 
 
 The mechanics of scheduling the checks are in [email time blocking](/blog/email-time-blocking/), and ways to resist the urge between checks are in [how to check email less](/blog/how-to-check-email-less/).
 
+<!-- cta -->
+
 ## What counts as a check
 
-Frequency is only half of it. What happens during a check decides whether a low number is sustainable.
+What you do during a check decides whether a low number is sustainable. A glance that leaves messages half-read is a poor one, because you carry those open questions back into your other work. A check that ends with every new message deleted, answered, or scheduled lets you close the inbox with nothing nagging at you.
 
-A glance that leaves messages half-read is the most expensive kind, because you carry those open questions back into your other work. A check that ends with every new message deleted, answered, or scheduled lets you close the inbox with nothing nagging at you.
-
-There is a hint of this in the Mark study. People who mostly opened email on their own initiative rated their productivity higher on heavy email days than people who relied on notifications to pull them in. Choosing when to look seems to matter, as well as how often. If your alerts are still deciding for you, [turning off email notifications](/blog/turn-off-email-notifications/) is the first step.
+Who starts the check may matter too. In the Mark study, people who mostly opened email on their own initiative rated their productivity higher on heavy email days than people who relied on notifications to pull them in. If your alerts are still deciding for you, [turning off email notifications](/blog/turn-off-email-notifications/) is the first step.
 
 ## When checking less is the wrong call
 
@@ -107,7 +112,9 @@ Cutting back does not suit everyone, and the research says so.
 
 ## The practical answer
 
-Start with three checks a day if you do focused individual work, four or five if you manage or coordinate people, and hourly if clients expect quick answers. Keep a tally of real problems for a week, then adjust by one check at a time. The right frequency is the lowest one that never makes someone chase you.
+Start with three checks a day if you do focused individual work, four or five if you manage or coordinate people, and hourly if clients expect quick answers. Then adjust by one check at a time. Aim for the lowest number that rarely makes anyone chase you.
+
+To begin now, write today's remaining check times on a piece of paper, close your inbox, and draw a line underneath for the tally. If you don't know what reply time people expect, send your manager one question: "For ordinary email, is a reply within half a day fine?"
 
 More guides on this topic are in our [focus and batching](/blog/category/focus-and-batching/) section.
 

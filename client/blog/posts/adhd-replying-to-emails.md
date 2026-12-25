@@ -23,11 +23,14 @@ faq:
     a: "Send a holding reply. Say you have the message, say what you need to find out, and give a date when you will come back with an answer. For example: 'Got this. I need to check with finance and will reply by Wednesday.' Then put that date somewhere you will see it."
   - q: "How do I stop rewriting the same email over and over?"
     a: "Set a rule before you start: one draft, one read-through, send. Use the three-question test, which asks whether the reply answers the question, states the next step and gives a date. If all three are there, further editing is polish the reader will not notice. A two-minute timer per reply helps enforce it."
+quote: "Whole-email templates have rarely been usable for me. I keep a few, for things like briefing podcast guests. What I use constantly is snippets: a link, a line or two, whatever I'd otherwise go digging for. The digging is the expensive part, because that's where I lose my flow."
+cta:
+  heading: "A first draft while the answer is fresh"
+  text: "BearlyMail summarizes threads, so you can decide on an answer without rereading the whole chain. The emails you star wait in an Action view sorted by priority, ready for your next reply session."
+  inline: "BearlyMail drafts replies inside your email, on top of Gmail, Microsoft 365 or Zoho Mail. Each draft waits for you: nothing is sent until you press send, so there is always time to fix it first."
 ---
 
-Replying to emails with ADHD gets faster when you separate two jobs that usually get tangled: deciding what your answer is, and writing it down. Decide in one sentence first, drop that sentence into a ready-made script, check it against three questions, and send. Most replies need two to four sentences.
-
-Below are the scripts, the send test, a dictation routine, and guidance on using AI drafts without letting them speak for you unchecked.
+Replying to emails with ADHD gets faster when you separate two jobs that usually get tangled: deciding what your answer is, and writing it down. Say your answer in one sentence, drop it into a ready-made script, check it against three questions, and send. Two to four sentences will do for most replies.
 
 This is general information, not medical advice.
 
@@ -35,13 +38,11 @@ This is general information, not medical advice.
 
 A reply looks like one task. It is closer to five: read and understand the request, decide the answer, hold that answer in mind, find words, and judge the tone. Trouble at any step stalls the lot.
 
-Some of this has research behind it, with limits.
-
-- **Working memory.** A [meta-analysis of 38 studies](https://pubmed.ncbi.nlm.nih.gov/23688211/) found adults with ADHD score moderately lower, on average, on working memory tasks. These are group averages on lab tasks, and results vary with the task. But composing while still deciding is a working memory job.
-- **High personal standards.** In a [study of work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/), adults with ADHD most often described their difficulty as not meeting their own standards and potential, more than poor reviews or job loss. That was self-report from one country's clinic. Many people will recognize the pattern in a reply rewritten six times.
+- **Working memory.** A [meta-analysis of 38 studies](https://pubmed.ncbi.nlm.nih.gov/23688211/) found adults with ADHD score moderately lower, on average, on working memory tasks. These are group averages on lab tasks, but composing while still deciding is a working memory job.
+- **High personal standards.** In a [study of work-related functioning](https://pubmed.ncbi.nlm.nih.gov/33528652/), adults with ADHD most often described their difficulty as not meeting their own standards and potential, more than poor reviews or job loss. You may recognize the pattern in a reply you have rewritten six times.
 - **Unpleasant tasks get delayed.** A [large meta-analysis](https://pubmed.ncbi.nlm.nih.gov/17201571/) found people procrastinate most on tasks that feel unpleasant and that they doubt they can do well. A reply you expect to get wrong qualifies.
 
-No study we know of has measured how long adults with ADHD take to write emails, so the link is a reasonable inference, not a finding. If replies are slipping altogether, as opposed to taking too long, the better starting point is [how to break the not-responding cycle](/blog/adhd-not-responding-to-emails/).
+No study we know of has measured how long adults with ADHD take to write emails, so linking these findings to your inbox is our inference. If replies are slipping altogether, start with [how to break the not-responding cycle](/blog/adhd-not-responding-to-emails/).
 
 ## The good enough reply: three questions
 
@@ -51,11 +52,11 @@ Before you send, ask:
 2. **Does it say what happens next?** Who does what.
 3. **Does it give a date?** If anything is still open.
 
-If all three are covered, send it. Anything beyond that is polish.
+If all three are covered, send it.
 
 Short replies are normal. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), the median reply was 43 words and the most common reply length was five words. That data came from personal and commercial mail before 2015, so it does not describe your workplace. It does suggest that the three-paragraph reply you think is expected is rarer than it feels.
 
-Speed expectations are also softer than they feel. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails assumed senders wanted a faster reply than senders actually did. A short reply tomorrow usually beats a perfect one never.
+Speed expectations are also softer than they feel. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails assumed senders wanted a faster reply than senders actually did. A short reply tomorrow beats a perfect one that never leaves your drafts.
 
 ## Step one: say the answer out loud
 
@@ -90,6 +91,8 @@ A few notes on using them:
 - **A clear no is a kindness.** It frees the other person to ask someone else. [How to say no by email](/blog/how-to-say-no-by-email/) has more wording for awkward cases.
 - **Build your own set.** After a week, look at your sent folder for replies you wrote more than twice and add them. A broader starter set is in [15 email reply templates](/blog/email-templates-for-common-replies/).
 
+<!-- quote -->
+
 ### A worked example
 
 Say a colleague writes four paragraphs asking whether you can present at next month's team meeting, what you would cover, and whether you need equipment.
@@ -116,9 +119,11 @@ A routine that works:
 
 Dictation has drawbacks. It tends to produce longer, looser text, so step 3 matters. It is awkward in open offices and a poor choice for confidential content if others can hear. If speaking makes you ramble more, skip it and type into a script.
 
+<!-- cta -->
+
 ## Using AI drafts carefully
 
-An AI assistant can turn your decision sentence into a polite, complete reply in seconds, which removes the wording step that eats the most time. The risk is that it also makes decisions you did not make.
+An AI assistant can turn your decision sentence into a polite, complete reply in seconds. The risk is that it also makes decisions you did not make.
 
 Use it this way:
 
@@ -127,8 +132,6 @@ Use it this way:
 - **Cut the padding.** AI drafts run long. Delete the opening pleasantry and the closing offer if they add nothing.
 - **Mind the data.** Do not paste confidential or personal information into a tool your employer has not approved. [Is it safe to let AI read your email](/blog/ai-email-privacy/) lists the questions to ask.
 - **Keep sending manual.** A draft that waits for you to press send leaves you in charge.
-
-Some email tools build this in. BearlyMail, for instance, summarizes threads and drafts replies, and a draft is only sent when you press send. Whatever you use, the checks above still apply.
 
 ## Where these scripts fall short
 

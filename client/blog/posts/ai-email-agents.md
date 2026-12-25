@@ -23,11 +23,16 @@ faq:
     a: "The words overlap, and vendors use them loosely. In general an assistant responds when you ask, for example by summarizing a thread. An agent works toward a goal over several steps, and may run when you are not there. Ignore the label and ask what the product can do without your approval."
   - q: "Can an AI email agent be hacked by an email?"
     a: "It can be manipulated by one. Researchers showed in 2025 that a single crafted message could make Microsoft 365 Copilot expose data without the user clicking anything. Microsoft fixed that flaw before the details were published. The wider technique, prompt injection, remains an open problem, which is why approvals and narrow permissions matter."
+quote: "When I hired people to watch our support inbox, the instruction was short: call me if something bad happens. I still kept checking for a while. Handing a job over is quick. Trusting that it's being handled took me a lot of journaling and talking with my coach."
+cta:
+  heading: "Get help with email and keep the send button"
+  text: "BearlyMail stays at the cautious end of the scale. It scores each email from 0 to 100, sorts it into categories, and holds non-urgent mail until the times you choose. It works on top of Gmail, Outlook and Zoho Mail."
+  inline: "If you want help with replies but not an agent that can send them, BearlyMail prepares the draft and waits. Nothing goes out until you press send."
 ---
 
 An AI email agent can safely handle work on its own when its actions are easy to undo and nobody outside your mailbox sees them. Sorting, labeling and preparing drafts fit that description. Sending, deleting, forwarding, sharing files and anything involving money do not, and should wait for your approval.
 
-That rule holds whichever product you use. The rest of this article explains what makes software an agent, a five-level scale for how much freedom to give it, the attack that makes email a special case, and a setup you can test in a week.
+If an AI tool is already connected to your mail, open its settings now and find out one thing: can it send without asking you? If it can, switch that off until you have read the section on prompt injection below.
 
 ## What an AI email agent is, and is not
 
@@ -39,7 +44,7 @@ Three kinds of automation get mixed together.
 | AI feature | Your request, one step at a time | "Summarize this thread" | Once, while you are watching |
 | Agent | A goal, choosing its own steps | "Each morning, prepare replies to clients" | In ways you did not foresee, perhaps while you are away |
 
-The last column is why agents need different handling. An agent is useful because it copes with situations you did not describe. For the same reason, you cannot list in advance everything it might do.
+An agent is useful because it copes with situations you did not describe. For the same reason, you cannot list in advance everything it might do.
 
 Much of what people want from an agent needs only a rule. [AI email workflow automation](/blog/ai-email-workflow-automation/) helps you pick the simplest tool that does the job.
 
@@ -72,7 +77,7 @@ These descriptions come from the companies' own pages, read in December 2026.
 - **ChatGPT with connected apps.** Settings run from always asking to [allowing all actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), which OpenAI labels as elevated risk.
 - **Specialist tools.** [Jace](https://jace.ai/) keeps automatic sending off unless you turn it on. [Lindy](https://www.lindy.ai/) offers send actions that can wait for approval. [Cora](https://cora.computer/) says it never sends email for you.
 
-The pattern is that approval is common and is often a setting, so it can be switched off, sometimes with one click on a day when the prompts annoy you. Find that setting before you begin. For choosing between products, see [the best AI email assistants compared](/blog/best-ai-email-assistants/).
+Approval is common, but in several of these products it is a setting, and settings get switched off on days when the prompts are annoying. Find yours before you begin. For choosing between products, see [the best AI email assistants compared](/blog/best-ai-email-assistants/).
 
 ## Why email is a hard place for an AI agent
 
@@ -90,7 +95,9 @@ You can apply the same thinking at home. The dangerous combination has three par
 2. It can reach private information.
 3. It can send something out.
 
-An inbox agent almost always has the first two. Your control is over the third. Require approval for every outgoing action and a successful trick usually ends as a strange request on your screen, which you can refuse.
+An inbox agent almost always has the first two. Your control is over the third. Require approval for every outgoing action, and many tricks end as a strange request on your screen that you can refuse. Approval does not catch everything. EchoLeak needed no click at all, so it also pays to narrow what the agent can read.
+
+<!-- cta -->
 
 ## Guardrails that work without technical skill
 
@@ -137,13 +144,15 @@ Messages about changed bank details deserve special care. Confirm them by phone,
 4. **Days 5 and 6: allow drafts.** Move to level 3. Count how many you send with only light edits.
 5. **Day 7: decide.** Keep the level, raise it for one task, or stop.
 
-What counts as good enough depends on the cost of an error. A mislabeled newsletter is trivial. One hidden message from a client may be reason to go back a level. Do the review again whenever the product changes or you add a permission.
+A starting rule for day 7: go back a level if the agent hid even one message from a client, your manager or your family. Tolerate a handful of mislabeled newsletters. Repeat the review whenever the product changes or you add a permission.
+
+<!-- quote -->
 
 ### Who should wait
 
 Hold off if your mailbox holds patient, client or student records and nobody has approved the tool, if several people share the inbox and it is unclear who approves actions, or if your email volume is low enough that checking the agent takes longer than the email.
 
-You may also want less than an agent. BearlyMail, which publishes this blog, stays at levels 2 and 3: it scores and categorizes mail, holds non-urgent messages for set times, and prepares drafts that are only sent when you press send. For the sorting step on its own, see [AI email triage](/blog/ai-email-triage/).
+You may also want less than an agent. If sorting is the part that wears you out, start with [AI email triage](/blog/ai-email-triage/).
 
 ## Start with one task
 

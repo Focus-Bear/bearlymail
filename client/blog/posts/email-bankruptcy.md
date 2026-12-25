@@ -18,16 +18,21 @@ faq:
   - q: "Is it rude to declare email bankruptcy?"
     a: "It is more considerate than silence. Someone who has waited two months already knows you have not replied. A short, honest note tells them where they stand and how to reach you. It becomes rude if you skip the note, blame the sender, or use it to dodge something you owe a particular person."
   - q: "How do I declare email bankruptcy in Gmail?"
-    a: "Star anything that must be answered. Then search older_than:30d, check the Select box, click the link that selects every matching conversation, and click Archive. Archived mail stays under All Mail and remains searchable. Finish by sending a short notice to the people who were waiting for you."
+    a: "Star anything that must be answered. Then search older_than:30d -is:starred, check the Select box, click the link that selects every matching conversation, and click Archive. Archived mail stays under All Mail and remains searchable. Finish by sending a short notice to the people who were waiting for you."
   - q: "Should I delete or archive the old emails?"
     a: "Archive them. Your inbox looks the same either way, but archived messages can still be found if someone follows up or you need a record. Deleted mail in Gmail is removed permanently after up to 30 days in the trash. Delete only if storage is the problem or you are sure."
   - q: "Can I declare email bankruptcy at work?"
     a: "Often, with care. Tell your manager first, rescue anything tied to customers, contracts, money or staff, and archive instead of deleting, because your employer may have rules about keeping records. If you work in a regulated field or a shared mailbox, ask before you clear anything."
+quote: "In my experience people much prefer a clear no to an empty promise. 'I'm not going to get to this' is uncomfortable to type, but it lets them go and ask someone else. 'I'll look at it soon' is easier to send and worse to receive, and I still have the email."
+cta:
+  heading: "Change how mail arrives after the reset"
+  text: "BearlyMail keeps the people who write back in view: star a thread and it joins your Action list, sorted by priority, and new replies on it come through immediately. Threads where you are waiting on someone sit in Follow Up."
+  inline: "Other mail will keep arriving alongside those replies. BearlyMail holds the non-urgent part and delivers it two, three or four times a day at times you choose, so there are set moments to triage it."
 ---
 
 Email bankruptcy means admitting you will never answer your backlog, clearing it out of your inbox in one move, and telling people so they can write again if it still matters. It is reasonable when catching up would take more time than you will ever have. It works best when you archive instead of delete, rescue the few messages with real consequences first, and send a short, honest notice.
 
-Here is where the idea comes from, how to tell whether you qualify, and the exact steps and wording.
+Allow about two hours. If you already know you need it, go straight to [the five steps](#how-to-declare-email-bankruptcy-in-five-steps).
 
 ## Where the term comes from
 
@@ -37,7 +42,7 @@ The phrase is usually credited to Lawrence Lessig, then a professor at Stanford 
 
 The part worth remembering is what happened next. Lessig sent hundreds of notices. According to Salon, only about 30 people wrote back, and he had answered them within a week.
 
-One person's experience is not data, and people writing to a well-known professor may give up more easily than your clients would. Still, it points at something useful. A lot of old email has expired by the time you feel guilty about it.
+One person's experience is not data, and people writing to a well-known professor may give up more easily than your clients would. Still, it suggests that some of the old email you feel guilty about has already expired.
 
 ## When declaring email bankruptcy is reasonable
 
@@ -76,21 +81,23 @@ Anything you flag is exempt. You still owe those people an answer. Aim for fewer
 
 You do not need to write to everyone who ever emailed you. Skip newsletters, automated mail and group threads that finished without you. The notice is for people who asked you something and are still waiting.
 
-If that is 20 people, copy the names into a list now, before the messages move.
+Copy their names and addresses into a list now, before the messages move.
 
 ### 4. Archive the backlog
 
 Archive, do not delete. Your inbox ends up equally empty, and you can still find a message when somebody says "as I mentioned in October".
 
-**Email bankruptcy in Gmail:** search `older_than:30d`, check the **Select** box above the list, click the link that selects all matching conversations, then click **Archive**. The steps for bulk selection are on [Gmail Help](https://support.google.com/mail/answer/7401?hl=en). Archived mail stays under All Mail, and a conversation returns to the inbox if someone replies to it ([Gmail Help](https://support.google.com/mail/answer/6576?hl=en)).
+**Email bankruptcy in Gmail:** search `older_than:30d -is:starred`, which leaves out most of what you rescued. (A conversation can still appear if only some of its messages are starred. Archiving does not remove the star, so `is:starred` will find it.) Check the **Select** box above the list, click the link that selects all matching conversations, then click **Archive**. The steps for bulk selection are on [Gmail Help](https://support.google.com/mail/answer/7401?hl=en). Archived mail stays under All Mail, and a conversation returns to the inbox if someone replies to it ([Gmail Help](https://support.google.com/mail/answer/6576?hl=en)).
 
-**Outlook:** sort the inbox by date, select everything older than the cut-off, right-click and choose **Archive**. The messages move to the Archive folder and stay searchable ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)).
+**Outlook:** write down the messages you flagged, because they will move with the rest. Then sort the inbox by date, select everything older than the cut-off, right-click and choose **Archive**. The messages move to the Archive folder and stay searchable ([Microsoft Support](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox)).
 
 If you want a clear record, put the batch under a label or folder named something like "Backlog to December 2026" as well.
 
 ### 5. Send the notice the same day
 
 Send it while your inbox is clear, so you can deal with the replies as they come in.
+
+<!-- cta -->
 
 ## What to say: messages you can copy
 
@@ -118,17 +125,19 @@ Keep it short. Say what happened, what you have done, and what the person should
 
 Two things to avoid. A long explanation of how busy you are asks the reader to comfort you. And a promise to answer everything from now on is one you may have to break by January.
 
-Only name a reply deadline you can keep. Lessig's notice worked because he cleared the responses within a week.
+<!-- quote -->
+
+Only name a reply deadline you can keep. Lessig had answered everyone who wrote back within a week.
 
 ### Will people be annoyed?
 
-Some might. But senders tend to be in less of a hurry than we assume. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender expected a reply. Those were mostly imagined scenarios about after-hours mail, and they do not show that senders are happy to wait two months. They do suggest that the judgment you are dreading is probably harsher in your head.
+Some might. But senders tend to be in less of a hurry than we assume. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender expected a reply. Those were mostly imagined scenarios about after-hours mail, and they do not show that senders are happy to wait two months. They do suggest that we imagine more impatience than there is.
 
 ## The quiet version, without a notice
 
 You can also archive the lot and say nothing. That is fair when nobody is waiting: old promotions, finished threads, notifications, group mail. It is also what many people do by accident.
 
-It is less fair when somebody asked you a direct question. They cannot tell whether you saw it, and you will keep wondering whether they minded. The notice takes ten minutes and settles both.
+It is less fair when somebody asked you a direct question. They cannot tell whether you saw it, and you will keep wondering whether they minded. A two-line notice settles both.
 
 ## How not to end up here again
 

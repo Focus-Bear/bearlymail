@@ -21,11 +21,16 @@ faq:
     a: "Only as a record. If an alert needs someone to act soon, send it to a paging tool with a named on-call person, because email gives no sign of whether anyone has picked it up. If nobody needs to act, a weekly summary is enough. A copy of every alert in your inbox mostly teaches you to ignore alerts."
   - q: "How often should an engineering manager check email?"
     a: "Two or three sessions on a normal day is a reasonable start, placed in the gaps between meetings. Give real emergencies a different channel so email never has to be watched. If you still write code, keep one half-day block a week with email closed, and tell your team how to reach you during it."
+quote: "Detailed, neutral comments work fine in writing. That's all a good code review is. The test I use is whether I'm tempted to type \"like I told you last time\". If I am, I close the reply box and we have a call."
+cta:
+  heading: "Get the people out from under the machine mail"
+  text: "BearlyMail works on top of the Gmail or Outlook account your team already uses. It summarizes long threads, and its Follow Up view shows where you are still waiting on a candidate, a peer or your director."
+  inline: "These filters cover GitHub. For the other tools that email you, BearlyMail scores every message from 0 to 100, sorts it into categories it learns, and holds what is not urgent for two to four deliveries a day."
 ---
 
 Engineering manager email gets manageable once you split it into two streams: messages written by people and messages written by machines. Cut machine mail at the source, filter the rest by the reason it was sent, and keep your inbox for reports, peers, candidates and stakeholders. Most of the setup fits into one hour.
 
-This guide has the GitHub and Jira settings, filters you can paste in, a rule for alerts, and a week that leaves room for deep work.
+If you have five minutes, do the GitHub part: unwatch repositories you no longer own and turn off email for pushes and your own activity. After that come the filters, Jira, a rule for alerts, and a week that leaves room for deep work.
 
 ## Why engineering manager email is mostly noise
 
@@ -37,9 +42,9 @@ Picture a hypothetical Tuesday. You manage eight engineers across two services. 
 - 4 recruiting messages: a resume, two interview confirmations, a candidate asking about start dates
 - 5 messages from people: your director, a product manager, support escalating a customer bug, and two of your engineers
 
-The numbers are made up, but the shape will be familiar. About a dozen of those messages need you. The candidate's question and the customer bug are the ones that cost something if they wait, and they look the same as everything else in a list sorted by time.
+The numbers are made up, but the shape may be familiar. That is 63 emails, and about 15 of them need you. The candidate's question and the customer bug are the ones that cost something if they wait, and in a list sorted by time they look the same as everything else.
 
-So the job is separation. Here is the sort to aim for:
+Here is the sort to aim for:
 
 | Stream | Examples | Where it goes | When you read it |
 | --- | --- | --- | --- |
@@ -59,7 +64,7 @@ A filter hides a message that should never have been sent. Change what gets sent
 
 ## Filter GitHub email by reason
 
-This is the most useful detail in this article. Every GitHub notification email comes from notifications@github.com and carries a Cc address that says why you got it. The [full list is in GitHub's header reference](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers). The ones that matter for a manager:
+Every GitHub notification email comes from notifications@github.com and carries a Cc address that says why you got it, which makes it easy to filter. The [full list is in GitHub's header reference](https://docs.github.com/en/subscriptions-and-notifications/reference/email-notification-headers). The ones that matter for a manager:
 
 | Cc address | Meaning | Suggested action |
 | --- | --- | --- |
@@ -88,29 +93,31 @@ More recipes are in [Gmail filters that sort your inbox](/blog/best-gmail-filter
 
 Create two folders, then two rules that look for mail from notifications@github.com with the reason address among the recipients, and move each group to its folder. The steps for each version of Outlook are in [Outlook rules that keep your inbox clear](/blog/best-outlook-rules/). Test with a handful of real messages before you rely on it.
 
+<!-- cta -->
+
 ## Trim Jira email
 
 In Jira Cloud, select **Settings** at the top right, then **Notification settings** under your personal Jira settings. [Atlassian's page](https://support.atlassian.com/jira-software-cloud/docs/manage-your-jira-personal-settings/) lists what you can switch off: email about work items you are watching, reported, are assigned, are mentioned in, or changed yourself.
 
-A sensible manager setting is to keep mentions and assignments and turn off the rest. You will still see progress, on the board. If your team uses standups or a weekly review, status-change emails tell you nothing you will not hear anyway.
+A sensible manager setting is to keep mentions and assignments and turn off the rest. You will still see progress, on the board. If your team has standups or a weekly review, you will hear about most status changes there.
 
 Jira already groups comment and work log updates into a single summary email. Your admin's settings also apply, so if an option seems to do nothing, ask them.
 
 ## Give every alert an owner
 
-Alerts are where filters become dangerous. A label called "Alerts" with 2,000 unread messages gives everyone the feeling of coverage with none of the coverage. Decide per alert, using three questions:
+Do not solve alerts with a filter. A label called "Alerts" with 2,000 unread messages looks like coverage, and nobody is reading it. Decide per alert, using three questions:
 
 1. **Does a person need to act within the hour?** Send it to a paging tool, to the on-call engineer, with a runbook link. You are not on the recipient list unless you are on the rota.
 2. **Does somebody need to act this week?** Have it open a ticket, so it enters the same queue as other work.
 3. **Neither?** Delete the alert, or roll it into a weekly report.
 
-Bring the nine alerts from the example Tuesday to your next team meeting and run each through the questions. Seven that cleared on their own are candidates for a higher threshold or removal. This is team work, and it removes mail from every inbox at once.
+Bring the nine alerts from the example Tuesday to your next team meeting and run each through the questions. Seven that cleared on their own are candidates for a higher threshold or removal. Each one you delete disappears from every inbox on the team.
 
 ## Maker time, manager time and your inbox
 
 Paul Graham's 2009 essay on the [maker's schedule and the manager's schedule](https://www.paulgraham.com/makersschedule.html) argues that managers work in one-hour slots, while programmers need blocks of at least half a day, so a single meeting can wreck an afternoon. The essay is about meetings. Applying it to messages is our extension, but it fits the engineering manager's odd position: you live on one schedule and lead people on the other.
 
-There is some evidence on what an alert costs. A [two-week logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), including developers and program managers, found that after responding to an email alert people spent on average nearly 10 minutes on the diversion, then another 10 to 15 minutes getting back to focused work on the original task. It is a small study from 2007 with wide variation, and some of those diversions were chosen. It is still a good reason to think before you send an engineer a "quick question" at 10:30.
+There is some evidence on what an alert costs. A [two-week logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), including developers and program managers, found that after responding to an email alert people spent on average nearly 10 minutes on the diversion, then another 10 to 15 minutes getting back to focused work on the original task. It is a small study from 2007 with wide variation, and some of those diversions were chosen. Even so, a "quick question" to an engineer at 10:30 may cost more than the minute it takes to answer.
 
 Three habits follow:
 
@@ -118,19 +125,21 @@ Three habits follow:
 - **Say when you need the answer.** "By end of day tomorrow is fine" lets someone finish what they are doing.
 - **Protect your own maker block.** If you still review designs or write code, close email for one half-day a week. See [email and deep work](/blog/email-and-deep-work/) for ways to defend it.
 
+<!-- quote -->
+
 ## An example week
 
 | When | What |
 | --- | --- |
-| Daily, 9:00, 20 minutes | Inbox (people only), then Dev/Action |
+| Daily except Thursday, 9:00, 20 minutes | Inbox (people only), then Dev/Action |
 | Daily, 1:00, 15 minutes | Inbox, candidates first |
 | Daily, 4:30, 20 minutes | Inbox, Dev/Action, note anything for tomorrow |
 | Thursday morning | Maker block, email closed, on-call has your phone number |
 | Friday, 3:30, 10 minutes | Skim Dev/FYI, then archive all of it |
 
-Candidates get an early slot because a slow reply to them can lose a hire, while a slow reply to a status thread rarely loses anything. When support escalates a customer bug, reply with an owner and a time for the next update. You do not need the fix to send that.
+Candidates go first at 1:00 because a slow reply can lose you a hire. When support escalates a customer bug, reply with an owner and a time for the next update. You do not need the fix to send that.
 
-BearlyMail can handle the people-versus-machines split without hand-built filters: it scores each email from 0 to 100 for priority, sorts mail into categories it learns, and holds non-urgent messages for scheduled batches. There is a short page on how it applies to [engineering managers](https://app.bearlymail.com/for/engineering-managers).
+There is also a short page on how BearlyMail applies to [engineering managers](https://app.bearlymail.com/for/engineering-managers).
 
 ## Where this breaks down
 
@@ -141,7 +150,7 @@ BearlyMail can handle the people-versus-machines split without hand-built filter
 
 ## Do this in the next hour
 
-Unwatch the repositories you no longer own. Untick pushes and your own activity in GitHub. Create the two GitHub filters above. In Jira, keep mentions and assignments only. Then add "which alerts should we delete?" to your next team agenda. If your non-machine mail still feels out of control after that, [email triage](/blog/email-triage/) is the next thing to read, and there are guides for other roles in [email at work](/blog/category/email-at-work/).
+Finish the GitHub settings, then create the two filters above and check them against last week's mail. In Jira, keep mentions and assignments only. Then add "which alerts should we delete?" to your next team agenda. If your non-machine mail still feels out of control after that, [email triage](/blog/email-triage/) is the next thing to read, and there are guides for other roles in [email at work](/blog/category/email-at-work/).
 
 ## Sources
 

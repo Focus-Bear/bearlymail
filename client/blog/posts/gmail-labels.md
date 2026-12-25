@@ -16,18 +16,23 @@ faq:
   - q: "What is the difference between labels and folders in Gmail?"
     a: "A folder holds a message in one place. A Gmail label is a tag, so one message can carry several at once and still exist only once in your account. Moving a message to a label adds that label and takes the message out of the inbox. Deleting the message removes it from every label it had."
   - q: "What labels should I create in Gmail?"
-    a: "Start with three action labels (action, waiting, read-later) and up to four reference labels that filters can fill, such as receipts, travel, a current project and a mailing list. Add another only when you have wanted to open that group of mail at least twice in a week and search did not do the job."
+    a: "Start with three action labels (action, waiting, read-later) and up to four reference labels that filters can fill, such as receipts, travel, a current project and a mailing list. Add another only when you can say when you will open it, and no short search gives you the same list of messages."
   - q: "How many labels can you have in Gmail?"
     a: "Google allows up to 5,000 labels and up to 100 custom label colors. Few people need more than a dozen. A long list is slower to scan, and every extra label adds a choice each time you file something, so the practical limit is what you can remember without looking."
   - q: "Does deleting a Gmail label delete the emails?"
     a: "Removing a label from a message does not delete the message. It stops appearing with other mail under that label, and you can still find it in All mail or through search. Deleting a message is different: it goes to Trash, disappears from all of its labels, and is permanently removed after 30 days."
   - q: "Can Gmail apply labels automatically?"
     a: "Yes, with filters. On a computer, click Show search options in the search box, enter criteria such as a sender, click Create filter, tick Apply the label, choose the label and save. You can also tick Skip the Inbox (Archive it), so the mail goes straight to its label without passing through your inbox."
+quote: "Blue star for urgent, yellow star for whenever. That was my Gmail color code, and it only half worked. I could see that something mattered, but not which blue one to do first. If you color things, keep it to one color that means do this."
+cta:
+  heading: "Keep three labels and do less filing"
+  text: "BearlyMail works on top of Gmail and gives the mail these labels track its own views: Action for starred to-dos, sorted by priority, and Follow Up for threads where you are waiting on someone."
+  inline: "Action labels need your judgment. Reference labels mostly need upkeep, and BearlyMail can share that part: it sorts incoming email into categories it learns from your mail, without a filter for each sender."
 ---
 
 The best Gmail labels are the few you will open on purpose. For most people that means three labels for mail that still needs something (`action`, `waiting`, `read-later`) and up to four that filters fill automatically, such as `receipts` or `travel`. Everything else can be archived without a label and found with search.
 
-That is a smaller system than most guides suggest. It is small because every label costs you a decision each time you use it, and the evidence that detailed filing pays that back is weak.
+The system is small on purpose. Every label costs you a decision each time you use it, and the evidence that detailed filing pays that back is weak.
 
 ## Gmail labels vs folders: what is different?
 
@@ -70,7 +75,7 @@ These are temporary. A message should wear one for days, not months. Google's in
 | --- | --- | --- |
 | `receipts` | A filter on subject words or store addresses | You need the whole group at tax or expense time |
 | `travel` | A filter on airline and hotel senders | You want it all on the day you leave |
-| `project-name` | A filter on a client's domain | It is active now and you review it as a set |
+| `project-name` | A filter on several people, across companies | It is active now and you review it as a set |
 | `team-list` | A filter on a mailing list address | High volume, skimmed once a day |
 
 These need no effort after setup. Recipes for them are in [12 Gmail filters that sort your inbox for you](/blog/best-gmail-filters/).
@@ -79,11 +84,11 @@ These need no effort after setup. Recipes for them are in [12 Gmail filters that
 
 Before you add one, ask:
 
-1. Will I open this label on purpose, at least once a month?
+1. Can I say when I will open it, such as every Friday or at tax time?
 2. Do I need these messages as a group, not one at a time?
-3. Would a search such as `from:acme.com` fail to give me the same list?
+3. Is there no short search, such as `from:acme.com`, that gives me the same list?
 
-Three yeses earn a label. If the third answer is no, save yourself the work and search. A label per person almost always fails that test, because `from:` already does it.
+Three yeses earn a label. A label per person almost always fails on the third question, because `from:` already does the job. The one exception is bulk mail you want to keep out of the inbox, such as a busy mailing list. A filter needs somewhere visible to put it.
 
 ## How to use labels in Gmail
 
@@ -110,6 +115,8 @@ In the mobile apps, touch and hold a message, tap **More**, then **Label as** on
 
 Click it in the sidebar, or search. `label:action` lists everything waiting for you. You can combine it: `label:waiting older_than:7d` shows people who have had a week to answer. `has:nouserlabels` finds mail that has none of your labels.
 
+<!-- cta -->
+
 ## When should you nest Gmail labels?
 
 Nesting puts one label under another, like `clients/acme`. It is useful when you have several labels of the same type and want to collapse them.
@@ -133,6 +140,8 @@ Use color for urgency, not decoration. If every label is bright, none of them st
 | Everything else | None | Reference only |
 
 To set one on a computer, hover over the label in the sidebar, click **More**, then **Label color**. Pick a color or choose **Add custom color**. Color should not be your only cue. If you have trouble telling some colors apart, start the names with a symbol or number, such as `1-action`.
+
+<!-- quote -->
 
 ## Naming rules that hold up
 

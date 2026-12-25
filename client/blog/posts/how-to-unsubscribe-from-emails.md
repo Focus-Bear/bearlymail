@@ -23,11 +23,14 @@ faq:
     a: "Unsubscribing asks the sender to stop. Blocking keeps their mail out of your inbox but leaves you on their list; Gmail sends blocked mail to Spam. Reporting spam tells your email provider the message was unwanted. Use unsubscribe for real companies, block for ones that ignore you, and report anything suspicious."
   - q: "Why do I still get emails after unsubscribing?"
     a: "The sender may need a few days, or may run several lists and have removed you from one. Order confirmations and account notices can also continue, since they are not marketing. If promotional mail is still arriving after two weeks, unsubscribe from the newest message, then block the sender if that fails."
+quote: "At one point I was subscribed to more than 500 newsletters. There was no heroic clean-out. I unsubscribed from a few a day, and about two weeks later the flow was much smaller. If a big session sounds like something you'll keep postponing, the slow version is fine."
+cta:
+  heading: "For the mail you cannot unsubscribe from"
+  text: "BearlyMail sorts email into categories it learns from your own mail and scores each message from 0 to 100, so notices you have to keep are not level with messages from people. It works on top of Gmail, Outlook and Zoho Mail."
+  inline: "That leaves the mail you do have to keep. BearlyMail can hold the non-urgent part of it and deliver it in batches, two, three or four times a day at times you choose."
 ---
 
 The best way to unsubscribe from emails is to use the Unsubscribe button built into your mail app, not the link inside the message. In Gmail and Outlook.com, you can also open one page that lists your subscriptions and work down it. Only do this for senders you recognize. If a message looks like spam, report it as spam and leave its links alone.
-
-The rest of this guide covers the steps for each app, how to tell a safe unsubscribe from a risky one, and what to check before you hand the job to a third-party service.
 
 ## Unsubscribe, block or report? A 10-second rule
 
@@ -81,19 +84,21 @@ For a Gmail or Outlook address read in Apple's Mail app, it is easier to do a bi
 
 ## Does unsubscribe really work?
 
-With legitimate senders it usually should, because two things push them to comply.
+With legitimate senders it usually should. Two things push them to comply.
 
 **The law.** In the US, the CAN-SPAM Act requires a company to honor an opt-out [within 10 business days](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). It cannot charge you, or ask for personal details beyond your email address, or make you do more than send a reply or visit a single web page. After you opt out, it cannot sell your address on. If a company ignores you, [the FTC asks you to report it](https://consumer.ftc.gov/consumer-alerts/2023/08/ftc-lawsuit-reminds-businesses-can-spam-means-cant-spam) at ReportFraud.ftc.gov. Other countries have their own rules.
 
 **The mail providers.** Google requires anyone sending more than 5,000 messages a day to Gmail accounts to [support one-click unsubscribe](https://support.google.com/mail/answer/81126?hl=en) for marketing mail, and [recommends](https://support.google.com/a/answer/14229414?hl=en) that requests are handled within 48 hours. Senders who annoy people risk landing in spam folders, which costs them far more than one lost reader.
 
-There are limits. Receipts, password resets and booking confirmations do not count as marketing, so they will continue. And criminals do not follow either set of rules, which brings us to the exceptions.
+There are limits. Receipts, password resets and booking confirmations do not count as marketing, so they will continue. And criminals do not follow either set of rules.
+
+<!-- cta -->
 
 ## When not to click unsubscribe
 
 Skip the link in any message you would not otherwise trust. A link labeled "unsubscribe" can go anywhere, the same as any other link in an email. The FTC's [phishing advice](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams) is that links and attachments in suspicious messages might install harmful malware.
 
-There is a second, milder risk. In [a June 2025 report](https://www.techradar.com/pro/security/experts-warn-clicking-unsubscribe-on-that-boring-email-could-actually-be-a-security-risk-heres-why), an executive at the security company DNSFilter warned that spammers use the button to see who clicks, which tells them the address is active. The same report puts the share of clicks that lead to a malicious site at one in 644. That is one vendor's figure, and vendors in this field sell protection, so treat it as a reason for care and not for panic.
+There is a second, milder risk. In [a June 2025 report](https://www.techradar.com/pro/security/experts-warn-clicking-unsubscribe-on-that-boring-email-could-actually-be-a-security-risk-heres-why), an executive at the security company DNSFilter warned that spammers use the button to see who clicks, which tells them the address is active. The same report puts the share of clicks that lead to a malicious site at one in 644. That is one vendor's figure, and vendors in this field sell protection, so read it as a reason to be careful with strangers' mail.
 
 Your mail app's own button avoids most of this, because you never open a link in the message. If the pop-up says "Go to website", though, you are back to visiting the sender's page, so apply the same test.
 
@@ -101,7 +106,7 @@ If an unsubscribe page asks for a password, a payment or anything beyond your em
 
 ## How to unsubscribe from dozens of lists in one sitting
 
-One at a time, as they arrive, works but takes months. A single session is quicker:
+You can unsubscribe as each email arrives, but the senders who write rarely will take months to come around. To deal with most of them at once:
 
 1. **Set a 20-minute timer.** This job expands if you let it.
 2. **Open the subscriptions page** in Gmail or Outlook.com. In any other app, search your inbox for the word "unsubscribe". Most marketing mail contains it.
@@ -112,6 +117,8 @@ One at a time, as they arrive, works but takes months. A single session is quick
 7. **Check again in two weeks.** Block anything still arriving.
 
 To slow the next build-up, look for the pre-ticked marketing box at checkout, and unsubscribe from a shop's first promotional email instead of its fiftieth.
+
+<!-- quote -->
 
 ## Are unsubscribe services safe?
 

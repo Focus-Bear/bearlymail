@@ -23,11 +23,16 @@ faq:
     a: "Very little. They turn up on time, hear your goal, do their own quiet task, and ask how it went at the end. They should not coach you, check your progress every few minutes or look at your inbox. If you want help deciding what to answer, that is a different kind of session, so agree on it beforehand."
   - q: "What is an admin hour?"
     a: "It is a set time when two or more people do their own dull admin together: email, bills, forms, bookings. It works like body doubling with a regular slot and a shared theme. Keep the group small, start with one sentence each about your goal, and finish on time so people are willing to come back."
+quote: "When a timer isn't enough to get me moving, another person usually is. Often I just tell someone I'm doing this one thing for 20 minutes, then report back. It's a slightly ridiculous amount of ceremony for a task that size, but it usually works, so I've stopped arguing with it."
+cta:
+  heading: "Turn up to the session with your list ready"
+  text: "BearlyMail gathers threads where you are waiting on someone in a Follow Up view and drafts replies you can edit. Between sessions, non-urgent email arrives in batches at times you choose."
+  inline: "Flagging emails before a session is the step that is easy to skip. In BearlyMail, anything you star goes to an Action view sorted by priority, so your list for the first quiet block is already there."
 ---
 
-Body doubling for email means working through your inbox while someone else is present, in the room or on a video call, doing their own thing. You tell them what you plan to do, you both work quietly, and you report back at the end. Many people with ADHD say it helps them start tasks they would otherwise put off.
+Body doubling for email means working through your inbox while someone else is present, in the room or on a video call, doing their own thing. You tell them what you plan to do, you both work quietly, and you report back at the end. Many people with ADHD say it helps them start tasks they would otherwise put off. To try it, text one person now: "Can we get on a call at 4:00 for 45 minutes? I need to do my email, and you can do whatever you've been putting off."
 
-This article explains what is known about it, then gives you a 45-minute session plan, invitation wording and privacy rules. It is general information, not medical advice.
+This is general information, not medical advice.
 
 ## What is body doubling?
 
@@ -37,18 +42,20 @@ Researchers have started to document the practice. In a [2024 survey of 220 peop
 
 ### How strong is the evidence?
 
-Thin, and it is worth being plain about that. The survey describes what people do and why they value it. It mostly heard from people who already use the strategy, and it did not test whether tasks got done faster or better. We found no controlled trial of body doubling for ADHD, and nothing that looks at email.
+Thin. The survey describes what people do and why they value it. It mostly heard from people who already use the strategy, and it did not test whether tasks got done faster or better. We found no controlled trial of body doubling for ADHD, and nothing that looks at email.
 
-So this is a community strategy with a low cost. You can try it this week, see what happens, and drop it if it does nothing for you.
+It is a community strategy that costs you 45 minutes to test. Drop it if it does nothing for you.
 
 ## Why might body doubling suit email?
 
-Here we are reasoning, not reporting results. Email has a few features that company could plausibly help with.
+This part is our reasoning, since nobody has studied it. Email has a few features that company could plausibly help with.
 
 - **It has no natural start.** Nothing forces you to open the inbox at 2:00. A person waiting for you at 2:00 does.
 - **It is easy to drift away from.** One link leads to another. Having said your goal out loud gives you something to come back to.
 - **It often brings up dread.** Procrastination researchers argue that we delay tasks mainly to [avoid the bad feelings they bring up](https://eprints.whiterose.ac.uk/id/eprint/91793/). Some people find an unpleasant task easier to face with company. If dread is the main barrier, [ADHD email avoidance](/blog/adhd-email-avoidance/) goes further into it.
 - **It has no natural end.** A session with another person finishes when they leave.
+
+<!-- quote -->
 
 ## How to run a 45-minute email body doubling session
 
@@ -78,6 +85,8 @@ Start with the easiest reply to get moving. Then do the one you have been dreadi
 
 Report what happened, including "I opened it and couldn't answer it". That counts as information. Write down the first email for next time, then close the inbox while the other person is still there.
 
+<!-- cta -->
+
 ## Who to ask, and what to say
 
 A good double is reliable and quiet, and will not judge the state of your inbox. That may not be your closest friend, if the two of you always end up talking.
@@ -98,7 +107,7 @@ If there is nobody to ask, work near other people in a library or a quiet cafe. 
 
 ## Turn it into a weekly admin hour
 
-One session clears a few emails. A regular slot means you do not have to organize it from scratch each time.
+A regular slot means you do not have to organize each session from scratch.
 
 - **Fix the day and time.** Send a repeating calendar invitation.
 - **Keep it to two to four people.** Beyond that, the check-in uses up the session.
@@ -132,7 +141,7 @@ Email is full of other people's information, so set some limits.
 
 ## Try one session this week
 
-Send one of the messages above to one person now, with a specific day and time. Flag three or four emails beforehand. After the session, ask yourself whether you started sooner or finished more than you would have alone. Try it three times before you decide, since the first one is often awkward.
+Send one of the messages above to one person, with a specific day and time. Flag three or four emails beforehand. After the session, ask yourself whether you started sooner or finished more than you would have alone. Try it three times before you decide, since the first one is often awkward.
 
 You will find more strategies to test in the [ADHD and email collection](/blog/category/adhd-email/).
 

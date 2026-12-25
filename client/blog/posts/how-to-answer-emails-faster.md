@@ -23,11 +23,16 @@ faq:
     a: "Sort before you write. Go through the backlog once and mark each email as answer now, needs a decision, or needs work. Send all the quick answers in one sitting, then make the decisions, then book time for the two or three that need real work."
   - q: "Should I reply to every email right away?"
     a: "No. Research on what the authors call the email urgency bias found that people receiving non-urgent work email assume the sender wants a faster reply than the sender does. Replying in one or two planned sessions a day is usually fast enough, and it lets you write several replies in a row."
+quote: "I get a thrill when someone writes back to say that was a fast reply, which is part of the problem. I've tended to do the frontline support for my own businesses, and whole hours disappear into email that way. Fast is lovely for them. I have to watch what it costs me."
+cta:
+  heading: "Start from a draft, not a blank reply"
+  text: "BearlyMail puts a priority score on every email, so you can see which replies to write first. It summarizes long threads and drafts answers for you to edit, and a draft is only sent when you press send."
+  inline: "Templates cover the replies that repeat. For the rest, BearlyMail can write a first draft from the thread, so your job becomes checking the answer and adding the line that sounds like you."
 ---
 
-To answer emails faster, decide what each email needs before you type, write a three-line reply (the answer, one line of context, the next step), reuse templates for the replies you send every week, and dictate anything longer than a paragraph. None of that requires sounding curt. A short reply reads as warm when it uses the person's name, answers the question they asked, and includes one line that could only have been written to them.
+To answer emails faster, decide what each email needs before you type, write a three-line reply (the answer, one line of context, the next step), reuse templates for the replies you send every week, and dictate anything longer than a paragraph. A short reply still reads as warm when it uses the person's name, answers the question they asked, and includes one line that could only have been written to them.
 
-Below is how to answer emails faster step by step, with wording you can copy and the cases where fast is the wrong goal.
+Try it on one email before you read further: write the answer as your first sentence, then a date, then stop.
 
 ## Why answering email takes so long
 
@@ -35,7 +40,7 @@ Typing is often not the slow part. In a [study of 2 million Yahoo Mail users](ht
 
 The replies that sit for days are different. They need a decision you have not made, a fact you do not have, or a sentence you do not want to write. A [large meta-analysis of procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) found people put off tasks most when the task feels unpleasant, when the payoff is far away, and when they doubt they can do it well. A hard reply can tick all three boxes. (The research covers tasks in general, not email in particular.)
 
-So the way to reply to emails quickly is to shrink the deciding and the dreading before you worry about typing speed.
+So work on the deciding first. Typing speed comes a long way second.
 
 ## Step 1: Decide before you type
 
@@ -98,7 +103,7 @@ The second is 24 words. It takes a few seconds longer to write, and Lena knows s
 
 ## Step 3: Save templates for the replies you send every week
 
-Look through your sent folder for the last two weeks. Any reply you wrote three times is a template. Typical ones: scheduling a call, sending a standard document, acknowledging receipt, declining a request, and pointing someone to the right person.
+Look through your sent folder for the past month. Any reply you wrote three times is a template. Typical ones: scheduling a call, sending a standard document, acknowledging receipt, declining a request, and pointing someone to the right person.
 
 A template should be a skeleton with a gap for the human line:
 
@@ -116,6 +121,8 @@ Both major mail services have this built in:
 - **Outlook:** the My Templates add-in stores short text snippets, and Mail Templates save a whole email. [Microsoft's support page](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) says these need a qualifying Microsoft 365 subscription in new Outlook.
 
 For ready-made wording, see [15 email reply templates](/blog/email-templates-for-common-replies/), and for the specific problem of declining, [how to say no by email](/blog/how-to-say-no-by-email/).
+
+<!-- cta -->
 
 ## Step 4: Dictate the long ones
 
@@ -136,7 +143,7 @@ Many people find replies easier in a run than one at a time between other tasks,
 
 A few keys help. In Gmail, with [keyboard shortcuts turned on](https://support.google.com/mail/answer/6594?hl=en), **r** replies, **a** replies to all and **Ctrl + Enter** (⌘ + Enter on a Mac) sends. Gmail also has a [Send & Archive button](https://support.google.com/a/users/answer/9282734?hl=en), which you switch on in settings. It sends your reply and archives the thread in one click.
 
-AI drafting can take the first pass too. BearlyMail, for example, drafts replies for you to edit, and a draft is only sent when you press send. Whatever tool writes the draft, apply the same checks: is the answer in the first line, and is there one line that sounds like you.
+If an AI tool writes the first pass, check three things before you send: the facts are right, the answer is in the first line, and one line sounds like you.
 
 ## When answering faster is the wrong goal
 
@@ -152,6 +159,8 @@ In those cases a holding reply buys time and still counts as responsive:
 
 It also helps to know that senders are usually more patient than you assume. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender expected a reply. The studies were mostly scenario-based, so treat them as a guide to how people think, not a record of real inboxes. More on that in [the email urgency bias](/blog/email-urgency-bias/).
 
+<!-- quote -->
+
 If replies stall for you even when you know what to say, speed tips may not be the missing piece. [Replying to emails with ADHD](/blog/adhd-replying-to-emails/) has scripts for getting started, and it is worth talking to a clinician if avoidance is affecting your work or health.
 
 ## How to answer emails faster today: a five-minute start
@@ -162,7 +171,7 @@ If replies stall for you even when you know what to say, speed tips may not be t
 4. Add the person's name and one specific line. Send.
 5. Save the reply as a template if you expect to write it again.
 
-Do that for three emails and you will have the method. More guides like this one are in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+Then do the next two the same way. More guides like this one are in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 

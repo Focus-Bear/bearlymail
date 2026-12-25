@@ -1,5 +1,5 @@
 ---
-title: "Email Time Management: Cut Your Inbox Time in Half"
+title: "Email Time Management: Spend Less Time in Your Inbox"
 description: "Email time management in four steps: measure your real inbox time, set a cap, batch your sessions and shorten replies. Includes a worked 50% example."
 date: 2026-12-25
 category: focus-and-batching
@@ -21,6 +21,11 @@ faq:
     a: "For some people. If a large share of your inbox time is unplanned checking, unread newsletters and threads that did not need you, halving is achievable. If most of it is necessary conversation with clients or colleagues, a smaller cut is more realistic, and the bigger wins come from changing how your team uses email."
   - q: "What is the best way to track time spent on email?"
     a: "Paper is enough. Write the start and end time whenever you open your inbox, and one word for what you did there. Do it for three ordinary days, avoiding the first day back from a break. A time-tracking app removes the effort, but it usually cannot tell you whether the minutes were useful."
+quote: "I'd love to say my email time is all people who need me. The less noble reason is that putting out fires is more exciting than the dull, important work, and there's usually a fire in there somewhere. The urgent stuff wins every time unless I've protected the hours for something else."
+cta:
+  heading: "Spend your capped minutes on the right email"
+  text: "BearlyMail gives each email a priority score, summarizes long threads and drafts replies for you to edit. Nothing is sent until you press send, so you decide what each message says."
+  inline: "BearlyMail can line up deliveries with your sessions. It holds non-urgent email and brings it in two, three or four times a day at times you pick, so there is less new mail to drift toward in between."
 ---
 
 Good email time management has four steps: measure how long you spend, set a daily cap, fit that cap into two to four sessions, and shorten the replies you write most. Whether you can cut your inbox time in half depends on where it goes now. If much of it is unplanned checking and mail you never needed, half is a realistic target. If most of it is necessary conversation, aim lower.
@@ -29,7 +34,7 @@ The method below takes three days of light tracking and then about 20 minutes to
 
 ## Step 1: Measure your real email time
 
-Do not skip this and guess. People's estimates and their logs can be very far apart. In a [2019 Adobe survey of 1,002 US adults](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again), respondents said they spent more than three hours a day on work email. When researchers [logged 40 office workers' computers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) for about 12 workdays, the average was 1 hour 23 minutes. The groups were different, so the gap is not a precise error rate, but it is a good reason to collect your own number.
+Do not skip this and guess. Self-reported figures and logged ones can be far apart. In a [2019 Adobe survey of 1,002 US adults](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again), respondents said they spent more than three hours a day on work email. When researchers [logged 40 office workers' computers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) for about 12 workdays, the average was 1 hour 23 minutes. The groups were different, so the gap is not a precise error rate, but it is a good reason to collect your own number.
 
 For three ordinary workdays, note each visit to your inbox: start time, end time, and what you mostly did. Four categories are enough.
 
@@ -44,10 +49,12 @@ At the end, add up the minutes and divide by three. That is your baseline. For h
 
 ### What to look for
 
-- **A lot of drifting** means the problem is access. Sessions and a closed inbox will help most.
+- **A lot of drifting** means the inbox is too easy to open. Sessions and a closed inbox will help most.
 - **A lot of reading** means too much is arriving. Unsubscribing and filters come first.
 - **A lot of replying** means the writing is slow or the threads are long. Go to step 4.
 - **A lot of hunting** means your filing is fighting you. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found elaborate folders did not make messages easier to find again than search did, so learn a few search operators and stop filing.
+
+<!-- quote -->
 
 ## Step 2: Set a daily cap
 
@@ -102,7 +109,9 @@ For how to place sessions around meetings and focus work, see [email time blocki
 - **Take anything over ten minutes out of the inbox.** Put it on your calendar as its own task and send a short note: "Got this. I'll have a proper answer for you by Thursday."
 - **Stop when the timer goes.** Unfinished mail rolls over to the next session.
 
-Some of the sorting can be handed to software. BearlyMail, which makes this blog, gives each message a priority score and delivers non-urgent email in two, three or four batches a day at times you pick, so sessions and deliveries line up. Filters in Gmail or rules in Outlook can do a simpler version for free.
+Filters in Gmail or rules in Outlook can do part of the sorting before you arrive. Start with one that moves tool notifications out of the inbox.
+
+<!-- cta -->
 
 ## Step 4: Shorten your replies
 
@@ -131,7 +140,7 @@ The second version is quicker to read and does not need another round, because i
 Log another three days and compare. Then look at two things besides the total.
 
 1. **Did anything important slip?** If so, was it because of the cap or because a sender had no other way to reach you? The second is fixed with a phone number.
-2. **Did the time go somewhere useful?** Thirty minutes saved and spent on other small tasks will not feel like much. Decide now what the time is for.
+2. **Did the time go somewhere useful?** Decide now what the saved time is for, such as 30 minutes on the project that keeps slipping, and put that in the calendar too.
 
 If you missed the cap most days, raise it. A cap you keep at 75 minutes does more for you than one you break at 45.
 
@@ -146,6 +155,8 @@ If you missed the cap most days, raise it. A cap you keep at 75 minutes does mor
 **When cutting back makes you anxious.** Some people feel worse with mail waiting out of sight. Lower the cap gradually, by ten minutes a week.
 
 ## Start today
+
+The first step takes a minute.
 
 1. Write today's date on a sheet of paper with four headings: reading, replying, hunting, drifting.
 2. Log every inbox visit until you finish work.

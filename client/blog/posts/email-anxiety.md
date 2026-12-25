@@ -24,11 +24,16 @@ faq:
     a: "Sometimes. In one two-week experiment, people reported less stress in the week they checked three times a day. A field study of 40 office workers found no evidence that batching lowered stress, and a lab study found batching was more stressful for people prone to anxiety. Try it for a week and judge by how you feel."
   - q: "When should I get professional help for email anxiety?"
     a: "The US National Institute of Mental Health suggests talking to a professional when symptoms interfere with everyday life, cause you to avoid doing things or seem to be always present. If dread about email is costing you sleep, work or relationships, or the worry spreads well beyond your inbox, see a doctor or licensed therapist."
+quote: "There's a thing called email apnea, and I do it. I'll be typing a perfectly ordinary reply and realize I'm holding my breath, as if I were underwater. Noticing it is the useful part. It tells me my body has decided this is an emergency, when it's only an email."
+cta:
+  heading: "Know when email is coming, and what can wait"
+  text: "BearlyMail lets you choose two, three or four delivery times a day for non-urgent email, so new mail arrives when you are expecting it. It also drafts replies for you to edit, and nothing is sent until you press send."
+  inline: "BearlyMail can do the sorting pass before you look: every email gets a priority score from 0 to 100, and anything scoring 75 or more reaches you immediately instead of waiting for a batch. If held-back mail makes you tense, start with more deliveries a day."
 ---
 
-Email anxiety is the dread, tension or worry that builds around opening, answering or sending email. It is common, it is not a diagnosis, and it usually has identifiable causes: an inbox you cannot predict, a belief that everyone wants an answer now, and a habit of either checking constantly or avoiding the whole thing. What helps is a mix of lowering the real pressure and facing the inbox in small, planned steps.
+Email anxiety is the dread, tension or worry that builds around opening, answering or sending email. It is common, it is not a diagnosis, and it usually has identifiable causes: an inbox you cannot predict, a belief that everyone wants an answer now, and a habit of either checking constantly or avoiding the whole thing. Two things help: lowering the real pressure, and facing the inbox in small, planned steps. The first step can be as small as looking at your inbox for two minutes today without opening anything.
 
-This guide covers what email anxiety looks like, why it happens, what the research does and does not support, a graded plan you can start today, and the point at which a doctor or therapist is the right next step. It is general information, not medical advice.
+This guide is general information, not medical advice. If the worry already goes well beyond email, start with [when to get professional help](#when-to-get-professional-help).
 
 ## What is email anxiety?
 
@@ -41,13 +46,15 @@ Email anxiety (sometimes called inbox anxiety) is a pattern, and it tends to tak
 
 Common signs include a tight chest or stomach when you see the unread count, rereading a sent message for mistakes, drafting a reply several times before sending, and imagining the worst about a message from the subject line alone.
 
+<!-- quote -->
+
 It helps to separate stress from anxiety. The US National Institute of Mental Health [describes stress](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet) as a response to an external cause that goes away once the situation is resolved, and anxiety as a reaction that can occur even when there is no current threat. A brutal week of deadlines produces email stress. A racing heart at the sight of an ordinary inbox, week after week, is closer to anxiety. If your problem is mostly volume and workload, the companion guide to [what the research shows about email stress](/blog/email-stress/) is the better starting point.
 
 ## Why your inbox feels scary
 
 ### You cannot tell what is in it until you look
 
-Most email is routine. Some of it is good news. A small share is a complaint, a rejection, a bill or a request you do not know how to handle. From the outside, the three look identical. That uncertainty is enough to make opening the inbox feel like a risk.
+Most email is routine. Some of it is good news. A small share is a complaint, a rejection, a bill or a request you do not know how to handle. Until you open them, they can look much the same, so opening the inbox feels like a risk.
 
 The same unpredictability drives the over-checking pattern. A worthwhile message can arrive at any moment, so checking is rewarded unpredictably, and behavior rewarded on an unpredictable schedule is [known to be persistent](https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning). That is an analogy from learning research, and we found no study that tested it on email. The article on [why you keep checking email](/blog/why-you-keep-checking-email/) covers this in more depth.
 
@@ -55,7 +62,7 @@ The same unpredictability drives the over-checking pattern. A worthwhile message
 
 Across [eight experiments with a total of 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that people receiving non-urgent work emails overestimated how quickly the sender expected a reply, especially when the email arrived outside working hours. They called this the email urgency bias, and it was linked to more stress and lower well-being. A short note from the sender saying no quick reply was needed reduced it.
 
-The experiments were mostly scenarios that people imagined, not observed inboxes, and they concern non-urgent email. Still, the direction is useful: the deadline you feel is often tighter than the one the sender has in mind. There is more on this in [the email urgency bias](/blog/email-urgency-bias/).
+The experiments were mostly scenarios that people imagined, not observed inboxes, and they concern non-urgent email. Still, the deadline you feel may well be tighter than the one the sender has in mind. There is more on this in [the email urgency bias](/blog/email-urgency-bias/).
 
 ### You feel you have to be reachable
 
@@ -65,9 +72,9 @@ Expectations set by an employer matter too. Studies of US workers and their part
 
 ### There is a lot of it, and it keeps coming
 
-Volume plays a part. A [2024 two-wave survey of 444 people](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that feeling heavily loaded with email predicted more strain two weeks later, even after accounting for general time pressure and interruptions. When researchers [logged 40 office workers for about 12 workdays](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), more daily time on email went with lower self-rated productivity and higher measured stress.
+A [2024 two-wave survey of 444 people](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that feeling heavily loaded with email predicted more strain two weeks later, even after accounting for general time pressure and interruptions. When researchers [logged 40 office workers for about 12 workdays](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), more daily time on email went with lower self-rated productivity and higher measured stress.
 
-One finding complicates the picture in a helpful way. In a study at a technology company, [time spent handling email was linked to feeling overloaded, yet getting through more email was linked to feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). The same authors argued that email had become a symbol of overload that distracted people from other sources of pressure in their work. Sometimes the inbox is where an unmanageable job becomes visible, and no inbox technique will fix the job.
+Volume is not the whole story, though. In a study at a technology company, [time spent handling email was linked to feeling overloaded, yet getting through more email was linked to feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). The same authors argued that email had become a symbol of overload that distracted people from other sources of pressure in their work. Sometimes the inbox is where an unmanageable job becomes visible, and no inbox technique will fix the job.
 
 ### Avoidance makes the next visit harder
 
@@ -77,7 +84,7 @@ It fits what the NHS says about fear in general: avoiding a situation can feel g
 
 ## Email anxiety at work: what the research says about common fixes
 
-The standard advice is to check email less often. The evidence for that is mixed, and it is worth knowing before you rebuild your day around it.
+The standard advice is to check email less often. The evidence for that is mixed, so look at it before you rebuild your day around three checks.
 
 | Study | What was tested | Result |
 | --- | --- | --- |
@@ -86,9 +93,9 @@ The standard advice is to check email less often. The evidence for that is mixed
 | [Akbar and colleagues, 2019](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf) | 63 people in a lab, eight emails delivered all at once or spread out | No overall difference in stress. People higher in neuroticism were more stressed when email arrived in a batch. |
 | [Wijngaards and colleagues, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) | 112 workers in a Dutch financial firm, one month of encouraged batching | Fewer reported interruptions and less emotional exhaustion right afterward, mainly for heavy inboxes where instant replies were not expected. The effect faded within two weeks. |
 
-The third row matters most here. If you are prone to worry, having email held back and delivered in a lump may feel worse than a steady trickle, at least at first.
+If you are prone to worry, the third row matters most: email held back and delivered in a lump may feel worse than a steady trickle. Start with short gaps, such as an hour, and lengthen them only if you feel calmer.
 
-Notifications show a similar pattern. In a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), receiving phone notifications in three daily batches was associated with lower stress and better mood, while switching notifications off completely was associated with higher anxiety and fear of missing out. When [30 volunteers disabled all notifications for a day](https://arxiv.org/pdf/1612.02314), they felt less distracted, and some also felt anxious about being less responsive. Predictable delivery seems to work better than silence.
+Notifications show a similar pattern. In a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), receiving phone notifications in three daily batches was associated with lower stress and better mood, while switching notifications off completely was associated with higher anxiety and fear of missing out. When [30 volunteers disabled all notifications for a day](https://arxiv.org/pdf/1612.02314), they felt less distracted, and some also felt anxious about being less responsive. In these studies, predictable delivery went better than silence.
 
 ## What helps: a graded plan
 
@@ -121,11 +128,13 @@ Decide in advance when you will open the inbox and what you will do there. An if
 
 ### Step 4: Sort before you answer
 
-On each visit, make a first pass that only sorts. Read enough of each message to decide what it needs: nothing, a quick reply, or real work. Answer nothing yet. A sorting pass turns an unknown pile into a short list of known items, and it gives you the sense of getting through email that was linked with feeling able to cope in the study above.
+On each visit, make a first pass that only sorts. Read enough of each message to decide what it needs: nothing, a quick reply, or real work. Answer nothing yet. Ten minutes is plenty. A sorting pass turns an unknown pile into a short list of known items.
+
+<!-- cta -->
 
 ### Step 5: Give the frightening emails a time, then leave
 
-For each message you are not ready to answer, write down when and how you will deal with it: "Thursday 2 pm, draft reply to the contract question, ask Sam for the figures first." Lab experiments suggest that [making a specific plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your attention before the task is done. Those experiments used students and lab tasks, so treat it as a reasonable bet. Then close the mail app until your next planned visit.
+For each message you are not ready to answer, write down when and how you will deal with it: "Thursday 2 pm, draft reply to the contract question, ask Sam for the figures first." Lab experiments suggest that [making a specific plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your attention before the task is done. Those experiments used students and lab tasks, so the effect on a real inbox is untested. Then close the mail app until your next planned visit.
 
 ### Step 6: Shrink the reply
 
@@ -137,12 +146,12 @@ Much of the dread sits in the reply you imagine having to write. Lower the bar:
 
 ## Lower the pressure at the source
 
-Graded steps work on your reaction. These work on the inbox.
+The ladder works on your reaction. These work on the inbox.
 
 1. **Ask what is expected.** "What response time do you expect for non-urgent email?" is a normal question to put to a manager. Because people overestimate expected speed, the answer is often a relief.
 2. **Say what you expect.** When you send something that can wait, add "No rush, next week is fine." In the urgency bias experiments, that kind of note reduced the receiver's sense of pressure.
 3. **Make delivery predictable.** Turn off the alert for every new message and choose set times to look, or have email reach you in a few batches. If a week of that leaves you more tense, shorten the gaps.
-4. **Let software do the first sort.** The filters and priority features built into the major email services can separate newsletters and receipts from people. BearlyMail, which works on top of Gmail, Microsoft 365 and Zoho Mail, scores each email from 0 to 100, holds non-urgent mail for two to four deliveries a day and lets anything scoring 75 or more through immediately. As the studies above show, held-back delivery suits some people and not others.
+4. **Let software do the first sort.** The filters and priority features built into the major email services can separate newsletters and receipts from people. Set up one filter for your noisiest sender today.
 5. **Protect one stretch of real time off.** A [meta-analysis of 91 samples](https://pubmed.ncbi.nlm.nih.gov/28133454/) found that people who mentally detach from work in their time off tend to report less exhaustion and better sleep. The studies are mostly correlational, and detachment is about thoughts as much as apps.
 
 ## Where this advice falls short

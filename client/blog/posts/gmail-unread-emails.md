@@ -23,11 +23,16 @@ faq:
     a: "They are often outside the part of the inbox you are looking at. Unread mail can sit in another category tab, under a label, or in the archive. Search is:unread to list it wherever it is, or in:archive is:unread for archived messages only. To include Spam and Trash as well, use in:anywhere is:unread."
   - q: "Does marking emails as read delete them?"
     a: "No. Marking a message as read only changes its status. It stays exactly where it was, in your inbox, category or label, and you can still find it with search. If you also want it out of the inbox, archive it. If you want it gone, delete it, which moves it to Trash for up to 30 days."
+quote: "I wrote a browser extension whose whole job is to hide my unread count. The number never told me what to do next. It only made me want to go and look, usually while I was meant to be clearing something older."
+cta:
+  heading: "Give unread mail a time to arrive"
+  text: "BearlyMail works on top of Gmail. It holds non-urgent email and delivers it in two, three or four batches a day, so most unread mail turns up when you have planned to deal with it. Email scoring 75 or more still comes through immediately."
+  inline: "BearlyMail makes the same split on top of Gmail. New mail goes to a Triage view, and the emails you star go to Action, where your to-dos are sorted by priority."
 ---
 
 To filter unread emails in Gmail, type `is:unread` in the search box and press Enter. To keep them at the top all the time, open Settings on a computer and choose **Unread first** under "Inbox type". To clear them in bulk, run the same search, select every matching conversation, and click **Mark as read**.
 
-Those three moves cover most of what people want. The rest of this guide gives the exact steps for each device, the searches that find the unread emails worth opening, and a safe order for clearing a large backlog.
+Below are the exact steps for each device, the searches that find the unread emails worth opening, and a safe order for clearing a large backlog.
 
 ## How to filter unread emails in Gmail with search
 
@@ -121,11 +126,13 @@ Say you have 6,000 unread emails. Steps 1 to 3 are the only ones that need your 
 
 If you would rather remove the old mail than mark it, use the same searches and archive or delete instead. Our guide to [cleaning up a Gmail inbox](/blog/clean-up-gmail/) covers which to choose. If the number itself is what bothers you, read [what to do about thousands of unread emails](/blog/too-many-unread-emails/) first. A big count is common, and it does not have to be fixed today.
 
+<!-- quote -->
+
 ## Stop using "unread" as your to-do list
 
 Many people leave a message unread, or mark it unread again, as a reminder to deal with it. Using the inbox for tasks is an old habit: a [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) found people treating email as a to-do list and an archive as well as a way to communicate.
 
-The trouble with unread as the marker is that it is fragile. Open the message on your phone while waiting for coffee and the reminder disappears. It also mixes two different things: mail you have not looked at, and mail you have looked at and owe something.
+Unread is a fragile marker. Open the message on your phone while waiting for coffee and the reminder disappears. It also mixes two different things: mail you have not looked at, and mail you have looked at and owe something.
 
 A star keeps them apart:
 
@@ -133,7 +140,9 @@ A star keeps them apart:
 - **Starred** means you have seen it and it needs you.
 - **Neither** means it is finished, so archive it.
 
-Then `is:starred` is your task list, and `is:unread` is only ever new mail. On a computer, press `s` to star. In a hurry, that single key is quicker than marking something unread and hoping you remember why.
+Then `is:starred` is your task list, and `is:unread` is only ever new mail. On a computer, press `s` to star.
+
+<!-- cta -->
 
 ## A five-minute version for today
 

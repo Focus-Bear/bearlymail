@@ -23,6 +23,11 @@ faq:
     a: "For work accounts, Microsoft says all subscribers have access to Copilot in Outlook, with fuller features under the paid Microsoft 365 Copilot license. For personal accounts, it comes with Microsoft 365 Personal, Family and Premium. In Family and Premium, the AI features are for the subscription owner only."
   - q: "Can Gemini or Copilot prioritize my inbox?"
     a: "Gmail's AI Inbox shows suggested to-dos and topics to catch up on, for eligible US accounts in English. Outlook has offered Prioritize my inbox, but a Microsoft notice says it is being retired by the end of March 2027. In Outlook, Focused Inbox and Copilot chat triage are the options to use instead."
+quote: "I learned a few keyboard shortcuts, and honestly they don't save me that much time. It feels faster, though, and that keeps me on task. I'd judge an AI button the same way: forget the feature list and notice whether you're still pressing it once the novelty has gone."
+cta:
+  heading: "For the interruptions a better draft cannot fix"
+  text: "Keep Gemini or Copilot for the thread in front of you. BearlyMail decides when the rest reaches you: email scoring 75 or more comes straight through, and non-urgent mail waits for the next batch."
+  inline: "If timing is your problem, BearlyMail works on top of either mailbox. It gives each message a priority score and delivers non-urgent mail two, three or four times a day, at times you choose."
 ---
 
 The Gemini vs Copilot email question is mostly settled by the mailbox you already have. Gemini works inside Gmail. Copilot works inside Outlook. Both summarize threads and draft replies, so the useful differences are what you get for free, how each one helps you triage, and where the limits are.
@@ -102,6 +107,8 @@ The plans are not equivalent. Microsoft 365 Personal includes the Office apps an
 
 Two details catch people out. In Microsoft 365 Family and Premium, [AI features belong to the subscription owner only](https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-copilot-in-microsoft-365-subscriptions) and cannot be shared. And for work accounts, Microsoft says [all subscribers have access to Copilot in Outlook](https://support.microsoft.com/en-us/microsoft-365-copilot/what-copilot-license-do-i-have), while the paid license adds answers drawn from your wider work files, chats and meetings. Your administrator may have changed what you can see.
 
+<!-- quote -->
+
 ## Privacy: what each company says
 
 Google says it [does not train its foundational AI models, including Gemini, on personal emails](https://blog.google/products-and-platforms/products/gmail/privacy-in-gmail-with-gemini/). Microsoft says that, for its commercial Copilot service, prompts, responses and data accessed through Microsoft Graph [are not used to train foundation models](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy). That Microsoft page covers work customers, so personal subscribers should read the consumer privacy terms.
@@ -114,11 +121,13 @@ If your mail already sits with Google or Microsoft, using the built-in assistant
 - **You use Outlook at work.** Try the Copilot button before asking for a license. The basic tier may cover summaries and drafting.
 - **You want to clean up or automate by typing requests.** Copilot chat has the wider set of documented mail actions, including rules.
 - **You have one Gmail and one Outlook account.** Use each assistant in its own mailbox. The consumer Copilot app can [search Gmail through a connector](https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services), but that is lookup, not inbox management.
-- **You are thinking of switching providers for the AI.** Wait. Moving years of mail, calendars and habits is a large cost, and the features on both sides keep changing.
+- **You are thinking of switching providers for the AI.** Stay put for now. Moving years of mail, calendars and habits is a large cost, and the features on both sides keep changing.
 
 ### When neither one fits
 
-Both assistants mostly help with the email in front of you. Neither product's feature list includes holding back non-urgent mail so that it arrives at set times. If interruptions are your main problem, start with notification settings and [email batching](/blog/email-batching/), which cost nothing. Among dedicated tools, BearlyMail works with both Gmail and Outlook, scores each message from 0 to 100, and delivers non-urgent mail in batches two to four times a day.
+Both assistants mostly help with the email in front of you. Neither product's feature list includes holding back non-urgent mail so that it arrives at set times. If interruptions are your main problem, start with notification settings and [email batching](/blog/email-batching/), which cost nothing.
+
+<!-- cta -->
 
 ## Test yours in five minutes
 
@@ -128,7 +137,7 @@ Both assistants mostly help with the email in front of you. Neither product's fe
 4. Count how many edits you make before you would send it.
 5. If you have Copilot chat or the Gemini side panel, ask it to find unread newsletters from the past month and archive them. Read the confirmation before you accept.
 
-If steps 2 and 4 went well, use the feature for a week before paying for a higher tier. For fuller guides to each product, see [Gemini in Gmail](/blog/gmail-ai-inbox-and-gemini/) and [Copilot in Outlook](/blog/copilot-in-outlook/), or browse [AI and email](/blog/category/ai-email/).
+If the summary missed nothing you needed and the draft took three edits or fewer, use both for a week before paying for a higher tier. If not, you have your answer without spending anything. For fuller guides to each product, see [Gemini in Gmail](/blog/gmail-ai-inbox-and-gemini/) and [Copilot in Outlook](/blog/copilot-in-outlook/), or browse [AI and email](/blog/category/ai-email/).
 
 ## Sources
 

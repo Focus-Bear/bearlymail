@@ -23,17 +23,22 @@ faq:
     a: "An app can reduce interruptions, decisions and things to remember, which may make email easier. That is different from treating ADHD, and no app here should be read that way. If attention, organization or follow-through cause trouble across your life, talk to a qualified clinician about assessment and support."
   - q: "Is HEY a good email app for ADHD?"
     a: "It may suit you if you want a fresh start and strong structure. New senders are screened, newsletters and receipts go to their own places, and there is a pile for replies you owe. The catch is that it is a separate email service with its own address, so it does not work on top of your Gmail or Outlook account."
+quote: "My system was Gmail stars: blue for urgent replies, yellow for lower priority. It didn't tell me enough, so I built a Google Sheet that scored flagged emails by sender, keywords and how long they'd been waiting. I'd still start with stars. You learn which bit you actually need help with."
+cta:
+  heading: "If noise and constant checking are your sticking point"
+  text: "BearlyMail is aimed at that problem: priority scores, batched delivery, and separate views for new mail, starred to-dos and threads awaiting a reply. If reminders or raw speed matter more to you, another option above may fit better."
+  inline: "BearlyMail sits on top of your existing Gmail, Microsoft 365 or Zoho Mail address, so you can judge it against your own two-week measure without moving your email anywhere."
 ---
 
-The best email app for ADHD is the one that takes over the specific step you keep missing, whether that is ignoring noise, deciding what matters, remembering to reply or following up. No study we could find has compared email apps for adults with ADHD, so be wary of any list that names a scientific winner. This guide gives you five criteria, a way to work out which one matters most for you, and plain notes on nine options with their limits.
+The best email app for ADHD is the one that takes over the specific step you keep missing. If noise is the problem, start with built-in sorting or SaneBox. If you check constantly, look at an app that batches mail, such as Boomerang or BearlyMail. If you forget to follow up, look for automatic reminders. For many people the free settings in Gmail, Outlook or Apple Mail are enough.
 
-A disclosure before anything else: BearlyMail publishes this blog and is one of the nine. The criteria come first so you can judge it by the same standard as the rest.
+A disclosure: BearlyMail publishes this blog and is one of the nine options below. The criteria come first so you can judge it by the same standard as the rest. No study we could find has compared email apps for adults with ADHD, so be wary of any list that names a scientific winner, including one from us.
 
 This is general information, not medical advice, and no app diagnoses or treats ADHD. Prices were checked at the time of writing (December 2026) and can change by region.
 
 ## What should an ADHD email app do?
 
-Research on ADHD describes averages, and people vary a lot. On average, adults with ADHD score moderately lower on working memory tasks ([Alderson et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23688211/)), and a small study found they carried out fewer of their own everyday intentions ([Altgassen et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30927231/)). Turned into software requirements, that suggests an app should ask you to hold less in your head.
+On average, adults with ADHD score moderately lower on working memory tasks ([Alderson et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23688211/)), and a small study found they carried out fewer of their own everyday intentions ([Altgassen et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30927231/)). Turned into software requirements, that suggests an app should ask you to hold less in your head.
 
 ### 1. Less noise
 
@@ -61,7 +66,7 @@ You should be told when a snoozed message is due and when someone has not answer
 
 ### 5. Low upkeep
 
-This is the one people skip. An app with forty features and an afternoon of setup is a hobby. If it falls apart after a bad week, it will not last.
+An app with forty features and an afternoon of setup is a hobby. Ask what it will look like after a week in which you did not open it.
 
 **Check for:** setup in under 30 minutes, usefulness on day one, and a graceful return after you have ignored it for ten days.
 
@@ -78,6 +83,8 @@ Finish this sentence: "My email goes wrong when I..."
 | "...set up a system and abandon it" | Low upkeep | Built-in settings only |
 
 One caution. If the sentence ends "...feel sick about opening it", an app will not reach the problem. Start with [ADHD and email anxiety](/blog/adhd-email-anxiety/).
+
+<!-- quote -->
 
 ## The options at a glance
 
@@ -113,7 +120,7 @@ Mail on iPhone and Mac can sort incoming messages into [Primary, Transactions, U
 
 ## Add-ons that leave your app alone
 
-With an add-on there is no new interface to learn, and if you stop paying, your email is where it always was.
+An add-on works with the mailbox and app you already use, so there is less to relearn.
 
 ### SaneBox
 
@@ -153,15 +160,17 @@ BearlyMail was built by a founder with ADHD, Jeremy Nagel. It works on top of Gm
 
 **Watch for:** there is no permanent free plan, though an open-source version can be self-hosted. AI scoring can also misjudge a message, so scan the lower-priority mail at first. And if your job needs instant replies to everyone, batching is the wrong model.
 
+<!-- cta -->
+
 ## Does batching suit everyone?
 
-No, and it is worth knowing before you pay for it. In one two-week experiment, people reported less daily stress when limited to checking email three times a day ([Kushlev & Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/)). A study that logged 40 office workers found no evidence that batching lowered stress ([Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf)). In a lab study, people high in neuroticism (a tendency toward worry) were more stressed when email came in a batch ([Akbar et al., 2019](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf)). None of these focused on ADHD.
+No. In one two-week experiment, people reported less daily stress when limited to checking email three times a day ([Kushlev & Dunn, 2015](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/)). A study that logged 40 office workers found no evidence that batching lowered stress ([Mark et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf)). In a lab study, people high in neuroticism (a tendency toward worry) were more stressed when email came in a batch ([Akbar et al., 2019](https://psi.engr.tamu.edu/wp-content/uploads/2019/06/paper668.pdf)). None of these focused on ADHD.
 
 You can test the idea for free. Close your inbox and open it only at three set times for a week. If that felt calmer, an app that enforces it may be worth money. Our guide to [email batching](/blog/email-batching/) explains how to run the test.
 
 ## How to choose without losing a weekend to it
 
-Comparing apps can become a way to avoid email. Put a limit on it.
+Comparing apps can become a way to avoid email. Give the comparison 20 minutes, then follow these steps.
 
 1. **Name one problem** from the table above. Write it down.
 2. **Change two free settings** in the app you already use. Live with them for a week.

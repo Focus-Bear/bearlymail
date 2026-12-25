@@ -21,17 +21,22 @@ faq:
     a: "Google's help page says templates can only be turned on and used in Gmail on a computer. On a phone, a workaround is to keep your most-used replies in a notes app and paste them in, or to create a text replacement shortcut in your phone's keyboard settings if your phone offers one."
   - q: "Do email templates sound impersonal?"
     a: "They do when nothing in the message shows you read what the person wrote. Fix that by editing the first line every time: mention their question, their project or something they sent. The rest can stay the same, because readers rarely mind standard wording for standard information such as directions, forms or opening hours."
+quote: "Whole-email templates rarely survive contact with a real email, in my experience. What I use a lot is snippets: a link, a line or two of text. The part they save me is hunting for the link, because once I go hunting, I've lost my flow."
+cta:
+  heading: "For the replies a template can't cover"
+  text: "BearlyMail sorts incoming email by priority and drafts replies for you to edit, so you start from the message in front of you. Nothing is sent until you press send."
+  inline: "Templates suit answers that never change. For the ones that do, BearlyMail summarizes the thread and drafts a reply, which you can correct, add a personal line to, or throw away."
 ---
 
-These 15 email reply templates cover the messages most people send over and over: acknowledging, scheduling, answering, redirecting, declining and closing. Copy the ones you need, replace the parts in square brackets, and save them in Gmail or Outlook so they are two clicks away. The steps for both are further down.
+These 15 email reply templates cover the messages most people send over and over: acknowledging, scheduling, answering, redirecting, declining and closing. Copy the ones you need, replace the parts in square brackets, and save them in Gmail or Outlook so you never retype them. The steps for both are further down.
 
-Before you copy all 15, open your Sent folder and scroll back a month. Any reply you wrote three times or more deserves a template. Most people need five or six, and a short list is easier to use than a long one.
+Before you copy all 15, open your Sent folder and scroll back a month. Any reply you wrote three times or more deserves a template. Stop at five or six to begin with, because a short list is one you can find things in.
 
 ## What makes a reply template work
 
-Each template below has the same three parts: the answer, any detail the reader needs, and what happens next. Each also has a gap for one line that belongs to this person alone. That line is what stops the message reading like a form letter.
+Most of the templates below have three parts: the answer, any detail the reader needs, and what happens next. Add one line that could only have been written to this person, even where the template has no slot for it. "Hope the move to Leeds went smoothly" stops the message reading like a form letter.
 
-Short is fine. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), the median reply was 43 words. That was mostly personal and commercial mail from before 2015, so it says little about your office, but it does suggest nobody is shocked by a brief reply.
+Short is fine. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), the median reply was 43 words. That was mostly personal and commercial mail from before 2015, so it says little about your office. It does suggest a brief reply is ordinary.
 
 ## Templates for buying time
 
@@ -172,6 +177,8 @@ Only send this to a real person at a company you recognize. For bulk mail, use t
 
 For chasing people who have gone quiet, see [follow-up emails after no response](/blog/follow-up-email-after-no-response/), which has a set of examples of its own.
 
+<!-- cta -->
+
 ## How to save email templates in Gmail
 
 Templates are off by default. According to [Gmail Help](https://support.google.com/mail/answer/14864208?hl=en), they can only be turned on and used on a computer.
@@ -216,11 +223,13 @@ For the replies in this article, My Templates is the better fit. In classic Outl
 
 Templates can also hide a different problem. If you send the same answer twenty times a month, the better fix may be a clearer web page, form or onboarding document.
 
+<!-- quote -->
+
 ## When not to use a template
 
 Skip them when someone is upset, when you are giving bad news, when a person has shared something difficult, and when the answer has legal or money consequences. The reader will notice, and the few minutes saved are not worth it. Send template 2 to buy time, then write the real reply yourself.
 
-AI drafting sits between a template and a blank page, because it starts from the message in front of you. BearlyMail, for example, drafts replies that are only sent when you press send. The same check applies to any draft you did not write: is it accurate, and does one line sound like you?
+AI drafts need the same caution. Before you send one, check two things: is every fact in it right, and does at least one line sound like you?
 
 ## Set up your first three in five minutes
 

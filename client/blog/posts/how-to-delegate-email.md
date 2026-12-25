@@ -21,15 +21,20 @@ faq:
     a: "Delegation lets someone work inside your mailbox, so replies, folders and history stay in one place, and you can remove access later. Forwarding sends a copy to their mailbox. They reply from their own address, you may not see the reply, and the copies stay with them. Forward single messages or one narrow type of mail; delegate when someone handles your inbox regularly."
   - q: "Can people tell when a delegate replies for me?"
     a: "Usually. In Gmail, the delegate's address is shown on messages they send, although a Workspace administrator can choose to show only the account owner. In Outlook, recipients see the message as sent by the delegate on behalf of you. Only an administrator can grant Send As permission, which makes it appear to come directly from you."
+quote: "Paying someone to do a job I could do myself still feels like wasting money. I pay for podcast editing anyway, because I dislike it and it eats time I need for better work. Email is the same. If you dread sorting it, that's a good enough reason to hand the sorting over."
+cta:
+  heading: "Shrink the inbox before you share it"
+  text: "BearlyMail scores your email from 0 to 100, sorts it into categories and drafts replies for you to check. If volume is the problem more than judgment, try sorting first and see how much is left for a person to do."
+  inline: "Gmail and Outlook handle the access. What they leave you with is the volume. BearlyMail sorts your mail into categories, scores each message for priority, and holds what is not urgent for two to four deliveries a day."
 ---
 
 To delegate email, use the delegate access built into Gmail or Outlook. It lets another person read and answer mail in your mailbox while signed in as themselves, so you never share a password and can remove them at any time. In Gmail you set it up under Settings, on the Accounts and Import tab. In Outlook you use Delegate Access in the classic desktop app.
 
-Below are the steps for both, what your delegate will be able to see, how delegation compares with forwarding and shared mailboxes, and a sensible order for handing things over.
+Before you grant anything, spend five minutes on the [handover note](#a-handover-note-you-can-copy) further down. If you cannot fill it in, you are not ready to share the mailbox yet.
 
 ## Before you start: what will the delegate see?
 
-This is the question to settle first, because Gmail and Outlook differ.
+Gmail and Outlook differ more here than anywhere else.
 
 | | Gmail | Outlook (Microsoft 365 work or school) |
 | --- | --- | --- |
@@ -108,6 +113,8 @@ For a single category, a filter is the lighter choice. In Gmail, add and verify 
 
 If people write to a role and only reach you by accident, fix the address. A [shared mailbox in Microsoft 365](https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook) or a Google group lets several people answer as the team. Your own inbox then needs less delegating.
 
+<!-- cta -->
+
 ## What should you delegate first?
 
 Go in order of how cheap a mistake would be.
@@ -119,13 +126,15 @@ Go in order of how cheap a mistake would be.
 
 Keep these for yourself: pay and performance, legal disputes, health or family matters, anything about the delegate, and any message where the relationship is the point. A condolence note should come from you.
 
-Delegation of this kind is one of the [4 Ds of email management](/blog/4-ds-of-email-management/), along with deleting, doing and deferring.
+<!-- quote -->
+
+For handing over single messages instead of the whole inbox, see the [4 Ds of email management](/blog/4-ds-of-email-management/).
 
 ### A handover note you can copy
 
 > From Monday, Sam has delegate access to my inbox.
 > **File without asking:** newsletters, receipts, system notices, cc threads with no question.
-> **Answer in your own name:** meeting times, travel, vendor enquiries.
+> **Answer in your own name:** meeting times, travel, vendor inquiries.
 > **Draft for me:** requests for information, introductions, invitations.
 > **Tell me by phone:** anything from the board, a journalist, or a customer threatening to leave.
 > **Leave unopened:** anything from HR or Legal.
@@ -143,13 +152,13 @@ Delegation of this kind is one of the [4 Ds of email management](/blog/4-ds-of-e
 
 ## When delegation is the wrong fix
 
-If most of your mail is newsletters and automated notices, a second person will spend their day deleting them. [Clean up the inbox](/blog/how-to-clean-up-your-inbox/) first. If your messages need judgment only you have, delegation will add a step to each one. And if you cannot spend 15 minutes a day on questions for the first month, wait until you can.
+If most of your mail is newsletters and automated notices, a second person will spend their day deleting them. [Clean up the inbox](/blog/how-to-clean-up-your-inbox/) first. If your messages need judgment only you have, delegation will add a step to each one. And if you cannot spare 15 minutes a day for questions in the first month, wait until you can.
 
 Once access is working, the daily routine matters more than the settings. The [system for executive assistants](/blog/email-management-for-executive-assistants/) covers labels and the daily brief, and the [guide for executives](/blog/email-management-for-executives/) covers your side.
 
 ## Set it up today
 
-Pick the person, write the handover note, and move any sensitive correspondence to another address. Then follow the steps for Gmail or Outlook above and ask your delegate to spend the first week only sorting. Book ten minutes on Friday to go through what they were unsure about. You will find related guides in [email at work](/blog/category/email-at-work/).
+Finish the handover note and move any sensitive correspondence to another address. Then follow the steps for Gmail or Outlook above and ask your delegate to spend the first week only sorting. Book ten minutes on Friday to go through what they were unsure about. You will find related guides in [email at work](/blog/category/email-at-work/).
 
 ## Sources
 

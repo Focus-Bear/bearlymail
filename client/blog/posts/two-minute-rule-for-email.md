@@ -22,11 +22,16 @@ faq:
   - q: "Is this the same as James Clear's two-minute rule?"
     a: "No. They share a name and nothing else. James Clear's version is about starting new habits. David Allen's version is about finishing small tasks when they first show up so that they do not need to be tracked. The email rule is Allen's."
 related: [4-ds-of-email-management, getting-things-done-email, only-handle-it-once]
+quote: "There's a small thrill when someone writes back to say, wow, that was fast. I'm a sucker for it, and it's one of the ways whole hours of mine disappear into email. Nobody ever sends a thank-you for the important thing you finished instead."
+cta:
+  heading: "Keep two-minute replies inside a session"
+  text: "BearlyMail delivers non-urgent email in batches two, three or four times a day, so quick questions arrive together and you can answer them together. Email it scores at 75 or above, out of 100, still comes through at once."
+  inline: "A quick reply is easier when the thread is already summed up. BearlyMail summarizes threads and drafts replies for you to edit, and the ones that need longer can be starred for its Action view."
 ---
 
 The 2 minute rule for emails is simple: if you can deal with a message in less than two minutes, do it the first time you read it. If it will take longer, put it on a list and move on. Used during a planned email session, it clears small jobs before they pile up. Used all day long, it turns every new message into an interruption.
 
-That second half is often left out. This article covers where the rule comes from, how to apply it in one session, and the situations where you should ignore it.
+So add two limits. Only use the rule while you are already processing email, and set a timer for 15 minutes of quick replies. When it rings, stop, even if there are easy ones left.
 
 ## Where the two-minute rule comes from
 
@@ -41,7 +46,7 @@ Microsoft uses the same cutoff in its [Outlook best practices](https://support.m
 
 ## When the 2-minute rule for emails helps
 
-The rule earns its place when three things are true: you have already opened the message, you are in the middle of handling email, and the reply will close the matter.
+Use the rule when three things are true: you have already opened the message, you are in the middle of handling email, and the reply will close the matter.
 
 | Email | Under two minutes? | Best move |
 | --- | --- | --- |
@@ -52,7 +57,7 @@ The rule earns its place when three things are true: you have already opened the
 | "Can you explain the delay?" from a client | No, wording matters | Draft it later with a clear head |
 | Newsletter with an interesting link | Reading usually runs over | Send it to a reading folder |
 
-The fourth and fifth rows are the ones that catch people. An email with a short question can need a long answer. Estimate the time for the reply, including the thinking and any looking up.
+Watch for rows four and five. An email with a short question can need a long answer. Estimate the time for the reply, including the thinking and any looking up.
 
 ## How to use the rule in an email session
 
@@ -75,7 +80,7 @@ Two yeses mean do it now. A yes and a no mean it goes on the list with a next st
 
 ### 4. Cap the quick replies
 
-Set a timer for 15 or 20 minutes of two-minute replies. When it rings, whatever is left becomes one item on your list: "quick replies, 4 pm". This cap is the main thing that makes the rule safe with a busy inbox.
+Set a timer for 15 or 20 minutes of two-minute replies. When it rings, whatever is left becomes one item on your list: "quick replies, 4 pm". Without the cap, a busy inbox can turn the whole morning into quick replies.
 
 ### 5. Finish the message completely
 
@@ -89,13 +94,15 @@ Suppose 40 quick emails arrive during your workday. In one session, they cost yo
 
 That second cost can be large. In a [logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf), people who responded to an email alert spent nearly 10 minutes on average on the diversion, and another 10 to 15 minutes before they were back in focused work. The study is from 2007, covers one organization, and the times varied widely. Some of that time was people choosing to do other things. Even so, it shows why "it will only take two minutes" is a poor estimate for an email that pulls you out of something else.
 
-The rule was designed for processing a pile. It was never permission to keep the pile open beside your work. If you find it hard to stay out, [how often you should check email](/blog/how-often-should-you-check-email/) will help you pick a rhythm.
+The rule is for processing a pile. It does not ask you to keep the pile open beside your work. If you find it hard to stay out, [how often you should check email](/blog/how-often-should-you-check-email/) will help you pick a rhythm.
 
 ### When quick replies crowd out important ones
 
-Short replies are satisfying. A [diary study of 174 employees](https://doi.org/10.1002/job.2239) found that being responsive to messages went with a sense of accomplishment, even while the interruptions raised time pressure. So a morning of quick replies can feel productive while the one email that matters sits untouched.
+A [diary study of 174 employees](https://doi.org/10.1002/job.2239) found that being responsive to messages went with a sense of accomplishment, even while the interruptions raised time pressure. So a morning of quick replies can feel productive while the one email that matters sits untouched.
 
 If that sounds familiar, reverse the order once a day: answer the most important message first, then start the two-minute round.
+
+<!-- quote -->
 
 ### When speed creates more email
 
@@ -103,15 +110,17 @@ A fast, vague reply often comes back. "Sounds good, let's discuss" produces at l
 
 ### When your backlog is enormous
 
-One hundred emails at two minutes each is 200 minutes. With a backlog, the rule only tells you how to spend three hours, and never whether you should. Sort by importance, or consider [email bankruptcy](/blog/email-bankruptcy/), before you start answering.
+One hundred emails at two minutes each is 200 minutes. The rule tells you how to spend those three hours, but not whether you should. Sort by importance, or consider [email bankruptcy](/blog/email-bankruptcy/), before you start answering.
 
 ### When you misjudge time
 
-It is easy to underestimate how long a reply takes. If your two-minute emails regularly run to ten, test yourself: time five of them. If you often lose track of time, use a visible timer and set the cutoff at one minute, so the overrun is smaller.
+If you suspect your two-minute emails run to ten, time five of them. If you often lose track of time, use a visible timer and set the cutoff at one minute, so the overrun is smaller.
+
+<!-- cta -->
 
 ## Choosing a cutoff that suits you
 
-Two minutes is a convention. Allen describes it as an efficiency rule, and we found no research that establishes two minutes as the ideal number. Google's own [Gmail tips for a "zero inbox"](https://support.google.com/a/users/answer/9282734?hl=en) suggest replying at once to anything under five minutes. Adjust it to the time you have.
+Two minutes is a convention. We found no research that establishes two minutes as the ideal number. Google's own [Gmail tips for a "zero inbox"](https://support.google.com/a/users/answer/9282734?hl=en) suggest replying at once to anything under five minutes. Adjust it to the time you have.
 
 - **Light inbox, plenty of time:** five minutes.
 - **Normal day:** two minutes.
@@ -129,7 +138,7 @@ Templates make more emails fit under the limit. Adapt these:
 - **Redirecting:** "Sam handles this now and is copied here. Sam, over to you."
 - **Buying time:** "Got it. This needs some thought, so I will reply by Friday."
 
-The last one is especially useful. It turns a 30-minute email into a two-minute one for now and a planned task for later. There are more in [email templates for common replies](/blog/email-templates-for-common-replies/).
+The last one turns a 30-minute email into a two-minute one for now and a planned task for later. There are more in [email templates for common replies](/blog/email-templates-for-common-replies/).
 
 ## How it fits with other methods
 

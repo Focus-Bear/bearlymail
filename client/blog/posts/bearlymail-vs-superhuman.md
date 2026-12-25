@@ -20,11 +20,18 @@ faq:
     a: "Superhuman's product page lists Gmail and Outlook as the supported providers. Zoho Mail is not listed. BearlyMail works with Gmail and Google Workspace, Microsoft 365 and Outlook, and Zoho Mail, so Zoho users comparing the two have one option here."
   - q: "Can I try either one for free?"
     a: "BearlyMail has a 7-day free trial with no card needed. Superhuman's Mail plans page did not mention a free trial when checked in December 2026, and its suite pricing page lists a free tier whose relationship to Mail is unclear. Ask Superhuman directly before assuming either way."
+quote: "Learning a few keyboard shortcuts didn't save me nearly as much time as I'd hoped. It feels faster, though, and feeling fast keeps me on task, so I still use them. Just be honest with yourself about whether you're buying time or buying the feeling. Both are allowed."
+cta:
+  heading: "Is interruption your real email problem?"
+  text: "If your tally showed lots of checking and few urgent emails, BearlyMail is built for that. It scores each message from 0 to 100 and keeps the non-urgent ones for 2, 3 or 4 deliveries a day, on top of your existing Gmail, Microsoft 365 or Zoho address."
+  inline: "If you recognized yourself in that second list, start by choosing your delivery times. BearlyMail holds non-urgent mail until then, and lets anything scoring 75 or more through right away."
 ---
 
-Superhuman vs BearlyMail is a choice between two different fixes. Superhuman Mail makes you faster at getting through email: a keyboard-driven client with a Split Inbox and AI that labels, archives and drafts. BearlyMail makes email arrive less often: it scores every message from 0 to 100, holds the non-urgent ones and delivers them in batches at times you pick. If your bottleneck is time per email, look at Superhuman. If it is constant checking and not knowing what matters, look at BearlyMail.
+Superhuman vs BearlyMail comes down to where your time goes. If each email takes too long, look at Superhuman Mail: a keyboard-driven client with a Split Inbox and AI that labels, archives and drafts. If you open the inbox too often and cannot tell what matters, look at BearlyMail: it scores every message from 0 to 100 and holds the non-urgent ones for batches at times you pick.
 
-A disclosure before anything else: this blog is published by BearlyMail, so we have an obvious interest. Everything about Superhuman below comes from its own public pages as read on 25 December 2026, with links. We did not run a timed test of the two products, and nothing in this article is a score.
+Not sure which one is you? The [five-minute count](#a-five-minute-test-before-you-pay) near the end will tell you.
+
+A disclosure: this blog is published by BearlyMail, so we have an obvious interest. Everything about Superhuman below comes from its own public pages as read on 25 December 2026, with links. We did not run a timed test of the two products.
 
 ## Superhuman vs BearlyMail at a glance
 
@@ -56,7 +63,7 @@ One naming note, because older reviews will confuse you. The company formerly ca
 
 ## What BearlyMail does differently
 
-BearlyMail starts from a different assumption: that the cost of email is the number of times it pulls you away, more than the seconds each message takes. So the main features are about timing and ranking.
+BearlyMail assumes that the main cost of email is how often it pulls you away. Its features are about timing and ranking.
 
 - **Priority score.** Every email gets a score from 0 to 100, and mail is sorted into categories learned from your own inbox.
 - **Batched delivery.** Non-urgent email is held and delivered 2, 3 or 4 times a day, at times you choose. Anything scoring 75 or more comes through immediately, as do new replies on threads you starred.
@@ -65,7 +72,7 @@ BearlyMail starts from a different assumption: that the cost of email is the num
 
 It works on top of Gmail or Google Workspace, Microsoft 365 or Outlook, and Zoho Mail. You keep your address and nothing is migrated. Data is stored on AWS in Sydney, encrypted at rest, and an open-source version exists that you can host yourself. The founder, Jeremy Nagel, has ADHD and built it because his inbox "was a slot machine".
 
-What BearlyMail does not try to be is a speed client. If your goal is the fastest possible keystroke-to-archive loop, that is Superhuman's home ground.
+BearlyMail is not a speed client. If you want the fastest possible route from keystroke to archive, that is Superhuman's home ground.
 
 There is some research behind the batching idea, with limits. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported lower daily stress during the week they were asked to check email only three times a day than during the week they checked freely. Stress was self-reported, each condition lasted one week, most participants were students, and most found the limit hard to keep. Our guide to [email batching](/blog/email-batching/) covers the evidence in more detail.
 
@@ -82,7 +89,7 @@ At the time of writing (December 2026), in US dollars as shown by each vendor:
 | BearlyMail Growth | $15 per month | 10,000 AI-processed emails a month |
 | BearlyMail Enterprise | $40 per month | 30,000 AI-processed emails, up to 5 people |
 
-Two details matter when you compare. Superhuman's page has a monthly billing option, but the monthly figures did not load when checked, so the numbers above are the annual-billing rates. And BearlyMail's plans are capped by volume: 3,000 emails a month is about 100 a day, so a busy inbox may need the Growth plan.
+Two details matter when you compare. Superhuman's page has a monthly billing option, but the monthly figures did not load when checked, so the numbers above are the annual-billing rates. And BearlyMail's plans are capped by volume: 3,000 emails a month is about 100 a day, so a busy inbox may need the Growth plan. Count yesterday's emails and multiply by 30 for a rough figure.
 
 Superhuman also publishes a separate [suite pricing page](https://superhuman.com/plans) with Free, Pro and Business tiers. How those relate to the Mail-specific plans was not clear from the pages, so treat the Mail plans page as the reference and confirm with Superhuman if it affects your decision.
 
@@ -98,6 +105,8 @@ Choose Superhuman Mail if most of these describe you:
 
 For that person, a per-user price of $25 or more buys a full client and a bundle of tools, and BearlyMail's batching would mostly get in the way.
 
+<!-- quote -->
+
 ## Who should choose BearlyMail
 
 Choose BearlyMail if most of these describe you:
@@ -108,6 +117,10 @@ Choose BearlyMail if most of these describe you:
 4. Your mailbox is on Zoho Mail, which Superhuman does not list.
 5. You want a lower price, Australian data storage, or the option to self-host.
 
+Batching has a cost too. A message that scores below 75 waits for the next delivery, so if a delay of a few hours on any email would cause trouble in your job, it is a poor fit.
+
+<!-- cta -->
+
 ## When neither fits
 
 Both products are layers on top of an existing mailbox, and both support a limited list of providers. If your email is on iCloud, Yahoo or a plain IMAP host, neither lists it, and a client such as Spark or a filtering service such as SaneBox is a better place to start. Our roundups of [Superhuman alternatives](/blog/superhuman-alternatives/) and [SaneBox alternatives](/blog/sanebox-alternatives/) cover both kinds of tool.
@@ -116,17 +129,19 @@ If you do not want to pay at all, try what you already have first. Gmail's Prior
 
 ## A five-minute test before you pay
 
-You can find your bottleneck with a tally. Tomorrow, keep a sticky note next to your keyboard and make two columns.
+Start with yesterday's mail, which you can count right now.
 
-1. In the first column, add a mark every time you open your inbox.
-2. At the end of the day, count the emails that arrived and write down how many truly needed a response from you that same day.
-3. Compare the two numbers.
+1. Count the emails that arrived yesterday.
+2. Count how many needed a response from you the same day. Be strict: "would have been fine tomorrow" is a no.
+3. Tomorrow, put a sticky note by your keyboard and add a mark each time you open your inbox.
 
-Say you opened the inbox 30 times, received 80 emails, and 6 needed a same-day answer. Your problem is interruption, and a batching tool fits. Say instead that you received 80 and 60 needed you today. Your problem is throughput, and a speed client fits. If the numbers land in the middle, take BearlyMail's 7-day trial and ask Superhuman about a trial, then judge by how your week felt.
+Say 80 emails arrived, 6 needed a same-day answer, and you opened the inbox 30 times. Your problem is interruption, and a batching tool fits. Say instead that 60 of the 80 needed you that day. Your problem is throughput, and a speed client fits.
+
+If you land in the middle, try the cheaper fix first: turn off email notifications for a week and check at three set times. If that helps but you cannot keep it up, look at batching. If replies still eat the day, look at speed.
 
 ## The short version
 
-Superhuman Mail and BearlyMail are aimed at different problems, and the honest answer for many people is that only one of them addresses the problem they have. Count your checks and your truly urgent emails for a day, match the result to the lists above, and confirm current prices on each vendor's page before you subscribe. For more comparisons, see the [email tools category](/blog/category/email-tools/).
+Mostly same-day replies: Superhuman Mail. Mostly checking: BearlyMail. A Zoho mailbox rules out Superhuman, and a need for native apps rules out BearlyMail. Confirm current prices on each vendor's page before you subscribe. For more comparisons, see the [email tools category](/blog/category/email-tools/).
 
 ## Sources
 

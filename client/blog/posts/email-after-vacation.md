@@ -23,15 +23,20 @@ faq:
     a: "Give the date you will be reading email again, name a person to contact for urgent matters, and say what happens to messages sent in the meantime. For example, ask people to write again after your return if the matter is still open. Keep it to three or four sentences."
   - q: "Is it okay to delete all my emails after vacation?"
     a: "It can be, if you warned people first. Some companies have offered this: Daimler let staff in Germany have incoming mail deleted while they were on leave, with senders told and given another contact. Without a warning, archive instead of deleting, and search the pile for your manager and key clients first."
+quote: "The trips I enjoy most are the ones where the phone and laptop stay in the bag and an auto-responder says I'm offline. I've also done the other kind, sneaking a look at my email while waiting for a train. Nothing bad comes of a reply taking a day or two, and the train was coming anyway."
+cta:
+  heading: "Know where to start when you get back"
+  text: "BearlyMail puts new mail in Triage, starred to-dos in Action and threads where you are waiting on someone in Follow Up. While you catch up, non-urgent email keeps to the delivery times you choose."
+  inline: "Sorting is the slow part of coming back. BearlyMail gives every email a priority score from 0 to 100 and summarizes threads, so the pile has an order besides the one it arrived in."
 ---
 
-The fastest way to handle email after returning from vacation is to sort everything before you answer anything, starting with the newest message. Clear the automated mail in bulk, archive threads that finished without you, and mark the few that still need a reply. A week of email usually comes down to about 90 minutes of work, split into two blocks.
+The fastest way to handle email after returning from vacation is to sort everything before you answer anything, starting with the newest message. Clear the automated mail in bulk, archive threads that finished without you, and mark the few that still need a reply. For a week away, allow about 90 minutes, split into two blocks.
 
-Below is the plan for your first morning back, followed by what to set up before the next trip so there is less waiting for you.
+The plan for your first morning back comes first. If you have not left yet, skip to [the setup that makes the pile smaller](#before-you-leave-make-the-pile-smaller).
 
 ## Your first morning back: a 90-minute plan
 
-Say you return to 400 emails. Read one a minute and that is almost seven hours. You do not need to read most of them, and this plan is built around finding out which ones you can skip.
+Say you return to 400 emails. Read one a minute and that is almost seven hours. You do not need to read most of them, so the first 45 minutes go on finding out which ones you can skip.
 
 | Block | Minutes | What you do |
 | --- | --- | --- |
@@ -41,7 +46,7 @@ Say you return to 400 emails. Read one a minute and that is almost seven hours. 
 | Break | 10 | Away from the screen |
 | Answer | 45 | Reply to marked messages by consequence |
 
-Block this time in your calendar before you leave, or first thing on the day. A meeting at 9:15 will push all of it into the evening.
+That is 90 minutes of work plus a break. Block it in your calendar before you leave, or first thing on the day. A meeting at 9:15 will push all of it into the evening.
 
 ### 1. Ask a person first (10 minutes)
 
@@ -92,17 +97,19 @@ Skip the long apology. You were on vacation, and your auto-reply said so. If som
 
 Run the same plan with a cut-off. Sort the most recent seven days properly. For anything older, search for your manager, main clients and any project with a deadline, then archive the rest. After a long leave, a public reset may be the more honest choice, and [email bankruptcy](/blog/email-bankruptcy/) explains how to do that politely.
 
+<!-- cta -->
+
 ## Why the first week back matters
 
 The good effects of time off are real, but they do not last long. A [2023 meta-analysis of 13 studies](https://doi.org/10.1027/1016-9040/a000518) covering 1,428 employees found that vacations improved well-being, and that after the first week back at work there was no significant difference from before the trip. Longer vacations did not hold up better.
 
 Unfinished work may play a part. Researchers who followed [145 white-collar workers](https://www.rug.nl/feb/blog/all-i-want-for-christmas-is-recovery-18-12-2018?lang=en) before and after a Christmas break reported that having fewer unfinished tasks went with a slower fade in well-being, with both work and personal tasks playing some role. That is a link, not proof that a clean inbox will preserve your vacation. Neither study looked at email.
 
-A fair reading is that your first few days back are worth protecting. Clearing the backlog in one planned session leaves fewer loose ends than grazing on it for a week. If you can, also avoid booking your first day full of meetings.
+A fair reading is that your first few days back are worth protecting. Do the backlog in one planned session instead of grazing on it for a week, and keep meetings off your first day if you can.
 
 ## Before you leave: make the pile smaller
 
-Half an hour of preparation saves more than that on your return.
+Allow half an hour, spread over your last few days. The aim is fewer messages waiting and fewer people waiting on you.
 
 ### Three days before
 
@@ -143,6 +150,8 @@ The usual message says you are away and will "respond on your return". That is a
 > I'm out of the office until July 12. Tom Reyes (tom@example.com) has full details of your project and can help before then. I'll be back in touch that week.
 
 The resend version is a milder form of something large companies have tried. In 2014, Daimler gave about 100,000 employees in Germany the [option of having incoming mail deleted](https://www.irishtimes.com/business/daimler-staff-can-opt-to-have-emails-deleted-while-on-holiday-1.1896259) during their leave. Senders were told the message had not been received and given a substitute to contact. Check with your manager before you use anything this firm, particularly with customers.
+
+<!-- quote -->
 
 One safety point: for people outside your organization, leave out travel details, and consider limiting replies to your contacts, as Microsoft suggests.
 

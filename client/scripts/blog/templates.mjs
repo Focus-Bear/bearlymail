@@ -3,8 +3,10 @@ import {
   BLOG_DESCRIPTION,
   BLOG_TAGLINE,
   BLOG_TITLE,
+  BODY_MARKERS,
   BRAND_MARK_PATH,
   CATEGORIES,
+  FOUNDER,
   PUBLISHER_LOGO_PATH,
   SIGNUP_PATH,
   SITE_NAME,
@@ -13,6 +15,13 @@ import {
 import { escapeHtml } from './markdown.mjs';
 
 const UTM_SOURCE = 'blog';
+/** Sent as utm_content so sign-ups can be compared by where on the page the link was. */
+const CTA_PLACEMENTS = { header: 'header', inline: 'inline', end: 'end' };
+const DEFAULT_CTA = {
+  heading: 'Let your inbox sort itself',
+  text: `${SITE_NAME} scores every email by importance, groups the rest into categories and delivers non-urgent mail in batches at the times you choose. It works with Gmail, Microsoft 365 and Zoho.`,
+};
+const TRIAL_LINK_TEXT = `Try ${SITE_NAME} free for 7 days`;
 const MIN_TOC_ENTRIES = 3;
 const OG_TYPE_ARTICLE = 'article';
 const OG_TYPE_WEBSITE = 'website';
@@ -32,8 +41,8 @@ function formatDate(isoDate) {
 }
 
 /** Tags the sign-up link so product analytics can attribute sign-ups to the page that sent them. */
-function signupHref(campaign) {
-  return `${SIGNUP_PATH}?utm_source=${UTM_SOURCE}&amp;utm_medium=article&amp;utm_campaign=${encodeURIComponent(campaign)}`;
+function signupHref(campaign, placement) {
+  return `${SIGNUP_PATH}?utm_source=${UTM_SOURCE}&amp;utm_medium=article&amp;utm_campaign=${encodeURIComponent(campaign)}&amp;utm_content=${placement}`;
 }
 
 function jsonLdScript(data) {
@@ -75,7 +84,7 @@ function renderSiteHeader(campaign) {
 <a href="/#how">How it works</a>
 <a href="/#pricing">Pricing</a>
 </nav>
-<a class="btn btn-outline" href="${signupHref(campaign)}">Get started</a>
+<a class="btn btn-outline" href="${signupHref(campaign, CTA_PLACEMENTS.header)}">Get started</a>
 </div>
 </header>`;
 }
@@ -103,13 +112,33 @@ ${categoryLinks}
 </footer>`;
 }
 
-function renderCta(campaign) {
+function renderCta(campaign, { heading, text } = DEFAULT_CTA) {
   return `<aside class="cta">
-<h2>Let your inbox sort itself</h2>
-<p>${SITE_NAME} scores every email by importance, groups the rest into categories and delivers non-urgent mail in batches at the times you choose. It works with Gmail, Microsoft 365 and Zoho.</p>
-<a class="btn btn-sun" href="${signupHref(campaign)}">Try ${SITE_NAME} free for 7 days</a>
+<h2>${escapeHtml(heading)}</h2>
+<p>${escapeHtml(text)}</p>
+<a class="btn btn-sun" href="${signupHref(campaign, CTA_PLACEMENTS.end)}">${TRIAL_LINK_TEXT}</a>
 <p class="cta-note">No card needed to start.</p>
 </aside>`;
+}
+
+function renderInlineCta(post) {
+  return `<aside class="cta-inline">
+<p>${escapeHtml(post.cta.inline)} <a href="${signupHref(post.slug, CTA_PLACEMENTS.inline)}">${TRIAL_LINK_TEXT}</a></p>
+</aside>`;
+}
+
+function renderFounderQuote(quote) {
+  return `<figure class="founder-quote">
+<blockquote><p>${escapeHtml(quote)}</p></blockquote>
+<figcaption><strong>${FOUNDER.name}</strong>, ${FOUNDER.role}</figcaption>
+</figure>`;
+}
+
+function fillBodyMarkers(html, post) {
+  // Replacer functions, because "$" in the text would be special in a replacement string.
+  return html
+    .replace(BODY_MARKERS.quote, () => renderFounderQuote(post.quote))
+    .replace(BODY_MARKERS.cta, () => renderInlineCta(post));
 }
 
 function renderPostCard(post) {
@@ -271,10 +300,10 @@ ${renderBreadcrumb(trail)}
 ${renderTakeaways(post.takeaways, renderInline)}
 ${renderToc(rendered.tocEntries, post.faq.length > 0)}
 <div class="prose">
-${rendered.html}
+${fillBodyMarkers(rendered.html, post)}
 </div>
 ${renderFaq(post.faq, renderInline)}
-${renderCta(post.slug)}
+${renderCta(post.slug, post.cta)}
 </article>
 ${renderRelated(relatedPosts)}`;
 

@@ -23,11 +23,16 @@ faq:
     a: "They suit different mail. Rules are predictable and work well when you can describe the condition exactly, such as a sender or a subject line. AI helps when importance depends on meaning, such as a customer who sounds ready to leave. A good setup uses rules for the critical few and AI for the rest."
   - q: "Should AI triage delete or archive email automatically?"
     a: "Not at first. Begin with labels only, so every message stays where you expect it. After a week or two of clean results, allow automatic archiving for categories with low stakes, such as promotions. Archived mail can still be found by search, while deleted mail may not be recoverable. Leave deletion as a manual step."
+quote: "My excuse for checking email constantly was fires: a server could be down and customers could be stuck. A sorter doesn't cure that worry on day one, because you can't see the email it got wrong. So check its reject pile until you're bored of finding nothing."
+cta:
+  heading: "Let the first pass happen before you look"
+  text: "BearlyMail puts new mail in a Triage view, starred to-dos in Action, and threads where you are waiting on someone in Follow Up. Email scoring 75 or more still reaches you right away."
+  inline: "BearlyMail covers the sorting and the quiet together. It gives each email a priority score and a category, then holds non-urgent mail for two, three or four deliveries a day at times you pick."
 ---
 
 AI email triage means letting software make the first sorting decision on each new message: does this need you now, later or never? It works best as a first pass. The tool separates the likely important mail from the rest, you act on the short list, and once a day you check the other pile for anything it misjudged.
 
-That daily check is what makes the arrangement safe. Every sorting system makes mistakes, and an email that was ranked low by accident gives you no signal that it is there. This guide covers how AI triage works, which errors to plan for, and how to hand over the first pass gradually. Product details are as of December 2026.
+Do not skip that check. Every sorting system makes mistakes, and an email that was ranked low by accident gives you no signal that it is there. The check takes about three minutes, and the steps are [below](#the-three-minute-audit). Product details are as of December 2026.
 
 ## How does AI email triage work?
 
@@ -40,7 +45,7 @@ Details differ between products, but the process usually has four steps.
 
 Older systems did step 2 with statistics about senders and words. Newer ones often use a language model that can respond to meaning, so an instruction such as "anything where a customer sounds unhappy" can work as a sorting rule. How the scoring happens, and how to tune it, is covered in [how AI email prioritization decides what matters](/blog/ai-email-prioritization/).
 
-Triage is narrower than it sounds. It is sorting. It does not answer the email, make the decision, or finish the task the email describes. If you want the manual version of the process first, read [email triage: how to sort your inbox in minutes](/blog/email-triage/).
+Triage is only sorting. It does not answer the email, make the decision, or finish the task the email describes. If you want the manual version of the process first, read [email triage: how to sort your inbox in minutes](/blog/email-triage/).
 
 ## The two mistakes that matter
 
@@ -77,7 +82,9 @@ Do this once a day, at the same time, for as long as you use AI triage.
 4. Search the pile for a few words that signal consequences in your life: "deadline", "invoice", "contract", "payment failed", your child's school, your biggest client.
 5. Correct each mistake using the tool's own control, so it has a chance to learn, and make a tally mark for each real miss.
 
-After two weeks, look at the tally. If misses are rare and minor, move the audit to twice a week. If the same kind of mail keeps slipping, add a fixed rule for it.
+After two weeks, look at the tally. As a starting rule, if you have two or fewer misses and none of them mattered, move the audit to twice a week. If the same kind of mail keeps slipping, add a fixed rule for it.
+
+<!-- quote -->
 
 ## Hand over the first pass in four stages
 
@@ -99,7 +106,9 @@ Turn off notifications for everything outside the top group. This is where much 
 
 Allow automatic archiving for categories where a mistake costs almost nothing, such as promotions or social notifications. Keep sending, deleting and unsubscribing in your own hands.
 
-If the tally climbs at any stage, go back one step. Nothing is lost.
+If the tally climbs at any stage, go back one step.
+
+<!-- cta -->
 
 ## Protect critical mail with fixed rules
 
@@ -116,9 +125,7 @@ You may have some of this already.
 - **Gmail.** [Gmail's importance markers](https://support.google.com/mail/answer/186543?hl=en) judge mail using signals such as who you write to and what you open, and Priority Inbox can group mail by them. The newer [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) suggests to-dos and topics. It is in beta, US and English only, on Google AI plans and eligible Workspace plans. It reads the Primary tab only, so mail in Promotions or Social will not appear there.
 - **Outlook.** [Focused Inbox](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) splits mail into Focused and Other, and improves with use. Where [Copilot chat triage](https://support.microsoft.com/en-us/outlook/triage-email-with-microsoft-365-copilot-in-outlook) is available, you can ask it to flag, move or archive mail in plain English. It asks for confirmation when an action affects more than five emails, and none when it affects five or fewer.
 - **Services that work inside your mailbox.** [SaneBox](https://www.sanebox.com/) moves less important mail to separate folders. [Fyxer](https://www.fyxer.com/) labels mail by the action needed. [Cora](https://cora.computer/) (Gmail only) keeps mail that needs a reply in the inbox and summarizes the rest twice a day.
-- **Separate email apps.** Several clients build triage into the interface.
-
-BearlyMail, which publishes this blog, is in the last group. It scores each email from 0 to 100, holds non-urgent mail for delivery two to four times a day, and lets email scoring 75 or more through immediately.
+- **Separate email apps.** Several clients build triage into the interface, including BearlyMail, which publishes this blog.
 
 For prices and a wider list, see [the best AI email assistants compared](/blog/best-ai-email-assistants/).
 
@@ -134,7 +141,7 @@ For prices and a wider list, see [the best AI email assistants compared](/blog/b
 You can find out how well your mail suits AI triage before you connect anything.
 
 1. Look at your last 20 emails.
-2. Write R (reply), D (read) or X (rest) for each one, using only the sender and subject line.
+2. Write "reply", "read" or "rest" for each one, using only the sender and subject line.
 3. Open them and see how many you got wrong.
 
 If the sender and subject were enough for nearly all of them, simple filters may do the job. If you had to read the body to know, a tool that reads content has something to offer. The ones you got wrong are the first cases to test it on.

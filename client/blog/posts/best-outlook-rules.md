@@ -23,9 +23,16 @@ faq:
     a: "In new Outlook, open the Rules settings and select the run icon next to the rule. In classic Outlook, use Run Rules Now under Manage Rules & Alerts. Outlook.com cannot currently run a rule on existing messages, so Microsoft suggests Archive, Move to and Sweep for mail that has already arrived."
   - q: "Why is my Outlook rule not working?"
     a: "Common causes are a client-side rule while classic Outlook is closed, a rule higher in the list that stops later rules from running, a rule that points to a folder stored only on your device, or a third-party account such as Gmail in new Outlook, which does not support Outlook rules."
+quote: "Automation can be a trap. Some jobs take a few seconds by hand and are horribly fiddly to automate. If your email rule is on its third exception, it was probably one of those jobs. Just file the email."
+cta:
+  heading: "For the mail no rule can describe"
+  text: "BearlyMail works on top of your Microsoft 365 or Outlook account. It sorts mail into categories it learns from what you receive, so you do not have to write a condition for every new kind of message."
+  inline: "Rules need a sender or a word to match. BearlyMail gives every email a priority score from 0 to 100, whether or not you saw it coming, and lets anything at 75 or above through immediately."
 ---
 
-The best Outlook rules are the ones that deal with mail you could sort without reading it: newsletters, automated notifications, threads you are only copied on, receipts. Ten recipes follow. Before you build them, one fact decides whether they will work the way you expect: a server-side rule runs even when your computer is off, and a client-side rule (classic Outlook only) runs only while classic Outlook is open.
+The best Outlook rules deal with mail you could sort without reading it. If you set up only three, send newsletters to a Reading folder, tool notifications to a Notifications folder, and mail you are only copied on to a CC folder. All three can run on the mail server, so they keep working when your computer is off.
+
+Those and seven more recipes are below. First, the distinction that explains most "why did my rule not run?" complaints.
 
 ## Server-side vs client-side: do Outlook rules run when the computer is off?
 
@@ -43,7 +50,7 @@ Which kind you get depends on the app:
 | Outlook on the web / Outlook.com | Yes | No |
 | Outlook for Mac | Yes | No |
 
-In classic Outlook, some choices turn a rule into a client-side one. Microsoft's examples of actions that do this include: assign it to a category, permanently delete it, flag for follow up at this time, mark it as read, play a sound, print it, and display a desktop alert. Its examples of conditions include specific words in the subject, in the body, in the message header, or in the sender's or recipient's address. Classic Outlook warns you during setup that "certain rules will only run when Outlook is on". Take that warning as the signal that the rule will not sort mail on your phone overnight.
+In classic Outlook, some choices turn a rule into a client-side one. Microsoft's examples of actions that do this include: assign it to a category, permanently delete it, flag for follow up at this time, mark it as read, play a sound, print it, and display a desktop alert. Its examples of conditions include specific words in the subject, in the body, in the message header, or in the sender's or recipient's address. Classic Outlook warns you during setup that "certain rules will only run when Outlook is on". If you see that warning, the rule will not be sorting the mail on your phone overnight.
 
 One more constraint: a server-side rule can move mail only to a folder that exists on the server, not one stored only on your device.
 
@@ -72,14 +79,14 @@ Every recipe gives a condition and an action in plain words, because the exact l
 - **Condition:** from a newsletter's sender address.
 - **Action:** move to "Reading".
 
-The quickest way is the right-click **Create rule** route on one issue of each newsletter. If you no longer read it, unsubscribing beats a rule. See [The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/).
+Right-click one issue of each newsletter and use **Create rule**. If you have not opened the last three issues, unsubscribe instead. See [The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/).
 
 ### 2. Tool notifications go to a Notifications folder
 
 - **Condition:** from the system address of your ticketing, project, HR or build tool.
 - **Action:** move to "Notifications".
 
-Check this folder once or twice a day. Where the tool offers a daily summary, switch to it and the rule has less to do.
+Check this folder once or twice a day. Leave out any alert you would have to act on within the hour, such as an outage warning. That one belongs in the inbox.
 
 ### 3. CC-only mail goes to a CC folder
 
@@ -87,7 +94,7 @@ Check this folder once or twice a day. Where the tool offers a daily summary, sw
 - **Action:** move to "CC".
 - **Exception:** from your manager, or from clients.
 
-Microsoft lists "I'm not on the To line" as available in both classic and new Outlook. If you are copied on a lot of threads, this may be the most useful rule on the list.
+Microsoft lists "I'm not on the To line" as available in both classic and new Outlook. One side effect: mail sent to a group address does not have your name on the To line either, so it may land here too. If a team list matters, add it as an exception.
 
 ### 4. Mail from your manager gets a category
 
@@ -102,7 +109,7 @@ In new Outlook and on the web this runs on the server. In classic Outlook, assig
 - **Action:** move to "Receipts".
 - **Exception:** from colleagues, if they send you invoices to approve.
 
-Subject-word rules catch more than you intend, so review the folder for a week before trusting it. In classic Outlook, "with specific words in the subject" is on Microsoft's list of client-side conditions. If you want this rule to run with the computer off, create it in new Outlook or on the web, or match on sender instead.
+Subject-word rules catch more than you intend ("Can you check this invoice?" is a request, not a receipt), so review the folder for a week before trusting it. In classic Outlook, "with specific words in the subject" is on Microsoft's list of client-side conditions. If you want this rule to run with the computer off, create it in new Outlook or on the web, or match on sender instead.
 
 ### 6. Mail to a team alias goes to its own folder
 
@@ -130,7 +137,7 @@ Delete sends mail to Deleted Items, so mistakes are recoverable for a while. Avo
 - **Condition:** subject includes a specific phrase, for example "invoice query", or sent to a role address you look after.
 - **Action:** forward to the colleague who handles it.
 
-The subject-word caution from recipe 5 applies here too. There are also two limits. Exchange Online lets rules [redirect, forward or auto-reply to a message only once](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits), so a chain of forwarding rules across mailboxes will drop the message at the second hop. And check your organization's policy before forwarding work mail anywhere outside it. For anything broader than one category of mail, read [How to Delegate Your Email](/blog/how-to-delegate-email/).
+The subject-word caution from recipe 5 applies here too, and so do two limits. Exchange Online lets rules [redirect, forward or auto-reply to a message only once](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits), so a chain of forwarding rules across mailboxes will drop the message at the second hop. And check your organization's policy before forwarding work mail anywhere outside it. For anything broader than one category of mail, read [How to Delegate Your Email](/blog/how-to-delegate-email/).
 
 ### 10. Everything you send waits a few minutes (classic Outlook)
 
@@ -138,6 +145,8 @@ The subject-word caution from recipe 5 applies here too. There are also two limi
 - **Action:** defer delivery by a number of minutes.
 
 [Microsoft's steps](https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook) allow up to 120 minutes. Messages wait in the Outbox, which gives you time to catch a missing attachment. This action is not supported in new Outlook, where Microsoft's comparison table lists Undo send as available.
+
+<!-- quote -->
 
 ## Rule order and "Stop processing more rules"
 
@@ -149,6 +158,8 @@ A sensible order:
 2. Specific sender rules (newsletters, tools, receipts).
 3. Broad rules (CC-only).
 
+In classic Outlook, keep the exceptions on your CC rule even if a VIP rule sits above it. A VIP rule that assigns a category is client-side, so it cannot protect anything while Outlook is closed.
+
 To reorder in new Outlook, open **File > Settings > Mail > Rules**, select a rule and use the up and down arrows.
 
 ## Run a rule on mail you already have
@@ -159,23 +170,25 @@ To reorder in new Outlook, open **File > Settings > Mail > Rules**, select a rul
 
 For a larger backlog, [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/) covers Sweep and the other bulk tools.
 
+## Where rules stop helping
+
+Rules match patterns: a sender, a word, a recipient line. They cannot tell that a short note from an unfamiliar address is the most important thing you will receive today. If most of your mail comes from people writing about unpredictable things, rules will clear the edges of the inbox and leave the middle untouched. That part needs a decision routine such as [email triage](/blog/email-triage/).
+
+Rules also hide mail. Every folder a rule fills is a folder you have to remember to open, so keep to three or four destinations and put a daily two-minute check of them on your calendar.
+
+<!-- cta -->
+
 ## Limits worth knowing
 
 - **Size quota.** In Exchange Online, [all enabled inbox rules together are limited to 256 KB](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/increase-the-space-used-by-inbox-rules). There is no maximum number, and disabled rules do not count. Shorter names and fewer conditions use less space.
 - **Third-party accounts.** New Outlook does not support rules for Gmail, Yahoo or iCloud accounts. Set up filters with that provider.
-- **Sweep is slower.** Sweep rules run once a day, while inbox rules run as soon as mail arrives.
+- **Sweep is slower.** Sweep runs once a day, while inbox rules run as soon as mail arrives.
 - **Moving rules between apps.** A client-side rule from classic Outlook shows as "This rule can't be edited or viewed" in new Outlook or on the web. Recreate it there. Rule import and export is not supported in new Outlook.
 - **Missed alerts.** In classic Outlook, mail that a rule moves out of the Inbox may not trigger a desktop alert. That is usually what you want, but keep VIP senders out of your move rules. [Outlook Notifications](/blog/outlook-notifications/) covers alert settings.
 
-## Where rules stop helping
+## Make one rule in the next five minutes
 
-Rules match patterns: a sender, a word, a recipient line. They cannot tell that a short note from an unfamiliar address is the most important thing you will receive today. If most of your mail comes from people with unpredictable subjects, rules will clear the edges of the inbox and leave the middle untouched. For that part you need a decision routine such as [email triage](/blog/email-triage/).
-
-Rules also hide mail. Every folder a rule fills is a folder you have to remember to open. Keep to three or four destinations if you can.
-
-## Start with three
-
-Set up recipes 1, 2 and 3 today. They cover newsletters, machines and CC threads, and none of them uses a condition or action on Microsoft's list of client-side examples. Add the others only when you notice the same kind of mail needing the same treatment again. For how rules fit with folders, flags and a daily routine, see [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) or browse the [Outlook category](/blog/category/outlook/).
+Find the last newsletter or tool notification in your inbox. Right-click it, choose **Create rule**, and send that sender to a folder. Do the same for two more senders, then stop. Add the CC rule tomorrow, once you have decided who the exceptions are. After that, write a new rule only when you catch yourself filing the same kind of mail by hand for the third time. For how rules fit with folders, flags and a daily routine, see [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) or browse the [Outlook category](/blog/category/outlook/).
 
 ## Sources
 

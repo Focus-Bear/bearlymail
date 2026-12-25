@@ -20,11 +20,18 @@ faq:
     a: "An app can empty the inbox by archiving or hiding mail, but that is only half the job. Someone still has to decide what needs a reply or an action. Tools that sort, summarize or draft can shorten that work. Check the archive or the low-priority folder daily until you trust the sorting."
   - q: "What is the fastest way to clear thousands of emails?"
     a: "Archive everything older than about 30 days in one go, then work through the rest. Archived mail stays searchable, so little is at risk. If you want to delete instead, a bulk tool such as Mailstrom or Clean Email groups messages by sender or type, so one decision covers hundreds of them."
+quote: "I once built a browser extension called SleepOnIt, to help people avoid sending angry emails. It flopped. A clever idea isn't the same as something people will use every day, so judge these apps by whether you're still opening them in a month."
+cta:
+  heading: "Reached zero? Slow down the refill"
+  text: "BearlyMail does not clear an old backlog, but it can change what happens after you do. New mail goes to Triage, starred work moves to Action in priority order, and threads where you are waiting on someone sit in Follow Up."
+  inline: "BearlyMail scores each email from 0 to 100 and delivers the non-urgent ones in 2, 3 or 4 batches a day. Mail scoring 75 or more still comes straight through, so you are not cut off between sessions."
 ---
 
 The best inbox zero app is the one that helps at the step where you get stuck. If a backlog stops you, use Mailstrom or Clean Email. If new mail arrives faster than you can clear it, use your email service's unsubscribe tools first. If deciding is slow, turn on shortcuts in Gmail, build Quick Steps in Outlook, or look at Superhuman Mail. If you clear the inbox and it refills an hour later, a batching tool such as BearlyMail fits better.
 
-This guide is based on published features and prices read on 25 December 2026. We did not test the apps, and there are no scores. The blog is published by BearlyMail, which appears once below.
+If you do not know which step stops you, run the [25-minute session](#your-first-session-step-by-step) at the end first. It costs nothing.
+
+This guide is based on published features and prices read on 25 December 2026. We did not test the apps. The blog is published by BearlyMail, which appears once below.
 
 ## What an inbox zero app needs to do
 
@@ -39,7 +46,7 @@ As software jobs, that breaks into four steps.
 | 3. Decide | What does this message need? | Shortcuts, one-click actions, drafts | Gmail shortcuts, Outlook Quick Steps | Superhuman Mail, Inbox Zero |
 | 4. Park | Where does unfinished work live? | Task list, snooze, reply pile | Gmail sections, Microsoft To Do | HEY, Shortwave |
 
-There is also a fifth problem, which is staying at zero when new mail keeps landing. That one is about timing, and it gets its own section below.
+A fifth problem, staying at zero while new mail keeps landing, is about timing. It comes after the four steps.
 
 ## Step 1: the best apps for clearing a backlog
 
@@ -53,7 +60,7 @@ There is also a fifth problem, which is staying at zero when new mail keeps land
 
 ## Step 2: the best tools for cutting what arrives
 
-A lower inflow makes every later step easier.
+Unsubscribe from five senders before you compare paid tools. Pick the ones that wrote most often this month.
 
 - **Gmail:** on a computer, click **More > Manage subscriptions** in the left menu, then **Unsubscribe** next to each sender. [Google sorts the list](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/) by who sends most often.
 - **Outlook on the web and new Outlook:** select a message and choose **Sweep**. You can [delete everything from that sender](https://support.microsoft.com/en-us/outlook/organize-your-inbox-with-archive-sweep-and-other-tools-in-outlook-on-the-web), keep only the latest message, or clear anything older than 10 days.
@@ -90,18 +97,22 @@ Pick one parking place. Two of them means checking both, and you will stop trust
 
 ## Staying at zero: change when mail arrives
 
-Some people reach zero at 10 a.m. and have 25 new messages by 11. Clearing faster does not help much here. Two changes do more:
+Some people reach zero at 10 a.m. and have 25 new messages by 11. Clearing faster does not help much here. Two changes to timing can:
 
 1. **Check at set times.** Two or three sessions a day gives you a moment when the work is finished. See [email batching](/blog/email-batching/) for schedules.
-2. **Have non-urgent mail held.** [Boomerang](https://www.boomeranggmail.com/) adds an Inbox Pause to Gmail, with a free tier. BearlyMail (our product) scores each email from 0 to 100 and delivers the non-urgent ones in 2, 3 or 4 batches a day, while mail scoring 75 or more comes straight through. Its Triage, Action and Follow Up views separate new mail from starred work and threads where you are waiting. It works with Gmail, Microsoft 365 and Zoho Mail, and starts at $5 a month with a 7-day trial. It is not a bulk cleaner, so clear an old backlog first.
+2. **Have non-urgent mail held.** [Boomerang](https://www.boomeranggmail.com/) adds an Inbox Pause to Gmail, with a free tier. BearlyMail (our product) works with Gmail, Microsoft 365 and Zoho Mail, and starts at $5 a month. It is not a bulk cleaner, so clear an old backlog first.
+
+<!-- cta -->
 
 ## When an app makes inbox zero worse
 
-An empty screen can mislead you. Three cautions apply to nearly every tool above.
+An empty screen can mislead you. Watch for three things.
 
 - **Snoozing is not deciding.** If a message has come back three times, reply, delete it or put it on a task list.
 - **Auto-archive can hide a mistake.** For the first two weeks, scan whatever the tool moved once a day.
 - **Zero can become the goal.** If sorting takes longer than answering, or the count makes you anxious, a different system may suit you better. Start with [alternatives to inbox zero](/blog/inbox-zero-alternatives/).
+
+<!-- quote -->
 
 ## Your first session, step by step
 
@@ -111,7 +122,7 @@ An empty screen can mislead you. Three cautions apply to nearly every tool above
 4. Work from the newest message down. Delete, archive, reply if it takes under two minutes, or park it.
 5. When the timer ends, note where you slowed down: clearing, cutting, deciding or parking.
 
-That note tells you which section of this page to reread, and whether you need to buy anything. For other comparisons, browse the [email tools category](/blog/category/email-tools/).
+Go back to the section for that step and try its free option for a week. Pay only if the free option helped and you hit its limit. For other comparisons, browse the [email tools category](/blog/category/email-tools/).
 
 ## Sources
 

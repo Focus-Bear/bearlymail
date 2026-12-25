@@ -21,11 +21,16 @@ faq:
     a: "Match the fix to the cause. If there is too much mail, unsubscribe and filter. If it interrupts you all day, turn off alerts and check at set times. If you feel you must answer instantly, agree on reply times with your team. If evenings are the problem, take work email off your phone outside work hours."
   - q: "Is email fatigue the same as burnout?"
     a: "No. Email fatigue is an informal description of being worn out by messages. Burnout is a broader state of work-related exhaustion that usually has several causes. They can overlap: people who report a stronger urge to answer work messages immediately also report more burnout. If you feel exhausted most of the time, speak to a doctor."
+quote: "I used to work until 9 pm, seven days a week. Now my work apps are blocked on my devices after 6 pm, because I don't trust my own discipline. Most great ideas that turn up in the evening can wait until morning. If they don't survive the night, they weren't that great."
+cta:
+  heading: "Give new mail a schedule"
+  text: "If interruptions top your one-day log, BearlyMail can group them. It works on top of Gmail, Outlook or Zoho Mail, gives every email a priority score, and keeps new mail, starred to-dos and threads you are waiting on in separate views."
+  inline: "BearlyMail does the holding back for you. Non-urgent email waits for the two, three or four delivery times a day you choose, while anything scoring 75 or more out of 100 comes through immediately."
 ---
 
 Email fatigue is the worn-out feeling that comes from handling a constant stream of messages. You reread the same email three times, put off easy replies and feel irritated by ordinary requests. The way out is to work out which part is tiring you (the volume, the interruptions, the pressure to respond, or the lack of time off) and fix that part first.
 
-This guide covers email fatigue in the workplace: how to spot it, what the research says about its causes, and which fixes have some evidence behind them.
+You can find your main cause with one day of notes. The fixes below are grouped by cause, so you only need to read the one that applies.
 
 ## What does email fatigue mean?
 
@@ -81,7 +86,7 @@ So "I only looked at my phone twice last night" may not be the reassurance it so
 
 ### Constant switching
 
-In a [lab experiment with 48 people](https://ics.uci.edu/~gmark/chi08-mark.pdf), those who were interrupted during an email task finished slightly faster than those who were not. They also reported more stress, frustration, time pressure and effort. Keeping up is possible. It just costs more.
+In a [lab experiment with 48 people](https://ics.uci.edu/~gmark/chi08-mark.pdf), those who were interrupted during an email task finished slightly faster than those who were not. They also reported more stress, frustration, time pressure and effort.
 
 ### Sometimes, the job
 
@@ -101,6 +106,8 @@ Before you choose a fix, spend one normal workday collecting evidence. Keep a no
 
 At the end of the day, count the codes. The most common one tells you where to begin.
 
+Want a head start? Take five minutes now, look at the last ten emails you opened, and give each one a code from memory.
+
 ## What helps with email fatigue, by cause
 
 ### Mostly V: reduce what arrives
@@ -115,7 +122,7 @@ Turn off new-mail alerts and choose two to four times a day to process email. In
 
 Two cautions. The effect on exhaustion wore off within two weeks. And other studies have not found that batching lowers stress, as [email batching](/blog/email-batching/) explains. It is a good experiment with an uncertain result.
 
-If you want help with the holding back, BearlyMail is one tool that does it. It works on top of Gmail, Microsoft 365 or Zoho Mail, delivers non-urgent email at two to four times a day that you choose, and lets high-priority messages through immediately.
+<!-- cta -->
 
 ### Mostly P: agree on reply times
 
@@ -125,7 +132,7 @@ Ask the two or three people you worry about most:
 
 > When I get a non-urgent email from you, is a reply by the next working day all right? If something is quicker than that, please call me.
 
-You will usually get a yes, and you can stop guessing.
+If the answer is no, you at least know which emails are the quick ones.
 
 ### Mostly E: protect some time off
 
@@ -137,6 +144,8 @@ A [meta-analysis of 91 samples](https://pubmed.ncbi.nlm.nih.gov/28133454/) found
 
 [Email after hours](/blog/email-after-hours/) covers what to do when your employer expects otherwise.
 
+<!-- quote -->
+
 ### Mostly J: talk about the work
 
 No inbox habit creates more hours. Take your list of open requests to your manager and ask which should wait. Your one-day log is useful here, because "I had 14 new requests on Tuesday" is easier to act on than "I'm tired of email".
@@ -145,7 +154,7 @@ No inbox habit creates more hours. Take your list of open requests to your manag
 
 If several people on a team are worn out by email, individual fixes will not hold for long. The Dutch trial suggests why: habits worked best where people believed instant replies were not expected.
 
-Three changes cost nothing:
+Three changes to start with:
 
 1. **State a reply window.** "One working day for email. Call if it's urgent."
 2. **Stop sending at night, or schedule it.** If you must send, add "for Monday, no need to look at this now".

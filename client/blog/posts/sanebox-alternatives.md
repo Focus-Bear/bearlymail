@@ -20,9 +20,14 @@ faq:
     a: "SaneBox's own blog gave the price as from $7 per month in December 2026. It has three plans, called Snack, Lunch and Dinner, covering one, two and four email accounts. The per-plan prices did not load when we checked the pricing page, so open it yourself for current figures. There is a 7-day free trial."
   - q: "Do SaneBox alternatives work with Outlook?"
     a: "Several do. Clean Email, Leave Me Alone, Inbox Zero and BearlyMail all list Outlook support, and Boomerang has a separate Outlook add-in. Outlook also has its own Focused Inbox built in. Cora is the exception on this list: its site says it supports Gmail and Google Workspace only."
+quote: "Putting email off only works if you think about where it lands. I used to snooze everything to Monday, and then Monday arrived with the lot. Now I spread it over the week. So whichever tool you choose, ask when you're going to look at \"later\", and whether that day can take it."
+cta:
+  heading: "Filtered mail still needs a time to be read"
+  text: "BearlyMail pairs filtering with a schedule. You choose the delivery times, urgent mail skips the wait, and starred to-dos sit in one list sorted by priority. It works on top of Gmail, Microsoft 365 or Zoho Mail, and you keep your address."
+  inline: "If group 2 was your biggest, that is the mail BearlyMail is designed around. It scores each message from 0 to 100, then brings the non-urgent ones in together, 2, 3 or 4 times a day."
 ---
 
-The best SaneBox alternatives depend on what you want done with the mail you do not need right now. To sort it for free, use Gmail's Priority Inbox or Outlook's Focused Inbox. To delete it and stop it coming, use Clean Email or Leave Me Alone. To label it with your own rules, use Inbox Zero. To read it as a summary, use Cora. To delay it, use Boomerang or BearlyMail.
+The best SaneBox alternative to try first is free: Gmail's Priority Inbox or Outlook's Focused Inbox, which you can switch on in a minute. After that, choose by what you want done with the mail you do not need right now. To delete it and stop it coming, use Clean Email or Leave Me Alone. To label it with your own rules, use Inbox Zero. To read it as a summary, use Cora. To delay it, use Boomerang or BearlyMail.
 
 This list is based on each vendor's published features and pricing as read on 25 December 2026. We did not test the products. This blog is published by BearlyMail, which is the last entry, so weigh that one accordingly.
 
@@ -33,6 +38,8 @@ This list is based on each vendor's published features and pricing as read on 25
 Its reach is the strongest reason to stay. SaneBox lists Gmail, Microsoft 365, iCloud, Yahoo and Fastmail, plus any IMAP, Exchange or ActiveSync server. If you use an unusual provider and are attached to your email app, few tools here can replace it.
 
 On cost, [SaneBox's blog](https://blog.sanebox.com/2026/) says plans start from $7 per month at the time of writing (December 2026). The [three plans](https://www.sanebox.com/help/201-which-subscription-plans-can-i-choose-from) cover one, two or four accounts, with more features on the larger ones. Per-plan prices did not load for us, so see the [pricing page](https://www.sanebox.com/pricing).
+
+<!-- quote -->
 
 ## SaneBox alternatives compared
 
@@ -51,8 +58,6 @@ A plain "$" is what the vendor's page displayed. Leave Me Alone's page served Au
 ## The 7 alternatives in detail
 
 ### 1. Gmail and Outlook's own sorting: best free option
-
-Start here, because it costs nothing and takes a minute.
 
 - **Gmail on a computer:** click **Settings**, and under "Inbox type" select **Priority Inbox**. Gmail then shows sections such as "Important and unread" above "Everything else". It [learns from](https://support.google.com/mail/answer/186543?hl=en) who you email, what you open and what you reply to. Our [Priority Inbox guide](/blog/gmail-priority-inbox/) covers tuning it.
 - **Outlook on the web:** go to **Settings > Mail > Message List** and tick **Sort messages into Focused and Other**, then **Save**. [Microsoft says](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) it improves as you use it. See [how Focused Inbox works](/blog/outlook-focused-inbox/) for training it.
@@ -79,7 +84,7 @@ The [pricing page](https://leavemealone.com/pricing/) showed A$230 per year for 
 
 [Inbox Zero](https://www.getinboxzero.com/) is an open-source AI assistant for Gmail and Outlook. You describe how mail should be handled in ordinary sentences and it labels messages to match. It also drafts replies, blocks cold email, and has bulk unsubscribe and archive tools. [Hosted plans](https://www.getinboxzero.com/pricing) start at $20 per user per month billed annually, or $25 month to month, with a 7-day trial.
 
-It suits people who want to see and edit the logic behind the sorting. You can also self-host it under a [license](https://github.com/elie222/inbox-zero/blob/main/LICENSE) that is AGPL-3.0 with extra commercial terms.
+You can see and edit the logic behind the sorting. You can also self-host it under a [license](https://github.com/elie222/inbox-zero/blob/main/LICENSE) that is AGPL-3.0 with extra commercial terms.
 
 **Stay with SaneBox if** you would rather not write rules, or your mail is somewhere other than Gmail or Outlook.
 
@@ -97,7 +102,7 @@ Professional is $20 per month billed annually with two accounts, and Unlimited i
 
 The [plans page](https://www.boomeranggmail.com/subscriptions.html) lists a free Basic tier with 10 message credits a month and Personal at $4.98 per month billed annually. Inbox Pause is marked on every plan, with advanced versions higher up.
 
-**Stay with SaneBox if** you need mail judged by importance. Pausing changes when mail arrives. Someone still has to sort it.
+**Stay with SaneBox if** you need mail judged by importance. Pausing changes when mail arrives, and the sorting is still yours to do.
 
 ### 7. BearlyMail: best for scoring and batching together
 
@@ -109,13 +114,15 @@ Plans are $5 per month for 3,000 AI-processed emails, $15 for 10,000, and $40 fo
 
 ## How to pick between apps like SaneBox
 
-Open your inbox and look at the last 30 messages. Put each one in a group.
+Open your inbox and look at the last 30 messages. Put each one in a group and keep a tally. It takes about five minutes, and the biggest group decides the type of tool.
 
 1. **Subscriptions and marketing you no longer want.** If this is the biggest group, a cleaner beats a filter. Unsubscribe with the built-in tools first, then try Clean Email or Leave Me Alone. We compare more of them in [the best apps to unsubscribe from emails](/blog/best-app-to-unsubscribe-from-emails/).
 2. **Real mail that could wait until later.** This is a timing problem. Look at Boomerang, Cora or BearlyMail, or do it by hand with [email batching](/blog/email-batching/).
 3. **A mix of important and trivial mail from the same kinds of sender.** This is what importance filters are for. Try the built-in sorting, then SaneBox or Inbox Zero.
 
 A tool that reads your mailbox also deserves a privacy check. Find out what it stores, whether it reads message content, and how to revoke access. Our guide on [letting AI read your email](/blog/ai-email-privacy/) has a checklist.
+
+<!-- cta -->
 
 ## Switching from SaneBox without losing mail
 

@@ -23,11 +23,16 @@ faq:
     a: "One that includes your role, what counts as urgent this week, a short list of allowed categories, and an instruction to flag uncertainty. Ask for a table with the sender, category, reason and next step. Asking for the reason matters, because it lets you spot a wrong decision quickly."
   - q: "Should I use ChatGPT or Claude for email?"
     a: "Either can handle these tasks, and the prompts in this article work in both. Choose by what your employer approves, which one you already pay for, and whether its connector supports your mailbox. Try the same redacted thread in each and compare how many corrections you need to make."
+quote: "Whole-email templates hardly ever fit, in my experience. What I use a lot is snippets: a link, a small bit of text, the thing I'd otherwise go hunting for and lose my flow. I'd treat prompts the same way. Save the small reusable pieces and write the rest for the person in front of you."
+cta:
+  heading: "Retire the copy-and-paste routine"
+  text: "BearlyMail works on top of the Gmail, Outlook or Zoho account you already have. It summarizes threads and drafts replies there, and you review each draft and press send yourself."
+  inline: "If you are pasting most days, BearlyMail does the sorting as mail arrives. Each email is scored, placed in a category it learns from your mail and, if it can wait, held for a delivery time you set."
 ---
 
 Email triage with ChatGPT or Claude works like this: paste a batch of messages, tell the assistant your role and what matters this week, and ask it to sort them into fixed categories with a reason for each. It takes a few minutes and suits a backlog, a long thread or a reply you keep putting off.
 
-It also has limits. A chatbot sees only what you give it, it can state wrong details with confidence, and pasting sends other people's words to another company. This guide gives you prompts to copy, a list of what to remove first, and a point at which to stop pasting and use something that lives in your mailbox.
+A chatbot sees only what you give it, it can state wrong details with confidence, and pasting sends other people's words to another company. So do the two-minute safety check first, then copy [the triage prompt](#email-triage-with-chatgpt-or-claude-the-prompt).
 
 ## Before you paste: a two-minute safety check
 
@@ -102,6 +107,8 @@ This one earns its place if starting is the difficult part. Answering a small qu
 
 > Here are the subjects and senders of my 40 oldest unread emails. Group them by the kind of work they need, and tell me which group to do first if I have 20 minutes. Do not summarize content you cannot see.
 
+<!-- quote -->
+
 ## Connecting your mailbox instead of pasting
 
 Both assistants can now link to a mailbox. These are the companies' own descriptions as of December 2026.
@@ -110,7 +117,7 @@ Both assistants can now link to a mailbox. These are the companies' own descript
 | --- | --- | --- |
 | Gmail | [Available on supported plans](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), depending on region and workspace | [Every plan](https://claude.com/docs/connectors/google/gmail) |
 | Outlook | [Supported](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), with administrator approval for some accounts | [Every plan](https://claude.com/docs/connectors/microsoft/365.md); personal accounts on Free, Pro, Max and Ultra, and work accounts after an administrator approves it |
-| Can it send? | Yes, [on the web for Plus, Pro, Business and Enterprise](https://help.openai.com/en/articles/6825453-how-chatgpt-works), per OpenAI's June 2026 release note | Yes, and it can also label mail or move it to Trash in Gmail |
+| Can it send? | Yes, [on the web for Plus, Pro, Business and Enterprise](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), per OpenAI's June 2026 release note | Yes, and it can also label mail or move it to Trash in Gmail |
 | Approval | Settings range from [Always ask to Allow all actions](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt); OpenAI calls the latter elevated risk | Changes start at [Needs approval](https://claude.com/docs/connectors/google/gmail), but Auto mode can act without asking |
 
 Connecting removes the copying, and it lets the assistant search for messages you had forgotten. It also gives it standing access to far more than one thread. Three habits keep that manageable:
@@ -150,7 +157,9 @@ Use this rule: if you have pasted email into a chatbot on three separate days in
 | Same sorting decision every time | A filter or rule |
 | Sorting that needs judgment, every day | A dedicated [AI email assistant](/blog/ai-email-assistant/) |
 
-BearlyMail is one example of the last group. It scores each new email from 0 to 100, sorts it into categories it learns from your mail, and holds non-urgent messages for set delivery times, so there is nothing to paste. For one awkward reply a month, a chatbot is the simpler choice.
+For one awkward reply a month, stay with the chatbot. It is the simpler choice, and there is nothing to set up.
+
+<!-- cta -->
 
 ## Try it now
 
@@ -158,5 +167,5 @@ Pick ten unread emails. Copy only the sender and subject of each, remove any nam
 
 ## Sources
 
-- OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Google app data controls FAQ](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), [Outlook apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-how-chatgpt-works), [Manage your inbox](https://learn.chatgpt.com/use-cases/manage-your-inbox).
+- OpenAI (2026). [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Google app data controls FAQ](https://help.openai.com/en/articles/10408842-google-app-for-chatgpt-data-controls-faq), [Outlook apps in ChatGPT](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-connectors-for-chatgpt), [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt), [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes), [Manage your inbox](https://learn.chatgpt.com/use-cases/manage-your-inbox).
 - Anthropic (2026). [Gmail connector](https://claude.com/docs/connectors/google/gmail), [Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365.md), [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [Model improvement privacy settings](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings).

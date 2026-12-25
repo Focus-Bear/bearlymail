@@ -25,17 +25,20 @@ faq:
   - q: "Can AI triage my email?"
     a: "AI tools can sort, score and summarize incoming mail, which shortens the first pass. They also make mistakes, and they cannot know everything about your priorities. Treat the result as a suggested order, check the low-priority pile regularly, and keep the decisions about what to answer and what to ignore for yourself."
 related: [inbox-zero, how-to-prioritize-emails, 4-ds-of-email-management]
+quote: "Flagging emails is the fun part. It's quick, I feel organized, and nothing has actually been asked of me yet. Then I have to sit down with the ones I flagged, all the novelty has gone, and I need a timer to get me through it."
+cta:
+  heading: "Let the first sort happen before you arrive"
+  text: "BearlyMail gives new mail its own Triage view, with each message scored from 0 to 100. The emails you star move to Action, and threads waiting on someone else go to Follow Up. You decide what gets an answer."
+  inline: "A manual pass starts with everything in arrival order. BearlyMail scores each email first and delivers the non-urgent ones in batches at times you choose, so a triage session begins with a ranked list."
 ---
 
 Email triage is a fast first pass through your inbox in which you sort every message by what it needs, without answering any of them yet. You read the sender, the subject and the first lines, choose one of a few categories, and move on. When the pass is over, you know what is urgent, what can wait and what you can ignore.
 
-Most slow email sessions go wrong because sorting and answering are mixed together. You open the top message, spend 15 minutes on a careful reply, and only later find the email that mattered. Triage puts the sorting first.
-
-This guide gives you a triage system you can use today: five outcomes, a set of decision rules, a timed pass, worked examples and the settings in Gmail and Outlook that make it quicker.
+Most slow email sessions go wrong because sorting and answering are mixed together. You open the top message, spend 15 minutes on a careful reply, and only later find the email that mattered. Triage puts the sorting first. If you want to start now, skip to [the 10-minute pass](#how-to-triage-email-the-10-minute-pass) and come back for the rules.
 
 ## What email triage means
 
-The word comes from medicine, where triage decides who is treated first when not everyone can be seen at once. The parallel holds in one important way. A triage nurse does not treat patients in the waiting room. Sorting and treating are separate jobs.
+The word comes from medicine, where triage decides who is treated first when not everyone can be seen at once. Sorting patients and treating them are separate jobs, and the same split makes email faster.
 
 In an inbox, triage answers three questions about each message:
 
@@ -49,9 +52,7 @@ It does not answer "what should I say?" That comes later, in time you set aside 
 
 First, much of your email needs nothing. In a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), people replied to about 25 percent of their messages when they received few, and to under 5 percent when they received about 100 a day. Those were mostly personal accounts, not work inboxes, and part of the drop reflects newsletters and receipts. Still, it suggests that the busier an inbox gets, the more triage is about finding the few messages that count.
 
-Second, order of arrival tells you nothing about importance. Without a sorting pass, the newest message gets your best attention because it happens to be on top.
-
-Third, our sense of urgency is unreliable. Across [eight experiments with about 4,000 people](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails sent outside working hours overestimated how quickly the sender expected an answer. We cover this in [email urgency bias](/blog/email-urgency-bias/). A triage pass gives you a moment to check the feeling against the facts.
+Second, our sense of urgency is unreliable. Across [eight experiments with about 4,000 people](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails sent outside working hours overestimated how quickly the sender expected an answer. We cover this in [email urgency bias](/blog/email-urgency-bias/). During triage you check the feeling against the facts: is there a date, and what happens if you miss it?
 
 ## The email triage system: five outcomes
 
@@ -71,7 +72,7 @@ You only need two folders or labels for this, Action and Waiting, plus the archi
 
 ## Decision rules for quick sorting
 
-Rules make triage fast because you decide once and then apply the decision. Adapt these to your job.
+Decide these once and you can apply them without thinking. Adapt them to your job.
 
 **Rules for Gone**
 
@@ -109,7 +110,7 @@ Ten minutes is enough for most passes. Close chat, and silence new-mail alerts s
 
 Do not open anything yet. Scan the senders and subjects, select everything that is clearly Gone, and archive it in one action. Sorting by sender helps, because promotions and notifications arrive in clusters.
 
-This first sweep does the most for the least effort. A list of 60 messages that becomes a list of 25 is a different task.
+If 60 messages become 25, the rest of the pass is a different job.
 
 ### Step 3: Go through the rest in order
 
@@ -145,7 +146,9 @@ Say you open your inbox at 9:15 on Monday to 12 messages. Here is one reasonable
 | Finance asking who approved an invoice | Waiting | Forward to the approver, check on Tuesday |
 | "URGENT: update your profile" from an HR system | Later | The deadline in the text is the end of the month |
 
-Of 12 messages, 5 need nothing. One needs you at once, two need you today, and one of those took a single line. The email with "URGENT" in its subject turned out to be one of the least urgent. That is the kind of thing triage catches.
+Of 12 messages, 5 need nothing. One needs you at once, two need you today, and one of those took a single line. The email with "URGENT" in its subject turned out to be one of the least urgent.
+
+<!-- cta -->
 
 ## Settings that speed up triage
 
@@ -163,7 +166,7 @@ Of 12 messages, 5 need nothing. One needs you at once, two need you today, and o
 
 ### With an AI tool
 
-Some email apps now do a first sort for you. BearlyMail, which publishes this blog, is one of them. It gives each email a priority score from 0 to 100, holds non-urgent mail for delivery at two to four times a day that you choose, and keeps new mail in a Triage view, separate from your starred to-dos and the threads where you are waiting on someone. Whichever tool you use, check its low-priority pile regularly, because no automatic sorting is right every time. [AI email triage](/blog/ai-email-triage/) compares the approaches and their limits.
+Some email apps now do a first sort for you by scoring or labeling new mail. Whichever tool you use, check its low-priority pile at least once a week, because no automatic sorting is right every time. [AI email triage](/blog/ai-email-triage/) compares the approaches and their limits.
 
 ## When and how often to triage
 
@@ -177,9 +180,11 @@ Whether fewer checks will make you calmer is less certain than you may have read
 
 **Too many categories.** A system with 11 labels turns every message into a filing question. When two categories lead to the same action, merge them.
 
-**Marking messages unread as a reminder.** An unread message says "something is here" without saying what. Move it to Action with a next step.
+**Marking messages unread as a reminder.** Unread tells you something is there, but not what. Move it to Action with a next step.
 
-**Triage with no follow-up time.** Sorting creates a list. If nothing in your calendar is set aside for the list, triage becomes a neat way to postpone. Pair every pass with a block for replies.
+**Triage with no follow-up time.** Sorting creates a list. If nothing in your calendar is set aside for the list, triage becomes a neat way to postpone. Pair every 10-minute pass with a block for replies, 30 minutes to start with.
+
+<!-- quote -->
 
 **Triage as avoidance.** Sorting feels productive and is easier than answering a hard email. Limit yourself to your chosen number of passes. If a particular message keeps being moved to Later, the problem is that message, and [email procrastination](/blog/email-procrastination/) may be more use to you than another sort.
 

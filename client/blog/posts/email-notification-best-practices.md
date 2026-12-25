@@ -21,6 +21,11 @@ faq:
     a: "High priority only is a Gmail app setting where Google decides which messages need immediate attention, and you cannot control which ones qualify. VIP alerts in Apple Mail go the other way: you name the senders, and only those trigger the alerts you chose. Use the first for convenience and the second when you need certainty."
   - q: "Is it better to turn off all notifications or batch them?"
     a: "Batching has the better evidence. In a randomized experiment with 237 people, getting phone notifications in three daily batches was associated with lower stress and better mood, while getting none at all raised anxiety and fear of missing out. The study covered all phone notifications, not email alone, so test it on yourself for a week."
+quote: "Slack was my version of this. I prided myself on clearing the unread badge, and it gave me the same little hit as email. Now I use a stripped-down web version with the channel list hidden, so I can message one person without finding out what everyone else is talking about."
+cta:
+  heading: "Let priority decide what reaches you mid-task"
+  text: "BearlyMail gives every email a score from 0 to 100. Email at 75 or more, and new replies on threads you starred, come through immediately. The rest arrives two, three or four times a day, at times you choose."
+  inline: "A VIP list only covers people you thought to add. BearlyMail scores every email for priority, so a message from someone new can still come through right away if it scores high enough."
 ---
 
 Email notification best practices come down to one rule: let a message interrupt you only if it needs action within the hour and email is the way you would hear about it. Give that small group of senders a sound or a banner on one device. Move everything else to a badge, a scheduled summary, or nothing at all.
@@ -45,11 +50,11 @@ Here is how common mail does on that test.
 | Calendar changes for today | Yes | No, the calendar alerts you | Off in mail, on in calendar |
 | Threads where you are cc'd | Rarely | Yes | Off |
 | GitHub, Jira, Slack or Teams emails | Rarely | No | Off, or a [digest](/blog/email-digest/) |
-| Security codes and sign-in alerts | Yes | Yes | You are already looking for the code. Unexpected sign-in warnings deserve an alert |
+| Security codes and sign-in alerts | Yes | Yes | On for unexpected sign-in warnings. Codes need no alert, since you are already looking |
 | Receipts and shipping updates | No | Yes | Off |
 | Newsletters and promotions | No | Yes | Off |
 
-Your own table will differ. The useful part is filling it in. If you have never done this, your current alerts are whatever each app switched on when you installed it.
+Your own table will differ, so fill one in. If you have never done this, your current alerts are whatever each app switched on when you installed it.
 
 ## What the research supports
 
@@ -77,7 +82,7 @@ A notification is several separate things. You can keep one and drop another.
 
 ### Sounds
 
-Reserve sound for people, never for volume. If ten kinds of email make the same noise, the noise carries no information and you have to look every time. A distinct tone for VIPs fixes that, because silence then means nothing important has come in. The Gmail app has its own **Notification sounds** option under **Email notifications**, and Apple Mail lets you pick a tone when you customize alerts for an account.
+Reserve sound for people, never for volume. If ten kinds of email make the same noise, the noise carries no information and you have to look every time. A distinct tone for VIPs fixes that, because silence then tells you that none of them has written. The Gmail app has its own **Notification sounds** option under **Email notifications**, and Apple Mail lets you pick a tone when you customize alerts for an account.
 
 ### Banners
 
@@ -86,6 +91,8 @@ A banner shows the sender and often the first lines, which is enough to start yo
 ### Badges
 
 A badge has no sound, so people forget to count it as a notification. It works as a standing prompt. Apple Mail offers a compromise when you use its categories: the badge can [count only unread mail in Primary](https://support.apple.com/en-us/108412), leaving promotions out of the number. If the number bothers you even then, turn it off. We look at the psychology of the number in [does your unread count matter](/blog/unread-email-badge-stress/).
+
+<!-- quote -->
 
 ### Summaries
 
@@ -110,7 +117,9 @@ How to build it depends on your app:
 - **Gmail on a computer:** choose **Important mail notifications on**. This follows Gmail's own importance markers, so it is an approximation of a VIP list.
 - **Outlook:** see the options in our guide to [Outlook notifications](/blog/outlook-notifications/).
 
-If you would like software to make the call, BearlyMail (which publishes this blog) scores each email from 0 to 100 for priority. Messages scoring 75 or more, and new replies on threads you starred, come through immediately. The rest is held and delivered two, three or four times a day at times you choose. A hand-built VIP list gives you more direct control and costs only the setup time.
+A hand-built list gives you direct control and costs only the setup time. Its weak spot is the urgent message from someone who isn't on it, which is why the phone still matters as a backup.
+
+<!-- cta -->
 
 ## Match your settings to your devices
 

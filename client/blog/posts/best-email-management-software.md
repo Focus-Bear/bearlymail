@@ -20,11 +20,23 @@ faq:
     a: "Often you do not. Set up filters or rules, importance sorting and notifications first, and give them two weeks. Extra software makes sense when you can name what is missing, such as one inbox for several providers, bulk clean-up of tens of thousands of messages, or holding non-urgent mail until set times."
   - q: "What is the difference between an email client and an email management app?"
     a: "An email client is the program you read and write mail in, such as Apple Mail, Outlook or Spark. An email management app may be a client, but it can also work in the background without replacing your client. SaneBox and Clean Email are examples: they act on your mailbox while you keep your usual app."
+quote: "Gmail stars weren't enough for me, so I built a Google Sheet that pulled in my flagged emails and scored them by keyword, by sender and by how long they'd been waiting. Yes, a spreadsheet for my inbox. What I'd been missing was an order to work in, and I'd have saved some effort by working that out first."
+cta:
+  heading: "One job: decide what can wait"
+  text: "BearlyMail is email management for one person's mailbox, with plans from $5 a month. It ranks new mail, keeps your starred to-dos in priority order and lists the threads where someone owes you a reply, on top of Gmail, Microsoft 365 or Zoho Mail."
+  inline: "If constant checking is the problem you would pay to fix, look at how BearlyMail times your mail. Non-urgent messages wait for 2, 3 or 4 deliveries a day, and anything scoring 75 or more arrives right away."
 ---
 
-The best email management software for one person is usually the email service you already have, set up properly, plus at most one extra tool. If you want one app for several accounts, look at Spark or Canary Mail. If you want filtering behind your current app, SaneBox. For bulk clean-up, Clean Email. For drafted replies, Fyxer. For holding back non-urgent mail, BearlyMail. For a free desktop program, Thunderbird.
+The best email management software for one person is usually the email service you already have, set up properly, plus at most one extra tool. Which extra tool depends on what goes wrong:
 
-This guide covers personal tools. It relies on published features and prices read on 25 December 2026, with no hands-on testing and no scores. It is published by BearlyMail, which is one of the tools listed.
+- **Too many accounts:** Spark or Canary Mail
+- **Important mail buried under notifications:** SaneBox
+- **A huge backlog:** Clean Email
+- **Slow replies:** Fyxer
+- **Constant checking:** BearlyMail
+- **No budget:** Thunderbird
+
+This guide relies on published features and prices read on 25 December 2026, without hands-on testing. It is published by BearlyMail, which is one of the tools listed.
 
 ## First, skip the software built for support teams
 
@@ -50,9 +62,11 @@ The types overlap, but the third column matters. A filter or cleaner is easy to 
 
 Before you add anything, spend 20 minutes on the tools you have. Gmail has filters, labels, a Priority Inbox, snooze and a [Manage subscriptions](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop) page. Outlook has rules, [Focused Inbox](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook), categories, flags and Sweep.
 
-Set up three things: one rule that files automated notifications, importance sorting, and alerts limited to what matters. Our lists of [Gmail filters](/blog/best-gmail-filters/) and [Outlook rules](/blog/best-outlook-rules/) have recipes to copy.
+Set up three things: one rule that files automated notifications, importance sorting, and alerts limited to what matters. If you only have five minutes, do the rule. Pick the automated sender that emails you most and send its mail to a folder or label you check once a day. Our lists of [Gmail filters](/blog/best-gmail-filters/) and [Outlook rules](/blog/best-outlook-rules/) have recipes to copy.
 
 **Limits:** each works best within its own service, and setup is up to you.
+
+<!-- quote -->
 
 ### Best for several accounts: Spark or Canary Mail
 
@@ -100,7 +114,7 @@ BearlyMail (our product) is an AI email client on top of Gmail or Google Workspa
 
 ## What email management tools cost per year
 
-Monthly prices hide the real difference. This is one person on the lowest paid plan that includes the main feature described above, at the time of writing (December 2026).
+This is the cost for one person on the lowest paid plan that includes the main feature described above, at the time of writing (December 2026).
 
 | Tool | Listed price | Cost for a year |
 | --- | --- | --- |
@@ -114,6 +128,8 @@ Monthly prices hide the real difference. This is one person on the lowest paid p
 | Fyxer Pro | $37 per month, billed annually | $444 |
 
 Yearly figures are our arithmetic from the listed prices, before tax. Vendors localize and change prices, so confirm on their pages. [Superhuman's](https://superhuman.com/plans/mail) price also includes Grammarly, Docs and Go.
+
+<!-- cta -->
 
 ## Check how a free app makes its money
 
@@ -131,7 +147,7 @@ Whatever you connect, ask three questions: does it read message content or only 
 3. **Cross off tools** that do not support your provider or that your employer does not allow.
 4. **Trial one for a full week**, then set a calendar reminder two days before the trial ends to decide.
 
-If you cannot finish the sentence in step 1, hold off on software and build a routine first. [How to manage email](/blog/how-to-manage-email/) gives a simple one, and the [email tools category](/blog/category/email-tools/) will be here when you know what you need.
+If you cannot finish the sentence in step 1, keep a note of every email annoyance for three days and write it then. Meanwhile, [how to manage email](/blog/how-to-manage-email/) gives a simple routine, and the [email tools category](/blog/category/email-tools/) has narrower comparisons.
 
 ## Sources
 

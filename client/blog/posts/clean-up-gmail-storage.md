@@ -23,11 +23,16 @@ faq:
     a: "No. Archiving takes a message out of your inbox and keeps it in All Mail, so it still takes up the same space. Only deleting an email and then emptying Trash gives you the space back. Archive for a tidy inbox, and delete when you need storage."
   - q: "How much storage does Gmail give you for free?"
     a: "Every personal Google Account has 15 GB at no cost. That is one pool shared by Gmail, Google Drive and Google Photos, along with items such as device backups and WhatsApp backups on Android. There is no separate allowance for email, so large videos in Photos can stop your Gmail from working."
+quote: "I rank jobs by how pressing they are and how much good they'd do, divided by the effort. It's a slightly nerdy way to run a life, but it does explain why I'd delete one enormous attachment before I'd touch a thousand tiny emails."
+cta:
+  heading: "Once there is room, deal with what arrives"
+  text: "BearlyMail works on top of Gmail. It scores each message from 0 to 100 and holds the non-urgent ones for delivery at two, three or four set times a day. Your mail stays in your Google account, so the same storage limit still applies."
+  inline: "BearlyMail will not free up storage. That takes the deleting described above. What it does is sort new mail into categories, so bulk messages are grouped together instead of scattered through your day."
 ---
 
 To clean up Gmail storage fast, search `has:attachment larger:10M`, delete the emails you do not need, then empty Trash and Spam. Trash counts toward your limit until it is emptied, so skipping that last step leaves you exactly where you started. If you are still over, the space is probably being used by Google Photos or Drive, because all three share one allowance.
 
-Work through the steps below in order. Each one tends to free less space per minute than the one before, so stop when you have enough room.
+Work through the steps below in order. You can stop deleting as soon as you have marked enough to go, but always finish with step 4. Nothing is freed until Trash is empty. If you have five minutes, do steps 2 and 4 only.
 
 ## What happens when Gmail storage is full
 
@@ -39,7 +44,7 @@ This is worth fixing today. According to [Google](https://support.google.com/mai
 
 You can still sign in, read, download and delete. If an account stays over its limit for two years, Google [may delete content](https://support.google.com/googleone/answer/9312312?hl=en), and says it gives at least three months' notice first.
 
-If you are waiting on something important, such as a job offer or a contract, tell the sender to use another address until you have cleared some space.
+If you are waiting on something important, such as a job offer or a contract, call the sender or write from another account, because a full Gmail account cannot send the warning itself.
 
 ## Step 1: See what is using the space
 
@@ -79,11 +84,13 @@ Then lower the number and repeat. These searches use [Gmail's official operators
 
 The `from:me` search is easy to overlook. Every attachment you send is also stored in your own mailbox, and the original is often still on your computer.
 
+<!-- quote -->
+
 ### Save what you need before you delete
 
 An attachment goes when its email goes. Before deleting anything with a contract, a tax document or family photos, open it and download the file to your computer or an external drive. Saving it to Google Drive will not help, because Drive uses the same 15 GB.
 
-If you are not sure about an email, leave it. You are looking for easy wins, and there are usually enough of them.
+If you are not sure about an email, leave it and move to the next.
 
 ## Step 3: Delete old bulk mail in one go
 
@@ -98,11 +105,11 @@ Repeat with `category:social older_than:1y`, then `category:forums older_than:1y
 
 To protect starred mail, add `-is:starred` to the search. It is not a perfect shield. Gmail matches single messages and then shows whole conversations, so a thread with one starred message and one unstarred message can still appear.
 
-This step also tidies your inbox, but that is a bigger project with its own method. See [how to clean up your Gmail inbox](/blog/clean-up-gmail/) when storage is no longer urgent.
+Tidying the inbox itself is a separate job. See [how to clean up your Gmail inbox](/blog/clean-up-gmail/) when storage is no longer urgent.
 
 ## Step 4: Empty Trash and Spam
 
-Until you do this, you have freed nothing.
+This is the step that gives you the space back.
 
 **Trash:**
 
@@ -141,6 +148,8 @@ You do not need a monthly project. Three habits cover most of it:
 
 Whether to delete everyday mail as you go is a separate question. Most ordinary emails are too small to matter for storage, so archiving them is fine. We compare the two in [archive vs delete](/blog/archive-vs-delete-email/).
 
+<!-- cta -->
+
 ## When paying for storage makes sense
 
 If you have been through the steps above and are still near the limit, you may just own more than 15 GB of things worth keeping. An hour of clean-up every month to avoid a small fee is a poor trade for many people.
@@ -151,7 +160,7 @@ At the time of writing (December 2026):
 - In the US, **Google AI Plus** is listed at [US$4.99 a month with 400 GB](https://gemini.google/us/subscriptions/?hl=en), and includes Gemini features in Gmail.
 - On **Google Workspace**, storage is pooled across the company: [30 GB per user on Starter, 2 TB on Standard and 5 TB on Plus](https://workspace.google.com/pricing). If a work account is full, ask your administrator before deleting business records. Your company may have rules about how long to keep them.
 
-Clean up before you pay. You may find that one search frees enough room to last another year.
+Clean up before you pay. The large-attachment search takes five minutes and may settle the question.
 
 If you are tempted by a third-party cleaning app, read [our comparison of Gmail clean-up apps](/blog/best-app-to-clean-up-gmail/) first. The searches in this article are free and do not give anyone else access to your mail.
 

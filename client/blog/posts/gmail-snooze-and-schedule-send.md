@@ -23,11 +23,16 @@ faq:
     a: "Yes, but you have to cancel it first. Open Scheduled in the menu, select the email and choose Cancel send. It turns back into a draft that you can edit. Then schedule it again with a new date and time. If you forget that last step, it stays in Drafts and never goes out."
   - q: "Will a scheduled Gmail message send if my computer is off?"
     a: "Google's help page does not describe this case directly. What it does say is that a scheduled email may go out a few minutes after the time you set, and that it uses the time zone you scheduled it in. If a message is time-critical, check your Sent folder shortly after it was due."
+quote: "I used to snooze everything to Monday. It felt very organized until Monday came and I was flooded. These days I spread them across the week, which is less satisfying in the moment and much kinder to the person who has to open them."
+cta:
+  heading: "Stop snoozing mail that came too early"
+  text: "If you snooze email because it landed at a bad moment, timing is the problem. BearlyMail works on top of Gmail and lets you choose when non-urgent mail arrives. Threads where you are waiting on someone get their own Follow Up view."
+  inline: "BearlyMail acts a step before snooze. It holds non-urgent email and delivers it at two, three or four set times a day, while high-priority messages come straight through."
 ---
 
 Gmail snooze removes an email from your inbox and brings it back to the top at a time you pick. Schedule send does the opposite job: it holds an email you have written and delivers it to someone else later. Use snooze when you cannot act on a message until a certain date. Use Schedule send when you have finished your part but now is the wrong moment for it to arrive.
 
-Both take seconds to learn. The harder part is using snooze without turning it into a way to dodge email, so this guide covers the steps and the judgment.
+The steps for both are below, along with the harder part: using snooze without turning it into a way to dodge email.
 
 ## How to snooze an email in Gmail
 
@@ -86,9 +91,9 @@ Three limits to know:
 | A reply you finished at 10 p.m. | Schedule send for the morning | Your part is done, the timing is off |
 | A note to a client in another time zone | Schedule send for their morning | It arrives when they are working |
 | A birthday or anniversary message | Schedule send | You can write it now and stop holding it in mind |
-| You sent something and need a reply by Friday | Neither | Use a waiting list or a nudge |
+| You sent something and need a reply by Friday | Snooze the sent thread to Friday | It comes back when it is time to chase |
 
-For that last case, Gmail has a separate feature called [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), which can suggest sent emails to follow up on. Our guide to [email follow-up reminders](/blog/email-follow-up-reminders/) compares the options.
+For that last case, Gmail also has a feature called [Nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), which can suggest sent emails to follow up on. Our guide to [email follow-up reminders](/blog/email-follow-up-reminders/) compares the options.
 
 ### The two together
 
@@ -133,6 +138,8 @@ If the same few emails keep bouncing back whatever you do, the problem is usuall
 
 Two of those together is a cue to spend 15 minutes in the Snoozed list, applying the options above to each item.
 
+<!-- quote -->
+
 ## When to schedule email, and when to just send it
 
 The strongest case for Schedule send is after-hours email. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/1/The%20email%20response%20bias.pdf), people who received non-urgent work emails outside working hours overestimated how quickly the sender wanted a reply. Most of those were imagined scenarios, but the lesson is easy to apply. A message written at 10 p.m. and delivered at 8:30 a.m. asks nothing of anyone's evening.
@@ -149,14 +156,14 @@ For very short regrets, there is also Undo Send. Under **Settings** > **See all 
 
 ## A weekly rhythm that keeps both honest
 
-You only need a few habits:
-
 1. **During triage,** snooze an email only when you can name the date-based reason. If you are new to triage, start with [how to sort your inbox in minutes](/blog/email-triage/).
 2. **Choose times you will be at your desk with time to act.** A snooze that returns during your commute will be snoozed again.
 3. **Spread them out.** Send Tuesday's items to Tuesday and Thursday's to Thursday, so they do not all return on Monday at 8.
 4. **On Friday,** open **Snoozed** and **Scheduled**. Clear anything that no longer matters, and check that nothing scheduled has gone out of date.
 
-Snooze works one email at a time, so you still see everything first. If the trouble is mail arriving at the wrong moment, you need something that acts earlier. BearlyMail, the email client behind this blog, holds non-urgent mail and delivers it at two, three or four set times a day, while high-priority messages come straight through. You can get part of the way in Gmail alone with [email batching](/blog/email-batching/) and fewer notifications.
+Snooze works one email at a time, so you still see everything first. If the trouble is mail arriving at the wrong moment, start with [email batching](/blog/email-batching/) and fewer notifications, which cost nothing.
+
+<!-- cta -->
 
 ## Try it on three emails
 

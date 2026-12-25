@@ -21,11 +21,16 @@ faq:
     a: "In Gmail they stay in All Mail, and you can list them by searching for in:archive. In Outlook and iCloud Mail they move to a folder called Archive. In each case they remain searchable. If someone replies to a Gmail conversation you archived, the conversation comes back to your inbox."
   - q: "How long do deleted emails stay in the trash?"
     a: "Gmail keeps deleted messages in Trash for up to 30 days. Outlook.com clears its Deleted Items folder after 30 days, and iCloud does not keep deleted messages longer than 30 days. Work accounts can follow different rules set by the organization. After the trash is emptied, assume you cannot get the message back."
+quote: "On busy days I snooze emails. I used to send them all to Monday, and then Monday flooded me. Now I spread them across the week. Putting an email off is fine. Putting them all off to the same morning is just booking yourself a bad morning."
+cta:
+  heading: "Fewer emails to judge one by one"
+  text: "Archiving and deleting stay your call. BearlyMail scores every email from 0 to 100 for priority and holds the non-urgent ones for delivery two, three or four times a day, so you can judge the routine mail together."
+  inline: "Filing is one job you can hand over. BearlyMail sorts email into categories it learns from your own mail, so related messages are already grouped when you decide what to keep."
 ---
 
-The difference between archive vs delete for email is simple. Archiving removes a message from your inbox but keeps it in your account, where search can find it. Deleting moves it to the trash, and after a set period, often 30 days, it is gone. Archive what you might need again. Delete what you will not.
+Archive vs delete for email comes down to whether you can get the message back. Archiving takes it out of your inbox and keeps it where search can find it. Deleting sends it to the trash, and after a set period, often 30 days, it is gone. Archive anything a person wrote to you or that involves money, and delete machine-sent mail that has expired.
 
-The detail depends on your mail app, because the same word can mean slightly different things in Gmail, Outlook and Apple Mail. Here is what each button does, what happens to your storage, and a rule that saves you deciding case by case.
+The buttons behave a little differently in Gmail, Outlook and Apple Mail, and one of them may not do what you think on your phone.
 
 ## Archive vs delete email at a glance
 
@@ -99,7 +104,7 @@ If either mailbox fills up, you cannot send or receive. When you are close to th
 4. **Go after old bulk mail.** In Gmail, try `category:promotions older_than:1y`.
 5. **Look through the trash, then empty it.** After this step, there is no undo.
 
-Gmail's storage figure can take two or three days to catch up, so do not panic if nothing changes at first. If you have plenty of room, skip all of this. Tidying for storage you are not short of is a poor use of an afternoon.
+Gmail's storage figure can take two or three days to catch up, so do not panic if nothing changes at first. If you have plenty of room, skip all of this.
 
 ## Email archive vs folders: do you need both?
 
@@ -115,6 +120,8 @@ One archive and a search box is therefore a good default. Folders still help whe
 
 If one of these is you, [the only email folders you need](/blog/email-folder-structure/) suggests a small set that is easy to keep up.
 
+<!-- cta -->
+
 ## When you should not decide by habit
 
 **Work accounts.** Your employer may have rules on what must be kept and for how long. Some industries are regulated, and mail related to a legal dispute generally should not be deleted at all. Ask before you do any bulk deletion.
@@ -125,13 +132,15 @@ If one of these is you, [the only email folders you need](/blog/email-folder-str
 
 **Mail you are avoiding.** Archiving a message you still need to answer hides it without settling it. Reply, add it to your task list, or snooze it to a date. [Email triage](/blog/email-triage/) covers how to make that call quickly.
 
+<!-- quote -->
+
 ## Clearing a large backlog
 
-If you have thousands of old messages, do not judge them one at a time. Archive everything older than 30 days in one move, and then delete only the obvious groups, such as old promotions. You can always search for the rest. [How to clean up your inbox](/blog/how-to-clean-up-your-inbox/) has the full steps, and if the pile has become a source of dread, [too many unread emails](/blog/too-many-unread-emails/) is a gentler place to start.
+If you have thousands of old messages, do not judge them one at a time. Archive everything older than 30 days in one move (in Gmail, search `older_than:30d` and select all the results). Then delete only the obvious groups, such as old promotions. [How to clean up your inbox](/blog/how-to-clean-up-your-inbox/) has the full steps, and if the pile has become a source of dread, [too many unread emails](/blog/too-many-unread-emails/) is a gentler place to start.
 
 ## Try it on 20 messages
 
-Open your inbox and take the 20 oldest messages on the screen. For each, ask whether a person wrote it or money is involved. Archive the yeses and the maybes. Delete the rest. That should take less than five minutes, and by the end you will have stopped needing the rule in front of you.
+Open your inbox and take the 20 oldest messages on the screen. For each, ask whether a person wrote it or money is involved. Archive the yeses and the maybes. Delete the rest. Allow five minutes. If the same sender turns up three times in the delete pile, unsubscribe from it as well.
 
 You will find more ways to get your inbox under control in the [email overload](/blog/category/email-overload/) section.
 

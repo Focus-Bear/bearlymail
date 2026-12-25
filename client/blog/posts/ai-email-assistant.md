@@ -24,11 +24,16 @@ faq:
     a: "Most are designed not to. Many put drafts in your drafts folder and leave the sending to you, and Gmail's Gemini tasks pause for approval before sending. A few tools offer automatic sending as an opt-in setting. Check the default before you connect an account, and leave auto-send off until you trust the drafts."
   - q: "Are AI email assistants safe to use with work email?"
     a: "That depends on your employer's rules and the tool's data handling. A third-party assistant needs permission to read your mailbox, so check where mail is processed, whether it is used to train models, and what certifications the vendor holds. Ask your IT team before connecting a work account."
+quote: "Inbox zero, filters, fancy email clients: I tried them all. Each one helped a bit. None of them touched my actual problem, which was that email turns up when other people want my attention, whether or not I'm ready to give it. Work out what your problem is before you go shopping."
+cta:
+  heading: "Put BearlyMail through the same six questions"
+  text: "It connects to Gmail, Outlook and Zoho Mail, and gives each email a priority score from 0 to 100. Mail is stored encrypted on AWS in Sydney. Drafts wait until you press send."
+  inline: "If your answer was missed messages or constant interruptions, that is the job BearlyMail takes on. It ranks incoming mail and holds the non-urgent part for delivery at times you set."
 ---
 
 An AI email assistant is software that reads your incoming mail and does part of the handling for you. The work falls into four jobs: deciding what matters (prioritize), shortening what you have to read (summarize), writing a first version of your reply (draft), and carrying out routine steps such as archiving or labeling (act). To choose one, pick the job you need most, confirm it works with your mailbox, and check who presses send and where your mail goes.
 
-This guide covers each job, what Gmail and Outlook already include, how third-party tools differ, and the limits that product pages tend to leave out. Product details and prices are as of December 2026.
+Before you compare products, try [the five-minute test](#start-in-five-minutes) at the end. It uses a button you may already have. Product details and prices here are as of December 2026.
 
 ## What is an AI email assistant?
 
@@ -69,11 +74,13 @@ Summaries save reading time and can be wrong in ways that are hard to spot. [Whe
 
 Drafting ranges from one-line suggested replies to full responses written in your tone, sometimes prepared before you open the message. The useful question is what happens after the draft exists. In most products it waits in your drafts folder until you send it.
 
-Whether to let software write to people on your behalf, and for which kinds of message, is its own decision. [Should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/) offers a policy you can adopt.
+For which messages deserve a draft at all, [Should AI reply to your emails?](/blog/should-ai-reply-to-your-emails/) offers a policy you can adopt.
 
 ### Act
 
 This is the newest job and the one with the widest range. At the mild end, an assistant archives newsletters or applies labels from a rule you wrote in plain English. At the far end, an agent works through multi-step tasks across your mail, calendar and files. The guardrails for autonomous tools are in [what AI email agents can safely do on their own](/blog/ai-email-agents/).
+
+<!-- quote -->
 
 ## What you may already have in Gmail, Outlook and Apple Mail
 
@@ -128,6 +135,8 @@ A separate app can change the whole experience, including how and when mail is s
 
 Write down the last three times email went wrong for you. If you missed something important under a pile of noise, you need prioritizing. If long threads eat your mornings, you need summaries. If replies sit for days because starting them is hard, you need drafting. If the problem is repetitive filing, you need actions or plain filters and rules, which cost nothing.
 
+<!-- cta -->
+
 ### 2. Does it work with your mailbox, region and language?
 
 This rules out more options than any other question. Cora supports Gmail only. Shortwave does not support Microsoft 365. Gmail's AI Inbox is US and English only. If you use a shared or delegated mailbox, check that case specifically: Google says [delegates cannot use Gemini in Gmail](https://support.google.com/mail/answer/138350?hl=en) in the delegated mailbox.
@@ -146,7 +155,7 @@ Every assistant will misjudge some mail. What matters is how quickly you find ou
 
 ### 6. What does it cost at your volume?
 
-Pricing models differ: per seat, per connected inbox, per processed email, or by credits. Estimate your monthly incoming mail (search your inbox for the last 30 days and note the count) and how many accounts you would connect, then price each shortlisted tool against those numbers.
+Pricing models differ: per seat, per connected inbox, per processed email, or by credits. Estimate your monthly incoming mail first. In Gmail, searching `newer_than:30d` shows the last 30 days. Then count the accounts you would connect and price each tool on your shortlist against both numbers. At 100 emails a day you process about 3,000 a month, which is the whole allowance of BearlyMail's $5 plan, so a busier inbox would need the next tier up.
 
 ## What AI email assistants get wrong
 
@@ -176,13 +185,13 @@ Most paid tools offer a free trial of about a week. Use it deliberately.
 1. **Before you start,** list ten recent emails that mattered and ten that did not. This is your answer key.
 2. **Day 1:** connect one account. Turn off any automatic sending or automatic archiving until you have seen how it behaves.
 3. **Days 1 to 7:** once a day, spend three minutes in the low-priority folder, label or digest. Count anything that should have reached you sooner.
-4. **Days 3 to 7:** read every draft and summary against the original for the first twenty, then spot-check.
+4. **Days 3 to 7:** check the first twenty drafts and summaries against the original emails, then spot-check.
 5. **Day 7:** look at the count. If the assistant hid something important more than once or twice and correcting it did not help, it is the wrong tool or the wrong settings. If the miss count is low and you opened your inbox less often, keep going.
 6. **If you cancel,** revoke the app's access in your Google or Microsoft account settings as well as closing the subscription.
 
 ## Start in five minutes
 
-Open the longest thread in your inbox. In Gmail, click **Summarize this email** at the top. In Outlook, select **Summary by Copilot** (or **Summarize**) if your plan includes it. Read the summary, then skim the thread and note what the summary left out. That single test will tell you how much checking these tools need for your kind of mail.
+Open the longest thread in your inbox. In Gmail, click **Summarize this email** at the top. In Outlook, select **Summary by Copilot** (or **Summarize**) if your plan includes it. Read the summary, then skim the thread and note what the summary left out. That gives you a first idea of how much checking these tools need on your kind of mail.
 
 Then decide which of the four jobs you would hand over first, and shortlist two tools that support your mailbox. The rest of the [AI and email](/blog/category/ai-email/) articles go deeper on each job.
 

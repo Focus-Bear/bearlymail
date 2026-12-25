@@ -23,11 +23,16 @@ faq:
     a: "Copilot chat in Outlook can create standard inbox rules from a plain-language request. For more steps, Power Automate can start a flow when an email arrives, classify the text with AI Builder and wait for a person to approve. Licensing varies, so check with your administrator before you plan around a feature."
   - q: "What email tasks should not be automated?"
     a: "Avoid automating payments, changes to bank details, contract terms, personnel matters, security alerts and replies to upset people. An error in any of these is expensive or hard to reverse. Automation can still help by labeling such messages so that they reach you faster. A person should decide what happens next."
+quote: "Automation can be a trap, and it's a fun one. Some jobs take hardly any time and are horribly hard to automate, but building the robot feels so much better than doing the boring thing. If it takes a minute, you're allowed to just do it by hand."
+cta:
+  heading: "Skip building the sorting workflow"
+  text: "BearlyMail runs on top of Gmail, Outlook and Zoho Mail. Email scoring 75 or more comes through right away. Replies can be drafted for you to check, and nothing is sent until you press send."
+  inline: "If the workflow you keep sketching is \"sort my mail and stop interrupting me\", you may not need to build it. BearlyMail scores and categorizes each email and delivers the non-urgent part in batches."
 ---
 
 AI email workflow automation means letting software handle the repeated steps between an email arriving and the work being done: sorting it, pulling out details, preparing a reply, creating a task. The approach that holds up is to use plain rules wherever a fixed condition will do, add AI only where the message has to be understood, and keep a person in front of anything that gets sent.
 
-This guide shows how to choose between rules, AI labels and agents, how to design a workflow on paper first, and four examples you can build. Product details come from the vendors' own pages, read in December 2026.
+Start with one sentence on paper: *when this arrives, if this is true, then do this, unless that.* If you can fill it in without reading the body of the email, you need a rule and no AI at all. Product details below come from the vendors' own pages, read in December 2026.
 
 ## Rules, AI labels and agents: which one do you need?
 
@@ -51,7 +56,7 @@ Every email automation has three parts.
 2. **Decision:** what has to be worked out. "Is this an invoice?"
 3. **Action:** what happens. "Add the label Invoice and save the attachment."
 
-Write yours as one sentence: *When [trigger], if [decision], then [action], unless [exception].* The exception is the part people skip, and it is the part that saves you. "Unless it is from my manager" costs four words.
+Write yours as one sentence: *When [trigger], if [decision], then [action], unless [exception].* The exception is the part people skip, and it is the part that saves you. "Unless it is from my manager" costs six words.
 
 Then ask what happens if the decision is wrong. If the answer is "I find a message in the wrong label", go ahead. If it is "a customer gets the wrong information", add an approval step.
 
@@ -109,7 +114,7 @@ Some email products build the AI step in, so there is no flow to maintain. As of
 - [Shortwave](https://www.shortwave.com/) has AI filters written in plain English that label, star or archive. It requires a Gmail or Google Workspace sign-in.
 - [Inbox Zero](https://www.getinboxzero.com/) is an open-source assistant for Gmail and Outlook that labels mail using plain-English rules.
 - [Jace](https://jace.ai/) has "Flows" that draft a reply or create an event when a certain kind of email arrives.
-- BearlyMail, which publishes this blog, scores each email from 0 to 100, sorts it into categories it learns, and delivers non-urgent mail in batches at times you choose. It works with Gmail, Outlook and Zoho Mail.
+- BearlyMail, which publishes this blog, sorts mail into categories it learns from your inbox. It works with Gmail, Outlook and Zoho Mail.
 
 More are compared in [the best AI email assistants](/blog/best-ai-email-assistants/). Before connecting any of them, run through [the privacy checklist](/blog/ai-email-privacy/).
 
@@ -142,6 +147,8 @@ Extraction is handy and easy to check, because you can compare four fields with 
 
 This one starts on a schedule, so nothing interrupts you as mail arrives. Workspace Studio lists a **Recap unread emails** step for this. Treat the recap as a pointer to messages, and open the original before you act on a date or an amount. It pairs well with [email batching](/blog/email-batching/).
 
+<!-- cta -->
+
 ## Test an AI email workflow before you trust it
 
 1. **Collect 20 real emails** the workflow should handle, plus 10 it should ignore.
@@ -162,7 +169,11 @@ Then set a monthly reminder to look at ten recent results. Senders change their 
 
 ## When automation is not worth it
 
-Setting up, testing and maintaining a workflow takes real time. If a task comes up twice a month and takes a minute, do it by hand. If you cannot state the rule in one sentence, you may not have settled the process yet, and automating it will fix the confusion in place. Map the manual version first with [how to build an email workflow](/blog/email-workflow/).
+Say a task takes one minute and comes up twice a month. That is 24 minutes a year. If building and testing the workflow takes two hours, it needs five years to pay you back, before any maintenance. Do that one by hand.
+
+If you cannot state the rule in one sentence, you may not have settled the process yet, and automating it will fix the confusion in place. Map the manual version first with [how to build an email workflow](/blog/email-workflow/).
+
+<!-- quote -->
 
 ## Build one this week
 

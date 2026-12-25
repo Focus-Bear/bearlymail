@@ -32,6 +32,11 @@ takeaways: # optional: 3-5 bullets shown in a box above the article
 faq: # optional: rendered as a section and as FAQPage structured data
   - q: "What is email triage?"
     a: "A quick first pass that sorts messages by what they need."
+quote: "A founder quote for this topic, without quotation marks." # max 420 characters
+cta: # plain text; the trial link is added automatically
+  heading: "Stop triaging by hand" # max 60 characters, end-of-article box
+  text: "What BearlyMail does about this article's problem." # max 260 characters
+  inline: "A one or two sentence version shown mid-article." # max 260 characters
 related: [inbox-zero, email-batching] # optional: slugs to show first under "Keep reading"
 ---
 ```
@@ -42,6 +47,9 @@ related: [inbox-zero, email-batching] # optional: slugs to show first under "Kee
   use `#`: the title is the page's H1.
 - Link to other posts as `/blog/<slug>/` and to categories as `/blog/category/<slug>/`. The
   build fails on links to posts that do not exist.
+- Put `<!-- quote -->` and `<!-- cta -->` once each on a line of their own, where the founder quote
+  and the mid-article call to action should appear. Quotes are attributed to a real person, so he
+  has to approve new ones before they are published.
 - End with a `## Sources` list. Link every study or statistic to its original source.
 - Tables, lists, blockquotes and inline code are styled. Raw HTML is passed through.
 

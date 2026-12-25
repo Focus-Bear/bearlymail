@@ -21,11 +21,14 @@ faq:
     a: "It is a good experiment if your phone is where most of your checks happen and nobody needs you by email outside work. You can still read mail in a browser if you must, which takes long enough to make you think. If deleting feels too drastic, move the app off your home screen and turn off its notifications instead."
   - q: "Why do I check email more when notifications are off?"
     a: "Some people use alerts to stay aware of new mail, so without them they go and look. A field study of office workers found exactly this split: some focused better with alerts off, while others interrupted themselves more often to check. If that is you, keep alerts on for a few key senders so silence tells you something."
+quote: "Work apps are blocked on my devices from 6 pm, because I don't trust my own discipline. I still get what feel like great ideas in the evening. Most of them can wait until morning."
+cta:
+  heading: "Give yourself fewer reasons to look"
+  text: "BearlyMail delivers non-urgent email two, three or four times a day. In between, only high-priority mail and new replies on threads you starred come in, so there is less new mail to check for."
+  inline: "Your colleagues now know what to expect, but strangers and new clients don't. BearlyMail scores email from all of them, lets anything at 75 or above out of 100 through right away, and holds the rest for the delivery times you choose."
 ---
 
 To check email less without missing anything, do three things in this order: give important senders their own alert, make the rest of your inbox slower to open, and tell people when you will see their messages. The order matters. If you cut checks before you have a safety net, worry is likely to send you straight back to the inbox.
-
-Below are the steps for each part, with settings you can change in the next five minutes.
 
 ## Find out where your checks come from
 
@@ -61,8 +64,6 @@ Then give those senders an alert and silence everything else.
 
 For Outlook and other devices, follow our guide to [turning off email notifications](/blog/turn-off-email-notifications/).
 
-BearlyMail, which publishes this blog, takes a different route to the same end. It scores each email from 0 to 100, lets anything at 75 or above through right away, and holds the rest for delivery at two, three or four times a day that you choose.
-
 ### Why keep any alerts at all?
 
 Because total silence backfires for some people. In a [two-week field study](https://doi.org/10.1145/1718918.1718926) of workers whose email notifications were switched off, some focused better and others interrupted themselves more often to look. A few well-chosen alerts mean that a quiet phone carries information: nobody on your list has written.
@@ -79,7 +80,9 @@ A check you make without thinking depends on the inbox being one click away. Add
 6. **Write without the inbox.** Draft long emails in a notes app and paste them in at your next session. You avoid seeing new mail just because you had something to send.
 7. **Use a focus session.** On Windows 11, open the **Clock** app, choose **Focus sessions**, then **Start focus session**. It [turns on Do not disturb and hides taskbar badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) until the timer ends.
 
-There is modest evidence for making distractions harder to reach. In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), blocking online distractions raised people's ratings of their own focus and productivity. The gains went mostly to people who felt less control over their work. Those who already felt in control reported a higher workload, and some more stress from working longer without breaks. So keep taking breaks. You are removing one filler, and you still need rest.
+There is modest evidence for making distractions harder to reach. In a [one-week study of 32 office workers](https://doi.org/10.1145/3173574.3173666), blocking online distractions raised people's ratings of their own focus and productivity. The gains went mostly to people who felt less control over their work. Those who already felt in control reported a higher workload, and some more stress from working longer without breaks. So keep taking breaks.
+
+<!-- quote -->
 
 ### Give the gap something else
 
@@ -104,6 +107,8 @@ And for your signature, if you like:
 > I check email in the morning, after lunch and late afternoon. For anything urgent, please call.
 
 You can help the people you write to in the same way. A line such as "No rush, any time this week is fine" gives them permission to look less too. If your whole team treats email like chat, that needs a group agreement, and [team email norms](/blog/team-email-norms/) covers how to set one up.
+
+<!-- cta -->
 
 ## Step 4: Cut down gradually
 
@@ -134,7 +139,10 @@ Checking less can also feel worse for some people. A [lab study of 63 people](ht
 
 ## Your first five minutes
 
-Write down up to ten senders who can't wait. Turn off alerts for everyone else on the device you check most. Close your inbox tab. Then decide when you will next open it, and write the time somewhere you can see it.
+1. Write down up to ten senders who can't wait.
+2. Turn off alerts for everyone else on the device you check most.
+3. Close your inbox tab.
+4. Decide when you will next open it, and write the time where you can see it.
 
 For more ways to protect your attention, see the rest of our [focus and batching guides](/blog/category/focus-and-batching/).
 

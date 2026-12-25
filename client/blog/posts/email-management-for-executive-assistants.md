@@ -21,11 +21,16 @@ faq:
     a: "Yes. Gmail and Outlook both let you grant delegate access, so the assistant signs in as themselves. On a Google Workspace account the delegate must belong to your organization, so an outside assistant needs an account in your domain first. Personal Gmail accounts can add up to 10 delegates. Never send a password by email or chat."
   - q: "How often should an assistant check their executive's inbox?"
     a: "Four sorting sessions on a normal day suits many arrangements: early, late morning, after lunch and before the end of the day. Agree a separate channel, such as a phone call, for people who need the executive within the hour. If you support a trading desk, a newsroom or a public official, you will probably need to watch it more closely."
+quote: "If your executive keeps peeking at the inbox, try not to take it personally. I hired people to watch our support inbox and asked them to call me if something bad happened. Then I kept checking it anyway, compulsively, for quite a while. That was never about how good they were. I had to learn to let go."
+cta:
+  heading: "A first sort for someone else's inbox"
+  text: "BearlyMail scores each email from 0 to 100 and learns categories from the mailbox, so the brief starts from a ranked list. It can summarize long threads and draft replies too. A draft goes out only when a person presses send."
+  inline: "BearlyMail has a Follow Up view that lists the threads where someone owes the mailbox a reply, next to the starred items that need action. Ask your executive and your IT team before connecting any tool to a mailbox that is not yours."
 ---
 
 Email management for executive assistants depends on three things: labels that show who acts next, a one-page rulebook that says what you may answer or escalate, and a daily brief that lets your executive decide without opening the inbox. Set those up in the first week and refine them every Friday.
 
-This is a system for running an inbox that belongs to someone else. It covers the setup conversation, the labels, the brief, and the harder parts, such as writing in another person's voice and seeing things you would rather not.
+This page has all three ready to copy, plus the harder parts: writing in another person's voice, and seeing things you would rather not. If you have five minutes now, send your executive the seven questions below and ask for half an hour to go through them.
 
 ## Start with a 30-minute setup conversation
 
@@ -45,7 +50,7 @@ Two limits affect your day. In [Gmail](https://support.google.com/mail/answer/13
 
 ## The five-label protocol
 
-Most inbox systems fail between two people because the labels describe topics. Topics do not say whose turn it is. These do:
+Labels that describe topics, such as "Travel" or "Board", do not tell two people whose turn it is. These do:
 
 | Label | Meaning | Who moves it next |
 | --- | --- | --- |
@@ -80,6 +85,8 @@ The rulebook is one page. It protects both of you, because it settles in advance
 | Press | Holding reply, then phone the MD. |
 | HR, legal, medical, family | Leave unopened. Tell the MD it arrived. |
 
+The last row runs on trust, because delegate access in Gmail will not stop you opening anything. Suggest that truly private mail goes to an address you cannot see.
+
 Add spending and time limits in numbers. "Small things" is not a rule. "Up to $300, or 30 minutes of the MD's time" is.
 
 ### Whose name do you write in?
@@ -94,14 +101,14 @@ If you draft in your executive's voice, they should press send. Collect ten of t
 
 ## Send a daily brief
 
-The brief is the most valuable thing you produce. Send it at the same time each day, before their first email session. Keep it to one screen:
+The brief is what lets your executive stay out of the inbox. Send it at the same time each day, before their first email session. Keep it to one screen:
 
-> **Brief, Tuesday 9 December**
+> **Brief, Tuesday 8 December**
 >
 > **Decide (3)**
 > 1. Harbor Hotel wants to extend the contract by a year at the same price. Reply by 5 pm today. *I suggest yes.*
 > 2. Two finalists for the office lease. Comparison attached. By Thursday. *I suggest B, it is closer to the station.*
-> 3. Panel invitation, 14 March. Clashes with the board pre-read. *I suggest no.*
+> 3. Panel invitation, 16 March. Clashes with the board pre-read. *I suggest no.*
 >
 > **Approve (2):** reply to Dr. Osei, thank-you note to the Lisbon team. Both are in 2-Approve.
 >
@@ -115,6 +122,8 @@ They can answer with "1 yes, 2 B, 3 no". The structure borrows from military wri
 
 Include a recommendation even when you are unsure. A wrong suggestion gets corrected quickly and teaches you how they think. "Handled" matters too, because an executive who cannot see your work will go back to checking the inbox.
 
+<!-- quote -->
+
 ## A day in the system
 
 | Time | Session |
@@ -127,9 +136,9 @@ Include a recommendation even when you are unsure. A wrong suggestion gets corre
 
 Between sessions, close the executive's mailbox and do the rest of your job. If you support more than one person, stagger the sessions and keep a separate rulebook for each. Never merge the labels.
 
-Follow-ups are where assistants save the most embarrassment. Give each item in 4-Waiting a date when you add it. The guide on [tracking emails you are waiting on](/blog/track-emails-waiting-for-reply/) covers the methods, and [gentle reminder emails](/blog/gentle-reminder-email/) has wording.
+Follow-ups are where a missed date becomes embarrassing for someone else. Give each item in 4-Waiting a date when you add it. The guide on [tracking emails you are waiting on](/blog/track-emails-waiting-for-reply/) covers the methods, and [gentle reminder emails](/blog/gentle-reminder-email/) has wording.
 
-BearlyMail can help with the first sort. It scores each email from 0 to 100, learns categories from the mailbox, and has a Follow Up view for threads where a reply is owed to you. It drafts replies too, and a draft is sent only when a person presses send. Check with your executive and your IT team before connecting any tool to someone else's mail.
+<!-- cta -->
 
 ## Scripts for awkward moments
 
@@ -145,7 +154,7 @@ BearlyMail can help with the first sort. It scores each email from 0 to 100, lea
 
 > I would rather she told you herself. I will ask her to reply.
 
-**You opened something private by mistake:** close it, tell your executive the same day, and add the sender to the "leave unopened" list. Saying so early costs you very little trust.
+**You opened something private by mistake:** close it, tell your executive the same day, and add the sender to the "leave unopened" list. It is far easier to hear from you today than to work out next month.
 
 ## Notes for virtual assistants
 

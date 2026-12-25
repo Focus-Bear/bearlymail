@@ -23,11 +23,16 @@ faq:
     a: "Usually not. An IBM study of 345 people found that filing email into elaborate folders did not make messages easier to find again than searching. One archive plus a way to mark the handful of emails that need action is enough for most people."
   - q: "How do I stop my inbox filling up again?"
     a: "Cut the inflow and set a small routine. Unsubscribe from lists you archived without reading, route automated notifications out of the inbox with a rule or filter, and clear new mail to the archive at one or two set times a day."
+quote: "When I'm clearing a backlog, new mail is the main hazard. So I skip the inbox and go straight to a link that shows only my starred emails. If I can't see what just arrived, I can't wander off to answer it."
+cta:
+  heading: "After the cleanup, sort new mail as it lands"
+  text: "The cleanup deals with old mail. BearlyMail works on what comes next: each message gets a priority score from 0 to 100, and starred to-dos have their own Action view. It runs on top of Gmail, Outlook or Zoho Mail."
+  inline: "The senders you keep will go on writing. BearlyMail sorts new mail into categories it learns from your inbox and holds the non-urgent messages for delivery two, three or four times a day at times you choose."
 ---
 
-If you have typed "clean up my inbox" into a search bar, the short answer is this: stop opening emails one at a time. Rescue the few recent messages that still need you, bulk-archive everything older than a cut-off date, and hand-sort only what is left. With that order, even an inbox holding years of mail becomes a one-afternoon job.
+"Clean up my inbox" is an afternoon's work, even with years of mail, if you stop opening emails one at a time. Star the few recent messages that still need you, clear the noisiest senders in bulk, archive everything older than 30 days, and hand-sort only what is left.
 
-The rest of this guide is the detailed version: four passes, about three hours, and steps that work in Gmail, Outlook and Apple Mail.
+The plan has four passes and takes about three hours. The steps cover Gmail, Outlook and Apple Mail.
 
 ## Before you start: three rules that make it fast
 
@@ -35,7 +40,7 @@ The rest of this guide is the detailed version: four passes, about three hours, 
 
 **Decide by group, not by message.** One decision per sender or per date range clears hundreds of emails. One decision per email clears one.
 
-**Skip the folder tree.** It is tempting to file as you go. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that filing email into elaborate folders did not make messages easier to find again than searching, and that the filing itself was inefficient. The study was about re-finding mail at one company, so it does not prove folders are useless for everything. It is still a good reason not to spend your afternoon building one. If you want a small structure later, see [the only email folders you need](/blog/email-folder-structure/).
+**Skip the folder tree.** It is tempting to file as you go. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that filing email into elaborate folders did not make messages easier to find again than searching. That was one company, and folders have other uses, but it is a good reason not to spend your afternoon building a tree. If you want a small structure later, see [the only email folders you need](/blog/email-folder-structure/).
 
 One caution before the plan. If this is a work account, check whether your employer has a retention policy before you delete anything in bulk. Archiving is the safe default.
 
@@ -62,6 +67,8 @@ The fear behind a full inbox is that something important is buried in it. Deal w
 
 You are marking, and the replies come later. A star or flag stays attached to the message, so you can pull the marked ones up again after the bulk steps that follow. In Gmail, the search `is:starred` lists them; in Outlook, a search folder for flagged mail does the same job.
 
+<!-- quote -->
+
 ### Pass 2: Sweep by sender (45 minutes)
 
 Sort or search your inbox by sender and look for the names that appear most. Expect most of them to be automated: shop promotions, social network alerts, app notifications, calendar noise, newsletters you stopped reading.
@@ -84,6 +91,8 @@ Two notes. Sweep is not available in classic Outlook for Windows, according to M
 
 Ten to fifteen senders is plenty. Stop when the timer rings. For client-specific detail, see [how to clean up your Gmail inbox](/blog/clean-up-gmail/) and [how to clean up your Outlook inbox](/blog/clean-up-outlook/).
 
+<!-- cta -->
+
 ### Pass 3: Cut by date (15 minutes)
 
 Pick a cut-off. Thirty days is a sensible default. If your work runs on long projects, use ninety. Then archive everything older than that in one move.
@@ -91,7 +100,7 @@ Pick a cut-off. Thirty days is a sensible default. If your work runs on long pro
 - **Gmail:** search `older_than:30d`, select all matching conversations and click Archive. The operator accepts `d`, `m` and `y` for days, months and years ([Gmail Help](https://support.google.com/mail/answer/7190?hl=en)). The search also returns mail that is already archived, so the count will look large. Archiving those again changes nothing.
 - **Outlook and Apple Mail:** sort the inbox by date, click the first message older than your cut-off, scroll to the bottom, shift-click the last one, and archive the selection.
 
-This is the step that feels reckless, so here is why it is reasonable. You already flagged the live items in pass 1. Anything older than a month that mattered has often been chased, resolved or overtaken by events. And if it does come up, it is one search away.
+This step feels reckless. If you are nervous, search the old mail for your manager, your main clients and the word "overdue" first, and star anything live. Whatever you miss is still one search away.
 
 If the backlog is so large or so stale that even this feels like too much, the more radical option is [email bankruptcy](/blog/email-bankruptcy/), which adds a short note to your contacts.
 
@@ -125,7 +134,7 @@ A cleanup does not last if the same volume keeps arriving. Before you close the 
 
 ## What to do in the next five minutes
 
-Open your inbox, sort or search by sender, and find the single sender with the most messages. Unsubscribe, select everything from them, and archive or delete it. That is pass 2 in miniature, and it will show you how quickly the count falls when you decide by group. Then block out an afternoon for the full plan.
+Open your inbox, sort or search by sender, and find the single sender with the most messages. Unsubscribe, select everything from them, and archive or delete it. That is pass 2 in miniature. Then block out three hours in your calendar for the full plan.
 
 More guides on digging out are in the [email overload](/blog/category/email-overload/) section.
 

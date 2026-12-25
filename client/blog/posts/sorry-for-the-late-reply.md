@@ -23,31 +23,36 @@ faq:
     a: "Try \"Thanks for your patience\", \"Thanks for bearing with me\", \"Coming back to this now\" or simply start with the answer. For a long gap, \"This got away from me, and I didn't want to leave it unanswered\" is honest without being heavy. Pick one and reuse it so you never have to compose it again."
   - q: "Why do I feel so guilty about replying late?"
     a: "Partly because you are probably overestimating how fast the sender expected an answer, a pattern researchers call the email urgency bias. Partly because the guilt itself makes the email unpleasant to open, so you avoid it and the delay grows. Sending a short reply is the quickest way out of both."
+quote: "My default answer to everything used to be \"Sure\", which is a very efficient way to end up owing people things. I've since found that people much prefer clarity to an empty promise. A late \"no, I can't\" is more use to them than a prompt \"leave it with me\" that goes nowhere."
+cta:
+  heading: "Keep the replies you owe in one place"
+  text: "Star an email in BearlyMail and it moves into an Action view, sorted by priority, instead of sinking under newer mail. It works on top of your existing Gmail, Microsoft 365 or Zoho Mail address."
+  inline: "For the ones where you know the answer but cannot face the wording, BearlyMail summarizes the thread and drafts a reply. You edit it down to the short version, and it goes only when you press send."
 ---
 
 If you are staring at an old email and typing "sorry for the late reply" for the third time, here is the short answer: send one line of acknowledgment, give the answer, and stop. A late reply is nearly always better than silence, and the person waiting may well have spent less time thinking about your delay than you have.
 
-The rest of this article explains why the guilt grows, what the research suggests about what senders expect, and exactly what to write, with examples sorted by how late you are.
+Copy this if you need to send something now: "Sorry for the slow reply. Yes, that works for me." Swap in your own answer. For longer gaps, there is [wording for replies that are weeks or months late](#example-wording-you-can-copy).
 
 ## Why "sorry for the late reply" is so hard to write
 
-The problem is a loop. An email goes unanswered for a few days. You start to feel bad about it. Now the message carries two tasks: the original question, and the awkwardness of explaining the gap. The email has become more unpleasant, so you avoid it for longer, which adds to the gap.
+An email goes unanswered for a few days. You start to feel bad about it. Now the message carries two tasks: the original question, and the awkwardness of explaining the gap. So you avoid it for longer, which adds to the gap.
 
-Procrastination researchers have a description that fits. Fuschia Sirois and Timothy Pychyl argue that [we delay tasks mainly to avoid the bad feelings they bring up now](https://eprints.whiterose.ac.uk/id/eprint/91793/), leaving the cost to our future selves. A large [meta-analysis by Piers Steel](https://pubmed.ncbi.nlm.nih.gov/17201571/) found that people procrastinate most on tasks that feel unpleasant and that they doubt they can do well.
+That fits what procrastination researchers describe. Fuschia Sirois and Timothy Pychyl argue that [we delay tasks mainly to avoid the bad feelings they bring up now](https://eprints.whiterose.ac.uk/id/eprint/91793/), leaving the cost to our future selves. A large [meta-analysis by Piers Steel](https://pubmed.ncbi.nlm.nih.gov/17201571/) found that people procrastinate most on tasks that feel unpleasant and that they doubt they can do well.
 
-A caveat: those are general findings about procrastination. No solid study specifically on avoiding email replies was found for this article. The pattern fits what many people describe, and it is offered as an explanation, not a measured fact about inboxes.
+Those are general findings. We found no solid study on avoiding email replies specifically, so treat this as a likely explanation.
 
-It does point to the fix. The reply got harder because it grew. Shrink it back to its original size, and it becomes sendable again. For more on why certain messages stall in the first place, see [email procrastination](/blog/email-procrastination/).
+It does point to a fix. The reply got harder because it grew, so shrink it back to its original size: answer the question they asked, in the number of lines you would have used on day one. For more on why certain messages stall in the first place, see [email procrastination](/blog/email-procrastination/).
 
 ## Do senders mind as much as you think?
 
-Probably less. The best evidence is indirect, and it helps to be clear about what it covers.
+Probably less, though the best evidence is indirect.
 
 In [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), Laura Giurge and Vanessa Bohns found that people receiving non-urgent work email overestimated how quickly senders expected a response. They called this the email urgency bias, and there is a full article on [how the email urgency bias works](/blog/email-urgency-bias/).
 
-That research is about expected speed for non-urgent messages. It did not test how senders feel about a reply that arrives three weeks late, and it would be a stretch to say it proves nobody minds. What it supports is narrower and still useful: the clock in your head runs faster than the clock in theirs. If your sense of "late" starts earlier than the sender's, then some of the replies you feel guilty about may not be late at all from where they sit.
+That research is about expected speed for non-urgent messages. It did not test how senders feel about a reply that arrives three weeks late, so it does not prove that nobody minds. It does suggest that your sense of "late" may start earlier than the sender's, and that some of the replies you feel guilty about may not look late to them at all.
 
-It also helps to remember what being the sender is like. You send a message, move on to forty other things, and think about it again when the reply arrives or when you need the answer. Unless you are blocked, you are seldom watching the clock.
+Think about what being the sender is like. You send a message, move on to forty other things, and think about it again when the reply arrives or when you need the answer. Unless you are blocked, you are seldom watching the clock.
 
 Real reply times do set a pace. In an analysis of [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704), more than 90% of replies were sent within a day. That figure covers only emails that got a reply, on a mostly personal mail service, with data from before 2015. So a reply that takes a week is slower than typical. Slower than typical is a long way from unforgivable.
 
@@ -55,7 +60,7 @@ Real reply times do set a pace. In an analysis of [2 million Yahoo Mail users](h
 
 ### The four-part late reply
 
-1. **Acknowledge in one line.** Seven words is plenty.
+1. **Acknowledge in one line.** "Sorry for the slow reply" is enough.
 2. **Answer the actual question.** This is what they wanted.
 3. **Add a date for anything you still owe.** "I'll send the figures by Wednesday."
 4. **Stop.** No second apology at the end.
@@ -106,6 +111,8 @@ This one earns a real apology: it names what happened, gives the answer, and say
 
 "Thanks for your patience" is a common alternative. Whether it lands better than "sorry" was not something the research behind this article covers, so choose the one that sounds like you.
 
+<!-- quote -->
+
 ### What to leave out
 
 - **The long explanation.** "Things have been so hectic with the reorganization and then I was out sick and then..." adds reading time and asks the other person to reassure you.
@@ -115,7 +122,7 @@ This one earns a real apology: it names what happened, gives the answer, and say
 
 ## A 15-minute session to clear your overdue replies
 
-If one overdue reply has turned into nine, do them together. One sitting is easier than nine separate acts of courage.
+If one overdue reply has turned into nine, do them in batches of 15 minutes. One sitting takes less nerve than nine separate ones.
 
 1. **List them.** Search your inbox for the messages you have been avoiding and star or flag each one. Stop at ten.
 2. **Sort by cost.** Put the ones where someone is blocked, or where money or a deadline is involved, at the top.
@@ -126,11 +133,13 @@ If one overdue reply has turned into nine, do them together. One sitting is easi
 
 A holding reply counts as a reply. It tells the other person they have been heard and gives them a date, which is most of what they were missing. Saved wording for common situations makes this faster still, and there is a set in [email reply templates](/blog/email-templates-for-common-replies/).
 
+<!-- cta -->
+
 ## When a late reply is not enough
 
 - **When the delay had consequences.** Use the fuller apology above, and consider a phone call. Some repairs are easier in conversation than in a paragraph.
 - **When the channel was wrong for the urgency.** If someone needed an answer the same day and you were slow, agree a faster route with them for next time.
-- **When it keeps happening with the same person.** A pattern needs a change of system, not better apologies. Tell them your normal reply window, or suggest a weekly call that replaces the thread.
+- **When it keeps happening with the same person.** A pattern needs a change of system, not better apologies. Tell them your normal reply window ("I answer email within two working days, so call if it's sooner"), or suggest a weekly call that replaces the thread.
 - **When the backlog is too big to answer.** With hundreds of overdue messages, individual apologies are not realistic. [Email bankruptcy](/blog/email-bankruptcy/) covers how to reset politely with a single message.
 
 ## How to need the apology less often

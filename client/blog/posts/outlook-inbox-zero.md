@@ -23,15 +23,20 @@ faq:
     a: "Usually, yes. Focused Inbox splits the inbox into two tabs, so you have two lists to empty. If you like the split, treat Focused as the inbox you process several times a day, and clear Other in one quick pass at the end of the day. The mobile app has its own setting for it."
   - q: "Is inbox zero worth it in Outlook?"
     a: "It helps if you lose track of requests among mail you have already read. It is less useful if you keep a reliable task list already, or if sorting mail becomes a way to postpone harder work. Try it for two weeks. If the processing takes longer than the time it saves you searching and rereading, use a lighter system."
+quote: "Flagging is the fun bit. I can check and flag my way through an inbox quite happily. Then there's the pile of flagged emails, which has no novelty left and is the actual work. What helps me is a timer, because 'do this until it rings' is far less overwhelming than 'do all of this'."
+cta:
+  heading: "Give each email session a clear pile to work through"
+  text: "BearlyMail runs on top of your Outlook or Microsoft 365 account. New mail waits in a Triage view, and the emails you star move to a separate Action view sorted by priority, so undecided mail and owed work stay apart."
+  inline: "The awkward part of two or three passes a day is the mail that lands between them. BearlyMail holds non-urgent email until your next chosen delivery time and lets through high scorers and new replies on threads you starred."
 ---
 
 To reach inbox zero in Outlook, archive the backlog in one move, then give every recent message one decision: delete it, answer it, pass it on, or flag it for later. After the decision, archive it. The inbox then holds only mail you have not looked at yet, and the work you still owe lives on a task list.
 
-Two Outlook features carry most of the load: Quick Steps, which bundle several actions into one click or shortcut, and flags, which feed Microsoft To Do.
+Two Outlook features make this quick: Quick Steps, which bundle several actions into one click or shortcut, and flags, which feed Microsoft To Do. Allow 30 minutes for the first session.
 
 ## What inbox zero in Outlook means
 
-Merlin Mann popularized the term in [a series of articles in 2006](https://edbatista.com/2006/04/inbox_zero.html). The series was about processing mail to a decision and checking it in scheduled "dashes". It has since been read as a demand to answer everything all day long, which is a different and much more tiring thing. [Inbox Zero](/blog/inbox-zero/) covers the history and the method in general.
+Merlin Mann popularized the term in [a series of articles in 2006](https://edbatista.com/2006/04/inbox_zero.html). The series was about processing mail to a decision and checking it in scheduled "dashes". It has since been read as a demand to answer everything all day long, which is a much more tiring idea. [Inbox Zero](/blog/inbox-zero/) covers the history and the method in general.
 
 For Outlook, a practical definition is: **no message stays in the inbox after you have read it.** A message you flagged and archived counts as processed. So does one you deleted without replying.
 
@@ -41,13 +46,13 @@ Microsoft's own advice is close to this. Its [best practices guide for Outlook](
 
 Do not process 4,000 old messages one by one. Pick a cutoff, such as two weeks ago, select everything older and choose **Archive**.
 
-[Every Outlook account has access to an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), and archived mail remains searchable. If you remember an open request in the old pile, search for it and flag it.
+[Every Outlook account has access to an Archive folder](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), and archived mail remains searchable. Then search the archive for your manager and your two or three most important contacts, and flag any request that is still open.
 
 Want to thin the pile as you go, or low on storage? [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/) covers Sweep, Clean Up Conversation and Mailbox Cleanup.
 
 ## Step 2: Set up two Quick Steps
 
-[Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook) apply several actions to a message at once. Two are enough to start:
+[Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook) apply several actions to a message at once. Start with two:
 
 | Quick Step | Actions | Use it when |
 | --- | --- | --- |
@@ -94,21 +99,23 @@ Open the first message and ask one question: what does this need from me?
 4. **More than two minutes.** Use Later.
 5. **Nothing until a date.** In new Outlook and on the web, [snooze it](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) and it returns as new mail at the time you choose. Classic Outlook has no snooze for mail, so flag it with a date.
 
-Then take the next message, in order. Skipping the awkward ones is how they come to live in the inbox.
+Then take the next message, in order. If you are tempted to skip one because it is awkward, that is a Later: flag it and move on.
 
 Here is a made-up run of five messages:
 
 - A team newsletter: delete.
 - "Can you confirm Thursday at 2?": reply, Finished.
-- A contract to review by Friday: Later, due Friday.
+- A contract to review by Friday: Later, then set the due date to Friday.
 - A CC on a thread that is already settled: Finished.
 - A supplier question that belongs to finance: forward, Finished.
 
-Five messages, one real task, and an inbox with nothing in it. [The 4 Ds of Email Management](/blog/4-ds-of-email-management/) goes further into the hard cases.
+Five messages, one real task. [The 4 Ds of Email Management](/blog/4-ds-of-email-management/) goes further into the hard cases.
 
 ## Step 5: Work from the flag list
 
-This step decides whether the system holds. If you archive a flagged message and never open the flag list, you have only hidden the work.
+If you archive flagged messages and never open the flag list, you have only hidden the work. So give the list its own slot, separate from processing. A 25-minute block straight after your first email pass is a good start.
+
+<!-- quote -->
 
 With an account hosted by Microsoft, flagged messages appear in the [**Flagged email** list in Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook). Each one can be renamed, given a due date and added to My Day, and **Open in Outlook** takes you back to the message. In new Outlook and on the web, select **To Do** to see your lists without leaving the app.
 
@@ -116,24 +123,24 @@ Set it up so that you will trust it:
 
 - **Rename the task to the next action.** "Re: Re: Q1 numbers" becomes "Send Priya the Q1 total".
 - **Give it a date you mean.** A list where everything is due today tells you nothing.
-- **Look at it before the inbox each morning.** Yesterday's commitments come before today's arrivals.
+- **Look at it before the inbox each morning.** Pick the one item that has to happen today, then open your mail.
 - **Review it weekly.** Clear flags for anything finished or no longer needed.
 
 There are two limits: only flags in your primary mailbox sync, so shared mailboxes are left out, and when the list is first enabled it brings in at most 100 recently flagged messages from the last 30 days. [How to Turn an Outlook Email Into a Task](/blog/outlook-email-to-task/) has other routes.
 
 ## Step 6: Decide how often to empty the inbox
 
-You do not need to be at zero all day. Microsoft's guide suggests setting aside time to process mail, and Mann's early articles recommended scheduled sessions.
-
-A workable pattern is two or three passes a day. Research on fewer checks is mixed. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less stress in the week they were asked to check only three times a day. A [study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that those who naturally batched their email were less stressed. Pick a rhythm your colleagues can live with.
+You do not need to be at zero all day. Microsoft's guide suggests setting aside time to process mail, and Mann's early articles recommended scheduled sessions. Try two or three passes a day. Research on fewer checks is mixed. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less stress in the week they were asked to check only three times a day. A [study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that those who naturally batched their email were less stressed. Pick a rhythm your colleagues can live with.
 
 If your days are unpredictable, aim for zero once a week, on Friday afternoon for example, and let the inbox fill in between.
+
+<!-- cta -->
 
 ## Where inbox zero in Outlook goes wrong
 
 - **Too many folders.** If Finished asks you to choose among twenty folders, you will stop using it. One Archive folder and search is enough for most mail.
 - **Using read and unread as a to-do list.** One accidental click and the reminder is gone. Use flags.
-- **Sorting in place of working.** An empty inbox and an untouched flag list is no progress.
+- **Sorting in place of working.** If the inbox is empty and the flag list has not moved in three days, skip processing today and do two flagged items first.
 - **Too much mail that should never arrive.** If most of a session goes on newsletters and notifications, fix that first with [Outlook rules](/blog/best-outlook-rules/).
 - **It makes you anxious.** For some people the count becomes one more thing to fail at. A lighter system is a legitimate choice.
 

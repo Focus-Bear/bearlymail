@@ -23,11 +23,16 @@ faq:
     a: "Expect some extra checking at first. In one workplace study, some people interrupted themselves more once alerts were off. Give the urge somewhere to go: write the next check time on a note beside your screen, and close the email tab between checks. If you are still checking more after a week, turn one gentle alert back on."
   - q: "Should I turn off the unread badge too?"
     a: "Try it if the number pulls you in when you had no plan to read email. The badge makes no sound, but it is there every time you look at your phone. Leave it on if you rely on it as a reminder and would otherwise forget the inbox exists. A calendar reminder can do that job instead."
+quote: "I used to take real pride in clearing the Slack badge, which tells you how well those little numbers work on me. Email is the same loop. When I'm clearing a backlog I don't want to see the count at all, so I wrote a browser extension to hide it."
+cta:
+  heading: "Quiet by default, with a way in for what matters"
+  text: "BearlyMail scores every email from 0 to 100. Anything scoring 75 or more comes through immediately, along with new replies on threads you starred. Your alerts can stay off for the rest."
+  inline: "Turning off an alert does not stop the mail landing. BearlyMail holds non-urgent email and delivers it at the two, three or four times a day you choose, so there is less to find if you do peek."
 ---
 
-If ADHD and email notifications are a bad mix for you, turn things off in this order: sound and vibration, then pop-up banners, then the unread badge. Leave alerts on for a handful of people who truly cannot wait, and check everything else at set times. That takes about 15 minutes to set up.
+If ADHD and email notifications are a bad mix for you, turn things off in this order: sound and vibration, then pop-up banners, then the unread badge. Leave alerts on for a handful of people who truly cannot wait, and check everything else at set times. That takes about 15 minutes to set up. If you only have one minute, turn off the sound.
 
-The rest of this article covers what the research supports, how to run the audit, and the exact settings for Gmail, Outlook and Apple Mail. It is general information, not medical advice.
+This is general information, not medical advice.
 
 ## What does the research say about alerts and attention?
 
@@ -41,7 +46,7 @@ Three details usually go missing when it is quoted:
 
 Other work suggests an alert can cost you something even when you ignore it. In a [Florida State University experiment](https://www.eurekalert.org/news-releases/595284), receiving a phone notification hurt performance on a demanding attention task, although participants never looked at the phone. That was a lab task, again not a study of ADHD.
 
-We found no trial that tested email notification settings in adults with diagnosed ADHD. What we can say is that adults with ADHD score [moderately lower on average on working memory tasks](https://pubmed.ncbi.nlm.nih.gov/23688211/), and picking up your place after an alert asks you to remember where you were. It is a sensible reason to try fewer alerts, and a guess about how much they will help you.
+We found no trial that tested email notification settings in adults with diagnosed ADHD. Adults with ADHD do score [moderately lower on average on working memory tasks](https://pubmed.ncbi.nlm.nih.gov/23688211/), and picking up your place after an alert asks you to remember where you were. That is a sensible reason to try fewer alerts. How much it helps you is something only a trial week will show.
 
 ### Why "turn everything off" can backfire
 
@@ -49,7 +54,7 @@ Two studies argue for keeping some way in.
 
 In a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), those who got phone notifications in three daily batches reported lower stress and better mood than those who got them as usual. Those who got none at all saw few of those benefits and reported more anxiety and fear of missing out.
 
-In a [workplace field study](https://doi.org/10.1145/1718918.1718926), some people focused better with email alerts off, while others interrupted themselves more to check. You will not know which group you are in until you try.
+In a [workplace field study](https://doi.org/10.1145/1718918.1718926), some people focused better with email alerts off, while others interrupted themselves more to check. The one-week test at the end of this article is how you find out which group you are in.
 
 ## Run a 15-minute notification audit
 
@@ -73,7 +78,9 @@ Step 5 is the one people skip. Without it, silence can feel like something is be
 | 4 | Lock-screen previews | They greet you when you pick up the phone for something else | You need codes or bookings at a glance |
 | 5 | Unread badge | It is quiet but always there | It is your only reminder that email exists |
 
-Our ordering is practical judgment: loudest first. If five changes feel like too many, do the first one today and stop there.
+The order is our judgment, loudest first. If five changes feel like too many, do the first one today and stop there.
+
+<!-- quote -->
 
 ## Let only a few people through
 
@@ -81,7 +88,9 @@ A good exception passes two tests. The message would cause a real problem if you
 
 Typical exceptions are your child's school, one key client during a launch, or an automated outage alert. Newsletters, shipping updates and "you were mentioned" messages do not pass.
 
-Then tell the people on the list: "I check email at 9:30, 1:00 and 4:00. If something can't wait, call me." This gives them a faster route and gives you permission to close the inbox.
+Then tell the people on the list: "I check email at 9:30, 1:00 and 4:00. If something can't wait, call me." Now they have a faster route, and you have permission to close the inbox.
+
+<!-- cta -->
 
 ## The settings, app by app
 
@@ -116,8 +125,6 @@ Apple Mail has a true VIP feature, which makes it the easiest place to set up an
 On a managed work computer some options may be locked. A device-wide quiet mode is a useful substitute. In Windows 11, a [focus session](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) turns on do not disturb and hides taskbar badges until a timer ends. Start one from the clock on the taskbar.
 
 You can also change the environment. Close the email tab between checks. Put the phone in a drawer or another room while you do the task that matters most. Wear headphones if a colleague's pings carry.
-
-Some tools move the filtering upstream, so fewer messages reach you in the first place. BearlyMail holds non-urgent email and delivers it in batches at the two, three or four times a day you choose, while email scoring 75 or more out of 100 for priority comes through immediately. If you would like a no-cost version, the audit above plus calendar reminders gets you most of the structure.
 
 ## Where this advice does not fit
 

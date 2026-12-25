@@ -23,11 +23,16 @@ faq:
     a: "Yes. New Outlook and Outlook on the web have Sweep, Snooze and Pin, which classic Outlook does not support. Classic Outlook has client-side rules, Conversation Clean Up and fully custom Search Folders. Focused Inbox, color categories, flags and server-side rules work in both. If you see a File tab, you are usually in classic Outlook."
   - q: "Do Outlook rules work on my phone?"
     a: "Server-side rules run on the mail server, so mail arrives already sorted on every device, including your phone. Client-side rules, which exist only in classic Outlook for Windows, wait until classic Outlook is open on your computer. If a rule seems to work at your desk but not on mobile, it is probably a client-side rule."
+quote: "In the morning I usually don't have time for long replies, so I don't pretend I do. Anything that needs a considered answer gets a flag, and I come back to it later. To me a flag is an honest 'not now', and that beats a rushed reply."
+cta:
+  heading: "One view for new mail, one for what you owe"
+  text: "BearlyMail sits on top of your Outlook or Microsoft 365 account with three views: Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone."
+  inline: "Mail from people is the part rules cannot predict. BearlyMail gives each email a priority score from 0 to 100 and holds the non-urgent ones for delivery in batches at times you choose."
 ---
 
-The best way to organize an Outlook inbox for work is to keep the structure small and let the software do the repetitive part: use the built-in Archive folder and two or three working folders, set up rules for mail you can predict, flag whatever needs action from you, and find everything else with search. Add a short daily routine and the inbox stays a place where new mail gets a decision, instead of a place where mail is stored.
+The best way to organize an Outlook inbox for work is to keep only undecided mail in it. Use the built-in Archive folder plus three working folders (Reading, Notifications and CC), let rules fill those three, flag whatever needs action from you, and find everything else with search. Then clear the inbox in two or three ten-minute passes a day.
 
-This guide walks through that setup in order. Outlook now comes in several versions with different features, so each step says which version it applies to.
+The seven steps below set that up in order. Outlook comes in several versions with different features, so each step says which version it applies to.
 
 ## Step 1: Check which Outlook you are using
 
@@ -60,9 +65,9 @@ If your company still uses classic Outlook, nothing below forces a switch. Micro
 
 Most inbox mess comes from one missing decision: where does a message go once you have read it? If the answer is "it stays in the inbox", the inbox becomes storage, to-do list and reading pile at once.
 
-### Start with three or four folders
+### Start with four folders
 
-A structure that covers most office jobs:
+Besides the inbox itself, this covers most office jobs:
 
 | Folder | What goes in it |
 | --- | --- |
@@ -70,12 +75,13 @@ A structure that covers most office jobs:
 | Archive | Anything finished that you might want again |
 | Reading | Newsletters and long reads you chose to receive |
 | Notifications | Automated mail from tools (tickets, builds, calendars, HR systems) |
+| CC | Threads you are only copied on |
 
 Every Outlook account has access to [an **Archive** folder and an **Archive** button on the ribbon](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows), in both classic and new Outlook. Archived mail stays searchable, and in classic Outlook the Backspace key archives the selected message. On the web, right-click a message and select **Archive**. Archiving tidies the inbox but does not reduce your mailbox size, so if you are close to a storage limit you need to delete instead.
 
 ### Why not a folder per project?
 
-You can, and some jobs need it (more on that below). But the evidence for deep folder trees is weak. A [field study at IBM](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) followed 345 long-term users through more than 85,000 attempts to find old email. People who had built complex folder structures did use them, but that preparation was inefficient and did not make their searches more successful. Search and threading both supported more effective finding.
+You can, and some jobs need it. But the evidence for deep folder trees is weak. A [field study at IBM](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) followed 345 long-term users through more than 85,000 attempts to find old email. People who had built complex folder structures did use them, but that preparation was inefficient and did not make their searches more successful. Search and threading both supported more effective finding.
 
 Two limits are worth knowing. The study covered one email client at one company, and it measured refinding, so it says nothing about folders used as reminders. The fuller picture is in [Folders or Search?](/blog/email-folders-vs-search/).
 
@@ -85,7 +91,7 @@ Folders still earn their place when:
 - You must keep records for a client or matter and hand them over as a set.
 - A retention policy applies to a specific folder.
 
-If one of those describes you, add those folders and keep everything else flat.
+If one of those describes you, add those folders and keep everything else flat. If you already have forty folders, leave them where they are, stop filing into them, and archive from today. Search covers both.
 
 ## Step 3: Choose Focused Inbox or a single list
 
@@ -105,7 +111,7 @@ One related feature to skip: Copilot's "Prioritize my inbox". Microsoft's suppor
 
 ## Step 4: Set up rules for mail you can predict
 
-Rules act on mail as it arrives. Each one needs [a name, a condition and an action](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). The mail worth automating is the mail you could sort with your eyes closed: the weekly newsletter, the ticketing system, the threads you are only copied on.
+Rules act on mail as it arrives. Each one needs [a name, a condition and an action](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). If you could sort a message from the sender's name alone, it is a candidate.
 
 ### Create a rule from a message
 
@@ -127,25 +133,27 @@ On the web, go to **Settings > Mail > Rules** and select **Add new rule**.
 
 1. **Newsletters:** from each newsletter sender, move to Reading.
 2. **Tool notifications:** from each system address, move to Notifications.
-3. **CC-only mail:** where you are not on the To line, move to a "CC" folder that you check once a day.
+3. **CC-only mail:** where you are not on the To line, move to CC, with an exception for your manager.
 
 Two cautions. First, rules in new Outlook, on the web and in Outlook.com are server-side, so they run whether or not Outlook is open. Classic Outlook also allows client-side rules, which only run while classic Outlook is open on that computer. Second, new Outlook does not support rules for third-party accounts such as Gmail, Yahoo or iCloud. Ten ready-made recipes, and the details of server-side versus client-side rules, are in [10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/).
 
 Resist the urge to write a rule for everything. Mail from people should usually reach the inbox so that you make the decision.
 
+<!-- cta -->
+
 ## Step 5: Mark what needs action
 
-An organized inbox answers two questions at a glance: what kind of mail is this, and do I owe anyone anything?
+You want to see two things at a glance: what kind of mail this is, and whether you owe anyone anything.
 
-**Categories answer the first.** Color categories group related items, and a message can have more than one. In both new and classic Outlook, right-click a message, select **Categorize** and pick a category. Keep the list short (for example one per client, or one per type of work). Microsoft notes that [IMAP accounts do not support categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook).
+**Categories show the first.** Color categories group related items, and a message can have more than one. In both new and classic Outlook, right-click a message, select **Categorize** and pick a category. Keep the list short (for example one per client, or one per type of work). Microsoft notes that [IMAP accounts do not support categories](https://support.microsoft.com/en-us/outlook/mail/create-and-assign-color-categories-in-outlook).
 
-**Flags answer the second.** Flag any message that needs work from you. With an account hosted by Microsoft, flagged messages also appear as tasks in the **Flagged email** list in [Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), where you can add due dates and reminders. Only flags from your primary mailbox sync. Shared mailboxes are not supported.
+**Flags show the second.** Flag any message that needs work from you. With an account hosted by Microsoft, flagged messages also appear as tasks in the **Flagged email** list in [Microsoft To Do](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), where you can add due dates and reminders. Only flags from your primary mailbox sync. Shared mailboxes are not supported.
 
 A full scheme for both tools is in [Outlook Categories and Flags](/blog/outlook-categories-and-flags/).
 
 ## Step 6: Build views that show what matters
 
-Once mail is sorted and marked, a few views save you from scrolling.
+If you set up only one of these, make it the **Flagged for follow-up** Search Folder.
 
 - **Search Folders** are virtual folders that show matching mail without moving it. Useful types include **Unread mail**, **Flagged for follow-up** and **Mail sent directly to me**. In new Outlook: **File > Settings**, then **Mail > Search folders**, pick the account and select **Add search folder**. In classic Outlook: **Folder** tab, **New Search Folder**. [New Outlook offers predefined types only](https://support.microsoft.com/en-us/outlook/mail/use-search-folders-to-find-messages-or-other-outlook-items). Custom criteria need classic Outlook.
 - **Conversation view** groups a thread into one row. Most accounts have it on by default. In classic Outlook the switch is **View > Show as Conversations**. In new Outlook and on the web it is under **File > Settings > Mail > Reading Pane**.
@@ -154,31 +162,37 @@ Once mail is sorted and marked, a few views save you from scrolling.
 
 ## Step 7: Run a short daily routine
 
-Structure decays without a routine. Aim for about ten minutes a pass, and stop when the time is up.
+Put the passes in your calendar. Aim for about ten minutes each, and stop when the time is up.
 
 **Two or three times a day, process the inbox from the top:**
 
 1. Delete or archive anything that needs nothing from you.
-2. Reply now if the reply is short.
-3. Flag anything that needs real work, then archive it or leave it flagged in place. The flag is the reminder.
+2. Reply now if the reply takes under two minutes, then archive.
+3. Flag anything that needs real work, then archive it. The flag keeps it in your Search Folder and, for Microsoft-hosted accounts, in To Do.
 4. In new Outlook or on the web, [snooze mail](https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox) you cannot act on until a later date. It leaves the inbox and returns as new mail at the time you pick.
 
 **Once a day,** skim the CC and Notifications folders. Most of it can be marked read in bulk.
 
-**Once a week,** open the **Flagged for follow-up** Search Folder or the Flagged email list in To Do. Clear the flags you have finished, and decide what to do about the ones that have been sitting.
+**Once a week,** open the **Flagged for follow-up** Search Folder or the Flagged email list in To Do. Clear the flags you have finished, and for any that have sat for two weeks, do one of three things: book time for it, tell the sender it is not happening, or drop it.
+
+<!-- quote -->
 
 The decision rules behind steps 1 to 3 are in [Email Triage](/blog/email-triage/). If you want to take the routine all the way to an empty inbox, see [How to Reach Inbox Zero in Outlook](/blog/outlook-inbox-zero/).
 
 ## Where this setup falls short
 
-- **Very high volume.** If hundreds of messages from real people arrive each day, rules cannot sort them, because the senders and subjects are not predictable. That is a prioritizing problem more than an organizing one. BearlyMail is one tool aimed at it: it works on top of Microsoft 365 and Outlook accounts, gives each email a priority score from 0 to 100, and holds non-urgent mail for delivery in batches at times you choose.
+- **Very high volume.** If hundreds of messages from real people arrive each day, rules cannot sort them, because the senders and subjects are not predictable. That is a prioritizing problem more than an organizing one, and [how to prioritize emails](/blog/how-to-prioritize-emails/) is the better guide.
 - **Shared mailboxes.** Focused Inbox and To Do's Flagged email list do not work there. Teams usually need agreed folders and categories instead.
 - **Mixed accounts.** In new Outlook, a Gmail or other third-party account will not take Outlook rules, and IMAP accounts cannot use categories. Set up filtering with that email provider.
 - **A backlog.** This guide organizes mail from today onward. If thousands of old messages are already sitting there, clear them first with [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/).
 
 ## A setup you can finish today
 
-In order: confirm your Outlook version, create Reading and Notifications folders, decide on Focused Inbox, write three rules, flag what you owe, and add a Search Folder for flagged mail. Each of those is a few minutes of clicking. The routine is what keeps it working, so put the first two inbox passes on tomorrow's calendar before you close this tab.
+**In the next five minutes:** create the Reading, Notifications and CC folders, then right-click one newsletter and make your first rule.
+
+**Later today:** decide on Focused Inbox, add the other two rules, flag what you already owe, and create the Search Folder for flagged mail.
+
+**Before you finish:** put two ten-minute inbox passes on tomorrow's calendar.
 
 More guides are in the [Outlook category](/blog/category/outlook/).
 

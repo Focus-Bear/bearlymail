@@ -23,9 +23,14 @@ faq:
     a: "They can. Microsoft notes that in classic Outlook, if a rule moves a new message out of the default Inbox, you might not get a Desktop Alert for it. In new Outlook, people with a work or school account can turn on notifications for mail that a rule moves to another folder."
   - q: "How do I silence Outlook on my phone in the evening?"
     a: "Open the menu in Outlook mobile, then go to Settings, Notifications, Do not disturb, and choose the options you want. It is set per account, so repeat it for each one. Work accounts on Microsoft 365 enterprise can also use Quiet Time to mute Outlook and Teams across mobile devices on a schedule."
+quote: "I'm time blind, and standard calendar alerts are far too easy for me to ignore, so I use louder ones and add big buffers. That's why I'd never tell anyone to silence everything. Save the noise for things that happen at a set time. An email can sit there quietly until you get to it."
+cta:
+  heading: "Quiet without having to list every urgent sender"
+  text: "BearlyMail scores every email from 0 to 100. Anything at 75 or above comes through immediately, whoever sent it, and so do new replies on threads you starred. The rest waits for the next batch."
+  inline: "Outlook can mute the alert, but the mail still lands one message at a time. BearlyMail works with Microsoft 365 and Outlook accounts and delivers non-urgent email in batches at two, three or four times a day that you choose."
 ---
 
-To quiet Outlook notifications without missing anything urgent, turn off mail alerts on every device, keep calendar alerts on, and then let a short list of people back in. The phone app makes that last step easy, with an option to be alerted only for favorite people. On a computer it depends on your version of Outlook. The steps for each are below, starting with the quickest changes.
+To quiet Outlook notifications in the new Windows app, go to **View > View Settings > General > Notifications**, switch **Mail** off and leave **Calendar** on. Then set the phone app to alert you only for favorite people, so a short list of senders can still reach you. Classic Outlook and the web have different menus, covered below, and each device has to be done separately.
 
 ## Turn off Outlook notifications on your computer
 
@@ -53,13 +58,13 @@ For Outlook.com, go to **Settings > General > Notifications**. Under **Notify me
 
 ## Quiet Outlook notifications on your phone
 
-Phone alerts follow you to lunch, so they deserve the most attention. In Outlook for iOS and Android:
+Phone alerts follow you to lunch, so do this one even if you skip the rest. In Outlook for iOS and Android:
 
 1. Tap **Inbox** at the top of the screen to open the side panel.
 2. Tap **Settings**, then **Notifications & Sounds**, then **Mail**.
 3. Choose how you want to be notified. The setting applies per email account, so repeat it for each.
 
-According to Microsoft, [the default is to alert you only for Focused Inbox mail](https://support.microsoft.com/en-us/outlook/why-don-t-i-get-new-message-notifications). You can change that to all email or to favorite people. For most people who want fewer interruptions, favorite people is the setting to try first.
+According to Microsoft, [the default is to alert you only for Focused Inbox mail](https://support.microsoft.com/en-us/outlook/why-don-t-i-get-new-message-notifications). You can change that to all email or to favorite people. Try favorite people first.
 
 Menu labels differ slightly between Microsoft's own help pages (**Notifications** in one, **Notifications & Sounds** in another), so look for the closest match in your app version.
 
@@ -67,7 +72,7 @@ You can also switch Outlook alerts off completely in your phone's own settings, 
 
 ## Keep the urgent: alerts for the people who matter
 
-Most people can name fewer than ten senders whose email cannot wait a couple of hours. Write that list before touching the settings. It might include your manager, one or two clients, your child's school and an on-call address.
+Most people can name fewer than ten senders whose email cannot wait a couple of hours. Write that list before touching the settings, and ask of each name: when did they last email something that could not wait until lunch? The list might include your manager, one or two clients, your child's school and an on-call address.
 
 ### On your phone: favorite people
 
@@ -89,7 +94,7 @@ Microsoft lists both of those actions among the ones that make a rule [client-si
 
 ### In new Outlook: support is still arriving
 
-New Outlook handles this less neatly. Microsoft's comparison table lists the desktop alert rule action as "Rolling out", so you may or may not see it. With a work or school account, you can [turn on notifications for mail that a rule moves to another folder](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). That gives you a workaround: a rule moves your key senders to a folder called Priority, and you allow alerts for it.
+New Outlook handles this less neatly. Microsoft's comparison table lists the desktop alert rule action as "Rolling out", so you may or may not see it. With a work or school account, you can [turn on notifications for mail that a rule moves to another folder](https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook). That gives you a workaround: a rule moves your key senders to a folder called Priority, and you allow alerts for it. Send yourself a test before you rely on it, with your general Mail alerts switched off.
 
 If neither is available, rely on favorite people on your phone. The rule-building steps are in [the best Outlook rules](/blog/best-outlook-rules/).
 
@@ -106,9 +111,11 @@ If neither is available, rely on favorite people on your phone. The rule-buildin
 
 These are suggestions. If your job is to answer a support queue as it arrives, keep that mailbox loud and quiet the others.
 
+<!-- quote -->
+
 ## Mute Outlook for part of the day
 
-Sometimes you want alerts in general, just not for the next hour.
+If you would rather keep alerts and silence them for an hour or an evening, there are three ways.
 
 - **Windows 11 focus session.** Press **Windows key + N**, choose a length and select **Focus**. By default, this [turns on Do not disturb and hides taskbar badges and flashing](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows) until the session ends. You can review what you missed in the notification center.
 - **Do not disturb in Outlook mobile.** Go to **Settings > Notifications > Do not disturb** and pick an option. It is [set per account](https://support.microsoft.com/en-us/outlook/do-not-disturb-is-enabled-for-my-account-but-it-doesn-t-seem-to-be-working), so a work account can go quiet while a personal one stays on.
@@ -122,9 +129,9 @@ An alert can cost you something even when you ignore it. In a [Florida State Uni
 
 Total silence has a cost too. In a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), getting phone notifications in three daily batches was associated with lower stress and better mood, while switching them off entirely increased anxiety and fear of missing out. The study covered phone notifications in general, and people reported their own feelings.
 
-Together they support a middle course: few alerts, plus set times when you look. Two or three planned checks a day is a reasonable starting point, and [email batching](/blog/email-batching/) explains how to choose them.
+Neither study tested Outlook. Read together, they point to a middle course: few alerts, plus set times when you look. Start with two or three planned checks a day. The guide to [email batching](/blog/email-batching/) explains how to choose them.
 
-Some tools do the holding for you. BearlyMail, which works with Microsoft 365 and Outlook accounts, delivers non-urgent email in batches at two, three or four times a day that you choose, while email it scores as high priority comes through immediately. With Outlook alone, you get a similar effect by muting alerts and keeping to your own check times.
+<!-- cta -->
 
 ## If something still gets through (or nothing does)
 
@@ -132,7 +139,7 @@ Some tools do the holding for you. BearlyMail, which works with Microsoft 365 an
 
 **Alerts have stopped and you want them.** Microsoft's [troubleshooting page](https://support.microsoft.com/en-us/outlook/getstarted/outlook-notifications-aren-t-working) suggests looking at your Teams status, Windows Do not disturb, focus sessions and battery saver. If the notification control in Windows is grayed out, your administrator may have turned it off.
 
-**You check anyway.** Turning off alerts removes the prompt, and the habit can outlast it. That is a separate problem, covered in [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/).
+**You check anyway.** Turning off alerts removes the prompt, and the habit can outlast it. Close Outlook between checks for a week, and see [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/).
 
 ## Do this in the next five minutes
 

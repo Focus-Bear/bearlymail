@@ -20,23 +20,28 @@ faq:
     a: "Agree where different kinds of message belong, stop copying people by default, and replace status-update threads with a shared document or a short weekly summary. Then make replies optional for FYI messages. Each rule removes a category of email instead of asking people to process the same volume faster."
   - q: "Can a team ban email after hours?"
     a: "A team can agree not to expect replies outside working hours, and to schedule non-urgent messages for the next morning. Whether you can refuse contact is a legal question that depends on where you work. Australia and Ireland, for example, have formal right-to-disconnect arrangements, each with its own conditions."
+quote: "Most days I don't answer everything, and I had to learn to sit with that. What helps is knowing that if it were really urgent, they'd call. That only works if people know they're allowed to, so tell them. Out loud, more than once."
+cta:
+  heading: "For the email your agreement can't reach"
+  text: "Clients and vendors never signed your team's page. BearlyMail works on each person's own Gmail, Outlook or Zoho account, scores what comes in from 0 to 100, and sorts it into categories, so everyone can see which outside requests rank highest."
+  inline: "Once emergencies have their own channel, email can wait. BearlyMail delivers non-urgent email two to four times a day, at times each person chooses, and lets anything it scores 75 or more through immediately."
 ---
 
-Team email norms are a short set of written agreements about how your team uses email: how fast people reply, who gets copied, how subject lines are labeled, and what happens after hours. They cut inbox load by removing defensive email: the constant checking and wide copying people do when nobody has said what is expected.
+Team email norms are a short set of written agreements about how your team uses email: how fast people reply, who gets copied, how subject lines are labeled, and what happens after hours. They cut inbox load by removing the constant checking and wide copying people do when nobody has said what is expected.
 
-Below is a one-page agreement you can copy, the evidence that supports having one, and a way to introduce it without a policy war.
+There is a one-page agreement below to copy, along with the evidence for having one and a way to introduce it. If you have five minutes, send your team one question today: "If something is urgent, how should we reach each other?"
 
 ## Why do team email norms matter?
 
-Three findings explain why a written agreement does more than individual inbox habits.
+Three findings support writing the expectations down instead of leaving each person to fix their own inbox.
 
 **People overestimate how fast a reply is wanted.** Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails assumed senders wanted a faster answer than senders did. A brief note from the sender clarifying expectations reduced the effect. The experiments were mostly based on imagined scenarios, but the remedy they point to is cheap: say the expectation.
 
-**The expectation hurts more than the hours.** In a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), organizational expectations to monitor email after hours were associated with emotional exhaustion and lower work-life balance, and the time people actually spent on after-hours email was not the main driver. This is self-reported, correlational data, so treat it as a strong hint.
+**The expectation seems to matter more than the hours.** In a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), organizational expectations to monitor email after hours were associated with emotional exhaustion and lower work-life balance, and the time people actually spent on after-hours email was not the main driver. This is self-reported, correlational data, so treat it as a strong hint.
 
 **Individual fixes depend on the group.** A [one-month batching trial in a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) found that checking email in set blocks briefly reduced emotional exhaustion, especially for people with heavy inboxes and for those who believed instant responses were not expected in their organization. The benefit faded within two weeks.
 
-Researchers who studied mobile email among professionals described an ["autonomy paradox"](https://doi.org/10.1287/orsc.1120.0806): each person feels freer for being reachable anywhere, and collectively everyone's expectations of availability rise. Reversing that takes a group decision, which is what a team agreement is.
+Researchers who studied mobile email among professionals described an ["autonomy paradox"](https://doi.org/10.1287/orsc.1120.0806): each person feels freer for being reachable anywhere, and collectively everyone's expectations of availability rise. One person cannot reverse that alone.
 
 ## A team email agreement you can copy
 
@@ -64,9 +69,11 @@ One business day is a common default, and it is long enough that people can chec
 
 ### Clause 2: the urgent channel
 
-This is the clause that makes the rest safe. One reason to keep an inbox open all day is the fear of missing the one message that matters. If the team agrees that emergencies arrive by phone or direct message, the inbox can wait. Decide in advance what counts as urgent, with two or three examples from your own work.
+One reason to keep an inbox open all day is the fear of missing the one message that matters. If the team agrees that emergencies arrive by phone or direct message, the inbox can wait. Decide in advance what counts as urgent, with two or three examples from your own work, such as "a client cannot log in" or "the 2 pm meeting has moved to 11".
 
 Which channel suits which kind of message is covered in [email vs Slack](/blog/email-vs-slack/).
+
+<!-- quote -->
 
 ### Clause 3: cc and reply all
 
@@ -87,6 +94,8 @@ Tags let the reader sort before opening. Keep the set small, because six tags no
 
 Two habits make tags work. Put the request in the first sentence of the body, and keep to one topic per email so a thread can be closed. There is more on structure in [how to write shorter emails](/blog/how-to-write-shorter-emails/).
 
+<!-- cta -->
+
 ### Clause 5: after hours
 
 The agreement lets people write when it suits them and removes the expectation to read. That distinction matters for anyone with flexible hours or colleagues in other time zones. Gmail and Outlook can both send a message at a later time you choose, which keeps evening work from landing in other people's evenings.
@@ -99,7 +108,7 @@ Status threads generate replies, and replies generate more replies. Moving statu
 
 ## How to introduce the agreement
 
-A policy sent by email and never discussed will be ignored. A 30-minute conversation works better.
+Do not just email the agreement around. Book 30 minutes to talk it through.
 
 1. **Before the meeting**, ask everyone to note for three days which internal emails they did not need to receive and which made them feel they had to reply fast.
 2. **Open with the problem** in the team's own examples. Avoid presenting it as a productivity drive.
@@ -120,7 +129,7 @@ Managers set the real norm through what they do and what they reward. If you man
 
 ## Start this week
 
-Paste the agreement into a shared document, change the numbers to something you believe, and bring it to your next team meeting as a draft. Aim to agree on clauses 1 and 2 first. Those two alone let people close their inbox for an hour without worrying.
+Paste the agreement into a shared document, change the numbers to something you believe, and bring it to your next team meeting as a draft. If you run out of time, agree on clauses 1 and 2 and leave the rest for next month. Those two are what let people close their inbox for an hour.
 
 More articles on working with colleagues over email are in the [email at work](/blog/category/email-at-work/) section.
 

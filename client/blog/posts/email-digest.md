@@ -20,12 +20,17 @@ faq:
   - q: "What is the difference between a digest and a newsletter?"
     a: "A newsletter is written for a group of readers, and everyone receives the same thing. A digest is assembled from activity that already happened, such as posts in a group or changes to pages you follow, so its contents depend on your account. Some publishers call a round-up newsletter a digest, and the two words do overlap."
   - q: "Can Gmail or Outlook send me a digest of all my email?"
-    a: "This article did not find a built-in setting in either that turns your whole inbox into one digest email. You can get close by filtering low-priority mail into a label or folder and opening it once a day. Third-party services offer versions of this, including SaneBox, which sends a daily digest of unimportant unread mail."
+    a: "We did not find a built-in setting in either that turns your whole inbox into one digest email. You can get close by filtering low-priority mail into a label or folder and opening it once a day. Third-party services offer versions of this, including SaneBox, which sends a daily digest of unimportant unread mail."
+quote: "At one point I was subscribed to more than 500 newsletters and archived at least 50 emails a day without opening them. You'd think ignoring email would be free. It wasn't. Every one of them made me decide not to read it, and the deciding was what wore me out."
+cta:
+  heading: "For email that has no digest setting"
+  text: "BearlyMail sorts your email into categories it learns from your mail and can summarize long threads. It works on top of Gmail, Outlook and Zoho Mail, so your address stays the same."
+  inline: "BearlyMail applies the same idea to ordinary email. It doesn't merge messages into one, but it holds the non-urgent ones and delivers them together two, three or four times a day, while high-priority mail comes straight through."
 ---
 
 An email digest is one scheduled message that bundles updates you would otherwise receive separately. Instead of 30 notifications from a mailing list or a work app, you get a single email once a day or once a week. Many services offer a digest option in their notification settings, and where one does not exist you can build something close with a filter.
 
-Below: which mail belongs in a digest, how to switch it on in common work apps, and how to make your own.
+Pick your noisiest sender before you read on. By the end of the page you should be able to move it to a digest, a folder or the unsubscribe list.
 
 ## What an email digest is, and what it is not
 
@@ -37,7 +42,7 @@ The word covers three things that work differently.
 | Activity digest | A summary of what happened in an app | Confluence Daily Digest, Teams missed activity email |
 | Inbox digest | A list of low-priority mail you have not read | SaneBox Daily Digest |
 
-All three trade speed for calm. You learn about things later, and in return you decide when. That trade is good for most automated mail and bad for anything with a short deadline.
+In all three you learn about things later and with less interruption. That suits most automated mail and is bad for anything with a short deadline.
 
 A digest also differs from [email batching](/blog/email-batching/). With a digest, the sender combines the messages before they reach you. With batching, the messages arrive as normal and you choose to look at set times. They work well together.
 
@@ -57,6 +62,8 @@ Sort your recurring mail with three questions.
 | Dependency and code-scanning alerts | Production incidents | Product announcements from tools you left |
 
 The last column matters most. Before setting up a digest, spend five minutes on [unsubscribing safely](/blog/how-to-unsubscribe-from-emails/).
+
+<!-- quote -->
 
 ## How to turn on a daily email digest in common apps
 
@@ -90,7 +97,7 @@ If you already open Teams several times a day, the emails repeat what you have s
 
 ### Slack
 
-Slack can email you about mentions, direct messages and thread replies when you are not active. Those emails are already [bundled and sent every 15 minutes or once an hour](https://slack.com/help/articles/360042339754-Guide-to-email-notifications), depending on your preferences. Choose hourly, or turn them off if you have Slack on your phone. This is a short-interval bundle, so do not expect a daily round-up. The setting is in your Slack notification preferences.
+Slack can email you about mentions, direct messages and thread replies when you are not active. Those emails are already [bundled and sent every 15 minutes or once an hour](https://slack.com/help/articles/360042339754-Guide-to-email-notifications), depending on your preferences. Choose hourly, or turn them off if you have Slack on your phone. There is no daily round-up here, only short bundles. The setting is in your Slack notification preferences.
 
 ### Confluence
 
@@ -119,7 +126,7 @@ You repeat this for each category. Start with the one that sends you the most.
 
 ### GitHub
 
-GitHub's digest option is narrow. You can get a [daily or weekly digest of Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts) for up to 10 of your repositories. This article did not find a digest for issues and pull requests.
+GitHub's digest option is narrow. You can get a [daily or weekly digest of Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts) for up to 10 of your repositories. We did not find a digest for issues and pull requests.
 
 For those, reduce the flow at the source. In your [notification settings](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications), "Participating" and "Watching" are controlled separately, so you can keep email for conversations you are part of and drop it for repositories you only watch. The guide to [email for engineering managers](/blog/engineering-manager-email/) goes further.
 
@@ -139,21 +146,23 @@ For filter recipes, see [Gmail filters that sort your inbox](/blog/best-gmail-fi
 
 ### Tools that do it for you
 
-A few services apply the same idea to ordinary mail. SaneBox moves less important messages into separate folders and sends a [Daily Digest of unimportant unread mail](https://www.sanebox.com/). BearlyMail, the company behind this blog, takes a slightly different route: it holds non-urgent email and delivers it in batches two, three or four times a day at times you choose, while mail it scores as high priority comes straight through. You still get individual emails, only fewer arrivals.
+SaneBox moves less important messages into separate folders and sends a [Daily Digest of unimportant unread mail](https://www.sanebox.com/).
+
+<!-- cta -->
 
 ## Do digests reduce stress?
 
-There is no study of email digests that this article could find. The closest evidence is about batching, and it is encouraging with limits.
+We found no study of email digests. The closest evidence is about batching, and it is encouraging with limits.
 
 In a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), delivering phone notifications in three daily batches was associated with lower stress and better mood. Turning them off completely was associated with more anxiety and fear of missing out. A digest resembles the batched condition, since the information still comes and you know when.
 
 A [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) found that teams encouraged to batch email reported fewer interruptions and briefly less emotional exhaustion. The benefit faded within two weeks, so expect to maintain any setup like this.
 
-One further detail points the same way. A [2024 survey study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that communication-related emails received, not task-related ones, contributed to people feeling a high email load. Digests mostly remove the first kind.
+A [2024 survey study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that communication-related emails received, not task-related ones, contributed to people feeling a high email load. Digests mostly remove the first kind.
 
 ## When a digest makes things worse
 
-- **It gets too long to read.** A digest with 80 items is a chore. Follow fewer things instead of choosing a better format.
+- **It gets too long to read.** A digest with 80 items is a chore. Follow fewer pages, groups or repositories until you can skim it in two minutes.
 - **Replies get awkward.** Answering one message inside a 25-message digest can confuse the thread. If you contribute to a group often, take individual emails and filter them.
 - **You need a searchable record.** Individual messages are easier to find later than a line in a summary.
 - **You stop trusting it.** If a digest once hid something urgent, you will go back to checking the app all day. Move that category to immediate delivery and keep the rest.

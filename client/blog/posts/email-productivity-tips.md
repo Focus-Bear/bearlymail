@@ -18,14 +18,17 @@ faq:
   - q: "How can I be more productive with email at work?"
     a: "Work on three things in order. Cut incoming mail by unsubscribing, leaving old threads and muting conversations. Handle what remains in two to four sessions a day, sorting before you reply. Then write messages that need fewer rounds, with a clear request, a deadline and options to choose from. Start with the first, since it makes the other two easier."
   - q: "Do keyboard shortcuts really save time?"
-    a: "Each one saves a second or two, so the total depends on how much mail you process. The bigger benefit is rhythm: with your hands on the keyboard you can move through a list without stopping to aim a mouse at small buttons. Learn five or six for sorting and ignore the rest until you notice a need."
+    a: "A little, and the total depends on how much mail you process. The bigger benefit is rhythm: with your hands on the keyboard you can move through a list without stopping to aim a mouse at small buttons. Learn five or six for sorting and ignore the rest until you notice a need."
   - q: "How do I stop spending all day on email?"
     a: "Set a limit and give email a place in the day. Decide on a total, such as 60 minutes, split it into two or three sessions, and put those in your calendar. Close the inbox between them. If the limit never holds, measure where the time goes for a few days before you try to cut further."
+quote: "Keyboard shortcuts don't save me all that much time, if I'm honest. They make email feel faster, and feeling faster keeps me on task instead of wandering off. I only ever learned a few of them. That was enough."
+cta:
+  heading: "Keep track of replies without a separate list"
+  text: "BearlyMail puts starred to-dos in one view, sorted by priority, and threads where you are waiting on someone in another. It also drafts replies, and a draft is only sent when you press send."
+  inline: "Tips 10 to 13 are mostly sorting, and BearlyMail can do a first pass. It gives each email a priority score from 0 to 100 and files it into categories it learns from your mail. You still make the decisions."
 ---
 
-The email productivity tips that pay off most do one of three things: they reduce how much mail reaches you, they cut the number of times you open the inbox, or they save a round of back-and-forth. Clever tricks for typing faster come a distant fourth. The 21 tips below are grouped in that order, and each one can be started today.
-
-Do not adopt them all. Read through, pick three, and use those for two weeks.
+The email productivity tips that pay off most do one of three things: they reduce how much mail reaches you, they cut the number of times you open the inbox, or they save a round of back-and-forth. Tricks for typing faster matter less. Don't adopt all 21 tips below. Find your main problem in this table, pick three, and use them for two weeks.
 
 | If your main problem is | Start with |
 | --- | --- |
@@ -41,7 +44,7 @@ Do not adopt them all. Read through, pick three, and use those for two weeks.
 
 **2. Mute threads that no longer concern you.** In Gmail, select the conversation and press **m**, or choose **More > Mute**. [Replies then skip your inbox](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop) unless one is sent only to you or you are added to To or Cc. Outlook's version is **Ignore**, which is harsher: it [sends current and future messages in the thread to Deleted Items](https://support.microsoft.com/en-us/outlook/ignore-all-email-messages-in-a-conversation).
 
-**3. Send fewer emails.** Each one you send can come back as a reply. Before you hit send, ask whether the message needs an answer, a decision or a record. If it needs none of those, skip it. For quick questions to someone nearby, talk to them.
+**3. Send fewer emails.** Each one you send can come back as a reply. Before you hit send, ask whether the message needs an answer, a decision or a record. If it needs none of those, skip it. Ask quick questions in person when the other person is nearby.
 
 **4. Send recurring mail to its own folder.** Reports, tool notifications and newsletters follow patterns, so a filter can catch them. Build one filter each time you delete the same kind of message twice in a week. Many apps can also bundle their mail into a [digest](/blog/email-digest/).
 
@@ -68,6 +71,8 @@ Do not adopt them all. Read through, pick three, and use those for two weeks.
 **13. Turn big emails into tasks with a time.** "Reply to Dana's contract questions, Thursday 10:00" beats a star. [Lab experiments](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished goal can stop it nagging at you during other work.
 
 **14. Search instead of filing.** An IBM [study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that complex folder structures did not make messages any easier to find again than searching did. Archive everything into one place and use the search box.
+
+<!-- cta -->
 
 ## Write emails that end threads
 
@@ -97,17 +102,19 @@ Do not adopt them all. Read through, pick three, and use those for two weeks.
 
 That covers a full sorting pass. In Outlook, [Quick Steps](/blog/outlook-quick-steps/) do a similar job by combining several actions into one click.
 
+<!-- quote -->
+
 **21. Keep one list of what you are waiting for.** When you send something that needs an answer, record it: a label, a line in your task app, or a flag. Check the list once a week. Gmail's **Nudges** can also [suggest sent emails that may need a follow-up](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop), though you cannot count on it to catch everything. There is more in [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 
 ## Do email productivity tips actually save time?
 
-Some do, and few have been tested directly. It is fair to know which is which.
+Some do, and few have been tested directly. Here is how the 21 divide.
 
 - **Reasonably supported:** searching instead of elaborate filing, stating your reply expectations, and cutting notifications during demanding work. Each rests on at least one study linked above.
 - **Mixed:** checking in batches. Some studies found lower stress and others found none. The benefit seems to depend on the person and on how quickly colleagues expect replies.
 - **Common sense, not research:** shortcuts, templates, short emails, unsubscribing three at a time. They are cheap to try, and you can tell within a week if they help.
 
-One study is worth remembering when you feel guilty about inbox time. Barley and colleagues found that [more time on email went with feeling overloaded, but getting through more of it went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). Clearing mail is not wasted effort. The trouble starts when it spreads across the whole day.
+One study is worth remembering when you feel guilty about inbox time. Barley and colleagues found that [more time on email went with feeling overloaded, but getting through more of it went with feeling better able to cope](https://doi.org/10.1287/orsc.1100.0573). Clearing mail is not wasted effort.
 
 ## Which tips to skip
 
@@ -118,7 +125,9 @@ One study is worth remembering when you feel guilty about inbox time. Barley and
 
 ## Pick your three
 
-Look back at the table at the top, find your main problem, and choose three tips. Write them on a sticky note where you do email. In two weeks, keep whatever you are still doing without the note and swap out the rest.
+Write your three tips on a sticky note where you do email. In two weeks, keep whatever you are still doing without the note and swap out the rest.
+
+If you have five minutes now, use them on tips 1 and 7: unsubscribe from the last three newsletters you ignored, then turn off mail alerts on your phone for everyone but a few people.
 
 If your problem is total hours more than technique, go to [email time management](/blog/email-time-management/) next. The [focus and batching](/blog/category/focus-and-batching/) section has the rest.
 

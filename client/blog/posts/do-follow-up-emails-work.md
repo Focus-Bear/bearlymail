@@ -21,11 +21,16 @@ faq:
     a: "One polite follow-up is normal in most workplaces, and many people are grateful for it because they meant to reply. It becomes rude when messages arrive too close together, when the tone blames the reader, or when someone has already said no. Adding something useful each time keeps it courteous."
   - q: "Is it true that 80% of sales take five follow-ups?"
     a: "I could not find a primary source for that claim, so I would not rely on it. Figures like this are repeated across sales blogs without a study, a sample or a date attached. If a statistic about follow-ups does not link to its original data, treat it as folklore."
+quote: "What I've found is that people much prefer a clear answer to an empty promise, even when the clear answer is no. So if you're chasing me, make no easy to say. You'll hear it sooner, and we can both stop thinking about it."
+cta:
+  heading: "Know which threads still need a follow-up"
+  text: "BearlyMail keeps the threads where you are waiting on someone in a Follow Up view, apart from new mail and your own to-dos. You can see who has gone quiet, then decide to nudge once more, call, or let it go."
+  inline: "A limit of two follow-ups only works if you know which threads are still open. BearlyMail gathers the ones where you are waiting on someone into a single Follow Up view."
 ---
 
-Do follow up emails work? Yes, modestly. In the studies that exist, one follow-up brings in a meaningful number of extra replies, and a second brings in fewer. Reminders also annoy some people. Almost all of this evidence comes from surveys, charity appeals and cold outreach, so it gives you a direction for everyday work email and no exact numbers.
+Do follow up emails work? Yes, modestly. In the studies that exist, the first follow-up brings in a useful number of extra replies, the second adds roughly half as many, and some readers get annoyed along the way. For most work requests, that points to one or two follow-ups, then a phone call or a clear close.
 
-This article sets out what the data shows, where it runs out, and a sensible way to act on it.
+Almost all of this evidence comes from surveys, charity appeals and cold outreach. It gives you a direction for everyday work email and no exact numbers.
 
 ## The evidence at a glance
 
@@ -36,7 +41,7 @@ This article sets out what the data shows, where it runs out, and a sensible way
 | [Danish charity experiment, 2016](https://repec.econ.au.dk/repec/afn/wp/16/wp16_03.pdf) | Fundraising email to past donors | More donations and more unsubscribes | Few donors in either group |
 | [Backlinko and Pitchbox, 2019](https://backlinko.com/email-outreach-study) | Cold outreach email | 8.5% replied to one message, 17.1% within three | Vendor data, not an experiment |
 
-Four sources is a short list. I looked for a controlled study of follow-ups between colleagues, or between a business and its clients, and did not find one.
+That is a short list. I looked for a controlled study of follow-ups between colleagues, or between a business and its clients, and did not find one.
 
 ## Do follow-up emails work in controlled studies?
 
@@ -50,7 +55,7 @@ The cleanest numbers come from people who send surveys for a living. In a [study
 
 So most of the people who eventually answered did so after a reminder. One caution: everyone who had not answered got the reminders, so we cannot tell how many late responders would have replied anyway.
 
-Randomized trials deal with that problem, and there are fewer of them. A [2023 Cochrane review](https://doi.org/10.1002/14651858.MR000008.pub5) pooled two trials with 582 participants that compared an email or text reminder with no reminder, for questionnaires sent by post. The odds of a final response were higher with a reminder (odds ratio 1.60, 95% confidence interval 1.10 to 2.33). The early response figures were too uncertain to call. That supports the idea that reminders help. It is a small base for a big claim.
+Randomized trials deal with that problem, and there are fewer of them. A [2023 Cochrane review](https://doi.org/10.1002/14651858.MR000008.pub5) pooled two trials with 582 participants that compared an email or text reminder with no reminder, for questionnaires sent by post. The odds of a final response were higher with a reminder (odds ratio 1.60, 95% confidence interval 1.10 to 2.33). The early response figures were too uncertain to call. Reminders helped, on a small base.
 
 ### A charity experiment, and the hidden cost
 
@@ -63,7 +68,7 @@ According to the [2016 working paper](https://repec.econ.au.dk/repec/afn/wp/16/w
 
 The [published version](https://doi.org/10.1016/j.jpubeco.2017.11.005) calls this the hidden cost of nudging. You see the extra replies a reminder brings. You do not usually see the people who decided to stop reading you.
 
-Your colleagues cannot unsubscribe. They can start skimming your emails, which is harder to notice.
+Your colleagues cannot unsubscribe. They can start skimming your emails, and you will not get a report about it.
 
 ## What does the vendor data say?
 
@@ -83,7 +88,7 @@ This is where the claim that "one follow-up gets 65.8% more replies" comes from.
 - A reply can be "please stop."
 - Pitchbox sells software that sends follow-ups.
 
-Still, look at the shape. In both the Norwegian survey and the outreach data, the second follow-up added a little over half of what the first one did. Two datasets are not a law, but the pattern of shrinking returns is what you would expect.
+Still, look at the shape. In both the Norwegian survey and the outreach data, the second follow-up added a little over half of what the first one did. Two datasets are not a law. They are a decent reason to put your effort into the first follow-up and expect less from each one after it.
 
 ## What nobody knows
 
@@ -119,6 +124,8 @@ These numbers are my judgment, not findings. Adjust them to the relationship. Fo
 
 If you send marketing or sales email, the law where your recipients live may also set rules about consent and opting out. Check those before you automate anything.
 
+<!-- cta -->
+
 ## Follow-up etiquette that keeps goodwill
 
 1. **Read the thread first.** They may have answered, or asked you something.
@@ -148,6 +155,8 @@ A close:
 >
 > I haven't been able to confirm a date, so I've released the trainer. If you want to pick it up next quarter, reply here and I'll rebook.
 
+<!-- quote -->
+
 For more situations, [following up after no response](/blog/follow-up-email-after-no-response/) has a full set, and [gentle reminder emails](/blog/gentle-reminder-email/) looks at softer phrasing.
 
 ## When to stop following up
@@ -159,16 +168,16 @@ Stop when any of these is true:
 - You would not act differently if they replied.
 - Another person or another route can give you the answer.
 
-Stopping is easier when you have a record of what you are waiting for, because then letting go is a decision. [How to track emails you're waiting on](/blog/track-emails-waiting-for-reply/) explains how to keep that list. BearlyMail has a Follow Up view that gathers the threads where you are waiting on someone, which does the same job.
+Stopping is easier when you have a record of what you are waiting for, because then letting go is a decision. [How to track emails you're waiting on](/blog/track-emails-waiting-for-reply/) explains how to keep that list.
 
 ## What to do with this today
 
 1. Pick one email you sent last week that still needs an answer.
 2. Check the thread, then write a follow-up shorter than the original, with one question and a date.
 3. Decide now what you will do if it gets no reply: call, ask someone else, or close it.
-4. Put that date in your calendar and stop thinking about it until then.
+4. Put a check date in your calendar, two or three business days out, and leave it alone until then.
 
-One good follow-up is well worth sending. A fifth rarely is. The rest of the series is in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+The rest of the series is in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 

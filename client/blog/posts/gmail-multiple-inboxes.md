@@ -23,6 +23,11 @@ faq:
     a: "No, though the name suggests it. Multiple inboxes splits one account into panels. To read mail from a second account you add that account to Gmail separately. You can still use a panel to group mail sent to one particular address, with a search such as deliveredto:username@example.com, if that mail already arrives in this mailbox."
   - q: "What is the difference between Priority Inbox and Multiple inboxes?"
     a: "Priority Inbox gives you ready-made sections, such as Important and unread or Starred, plus sections based on your labels. Multiple inboxes lets you write any search for each panel, so it is more flexible and takes more setup. Priority Inbox also works in the phone app, while Multiple inboxes is for the computer."
+quote: "When I'm clearing a backlog I skip the inbox and go through a link straight to my starred mail. If I can see new messages landing, I'll read those instead. New email is shiny. The one I starred last week is just work."
+cta:
+  heading: "The same dashboard, already built"
+  text: "BearlyMail works on top of Gmail and scores each email from 0 to 100, so its Action view is a list in priority order. It is a paid app and Multiple inboxes comes free with Gmail, so try the panels first if you are happy to do the sorting."
+  inline: "BearlyMail has a Follow Up view for threads where you are waiting on someone, beside Triage for new mail and Action for starred to-dos. There are no panel searches to write."
 ---
 
 Gmail multiple inboxes is an inbox type that puts extra panels on your inbox page, each showing the results of a search you write. Set up three of them (what you need to do, what you are waiting for, and what you want to read) and your inbox page becomes a dashboard. To turn it on, open Gmail on a computer, click **Settings**, choose **Multiple inboxes** next to "Inbox type", then click **Customize**.
@@ -63,6 +68,8 @@ Google suggests something close to this itself. Its [Learning Center](https://su
 
 You could use an `action` label instead, and Google's version does. Stars are quicker: one click on the message, or `s` on the keyboard, and it shows up in the panel. The Starred view is also easy to reach on your phone, where the panels do not exist. Choose the label if you already use stars for something else.
 
+<!-- quote -->
+
 ## Using the dashboard every day
 
 A dashboard only helps if mail moves through it. The key habit is archiving. When an email has a star or a label, it appears in its panel, so it no longer needs to sit in the main inbox as well. Try it on one message first: star it, archive it, and check that it still shows under Action.
@@ -87,7 +94,7 @@ The single keys need [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/)
 | 4:30, 20 minutes | Main inbox, then Action | Final sort, unstar what is finished |
 | Friday, 10 minutes | All three panels | Clear anything that has gone stale |
 
-Adjust the times to your own job. The part to keep is the order: sort first, then work from a panel. Doing both together is how an hour disappears. For more on the sorting pass, see [email triage](/blog/email-triage/).
+Adjust the times to your own job. The part to keep is the order: sort first, then work from a panel. Mix the two and a 20-minute sort turns into an hour. For more on the sorting pass, see [email triage](/blog/email-triage/).
 
 ## More searches worth a panel
 
@@ -119,7 +126,7 @@ Do this for reading material only. Mail that needs a decision should pass in fro
 
 ## The Waiting panel is the one people skip
 
-Most people track what they must do. Fewer track what they are owed, which is how a quote you asked for in March gets remembered in May. A Waiting panel costs one label per sent request.
+Most people track what they must do. Fewer track what they are owed, which is how a price you asked for in March gets remembered in May. A Waiting panel costs one label per sent request.
 
 Two habits keep it useful:
 
@@ -127,6 +134,8 @@ Two habits keep it useful:
 2. **Remove the label when the answer arrives.** Otherwise the panel fills with finished threads and you stop trusting it.
 
 Gmail cannot do the second part for you. The label stays until you take it off, even after the person replies. For other approaches, see [how to track emails you are waiting on](/blog/track-emails-waiting-for-reply/).
+
+<!-- cta -->
 
 ## Where Gmail multiple inboxes falls short
 
@@ -136,7 +145,7 @@ Gmail cannot do the second part for you. The label stays until you take it off, 
 
 **Panels are easy to add and easy to ignore.** Five panels on one page is a wall of email. If you have not acted on a panel in two weeks, remove it.
 
-**You do the sorting.** The panels show what you have starred and labeled, and nothing decides that for you. If the sorting is the part that wears you out, a different kind of tool may suit you better. BearlyMail, which publishes this blog, has comparable Triage, Action and Follow Up views on top of Gmail, and scores each email's priority from 0 to 100 so the first sort is done for you. It is a paid app, while Multiple inboxes comes with Gmail, so try the free version of the idea first.
+**You do the sorting.** The panels show what you have starred and labeled, and nothing decides that for you. If the sorting is the part that wears you out, another panel will not fix it. Send more of the predictable mail to filters, or look at a tool that ranks mail for you.
 
 ## Set it up now, judge it in two weeks
 
@@ -145,6 +154,8 @@ Gmail cannot do the second part for you. The label stays until you take it off, 
 3. Label the threads where you are waiting on someone.
 4. Archive those emails, so that they live only in their panels.
 5. Use the dashboard for two weeks before changing any searches.
+
+If you only have five minutes, do steps 1 and 2 with the Action panel alone.
 
 If the Action panel keeps growing, the layout is not the problem: you are taking on more than you can finish, and some of those stars need a "no" or a later date. You will find more setups in the [Gmail category](/blog/category/gmail/).
 

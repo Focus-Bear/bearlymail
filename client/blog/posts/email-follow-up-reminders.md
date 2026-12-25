@@ -21,11 +21,16 @@ faq:
     a: "Partly. Apple Mail resurfaces a sent email after three days without a response, and Gmail suggests emails to follow up on, but neither lets you set the date for one message. Add-ons and paid email apps such as Boomerang, SaneBox and Superhuman Mail offer reminders that depend on whether a reply arrived."
   - q: "How many follow-up reminders should I set?"
     a: "Set one per email, and only for emails where something goes wrong if you hear nothing. If you set a reminder for every message, you will start dismissing them without reading. When a reminder appears, act on it, move it once to a specific date, or decide to let the matter drop."
+quote: "My old system was to snooze everything until Monday. It seemed very sensible right up until Monday, when it all came back at once and I was flooded. These days I spread the snoozes across the week. Future me is still annoyed, but in smaller portions."
+cta:
+  heading: "Fewer reminders to set by hand"
+  text: "BearlyMail scores new email for priority and holds the non-urgent mail for set delivery times, so the things you need to chase have less to compete with. Replies on threads you have starred come through immediately."
+  inline: "If setting a reminder on every request is the step you keep skipping, BearlyMail has a Follow Up view that gathers the threads where you are waiting on someone, whether or not you set a date."
 ---
 
 The quickest email follow up reminder is one your mail app already has: snooze the thread in Gmail, flag it with a date in Outlook, or leave Follow Up Suggestions on in Apple Mail. Set it in the same minute you press send. Add a paid tool only if you need reminders that appear solely when nobody has replied.
 
-Tools are half of it. The other half is a small habit that decides which emails get a reminder and what you do when one appears.
+Most emails do not need one. Save reminders for requests where silence would cost you something, and pick a date that still leaves time to act.
 
 ## Which reminder should you use?
 
@@ -67,7 +72,7 @@ Snooze runs on the clock, so read the latest message in the thread before you ch
 - **New Outlook and web:** select the email, choose **Flag/Unflag**, and pick when you want to be reminded. See everything flagged with **Filter**, then **Flagged**.
 - **Classic Outlook:** while you write the email, go to the **Message** tab and choose **Follow Up** in the Tags group. The choices include Today, Tomorrow, This Week, Next Week and Custom.
 
-The classic version has the best timing of the lot, because you set the reminder before you press send.
+The classic version has the best timing of the lot: the reminder is set before the email leaves.
 
 If you use Microsoft To Do with a Microsoft-hosted account, [flagged emails can appear there in a Flagged email list](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook), where you can rename the task and add a due date. For a fuller setup, see [Outlook categories and flags](/blog/outlook-categories-and-flags/).
 
@@ -89,9 +94,9 @@ The built-in options share a gap. You can have a reminder on your own date, or a
 - **SaneBox** works with most email accounts and has reminders for messages that get no reply by a time you set. A [company blog post](https://blog.sanebox.com/2026/) gives its starting price as $7 a month.
 - **Superhuman Mail** is a full email app for Gmail and Outlook that includes reminders if nobody replies by a chosen date. It [starts at $25 per user a month](https://superhuman.com/plans/mail), billed annually, so it makes little sense for reminders alone.
 
-BearlyMail takes a different approach. Its Follow Up view gathers the threads where you are waiting on someone, so there is a list to look at even when you did not set a reminder.
-
 Before you pay, try the free route for two weeks and count how often you missed something. Someone who chases three people a week does not need a tool. Someone who chases thirty might. Any add-on also needs access to your mailbox, so read its privacy policy and check whether your employer allows it.
+
+<!-- cta -->
 
 ## The habit: decide at the moment you send
 
@@ -125,7 +130,9 @@ Pick one time, such as the end of your morning email session. For each reminder:
 3. If not, follow up now, or try another route such as a call.
 4. If it no longer matters, let it go.
 
-Moving a reminder to a later date is allowed once. If the same one appears a third time, the problem is a decision you are avoiding.
+Allow yourself to move a reminder once. If it comes back a second time and you still want to push it, there is a decision underneath that you are avoiding. Call, ask someone else, or drop it.
+
+<!-- quote -->
 
 ## What to send when the reminder appears
 
@@ -152,7 +159,7 @@ And a reminder tells you nothing about why someone went quiet. After two follow-
 3. Snooze it, flag it or add it to your calendar, with a date that leaves room to act.
 4. Turn on Gmail nudges or check Apple Mail's Follow Up Suggestions as a backstop.
 
-That takes less than five minutes, and it covers the email most likely to hurt you. More guides are in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
+That takes less than five minutes. More guides are in [replies and follow-ups](/blog/category/replies-and-follow-ups/).
 
 ## Sources
 

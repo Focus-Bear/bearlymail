@@ -20,20 +20,25 @@ faq:
     a: "On a computer, open a category or run a search, check the Select box above the list, then click the link offering to select every matching conversation. Click Delete. The messages stay in Trash for up to 30 days, so you have time to recover a mistake before they are removed for good."
   - q: "Will cleaning up Gmail free storage space?"
     a: "Only if you delete, and only once Trash and Spam are emptied. Archived mail still counts toward your storage. Google says figures can take 48 to 72 hours to update after a large deletion. To free space quickly, search for has:attachment larger:10M and remove big attachments first."
+quote: "When I'm clearing a backlog, the old mail isn't the problem. The new mail is, because it's shinier. So I hide it: I open a link that goes straight to my starred list, and I even wrote a browser extension to hide the unread count. That's how little I trust myself near a number."
+cta:
+  heading: "Your inbox is clean. Now slow the refill"
+  text: "BearlyMail will not bulk delete your old mail, but it can help with what arrives next. It sorts new email into categories learned from your inbox, scores each one, and holds the non-urgent mail for a few set times a day."
+  inline: "All of these tools deal with mail you already have or never wanted. For the legitimate email that keeps landing all day, BearlyMail does a different job: it ranks each message and delivers the non-urgent ones in 2, 3 or 4 batches."
 ---
 
-The best app to clean up Gmail, for most people, is Gmail itself. Its search, bulk select and Manage subscriptions tools are free and need no outside access to your mail. If you want more help, Clean Email is the broadest paid option, Mailstrom suits very large backlogs, and Leave Me Alone focuses on subscriptions.
+The best app to clean up Gmail, for most people, is Gmail itself. One search, `category:promotions older_than:1y`, plus bulk select can clear years of marketing mail in a few minutes, free and with no outside access to your account. If that is not enough, Clean Email is the broadest paid option, Mailstrom suits very large backlogs, and Leave Me Alone focuses on subscriptions.
 
-This guide starts with the free tools, because you should know what they do before paying. The app section is based on published features and pricing read on 25 December 2026, without hands-on testing. This blog is published by BearlyMail, an email client that sorts and holds mail. It is not a bulk clean-up app, so it is not on the list.
+The app section below is based on published features and pricing read on 25 December 2026, without hands-on testing. This blog is published by BearlyMail, an email client that sorts and holds mail. It is not a bulk clean-up app, so it is not on the list.
 
 ## Clean up Gmail for free first
 
-Set aside 20 minutes on a computer. The [bulk select option](https://support.google.com/mail/answer/7401?hl=en) described here is the step most people miss.
+Set aside 20 minutes on a computer, or five if you only do the first step. The part that is easy to miss is the [link that extends your selection](https://support.google.com/mail/answer/7401?hl=en) from the page you can see to every matching conversation.
 
 ### 1. Delete old mail in bulk
 
 1. Type a search in the Gmail search bar. A good first one is `category:promotions older_than:1y`.
-2. Scan the results. If you see something you need, narrow the search.
+2. Scan the first two pages of results. If you see something you need, such as receipts from a store, exclude that sender by adding `-from:store@example.com`.
 3. Check the **Select** box above the list.
 4. Click the link that offers to select every matching conversation.
 5. Click **Delete**.
@@ -50,6 +55,8 @@ Repeat with other groups. Useful searches include:
 | Old mail with attachments | `older_than:2y has:attachment` |
 
 Not sure you want to delete? Click **Archive** instead. The mail leaves the inbox and stays searchable, though it still counts toward storage.
+
+<!-- quote -->
 
 ### 2. Stop the senders you never read
 
@@ -70,7 +77,7 @@ The free route has gaps. Consider an app if:
 - you have several accounts, especially with different providers
 - your backlog is so mixed that search terms do not separate it well
 
-If none of those apply, save your money.
+If none of those apply, save your money. If you are unsure, do the free steps first and check the inbox again in two weeks. A backlog that stays gone does not need a subscription.
 
 ## The best apps to clean up Gmail compared
 
@@ -120,6 +127,8 @@ Free accounts can [clean up to 1,000 messages](https://clean.email/help/accounts
 
 **Pick it if** you want sorting and reply drafts as well as cleaning. For cleaning alone, it is more than you need.
 
+<!-- cta -->
+
 ## Privacy: what you trade for convenience
 
 A clean-up app cannot work without access to your mailbox, and mailboxes hold receipts, health messages and password resets. That does not make these apps unsafe. It does mean a few minutes of checking is sensible:
@@ -134,7 +143,7 @@ If the mailbox belongs to your employer, ask IT before connecting anything.
 
 ## Which one should you choose?
 
-Try the free steps today and see how much is left. For one account with a messy past, that is often the end of the project. If clutter keeps coming back, trial Clean Email. If the backlog runs to tens of thousands, consider a month of Mailstrom. If it is all newsletters, use Manage subscriptions, then Leave Me Alone if you need more.
+Run the promotions search today and see how much is left. For one account with a messy past, that may be the end of the project. If clutter keeps coming back, trial Clean Email. If the backlog runs to tens of thousands, consider a month of Mailstrom. If it is all newsletters, use Manage subscriptions, then Leave Me Alone if you need more.
 
 After the clean-up, spend five minutes on two or three [Gmail filters](/blog/best-gmail-filters/) so the same senders do not pile up again. More comparisons are in our [email tools section](/blog/category/email-tools/).
 

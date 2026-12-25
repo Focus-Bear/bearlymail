@@ -23,11 +23,16 @@ faq:
     a: "Avoid it for condolences, apologies, performance feedback, conflict, resignations, legal or medical matters, anything about money or contracts, and any message asking for passwords, payments or personal data. These need judgment, context the software does not have, or a visible sign that a person took the time to respond."
   - q: "How do I make an AI email reply sound like me?"
     a: "Decide the answer first and give the tool your points, not only the incoming email. Ask for a short reply with no opening pleasantries. Then change the first and last lines yourself, remove any phrase you would never say aloud, and add one specific detail that only you would know."
+quote: "If I'm about to type \"like I told you last time\", no draft is going to save that email. It's time for a call. I've misread situations before and criticized someone in chat who turned out to have a good reason. AI would only have helped me be wrong more politely."
+cta:
+  heading: "Get the draft and keep the send button"
+  text: "BearlyMail also scores incoming mail, so the messages most likely to need you come first, and its Follow Up view lists threads where you are waiting on someone. Works with Gmail, Outlook and Zoho Mail."
+  inline: "BearlyMail takes the draft-only side of this line. It prepares replies for you to check and edit, and a draft is only sent when you press send."
 ---
 
 Let AI draft your email replies, but read and send them yourself. An AI email reply works well when the message is routine and the answer is already known: confirming a time, sending a file, declining a sales pitch. Write the reply yourself when the message concerns a person's feelings, a relationship under strain, or a commitment you would have to honor.
 
-The line sits between drafting and sending, and between transactions and relationships. This guide gives you a way to sort real messages into those groups, the evidence on how recipients react, a check to run before you press send, and a short policy you can copy.
+If you have a draft open now, run [the 30-second check](#the-30-second-check-before-you-press-send) on it. If you are setting a rule for yourself or a team, there is a [six-line policy](#copy-this-policy) to copy at the end.
 
 ## Drafting and sending are different decisions
 
@@ -75,6 +80,8 @@ Three tie-breakers help with messages that sit between lanes:
 2. **Does the reply create an obligation?** A price, a deadline, an approval or an admission of fault belongs in amber at best.
 3. **Is the sender new, upset or unusually brief?** You have less context than the draft will pretend to have. Slow down.
 
+<!-- quote -->
+
 ### An example in each lane
 
 **Green.** A supplier asks whether you can move Thursday's call to 3 p.m. You know the answer. "Yes, 3 p.m. Thursday works. I'll update the invite." Letting a tool write that costs nothing.
@@ -116,7 +123,9 @@ Drafts improve when you make the decision and leave the wording to the tool. Pas
 
 > Draft a reply to the email below. My answer: [yes / no / not yet]. Points to include: [two or three facts]. Do not add facts, offers, dates or apologies that I have not given you. Under 80 words, plain tone, no opening pleasantries. If something I need to decide is missing, ask me instead of guessing.
 
-The last sentence matters most. Without it, many tools fill gaps with a plausible guess.
+The last sentence matters most. Without it, a tool may fill the gap with a plausible guess.
+
+<!-- cta -->
 
 ## AI email etiquette: common questions
 
@@ -138,7 +147,7 @@ Drafting removes the effort of wording. Often that is not what holds a reply up.
 
 Drafts can also slow you down: reading and editing three paragraphs takes longer than typing one line. And if you send the same reply every week, a [saved template](/blog/email-templates-for-common-replies/) is quicker and says the same thing every time.
 
-They can help when starting is the hard part. A rough version on screen gives you something to correct, which many people find easier than a blank box. BearlyMail, which publishes this blog, takes the draft-only approach for this reason: it prepares replies, and a draft is only sent when you press send.
+They can help when starting is the hard part. A rough version on screen gives you something to correct, which can be easier than facing a blank box.
 
 ## Copy this policy
 

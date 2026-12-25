@@ -21,11 +21,16 @@ faq:
     a: "Usually because your behavior looks like interest. Opening a sender's emails often is a signal, even if you only skim them. Hover over the importance marker to see the reason Gmail gives, then click the marker to change it. Repeating that for the same sender teaches Gmail your preference more clearly than ignoring the messages."
   - q: "How long does it take for AI to learn my email priorities?"
     a: "There is no standard figure, and vendors rarely publish one. A tool that analyzes past mail can start with a reasonable guess, while one that learns only from new mail needs time. Plan on correcting it daily for the first two weeks, then judge the results. Written instructions and sender rules work sooner than learned behavior."
+quote: "Blue star for urgent, yellow for lower priority: that was my system in Gmail, and it didn't tell me nearly enough. So I built a spreadsheet that scored flagged emails by sender and keyword, then raised the score the longer each one had waited. Old emails stop being shiny long before they stop mattering."
+cta:
+  heading: "A score for every email, and a line you can plan around"
+  text: "BearlyMail rates each message from 0 to 100 and learns categories from your mail. Its Action view lists your starred to-dos in priority order. It works on top of Gmail, Outlook and Zoho Mail."
+  inline: "In BearlyMail the line sits at 75. Email scoring 75 or more comes straight through, and non-urgent mail waits for delivery times you choose, two to four times a day."
 ---
 
 AI email prioritization is software predicting how much each message deserves your attention, then ranking your inbox to match. It bases the prediction on four kinds of signal: who sent the email, what it says, how you have treated similar mail before, and any goals or instructions you have given it. The result is a score or a label, and a threshold decides which side of the line each message falls on.
 
-Knowing those parts makes the system easier to use. When a ranking is wrong, you can work out which signal misled it and fix that, instead of deciding that the whole thing is unreliable. Product details below are as of December 2026.
+When a ranking is wrong, one of those signals misled it. Find out which and you can usually fix it: a rule for the sender, a clearer instruction, or a small move of the threshold. Product details below are as of December 2026.
 
 ## What signals does AI email prioritization use?
 
@@ -58,7 +63,7 @@ Here is a made-up example on a 0 to 100 scale.
 
 The last row is the interesting one. It could be your next customer or a sales pitch, and the system is honestly unsure. Middle scores are where most of the disagreement between you and the software will be, so they are the place to look first when you review its work.
 
-Treat the number as a rough position in a queue. A 74 and a 71 mean the same thing for practical purposes.
+Treat the number as a rough position in a queue. For deciding what to read first, a 74 and a 71 are the same.
 
 ## Why the threshold matters more than the score
 
@@ -69,7 +74,11 @@ A ranking becomes useful once there is a line: above it, mail reaches you now, a
 
 There is no correct setting for everyone. Google's engineers wrote that users varied hugely in how much important mail they wanted to see, and that this could not be worked out from their actions. People had to adjust the line themselves.
 
-Choose yours by asking what a miss would cost. Someone on call for a service, or in the middle of a house purchase, should set it low. A researcher protecting writing time can set it high. If your tool has no adjustable threshold, you can get a similar effect with sender rules and by deciding how often you check the lower group.
+Choose yours by asking what a miss would cost. Someone on call for a service, or in the middle of a house purchase, should set it low. A researcher protecting writing time can set it high. To test your setting, read the 20 messages just below the line. If you would have wanted three or more of them straight away, lower it. If you would have wanted none, try raising it.
+
+If your tool has no adjustable threshold, you can get a similar effect with sender rules and by deciding how often you check the lower group.
+
+<!-- cta -->
 
 ## How accurate is it?
 
@@ -102,11 +111,13 @@ Prioritization works from your mailbox. Much of what makes an email important is
 
 That gives you two jobs to keep. Tell the system about changes it cannot see, and make the final judgment yourself. If everything on your short list still feels equally urgent, the criteria in [how to prioritize emails](/blog/how-to-prioritize-emails/) and the [Eisenhower matrix for email](/blog/eisenhower-matrix-for-email/) will help more than another adjustment to the tool.
 
+<!-- quote -->
+
 ## Which tools prioritize email?
 
 [Gmail's Priority Inbox](/blog/gmail-priority-inbox/) and Outlook's [Focused Inbox](/blog/outlook-focused-inbox/) are built in and are a sensible place to start. Be careful with older advice about Copilot's "Prioritize my inbox" in Outlook. Microsoft's help pages still describe it, but a [Message Center notice](https://mc.merill.net/message/MC1519861), which we read through a public archive, says it is being withdrawn, with removal due to finish by the end of March 2027.
 
-Among dedicated tools, [SaneBox](https://www.sanebox.com/) moves less important mail to folders, and [Superhuman Mail](https://superhuman.com/products/mail) splits the inbox and adds automatic labels. BearlyMail, which publishes this blog, gives each email a score from 0 to 100, holds non-urgent mail for delivery in batches, and lets anything scoring 75 or more through immediately.
+Among dedicated tools, [SaneBox](https://www.sanebox.com/) moves less important mail to folders, and [Superhuman Mail](https://superhuman.com/products/mail) splits the inbox and adds automatic labels. BearlyMail, which publishes this blog, scores each email and uses the score to decide when it reaches you.
 
 When you compare them, ask three questions. Can I see why an email was ranked this way? Can I correct it in one step? Where does low-priority mail go, and will I remember to look there? The process around the ranking, including a daily check for misses, is in [AI email triage](/blog/ai-email-triage/).
 

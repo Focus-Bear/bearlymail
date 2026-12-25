@@ -23,11 +23,16 @@ faq:
     a: "Outlook's server-side rules do, because they run on the mail server. Client-side rules need classic Outlook to be open and signed in. New Outlook and Outlook on the web only create server-side rules, so if you build your rules there you do not need to think about the difference."
   - q: "How many filters or rules should I have?"
     a: "Start with three to five and add one when the same manual step annoys you repeatedly. There is no ideal number. What matters is that you can remember what each rule does. If you find mail in a folder and cannot say how it got there, you have too many."
+quote: "Whole-email templates sound great, and I can hardly ever use one as written. Snippets I use constantly: a link, a line or two of text. The typing was never the slow bit. The slow bit is going off to find a link and coming back with no idea what I was saying."
+cta:
+  heading: "Automate the sorting and keep the decisions"
+  text: "BearlyMail covers the routine stages: it sorts mail into categories, holds non-urgent messages for set delivery times and keeps to-dos and follow-ups in their own views. It drafts replies too, and nothing is sent until you press send."
+  inline: "Filters need a fixed rule, and plenty of mail does not follow one. BearlyMail scores each email from 0 to 100, lets anything at 75 or above through at once, and delivers the rest in batches two to four times a day."
 ---
 
-An email workflow is the fixed path every message takes from arriving to being archived. A good one has five stages: capture, triage, act, wait and archive. The first and last can run almost entirely on rules you set once. The middle three can be sped up, though they still need your judgment. "Autopilot" here means the routine parts fly themselves and you handle the landings.
+An email workflow is the fixed path every message takes from arriving to being archived. A good one has five stages: capture, triage, act, wait and archive. The first and last can run almost entirely on rules you set once. The middle three can be sped up, though they still need your judgment. "Autopilot" here means rules deal with the routine mail and you deal with the rest.
 
-Below is a map of the stages, what to automate at each one in Gmail and Outlook, three complete examples, and the mistakes that make automated inboxes go wrong.
+If you only have five minutes, build one rule for your noisiest newsletter using the steps in stage 1. Everything after that can be added one piece at a time.
 
 ## The five stages of an email workflow
 
@@ -39,9 +44,9 @@ Below is a map of the stages, what to automate at each one in Gmail and Outlook,
 | 4. Wait | Has the other person come back? | Waiting list | Reminders |
 | 5. Archive | Can I find it again? | Archive | Nearly all of it |
 
-The rule that holds it together: **every message is in one stage at a time.** Most messy inboxes are a single pile where all five stages are mixed. You reread everything because nothing tells you which stage a message has reached.
+The rule that holds it together: **every message is in one stage at a time.** In a messy inbox all five stages sit in one pile, and you reread everything because nothing tells you which stage a message has reached.
 
-If you prefer to choose a method before building anything, start with [how to choose an email management system](/blog/email-management-system/). This article is about the plumbing, and it works with most methods.
+If you prefer to choose a method before building anything, start with [how to choose an email management system](/blog/email-management-system/). What follows works with most of them.
 
 ## Stage 1: Capture. Keep routine mail out of the inbox
 
@@ -70,17 +75,19 @@ You can speed up the pass without automating the decision:
 - **Use one-click bundles.** Outlook Quick Steps apply several actions at once, for example move to a folder and mark as read. In new Outlook, go to the Home tab, open the drop-down next to "Quick steps" and select "Create new quick step". You can assign a shortcut from Ctrl+Shift+1 to Ctrl+Shift+9 ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook)). Quick Steps cannot be undone with Ctrl+Z, so test yours on something unimportant.
 - **Use the keyboard.** In Gmail, turn on keyboard shortcuts in settings, then `e` archives, `l` opens the label menu and `r` replies ([Gmail Help](https://support.google.com/mail/answer/6594?hl=en)).
 
-A pre-sorting tool can also hold mail until your triage time. BearlyMail, which publishes this blog, does this by delivering non-urgent email in batches two to four times a day, with mail it scores 75 or above out of 100 coming through at once. In plain Gmail or Outlook you get a similar effect by closing the tab and turning off alerts between sessions.
+Between sessions, close the tab and turn off alerts, so that new mail waits for the next pass.
 
 ## Stage 3: Act. Make the common replies cheap
 
-This stage is your work, so automation can only trim the edges. Three things help:
+This stage is your work, so automation can only trim the edges.
 
-1. **Templates.** If you have typed the same answer three times, save it. Both Gmail and Outlook have a templates feature. Start with the reply you send most often.
+1. **Templates.** If you have typed the same answer three times, save it. Both Gmail and Outlook have a templates feature. To find your first one, scan your last 30 sent emails for a sentence that keeps coming back.
 2. **A single action list.** One label, one folder or one task app. The options are compared in [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
 3. **Send and archive together.** Gmail can show a "Send & Archive" button: Settings, "See all settings", then the "Send and Archive" section ([Google Workspace Learning Center](https://support.google.com/a/users/answer/9282734?hl=en)). One click finishes the reply and moves the thread to stage 5.
 
 Be careful about automatic replies. A canned message triggered by a rule goes out whether or not it fits. Drafts that wait for your approval are a safer use of automation.
+
+<!-- quote -->
 
 ## Stage 4: Wait. Let reminders do the remembering
 
@@ -94,9 +101,11 @@ More methods are in [how to track emails you're waiting on](/blog/track-emails-w
 
 ## Stage 5: Archive. One place, found by search
 
-Archiving should take one key and no thought. A study of 345 users of an email client at IBM found that people with complex folder structures were [no more successful at finding messages again](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), and that search and threading supported more effective finding. That is one company and one program, but it is a good reason not to build a tree of 40 folders.
+Archiving should take one key and no thought. A study of 345 users of an email client at IBM found that people with complex folder structures were [no more successful at finding messages again](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), and that search and threading supported more effective finding. That is one company and one program, but it is reason enough to skip the tree of 40 folders.
 
 If you need project labels for shared work or compliance, let a rule apply them at stage 1, when the criteria are clear, and not by hand at the end.
+
+<!-- cta -->
 
 ## Three email workflow examples
 
@@ -135,10 +144,10 @@ Only filter senders whose timing you know. An invoice from a new supplier should
 
 - **Rules that hide important mail.** A filter on the word "invoice" will also catch "I never received your invoice". Filter by sender first and by keyword only when you must.
 - **Rules that only run sometimes.** In classic Outlook, rules with certain conditions or actions, such as playing a sound, are client-side: they do not run until you sign in to classic Outlook. New Outlook and Outlook on the web support server-side rules only, and those run whether or not you are signed in ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook)).
-- **Automating before you have a habit.** If you have not done the step by hand several times in the same way, you do not know the rule yet.
+- **Automating before you have a habit.** If you have not done the step by hand at least five times in the same way, you do not know the rule yet.
 - **Never checking.** Put five minutes on Friday to skim everything your rules moved. Fix or delete any rule that caught something it should not have.
 
-There is also a limit to what this can do. A workflow handles the mail you get. If the volume itself is the problem, look at your team's habits with cc and reply all, and at what you subscribe to.
+If the volume itself is the problem, no workflow will fix it. Look at your team's habits with cc and reply all, and at what you subscribe to.
 
 ## Build the first version today
 

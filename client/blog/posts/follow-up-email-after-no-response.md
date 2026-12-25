@@ -22,6 +22,11 @@ faq:
     a: "Reply to the old one in most cases. The reader sees the original request and any attachment without searching. Start a new email when the subject line no longer matches what you need, when the thread has become long and tangled, or when you are writing to a different person."
   - q: "What should the subject line of a follow-up email be?"
     a: "If you reply in the same thread, leave the subject alone. If you start a new email, name the topic and the action, such as 'Venue deposit: decision needed by Friday'. Avoid vague subjects like 'Following up' or 'Checking in', which tell the reader nothing about what is inside."
+quote: "If I haven't answered you, it probably wasn't a decision. A brand new email has some sparkle to it. A week later the same email is just work, and I'm very good at putting off work. Your follow-up gives it a bit of the sparkle back."
+cta:
+  heading: "Keep sight of the people who went quiet"
+  text: "BearlyMail gathers the threads where you are waiting on someone into a Follow Up view, separate from new mail. When you are ready to chase, it can draft the reply, and nothing goes out until you press send."
+  inline: "The wording is the easy part once you know who to chase. BearlyMail builds that list for you: its Follow Up view shows the threads where you are waiting on someone."
 ---
 
 A good follow up email after no response does three things in under five sentences: it reminds the reader what you asked, says when you need an answer, and makes answering easy. Send it as a reply in the original thread, usually two to three business days after a routine work email. Skip the apology and the guilt.
@@ -37,21 +42,23 @@ Here is the all-purpose version:
 > Thanks,
 > Sam
 
-Below are five versions for situations where that one does not quite fit, plus what to change if the first follow-up also gets silence.
+If that fits, copy it and send it now. Below are five versions for trickier situations, plus what to change if the first follow-up also gets silence.
 
 ## Why you got no response (it is probably not personal)
 
 You cannot see the other person's inbox, so silence is easy to misread. One useful piece of data comes from a [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704). As the number of incoming emails rose, people replied to a smaller share of them: from about 25 percent at low volume to under 5 percent at around 100 emails a day. Some of that extra mail needed no answer, such as newsletters and receipts, but the pattern also held for mail from people they knew.
 
-The data is from before 2015 and covers personal and commercial mail, not work inboxes. Even so, it supports a kinder assumption than "they are ignoring me". Your email may simply have arrived on a heavy day.
+The data is from before 2015 and covers personal and commercial mail, so it is not a picture of work inboxes. It still supports a kinder guess than "they are ignoring me".
 
-There are other ordinary explanations worth checking before you write:
+Before you write, check for the explanations you can do something about:
 
 - **The ask was buried.** Reread your original. If the question is in paragraph three, the follow-up should put it in line one.
 - **It went to several people.** Each of them may think another person is handling it.
 - **The answer takes work.** They may be waiting until they have time to do it properly.
 - **The answer is no.** Some people go quiet because declining is awkward.
 - **It never arrived.** Check your outbox, the address and any bounce message.
+
+<!-- quote -->
 
 ## When to send a follow up email after no response
 
@@ -97,7 +104,7 @@ Each one is short on purpose. Change the names and details, then send.
 > Thanks,
 > Leo
 
-This works because the smaller version of the task can be done today. You are trading completeness for movement, so only offer it if the smaller version is useful to you.
+The smaller version of the task can be done today. Only offer it if a partial answer is useful to you.
 
 ### 2. A client who has not approved something
 
@@ -105,7 +112,7 @@ This works because the smaller version of the task can be done today. You are tr
 >
 > We're ready to start on the homepage as soon as you approve the design (attached again here).
 >
-> A reply of "approved" is all we need. If you'd like changes, send them by Friday and we'll keep the 20 March launch. After Friday the launch moves by about a week.
+> A reply of "approved" is all we need. If you'd like changes, send them by Friday and we'll keep the March 20 launch. After Friday the launch moves by about a week.
 >
 > Best,
 > Ana
@@ -151,6 +158,8 @@ A stranger owes you nothing, so make the follow-up smaller than the original. Gi
 
 This message is useful whether or not Tom answers. You get to stop tracking it, and he gets a clear last chance. Send it only if you mean it. A bluff costs you credibility on the next one.
 
+<!-- cta -->
+
 ## What if the follow-up gets no response either?
 
 Change something each time. Sending the same sentence three times gives the reader the same reasons not to answer.
@@ -161,7 +170,7 @@ Change something each time. Sending the same sentence three times gives the read
 
 The default in step 2 is powerful, so use it with care. It suits low-stakes choices that are yours to make. It does not suit spending someone else's money, signing on their behalf, or anything they could reasonably object to later.
 
-Going over someone's head deserves a warning first. "I need a decision by Thursday to keep the booking. If you're swamped, shall I ask Helen?" gives them a chance to answer or hand it off gladly.
+Going over someone's head deserves a warning first. "I need a decision by Thursday to keep the booking. If you're swamped, shall I ask Helen?" gives them a chance to answer, or to hand it over without embarrassment.
 
 ## When not to follow up
 
@@ -171,7 +180,7 @@ Consider the clock too. In [eight experiments with about 4,000 participants](htt
 
 ## Keep track so you follow up once, on time
 
-Following up late is usually a tracking problem. When you send a request that matters, note the date you will chase it. A label, a flag or a snoozed copy will do, and [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/) compares the options. BearlyMail has a Follow Up view that gathers threads where you are waiting on someone, if you would prefer the list to be built for you.
+Following up late is usually a tracking problem. When you send a request that matters, note the date you will chase it. A label, a flag or a snoozed copy will do, and [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/) compares the options.
 
 ## Send one now
 

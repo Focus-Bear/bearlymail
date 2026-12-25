@@ -4,12 +4,16 @@ import { parse as parseYaml } from 'yaml';
 
 import {
   BLOG_BASE_PATH,
+  BODY_MARKERS,
   CATEGORIES,
   CREDITS_DIR,
   IMAGE_EXTENSION,
   IMAGES_DIR,
   IMAGES_URL_PATH,
+  MAX_CTA_HEADING_LENGTH,
+  MAX_CTA_TEXT_LENGTH,
   MAX_DESCRIPTION_LENGTH,
+  MAX_QUOTE_LENGTH,
   MAX_TITLE_LENGTH,
   POSTS_DIR,
   WORDS_PER_MINUTE,
@@ -22,7 +26,8 @@ const INTERNAL_LINK_PATTERN = /\]\(\/blog\/([^)#\s]*)(?:#[^)\s]*)?\)/g;
 /** Marks text a writer meant to come back to. Case-sensitive so ordinary uses of the words pass. */
 const UNFINISHED_TEXT_PATTERN = /\b(?:PLACEHOLDER|TODO|TKTK|FIXME)\b|Lorem ipsum/;
 const MARKDOWN_EXTENSION = '.md';
-const REQUIRED_FIELDS = ['title', 'description', 'date', 'category', 'keyword', 'imageAlt'];
+const REQUIRED_FIELDS = ['title', 'description', 'date', 'category', 'keyword', 'imageAlt', 'quote', 'cta'];
+const REQUIRED_CTA_FIELDS = ['heading', 'text', 'inline'];
 const REQUIRED_CREDIT_FIELDS = ['title', 'author', 'license', 'sourceUrl', 'width', 'height'];
 const CATEGORY_SLUGS = new Set(CATEGORIES.map(category => category.slug));
 
@@ -87,6 +92,26 @@ function findFrontmatterProblems(post) {
   return problems;
 }
 
+function findTooLongProblem(label, text, maxLength) {
+  return text && text.length > maxLength ? [`${label} is ${text.length} chars (max ${maxLength})`] : [];
+}
+
+function findPromotionProblems(post) {
+  const cta = post.cta ?? {};
+  const missingFields = REQUIRED_CTA_FIELDS.filter(field => !cta[field]).map(field => `missing "cta.${field}"`);
+  const markerProblems = Object.values(BODY_MARKERS)
+    .filter(marker => post.body.split('\n').filter(line => line.trim() === marker).length !== 1)
+    .map(marker => `body needs exactly one "${marker}" line`);
+  return [
+    ...missingFields,
+    ...markerProblems,
+    ...findTooLongProblem('cta.heading', cta.heading, MAX_CTA_HEADING_LENGTH),
+    ...findTooLongProblem('cta.text', cta.text, MAX_CTA_TEXT_LENGTH),
+    ...findTooLongProblem('cta.inline', cta.inline, MAX_CTA_TEXT_LENGTH),
+    ...findTooLongProblem('quote', post.quote, MAX_QUOTE_LENGTH),
+  ];
+}
+
 function findImageProblems(post) {
   if (!fs.existsSync(path.join(IMAGES_DIR, `${post.slug}${IMAGE_EXTENSION}`))) {
     return [`missing hero image public/blog/images/${post.slug}${IMAGE_EXTENSION}`];
@@ -129,6 +154,7 @@ export function loadPosts({ shouldRequireImages = true } = {}) {
   const problems = posts.flatMap(post =>
     [
       ...findFrontmatterProblems(post),
+      ...findPromotionProblems(post),
       ...(shouldRequireImages ? findImageProblems(post) : []),
       ...findBrokenLinkProblems(post, knownSlugs),
     ].map(problem => `${post.slug}: ${problem}`),

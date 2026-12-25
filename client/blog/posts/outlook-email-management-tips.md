@@ -21,11 +21,16 @@ faq:
     a: "Yes. In new Outlook, on the web and in Outlook.com, select the drop-down next to Send and choose Schedule send. Classic Outlook has an option called Do not deliver before, under the message's delivery options. In classic Outlook the app needs to be online and connected at the delivery time for the message to go out."
   - q: "How do I find important emails faster in Outlook?"
     a: "Create a Search Folder. It is a saved view that collects matching mail from your folders, such as unread mail, flagged mail or mail from specific people. In new Outlook, go to File, Settings, Mail, Search folders. In classic Outlook, use New Search Folder on the Folder tab. Deleting a Search Folder does not delete the messages."
+quote: "I used to snooze everything to Monday. Then Monday would arrive with all of it at once, and I'd be flooded. I still snooze on busy days. I just spread it over the week now, so no single morning has to pay for the lot."
+cta:
+  heading: "For the mail these tips do not sort"
+  text: "BearlyMail works on top of Outlook and Microsoft 365 accounts. It scores each email from 0 to 100, so the ranking does not depend on you pinning, flagging or coloring anything first."
+  inline: "Checking at set times is easier when mail also arrives at set times. BearlyMail holds non-urgent email and delivers it two, three or four times a day, while anything it scores 75 or higher comes straight through."
 ---
 
-The most useful Outlook email management tips do one of three things: they cut the mail that interrupts you, they shorten the time you spend on each message, or they stop things slipping through. Below are 14, grouped that way. Each one says which version of Outlook it works in, because new Outlook and classic Outlook have different features.
+If you only try two of these Outlook email management tips, turn off new-mail alerts (tip 1) and build a Search Folder that shows everything unread or flagged (tip 8). The first stops mail from interrupting you. The second shows what still needs you without scrolling. Each takes a couple of minutes to set up.
 
-If you only try two, make them tip 1 and tip 8.
+The other 12 are grouped by the problem they solve: interruptions, slow processing, and things slipping through. New and classic Outlook have different features, so check the table before you go looking for a button.
 
 ## Which version each Outlook tip works in
 
@@ -48,7 +53,7 @@ This table follows [Microsoft's feature comparison](https://support.microsoft.co
 | 13. Safety delay | Rule | Undo send | Not confirmed |
 | 14. Copilot summaries | Yes, with Copilot | Yes, with Copilot | Yes, with Copilot |
 
-Some of these need a work or school account or a paid Microsoft 365 subscription. That is noted where it applies.
+Some need a work or school account or a paid Microsoft 365 subscription. That is noted under the tip.
 
 ## Tips that cut interruptions
 
@@ -60,7 +65,7 @@ You can keep calendar reminders on. To let a few people through while everything
 
 ### 2. Give email its own times
 
-Alerts off only helps if you have a time to look. Put two or three mail sessions in your calendar and treat them as appointments. On Windows 11, a focus session covers the gaps: press **Windows key + N**, choose a duration and select **Focus**. By default this [turns on Do not disturb and turns off taskbar flashing and badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
+With alerts off, you need a time to look. Put two or three 20-minute mail sessions in your calendar, for example 9:30, 1:00 and 4:00. On Windows 11, a focus session covers the gaps: press **Windows key + N**, choose a duration and select **Focus**. By default this [turns on Do not disturb and turns off taskbar flashing and badges](https://support.microsoft.com/en-us/windows/experience/focus-stay-on-task-without-distractions-in-windows).
 
 Evidence for checking less often is mixed. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported lower stress in the week they were asked to check three times a day. A [study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that habitual batchers were less stressed. It suits jobs where nobody expects an instant answer. [Email Batching](/blog/email-batching/) covers how to set the schedule.
 
@@ -74,6 +79,8 @@ Microsoft lists the feature as available in new Outlook too, although its how-to
 
 Right-click a newsletter, select **Rules > Create rule** and choose a folder. The route is the same in new and classic Outlook. Newsletters, tool notifications and CC-only mail are the best candidates. [10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/) has the full set.
 
+<!-- cta -->
+
 ## Tips that shorten each message
 
 ### 5. Learn a handful of keys
@@ -86,7 +93,7 @@ These work in both [classic and new Outlook](https://support.microsoft.com/en-us
 - **Delete** delete
 - **Ctrl+N** new message
 
-Classic Outlook adds **Backspace** to archive the selected message and **Ctrl+Shift+V** to move it to a folder. For actions without a key, build a [Quick Step](/blog/outlook-quick-steps/) and give it a shortcut.
+Classic Outlook adds **Backspace** to archive the selected message and **Ctrl+Shift+V** to move it to a folder. Learn **Ctrl+R** and **Insert** first: reply now or flag for later covers most messages. For actions without a key, build a [Quick Step](/blog/outlook-quick-steps/) and give it a shortcut.
 
 ### 6. Read threads as one item
 
@@ -130,7 +137,9 @@ Classic Outlook has no pin. Flag the message for **Today** instead.
 
 Travel details for the 20th are clutter until the 19th. In new Outlook and on the web, right-click the message, select **Snooze** and pick a time. The message leaves the inbox and comes back as new mail.
 
-Snooze things that depend on a date. If you are snoozing a message because you do not want to deal with it, flag it and decide on the next action instead.
+Snooze things that depend on a date. If you have snoozed the same message twice, the date is not the problem. Flag it and write down the next action instead.
+
+<!-- quote -->
 
 ### 12. Schedule the send
 
@@ -154,17 +163,15 @@ Access depends on your account and plan. [Copilot in Outlook](/blog/copilot-in-o
 
 Older lists recommend Copilot's **Prioritize my inbox**, which marks messages as high or low priority. Microsoft's support page still describes it, but a Message Center notice ([MC1519861, read through a public archive](https://mc.merill.net/message/MC1519861)) says it is being retired, with removal due to finish by the end of March 2027. Use tips 8 to 10 instead.
 
-If you want each message ranked for you, that now means a separate tool. BearlyMail is one: it works on top of Microsoft 365 and Outlook accounts, gives each email a priority score from 0 to 100, and holds non-urgent mail for delivery in batches at times you choose.
-
 ## Choose three and start small
 
-Fourteen changes at once will not last the week. A sensible first set:
+Fourteen changes at once will not last the week. Pick the line that sounds like you:
 
 - **If mail keeps interrupting you:** tips 1, 2 and 4.
 - **If each message takes too long:** tips 5, 6 and 7.
 - **If you keep missing things:** tips 8, 9 and 11 (or a flag in classic Outlook).
 
-Use them for a week, keep what you noticed yourself reaching for, and drop the rest. To put the pieces into one system with folders and a daily routine, read [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/), or browse the [Outlook category](/blog/category/outlook/).
+Turn off alerts now, before you close this page. Then give your chosen tips a week, keep the ones you reached for, and drop the rest. To put the pieces into one system with folders and a daily routine, read [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/), or browse the [Outlook category](/blog/category/outlook/).
 
 ## Sources
 

@@ -20,11 +20,16 @@ faq:
     a: "Yes. Inbox Zero publishes Docker-based setup instructions and works with Gmail and Outlook. You supply your own Google or Microsoft app credentials and an AI provider. Its documentation also lists Ollama, which runs models on your own hardware, so message content does not have to go to a hosted AI company."
   - q: "Does open source mean more private?"
     a: "It means the code can be inspected, which is useful but different. Privacy still depends on where your mail is stored, which outside services the app calls, and how well the server is maintained. A neglected self-hosted server can be riskier than a well-run commercial service. Look at the data flow as well as the license."
+quote: "Automation can be a trap, and I say that as someone who builds it. Some jobs take a few minutes by hand and are horribly hard to automate. Before you set up a server to sort your email, time how long the sorting takes you now. If it's five minutes, close the terminal."
+cta:
+  heading: "Open source, with or without the server"
+  text: "BearlyMail gives every email a priority score, sorts it into categories it learns from your mail and holds the non-urgent messages for set delivery times. Host the open-source version yourself, or use a hosted plan from $5 a month."
+  inline: "If you like code you can inspect but not server upkeep, BearlyMail comes both ways: an open-source version you can self-host, and a hosted service that stores data on AWS in Sydney, encrypted at rest."
 ---
 
 The best open source email client for most people is Thunderbird. It is free, carries no ads, and runs on Windows, macOS, Linux and Android. Mailspring is the main alternative with a more modern desktop design. If you want your inbox on your own server, look at Roundcube or Nextcloud Mail, and for AI sorting you can host yourself, Inbox Zero.
 
-Those are three different kinds of software, and mixing them up is the usual source of confusion. This guide separates them, gives each project's license and recent activity, and is honest about the work involved in self-hosting. Licenses and status come from each project's own site or repository, checked on 25 December 2026. We have not tested them against each other. This blog is published by BearlyMail, which is mentioned once below.
+If you do not already run a server, stop at Thunderbird or Mailspring: installing either and adding one account is a job for this afternoon. The self-hosted options are a commitment to maintenance. Licenses and status below come from each project's own site or repository, checked on 25 December 2026. We have not tested them against each other. This blog is published by BearlyMail, one of the self-hosted options.
 
 ## Three kinds of open-source email software
 
@@ -64,7 +69,7 @@ Two recent changes can trip you up. The paid service once called Thunderbird Pro
 
 The core app is free. Pro costs $8 a month at the time of writing (December 2026) and adds extras such as read receipts, link tracking and contact profiles.
 
-**Good for:** people who find Thunderbird too dense and want something that looks current.
+**Good for:** people who find Thunderbird's screen too crowded.
 
 ### FairEmail
 
@@ -115,7 +120,9 @@ Weaker reasons:
 - **Saving money.** You swap a subscription for a server bill, AI usage fees and your own time.
 - **Automatic privacy.** Self-hosting an AI inbox with a hosted AI provider still sends email text to that provider. To avoid that, you need a local model. Inbox Zero's [AI setup docs](https://docs.getinboxzero.com/hosting/llm-setup) list Ollama for this, and you will need hardware that can run it.
 
-You also become the administrator. Updates, backups, access control and expired certificates are your job. For the wider set of questions, see [is it safe to let AI read your email](/blog/ai-email-privacy/).
+You also become the administrator. Updates, backups, access control and expired certificates are your job. A fair test: if you would not notice for a week that a server of yours had stopped updating, do not put your email on it. For the wider set of questions, see [is it safe to let AI read your email](/blog/ai-email-privacy/).
+
+<!-- cta -->
 
 ## Which should you choose?
 
@@ -125,6 +132,8 @@ You also become the administrator. Updates, backups, access control and expired 
 4. **You run Nextcloud already.** Nextcloud Mail.
 5. **You want AI sorting and enjoy managing servers.** Inbox Zero or BearlyMail's self-hosted version.
 6. **You want AI sorting and do not enjoy managing servers.** Use a hosted service. Compare [the best AI email assistants](/blog/best-ai-email-assistants/) instead.
+
+<!-- quote -->
 
 ## Check a project before you commit
 

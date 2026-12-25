@@ -21,9 +21,14 @@ faq:
     a: "If the person is still waiting or the question is still open, reply late. Keep the apology to one line and put the useful part first. If the matter has clearly passed, such as an event that already happened, you can usually let it go. When you cannot tell, ask in one sentence whether they still need an answer."
   - q: "Why are short emails sometimes the hardest to answer?"
     a: "A short email can hide a large request. 'Thoughts?' takes a second to read and might need an hour of thinking, plus guesswork about what the sender wants. The mismatch makes it easy to put off, because it looks as if it should be quick. Reply by asking which part they want your view on."
+quote: "There was a video task that would take me about 20 minutes, and it sat undone for months. The next step just wasn't clear, so I kept not doing it. Once I broke it into steps, it got done. Now when something is stuck, I look for the missing step before I start questioning my character."
+cta:
+  heading: "Start the stuck reply from a draft"
+  text: "BearlyMail drafts replies for you to edit, and a draft is only sent when you press send. Fixing a sentence you dislike can be an easier way in than facing an empty box, especially when you already know what the answer is."
+  inline: "Star a reply you owe and BearlyMail keeps it in an Action view, sorted by priority and separate from new mail, so it does not sink out of sight while you wait for the right hour."
 ---
 
-Email procrastination rarely affects your whole inbox. You answer dozens of messages without a thought while three or four sit there for weeks. Those few usually share one of three snags: the request is unclear, the answer takes real work, or the message brings up an unpleasant feeling. Work out which snag you have, use the matching move below, and most stalled replies can go out today in some form.
+Email procrastination tends to hit particular messages. You answer dozens of messages without a thought while three or four sit there for weeks. Those few usually share one of three snags: the request is unclear, the answer takes real work, or the message brings up an unpleasant feeling. Work out which snag you have, use the matching move below, and most stalled replies can go out today in some form.
 
 This article is about individual messages that get stuck. If you are dodging the entire inbox, start with [why we avoid email](/blog/email-avoidance/) instead.
 
@@ -31,13 +36,13 @@ This article is about individual messages that get stuck. If you are dodging the
 
 The largest study of reply behavior we found covered [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704). Among emails that did get a reply, half were answered within 47 minutes and more than 90% within a day. The single most likely reply time was two minutes.
 
-These were mostly personal and commercial accounts, the data predates 2015, and the timing figures leave out every email that was never answered. So they cannot tell you how long a work reply should take. They do suggest a pattern you may recognize: replies tend to go out soon after the message arrives. One that misses that window has lost its natural prompt, and nothing in the inbox will bring it back to the top.
+These were mostly personal and commercial accounts, the data predates 2015, and the timing figures leave out every email that was never answered. So they cannot tell you how long a work reply should take. They do suggest a pattern you may recognize: replies tend to go out soon after the message arrives. One that misses that window slides down the list, and nothing brings it back to the top unless you do.
 
-The same study found the median reply was 43 words long. Keep that number in mind. The reply you have been composing in your head for three weeks may be far longer than the one you need to send.
+The same study found the median reply was 43 words long. The reply you have been composing in your head for three weeks may be far longer than the one you need to send.
 
 ## Why certain emails stall
 
-Piers Steel's [meta-analysis of procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) found several strong, consistent predictors of delay. Three concern the task and how you see it: how unpleasant it is, how far away the payoff is, and how much you doubt you can do it well. Much of the underlying data comes from students, and none of it is specific to email. As a lens for a stuck message, it works well.
+Piers Steel's [meta-analysis of procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) found several strong, consistent predictors of delay. Three concern the task and how you see it: how unpleasant it is, how far away the payoff is, and how much you doubt you can do it well. Much of the underlying data comes from students, and none of it is specific to email. It is still a useful way to look at a stuck message.
 
 ### Snag 1: the ask is unclear
 
@@ -59,7 +64,9 @@ Signs of this snag: you know exactly what to say, you have the information, and 
 
 ### The fourth layer: lateness itself
 
-After a week or so, any of the three picks up a second problem. Now the reply also has to account for the delay. The bar goes up ("if I'm this late, it had better be good"), which slows it further. The way out is to lower the bar on purpose.
+After a week or so, any of the three picks up a second problem. Now the reply also has to account for the delay. The bar goes up ("if I'm this late, it had better be good"), which slows it further. Lower the bar on purpose: aim for about 40 words, close to that Yahoo median, and stop there.
+
+<!-- quote -->
 
 ## How to stop procrastinating on emails: match the fix to the snag
 
@@ -88,11 +95,13 @@ Treat it as two items. The reply is a 30-second message with a date in it. The w
 
 Choose a date you can keep. A promise you miss adds a second late reply to the first.
 
-When you schedule the work, be specific about when and how. Lab research found that [making a specific plan for an unfinished goal](https://pubmed.ncbi.nlm.nih.gov/21688924/) reduced the intrusive thoughts it caused, and that the effect depended on how earnest the plan was. The participants were students working on artificial tasks, so treat this as encouragement and not proof.
+When you schedule the work, be specific about when and how. Lab research found that [making a specific plan for an unfinished goal](https://pubmed.ncbi.nlm.nih.gov/21688924/) reduced the intrusive thoughts it caused, and that the effect depended on how earnest the plan was. The participants were students working on artificial tasks, so it may not carry over to your inbox.
+
+<!-- cta -->
 
 ### Fixing a reply that feels bad
 
-Write the hard sentence first. Everything you are dreading lives in it, and the rest is packaging.
+Write the hard sentence first. The rest is packaging.
 
 - To decline: "I'm going to pass on this one."
 - To admit a mistake: "The error in the report was mine. The corrected version is attached."
@@ -125,7 +134,7 @@ Any email on the list that no longer matters gets archived. Letting it go on pur
 
 **Send the holding reply on day one.** It is easy then and awkward on day ten. "Seen this, answer by Thursday" is a complete email.
 
-**Keep owed replies visible.** Star or flag them so they stay separate from everything else. Most email apps let you do this, and some go further: BearlyMail puts starred email in an Action view sorted by priority, and it can draft a reply for you to edit, which is sent only when you press send. A draft you dislike is often easier to fix than a blank box is to fill.
+**Keep owed replies visible.** Star or flag them so they stay separate from everything else. Most email apps let you do this. Look at that list first when you sit down, before the new mail.
 
 ## Where these fixes fall short
 

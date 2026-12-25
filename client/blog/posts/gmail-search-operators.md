@@ -23,9 +23,14 @@ faq:
     a: "Yes. Put a minus sign directly before the word or operator, with no space: dinner -movie, or from:amy -has:attachment. You may still see a conversation that contains the excluded term. Gmail matches individual messages first and then shows the whole conversation they belong to."
   - q: "Can I save a search in Gmail?"
     a: "Not as a named search in the way some apps offer, but two features do the job. Create a filter from the search to label matching mail, then open that label whenever you like. Or use the search as a section in the Multiple inboxes layout, which keeps the results on screen beside your inbox."
+quote: "When I have to hunt for an old email, the minute it takes is not the problem. I lose the thread of whatever I was doing. That's why the links and bits of text I send often live in snippets, so I have one less reason to go digging in the inbox."
+cta:
+  heading: "Find it with search, track it elsewhere"
+  text: "Gmail's search is for mail you already have in mind. BearlyMail works on top of Gmail with what is coming in: each new email gets a priority score from 0 to 100 and a category learned from your mail, so you do not need a query to see what matters."
+  inline: "For the things you have forgotten, BearlyMail keeps starred to-dos in an Action view sorted by priority, and threads where you are waiting on someone in Follow Up."
 ---
 
-Gmail search operators are short commands, such as `from:`, `older_than:` and `has:attachment`, that you type into the search box to narrow the results. Three of them combined will find almost any email. For example, `from:amy has:attachment older_than:6m` finds files Amy sent you more than six months ago.
+Gmail search operators are short commands, such as `from:`, `older_than:` and `has:attachment`, that you type into the search box to narrow the results. Two or three combined are usually enough to find an old email. For example, `from:amy has:attachment older_than:6m` finds files Amy sent you more than six months ago.
 
 Below is a table of the operators worth knowing, then recipes for the searches people need most, and ways to stop retyping the ones you use every week.
 
@@ -136,13 +141,15 @@ When a search fails, the usual cause is too much detail. You remember a phrase t
 
 Also check the order of the results. Gmail can sort by **Most relevant** or [**Most recent**](https://support.google.com/mail/answer/6593?hl=en&co=GENIE.Platform%3DDesktop). If you are looking for the latest version of something, switch to most recent above the list.
 
+<!-- quote -->
+
 ## Gmail advanced search without typing operators
 
 If you do not want to learn syntax, click **Show search options** in the search box. [The form has fields](https://support.google.com/mail/answer/90559?hl=en) for From, To, Subject, Has the words, Doesn't have, Size and Date within, plus a "Has attachment" checkbox.
 
 You can also search for a plain word first, then narrow the results with the chips under the search box.
 
-The form is good for one-off searches. Operators are quicker once you know five or six, and they are the only way to use conditions the form does not offer, such as `is:important` or `has:nouserlabels`. You can type those into "Has the words".
+The form is good for one-off searches. Operators are quicker once you know five or six, and they cover conditions the form has no field for, such as `is:important` or `has:nouserlabels`. You can also type those into "Has the words".
 
 On some paid Google plans and in some regions, you can also [ask a question in plain language](https://support.google.com/mail/answer/16789526?hl=en&co=GENIE.Platform%3DDesktop) and get an AI Overview. Typing an operator such as `from:` turns that off for the search and gives you the normal list.
 
@@ -165,6 +172,8 @@ The same study found that scrolling was the most common method of all. Many of u
 Two limits apply. The study looked at one email program at one company. And search needs you to remember something: a name, a rough date, a word. If you deal with many near-identical messages, such as invoices from dozens of suppliers, a label filled by a filter is still worth having.
 
 Search also will not tell you what you have forgotten to do. For that you need a list, a label or a reminder.
+
+<!-- cta -->
 
 ## Five to learn first
 

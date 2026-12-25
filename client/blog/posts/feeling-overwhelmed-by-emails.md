@@ -21,15 +21,20 @@ faq:
     a: "Yes. Many emails need no reply: updates, group threads, newsletters and messages where you are only copied in. For the rest, a short reply now is often kinder than a perfect one in three weeks. If you know you will not do what someone asked, tell them briefly so they can ask somebody else."
   - q: "How do I stop emails from stressing me out?"
     a: "Reduce how often email can reach you, and reduce how much of it there is. Turn off alerts, check at a few set times, and unsubscribe from senders you never read. Checking less often lowered self-reported stress in one experiment, though other studies found no benefit, so treat it as something to test for a week."
+quote: "When I'm overwhelmed I switch tasks every five minutes and finish none of them. What works better is a short walk around the block with a piece of paper, or a ten-minute timer and one task. Neither feels like a serious response to a crisis. Both beat sitting there opening things."
+cta:
+  heading: "See the few that need you first"
+  text: "BearlyMail gives every email a priority score from 0 to 100, so messages that need you today are not mixed in with newsletters. It can also summarize a long thread and draft a reply, which is only sent when you press send."
+  inline: "Parking old mail does not slow the new mail down. BearlyMail holds non-urgent messages and delivers them in two, three or four batches a day, so each short session has a definite amount to work through."
 ---
 
 If you are feeling overwhelmed by emails, do this first: turn off new-mail alerts, find the few messages that have a real deadline today or tomorrow, and move everything else out of sight into one folder. You will not lose anything. In about 30 minutes you can go from a list with no end to a short one you can finish.
 
-The five steps below are for right now. After them is a small routine for the rest of the week, so the pile does not simply grow back.
+Do the five steps now, in order. The small routine for the rest of the week can wait until tomorrow.
 
-## Before you start: three things that are true
+## Before you start: three things to know
 
-**A full inbox is not a character flaw.** Microsoft's data shows the average worker using its software [receives 117 emails a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Nobody designed your job around reading that many.
+**A full inbox is not a character flaw.** Microsoft's data shows the average worker using its software [receives 117 emails a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). Read each one for a minute and that is almost two hours before you have answered any.
 
 **Most of it is probably not urgent.** Across [eight experiments with about 4,000 people](https://lbsresearch.london.edu/id/eprint/1928/), those receiving non-urgent work emails assumed the sender wanted a faster reply than the sender really did. The deadline in your head is often tighter than the real one.
 
@@ -57,9 +62,11 @@ Write down each email that has a real, near deadline: the person's name and the 
 
 Skim, and resist answering as you go. You are making a list.
 
+<!-- quote -->
+
 ## Step 3: Park everything else (3 minutes)
 
-Create a folder or label called "Parked" plus today's date. Select everything in the inbox except the messages on your list, and move it there.
+Create a folder or label called "Parked" plus today's date. Star or flag the messages on your list so you can find them again, then move everything else in the inbox to Parked.
 
 This feels drastic. Nothing has been deleted, and it is all still searchable. If someone writes again, the new message will arrive in front of you as normal. What changes is that your inbox now shows five things instead of thousands.
 
@@ -87,7 +94,7 @@ If guilt about a late answer is what is stopping you, keep the apology to one sh
 
 Before you close your email, write down when you will next open it. Be specific: "Tomorrow, 10:00, 25 minutes, start with Parked."
 
-The specifics matter. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals kept intruding on people's thoughts during other tasks, and making a specific plan for the goal removed that effect. Those tests were not about email, so take it as a good reason to try it, not a guarantee.
+In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals kept intruding on people's thoughts during other tasks, and making a specific plan for the goal removed that effect. Those tests were not about email, so take it as a good reason to try it, not a guarantee.
 
 Then close the program. If the timer has not gone off yet, take the minutes back.
 
@@ -104,11 +111,13 @@ The parked folder still exists. You do not have to clear it, but you should skim
 
 On each of those days, handle new mail in two or three short sessions and leave alerts off.
 
+<!-- cta -->
+
 If day 3 shows you hundreds of real messages you will never answer, you may be better off drawing a line under them openly. [Email bankruptcy](/blog/email-bankruptcy/) explains when that is reasonable and gives you a message to send.
 
 ## Why emails stress you out, and what research can and cannot say
 
-It can help to know the feeling is ordinary. In [one study of office workers](https://doi.org/10.1287/orsc.1100.0573), the more time people spent on email, the more overloaded they felt. The same study found the more email people got through, the better able to cope they felt. That fits the relief many people notice after a step like the one you just did.
+In [one study of office workers](https://doi.org/10.1287/orsc.1100.0573), the more time people spent on email, the more overloaded they felt. The same study found the more email people got through, the better able to cope they felt. So finishing five messages is a better use of a bad day than scrolling through 500.
 
 The researchers also found that email had become a symbol of overload, which drew attention away from other causes. So ask yourself one question once things are calmer: if the inbox were empty, would the job still be too much? If the answer is yes, the useful conversation is with your manager about priorities. You could open it like this:
 

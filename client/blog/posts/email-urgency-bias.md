@@ -23,11 +23,14 @@ faq:
     a: "The experiments found the bias was strongest for email sent outside working hours. A plausible reading is that the unusual timing looks like a signal, when it often only reflects when the sender happened to be at their desk. The sender knows that. You only see the timestamp, so you fill the gap with the more worrying guess."
   - q: "Does the urgency bias mean I can ignore urgent emails?"
     a: "No. The research covers non-urgent messages. If an email names a deadline, describes a consequence, or comes through a channel your team reserves for emergencies, treat it as urgent. The bias is about the large middle ground of ordinary messages where nobody has said anything about timing."
+quote: "Most days I don't reach the bottom of my inbox, and I've had to learn to sit with how uncomfortable that is. What helps is remembering that everyone who emails me also owns a phone. If it were really urgent, they'd call."
+cta:
+  heading: "Let the timestamp stop deciding for you"
+  text: "BearlyMail holds non-urgent email and delivers it two, three or four times a day at times you choose. A message written at 9:40 pm can wait for your next delivery, so you meet it when you planned to."
+  inline: "BearlyMail does a first sort for you: each email gets a priority score from 0 to 100, and anything scoring 75 or more comes through immediately. You still decide what needs an answer, with fewer messages asking at once."
 ---
 
-The email urgency bias is the habit of assuming a sender wants a faster reply than they actually do. For most non-urgent work email, you do not need to respond right away, and the person who wrote to you probably does not expect you to. The pressure is real, but much of it is produced on the receiving end.
-
-This article covers what the research found, where it stops applying, how to read the real urgency of a message, and what to write when you are the sender so that nobody has to guess.
+The email urgency bias is the habit of assuming a sender wants a faster reply than they actually do. For most non-urgent work email, you do not need to respond right away, and the person who wrote to you probably does not expect you to. Before you answer the next one, look for a stated deadline or a stated consequence. If there is neither, the next working day is a sensible default.
 
 ## What is the email urgency bias?
 
@@ -47,7 +50,7 @@ It also applies only to non-urgent email. Nothing in it says deadlines are imagi
 
 ## Why a neutral message feels like a demand
 
-The paper establishes that the gap exists. The explanations below are a reasonable interpretation, offered as such.
+The experiments show the gap. Why it happens is our interpretation.
 
 The sender knows their own intent. They wrote at 9:40 pm because the kids were in bed and the thought was fresh. You do not see any of that. You see a name, a subject line and a timestamp, and the timestamp looks like information.
 
@@ -55,9 +58,11 @@ Email also strips out the cues that carry urgency in person. Someone who stops b
 
 Then there is the feeling itself. Researchers Larissa Barber and Alecia Santuzzi call the urge to answer work messages quickly ["workplace telepressure"](https://pubmed.ncbi.nlm.nih.gov/25365629/), and found that people who report more of it also report more burnout and poorer sleep. Telepressure is a felt urge. It can run high even where no manager has ever asked for fast replies. There is more on that in the article on [workplace telepressure](/blog/workplace-telepressure/).
 
+<!-- quote -->
+
 ## Do you need to respond to emails right away?
 
-For ordinary messages, no. A more useful question is what this particular message needs, and you can answer it in a few seconds by reading for evidence.
+For ordinary messages, no. To find out whether this one is ordinary, spend a few seconds reading it for evidence.
 
 ### Signals that tell you something, and signals that do not
 
@@ -79,11 +84,13 @@ The first three rows are evidence. The last four mostly invite guessing.
 1. **Look for a deadline or a consequence in the text.** If there is one, schedule the reply against it.
 2. **If there is none, apply your default window.** For most internal email, next working day is a sensible default. Pick one and keep it.
 3. **If you are unsure and the sender matters, ask once.** "Got this. Is end of day tomorrow OK?" takes ten seconds and replaces a guess with a fact.
-4. **If it truly is urgent, email is probably the wrong tool.** Call, or use whatever your team reserves for emergencies.
+4. **If it truly is urgent, leave email.** Call, or use whatever your team reserves for emergencies.
 
-Step 3 is underused. One short acknowledgment also covers you in the cases where the sender really did want speed.
+The short acknowledgment in step 3 also covers you when the sender really did want speed.
 
-Sorting by evidence in this way is the core of [prioritizing email when everything looks urgent](/blog/how-to-prioritize-emails/). Some tools do a version of it for you. BearlyMail, for example, gives each email a priority score from 0 to 100, lets messages scoring 75 or more through immediately, and holds the rest for delivery in batches at times you choose.
+To apply this to a whole inbox at once, see [prioritizing email when everything looks urgent](/blog/how-to-prioritize-emails/).
+
+<!-- cta -->
 
 ## How to tell people there is no rush
 
@@ -115,9 +122,9 @@ In Gmail on a computer, [write the message, click the down arrow next to Send, a
 
 ## How fast do people actually reply?
 
-There is some real data, with limits. An analysis of [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) found that half of all replies were sent within 47 minutes and more than 90% within a day.
+Often within the hour, in the one large dataset we found. An analysis of [2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) found that half of all replies were sent within 47 minutes and more than 90% within a day.
 
-Read that carefully before you treat 47 minutes as a standard. It covers personal and commercial email, the data predates 2015, and it counts only messages that received a reply at all. The same study found that as people received more email, they replied to a smaller share of it. So it shows that quick replies are common. It does not show that they are expected. The article on [reasonable email response times](/blog/email-response-time-expectations/) goes through this in more detail and suggests norms by context.
+Do not treat 47 minutes as a standard. The figure covers personal and commercial email, the data predates 2015, and it counts only messages that received a reply at all. The same study found that as people received more email, they replied to a smaller share of it. So it shows that quick replies are common. It does not show that they are expected. The article on [reasonable email response times](/blog/email-response-time-expectations/) goes through this in more detail and suggests norms by context.
 
 ## When the bias is not the whole story
 
@@ -130,9 +137,7 @@ Sometimes the pressure is accurate.
 
 A trial of email batching at a Dutch financial firm points the same way. Batching [reduced emotional exhaustion mainly for people who believed instant responses were not expected](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) in their organization, and the benefit faded within two weeks. Personal habits seem to work better when the shared expectations support them, which is the case for writing down [team email norms](/blog/team-email-norms/).
 
-## Putting it to work
-
-Three things to do this week:
+## Three things to try
 
 1. **Today:** on the next email that makes your stomach tighten, look for a stated deadline or consequence before you reply. If you find none, give it your default window.
 2. **This week:** add a timing line to the next five emails you send. Watch whether anything goes wrong when you write "any time before Friday".

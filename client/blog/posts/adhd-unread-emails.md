@@ -23,15 +23,20 @@ faq:
     a: "It is possible, which is why the reset includes a search for people, money and deadlines before you archive. After that, the messages are still there and a search will bring them up when someone asks. If an old message turns out to matter, reply with a short apology and the answer."
   - q: "How do I stop unread emails from piling up again?"
     a: "Reduce what arrives, then lower the standard for what counts as done. Unsubscribe from frequent senders, look for messages from people first, and archive everything older than two weeks on a set day. Expect gaps. A ten-minute reset after a bad week is part of the plan and does not mean the plan failed."
+quote: "At one point I was subscribed to more than 500 newsletters and archived at least 50 emails a day without opening them. Deciding whether to read each one was what drained me. So I unsubscribed from a few a day, and about two weeks later the flow was much smaller."
+cta:
+  heading: "Keep the next pile smaller"
+  text: "BearlyMail holds non-urgent email and delivers it in batches two to four times a day, while high-priority mail comes straight through. It works on top of Gmail, Microsoft 365 or Zoho Mail, so your archive stays where it is."
+  inline: "The reset deals with the old mail. For the new mail, BearlyMail sorts email into categories it learns from your inbox and gives each message a priority score, so people and newsletters stop looking the same."
 ---
 
 If you have ADHD and unread emails in the thousands, you can reset the inbox in about an hour, and you do not have to read the backlog to do it. Pull out the few recent messages that still matter, archive everything older in one move, cut off the senders who fill the inbox fastest, and start again from a small list. The old mail stays searchable, so nothing is destroyed.
 
-Below: why the pile grew, the one-hour reset step by step, and an upkeep plan that assumes some weeks will go badly. This is general information, not medical advice.
+This is general information, not medical advice.
 
 ## Why ADHD unread emails pile up
 
-A large unread count is what happens when more mail arrives than gets processed. That is a common position to be in. Microsoft's 2025 data put the average Microsoft 365 worker at 117 emails received a day ([Microsoft, 2025](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday)). And in a study of 2 million Yahoo Mail users, the more email people received, the smaller the share they replied to ([Kooti et al., 2015](https://arxiv.org/abs/1504.00704)). Falling behind is the ordinary result of volume.
+A large unread count is what happens when more mail arrives than gets processed. Microsoft's 2025 data put the average Microsoft 365 worker at 117 emails received a day ([Microsoft, 2025](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday)). And in a study of 2 million Yahoo Mail users, the more email people received, the smaller the share they replied to ([Kooti et al., 2015](https://arxiv.org/abs/1504.00704)).
 
 ADHD can add to it. We found no study that counted unread emails in people with ADHD, so what follows applies broader findings to the inbox.
 
@@ -39,17 +44,17 @@ ADHD can add to it. We found no study that counted unread emails in people with 
 - **"Later" has no hook.** In a small study, adults with ADHD carried out fewer of their own everyday intentions than adults without it ([Altgassen et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30927231/)). Leaving a message unread as a reminder works for five messages. At 500 the reminder is invisible.
 - **The pile becomes its own task.** Once "deal with email" means thousands of items with no end point, there is no sensible place to begin.
 
-None of those is a character flaw, and none is fixed by feeling worse about the number.
+Feeling worse about the number fixes none of those.
 
 ### What the number does and does not tell you
 
 It tells you how many messages your email app has not marked as opened. It does not tell you how many people are waiting for you. Newsletters, receipts, shipping updates and calendar notices all count the same as a note from your sister.
 
-Do the arithmetic once and let it settle the matter. Ten thousand emails at 30 seconds each is about 83 hours. That is two full working weeks of reading mostly expired mail. You are not going to do it, and you would not get much for it if you did. The general guide to [thousands of unread emails](/blog/too-many-unread-emails/) looks more closely at when the count matters.
+Do the arithmetic once. Ten thousand emails at 30 seconds each is about 83 hours, or two full working weeks of reading mostly expired mail. You are not going to do that, so stop holding it against yourself. The general guide to [thousands of unread emails](/blog/too-many-unread-emails/) looks more closely at when the count matters.
 
-## Before the reset: ten minutes of protection
+## The searches to run before you archive
 
-Archiving in bulk is safe when you have checked for the exceptions first. Search for these and star anything still live:
+These searches are the first ten minutes of the reset. They catch the exceptions, so you can archive the rest in bulk without worrying. Search for each and star anything still live:
 
 1. **People.** Your manager, your closest colleagues or clients, family, your child's school. Search each name.
 2. **Money.** Search "invoice", "payment", "overdue" and "refund".
@@ -60,15 +65,13 @@ Look only at the last 30 days, or 90 if you know you have been away from your in
 
 ## The one-hour reset
 
-Set a timer you can see. The times are guides, and there is a stopping point after every step, so an interrupted reset still leaves you better off.
+Set a timer you can see. The times are guides. You can stop after any step and still be better off than when you began.
 
 ### Minutes 0 to 10: rescue
 
 Run the searches above. Aim for fewer than 20 stars. If you are past 20, you are starring things that would be nice to answer. Keep the ones where silence has a consequence.
 
 ### Minutes 10 to 20: archive the backlog
-
-This is the step that clears the screen.
 
 **In Gmail on a computer:**
 
@@ -95,6 +98,8 @@ In the new Outlook and on the web, select a message, choose Sweep on the ribbon,
 
 Ten is enough today. Do not turn this into a research project on every mailing list you ever joined.
 
+<!-- quote -->
+
 ### Minutes 40 to 55: the recent 30 days
 
 What remains is a month of mail or less. Skim senders and subjects, newest first. For each screenful, star anything a person needs from you, select the rest and archive it. Do not open newsletters. If you have not read last week's by now, next week's will come.
@@ -105,13 +110,15 @@ Send one starred reply, the easiest one. Then close the inbox. The remaining sta
 
 If an hour feels impossible today, use the [20-minute rescue plan](/blog/adhd-email-overwhelm/) instead and come back for the reset later.
 
+<!-- cta -->
+
 ## What about the guilt?
 
 You may find a message you should have answered in March. Two things help.
 
 First, sort it by consequence. If someone is still waiting, send a short apology and an answer. If the moment is long gone, you can archive it with a clear conscience or send one line. The article on [not responding to emails with ADHD](/blog/adhd-not-responding-to-emails/) has wording for each case.
 
-Second, notice what the archive step showed you. For most of those messages, nothing happened. The offers expired, the threads moved on and somebody else answered. That does not excuse the few that mattered, but it is a truer picture than the number on the badge.
+Second, look at what you archived. A lot of it will be expired offers, finished threads and questions somebody else has answered. That does not excuse the few that mattered, but it is a truer picture than the number on the badge.
 
 If you would like to tell people that you are starting over, that has a name and a small tradition behind it: see [email bankruptcy](/blog/email-bankruptcy/).
 
@@ -132,8 +139,6 @@ Three settings make the plan easier to live with:
 - **Put starred mail on top.** In Gmail on a computer, click Settings and choose Starred first under "Inbox type" ([Gmail Help](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop)). Your list is then the first thing you see, whatever has piled up beneath it.
 - **Hide the count.** Turn off the badge on your phone's email icon. A number you cannot act on is only a reproach.
 - **Let bulk mail skip the inbox.** A filter for shipping notices or social updates takes a few minutes and works every day after that, including the bad ones.
-
-BearlyMail, which publishes this blog, is built around the same idea of reducing what reaches you: it scores each email for priority, holds the non-urgent ones and delivers them in batches at two to four set times a day, while high-priority mail comes straight through. It works on top of Gmail, Microsoft 365 or Zoho Mail. The settings above cost nothing and are a sensible first try.
 
 ## Does the unread count need to be zero?
 

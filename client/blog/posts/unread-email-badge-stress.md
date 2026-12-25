@@ -23,15 +23,20 @@ faq:
     a: "It can be a sensible reset if the old mail is no longer relevant. Before you do it, search for unread messages from people you work with and anything recent, and deal with those first. After that, marking the rest as read makes the count meaningful again without deleting anything."
   - q: "Will hiding the badge make me miss something important?"
     a: "It could, if the badge is your only prompt to look. Set fixed times to check email before you hide it, and give urgent contacts another route, such as a phone call. If you notice you are opening the app more often to make sure, turn the badge back on or add a scheduled check."
+quote: "While I'm clearing a backlog, I go straight to my starred list so I can't see the new mail, and I wrote a browser extension to hide the unread count. That's a lot of engineering to avoid looking at a number. It's also a fair assessment of how I behave when I can see one."
+cta:
+  heading: "Replace the total with a list you can act on"
+  text: "BearlyMail separates new mail from the emails you starred for action and the threads where you are waiting on someone. You can see what needs doing in priority order, which one unread total cannot tell you."
+  inline: "A badge counts a coupon and a contract the same way. BearlyMail scores each email from 0 to 100, brings anything at 75 or above to you immediately, and holds the rest for two, three or four deliveries a day at times you choose."
 ---
 
 Your unread email count matters much less than it feels like it does. It tells you how many messages you have not opened. It does not tell you how many need an answer, how many are important, or how far behind you are. If the number helps you act, keep it. If it only makes you uneasy, you can hide it in under a minute and lose very little.
 
-This article covers what the count measures, why it can nag, and how to decide whether to keep the badge.
+Ready to hide it? Go to the [steps for iPhone, Android, Mac and Windows](#how-to-hide-the-unread-badge).
 
 ## What an unread email count actually measures
 
-"Unread" is a technical status. A message has it until you open it or mark it as read. That makes the count a poor stand-in for workload, in both directions.
+A message is "unread" until you open it or mark it as read. That makes the count a poor stand-in for workload, in both directions.
 
 - **It counts things that need nothing from you.** Receipts, newsletters, calendar notices and automated alerts all add one.
 - **It misses things you do owe.** An email you opened on Tuesday and never answered is "read". It has left the count, and somebody is still waiting.
@@ -47,11 +52,11 @@ Here are two hypothetical inboxes:
 
 Inbox B has the tidy number and the bigger problem.
 
-Researchers noticed long ago that the inbox does several jobs at once. A [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) described people using email as a to-do list and a filing cabinet as well as a way to communicate. If your inbox is your task list, the unread count starts to look like a count of tasks, which it was never designed to be. There is more on that in [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
+The confusion is an old one. A [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) described people using email as a to-do list and a filing cabinet as well as a way to communicate. If your inbox is your task list, the unread count starts to look like a count of tasks, which it was never designed to be. There is more on that in [why your inbox makes a terrible to-do list](/blog/email-to-do-list/).
 
 ## Why the number nags at you
 
-First, a limit. No study that isolated the effect of an unread email badge was found for this article. What follows draws on nearby research, and the link to badges is an interpretation.
+We found no study that isolated the effect of an unread email badge. What follows draws on nearby research, and the link to badges is our interpretation.
 
 ### It looks like a list of unfinished things
 
@@ -85,6 +90,8 @@ Hiding the number is not right for everyone. In a [field study of workplace emai
 | You hide it and find yourself checking more | Turn it back on, or add another scheduled check. |
 
 The cut-off of 20 is a rule of thumb, not a research finding.
+
+<!-- quote -->
 
 ## How to hide the unread badge
 
@@ -127,7 +134,9 @@ If you like having a number, pick one that describes work.
 - **The oldest message you owe.** "My oldest unanswered email is three days old" says more than any total.
 - **Recent unread mail from real people.** In Gmail, search `is:unread newer_than:2d` to see the last two days, or `is:unread is:important` for the messages Gmail thinks matter.
 
-Changing how mail reaches you can also help. BearlyMail, for example, scores each email from 0 to 100, lets the ones at 75 or above through immediately, and holds the rest for batches two, three or four times a day at times you choose. A Gmail filter that skips the inbox for newsletters is a simpler step in the same direction.
+You can also make the count itself more accurate. A Gmail filter that skips the inbox for newsletters means fewer things that need nothing from you.
+
+<!-- cta -->
 
 ## If the count is already huge
 
@@ -137,7 +146,7 @@ You do not have to read your way down from 4,212. Take five minutes to find out 
 2. Search for unread mail from your three or four most important contacts.
 3. Look at a page of what is left. If it is mostly automated mail, archive it or mark it as read.
 
-Now the count describes something real, and it is small enough to be useful. The full process, including how to stop it climbing again, is in [what to do with thousands of unread emails](/blog/too-many-unread-emails/).
+The full process, including how to stop it climbing again, is in [what to do with thousands of unread emails](/blog/too-many-unread-emails/).
 
 If you cannot finish today, write down when you will: "Friday at 2, I'll clear unread mail from before December." The planning research above suggests that a specific plan is what quiets an unfinished goal, and that how earnestly you make it matters.
 

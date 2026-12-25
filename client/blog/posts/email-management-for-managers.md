@@ -21,11 +21,16 @@ faq:
     a: "Agree it openly instead of leaving people to guess. A common arrangement is same working day for anything that blocks someone, and 24 to 48 hours for everything else, with a call or chat message for true emergencies. Stating the window matters more than the exact number, because unstated expectations tend to be read as urgent."
   - q: "What should go in a one-on-one instead of an email?"
     a: "Anything that needs discussion, involves feedback, or can wait until you next meet: priorities, career questions, a decision with trade-offs, a concern about a colleague. Keep email for things that block work today, need a written record, or involve people outside the pair of you."
+quote: "I keep a note for each person on my team. When something occurs to me that isn't urgent, it goes in their note and we talk about it at our one-on-one every two weeks. Half the point is protecting them from me. A thought I find fascinating at 3 pm is just another interruption when it lands on their screen."
+cta:
+  heading: "Read by priority, then get back to your team"
+  text: "BearlyMail scores each email from 0 to 100 and sorts it into categories, so you can read the most pressing questions first. The Action view keeps the ones you starred, in order of priority."
+  inline: "The one-on-one list takes care of your team's mail. For everyone else's, BearlyMail holds what is not urgent and delivers it two to four times a day, so your leadership block has less to compete with."
 ---
 
-Email management for managers comes down to one idea: your inbox competes directly with the part of your job that only you can do, which is leading people. The practical fix has three parts. Move non-urgent topics out of email and into your one-on-ones, schedule leadership work before your first inbox session, and tell your team plainly how fast you expect replies.
+Good email management for managers has three parts: move non-urgent topics out of email and into your one-on-ones, schedule leadership work before your first inbox session, and tell your team plainly how fast you expect replies. Together they stop the inbox from crowding out the time you owe your team.
 
-This guide covers what the research says, then gives you a running-list format, an example day and the norms worth setting. It assumes you manage a team and handle your own inbox. If you have an assistant, the [guide for executives](/blog/email-management-for-executives/) covers delegation.
+If you have five minutes, open a blank document for one direct report and move into it every non-urgent email you were about to send them. The rest of this guide assumes you handle your own inbox. If you have an assistant, the [guide for executives](/blog/email-management-for-executives/) covers delegation.
 
 ## What research says about email management for managers
 
@@ -36,9 +41,9 @@ Two details from that study are worth knowing:
 - The link between email and lost progress was strongest for managers who saw email as less central to their job. If you think of email as a distraction from your real work, a heavy email day may cost you more.
 - The knock-on effect on leadership was strongest for managers lower in trait self-control.
 
-The limits matter too. It is 48 people reporting on their own days, so it shows what tends to happen on heavy email days, not that email causes poor leadership. You may also have seen a claim that managers lose 90 minutes a day recovering from email interruptions. That figure appears in a university press release, not in the study's published abstract, so do not quote it as a finding.
+This is 48 people reporting on their own days, so it shows what tends to happen on heavy email days. It cannot show that email causes poor leadership. You may also have seen a claim that managers lose 90 minutes a day recovering from email interruptions. That figure appears in a university press release, not in the study's published abstract, so do not quote it as a finding.
 
-A fair picture includes the other side. In a [diary study of 174 employees](https://doi.org/10.1002/job.2239), feeling interrupted by messages raised time pressure and bad mood, yet responding also gave people a sense of accomplishment. Answering your team quickly feels good and often helps them. The question is how much of your day it should take.
+There is another side to it. In a [diary study of 174 employees](https://doi.org/10.1002/job.2239), feeling interrupted by messages raised time pressure and bad mood, yet responding also gave people a sense of accomplishment. Answering your team quickly feels good and often helps them, so the aim here is to be quick about the right messages.
 
 ## Sort your mail by direction
 
@@ -46,15 +51,15 @@ A manager's email arrives from three directions, and each deserves a different r
 
 | Direction | Typical messages | Rule |
 | --- | --- | --- |
-| Down to up (your team) | Questions, approvals, updates, problems | Answer blockers the same day. Everything else goes on the one-on-one list. |
-| Up to down (your boss, leadership) | Requests, forwarded threads, planning | Reply with a date if you cannot reply with an answer. Ask what can be dropped. |
-| Sideways (peers, other teams) | Cross-team requests, cc threads, meeting follow-ups | Decide once whether you or someone on your team owns it. If it is someone else, hand it over in writing and step out of the thread. |
+| From your team | Questions, approvals, updates, problems | Answer blockers the same day. Everything else goes on the one-on-one list. |
+| From your boss and leadership | Requests, forwarded threads, planning | Reply with a date if you cannot reply with an answer. Ask what can be dropped. |
+| From peers and other teams | Cross-team requests, cc threads, meeting follow-ups | Decide once whether you or someone on your team owns it. If it is someone else, hand it over in writing and step out of the thread. |
 
-The third row is where managers lose the most time. Being copied on every thread that touches your team feels responsible, but it makes you a relay station. When a peer asks your team for something, name an owner and ask to be removed from cc unless a decision is needed. The [cc and reply-all guide](/blog/reply-all-and-cc-etiquette/) has wording for this.
+The third row is easy to underestimate. Being copied on every thread that touches your team feels responsible, but it makes you a relay station. When a peer asks your team for something, name an owner and ask to be removed from cc unless a decision is needed. The [cc and reply-all guide](/blog/reply-all-and-cc-etiquette/) has wording for this.
 
 ## Batch your team's questions into one-on-ones
 
-Most messages between a manager and a direct report are not urgent. They get sent as email because the thought occurred at 3 pm on a Tuesday and email was the nearest tool. A running list fixes that.
+Most messages between a manager and a direct report are not urgent. They get sent as email because the thought occurred on a Tuesday afternoon and email was the nearest tool. A running list gives the thought somewhere else to go.
 
 ### Set up the list
 
@@ -82,13 +87,13 @@ That is four emails that never got sent, plus the replies. It also moves feedbac
 
 ### What stays in email
 
-Keep email for anything that blocks someone today, anything that needs a formal record (approvals, HR matters, commitments to another team), and anything involving people outside the two of you. If your one-on-ones are every two weeks, the list will not carry enough. Weekly is the interval that makes this work.
+Keep email for anything that blocks someone today, anything that needs a formal record (approvals, HR matters, commitments to another team), and anything involving people outside the two of you. If your one-on-ones are every two weeks or more, add a rule for items that cannot wait that long, such as a ten-minute call in the week between.
+
+<!-- quote -->
 
 ## Lead first, then open the inbox
 
-The Rosen study describes a sequence: email demands rise, goal progress falls, leadership behavior drops. A simple way to interrupt that sequence is to do one piece of leadership work before email gets a chance to claim the day.
-
-Here is an example day for a hypothetical manager of seven people:
+If heavy email days are the ones when leading slips, do one piece of leadership work before email gets a chance to claim the day. Here is an example day for a hypothetical manager of seven people:
 
 | Time | Block |
 | --- | --- |
@@ -102,6 +107,8 @@ Here is an example day for a hypothetical manager of seven people:
 In each session, work in the order of the direction table: your team's blockers first, because a blocked person costs the team more than a slow reply to a peer. If a reply needs more than a few minutes of thought, put a time for it on your calendar and tell the sender when to expect it. Research on unfinished goals suggests that [making a specific plan for a task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your attention, though that finding comes from lab experiments with students.
 
 The evidence on whether fixed sessions reduce stress is mixed, and the [email batching guide](/blog/email-batching/) lays it out. One finding is directly relevant to managers. In a [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), email batching briefly reduced emotional exhaustion, especially for people with heavy inboxes and people who believed instant replies were not expected. The benefit faded within two weeks. So if you want your team to batch, tell them that slower replies are fine.
+
+<!-- cta -->
 
 ## Set the norms only a manager can set
 
@@ -118,7 +125,7 @@ A fuller set of agreements, with wording you can adapt for a team meeting, is in
 
 ## Cut the email you generate
 
-Count the messages you sent your team last week. Three kinds can usually go:
+Open your sent folder and count the messages you sent your team last week. Three kinds can usually go:
 
 - **Status requests.** Replace "any update on X?" with one written weekly update per person, due at a fixed time, in a shared place.
 - **FYI forwards.** Forwarding a leadership thread with "see below" hands your team a reading task with no instruction. Summarize it in two lines or raise it in the team meeting.
@@ -132,7 +139,7 @@ New managers and managers of new teams should also expect more email for a while
 
 ## Start this week
 
-Create the one-on-one documents today and tell your team the rule. Block 45 minutes tomorrow morning before email. At your next team meeting, state your reply windows and ask whether they work. Then look at your sent folder in a month and see whether it is shorter. Related guides for other roles are in the [email at work](/blog/category/email-at-work/) section.
+Create the remaining one-on-one documents today and tell your team the rule. Block 45 minutes tomorrow morning before email. At your next team meeting, state your reply windows and ask whether they work. Then look at your sent folder in a month and see whether it is shorter. Related guides for other roles are in the [email at work](/blog/category/email-at-work/) section.
 
 ## Sources
 

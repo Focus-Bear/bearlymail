@@ -20,15 +20,20 @@ faq:
     a: "Gmail and Outlook are the obvious starting points. Thunderbird is a free, open-source desktop client for Windows, macOS and Linux with a unified inbox, filters and tags. Spark has a free plan with its Smart Inbox and unlimited accounts. Apple Mail comes with every iPhone, iPad and Mac and sorts mail into categories."
   - q: "Can a new email client reduce how often I check email?"
     a: "Only if it changes when mail arrives or how loudly it announces itself. Most clients focus on handling mail faster. For fewer checks, look for batched delivery, scheduled notifications or a pause feature, or simply turn off alerts in the client you have and check at set times."
+quote: "I've been through the Eisenhower matrix, A/B/C priorities and Getting Things Done. They all helped, and I still ended up with my own score: time pressure times opportunity, divided by effort. So I'm wary of anyone who says there's one right setup. Work out what you keep getting stuck on, then choose."
+cta:
+  heading: "If your bottleneck is interruption"
+  text: "BearlyMail brings non-urgent email in at 2, 3 or 4 set times a day, so your inbox has a schedule. When you open it, Triage holds new mail, Action holds starred to-dos in priority order, and Follow Up shows who still owes you a reply."
+  inline: "If the row you picked was timing or sorting, that is the part BearlyMail works on. It scores every message, lets the urgent ones through and holds the others, so there is less to check between batches."
 ---
 
 The best email client for productivity is the one that removes your particular bottleneck. If typing and clicking slow you down, look at Superhuman Mail. If you juggle several accounts, Spark. If you want AI to organize a Gmail inbox, Shortwave. If you need free, Thunderbird, or the Gmail or Outlook you already have. If email keeps breaking your concentration, BearlyMail.
 
-Two things to know about this list. It draws on published features and prices read on 25 December 2026, with no hands-on testing and no scores. And this blog is published by BearlyMail, so we have an interest in one of the entries. We have tried to be plain about who should skip it.
+The list draws on published features and prices read on 25 December 2026, without hands-on testing. BearlyMail publishes this blog, so we have an interest in one of the entries.
 
 ## What makes an email client productive
 
-"Productive" is vague, so split it into five jobs. Each one matches a complaint you may recognize.
+Find the complaint you would make first. The features beside it are the only ones you need to compare.
 
 | Your complaint | The job | Features to look for |
 | --- | --- | --- |
@@ -38,7 +43,9 @@ Two things to know about this list. It draws on published features and prices re
 | "I keep switching apps" | Consolidation | Unified inbox, calendar, several providers |
 | "It interrupts me all day" | Timing | Batched delivery, notification schedules, pause |
 
-Choose one row. Two at most. People who choose all five end up comparing feature lists for an afternoon, which is its own kind of lost time.
+Choose one row, two at most. If you cannot decide, look at the last five times email annoyed you this week and pick the row that explains most of them.
+
+<!-- quote -->
 
 ## The best email clients for productivity compared
 
@@ -59,7 +66,7 @@ Most vendors showed a plain "$" without naming the currency, and many localize p
 
 ### Start with Gmail or Outlook, set up properly
 
-Both have more in them than most people have turned on. Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en), a Priority Inbox, snooze, scheduled send, templates and [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) that suggest emails to reply to or follow up on. Outlook has rules, a Focused Inbox, flags that can feed Microsoft To Do, and [Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook), which apply several actions in one click.
+Gmail offers [keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en), a Priority Inbox, snooze, scheduled send, templates and [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop) that suggest emails to reply to or follow up on. Outlook has rules, a Focused Inbox, flags that can feed Microsoft To Do, and [Quick Steps](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook), which apply several actions in one click.
 
 **Skip this if** you have already set these up and can describe what is still missing. Otherwise, our guides to [organizing Gmail](/blog/how-to-organize-gmail/) and [organizing your Outlook inbox](/blog/how-to-organize-outlook-inbox/) are a better use of an hour than a new app.
 
@@ -111,13 +118,15 @@ BearlyMail (our product) sits on top of Gmail or Google Workspace, Microsoft 365
 2. **Rule out by provider.** Cross off anything that does not list your account type. On a work account, ask IT whether third-party clients are allowed.
 3. **Try the free version of the fix.** For speed, turn on Gmail shortcuts or build one Outlook Quick Step. For timing, [turn off notifications](/blog/turn-off-email-notifications/) and check three times a day.
 4. **Trial one paid client for a full working week.** Overlapping trials make it hard to tell what helped.
-5. **Judge one number.** Use how often you opened your inbox, or how many threads you forgot. Write it down before the trial and again after.
+5. **Judge one number.** Use how often you opened your inbox, or how many threads you forgot. Write it down before the trial and again after. If it has not moved, cancel.
+
+<!-- cta -->
 
 ## What a new client will not fix
 
 A client cannot make colleagues send less email, and it cannot decide what you should say yes to. If your day is full of long threads that should have been a meeting or a document, the fix is a [shared set of email norms](/blog/team-email-norms/). If you have no routine for deciding what to do with each message, a faster app helps you skim the same pile faster.
 
-So settle the routine first, then buy the tool that supports it. For narrower lists by platform and purpose, see the [email tools category](/blog/category/email-tools/).
+A routine can be one rule: open each email once, then reply if it takes under two minutes, star it if it takes longer, and archive everything else. Run that for a week in the client you have, and you will know which feature is worth paying for. For narrower lists by platform and purpose, see the [email tools category](/blog/category/email-tools/).
 
 ## Sources
 

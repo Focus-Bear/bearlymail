@@ -23,17 +23,20 @@ faq:
     a: "Open it and write down what it actually asks, in one line. The real request is usually smaller than the imagined one. Then send a short reply that acknowledges the delay once and gives a date for your answer. Experiments suggest people overestimate how fast senders of non-urgent email expect a reply."
   - q: "When is email avoidance a sign I need professional help?"
     a: "When it keeps causing real losses, such as missed pay, deadlines or opportunities, or when it comes with persistent anxiety, low mood or panic. A doctor or a clinician experienced with adult ADHD can assess what is going on. Cognitive behavioral approaches have trial evidence in adults with ADHD, though reviews rate that evidence as low quality."
+quote: "Putting a future date on an email used to feel like dealing with it. Then the date came, they all flooded back at once, and I put them off again. New emails are shiny. Old ones just feel like work, and they don't get any shinier on the third visit."
+cta:
+  heading: "Make the inbox a smaller thing to face"
+  text: "BearlyMail puts the emails you star in an Action view, sorted by priority. On the days you can only manage one reply, you can go to that short list and leave the full inbox closed."
+  inline: "A stop rule holds better when new mail is not landing mid-session. BearlyMail holds non-urgent email and delivers it at two, three or four times a day that you choose."
 ---
 
-ADHD email avoidance is often a way of managing a feeling. Opening the inbox brings up dread, guilt or overwhelm, staying away makes that feeling stop, and the relief teaches you to stay away again. The fix is to make contact with your inbox in doses small enough that you can tolerate them, on a schedule that does not depend on your mood.
+ADHD email avoidance is often a way of managing a feeling. Opening the inbox brings up dread, guilt or overwhelm, staying away makes that feeling stop, and the relief teaches you to stay away again. The way back in is small and scheduled: open the inbox for 60 seconds, look, reply to nothing, and close it. Then build up from there.
 
-This article explains the loop, then gives you a six-step ladder and a simple structure to hold it in place.
-
-It is general information, not medical advice. For diagnosis or treatment of ADHD or anxiety, see a qualified clinician.
+This is general information, not medical advice. For diagnosis or treatment of ADHD or anxiety, see a qualified clinician.
 
 ## Why ADHD email avoidance is about feelings, not laziness
 
-Procrastination researchers Fuschia Sirois and Timothy Pychyl describe putting things off as a problem of [short-term mood repair](https://eprints.whiterose.ac.uk/id/eprint/91793/): we delay tasks mainly to escape the bad feelings they bring up now, and the cost lands on our future selves. Theirs is a theoretical review, not an experiment on email, and no solid study that we could find looks at email avoidance directly. The idea still maps closely onto what an avoided inbox feels like.
+Procrastination researchers Fuschia Sirois and Timothy Pychyl describe putting things off as a problem of [short-term mood repair](https://eprints.whiterose.ac.uk/id/eprint/91793/): we delay tasks mainly to escape the bad feelings they bring up now, and the cost lands on our future selves. Theirs is a theoretical review, and we could find no solid study of email avoidance itself. The idea still maps closely onto what an avoided inbox feels like.
 
 A [large meta-analysis by Piers Steel](https://pubmed.ncbi.nlm.nih.gov/17201571/) fills in which tasks get delayed most: ones that feel unpleasant, whose payoff is far away, and that you doubt you can do well. An overdue reply to an unclear request from someone you may have let down ticks all three boxes.
 
@@ -41,7 +44,7 @@ A [large meta-analysis by Piers Steel](https://pubmed.ncbi.nlm.nih.gov/17201571/
 
 Three lines of research suggest why this loop can grip harder with ADHD. Each describes group averages, and none applies to every person.
 
-- **Emotions run hotter on average.** A [meta-analysis of 13 studies](https://pubmed.ncbi.nlm.nih.gov/32164655/) found adults with ADHD report substantially more difficulty with emotional regulation than adults without it. A [major review](https://doi.org/10.1176/appi.ajp.2013.13070966) describes this as common across the lifespan, although it is not part of the formal diagnostic criteria.
+- **Emotions are harder to steady, on average.** A [meta-analysis of 13 studies](https://pubmed.ncbi.nlm.nih.gov/32164655/) found adults with ADHD report substantially more difficulty with emotional regulation than adults without it. A [major review](https://doi.org/10.1176/appi.ajp.2013.13070966) describes this as common across the lifespan, although it is not part of the formal diagnostic criteria.
 - **Procrastination is more common.** Several small studies link ADHD symptoms with more procrastination. One, with [54 undergraduates](https://pubmed.ncbi.nlm.nih.gov/24992694/), found inattention was the symptom domain that mattered. These studies mostly used symptom questionnaires in students, and procrastination is not an official ADHD symptom.
 - **Intentions slip.** In a [study of 29 adults with ADHD and 24 controls](https://pubmed.ncbi.nlm.nih.gov/30927231/), the adults with ADHD carried out fewer of their own real-life intentions, and that partly explained the link with procrastination. "I'll deal with it tonight" is a sincere plan that is easy to lose.
 
@@ -58,7 +61,9 @@ The loop has four parts:
 
 Meanwhile the inbox grows, replies get later, and the next trigger carries more dread than the last. The general version of this pattern, and what it costs, is covered in [why we dodge the inbox](/blog/email-avoidance/).
 
-One finding should loosen the loop a little. In a [workplace study](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906), time spent on email went with feeling overloaded, but getting through more email went with feeling better able to cope. Making a little progress in the inbox may leave you feeling better than staying away does. That was one organization and a correlation, so hold it lightly.
+One finding is encouraging. In a [workplace study](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906), time spent on email went with feeling overloaded, but getting through more email went with feeling better able to cope. That was one organization and a correlation, so hold it lightly, but it suggests a little progress may feel better than staying away.
+
+<!-- quote -->
 
 ## Small doses: an avoidance ladder for your inbox
 
@@ -93,11 +98,13 @@ Tie the session to something that already happens: "After I sit down with my fir
 
 ### A fixed place
 
-Same chair, same device. Doing email on your phone in bed invites the feeling without the tools to act on it. Many people find it helps to take email off the phone's home screen for a while so that contact happens only in the planned session.
+Same chair, same device. Doing email on your phone in bed invites the feeling without the tools to act on it. Take the email app off your home screen for two weeks so that contact happens only in the planned session.
 
 ### A stop rule
 
-Decide the end before you start, and keep it. Stopping on time is what makes tomorrow's session feel safe to begin.
+Decide the end before you start, and keep it even if the session is going well. If ten minutes regularly turns into fifty, your brain has a good reason to dodge the next ten.
+
+<!-- cta -->
 
 ### Company
 
@@ -125,7 +132,7 @@ See a doctor or a clinician experienced with adult ADHD if avoidance keeps causi
 
 ## Start with rung one
 
-Set a 60-second timer, open your inbox, look, and close it. That is today's whole task. Tomorrow, after the same cue, read subject lines for two minutes. Keep the doses small and the schedule fixed, and move up a rung only when the current one has stopped feeling like much.
+Set a 60-second timer, open your inbox, look, and close it. That is today's whole task. Tomorrow, after the same cue, read subject lines for two minutes. Move up a rung when the current one has become boring.
 
 More routines for the days after that are in the [ADHD and email collection](/blog/category/adhd-email/).
 

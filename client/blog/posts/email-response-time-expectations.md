@@ -22,11 +22,16 @@ faq:
     a: "Yes, when the full answer will take longer than the sender would reasonably expect. A two-line holding reply that names a date, such as telling them you will send the figures by Thursday, removes the guesswork for them and takes the pressure off you."
   - q: "How fast should I reply to my boss or a client?"
     a: "Ask them. Expectations differ by person and by contract, and guessing tends to produce faster replies than anyone asked for. A direct question, such as whether same-day is fine for routine requests, usually settles it in one exchange."
+quote: "I still get a thrill when someone writes back to say how quick I was. The trouble is what it cost. I've often done the frontline support for my own businesses, and whole hours vanished into earning that compliment."
+cta:
+  heading: "Keep a one-day window without constant checking"
+  text: "BearlyMail drafts replies, which helps with the two-line \"you will have it by Thursday\" note. You read it, change the date and press send. Star the thread, and it joins your Action view, sorted by priority, for when you write the full answer."
+  inline: "A one-day window means you can stop watching for new mail. BearlyMail delivers non-urgent email two, three or four times a day, at times you choose, and lets anything it scores 75 or more out of 100 come through immediately."
 ---
 
 A reasonable email response time for routine, non-urgent work email is within one business day. That is a convention, not a figure from research: we found no study that establishes a correct reply speed. What research does show is how fast people reply in practice, and that receivers tend to assume senders are in more of a hurry than they are.
 
-This article covers the reply-time data, the gap between what receivers assume and what senders want, and a table of suggested response windows you can adapt.
+If you only need a rule, use the [table of suggested windows](#what-is-an-appropriate-email-response-time-a-suggested-table) and send a holding reply when you cannot meet one. The sections before it explain why senders are often less hurried than you assume.
 
 ## What is the average email response time?
 
@@ -43,19 +48,17 @@ Speed also varied by device and age. Replies sent from phones had a median of 28
 
 ### Why you should not treat 47 minutes as a target
 
-The study has limits that matter here.
-
-- It covers Yahoo Mail, which is personal and commercial mail. It is not a study of corporate inboxes.
+- The study covers Yahoo Mail, which is personal and commercial mail. It is not a study of corporate inboxes.
 - The data was collected before 2015.
 - The reply-time figures only count emails that got a reply. Messages that sat for a week and were never answered are not in the average.
 
-That last point makes the numbers look faster than everyday experience. The same study found that as people received more email, they replied to a smaller share of it: from about 25 percent of emails at low volume to under 5 percent at around 100 emails a day. Emails received on weekends got slower and shorter replies.
+That last point flatters the numbers. The same study found that as people received more email, they replied to a smaller share of it: from about 25 percent of emails at low volume to under 5 percent at around 100 emails a day. Emails received on weekends got slower and shorter replies.
 
-So the honest summary is this: when people reply, they often reply quickly, and the more email they get, the smaller the share they answer.
+So quick replies are common, and so is no reply at all.
 
 ## Senders expect less speed than you think
 
-The more useful research is about expectations. [Giurge and Bohns (2021)](https://lbsresearch.london.edu/id/eprint/1928/) ran eight pre-registered experiments with 4,004 participants in total. Receivers of non-urgent work emails consistently overestimated how quickly senders expected a reply, especially for emails sent outside working hours. The authors call this the email urgency bias, and it was linked to more stress and lower well-being.
+For deciding how fast to be, research on expectations is more useful. [Giurge and Bohns (2021)](https://lbsresearch.london.edu/id/eprint/1928/) ran eight pre-registered experiments with 4,004 participants in total. Receivers of non-urgent work emails consistently overestimated how quickly senders expected a reply, especially for emails sent outside working hours. The authors call this the email urgency bias, and it was linked to more stress and lower well-being.
 
 A brief note from the sender clarifying when a reply was expected reduced the bias.
 
@@ -80,9 +83,11 @@ The windows below are suggested conventions. They are not research findings, and
 
 If you work in support, sales or operations with a formal service level, that number replaces everything above.
 
+<!-- cta -->
+
 ## Email response time etiquette: say the timing out loud
 
-Most friction comes from guessing. Both sides can remove it.
+Say what you need, or what you can do, and nobody has to guess.
 
 ### When you send
 
@@ -103,7 +108,9 @@ Tell people your pattern once, so they stop wondering. Options:
 - A holding reply: "Got this. I will come back to you with the numbers by Thursday."
 - A direct question to a new manager or client: "For routine requests, is a reply within a business day fine? What would you like me to treat as urgent?"
 
-The holding reply is the most useful of the three. It takes thirty seconds, and it turns an open-ended wait into a date.
+If you only do one, do the holding reply. It takes thirty seconds and replaces an open-ended wait with a date.
+
+<!-- quote -->
 
 ### When you are late
 
@@ -113,7 +120,7 @@ Reply anyway, briefly, without a paragraph of apology. One line of acknowledgmen
 
 A one-business-day window does not need constant checking. Two or three email sessions a day cover it comfortably. In one [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported lower daily stress in the week they were asked to check email three times a day, although most found the limit hard to keep, and other studies have not found that batching lowers stress.
 
-Expectations decide whether this works. A [one-month trial in a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) found that email batching briefly reduced emotional exhaustion, especially for people with heavy inboxes and for those who believed instant responses were not expected in their organization. The benefit faded within two weeks. Batching without an agreed response window is a personal experiment. With one, it is a shared arrangement. The practical setup is in the guide to [email batching](/blog/email-batching/).
+Expectations decide whether this works. A [one-month trial in a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/) found that email batching briefly reduced emotional exhaustion, especially for people with heavy inboxes and for those who believed instant responses were not expected in their organization. The benefit faded within two weeks. So agree the window first, then batch. The practical setup is in the guide to [email batching](/blog/email-batching/).
 
 A simple routine:
 
@@ -122,8 +129,6 @@ A simple routine:
 3. Keep one channel open for real emergencies (phone, or a chat mention) and tell people what it is.
 4. Before you finish for the day, scan for anything from a client or your manager that has had no acknowledgment.
 
-Tools can do part of this. BearlyMail, for example, holds non-urgent email and delivers it in batches at two, three or four times a day that you choose, while email it scores 75 or more out of 100 for priority comes through immediately. Rules, filters and notification settings in Gmail or Outlook can get you some of the way too.
-
 ## When a one-day window does not fit
 
 Some roles cannot use these defaults.
@@ -131,7 +136,7 @@ Some roles cannot use these defaults.
 - **Support and service desks** work to contractual response times, often measured in hours or minutes.
 - **Executive assistants, on-call staff and anyone covering live operations** may be the urgent channel.
 - **New client relationships** sometimes need a faster first week while trust is built.
-- **Job applications and time-limited offers** deserve a same-day reply because the cost of delay falls on you.
+- **Job offers and anything with a deadline** deserve a same-day reply, because the cost of delay falls on you.
 
 In the other direction, some teams agree on 48 hours for internal email and move anything faster to chat. That is fine too. The number matters less than everyone knowing it. If your team has never discussed it, the article on [team email norms](/blog/team-email-norms/) has an agreement you can paste into a document and edit.
 

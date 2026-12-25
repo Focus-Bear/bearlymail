@@ -23,11 +23,16 @@ faq:
     a: "On a computer, click Settings, then See all settings, then the Filters and Blocked Addresses tab. Find the filter and click Edit or Delete. The same page lets you export selected filters as an .xml file and import them again, which is a handy way to keep a backup or copy a set to another account."
   - q: "What is the difference between a Gmail filter and a label?"
     a: "A label is a tag on a message. A filter is a rule that acts on messages that match a search. The two work together: a filter can apply a label automatically, archive the message, star it, mark it as important or delete it. You can use labels by hand without any filters at all."
+quote: "Automation is a trap I know well. Some jobs take seconds by hand and are maddeningly hard to automate. If a filter needs its fourth exception, I'd rather just archive the thing myself."
+cta:
+  heading: "For the mail no filter can describe"
+  text: "BearlyMail works on top of Gmail and scores every email from 0 to 100, so a message that matches no rule still gets sorted. Non-urgent mail waits for delivery times you choose. A learned score is harder to inspect than a rule, so keep the filters you trust."
+  inline: "If your mail is too varied for rules, BearlyMail sorts it into categories it learns from what you receive, on top of the Gmail account you already have."
 ---
 
 The best Gmail filters handle mail you can recognize without reading it: receipts, newsletters, calendar replies, tool alerts and messages where you are only copied. Below are 12 recipes. Each gives you a query to paste into Gmail and the action to choose.
 
-You do not need all 12. Pick the three that match the clutter you see most, set them up in about ten minutes, and add others when a new pattern annoys you.
+You do not need all 12. Pick the three that match the clutter you see most, which takes about ten minutes, and add others when a new pattern annoys you. If you only have five minutes, set up recipe 9 with the names of your key people.
 
 ## How to add any of these Gmail filters
 
@@ -80,6 +85,8 @@ Bulk mail often contains the word "unsubscribe", which makes this a wide net. It
 
 If you use Gmail's tabs, you may not need it. Google sorts marketing into [Promotions](https://support.google.com/mail/answer/3094499?hl=en) already.
 
+<!-- quote -->
+
 ### 4. Alerts from tools
 
 ```text
@@ -108,11 +115,11 @@ cc:you@example.com -to:you@example.com
 
 **Actions:** Apply the label `cc`, Skip the Inbox (Archive it).
 
-Being in Cc usually means "for your information". This filter collects those messages so you can skim them once a day. It suits people in large project threads. It does not suit you if your team is careless about who goes in the To line. Test that by reading the search results: count how many needed a reply from you.
+Being in Cc usually means "for your information". This filter collects those messages so you can skim them once a day. It suits people in large project threads. It does not suit you if your team is careless about who goes in the To line. Test that by reading the first 20 search results. If more than two needed a reply from you, label them and leave them in the inbox.
 
 ## Gmail filters for calendar email
 
-Calendar messages carry a hidden header that Gmail can search. Google publishes [the full list of tokens](https://support.google.com/calendar/answer/17366804?hl=en), so you can separate routine replies from ones that need attention.
+Calendar messages carry a hidden header that Gmail can search. Google publishes [the full list of tokens](https://support.google.com/calendar/answer/17366804?hl=en), so you can separate routine replies from ones that need attention. Compare the tokens below with that list, and run each search on its own before you turn it into a filter. If it finds nothing and you know you have such emails, the token may have changed.
 
 ### 7. Routine RSVPs
 
@@ -213,7 +220,7 @@ The queries use the same syntax as search, so the [Gmail search operators](/blog
 
 ## Where Gmail filters fall short
 
-**They match text, not meaning.** A filter cannot tell a routine alert from the one that says the site is down, unless the wording differs in a way you predicted.
+**They match text, not meaning.** A filter cannot tell a routine alert from the one that says the site is down, unless you predicted the difference in wording.
 
 **Replies can slip through.** Google notes that a reply to a filtered message is [only filtered if it meets the same criteria](https://support.google.com/mail/answer/6579?hl=en). A conversation can start in a label and continue in your inbox.
 
@@ -221,7 +228,7 @@ The queries use the same syntax as search, so the [Gmail search operators](/blog
 
 **They hide mail quietly.** Any filter that skips the inbox needs a time when you look at its label. If you know you will not look, label without archiving.
 
-When your mail is too varied for rules, the alternative is software that judges each message. BearlyMail does this on top of Gmail: it scores every email from 0 to 100 and sorts mail into categories it learns, while holding non-urgent messages for delivery at set times. The trade-off is that a learned score is harder to inspect than a rule you wrote yourself.
+<!-- cta -->
 
 ## Set up your first three today
 

@@ -24,19 +24,24 @@ faq:
     a: "A few, at most. An IBM study of 345 people found that filing messages into complex folder structures did not make them easier to find again than searching. Most people only need a way to mark mail that needs action, a way to mark mail they are waiting on, and one archive."
   - q: "What do I do with emails I can't answer yet?"
     a: "Mark the email as an action item and attach a time: snooze it to the day you can deal with it, or put a block on your calendar. If you need something from someone else first, ask for it now and mark the thread as waiting. A deferred email with a time attached is one you can stop rereading."
+quote: "Flagging emails is almost fun. There's novelty, you feel organized, and you haven't answered anything. Going back to the flagged ones is the work, and by then the novelty has gone. I set a timer for that part. It's a lot less overwhelming when I know it's going to end."
+cta:
+  heading: "Start with the lists already set up"
+  text: "BearlyMail holds non-urgent email and delivers it two, three or four times a day at times you choose, which covers the batch step. Every message has a priority score from 0 to 100 to triage by. The decisions stay with you."
+  inline: "BearlyMail has both lists built in. Action shows your starred to-dos sorted by priority, and Follow Up shows the threads where you are waiting on someone."
 ---
 
 The simplest reliable way to manage email is a four-part routine: check in a few planned sessions (batch), sort new mail quickly before answering anything (triage), make one decision per message (decide), and keep two short lists of replies you owe and replies you are waiting for (follow up). It works in any email program and takes about 15 minutes to set up.
 
-This guide walks through how to manage email with that system, with a sample day, decision rules and wording you can copy.
+Below are the setup, the decision rules, wording you can copy and a sample day.
 
 ## The system at a glance
 
 | Part | What you do | When | Typical time |
 | --- | --- | --- | --- |
 | Batch | Open email only at set times | 2 to 4 sessions a day | 20 to 30 minutes each |
-| Triage | Sort new mail: remove, mark for action, or handle in under two minutes | First 5 minutes of each session | 5 minutes |
-| Decide | One decision per remaining message: delete, do, delegate, defer | Rest of the session | 15 to 25 minutes |
+| Triage | Sort new mail: remove, mark for action, or handle in under two minutes | Start of each session | 5 to 10 minutes |
+| Decide | One decision per remaining message: delete, do, delegate, defer | Rest of the session | 15 to 20 minutes |
 | Follow up | Review what you owe and what you are waiting for | Last session of the day | 5 minutes |
 
 The times are starting points, not research findings. Adjust them after a week.
@@ -56,7 +61,7 @@ If your inbox already holds thousands of messages, move everything older than tw
 
 ## Step 1: Batch. Decide when email happens
 
-Email managed all day is email that manages you. Pick your session times and put them on your calendar.
+Pick your session times and put them on your calendar.
 
 ### Sample schedules
 
@@ -66,8 +71,6 @@ Email managed all day is email that manages you. Pick your session times and put
 | Manager | 9:00, 11:30, 2:00, 4:30 | Shorter sessions, placed between meetings |
 | Client-facing or freelance | 9:30, 12:30, 3:30, 5:30 | Tell clients your reply window |
 | Support, assistant, on-call | Top of each hour, 10 minutes | Batching still applies, at a faster rhythm |
-
-These are suggestions to adapt, not prescriptions.
 
 ### What the evidence says
 
@@ -83,8 +86,6 @@ Fear of missing something urgent is a common reason people give up on batching. 
 - Keep alerts on for a very short list of senders (your manager, a key client) if your email program supports it.
 - Remember that senders usually expect less speed than you assume. Across [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender wanted a reply.
 
-If you would like software to do the holding, BearlyMail is one option: it sits on top of Gmail, Microsoft 365 or Zoho Mail, gives each email a priority score, and delivers non-urgent mail in batches at times you choose while high-priority messages come through right away.
-
 ## Step 2: Triage. Sort new mail in minutes
 
 Triage is sorting, and it comes before replying. Start at the top of the new mail and give each message a few seconds. Ask three questions in order:
@@ -96,6 +97,8 @@ Triage is sorting, and it comes before replying. Start at the top of the new mai
 The two-minute cutoff comes from David Allen, author of Getting Things Done. [His reasoning](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) is that storing, tracking and rereading a small item later costs more than finishing it when it first shows up.
 
 At the end of triage, your inbox holds nothing new. What remains is a set of marked messages, and you can now see all of them together and choose the order.
+
+<!-- quote -->
 
 For worked examples and faster sorting rules, see [email triage](/blog/email-triage/).
 
@@ -112,9 +115,9 @@ Now work through the marked messages, most important first. Each gets exactly on
 
 ### Make "defer" mean something
 
-Defer is where most systems leak. A message you mark and never schedule is a message you will reread every day.
+A message you mark and never schedule is a message you will reread every day.
 
-Give every deferred email a "when". Lab experiments suggest that [making a specific plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your thoughts before the task is done. Those were student participants doing lab tasks, so treat it as a reasonable principle more than a proven inbox technique.
+Give every deferred email a date. Lab experiments suggest that [making a specific plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your thoughts before the task is done. Those were student participants doing lab tasks, so treat it as a reasonable principle more than a proven inbox technique.
 
 In practice:
 
@@ -144,6 +147,8 @@ This is the step that stops things falling through the cracks. It uses the two m
 
 [How to track emails you're waiting on a reply for](/blog/track-emails-waiting-for-reply/) covers more ways to do this.
 
+<!-- cta -->
+
 ## How to run the system in Gmail and Outlook
 
 You do not need new software. Both of the big email programs have the pieces, under different names.
@@ -164,7 +169,7 @@ Gmail users can go a step further and show the Action and Waiting lists as separ
 Say you are a project lead who chose sessions at 11:00, 2:00 and 4:30. This is a hypothetical day, not a case study.
 
 - **9:00 to 11:00.** Email closed. You work on the project plan.
-- **11:00.** 34 new messages. Triage takes six minutes: 22 archived, 5 answered on the spot, 7 marked. You then reply to four of the seven, delegate one (marked Waiting) and snooze two to Thursday morning, when the data you need arrives.
+- **11:00.** 34 new messages. Triage takes ten minutes: 22 archived, 5 answered on the spot, 7 marked. You then reply to four of the seven, delegate one (marked Waiting) and snooze two to Thursday morning, when the data you need arrives.
 - **2:00.** 15 new messages. Ten archived, three quick replies, two marked and answered.
 - **4:30.** 12 new messages, handled the same way. You scan the Waiting list, send one nudge, and check that every Action item has a time.
 
@@ -175,7 +180,6 @@ Total: a little over an hour, in three sittings, with nothing left undecided.
 A few habits make every step above lighter.
 
 - **Reduce what arrives.** Each week, unsubscribe from or filter three senders. Choose the ones you delete without opening.
-- **Search instead of filing.** Learn your email program's search basics (sender, date range, has attachment) and trust the archive.
 - **Write emails that need fewer replies.** Put the request in the first line, offer specific options ("Tuesday 2:00 or Wednesday 10:00"), and say when no reply is needed.
 - **Tell people your rhythm.** One line in your signature or team chat about when you check email can head off "did you see my message?" follow-ups.
 - **Review weekly.** Ten minutes on Friday to clear the Action and Waiting lists keeps the system honest. [How to stay on top of emails](/blog/how-to-stay-on-top-of-emails/) describes that routine.
@@ -192,7 +196,7 @@ A few habits make every step above lighter.
 
 ## Start tomorrow morning
 
-Tonight, do the 15-minute setup: pick your Action and Waiting markers, switch off alerts, and put three sessions on tomorrow's calendar. Tomorrow, keep email closed until the first session, triage before you reply, and give every deferred message a time.
+If you have five minutes now, create the "Waiting" label and switch off new-mail alerts. Tonight, finish the setup by putting three sessions on tomorrow's calendar. Tomorrow, keep email closed until the first session, triage before you reply, and give every deferred message a time.
 
 Run it for a week before judging it. For related guides on backlogs, unread counts and returning from time off, browse the [email overload category](/blog/category/email-overload/).
 

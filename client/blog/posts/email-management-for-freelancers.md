@@ -1,37 +1,44 @@
 ---
 title: "Email Management for Freelancers and Solo Businesses"
-description: "Email management for freelancers: four lanes for clients, enquiries, money and everything else, with reply templates and boundaries you can copy."
+description: "Email management for freelancers: four lanes for clients, inquiries, money and everything else, with reply templates and boundaries you can copy."
 date: 2026-12-25
 category: email-at-work
 keyword: email management for freelancers
 keywords: [email management for small business, small business email management, freelance client emails, enquiry reply template]
 imageAlt: "A silver laptop on a wooden desk beside a stack of papers, with a second screen blurred behind it"
 takeaways:
-  - "Sort by what the email does for your business: current clients, new enquiries, money, and everything else."
-  - "Use a saved template for enquiries so a new lead gets a useful answer the same day, even in a busy week."
+  - "Sort by what the email does for your business: current clients, new inquiries, money, and everything else."
+  - "Use a saved template for inquiries so a new lead gets a useful answer the same day, even in a busy week."
   - "Set reply times and an urgent channel in your welcome email, before a client has formed other expectations."
   - "Reserve one short weekly session for invoices, quotes and follow-ups that have gone quiet."
 faq:
   - q: "How should freelancers organize their email?"
-    a: "Use four labels or folders that match how the business runs: Clients, Enquiries, Money and Admin. Check the first two at set times each working day, and handle money once a week. Archive finished threads and rely on search, instead of building a deep folder tree for every project."
+    a: "Use four labels or folders that match how the business runs: Clients, Inquiries, Money and Admin. Check the first two at set times each working day, and handle money once a week. Archive finished threads and rely on search, instead of building a deep folder tree for every project."
   - q: "How quickly should a freelancer reply to clients?"
     a: "Within one business day is a sensible default for routine messages, provided you have told clients to expect it. There is no researched standard. If a project needs faster replies during a launch, agree on that window separately, with dates, and price it if it means being on call."
   - q: "Should I use a separate email address for my business?"
     a: "Yes, in most cases. A separate address keeps client messages away from personal mail, makes records easier to find at tax time, and lets you close work at the end of the day. A custom domain looks more established, but a dedicated free account is still better than mixing everything."
   - q: "How do I follow up on an unpaid invoice by email?"
     a: "Keep it short and factual. Give the invoice number, amount, due date and payment link, attach the invoice again, and ask for a payment date. Send a first note the day after it falls due. Assume an oversight at first, and make later messages firmer."
+quote: "My default answer to any request used to be \"Sure\". Now it's \"Let me get back to you\", and anything that will take more than 30 minutes waits 24 hours before I agree to it. It's surprising how many brilliant ideas look less brilliant the next day."
+cta:
+  heading: "Keep track of the quotes you're waiting on"
+  text: "BearlyMail's Follow Up view lists the threads where someone owes you a reply, which covers quotes and late invoices. It can draft the nudge as well, and nothing goes out until you press send."
+  inline: "Templates make the reply quick. BearlyMail keeps the rest of the inbox quiet while you work: it scores each email, lets anything at 75 or above through right away, and holds newsletters and pitches for two to four deliveries a day."
 ---
 
-Email management for freelancers works best when the inbox is sorted by what each message does for the business. Four lanes cover nearly everything: current clients, new enquiries, money, and the rest. Check the first two at set times every working day, handle money once a week, and let the rest wait.
+Email management for freelancers works best when the inbox is sorted by what each message does for the business. Four lanes cover nearly everything: current clients, new inquiries, money, and the rest. Check the first two at set times every working day, handle money once a week, and let the rest wait.
 
-A solo business has a problem employees do not. There is no sales team, accounts department or receptionist, so all of their mail arrives in one place, addressed to you, while you are trying to do the work people are paying for.
+A solo business has a problem employees do not. There is no sales team, accounts department or receptionist. Everything those people would have handled arrives in one inbox, addressed to you, while you are trying to do the work clients pay for.
+
+If you have five minutes now, save the inquiry template below with your own starting price in it. It is the reply you are most likely to put off.
 
 ## The four lanes
 
 | Lane | What goes in | When you look | Target |
 | --- | --- | --- | --- |
 | Clients | Anyone with a live project | Two or three set times a day | Reply or holding reply within one business day |
-| Enquiries | New leads, referrals, quote requests | Same sessions, after clients | First reply the same day |
+| Inquiries | New leads, referrals, quote requests | Same sessions, after clients | First reply the same day if it arrives before your last session |
 | Money | Invoices, receipts, payment notices, tax | One weekly session | Nothing overdue without a follow-up |
 | Everything else | Newsletters, tool updates, cold pitches | When you feel like it | Unsubscribe or archive |
 
@@ -45,11 +52,9 @@ The targets are suggested conventions. We did not find research on how fast free
 
 Resist making a folder for every project. An [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) found that complex folder structures did not improve success at finding messages again, and that search worked better. Four lanes and a search box are enough for most solo businesses.
 
-## How do you handle enquiries without losing the day?
+## How do you handle inquiries without losing the day?
 
-Enquiries are the messages most likely to be answered badly. They arrive when you are busy, they are vague, and a thoughtful reply takes half an hour you do not have. So the reply sits.
-
-Save three templates and the decision becomes quick. In Gmail on a computer, [turn on Templates](https://support.google.com/mail/answer/14864208?hl=en) under Settings, See all settings, Advanced. Outlook has [Mail Templates and My Templates](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook), depending on your version and subscription.
+Inquiries arrive when you are busy, they are vague, and a thoughtful reply takes half an hour you do not have. So the reply sits. Three saved templates turn it into a two-minute choice. In Gmail on a computer, [turn on Templates](https://support.google.com/mail/answer/14864208?hl=en) under Settings, See all settings, Advanced. Outlook has [Mail Templates and My Templates](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook), depending on your version and subscription.
 
 **The interested reply:**
 
@@ -75,6 +80,8 @@ Stating a starting price early feels uncomfortable. It also ends the conversatio
 
 There are more versions in [how to say no by email](/blog/how-to-say-no-by-email/), and a wider set in [email reply templates](/blog/email-templates-for-common-replies/).
 
+<!-- cta -->
+
 ## Set client boundaries in the first email
 
 It is much easier to set expectations at the start than to change them in month three. Put this in your welcome email or proposal:
@@ -85,7 +92,7 @@ It is much easier to set expectations at the start than to change them in month 
 
 Three details make it work. It names times, it gives a real route for emergencies, and it asks for something specific in return.
 
-Many clients will never have thought about your reply speed. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender wanted an answer. Those were mostly imagined workplace scenarios and not freelance contracts, so ask your clients directly. The likely answer is that tomorrow is fine.
+Many clients will never have thought about your reply speed. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly the sender wanted an answer. Those were mostly imagined workplace scenarios and not freelance contracts, so ask each client directly: "Is a reply by the next working day fine for routine questions?"
 
 ### When a client emails at night
 
@@ -98,6 +105,8 @@ Small requests arrive as "one quick thing". Reply with the cost attached:
 > Happy to add that. It's outside the original quote, so it would be [amount] and move delivery to [date]. Shall I go ahead?
 
 You have said yes, and there is now a written record of the change.
+
+<!-- quote -->
 
 ## Money: one weekly session
 
@@ -119,27 +128,23 @@ If that gets no reply, the timing and wording for the next message is in [how to
 
 ## A freelancer's email day
 
-Here is a sample for someone who does focused work in the morning. Move the blocks to suit your own energy.
+Here is a sample for someone who does focused work in the morning.
 
 | Time | Email | Purpose |
 | --- | --- | --- |
-| 9:00 to 9:20 | Clients, then enquiries | Clear anything blocking today |
+| 9:00 to 9:20 | Clients, then inquiries | Clear anything blocking today |
 | 9:20 to 1:00 | Closed | Paid work |
 | 1:00 to 1:15 | Clients only (optional) | Catch same-day questions |
-| 3:30 to 4:15 | Clients, enquiries, longer replies | Send quotes, holding replies |
+| 3:30 to 4:15 | Clients, inquiries, longer replies | Send quotes, holding replies |
 | Friday 2:00 to 2:45 | Money | The weekly list above |
 
-The difficulty with closing email is the fear of missing a lead or a client emergency. The welcome email deals with the second, since urgent messages now come by phone. For leads, a same-day reply at 3:30 pm still counts as same-day.
-
-Software can help with the holding back. BearlyMail, for instance, works on top of Gmail, Outlook or Zoho Mail, scores each email for priority, and delivers the non-urgent ones in batches at two, three or four times a day that you choose. Its Follow Up view lists threads where you are waiting on someone, which suits quotes and unpaid invoices. You can build a simpler version with the filters above and a calendar reminder.
-
-If set times are new to you, start with the guide to [email batching](/blog/email-batching/).
+The difficulty with closing email is the fear of missing a lead or a client emergency. The welcome email deals with the second, since urgent messages now come by phone. For leads, a reply at 3:30 pm still counts as same-day. If set times are new to you, start with the guide to [email batching](/blog/email-batching/).
 
 ## Where this system struggles
 
 - **Shoots, site visits and event days.** If you are away from a desk all day, set an autoreply that says when you will answer and gives a number for emergencies.
 - **Retainer clients who pay for availability.** They get a faster lane, because that is what they bought. Put the hours in the contract.
-- **Lead-driven trades.** If customers contact several providers and book the first to answer, once or twice a day may be too slow. Check enquiries more often and leave everything else in batches.
+- **Lead-driven trades.** If customers contact several providers and book the first to answer, once or twice a day may be too slow. Check inquiries more often and leave everything else in batches.
 - **Two or more people.** Once a partner or assistant joins, a personal inbox stops working well. Look at a shared mailbox, or read [how to delegate your email](/blog/how-to-delegate-email/).
 
 ## Start with these three things
@@ -148,7 +153,7 @@ If set times are new to you, start with the guide to [email batching](/blog/emai
 2. Save the interested-reply template with your real starting price in it.
 3. Add two lines about reply times and the urgent number to your email signature.
 
-That is about half an hour of work. For more guides by role, see the [email at work](/blog/category/email-at-work/) section.
+That is about half an hour of work, and the first inquiry you answer from the template will show you what to change in it. For more guides by role, see the [email at work](/blog/category/email-at-work/) section.
 
 ## Sources
 

@@ -23,15 +23,18 @@ faq:
     a: "A rule runs by itself when mail arrives and matches conditions you set. A Quick Step runs only when you select a message and trigger it. Rules suit predictable mail, such as newsletters from one sender. Quick Steps suit mail you need to read before deciding, where the follow-up clicks are always the same."
   - q: "Why are Quick Steps missing in Outlook.com?"
     a: "Microsoft lists Quick Steps among the Outlook.com features for Microsoft 365 subscribers, so a free personal account may not show them. They are also available in Outlook on the web for work and school accounts. Make sure you are in Mail rather than Calendar, and look on the Home tab."
+quote: "Keyboard shortcuts don't save me that much time, if I'm honest, and I only ever learned a few. But they make email feel faster, and that keeps me on task. If your mind likes to wander off between messages, that feeling might be worth more to you than the seconds."
+cta:
+  heading: "Faster clicks still need an order to click in"
+  text: "BearlyMail works on top of your Outlook or Microsoft 365 account and gives every email a priority score from 0 to 100. It also summarizes threads and drafts replies, which only go out when you press send."
+  inline: "A Quick Step files a message once you have decided. BearlyMail helps with the step before that: it sorts each email into categories it learns from your mail and scores it, so you can start with the ones likely to matter most."
 ---
 
-Outlook Quick Steps let you apply several actions to an email with one click: mark it read, move it to a folder and be done. You build them once on the **Home** tab in Mail, then trigger them with a button or a keyboard shortcut. They are most useful for the few decisions you make over and over during triage. This guide covers which Outlook versions have them, how to create one, and five worth setting up.
+Outlook Quick Steps apply several actions to an email with one click: mark it read, close its flag and move it to Archive, for example. You build one on the **Home** tab in Mail, then trigger it with a button or a keyboard shortcut. Start with a single Quick Step called **Done**, because finished mail is the pile you clear most often. Classic Outlook has the full feature, and new Outlook has part of it.
 
 ## What Outlook Quick Steps do, and which versions have them
 
-Microsoft's [Quick Steps page](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook) describes them as a way to apply multiple actions to email messages at the same time. Its examples are modest: move a message to a folder you use often, or pin an email and mark it as unread in one go.
-
-The version you use matters. This is the position according to Microsoft's pages as of December 2026:
+Microsoft's [Quick Steps page](https://support.microsoft.com/en-us/outlook/mail/automate-common-or-repetitive-tasks-with-quick-steps-in-outlook) describes them as a way to apply multiple actions to email messages at the same time. Which ones you get depends on your version. This is the position according to Microsoft's pages as of December 2026:
 
 | Version | Quick Steps? | What to know |
 | --- | --- | --- |
@@ -69,7 +72,7 @@ Classic Outlook also comes with defaults: **Move to**, **To Manager**, **Team E-
 
 ## Five Quick Steps examples to set up first
 
-These five match the decisions that come up in most triage passes. The names and combinations are suggestions. Create any folder or category you need first, then check that your version offers each action. If one is missing, build the shorter version.
+These five match the decisions that come up in most triage passes. Create any folder or category you need first, then check that your version offers each action. If one is missing, build the shorter version and do the last click by hand.
 
 ### 1. Done
 
@@ -87,25 +90,25 @@ Use this when a message needs more than a couple of minutes from you. In a Micro
 
 ### 3. Waiting
 
-**Actions:** apply a "Waiting on" category, mark as read, move out of the inbox.
+**Actions:** apply a "Waiting on" category, mark as read, move to Archive.
 
-Run it on a thread once you have replied and the next move belongs to someone else. Look through the category once or twice a week and chase anything that has gone quiet. The category setup is in [Outlook categories and flags](/blog/outlook-categories-and-flags/).
+Run it on a thread once you have replied and the next move belongs to someone else. Look through the category every Tuesday and Thursday, say, and chase anything that has been quiet for three working days. The category setup is in [Outlook categories and flags](/blog/outlook-categories-and-flags/).
 
 ### 4. Read later
 
 **Actions:** move to a Read later folder. Leave the message unread.
 
-This clears newsletters, reports and long updates out of your line of sight without pretending you have read them. If the same sender lands here every week, replace the habit with a rule.
+This clears newsletters, reports and long updates out of your line of sight without pretending you have read them. If the same sender lands here every week, write a rule for that sender.
 
 ### 5. Forward to a colleague
 
 **Actions:** forward to one named person, then move the original to a project folder.
 
-Classic Outlook has two ready-made versions, **To Manager** and **Team E-mail**. Both can fill in names from your organization's address list on Exchange or Microsoft 365. In new Outlook, look for a forward action in the list before you rely on this one. Add a line of context before you send, because a bare forward makes the other person work out what you want.
+Classic Outlook has two ready-made versions, **To Manager** and **Team E-mail**. Both can fill in names from your organization's address list on Exchange or Microsoft 365. In new Outlook, look for a forward action in the list before you rely on this one. Add a line of context before you send, because a bare forward makes the other person work out what you want. "Can you answer the pricing question in the second paragraph by Wednesday?" is enough.
 
 ## A triage pass using Quick Steps
 
-Set aside a block of time, open the inbox and work from the top. For each message, make one decision and press one shortcut:
+Set a timer for 15 minutes, open the inbox and work from the top. For each message, make one decision and press one shortcut:
 
 | What you see | What you do | Example shortcut |
 | --- | --- | --- |
@@ -117,14 +120,16 @@ Set aside a block of time, open the inbox and work from the top. For each messag
 
 Write the five shortcuts on a sticky note for the first week. If you keep hesitating between two of them, your categories overlap, so merge them. The wider method behind the table is covered in [email triage](/blog/email-triage/), and [inbox zero in Outlook](/blog/outlook-inbox-zero/) shows how it fits into a full routine.
 
+<!-- cta -->
+
 ## Quick Steps or rules: which one to use
 
-Ask who makes the decision. If Outlook can tell from the sender or subject alone, use a rule. If you need to read the message first, use a Quick Step.
+If Outlook can tell from the sender or subject alone, use a rule. If you need to read the message first, use a Quick Step.
 
 - **Rule:** the weekly report from a system address always goes to Reports.
 - **Quick Step:** a client email might be a question, a complaint or a thank-you, and you choose where it goes.
 
-Rules also keep working when you are away. Rules that run on the server act whether or not you are signed in, while a Quick Step waits for your click. There are ready-made recipes in [the best Outlook rules](/blog/best-outlook-rules/).
+Rules that run on the server act whether or not you are signed in, while a Quick Step waits for your click. There are ready-made recipes in [the best Outlook rules](/blog/best-outlook-rules/).
 
 ## Limits and mistakes to avoid
 
@@ -132,7 +137,9 @@ Rules also keep working when you are away. Rules that run on the server act whet
 
 **Test on something unimportant.** Send yourself a message, run the new Quick Step on it, and check that it lands where you expected. This takes a minute and catches the wrong destination folder.
 
-**Do not build fifteen.** Shortcuts help when you no longer have to think about them. Five you remember beat a gallery you have to read each time. Add a sixth only after you notice yourself repeating the same clicks for a week.
+**Do not build fifteen.** Five you remember beat a gallery you have to read each time. Add a sixth only after you notice yourself repeating the same clicks for a week.
+
+<!-- quote -->
 
 **Expect differences when you switch versions.** Moving from classic to new Outlook means going from the full feature to a partial one. Before you switch, write down the actions in each Quick Step you depend on, so you can see quickly which ones can be rebuilt.
 

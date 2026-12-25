@@ -23,11 +23,16 @@ faq:
     a: "In one study that logged 40 office workers, people checked email 77 times a day on average, with a median of 58 and a range from 1 to 408. RescueTime found its typical user switched to email or chat about every six minutes, but that covers both tools and comes from a vendor's own customers."
   - q: "How much time should I spend on email?"
     a: "Research does not give an ideal number. The logging study found that more daily email time went with lower self-rated productivity and higher measured stress, but it could not show which caused which. A useful test is whether the time matches your role. An hour may be plenty for a designer and far too little for an account manager."
+quote: "I've usually done the frontline support for my own businesses, so I know how hours disappear into email. The awkward part is that I enjoy it. Someone writes back to say that was a fast reply and I get a little thrill. No statistic about minutes per day captures how rewarding it is to be interrupted."
+cta:
+  heading: "Spend your email time on what needs you"
+  text: "BearlyMail gives each email a priority score from 0 to 100 and summarizes threads, so a session can start with the messages that need you. It works with your existing address, so your three-day log still gives you a baseline."
+  inline: "If your 90 minutes are mostly glances, BearlyMail works on that part. It holds non-urgent email and delivers it two, three or four times a day at times you choose."
 ---
 
 The best measured figure for time spent on email at work is about 1 hour 23 minutes a day, from a study that logged the computers of 40 office workers. Surveys that ask people to estimate their own time produce far higher answers, often three hours a day or more. The gap is mostly about method: who was studied, whether anyone measured, and whether personal email was counted.
 
-This roundup gives the main email statistics, where each one comes from, and how much weight it can carry.
+The table below shows the main figures, where each one comes from, and what limits it.
 
 ## Time spent on email: the key figures
 
@@ -38,7 +43,7 @@ This roundup gives the main email statistics, where each one comes from, and how
 | 3+ hours a day on work email, 2+ on personal | [Adobe, 2019](https://blog.adobe.com/en/publish/2019/09/08/if-you-think-email-is-dead-think-again) | Survey of 1,002 US adults | People estimated their own time |
 | About 28% of the workweek | [McKinsey Global Institute, 2012](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-social-economy) | Consultancy estimate | "Interaction workers" only, and old |
 
-These do not average out to a true answer. They measure different things in different groups. If you need one number for a presentation, use the first and say where it came from.
+These do not average out to a true answer. They measure different things in different groups. If you need one number for a presentation, use the first and name the study.
 
 ## Average time spent on email at work
 
@@ -84,6 +89,8 @@ A [study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704) looked
 
 The same study found that people who received more email answered a smaller share of it: about 25% at low volumes, falling to under 5% at around 100 emails a day. Some of that extra mail would have been newsletters and receipts that nobody answers. The data is from before 2015 and covers Yahoo accounts, not corporate inboxes. For workplace norms, see [what counts as a reasonable email response time](/blog/email-response-time-expectations/).
 
+<!-- quote -->
+
 ## Email statistics to stop repeating
 
 Some numbers have drifted a long way from their source.
@@ -104,9 +111,11 @@ In the 40-person study, longer daily email time went with lower self-rated produ
 
 Total time is also a crude measure. Ninety minutes spent closing a deal by email is real work. Ninety minutes spread over 77 glances is something else. [Email overload](/blog/email-overload/) looks at the costs in more detail.
 
+<!-- cta -->
+
 ## How to measure your own email time
 
-Averages will not tell you much about your job. Three ordinary days of notes will.
+Averages will not tell you much about your job. Three ordinary days of notes will tell you more. For a rough first look, open your phone's screen time report now and find your mail app. It leaves out your computer, but it takes a minute.
 
 1. **Pick three normal days.** Avoid the first day back from leave and any deadline day.
 2. **Count what arrived.** At the end of each day, note the number of new emails and how many needed a reply or action from you.
@@ -126,7 +135,7 @@ What to do next depends on which number surprised you:
 
 When you quote an email statistic, include three things: the year, who was measured, and whether anyone measured at all. "In a 2016 study of 40 office workers, software recorded 1 hour 23 minutes of email a day" is less dramatic than "email eats a third of your day", and it will survive a question from the back of the room.
 
-For your own planning, ignore the averages and start your three-day log tomorrow. The rest of the [email overload guides](/blog/category/email-overload/) will make more sense once you know your numbers.
+For your own planning, start the three-day log tomorrow. Put a sheet of paper by your keyboard tonight with three columns: start, end, unplanned. Once you know your numbers, the [email overload guides](/blog/category/email-overload/) can help with the one you want to change.
 
 ## Sources
 

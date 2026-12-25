@@ -23,6 +23,11 @@ faq:
     a: "For one message, click its marker. For one sender, create a filter and choose Never mark it as important. To stop Gmail learning from your behavior, open Settings, See all settings, Inbox, and under Importance markers select the option not to use your past actions. You can also select No markers to hide them."
   - q: "How do I turn off Priority Inbox?"
     a: "Click Settings on a computer and choose another layout under Inbox type. Default brings back the category tabs, and Unread first gives you a plain unread section with everything else below. No email is moved or deleted when you switch, so you can try a layout for a week and go back if you dislike it."
+quote: "At one point I built a spreadsheet that pulled in my flagged emails and scored them by sender and keyword, with extra points the longer someone had been waiting. Slightly unhinged, I know. But a flag only told me an email mattered. I needed to know which one came first."
+cta:
+  heading: "When yes or no is not enough"
+  text: "BearlyMail works on top of Gmail and also handles timing. Mail scoring 75 or more comes through immediately, and non-urgent mail waits for delivery times you choose. Starred to-dos sit in their own view, sorted by priority."
+  inline: "BearlyMail predicts what matters too, and any prediction can be wrong. It gives each email a score from 0 to 100 instead of a yes or no, so a borderline email can look borderline."
 ---
 
 Gmail Priority Inbox divides your inbox into sections so that important unread mail sits at the top, starred mail comes next, and everything else goes below. Gmail decides what counts as important from your past behavior, and you improve it by correcting its mistakes.
@@ -94,7 +99,7 @@ Default solves a different problem. Its tabs sort by the kind of message, so a c
 
 ## How to train Gmail Priority Inbox
 
-Google does not say how quickly the predictions adapt, so treat two weeks as a fair trial, not a promise.
+Google does not say how quickly the predictions adapt. Two weeks is a fair trial.
 
 ### Week one: correct the mistakes
 
@@ -139,6 +144,8 @@ The second search can include threads where only one message was unmarked, becau
 
 These gaps lead to one firm rule: open "Everything else" at least once a day. Priority Inbox changes the order in which you read. It should not decide what you never read.
 
+<!-- cta -->
+
 ## Use it to quiet your notifications
 
 The markers can also control alerts. On a computer, go to **Settings** > **See all settings**, scroll to "Desktop notifications", and select [**Important mail notifications on**](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop). You are then notified only about mail Gmail marks as important.
@@ -158,9 +165,11 @@ Click **Save Changes**. You can only change these in a browser, but [the choice 
 
 For many people, yes. It is built in, it takes five minutes to set up, and correcting it is one click.
 
-It has a ceiling, though. The marker is yes or no, so 40 important messages come with no order among them. It also changes nothing about when mail arrives. If those are your sticking points, there are tools that rank mail in finer steps. BearlyMail, which works on top of Gmail, gives each message a score from 0 to 100, holds the non-urgent ones for delivery at times you choose, and lets anything scoring 75 or more through immediately. Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach, for eligible accounts in the US.
+It has a ceiling, though. The marker is yes or no, so 40 important messages come with no order among them. It also changes nothing about when mail arrives. If "Important and unread" regularly holds more than you can answer in a day, star the three that matter most each morning and start with the Starred section.
 
-Any system that predicts what matters to you will be wrong sometimes. Pick one whose mistakes you can see and correct.
+<!-- quote -->
+
+Google's own [AI Inbox](/blog/gmail-ai-inbox-and-gemini/) takes another approach, listing suggested to-dos, for eligible accounts in the US. Whichever you use, pick a system whose mistakes you can see and correct.
 
 ## Set it up in five minutes
 

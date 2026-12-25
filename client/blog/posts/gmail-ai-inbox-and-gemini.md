@@ -23,11 +23,16 @@ faq:
     a: "On a computer, open Settings, See all settings, General. Next to Google Workspace smart features, click Manage Workspace smart feature settings, turn off Smart features in Google Workspace, and save. This switches off several features together, including the side panel. To hide only AI Inbox, untick Show AI Inbox on the Inbox settings tab."
   - q: "Does Gemini send emails on its own?"
     a: "Google says Gemini pauses for your approval before sending an email, sharing files or changing anything. Replies it prepares from AI Inbox are drafts. It also will not handle to-dos that involve accepting terms, signing up for accounts, approvals or payments. Read each draft before you send it, because it goes out under your name."
+quote: "An AI chatbot once misread the tax code with complete confidence, and I emailed my accountant in a panic. I still ask AI to explain things. I just don't act on the answer until I've checked it with the source, or with a human who knows."
+cta:
+  heading: "Put the whole inbox in order"
+  text: "BearlyMail holds non-urgent email and delivers it at times you choose, while mail scoring 75 or more comes straight through. It also summarizes threads and drafts replies, and a draft is sent only when you press send. Try Gmail's free features first."
+  inline: "BearlyMail ranks the mail itself. It gives every email a priority score from 0 to 100, on top of Gmail, Outlook or Zoho Mail, and keeps your starred to-dos in their own view."
 ---
 
-The Gmail AI Inbox is a separate view that pulls suggested to-dos and topic summaries out of your Primary mail. It is one of about nine Gemini features in Gmail. The others summarize threads, draft and proofread emails, suggest replies, answer questions about your mail, and help with scheduling. Some are free on personal accounts. AI Inbox is not, and as of December 2026 it is a beta, available in the US and in English only.
+The Gmail AI Inbox is a separate view that pulls suggested to-dos and topic summaries out of your Primary mail. As of December 2026 it is a beta for people on paid plans in the US, in English only. On a free personal account, the Gemini features you get are thread summaries and Help me write, plus Suggested Replies in the US.
 
-This guide sticks to what Google's own pages say. Those pages have changed several times this year, and in two places they contradict each other, so treat the availability details as a snapshot and check your own account.
+This guide follows Google's own pages. They have changed several times this year and contradict each other in two places, so treat the availability details as a snapshot and check your own account.
 
 ## What each Gemini feature in Gmail does
 
@@ -91,7 +96,7 @@ This is the part most likely to catch you out. According to the same help page, 
 - does not support **attachments**, **encrypted mail** or **delegated inboxes**
 - will not carry out to-dos that involve **accepting terms, signing up for accounts, approvals or payments**
 
-Think about what that means in practice. If a client's contract terms are in a PDF, the to-do will not reflect them. If a filter archives invoices on arrival, do not expect them to turn up as to-dos. If an assistant runs your mailbox through delegate access, AI Inbox does not work there.
+If a client's contract terms are in a PDF, the to-do will not reflect them. If a filter archives invoices on arrival, do not expect them to turn up as to-dos. If an assistant runs your mailbox through delegate access, AI Inbox does not work there.
 
 The page also does not explain how items are chosen or ranked. You can give feedback on suggestions, but there is no published list of signals and no setting for what matters to you.
 
@@ -108,7 +113,9 @@ AI Inbox builds a digest *from* your mail. Prioritizing means putting the mail i
 
 Gmail has had a version of the second approach for years, with no AI plan needed: importance markers and [Priority Inbox](/blog/gmail-priority-inbox/). Google does [publish the signals](https://support.google.com/mail/answer/186543?hl=en) for those, including who you email, which messages you open and what you reply to, and you can correct it by clicking a marker.
 
-Third-party tools take the second approach too. BearlyMail, which publishes this blog, gives every email a score from 0 to 100, holds the non-urgent ones for delivery at set times, and works on top of Gmail, Outlook and Zoho Mail. It is a separate paid client, so the fair comparison is with the plan you already have. Our guide to [what an AI inbox is](/blog/ai-inbox/) covers the wider field.
+Some third-party clients take the second approach too, including BearlyMail, which publishes this blog. They are separate paid products, so compare them with what your current plan already gives you. Our guide to [what an AI inbox is](/blog/ai-inbox/) covers the wider field.
+
+<!-- cta -->
 
 ## How to use the features you probably already have
 
@@ -123,6 +130,8 @@ Open the conversation and click [**Summarize this email**](https://support.googl
 3. Refine it with **Polish**, **Formalize**, **Friendly** or **Shorten**.
 
 Specific prompts give you less to fix. "Decline the Tuesday meeting, offer Thursday after 2, keep it to three sentences" leaves little to guess at. Google says the feature can draw on [your other emails and Drive files](https://support.google.com/mail/answer/13955415?hl=en&co=GENIE.Platform%3DDesktop), and a **Sources** icon shows what it used. Look at that before you send anything to someone outside your company.
+
+<!-- quote -->
 
 ### Ask a question in search
 
@@ -144,7 +153,7 @@ In the EEA, Japan, Switzerland and the UK these settings are off by default, so 
 
 At the time of writing (December 2026), Google's [US pricing page](https://gemini.google/us/subscriptions/?hl=en) lists Google AI Plus at US$4.99 a month, Pro at US$19.99 and Ultra from US$99.99. Prices elsewhere differ.
 
-A few honest pointers:
+Start from what you want it for:
 
 - **If you mostly want summaries and drafts,** a personal account already includes them. Try those first.
 - **If you want AI Inbox and live in the US,** Plus is the cheapest personal plan that lists it.
@@ -156,7 +165,7 @@ If you are choosing between ecosystems, we compare them in [Gemini vs Copilot fo
 
 ## A ten-minute trial
 
-Open one long thread and use **Summarize this email**, then read the thread and see what the summary missed. Draft one real reply with Help me write and count how many edits it needs. If you have AI Inbox, compare its to-dos with your own list for three days and note anything important it left out. That tells you more about whether to rely on it than any feature list. More Gmail guides are in the [Gmail category](/blog/category/gmail/).
+Open one long thread and use **Summarize this email**, then read the thread and see what the summary missed. Draft one real reply with Help me write and count how many edits it needs. If you have AI Inbox, compare its to-dos with your own list for three days and note anything important it left out. If it missed something that would have cost you, keep reading the normal inbox first. More Gmail guides are in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 

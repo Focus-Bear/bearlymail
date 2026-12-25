@@ -20,30 +20,27 @@ faq:
   - q: "Did Eisenhower invent the Eisenhower matrix?"
     a: "There is no evidence that he did. In a 1954 speech he quoted a line about urgent and important problems and credited it to an unnamed former college president. Quote Investigator, which traced the quotation, says it does not know whether Eisenhower ever used the four-box technique that carries his name."
   - q: "How do I set up an Eisenhower matrix in Gmail or Outlook?"
-    a: "You need two labels or categories, not four: one for Now and one for Schedule. Urgent but unimportant mail is dealt with during your sorting pass, and mail that is neither gets archived. In Gmail, add labels. In Outlook, use color categories. Then give each Schedule message a calendar slot."
+    a: "You need two labels or categories, not four: one for Now and one for Schedule. Urgent but unimportant mail is answered in one quick batch at the end of the session, and mail that is neither gets archived. In Gmail, add labels. In Outlook, use color categories. Then give each Schedule message a calendar slot."
   - q: "What if every email seems urgent and important?"
     a: "Test each word separately. For urgent, write down the date and what happens if you miss it. For important, name the goal or person affected. Most messages fail one test. If more than a handful pass both, day after day, you have more work than time, and that calls for a conversation about priorities."
+quote: "Fighting fires is more exciting than the quiet, important work, and I enjoy it far too much. Unless I guard some time for the second box, the first one eats the whole day. I'll have had a great time and got nowhere."
+cta:
+  heading: "Give important email a fair chance against urgent email"
+  text: "BearlyMail gives every email a priority score from 0 to 100 before you open it. High scores reach you immediately. The rest waits for batches at times you set, so a loud subject line does not get to pick your next task."
+  inline: "You still have to decide what counts as important. BearlyMail can make the first sort: it scores each email, and the ones you star go to an Action view in priority order, so the polite message from last week does not sink under today's."
 ---
 
-Applied to email, the Eisenhower matrix sorts each message with two questions: is it urgent, and is it important? Urgent and important mail gets an answer now. Important but not urgent mail gets a time in your calendar. Urgent but unimportant mail gets a fast reply or a new owner. Everything else is archived. The method is most useful for one thing: rescuing important emails that nobody is chasing you about.
+Applied to email, the Eisenhower matrix sorts each message with two questions: is it urgent, and is it important? Urgent and important mail gets an answer now. Important but not urgent mail gets a time in your calendar. Urgent but unimportant mail gets a fast reply or a new owner. Everything else is archived.
 
-Here is how to define the two words for an inbox, a worked table of 12 emails, some research on why urgent things win when they should not, and a setup that takes two labels.
-
-## Where the matrix comes from
-
-The grid is named after Dwight Eisenhower, and the connection is thinner than most articles suggest. In a speech on 19 August 1954 in Evanston, Illinois, he told his audience: "I have two kinds of problems, the urgent and the important." He was quoting someone, and said so: he credited an unnamed former college president. [Quote Investigator](https://quoteinvestigator.com/2014/05/09/urgent/), which traced the remark, says it does not know whether Eisenhower ever used the four-box technique.
-
-None of that makes the grid less handy. It does mean you can bend it to fit your inbox without betraying a president.
+The reason to bother is the second group. Urgent mail finds a way to get your attention. The unhappy client who says so politely, once, does not. Below are working definitions, 12 sorted examples and a setup that needs only two labels.
 
 ## Urgent vs important emails: working definitions
-
-Most confusion comes from using the two words loosely. For email, try these.
 
 **Urgent: there is a real deadline and it is close.** Within a day or two is a reasonable line. A red exclamation mark, capital letters or "ASAP" do not count. A date does. So does an event: the client meeting at 3, the flight tonight.
 
 **Important: the outcome matters.** It affects one of your main goals, a meaningful amount of money, a commitment you made, someone's wellbeing, or a relationship you want to keep.
 
-Notice what is missing from both: who sent it. Senior people send unimportant email all the time.
+Neither definition mentions who sent it. Senior people send unimportant email all the time.
 
 ## The Eisenhower matrix for email: four quadrants
 
@@ -54,13 +51,15 @@ Notice what is missing from both: who sent it. Senior people send unimportant em
 
 ### Quadrant 1: urgent and important
 
-Answer these first, before you read anything else. If the full answer takes longer than you have, send a holding reply with a time: "I have this. You will have an answer by 2 p.m."
+Answer these before you write any other reply. If the full answer takes longer than you have, send a holding reply with a time: "I have this. You will have an answer by 2 p.m."
 
 ### Quadrant 2: important, not urgent
 
 These are the emails that decide how your quarter goes: a mentor's suggestion, a proposal that deserves real thought, a customer hinting at a problem. Nothing happens if you leave them today, and nothing happens tomorrow either, until one day the opportunity has gone.
 
 Do not leave them in the inbox. Put a block in your calendar that names the work ("Reply to Marta about the partnership, 30 min, Wednesday 9:30") and archive the message or link it to the event.
+
+<!-- quote -->
 
 ### Quadrant 3: urgent, not important
 
@@ -95,13 +94,15 @@ Three messages need attention now. Four need dates. Three are finished in under 
 
 The matrix exists because people do not sort this way by instinct. In 2018, Zhu, Yang and Hsee reported five experiments on what they called the [mere urgency effect](https://doi.org/10.1093/jcr/ucy008). People were more likely to pick tasks with objectively lower payoffs over better ones when the worse task carried only an illusion of expiring. An [independent replication published in 2026](https://doi.org/10.1093/jcr/ucag026), with 2,374 participants, found the effect again, though it got smaller when the researchers added controls.
 
-Those were choices between tasks in experiments, not real inboxes, so take the link to email as a reasonable inference. It fits common experience: the training profile with today's date on it gets done at 9:05, and the unhappy customer is still waiting on Friday.
+Those were choices between tasks in experiments, not real inboxes, so the link to email is an inference. In the example above, it would look like this: the training profile with today's date on it gets done at 9:05, and the unhappy customer is still waiting on Friday.
 
 Email adds a second distortion. In eight experiments, mostly imagined scenarios, people who received non-urgent work messages [overestimated how fast the sender expected a reply](https://lbsresearch.london.edu/id/eprint/1928/). So quadrants 1 and 3 fill up with messages that belong in 2 and 4. The fix is to look for the date. If there is none, the email is not urgent until someone gives you one. There is more on this in [the email urgency bias](/blog/email-urgency-bias/).
 
+<!-- cta -->
+
 ## How to set up the matrix in Gmail or Outlook
 
-Four folders sounds logical and works badly, because quadrants 3 and 4 should be empty by the time you finish sorting. Two markers are enough.
+You need two markers, not four, because quadrants 3 and 4 should be empty by the time you close email.
 
 **In Gmail (on a computer):**
 
@@ -115,20 +116,25 @@ Four folders sounds logical and works badly, because quadrants 3 and 4 should be
 
 **The routine, two or three times a day:**
 
-1. Archive quadrant 4 first. It is the fastest and clears your view.
-2. Clear quadrant 3 in one go, with one-line replies and forwards.
-3. Mark what is left Now or Schedule.
-4. Answer the Now messages.
-5. Before you close email, give every Schedule message a calendar slot. This step is the point of the exercise.
+1. Sort without replying. Archive quadrant 4, mark quadrants 1 and 2 as Now or Schedule, and leave quadrant 3 unmarked.
+2. Answer the Now messages.
+3. Give every Schedule message a calendar slot, then archive it. This step is the point of the exercise.
+4. Clear quadrant 3 last, in one go, with one-line replies and forwards. Set a ten-minute timer.
 
-You may wonder why quadrant 3 comes before quadrant 1. Usually it takes a few minutes and quiets the list. If something in quadrant 1 is on fire, reverse the order.
+Quadrant 3 goes last on purpose. Those replies are quick and pleasant, and they will happily use up the time you meant for the other two. If one has a deadline in the next few minutes, like the lunch order, do it straight away.
 
 ## Where the matrix falls short
 
 - **It has no sense of effort.** A two-minute reply and a two-day report can share a box.
 - **It does not rank within a box.** With eight messages in quadrant 1, you still need an order. A points-based approach handles that better: see [how to prioritize emails when everything looks urgent](/blog/how-to-prioritize-emails/).
-- **It is slow for high volume.** Asking two questions of 150 messages is tiring. Filter first, do a rough [triage](/blog/email-triage/), and use the matrix only on what needs action. If email arrives faster than you can sort it, checking in [batches](/blog/email-batching/) helps you keep the sorting to set times.
-- **"Important" needs goals.** If you cannot say what your main goals are this month, every message will look about equally important.
+- **It is slow for high volume.** Asking two questions of 150 messages is tiring. Filter first, do a rough [triage](/blog/email-triage/), and use the matrix only on what needs action. Checking in [batches](/blog/email-batching/) keeps the sorting to set times.
+- **"Important" needs goals.** If you cannot say what your main goals are this month, every message will look about equally important. Write down three before you start.
+
+## Did Eisenhower use the matrix?
+
+There is no confirmation that he did. The grid is named after Dwight Eisenhower, and the connection is thin. In a speech on 19 August 1954 in Evanston, Illinois, he told his audience: "I have two kinds of problems, the urgent and the important." He was quoting someone, and said so: he credited an unnamed former college president. [Quote Investigator](https://quoteinvestigator.com/2014/05/09/urgent/), which traced the remark, says it does not know whether Eisenhower ever used the four-box technique.
+
+So bend the grid to fit your inbox. You will not be betraying a president.
 
 ## Sort your last ten emails
 

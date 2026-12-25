@@ -24,11 +24,16 @@ faq:
     a: "It is linked to stress, though most studies are small or based on surveys. One study that logged 40 office workers found that more time on email went with higher measured stress. A 2024 two-wave survey found that feeling heavily loaded with email predicted more strain two weeks later, beyond general time pressure."
   - q: "How do I fix email overload quickly?"
     a: "Start with the step that removes the most mail for the least effort: unsubscribe from or filter the ten senders who email you most. Then archive everything older than two weeks, turn off new-mail alerts, and pick two or three times a day to process your inbox. You can do all four in one sitting."
+quote: "My inbox keeps turning into my to-do list. I used to put future dates on emails so they'd come back when I was ready for them. Then the date came, they all flooded in together, and I put them off again. New emails are shiny. Old ones just feel like work."
+cta:
+  heading: "Give your inbox one job again"
+  text: "BearlyMail separates the jobs an overloaded inbox mixes together: Triage for new mail, Action for starred to-dos sorted by priority, and Follow Up for threads where you are waiting on someone. You keep your current address."
+  inline: "BearlyMail can do the holding for you. It scores each email from 0 to 100 and delivers non-urgent mail at the two, three or four times a day you choose. Anything scoring 75 or more comes through immediately."
 ---
 
-Email overload is what happens when your inbox asks for more time and attention than you have. Messages pile up, the important ones get buried, and email starts to crowd out the work it was supposed to support. Working faster rarely fixes it. What does help is a short sequence: cut what arrives, stop using the inbox as a to-do list and filing cabinet, and handle mail in a few planned sessions instead of all day.
+Email overload is what happens when your inbox asks for more time and attention than you have. Messages pile up, the important ones get buried, and email starts to crowd out the work it was supposed to support. Working faster does nothing about how much arrives. Fix it in this order: cut what comes in, stop using the inbox as a to-do list and filing cabinet, and handle mail in a few planned sessions instead of all day.
 
-This guide covers what the term means, what the research says email overload costs, and a seven-step fix you can start in the next five minutes.
+If you want the fix now, go to [the seven steps](#how-to-fix-email-overload-seven-steps). The sections before it cover what the term means and what the research says email overload costs.
 
 ## What is email overload?
 
@@ -47,6 +52,8 @@ Today the phrase covers both problems, and it helps to separate them because the
 
 If you only attack volume, the inbox stays cluttered with half-finished tasks. If you only reorganize, the flood continues. Most people need a bit of both.
 
+<!-- quote -->
+
 ## How much email are we talking about?
 
 The best recent measurement comes from Microsoft's own usage data. Its 2025 report found that [the average Microsoft 365 worker receives 117 emails a day](https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday). That covers Microsoft's customers only, so treat it as a reference point for office work in general, with that limit in mind.
@@ -59,7 +66,7 @@ For the full set of figures and their caveats, see [how much time we really spen
 
 ## What causes email overload at work?
 
-Five causes explain most overloaded inboxes. The first is easy to check in your own inbox; the other four draw on published work.
+Look for these five causes. The first is easy to check in your own inbox; the other four draw on published work.
 
 **Mail you did not ask for.** Cc lines, distribution lists, newsletters and automated notifications cost the sender almost nothing and cost you a decision each time.
 
@@ -103,17 +110,9 @@ You may have read that it takes 23 minutes to refocus after an interruption. The
 
 A [diary study of 48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) found that on heavy-email days they reported less progress on their goals and did less actual leading.
 
-### The costs in one table
+### When email takes the blame
 
-| Cost | What a study found | Limit to keep in mind |
-| --- | --- | --- |
-| Time | 1 hour 23 minutes a day in email on average | 40 workers at one company |
-| Stress | More email time went with higher measured stress | Observational, cannot show cause |
-| Strain | High email load predicted strain two weeks later | Self-reported survey |
-| Attention | 10 to 15 minutes to get back to focused work after an alert | 27 people, mid-2000s software |
-| Leadership | Managers led less on heavy-email days | 48 managers, self-report |
-
-One more caution. Barley and colleagues also found that email had become a symbol of overload, which distracted people from other sources of overload in their work. Sometimes the inbox is where an overloaded job becomes visible. Keep that in mind when you judge how well the fixes below are working.
+Barley and colleagues also found that email had become a symbol of overload, which distracted people from other sources of overload in their work. Sometimes the inbox is where an overloaded job becomes visible. Keep that in mind when you judge how well the fixes below are working.
 
 ## How to fix email overload: seven steps
 
@@ -151,9 +150,9 @@ This step addresses the original meaning of email overload. The inbox should hol
 
 Turn off new-mail alerts and choose set times to process email. Two to four sessions a day suits most desk jobs. A common starting pattern is mid-morning, after lunch and late afternoon, 20 to 30 minutes each.
 
-The evidence here is mixed, and it is worth knowing. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less daily stress during the week they were asked to check email three times a day. The 40-person logging study found no evidence that habitual batchers were less stressed, although they rated their productivity higher on heavy-email days. [Email batching](/blog/email-batching/) goes through schedules and the handling of urgent mail in detail.
+The evidence here is mixed. In a [two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/), people reported less daily stress during the week they were asked to check email three times a day. The 40-person logging study found no evidence that habitual batchers were less stressed, although they rated their productivity higher on heavy-email days. [Email batching](/blog/email-batching/) goes through schedules and the handling of urgent mail in detail.
 
-Some email software can do the holding for you. BearlyMail, for example, works on top of Gmail, Microsoft 365 and Zoho Mail, scores each email for priority, and delivers non-urgent mail in batches at two to four times a day that you choose, while high-priority messages come through immediately.
+<!-- cta -->
 
 ### 6. Decide once per message
 
@@ -168,8 +167,6 @@ Much of the pressure to check comes from guessing what others expect. Replace th
 - If you lead a team, set the norm for everyone: one working day for email, and a call for anything urgent.
 
 ## When these fixes do not work
-
-Honest limits matter here.
 
 **Your job is responsiveness.** If you work in support, sales or as an assistant, long gaps between checks may not be an option. Try short sessions at the top of each hour, which at least gives you some uninterrupted stretches in between.
 

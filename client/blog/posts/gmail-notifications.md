@@ -23,6 +23,11 @@ faq:
     a: "Desktop notifications work in Chrome, Firefox and Safari, and only while you are signed in with Gmail open in the browser. Check that your browser and operating system allow notifications from it. If you use category tabs, remember that new mail alerts cover only the Primary tab, so mail in Promotions or Updates stays silent."
   - q: "Why does Gmail not notify me about some emails?"
     a: "By default, Gmail alerts you only to mail in Primary. Messages sorted into Social, Promotions, Updates or Forums arrive silently, and so does anything a filter archives. If an email you wanted was missed, drag it to the Primary tab on a computer, which teaches Gmail where to put that sender's mail next time."
+quote: "Server problems were my excuse for checking email constantly. What helped was asking the people watching our support inbox to call me if something bad happened. Even then it took me a while to trust that no call meant no fire."
+cta:
+  heading: "Let urgent mail through and hold the rest"
+  text: "On top of Gmail, BearlyMail scores each email from 0 to 100. Anything scoring 75 or more comes through immediately, and so do new replies on threads you starred. The rest arrives in two, three or four batches a day."
+  inline: "Gmail's settings decide whether you hear about an email. BearlyMail also changes when non-urgent email reaches you, holding it for delivery times you choose, so there is less waiting if you do look early."
 ---
 
 You can cut Gmail notifications down to the ones that matter in about a minute. In the Gmail app, go to **Menu** > **Settings** > **Email notifications** and choose **High priority only**. On a computer, open **Settings** > **See all settings**, scroll to "Desktop notifications", and select **Important mail notifications on**. If you would rather have silence, the same screens let you turn alerts off.
@@ -75,7 +80,7 @@ For sound, go to **Email notifications** > **Notification sounds**. To cut off e
 
 To silence the sound and keep the banner, open **Notification sounds** on the same screen and choose **None**.
 
-In the phone apps, notification settings belong to one account at a time. If you have work and personal Gmail in the same app, set each one. A good split is high priority for work and none for personal, or the reverse at weekends.
+In the phone apps, notification settings belong to one account at a time. If you have work and personal Gmail in the same app, set each one. A good split is high priority for work and none for personal, or the reverse on weekends.
 
 For other mail apps and for phone-wide settings, see [how to turn off email notifications on every device](/blog/turn-off-email-notifications/).
 
@@ -110,6 +115,8 @@ Keep it short. A fair test is this: *if this person emails at 2 p.m. and I see i
 
 If someone regularly needs you within minutes, email is the wrong channel for it. Ask them to call.
 
+<!-- quote -->
+
 ## What the research says about switching alerts off
 
 Fewer alerts seem to help, and none at all does not suit everybody.
@@ -118,7 +125,9 @@ Fewer alerts seem to help, and none at all does not suit everybody.
 - In a [randomized experiment with 237 people](https://doi.org/10.1016/j.chb.2019.07.016), getting phone notifications in three daily batches was linked to lower stress and better mood. People who got no notifications at all saw few of those benefits, and reported more anxiety and fear of missing out.
 - A [Microsoft field study](https://doi.org/10.1145/1718918.1718926) found that turning off email alerts helped some workers to focus and led others to check their inbox more often on their own.
 
-That last result is the one to watch for. If you switch alerts off and catch yourself opening Gmail every ten minutes "just in case", you have swapped one interruption for another. A short VIP list, or a set time for the next check, usually suits those people better than silence.
+That last result is the one to watch for. If you switch alerts off and catch yourself opening Gmail every ten minutes "just in case", you have swapped one interruption for another. A short VIP list, or a set time for the next check, may suit you better than silence.
+
+<!-- cta -->
 
 ## Pair quiet alerts with set times to check
 
@@ -130,7 +139,7 @@ Fewer Gmail notifications only feel safe if you know when you will next look. Ch
 
 Our guide to [email batching](/blog/email-batching/) goes through schedules for different kinds of work.
 
-None of these settings change when mail arrives, only whether you hear about it. If you want non-urgent mail held back as well, BearlyMail (the email client behind this blog) works on top of Gmail, delivers that mail in two to four batches a day at times you choose, and lets high-scoring messages through immediately. It is a paid app, and the free settings above are worth trying first.
+None of these settings change when mail arrives, only whether you hear about it. If you open Gmail between checks, the new mail will be there, so close the tab as well.
 
 ## Change three settings now
 
@@ -138,7 +147,7 @@ None of these settings change when mail arrives, only whether you hear about it.
 2. On your computer, set desktop notifications to **Important** or **off**, and sounds to **None**.
 3. Put your next email check in your calendar.
 
-Leave it for a week, then look back. If something important reached you late, add that sender to the VIP list and leave everything else as it is. For what to do about badges, sounds and summaries more generally, read our [notification best practices](/blog/email-notification-best-practices/), and find more setup guides in the [Gmail category](/blog/category/gmail/).
+The first two take about a minute each. Leave them for a week, then look back. If something important reached you late, add that sender to the VIP list and leave everything else as it is. For what to do about badges, sounds and summaries more generally, read our [notification best practices](/blog/email-notification-best-practices/), and find more setup guides in the [Gmail category](/blog/category/gmail/).
 
 ## Sources
 

@@ -20,21 +20,28 @@ faq:
     a: "For a team that wants AI help, Shortwave supports Workspace accounts and has shared threads, assignments and comments. For individuals on Macs, Mimestream works well with several Google accounts. Ask your administrator first, because Workspace admins can control which outside apps may connect to company mail."
   - q: "Do I lose my labels and filters if I switch clients?"
     a: "Your labels and filters stay in Gmail whichever client you use, and Gmail's filters keep running on Google's side. What changes is how the client shows them. Mimestream lists support for Gmail labels, categories and server-side filters. For other apps, test with a few labeled messages during the free trial."
+quote: "For a while I ran my inbox on Gmail stars: blue for urgent replies, yellow for lower priority. It looked very organized. What it never told me was which blue star to open first, or how long a yellow one had been sitting there. Color isn't the same as order."
+cta:
+  heading: "Keep Gmail, change when it reaches you"
+  text: "BearlyMail puts a 0 to 100 priority score on each Gmail message and sorts your starred to-dos by it. Urgent mail comes straight in, and the rest waits for a set delivery time. It runs in the browser, alongside the Gmail address you already have."
+  inline: "BearlyMail is easy to back out of too. It works on top of your Gmail account, so your address stays the same and nothing is migrated. Choose two delivery times and see which messages still come straight through."
 ---
 
-The best email client for Gmail is Mimestream if you use a Mac, Shortwave if you want an AI-first inbox, Spark if you mix Gmail with other accounts, and Superhuman Mail if speed is worth a premium to you. If you are not sure you need any of them, Gmail's own layouts may be enough.
+The best email client for Gmail is Mimestream if you use a Mac, Shortwave if you want an AI-first inbox, Spark if you mix Gmail with other accounts, and Superhuman Mail if speed is worth a premium to you. If you are not sure you need any of them, spend five minutes on Gmail's own layouts first.
 
-All of these work on top of your Google account. You keep your address, and your mail stays in Gmail. The comparison uses features and prices published by each vendor and read on 25 December 2026, without side-by-side testing. BearlyMail, which publishes this blog, is one of the entries, so weigh that one accordingly.
+All of these work on top of your Google account, so you keep your address and your mail stays in Gmail. The comparison uses features and prices published by each vendor and read on 25 December 2026, without side-by-side testing. BearlyMail, which publishes this blog, is one of the entries, so weigh that one accordingly.
 
 ## First, get more out of Gmail itself
 
-Three free changes cover many of the reasons people go looking for a new client:
+Try these three free changes before you install anything:
 
-- **Change the inbox layout.** Click **Settings**, then choose an [inbox type](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). Unread first, Priority Inbox and Multiple inboxes behave very differently from the default tabs.
-- **Turn on keyboard shortcuts.** This removes much of the clicking. Our list of [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/) covers the ones worth learning.
+- **Change the inbox layout.** Click **Settings**, then choose an [inbox type](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop). If mail gets lost below the fold, try Unread first. If you cannot tell what matters, try Priority Inbox.
+- **Turn on keyboard shortcuts.** Learn three this week, such as archive, reply and next message. Our list of [Gmail keyboard shortcuts](/blog/gmail-keyboard-shortcuts/) covers the ones worth learning.
 - **Turn on offline mail.** Gmail [works offline in Chrome](https://support.google.com/mail/answer/1306849?hl=en), once you enable it in settings.
 
-Google also builds AI into Gmail. Conversation summaries and Help me write are [available on free personal accounts](https://support.google.com/mail/answer/16831098), while other features need a paid plan. If you try these and still feel stuck, a different client is a fair next step.
+Google also builds AI into Gmail. Conversation summaries and Help me write are [available on free personal accounts](https://support.google.com/mail/answer/16831098), while other features need a paid plan. If you try these for a few days and still feel stuck, a different client is a fair next step.
+
+<!-- quote -->
 
 ## The best email clients for Gmail compared
 
@@ -82,7 +89,7 @@ The [price](https://mimestream.com/pricing) is $4.99 a month or $49.99 a year, w
 
 ### Thunderbird: best free desktop client
 
-[Thunderbird](https://www.thunderbird.net/) is free, open source and ad-free, with a unified inbox, filters, tags and add-ons. It is a general email client and makes no special effort to look like Gmail. Some people count that as a relief. It runs on Windows, macOS and Linux, and there is an Android app.
+[Thunderbird](https://www.thunderbird.net/) is free, open source and ad-free, with a unified inbox, filters, tags and add-ons. It is a general email client, so expect it to look and behave differently from Gmail. It runs on Windows, macOS and Linux, and there is an Android app.
 
 ## BearlyMail: for fewer interruptions
 
@@ -98,6 +105,8 @@ BearlyMail (our product) is a web-based client for Gmail and Google Workspace, M
 
 **4. Can you leave easily?** Because mail stays in Gmail, leaving should be simple. Cancel the plan, then open your [Google linked apps page](https://support.google.com/accounts/answer/13533235?hl=en), select the app, choose **See details** and click **Remove access**.
 
+<!-- cta -->
+
 ## Which Gmail client should you choose?
 
 Use the first line that describes you:
@@ -111,11 +120,11 @@ Use the first line that describes you:
 
 ## Your next step
 
-Change Gmail's inbox type today and live with it for three days. If the same irritation is still there, you now know exactly what you need from a new client. Pick one from the table, use its free plan or trial for a week, and keep Gmail open in a browser as your safety net. For more comparisons, browse the [email tools section](/blog/category/email-tools/).
+Change Gmail's inbox type today and live with it for three days. Each time something annoys you, write it down in five words or fewer. The complaint that appears most often is the feature to shop for. Pick one client from the table, use its free plan or trial for a week, and keep Gmail open in a browser as your safety net. For more comparisons, browse the [email tools section](/blog/category/email-tools/).
 
 ## Sources
 
-- Google (2026). [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop), [Use Gmail offline](https://support.google.com/mail/answer/1306849?hl=en), [Gemini features in Gmail](https://support.google.com/mail/answer/16831098) [Control which apps access Google Workspace data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data?hl=en) and [Manage connections with third-party apps](https://support.google.com/accounts/answer/13533235?hl=en).
+- Google (2026). [Change your Gmail inbox layout](https://support.google.com/mail/answer/18522?hl=en&co=GENIE.Platform%3DDesktop), [Use Gmail offline](https://support.google.com/mail/answer/1306849?hl=en), [Gemini features in Gmail](https://support.google.com/mail/answer/16831098), [Control which apps access Google Workspace data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data?hl=en) and [Manage connections with third-party apps](https://support.google.com/accounts/answer/13533235?hl=en).
 - Mimestream (2026). [Mimestream](https://mimestream.com/) and [pricing](https://mimestream.com/pricing).
 - Shortwave (2026). [Shortwave](https://www.shortwave.com/), [pricing](https://www.shortwave.com/pricing/) and [billing docs](https://www.shortwave.com/docs/guides/billing/).
 - Tatem (2026). [Tatem](https://www.tatem.com/) and [pricing](https://www.tatem.com/pricing).

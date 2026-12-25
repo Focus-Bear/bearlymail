@@ -21,11 +21,16 @@ faq:
     a: "Several free options exist as of December 2026. Personal Gmail accounts include thread summaries and Help me write without a paid plan. Apple Mail offers summaries and priority messages on supported devices. Spark and Shortwave have free plans, with limits. Check which AI features the free tier includes, because sorting and drafting are often paid."
   - q: "Will AI reduce the number of emails I get?"
     a: "Not by itself. AI changes how much incoming mail you see and how long it takes to process, while senders keep sending. To receive less, unsubscribe from lists, turn off app notifications, ask to be removed from cc lines, and agree team norms about when email is needed. Those steps also make any AI tool's job easier."
+quote: "Checking and flagging email is almost fun for me. Processing what I've flagged is the actual work, and by then all the novelty has gone. So watch which half you hand to the machine. If it only takes the sorting, the hard bit is still sitting there, and you may want a timer for that."
+cta:
+  heading: "Hand over the sorting, keep the decisions"
+  text: "BearlyMail scores each new email from 0 to 100 and delivers the non-urgent ones in batches, at two, three or four times a day that you choose. It works on top of Gmail, Outlook and Zoho Mail."
+  inline: "BearlyMail takes on three of these seven jobs: sorting new mail, summarizing threads and drafting replies. The deciding and the sending stay with you."
 ---
 
 AI for email management is most useful for seven jobs: sorting new mail, summarizing threads, finding things, drafting routine replies, writing rules, clearing backlogs, and pulling tasks out of messages. It is a poor fit for three: making the decision inside an email, handling sensitive conversations, and reducing how much mail you receive.
 
-The dividing line is the cost of a mistake. AI does well where an error is easy to notice and easy to undo. It does badly where an error is hidden, permanent or hurtful. Here are all ten jobs, with what to hand over and what to check. Product details are as of December 2026.
+The dividing line is the cost of a mistake. AI does well where an error is easy to notice and easy to undo. It does badly where an error is hidden, permanent or hurtful. Pick one job from the table and try only that this week. Product details are as of December 2026.
 
 | Job | Hand over? | Your check |
 | --- | --- | --- |
@@ -36,9 +41,9 @@ The dividing line is the cost of a mistake. AI does well where an error is easy 
 | 5. Write filters and rules | Yes | Read the rule and test it |
 | 6. Clear a backlog | Yes, in batches | Preview, then archive instead of deleting |
 | 7. Pull out tasks | Yes | Compare with the original request |
-| 8. Make the decision | No | |
-| 9. Handle sensitive mail | No | |
-| 10. Reduce incoming volume | No | |
+| 8. Make the decision | No | Decide first, then ask for the wording |
+| 9. Handle sensitive mail | No | Write it yourself, then ask how it might sound |
+| 10. Reduce incoming volume | No | Unsubscribe and turn off app notifications |
 
 ## 7 email jobs AI does well
 
@@ -80,7 +85,7 @@ A prompt to adapt:
 
 ### 5. Writing filters and rules
 
-This is an underrated use. You describe what you want in plain English, the AI writes the rule once, and from then on an ordinary rule does the work the same way every time. In Outlook, Copilot chat can [create inbox rules from a request](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot). It shows a summary and asks you to confirm before saving. For Gmail, you can ask a chatbot to write the search query and paste it into the filter form.
+You describe what you want in plain English, the AI writes the rule once, and from then on an ordinary rule does the work the same way every time. In Outlook, Copilot chat can [create inbox rules from a request](https://support.microsoft.com/en-us/outlook/create-and-view-outlook-rules-with-microsoft-365-copilot). It shows a summary and asks you to confirm before saving. For Gmail, you can ask a chatbot to write the search query and paste it into the filter form.
 
 - **Hand over:** turning "receipts from online shops" into precise conditions.
 - **Check:** read the conditions, then run them as a search first to see what they catch.
@@ -99,6 +104,8 @@ Requests hide in the middle of long messages. AI can list them: who asked, for w
 - **Hand over:** the first list.
 - **Check:** the original wording. "Could you look at this at some point?" and "I need this by Friday" should not become the same task.
 - **Then:** move real tasks to wherever you keep your list. An inbox makes a poor to-do list, with or without AI.
+
+<!-- cta -->
 
 ## 3 email jobs AI does not do well
 
@@ -127,6 +134,8 @@ Some fixes work at the source:
 
 Do these first. The less noise there is, the less any tool has to judge, and you may find that you do not need one.
 
+<!-- quote -->
+
 ## Two questions to ask before you hand over any job
 
 Products change every few months, so a rule for judging new features will last longer than a list.
@@ -145,7 +154,7 @@ Sorting is in the lower left: reversible, but silent when it fails, so it needs 
 
 Possibly nothing new. Gmail, Outlook, Apple Mail and Zoho Mail all include some AI features, and [some are free](https://support.google.com/mail/answer/13952129?hl=en&co=DASHER._Family%3DBusiness-Enterprise). A separate tool makes sense when you want a job your provider does not do well, most often stronger sorting.
 
-BearlyMail, which publishes this blog, is one such tool. It works with Gmail, Outlook and Zoho Mail, scores and sorts incoming email, delivers non-urgent mail in batches, summarizes threads and drafts replies that you send yourself. Others take different approaches, and [how to choose an AI email assistant](/blog/ai-email-assistant/) compares the main designs.
+BearlyMail, which publishes this blog, is one such tool. Others take different approaches, and [how to choose an AI email assistant](/blog/ai-email-assistant/) compares the main designs.
 
 ## A four-week plan
 

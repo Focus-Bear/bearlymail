@@ -20,11 +20,16 @@ faq:
     a: "It is free with personal Outlook.com, Gmail, iCloud, Yahoo and IMAP accounts, according to Microsoft. The free version shows ads, which a Microsoft 365 subscription removes. A work or school account needs a license from your IT administrator that includes the desktop apps, so a web-only work plan will not be enough."
   - q: "What is the best free email client for Mac?"
     a: "Apple Mail if you want something already set up, and Thunderbird if you want open source, no ads and room to customize. Spark and Canary Mail have free plans too, with their AI features kept for paid tiers. Outlook is free for personal accounts if you can live with ads in the message list."
+quote: "I keep a hard limit of five browser tabs, so anything that wants a permanent spot has to earn it. I don't think email does. Whether it lives in a tab or the Dock, an inbox that's always open is always asking you for something. Pick the app you're happiest to close."
+cta:
+  heading: "When the interruptions follow you to a new app"
+  text: "BearlyMail runs in your browser on any Mac, on top of Gmail, Microsoft 365 or Zoho Mail. Each email gets a score from 0 to 100. The urgent ones arrive right away and the others wait for the delivery times you choose."
+  inline: "If your annoyance in step 3 was mail arriving all day, a better-looking app will not change that. BearlyMail holds non-urgent messages and brings them in 2, 3 or 4 batches a day."
 ---
 
 The best email client for Mac is Apple Mail for most people, because it is free, already installed and handles several account types. Choose Mimestream if you live in Gmail, Spark if you want one app across every device, Outlook if your job runs on Microsoft 365, and Thunderbird if you want free and open source.
 
-This list is based on each vendor's published features and pricing, read on 25 December 2026. It is not a hands-on test, and the entries are matched to needs instead of scored. BearlyMail publishes this blog and appears near the end as a browser-based option, because it has no Mac app.
+This list is based on each vendor's published features and pricing, read on 25 December 2026. It is not a hands-on test. BearlyMail publishes this blog and appears near the end as a browser-based option, because it has no Mac app.
 
 ## The best email clients for Mac compared
 
@@ -44,7 +49,7 @@ Several vendors show a bare "$" without naming the currency, and prices can vary
 
 ### Apple Mail: the best starting point
 
-Apple Mail deserves a fresh look if you wrote it off years ago. It now sorts incoming messages into [four categories](https://support.apple.com/guide/mail/use-categories-mlhl4a6f5b9d/mac): Primary, Transactions, Updates and Promotions. Time-sensitive messages from the other three also appear in Primary. Apple notes that categories are not available in every country or region.
+If you gave up on Apple Mail years ago, look again. It now sorts incoming messages into [four categories](https://support.apple.com/guide/mail/use-categories-mlhl4a6f5b9d/mac): Primary, Transactions, Updates and Promotions. Time-sensitive messages from the other three also appear in Primary. Apple notes that categories are not available in every country or region.
 
 On a Mac with [Apple Intelligence support](https://support.apple.com/en-us/121115) (M1 or later, or a MacBook Neo), Mail can also surface priority messages and summarize email. You can add [iCloud, Gmail, Exchange, school, work and other accounts](https://support.apple.com/guide/mail/add-or-remove-email-accounts-mail35803/mac).
 
@@ -76,11 +81,11 @@ One detail is worth knowing before you add a Gmail account. When you sync a non-
 
 ### Thunderbird: the best free, open-source choice
 
-[Thunderbird](https://www.thunderbird.net/) is free, has no ads and is funded by donations. It offers a unified inbox or separate accounts, message filters, tags, a calendar and a large set of add-ons. It suits people who like to shape their tools.
+[Thunderbird](https://www.thunderbird.net/) is free, has no ads and is funded by donations. It offers a unified inbox or separate accounts, message filters, tags, a calendar and a large set of add-ons. Expect to spend an evening setting it up the way you like it.
 
 If you use Microsoft 365, check the details first. Thunderbird added [Microsoft Graph support for email](https://blog.thunderbird.net/2026/09/thunderbird-desktop-new-protocol-support-microsoft-graph-api/) in version 154, but that September 2026 post says calendars and contacts were not yet supported on that connection.
 
-**Pick it if** you value control and independence. **Look elsewhere if** you want an app that looks finished on day one without adjustments. We cover similar projects in [open-source email clients](/blog/open-source-email-clients/).
+**Pick it if** you value control and independence. **Look elsewhere if** you want to install it and never open the settings. We cover similar projects in [open-source email clients](/blog/open-source-email-clients/).
 
 ### Superhuman Mail: the best for keyboard speed
 
@@ -98,21 +103,25 @@ If you use Microsoft 365, check the details first. Thunderbird added [Microsoft 
 
 Some email tools live in the browser. That can be a plus if you switch between computers, and a minus if you want offline access, a Dock icon and system-level features.
 
-BearlyMail (our product) is one of these: a web app, not a Mac app. It works on top of Gmail, Microsoft 365 or Zoho Mail, scores each email from 0 to 100, and holds non-urgent mail for delivery two to four times a day. It is worth a look if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
+BearlyMail (our product) is a web app and has no Mac version. Consider it if interruptions bother you more than the interface does. If you want a native app, choose from the list above.
+
+<!-- quote -->
 
 ## How to choose in five minutes
 
 1. **List your accounts.** All Gmail points to Mimestream. A mix points to Apple Mail, Spark or Canary Mail. Microsoft 365 points to Outlook.
 2. **List your devices.** If one is a Windows PC or an Android phone, rule out Apple Mail and Mimestream as your only app.
-3. **Name your main annoyance.** Too much clutter, slow processing and missed replies call for different features.
+3. **Name your main annoyance.** For clutter, use categories or Spark's Smart Inbox. For slow processing, look at keyboard-driven Superhuman Mail. For mail that arrives all day, turn off notifications before you change apps.
 4. **Try the free option first.** Turn on categories in Apple Mail and use it for a week.
 5. **Trial one paid app.** Two at once makes it hard to tell what helped.
 
-One caution: a new client changes how your mail looks, and leaves the volume alone. If the problem is hundreds of unwanted messages, [cleaning up your inbox](/blog/how-to-clean-up-your-inbox/) first will make any app on this list feel better. For a comparison by working style instead of operating system, see [the best email clients for productivity](/blog/best-email-client-for-productivity/).
+A new client changes how your mail looks and leaves the volume alone. If the problem is hundreds of unwanted messages, [clean up your inbox](/blog/how-to-clean-up-your-inbox/) before you compare apps. For a comparison by working style instead of operating system, see [the best email clients for productivity](/blog/best-email-client-for-productivity/).
+
+<!-- cta -->
 
 ## Where to start today
 
-Open Apple Mail, add your main account and look through the category tabs. If that covers what you need, you are finished and have spent nothing. If you miss Gmail's labels, start the Mimestream trial. If you miss your phone or your PC, install Spark's free plan. You can browse more comparisons in our [email tools section](/blog/category/email-tools/).
+Open Apple Mail, add your main account and look through the category tabs. If that covers what you need, you are finished and have spent nothing. If you miss Gmail's labels, start the Mimestream trial. If you need the same app on Android or a PC, install Spark's free plan. There are more comparisons in our [email tools section](/blog/category/email-tools/).
 
 ## Sources
 

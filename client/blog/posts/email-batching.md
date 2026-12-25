@@ -24,11 +24,16 @@ faq:
     a: "Plan for it before you start. Tell colleagues to call or message you for anything that cannot wait a few hours, and keep alerts on for a short list of senders or for mail your email service marks as important. With a separate route for emergencies, the rest of your inbox can safely wait for the next session."
   - q: "Is batch email checking the same as Inbox Zero?"
     a: "No. Batching is about when you look at email, and Inbox Zero is about what you do with each message once you look. They work well together, and scheduled email sessions were part of the original Inbox Zero series in 2006. You can batch without ever emptying your inbox, as long as each session ends with clear decisions."
+quote: "Batching was hard for me to stick to because of what I call fires. A server problem could be hurting customers, and the first sign might be sitting in my inbox. You can't discipline your way past that. The bad news needs some other way to find you."
+cta:
+  heading: "Batch your inbox at the times you choose"
+  text: "Pick two, three or four delivery times and BearlyMail holds non-urgent email until then. It works on top of Gmail, Microsoft 365 and Zoho Mail, so you keep your address and nothing is migrated."
+  inline: "BearlyMail builds the escape hatch in. Email it scores 75 or higher out of 100, and new replies on threads you have starred, come through immediately. Everything else waits for the next batch."
 ---
 
-Email batching means handling your inbox in a few planned sessions a day and keeping it closed the rest of the time. A typical setup is two to four sessions of 20 to 40 minutes each. The point is to switch into your inbox far less often. Some research links that to lower stress, but the evidence is more mixed than most productivity advice admits.
+Email batching means handling your inbox in a few planned sessions a day and keeping it closed the rest of the time. A typical setup is two to four sessions of 20 to 40 minutes each. You switch into your inbox far less often, and urgent mail gets its own route. One experiment linked batching to lower stress, but other studies found no such benefit, so treat it as a way to protect your attention first.
 
-This guide covers what batching is, what the studies found (including the ones that found nothing), schedules you can copy, and how to make sure urgent mail still reaches you.
+If you want to start straight away, go to the [schedules](#email-batching-schedules-you-can-copy) or the [five-minute setup](#start-today-a-five-minute-setup).
 
 ## What email batching means
 
@@ -46,7 +51,7 @@ It helps to know what batching replaces. When researchers [logged 40 office work
 
 ## What the research says about batching email
 
-The five studies below tested or observed email batching directly. They do not agree with each other, and the disagreement is useful.
+The five studies below tested or observed email batching directly. They do not agree with each other.
 
 | Study | Who took part | What happened | What they found |
 | --- | --- | --- | --- |
@@ -58,7 +63,7 @@ The five studies below tested or observed email batching directly. They do not a
 
 ### What you can fairly conclude
 
-**Batching is a sensible practice with honest limits.** One experiment found a stress benefit. A field study with physiological measures found none. A lab study found none overall, and a cost for some people. A workplace trial found a benefit that depended on workload and team norms and did not last without upkeep. Anyone who tells you batching is proven to reduce stress is quoting the first study and skipping the rest.
+**Lower stress is possible, not proven.** Anyone who tells you batching is proven to reduce stress is quoting the first study and skipping the rest.
 
 **The studies measured different things.** Kushlev and Dunn asked people to change their behavior for a week. Mark's team watched people who already batched by habit, so there is no way to know what would have happened if the constant checkers had switched. Akbar's lab version lasted a single session. None of them tested a year of batching in a normal job.
 
@@ -68,7 +73,7 @@ The five studies below tested or observed email batching directly. They do not a
 
 ### What batching does change
 
-Stress is only one outcome. Batching also changes how many times a day you pull your attention off something else, and that is worth having even if your stress level stays flat.
+Batching cuts how many times a day you pull your attention off something else. That is worth having even if your stress level stays flat.
 
 Every visit to the inbox is a task switch. Psychologist Sophie Leroy's experiments on what she calls [attention residue](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html) found that part of your attention stays with the task you just left, especially if you left it unfinished, and performance on the next task suffers. Seventy-seven inbox visits is 77 chances to carry a half-read message back into your real work. Three sessions is three. For the full picture of what the interruption studies did and did not find, see [the real cost of email interruptions](/blog/cost-of-email-interruptions/).
 
@@ -89,7 +94,9 @@ It fits poorly, or needs heavy adjustment, when:
 - You are waiting on something time-critical today, such as a contract signature or a production incident.
 - Holding mail back leaves you more anxious than seeing it arrive.
 
-In those cases, a lighter version usually works better than abandoning the idea. Check for ten minutes at the top of every hour, or batch only during one protected stretch of the day and stay responsive the rest of the time.
+In those cases, try a lighter version before you abandon the idea. Check for ten minutes at the top of every hour, or batch only during one protected stretch of the day and stay responsive the rest of the time.
+
+<!-- quote -->
 
 ## Email batching schedules you can copy
 
@@ -125,8 +132,6 @@ Step 5 matters more than it looks. In lab experiments, [unfinished goals kept in
 
 ## How to handle urgent email while batching
 
-This is the part that decides whether you keep batching past the first week.
-
 ### Define urgent before you need to
 
 Write down what counts. For most people the list is short: a message from your manager or a key client, anything about an outage or a deadline today, and anything from family or school. Everything else can wait three hours, even when the subject line says otherwise.
@@ -145,7 +150,9 @@ Most mail needs less speed than it seems to. Across [eight experiments with abou
 
 Most email services can alert you about some mail and stay quiet about the rest. [Gmail on a computer](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DDesktop), for example, has a desktop notification setting with three choices: new mail notifications on, important mail notifications on, or mail notifications off. The [Gmail app on Android](https://support.google.com/mail/answer/1075549?hl=en&co=GENIE.Platform%3DAndroid) has a "High priority only" level, though Google decides which messages qualify and you cannot edit the list. Our guide to [email notification settings](/blog/email-notification-best-practices/) goes through the options.
 
-Some tools do the holding and releasing for you. BearlyMail, which makes this blog, holds non-urgent email and delivers it in batches at two, three or four times a day that you choose. Email it scores 75 or higher out of 100 for priority, and new replies on threads you have starred, come through immediately. That is one way to get an escape hatch without building filters by hand. Apple's Mail app offers another: you can [mark senders as VIPs](https://support.apple.com/en-us/104971) and give them their own alerts.
+In Apple's Mail app you can [mark senders as VIPs](https://support.apple.com/en-us/104971) and give them their own alerts.
+
+<!-- cta -->
 
 ### Have a rule for peeking
 
@@ -159,11 +166,11 @@ You will sometimes need to look between sessions, for instance when you are wait
 4. **Close your mail tab** right now, and move the mail app off your phone's home screen.
 5. **Tell one person,** such as your manager or a close colleague, what you are trying and how to reach you fast.
 
-Then run it for two weeks before judging it. Expect some discomfort at first. In the Kushlev and Dunn experiment, most participants found the three-check limit hard to keep even while reporting less stress.
+Then run it for two weeks before judging it. Expect some discomfort at first: in the Kushlev and Dunn experiment, most participants found the three-check limit hard to keep even while reporting less stress.
 
 ## When batching goes wrong
 
-**You keep peeking.** This is the most common problem and it is about access. Add friction: sign out of webmail between sessions, or remove the account from your phone during work hours. More ideas are in [how to check email less](/blog/how-to-check-email-less/).
+**You keep peeking.** Make the inbox harder to reach: sign out of webmail between sessions, or remove the account from your phone during work hours. More ideas are in [how to check email less](/blog/how-to-check-email-less/).
 
 **Sessions overrun.** If 30 minutes is never enough, either the sessions are too short for your volume or too much low-value mail is reaching you. Measure a normal week before you blame yourself, then unsubscribe and filter.
 
@@ -173,9 +180,13 @@ Then run it for two weeks before judging it. Expect some discomfort at first. In
 
 **Colleagues complain.** Take it seriously. Ask which messages needed a faster answer, and either add those senders to your alert list or agree on a different channel for them.
 
-## The short version
+## After two weeks: keep, adjust or drop it
 
-Email batching is worth trying because it gives you long stretches without your inbox, and it costs nothing to test. Start with three sessions, set up one fast route for real emergencies, and run it for two weeks. Keep it if you get more done or feel better. Adjust the gap if you don't. The research supports giving it a try and does not support treating it as a cure.
+Ask three questions. Did your main work move forward? Did anyone have to chase you? Do you feel calmer, tenser or the same?
+
+- **More done, nobody chasing:** keep the schedule, and try one session fewer if you like.
+- **People chasing you:** add one session, or put those senders on your alert list.
+- **Tenser, with nothing more done:** halve the gaps for a week. If that doesn't help, drop batching and keep the alerts off.
 
 For more on protecting attention from your inbox, browse the rest of our [focus and batching guides](/blog/category/focus-and-batching/).
 

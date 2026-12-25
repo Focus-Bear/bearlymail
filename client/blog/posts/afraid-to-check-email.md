@@ -21,15 +21,20 @@ faq:
     a: "It can be a sensible way through a bad patch, especially if you suspect a bill, a legal notice or a job deadline is waiting. Ask someone you trust to sit beside you while you search for those senders. Check your employer's rules before showing anyone a work inbox. Aim to do more of it yourself each time."
   - q: "What if I have not checked my email in weeks?"
     a: "Start with a search for the few senders who could cause real trouble: your bank, landlord, employer, school, doctor or tax office. Deal with those first. Leave everything else unread for now. You can sort or archive the general backlog later, and most old newsletters, receipts and notifications will need nothing from you."
+quote: "Beating myself up over small failures used to be my standard approach, and I can't recommend it. Giving myself credit for a small win works better. So if all you managed today was opening the thing and looking at it, take the win. It feels a bit silly. Do it anyway."
+cta:
+  heading: "Give the next look less to be afraid of"
+  text: "BearlyMail works on top of your Gmail, Microsoft 365 or Zoho inbox. It holds non-urgent email and delivers it two to four times a day, at times you pick, so a planned 10-minute look has a clear beginning and end."
+  inline: "If the size of the pile is what stops you, BearlyMail gives each email a priority score from 0 to 100 and summarizes long threads, so you can start with the few that matter instead of scanning every sender."
 ---
 
-If you are afraid to check your email, make the task smaller: set a timer for 10 minutes, open the inbox only to look, read the one message you dread, write down what it asks for, and close the app. You do not have to reply, tidy up or catch up today. The rest of this article walks through those 10 minutes step by step, then covers what to do if the news really is bad.
+If you are afraid to check your email, make the task smaller: set a timer for 10 minutes, open the inbox only to look, read the one message you dread, write down what it asks for, and close the app. You do not have to reply, tidy up or catch up today. The minute-by-minute version is below, followed by a plan for the day the news really is bad.
 
 This is general information and not medical advice. If your fear goes well beyond email, skip to [when to talk to a professional](#when-to-talk-to-a-professional).
 
 ## Why am I afraid to check my email?
 
-Email dread tends to have a specific cause, even when it feels like fog.
+Email dread tends to have a specific cause, even when it feels like fog. Find the closest match and start with the right-hand column.
 
 | What the dread says | What is usually behind it | What to do first |
 | --- | --- | --- |
@@ -37,13 +42,13 @@ Email dread tends to have a specific cause, even when it feels like fog.
 | "There is a bill or an official letter in there" | A real-world problem with a date attached | Search for that sender before anything else |
 | "I will find out I failed" | A decision about you: a job, a grade, a review | Pick a time when you have company or a free hour afterward |
 | "There is just too much" | Volume, with no single feared message | Scan senders and open almost nothing |
-| "I don't know, I just can't" | A habit of staying away that now runs by itself | Do step 1 below and stop there |
+| "I don't know, I just can't" | A habit of staying away that now runs by itself | Open the inbox for one minute, click nothing, and stop there |
 
 ### The avoidance loop
 
 You think about the inbox and feel a jolt. You do something else, and the jolt fades. That relief is the trouble. The NHS puts it simply in its self-help guidance on [facing your fears](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/facing-your-fears/): avoiding a situation can feel better for a while, but it can make the situation harder to face later.
 
-Email adds a practical twist. New messages arrive while you are away, so the inbox you come back to is fuller than the one you left. The way out is contact with the inbox in an amount you can tolerate. The background to this pattern is covered in [why we dodge the inbox](/blog/email-avoidance/). Here we will stick to getting it open.
+Email adds a practical twist. New messages arrive while you are away, so the inbox you come back to is fuller than the one you left. The way out is contact with the inbox in an amount you can tolerate, starting with one minute. For the background, see [why we dodge the inbox](/blog/email-avoidance/).
 
 ## Before you open it: a short setup
 
@@ -64,11 +69,13 @@ Set a timer for 10 minutes and follow the clock.
 5. **Minutes 7 to 9: check the other names.** Open each and write one line: who, what, by when. If time runs out, the names on your list are enough.
 6. **Minute 9 to 10: pick one next step and give it a time.** "Tomorrow at 10, send Priya the figures." Then close the app.
 
-If you got through step 1 and stopped, that counts.
+If you got through step 1 and stopped, that counts. Tomorrow, repeat step 1 and add the sender scan.
+
+<!-- quote -->
 
 ### Why write a time next to the next step?
 
-Lab experiments suggest that [making a specific plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your thoughts, even before you have done it. The experiments used students and artificial tasks, so nobody has shown this for a dreaded inbox. It costs one line on paper, which makes it worth trying.
+Lab experiments suggest that [making a specific plan for an unfinished task](https://pubmed.ncbi.nlm.nih.gov/21688924/) can stop it intruding on your thoughts, even before you have done it. The experiments used students and artificial tasks, not dreaded inboxes, but the step costs you one line on paper.
 
 ### Now go back to your prediction
 
@@ -76,11 +83,13 @@ Read what you wrote before you started. What was actually there? What did you ge
 
 Keep the paper. If the real inbox was milder than the imagined one, you have your own evidence for next time. If it was as bad as you feared, you now have a defined problem with a date on it. That can be handed to someone, scheduled or answered.
 
+<!-- cta -->
+
 ## Scared to open one particular email?
 
 Sometimes the inbox is fine and a single message is the whole problem. You see the name in bold every time you scroll past.
 
-- **Read it somewhere neutral.** Paste the text into a blank document, or ask someone to read it to you out loud.
+- **Get some distance.** Ask someone you trust to read it to you out loud, or to read it first and tell you only what it asks for and by when.
 - **Read for the request.** Look for the question marks and the dates. Most messages contain one thing the sender wants.
 - **Separate the clock from the content.** If the message is work email and not urgent, the sender may be more relaxed about timing than you imagine. In [eight experiments with 4,004 participants](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails overestimated how quickly senders expected an answer. Most of those experiments used imagined scenarios, and a message with a stated deadline is a different case. The article on the [email urgency bias](/blog/email-urgency-bias/) has more.
 - **Do not reply in the same sitting if you are upset.** Read it now, answer tomorrow. If the sender needs to know you have seen it, send a holding reply.
@@ -95,11 +104,11 @@ If your answer is weeks late, one short apology is plenty. There is more wording
 
 ## What if the email really is bad news?
 
-Reassurance that "it's never as bad as you think" is unhelpful on the day it is exactly as bad as you thought. Have a plan for that day.
+Sometimes it is exactly as bad as you thought. Have a plan for that day.
 
 1. **Stop after reading.** You do not have to solve it in the same minute. Stand up, drink some water, walk around the room.
 2. **Find the date.** Is there a deadline, an appeal window or a payment date? Write it down in large letters. If there is no date, it can usually wait until you have slept and spoken to someone.
-3. **Tell one person.** A friend, partner, colleague or union representative.
+3. **Tell one person.** A friend, partner, colleague or union representative. "I've had a bad email and I don't want to deal with it alone. Can you read it with me?" is enough.
 4. **Contact the source or a specialist.** For debt, call the company or a nonprofit credit counselor. For a legal letter, contact a lawyer or a legal aid service. For a problem at work, ask for a meeting instead of building a long email defense.
 5. **Write a single next step.** "Call the billing number on Monday at 9."
 
@@ -111,8 +120,6 @@ One good session fades if the next one is in three weeks. A few changes help the
 - **Attach it to something you already do.** "After I pour my coffee, I open my inbox for 10 minutes." Plans in this if-then form [tie an action to a cue](https://doi.org/10.1037/0003-066X.54.7.493) and help people get started, according to a research review by the psychologist who developed the idea.
 - **Hide the count.** If the red number sets you off, turn off the badge in your phone's notification settings. Whether [the unread count matters](/blog/unread-email-badge-stress/) is a question of its own.
 
-Software can also cut the pile you face. BearlyMail, for example, sorts email into categories, gives each message a priority score from 0 to 100 and summarizes threads, so your first look can be at the few that matter. It works on top of Gmail, Microsoft 365 and Zoho Mail. The protocol above works without it.
-
 ## When this will not be enough
 
 The protocol helps with ordinary dread. It has not been tested in a trial, and it has clear limits.
@@ -123,7 +130,7 @@ The protocol helps with ordinary dread. It has not been tested in a trial, and i
 
 ### When to talk to a professional
 
-The US National Institute of Mental Health says you could be at risk of an anxiety disorder if symptoms [interfere with everyday life, cause you to avoid doing things or seem to be always present](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet). Weeks of unopened email, missed bills, lost sleep, or the same fear around calls and letters all fit that description well enough to justify an appointment. A doctor or licensed therapist can help you work out what is going on, and this kind of gradual approach often goes better with someone guiding it. The longer guide to [email anxiety](/blog/email-anxiety/) covers the wider pattern.
+The US National Institute of Mental Health says you could be at risk of an anxiety disorder if symptoms [interfere with everyday life, cause you to avoid doing things or seem to be always present](https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet). Weeks of unopened email, missed bills, lost sleep, or the same fear around calls and letters all fit that description well enough to justify an appointment. A doctor or licensed therapist can help you work out what is going on and set the pace of a gradual approach like this one. The longer guide to [email anxiety](/blog/email-anxiety/) covers the wider pattern.
 
 If you are thinking about hurting yourself, call or text 988 in the US, or contact your local emergency number or crisis line elsewhere.
 

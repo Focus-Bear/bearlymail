@@ -21,11 +21,16 @@ faq:
     a: "Usually another source is still switched on. Check for a second mail app on the same phone, a browser tab with Gmail open, a second account (Gmail and Outlook set mobile alerts per account), and a tablet or watch. Turning the app off in your device's own notification settings is the quickest way to catch what the in-app setting missed."
   - q: "Can I turn off email notifications for only part of the day?"
     a: "Yes. On iPhone you can add a schedule to a Focus so it starts at a set time. Windows 11 can turn on do not disturb during certain hours. Outlook on a phone has its own Do not disturb option for each account. These suit people who want quiet mornings or evenings but need alerts the rest of the time."
+quote: "I once wrote a browser extension just to hide my unread count. When I'm clearing a backlog I also go straight to a link that shows only my starred emails, so I never see what's just landed. If I can see that something new is there, I'm going to want to look."
+cta:
+  heading: "Decide what happens to the mail you silenced"
+  text: "BearlyMail delivers non-urgent email in batches, two, three or four times a day at times you choose. With alerts off, you still know when the routine mail is due."
+  inline: "The settings above silence alerts, but every email still lands as soon as it is sent. BearlyMail changes the arrival itself: high-priority mail comes through immediately, and the rest is held for set delivery times."
 ---
 
 To turn off email notifications quickly, use your device's own settings and switch off notifications for the mail app: **Settings > Notifications** on a phone, **Settings > System > Notifications** on Windows, or **System Settings > Notifications** on a Mac. One switch silences the banners, sounds and badges together. If you want to keep some alerts, such as calendar reminders or a few key senders, change the setting inside the email app instead.
 
-Exact steps for each device are below. All of them were checked against Google, Microsoft and Apple support pages in December 2026. Menu names shift between versions, and Android phones differ by manufacturer, so expect the odd small variation.
+Exact steps for each device are below. We checked them against Google, Microsoft and Apple support pages in December 2026. Menu names shift between versions, and Android phones differ by manufacturer, so yours may vary slightly.
 
 ## Where to turn off email notifications: quick reference
 
@@ -116,6 +121,8 @@ These steps, from [Apple's iPhone guide](https://support.apple.com/guide/iphone/
 
 To keep the alerts but lose the number on the icon, leave **Allow Notifications** on and turn off **Badges** on the same screen.
 
+<!-- quote -->
+
 Apple Mail also lets you treat accounts differently. Go to **Settings > Apps > Mail > Notifications > Customize Notifications**, tap an account, and [turn Alerts or Badges on or off](https://support.apple.com/en-us/108412). That way work mail can go silent on your phone while personal mail stays as it is.
 
 ## Android: turn off email notifications for any app
@@ -152,19 +159,21 @@ You do not have to choose between everything and nothing. The simplest exception
 - **Apple Mail:** open a message from the person, tap their name, tap **View Contact Card**, then **Add to VIP**. In the mailbox list, tap the Info button next to **VIP**, then **VIP Alerts**, and [choose the alerts you want](https://support.apple.com/en-us/104971).
 - **Gmail on a computer:** use **Important mail notifications on** instead of off.
 - **Gmail on Android:** create a filter that labels mail from key people, then turn on notifications for that label.
-- **Any system:** tell people to call or text when something cannot wait. This is the exception that keeps working when software does not.
+- **Any system:** tell people to call or text when something cannot wait. This works even when a filter or a setting fails.
 
 Which alerts deserve to stay is a bigger question, covered in [email notification settings that protect your attention](/blog/email-notification-best-practices/).
 
+<!-- cta -->
+
 ## Is it worth turning email notifications off?
 
-Probably, though the research is less one-sided than you may have read.
+Probably, though the research points both ways.
 
-On the side of silence, a [two-week experiment with 221 students](https://www.interruptions.net/literature/Kushlev-CHI16.pdf) found they reported more inattention and restlessness in the week their phone alerts were on than in the week they were off. The differences were modest and self-reported. A [Florida State University experiment](https://www.eurekalert.org/news-releases/595284) found that just receiving a phone notification, without looking at it, hurt performance on a task that needed sustained attention.
+In favor, a [two-week experiment with 221 students](https://www.interruptions.net/literature/Kushlev-CHI16.pdf) found they reported more inattention and restlessness in the week their phone alerts were on than in the week they were off. The differences were modest and self-reported. A [Florida State University experiment](https://www.eurekalert.org/news-releases/595284) found that just receiving a phone notification, without looking at it, hurt performance on a task that needed sustained attention.
 
-On the other side, a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) turned off workers' email alerts and got a split result. Some focused better. Others interrupted themselves more often to check. And when [30 volunteers switched off all notifications for 24 hours](https://arxiv.org/pdf/1612.02314), they felt less distracted and more productive, while some felt anxious about being slow to respond.
+Against, a [Microsoft field study](https://doi.org/10.1145/1718918.1718926) turned off workers' email alerts and got a split result. Some focused better. Others interrupted themselves more often to check. And when [30 volunteers switched off all notifications for 24 hours](https://arxiv.org/pdf/1612.02314), they felt less distracted and more productive, while some felt anxious about being slow to respond.
 
-So treat it as a cheap test. Turn alerts off for a week and see which group you fall into. If you find yourself opening the inbox more, the problem has moved from the alert to the habit, and [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) is the better place to work.
+So test it. Turn alerts off for a week and see which group you fall into. If you find yourself opening the inbox more, the problem has moved from the alert to the habit, and [how to stop checking email constantly](/blog/how-to-stop-checking-email-constantly/) is the better place to work.
 
 ### Who should leave some alerts on
 

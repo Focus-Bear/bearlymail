@@ -23,17 +23,20 @@ faq:
     a: "Outlook considers the emails and contacts you interact with and filters out mail that looks bulk or automated. New contacts and automated mail you care about can be misjudged. Right-click the message, choose Move, then Always move to Focused inbox, and future mail from that sender will arrive in Focused."
   - q: "Why do I not see Focused Inbox in Outlook?"
     a: "In Outlook for Windows, Focused Inbox is available only for Microsoft 365, Exchange and Outlook.com accounts, so other account types will not show it. It also does not work in shared mailboxes, which is by design. If your account qualifies, check the settings path for your version to confirm it is switched on."
+quote: "I hired people to watch our support inbox and asked them to call me if something bad happened. Then I kept compulsively checking it anyway for a while. Handing the sorting to someone else, or to software, only helps once you stop looking over its shoulder. For me that was the hard part."
+cta:
+  heading: "When two tabs are too blunt a split"
+  text: "BearlyMail gives every email in your Outlook or Microsoft 365 account a priority score from 0 to 100, so mail is ranked instead of split in two. No scoring is perfect, so keep a daily look at the lower end."
+  inline: "Focused Inbox changes which tab mail lands in, and it still lands all day. BearlyMail holds non-urgent email back and delivers it in batches at two, three or four times a day that you choose."
 ---
 
-Outlook Focused Inbox splits your inbox into two tabs: **Focused** for mail Outlook thinks matters to you, and **Other** for the rest. It decides using the emails and contacts you interact with, and it filters out noisy sources such as automatically generated or bulk mail. You train it by moving messages between the tabs, and you can turn it off in settings if a single list suits you better. The paths for every version are below.
+Outlook Focused Inbox splits your inbox into two tabs: **Focused** for mail Outlook thinks matters to you, and **Other** for the rest. It decides using the emails and contacts you interact with, and it filters out noisy sources such as automatically generated or bulk mail. Keep it on if you get a lot of bulk mail and have no rules yet. Turn it off if you find yourself checking both tabs every time, because then it saves you nothing.
 
 ## How Outlook Focused Inbox decides what goes where
 
-Microsoft's [Focused Inbox help page](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) describes the logic in general terms. The system considers which emails and contacts you interact with, filters out bulk and automated sources, and improves the more you use it. That page does not list the individual signals, so treat any detailed claim about the algorithm with caution.
+Microsoft's [Focused Inbox help page](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook) describes the logic in general terms. The system considers which emails and contacts you interact with, filters out bulk and automated sources, and improves the more you use it. That page does not list the individual signals, so treat any detailed claim about the algorithm with caution. What is documented:
 
-A few things are documented:
-
-- **It splits one inbox.** Mail is divided between the Focused and Other tabs within your inbox. Mail in Other is still in your inbox.
+- **It splits one inbox.** Mail in Other is still in your inbox. It has not been filed or deleted.
 - **It sorts everything at once.** When you turn it on, it organizes all the mail already in the inbox.
 - **It replaced Clutter.** The older Clutter feature moved less important mail to a separate folder. Microsoft says the same algorithm now powers Focused Inbox.
 - **It is limited to certain accounts.** In Outlook for Windows it is available only for Microsoft 365, Exchange and Outlook.com accounts.
@@ -43,7 +46,7 @@ Focused Inbox is a different thing from Copilot's "Prioritize my inbox", which r
 
 ## How to train Focused Inbox
 
-Microsoft says you can teach Outlook what matters by moving mail between the tabs.
+Move a message to the other tab and Outlook takes it as a correction. The plain "Move" option corrects one message. The "Always" option applies to all future mail from that sender.
 
 **New Outlook and Outlook on the web:**
 
@@ -53,18 +56,14 @@ Microsoft says you can teach Outlook what matters by moving mail between the tab
 
 **Classic Outlook:** right-click the message and choose **Move to Other**, **Always Move to Other**, **Move to Focused** or **Always Move to Focused**.
 
-The plain "Move" option corrects one message. The "Always" option applies to all future mail from that sender.
-
 ### A ten-minute training session
-
-One deliberate session is easier to finish than correcting mail as you happen to notice it.
 
 1. Open the **Other** tab and scroll back two weeks.
 2. For every sender you would have wanted to see, use the **Always move to Focused** option.
 3. Open the **Focused** tab and do the reverse for newsletters, receipts and automated mail.
 4. For the next two weeks, glance at Other once a day and correct anything misplaced.
 
-If Other still hides something important after that, the feature may not suit your mail. That is a reasonable conclusion, and the next section covers it.
+If Other still hides something important after that, the feature may not suit your mail.
 
 ## When Focused Inbox helps, and when to turn it off
 
@@ -78,7 +77,9 @@ If Other still hides something important after that, the feature may not suit yo
 | You work from a shared mailbox | It does not work there. Use agreed folders or categories instead. |
 | New contacts matter in your job (sales, hiring, support) | Be careful. A first message from a stranger has no history to go on. Check Other daily, or turn it off. |
 
-The main risk is half-trust. If you leave Focused Inbox on and still check Other every time, you have added a tab without removing any work. Decide on one of two habits: trust Focused during the day and review Other at set times, or switch to a single list.
+The main risk is half-trust. If you leave Focused Inbox on and still check Other every time, you have added a tab without removing any work. Pick one of two habits: work from Focused during the day and review Other once, at a fixed time such as 4 pm, or switch to a single list.
+
+<!-- quote -->
 
 Focused Inbox also changes nothing about what arrives. If the real problem is volume, pair it with rules ([10 Outlook Rules That Keep Your Inbox Clear](/blog/best-outlook-rules/)) or with unsubscribing ([The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/)).
 
@@ -118,7 +119,7 @@ If you turned it off on your computer and still see two tabs on your phone, chec
 
 ## What happens to your mail when you turn it off
 
-The setting controls how inbox mail is displayed, in two tabs or in one list. It is not a delete or archive command, and mail from both tabs stays in the inbox. If you turn Focused Inbox on again later, Outlook organizes the whole inbox again.
+Nothing is deleted or archived. Mail from both tabs appears in one list, and if you turn Focused Inbox on again later, Outlook sorts the whole inbox again.
 
 If you switch it off, give the bulk mail somewhere else to go, or it will all be back in front of you. Three options:
 
@@ -126,17 +127,25 @@ If you switch it off, give the bulk mail somewhere else to go, or it will all be
 - **Sweep.** In new Outlook and on the web, Sweep clears or redirects everything from one sender in a few clicks. See [How to Clean Up Your Outlook Inbox and Mailbox](/blog/clean-up-outlook/).
 - **Categories.** Color categories let you scan one list and still tell types of mail apart, as described in [Outlook Categories and Flags](/blog/outlook-categories-and-flags/).
 
+<!-- cta -->
+
 ## How Focused Inbox compares with other ways of sorting
 
-Focused Inbox makes a two-way split. It does not rank the mail inside Focused, hold anything back, or tell you which message to open first. For many people a two-way split is enough.
+Focused Inbox makes a two-way split. It does not rank the mail inside Focused, hold anything back, or tell you which message to open first.
 
-If you want finer control inside Outlook, combine it with flags for action items and pins for today's must-do messages ([pinning](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) is available in new Outlook and on the web, but not in classic). If you want mail ranked for you, that is a separate type of tool. BearlyMail, for example, works on top of Microsoft 365 and Outlook accounts, gives each email a priority score from 0 to 100, and holds non-urgent mail for delivery in batches at times you choose. [AI Email Prioritization](/blog/ai-email-prioritization/) explains how that kind of scoring works and where it goes wrong.
+If you want finer control inside Outlook, combine it with flags for action items and pins for today's must-do messages ([pinning](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook) is available in new Outlook and on the web, but not in classic). If you want mail ranked for you, that is a separate type of tool. [AI Email Prioritization](/blog/ai-email-prioritization/) explains how that kind of scoring works and where it goes wrong.
 
-Whichever route you take, the Other tab and every equivalent of it has the same weakness: something important will occasionally land there. Build in a daily check.
+Whichever route you take, the Other tab and every equivalent of it has the same weakness: something important will occasionally land there. That is what the daily check is for.
 
-## A quick decision
+## Decide in five minutes
 
-Leave Focused Inbox on if you have no rules and a lot of bulk mail, and spend ten minutes training it. Turn it off if you already sort with rules, work from a shared mailbox, or keep finding real mail in Other after two weeks of corrections. Then make the same choice on your phone, so both screens show the same inbox. For the wider setup around it, see [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) and the rest of the [Outlook category](/blog/category/outlook/).
+Open **Other** and look at the last seven days. Count the messages you would have wanted to see the same day.
+
+- **None:** leave Focused Inbox on and check Other once a day.
+- **One or two:** use **Always move to Focused** on those senders and count again in two weeks.
+- **Three or more, or still one or two after training:** turn it off and write a rule for your noisiest bulk sender.
+
+The cutoffs are ours, so shift them if a single missed message is expensive in your job. Then make the same choice on your phone, so both screens show the same inbox. For the wider setup around it, see [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) and the rest of the [Outlook category](/blog/category/outlook/).
 
 ## Sources
 

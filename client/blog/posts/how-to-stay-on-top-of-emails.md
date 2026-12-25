@@ -21,9 +21,14 @@ faq:
     a: "It is a short appointment with yourself to look at everything email has left open: messages you marked for action, threads where you are waiting on someone, and anything stuck in the inbox. You close, schedule or let go of each one. Fifteen minutes on a Friday afternoon or Monday morning is usually enough."
   - q: "What should I do when I fall behind on emails?"
     a: "Restart with today's messages, so the pile stops growing. Then search for your most important senders and deal with anything overdue. Move everything older than two weeks to the archive, where you can still search for it. Trying to clear the backlog first usually means today's mail becomes tomorrow's backlog."
+quote: "Most days I don't reach inbox zero, and on the days I do, the replies start filling it again straight away. I had to learn to sit with the discomfort of leaving things unanswered. What helps is remembering that if it were really urgent, they'd call."
+cta:
+  heading: "Match email deliveries to your sessions"
+  text: "BearlyMail delivers non-urgent email two, three or four times a day, so you can set deliveries to match the sessions you planned. Email scoring 75 or more out of 100 still comes through immediately."
+  inline: "BearlyMail keeps that list as you go. Its Follow Up view shows threads where you are waiting on someone, and its Action view sorts your starred to-dos by priority, which covers the first two items on the checklist."
 ---
 
-To stay on top of emails, run a routine small enough to survive a busy week: two or three short sessions a day to process new mail, one 15-minute review each week to catch what slipped, and a bare-minimum version for the days when everything goes wrong. The routine matters more than the tool. A clever system you abandon in March is worth less than a dull one you still use in October.
+To stay on top of emails, run a routine small enough to survive a busy week: two or three short sessions a day to process new mail, one 15-minute review each week to catch what slipped, and a bare-minimum version for the days when everything goes wrong. A clever system you abandon in March is worth less than a dull one you still use in October.
 
 This guide is about keeping up once you are roughly caught up. If you are starting from a large backlog, [clean up your inbox](/blog/how-to-clean-up-your-inbox/) first and come back.
 
@@ -31,11 +36,13 @@ This guide is about keeping up once you are roughly caught up. If you are starti
 
 You are on top of email when these three things are true:
 
-1. Nothing important has been waiting more than a day or two without your knowing about it.
+1. Nothing important has been waiting more than a day or two without you knowing about it.
 2. Every message that needs something from you has a next step and a day.
 3. You know which replies you are waiting for.
 
 An empty inbox is not on the list. Neither is a fast reply to everything. If you can say yes to all three with 60 messages still in view, you are keeping up.
+
+<!-- quote -->
 
 ## The daily layer: two or three sessions
 
@@ -82,9 +89,11 @@ The fourth step is the one that pays off over time. One sender a week is about 5
 
 Scanning Sent is the low-tech way to find missing replies. If you do a lot of chasing, [tracking emails you're waiting on](/blog/track-emails-waiting-for-reply/) describes a label that saves you the search.
 
+<!-- cta -->
+
 ### Wording for the messages you will not get to
 
-Letting go is part of keeping up. Two short notes cover most cases:
+Two short notes cover most cases:
 
 > Hi Jordan, I won't be able to look at this properly this month. Please don't hold it for me.
 
@@ -102,7 +111,7 @@ Some weeks you will be ill, traveling, or on a deadline. Decide now what the sma
 
 Do that once a day and leave the rest unread without guilt. If the bad patch will last more than a few days, set an automatic reply:
 
-> I'm slower than usual on email until Monday 14th. If something can't wait, please call me or contact Sam.
+> I'm slower than usual on email until Monday, June 14. If something can't wait, please call me or contact Sam.
 
 ## How to restart after you fall behind
 
@@ -113,7 +122,7 @@ You will fall behind at some point. The usual mistake is to begin with the oldes
 3. **Archive the rest.** Move everything older than two weeks out of the inbox. It is still searchable.
 4. **Split the remainder.** Take one extra 20-minute session a day until the last two weeks are clear.
 
-There is some comfort in the research here. A [study of email and stress](https://doi.org/10.1287/orsc.1100.0573) found that the more email people processed, the better able they felt to cope. The same study found that more hours spent on email went with feeling more overloaded. Short sessions that finish something are a sensible way to get the first without too much of the second. If the count itself bothers you, read [what to do about thousands of unread emails](/blog/too-many-unread-emails/).
+A [study of email and stress](https://doi.org/10.1287/orsc.1100.0573) found that the more email people processed, the better able they felt to cope. The same study found that more hours spent on email went with feeling more overloaded. Short sessions that finish something are a sensible way to get the first without too much of the second. If the count itself bothers you, read [what to do about thousands of unread emails](/blog/too-many-unread-emails/).
 
 ## Make keeping up easier
 
@@ -122,8 +131,6 @@ There is some comfort in the research here. A [study of email and stress](https:
 **Say when you reply.** Tell the people you work with most: "I check email mid-morning, after lunch and at the end of the day. Call if it's urgent." It lowers the pressure to look between sessions.
 
 **Turn off alerts, then watch what happens.** In a [Microsoft field study](https://doi.org/10.1145/1718918.1718926), switching off email notifications helped some people focus, while others checked their inbox more often. If you are in the second group, keep alerts for a few key people and mute the rest.
-
-**Use a tool if tracking is your weak spot.** Stars, flags and snooze are enough for many people. BearlyMail is one alternative for Gmail, Microsoft 365 and Zoho Mail: it keeps starred to-dos in an Action view sorted by priority, and threads where you are waiting on someone in a Follow Up view.
 
 ## Who this routine will not suit
 

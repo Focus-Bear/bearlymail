@@ -23,6 +23,11 @@ faq:
     a: "It means no undecided emails in the inbox. The messages still exist in your archive, under labels such as action or waiting, or in snooze. The term came from a series by Merlin Mann in 2006, and it is often explained as being about how much of your attention the inbox holds, not the message count."
   - q: "How long does inbox zero take each day?"
     a: "It depends on your volume, and there is no reliable average. Google's own tips suggest setting aside 30 minutes in the morning to triage. Try two fixed sessions for a week and time them. If you cannot reach empty in that time, reduce what arrives before you add more sessions."
+quote: "Ten minutes a day is how I get long projects done, and an old backlog is a long project wearing an inbox costume. Ten minutes doesn't scare me off, and stopping before I'm finished makes it easier to start again the next day."
+cta:
+  heading: "Get to zero at set times, then stop"
+  text: "BearlyMail holds non-urgent email and delivers it in batches two, three or four times a day. You process what has arrived, then leave it until the next delivery. High-scoring mail and new replies on threads you starred still come through right away."
+  inline: "Every one of those decisions is still yours to make. BearlyMail does a first pass on top of Gmail, scoring each email from 0 to 100 and sorting it into categories, so you start with some idea of what needs your judgment."
 ---
 
 To reach inbox zero in Gmail, archive the old backlog in one action, then give every remaining email a single decision that takes it out of the inbox: archive, reply, label, snooze or delete. Four settings make this quick enough to repeat daily. The setup takes about 15 minutes.
@@ -52,15 +57,15 @@ Scroll to "Keyboard shortcuts", select **Keyboard shortcuts on** and click **Sav
 
 In the "Send and Archive" section, select [**Show "Send & Archive" button in reply**](https://support.google.com/a/users/answer/9282734?hl=en) and save. When you reply with this button, Gmail sends the message and archives the thread together. If the person answers, the thread comes back to your inbox.
 
-This setting does more for inbox zero than any other. Without it, every reply leaves a finished thread behind for you to clear.
+If you change only one setting, make it this one. Without it, every reply leaves a finished thread behind for you to clear.
 
 ### Auto-advance
 
 Auto-advance controls what you see after you archive or delete an open message. You want the next message, not the list, because the list invites you to pick the easy ones.
 
-In the Android app, [Auto-advance](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) is in the general settings, with a choice of an older message, a newer message or the conversation list. On a computer, look for "Auto-advance" in the full settings. Google's current help pages do not document where it sits there, so we cannot give you an exact path.
+On a computer, the simplest way is to use two keys. With shortcuts on, `[` and `]` archive the open conversation and move to the next or previous one in a single press. There is also an "Auto-advance" option in the full settings, but Google's help pages do not say which tab it is on, so you may have to look for it.
 
-You can also skip the setting. With shortcuts on, `[` and `]` archive the open conversation and move to the next or previous one in a single press.
+In the Android app, [Auto-advance](https://support.google.com/mail/answer/6562?hl=en&co=GENIE.Platform%3DAndroid) is in the general settings, with a choice of an older message, a newer message or the conversation list.
 
 ### Undo Send
 
@@ -89,7 +94,7 @@ Everything is still in All Mail. You have changed where it sits, and nothing els
 
 When people do this to a backlog that contains real unanswered messages, it is called declaring email bankruptcy. The term is [usually credited to Lawrence Lessig](https://en.wikipedia.org/wiki/Email_bankruptcy), who wrote to his correspondents in 2004 to [apologize and say he could not respond](https://creditslips.org/2007/05/04/email_bankruptc/) to everything waiting for him. If you owe people replies, a short note is fair:
 
-> I'm behind on email and have archived older messages without answering them all. If you still need something from me, please reply to this and I'll see it today.
+> I'm behind on email and have archived older messages without answering them all. If you still need something from me, please reply to this and I'll deal with it first.
 
 Send that only to people who are likely to be waiting. For when it is reasonable and what else to say, see [email bankruptcy](/blog/email-bankruptcy/).
 
@@ -115,6 +120,8 @@ Then take the next one. Two rules keep it moving:
 
 The two-minute cutoff comes from David Allen, whose reasoning is that [storing and re-reading a tiny task costs more](https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/) than finishing it. Google's version allows five minutes. Use the shorter one if you get a lot of mail, because 30 five-minute replies is a morning.
 
+<!-- cta -->
+
 ### What about emails you keep skipping?
 
 Everyone has a few. If you have opened one three times, the decision is probably unpleasant, not unclear. Try one of these:
@@ -136,17 +143,19 @@ Reaching zero once is a cleanup. Repeating it is a routine.
 
 Expect to miss days. When you return to 200 messages, archive the oldest in bulk again and process the rest. Starting again is part of the method.
 
+<!-- quote -->
+
 The evidence on set times is mixed. In one two-week experiment, 124 adults [reported less stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) in the week they limited checking to three times a day. A study of 40 office workers [found no evidence](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) that people who already batched their email were less stressed. If your job depends on quick replies, check more often and keep the one-decision rule.
 
 ## When inbox zero in Gmail is the wrong goal
 
 **When archiving becomes hiding.** If `action` holds 90 messages, your inbox is empty and your problem is not. Cap the label at around 20. Beyond that, something has to be declined, delegated or put in the calendar.
 
-**When snooze becomes a loop.** A message you have snoozed three times needs a decision, not a fourth date.
+**When snooze becomes a loop.** A message you have snoozed twice needs a decision, not a third date.
 
 **When the count starts to matter more than the work.** Clearing 60 notifications feels productive. It may not be the best use of your sharpest hour.
 
-**When your volume is too high.** A steady 200 messages a day cannot all get careful decisions. Cut the inflow with [Gmail filters](/blog/best-gmail-filters/) and unsubscribing first. Software can also take a share of the sorting. BearlyMail, for instance, works on top of Gmail, holds non-urgent mail and delivers it in batches two to four times a day, so there are fewer moments when the inbox needs emptying.
+**When your volume is too high.** A steady 200 messages a day cannot all get careful decisions. Cut the inflow with [Gmail filters](/blog/best-gmail-filters/) and unsubscribing first.
 
 If the idea of zero makes you tense, you can use everything here except the target. An inbox of 15 decided messages works too.
 

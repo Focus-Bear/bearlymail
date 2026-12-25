@@ -22,11 +22,16 @@ faq:
     a: "Lower the standard before you begin. Answer the main question in the first sentence, add what happens next, and stop. Speaking the reply aloud with dictation can get you past a blank screen. Save wording you use often as a template, so routine messages need only a name and a date."
   - q: "Should I use a separate to-do list for email?"
     a: "Only if you already look at one every day. A starred or flagged list inside your email app has fewer moving parts and needs no copying. If you do keep a task app you trust, put the task there, written as a next step, and archive the email so it lives in one place."
+quote: "Keyboard shortcuts are my favorite example of a tip that works for the wrong reason. I've learned a few, and honestly they don't save me that much time. It just feels faster, and that's enough to keep me on task. If a habit keeps you in the chair, I wouldn't ask it for a better excuse."
+cta:
+  heading: "Hand a few of these tips to your inbox"
+  text: "BearlyMail covers several of these for you: non-urgent email arrives two to four times a day, starred to-dos sit in their own view sorted by priority, and email is sorted into categories without you building folders."
+  inline: "Tip 7 is the easiest one to forget, because nothing happens when you do. BearlyMail has a Follow Up view that gathers the threads where you are waiting on someone."
 ---
 
-The ADHD email tips that hold up best share one feature: they take something out of your head. They cut how much arrives, put reminders where you will see them, make the first step smaller, or make it easy to restart after a bad week. Below are fifteen, each with the reason it helps. Choose one or two, use them for a week, then come back.
+The ADHD email tips that hold up best share one feature: they take something out of your head. They cut how much arrives, put reminders where you will see them, make the first step smaller, or make it easy to restart after a bad week. Below are fifteen. Choose one or two and use them for a week. If you want a single place to begin, star every message you owe a reply before you close it (tip 5).
 
-These are practical habits, not treatment, and this is general information, not medical advice. Where research exists it is linked. Most of it was not done on email or on adults with ADHD, and the text says so.
+These are habits, not treatment, and this is general information, not medical advice. Most of the linked research was not done on email or on adults with ADHD, and the text says so.
 
 ## Which tip should you start with?
 
@@ -47,7 +52,7 @@ Pick up to five people whose email should interrupt you. Silence the rest. In th
 
 ### 2. Close the tab between sessions
 
-Email that stays open all day is a door that stays open all day. Pick two or three times, open it, and close it when you finish.
+If the tab is open, you will look at it. Pick two or three times a day, open email then, and close it when you finish.
 
 **Why it helps:** you decide once when email happens instead of deciding every few minutes. The research on checking less is mixed. People in [one experiment](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) felt less stressed with three checks a day, while [a workplace study](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no drop in stress among people who batched. Run your own two-week test.
 
@@ -55,7 +60,7 @@ Email that stays open all day is a door that stays open all day. Pick two or thr
 
 Do not schedule a grand clear-out. At the start of each session, unsubscribe from the first newsletter you see and did not want.
 
-**Why it helps:** it takes about ten seconds, needs no plan and adds up. In Gmail on a computer, there is an [Unsubscribe link next to the sender's name](https://support.google.com/mail/answer/15433283?hl=en) on many mailing-list messages.
+**Why it helps:** it is a job of a few clicks, it needs no plan, and it adds up. In Gmail on a computer, there is an [Unsubscribe link next to the sender's name](https://support.google.com/mail/answer/15433283?hl=en) on many mailing-list messages.
 
 ### 4. Send receipts and notices past the inbox
 
@@ -81,13 +86,15 @@ In Gmail on a computer, open Settings and choose [Starred first](https://support
 
 When you send a question, add a calendar reminder for three working days later with the person's name. Do it in the same minute.
 
-**Why it helps:** nothing in a normal inbox tells you that an answer did not arrive. The gap is invisible unless you make it visible. If time itself is slippery for you, [time blindness and email](/blog/adhd-time-blindness-and-email/) goes further.
+**Why it helps:** nothing in a normal inbox tells you that an answer did not arrive. If time itself is slippery for you, [time blindness and email](/blog/adhd-time-blindness-and-email/) goes further.
 
 ### 8. Search instead of filing
 
 Archive everything you are done with. Skip the folders.
 
 **Why it helps:** filing asks for a small decision on every message. An IBM study of 345 people found that preparing elaborate folders [did not improve success at finding email again](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding). Keep any folders your workplace requires.
+
+<!-- cta -->
 
 ## Start more easily
 
@@ -101,7 +108,7 @@ Write one if-then plan: "When I put my coffee down at my desk, I open my starred
 
 Open the reply and type the answer before the greeting, the thanks or the apology. "Yes, Thursday works." Add the rest after.
 
-**Why it helps:** the part you were worrying about is done within seconds, and what is left is decoration. It is also kinder to the reader.
+**Why it helps:** the part you were worrying about is done first, and the reader gets what they need in the first line.
 
 ### 11. Say it out loud
 
@@ -115,13 +122,15 @@ Set 15 or 20 minutes on a kitchen timer or a phone propped on the desk. When it 
 
 **Why it helps:** a task with an end is easier to begin than one without. Meta-analysis suggests people with ADHD are, on average, [less accurate at judging short time intervals](https://pubmed.ncbi.nlm.nih.gov/34923055/), though the tasks involved seconds and adult evidence is limited. A visible clock saves you from guessing.
 
+<!-- quote -->
+
 ## Recover faster
 
 ### 13. Plan the bad-week version
 
 Write down what email looks like on your worst week. For example: "One five-minute check for messages from people. Nothing else."
 
-**Why it helps:** you are choosing the smaller version in advance, so using it counts as following the plan.
+**Why it helps:** you choose the smaller version in advance, so using it counts as following the plan. Without one, a bad Monday can turn into a lost month.
 
 ### 14. Archive the old stuff on a set day
 
@@ -137,19 +146,15 @@ Ask a friend to sit nearby or join a video call while you both do admin for 30 m
 
 ## A one-week trial you can copy
 
-Trying fifteen things at once is a project. This is an experiment with two.
-
 1. **Today:** choose one tip from "Receive less" and one from any other group. Set both up now, while you are here.
 2. **Write them on a sticky note** and put it where you do email.
 3. **Days 2 to 6:** follow the two tips when you remember. Missing a day changes nothing.
 4. **Day 7:** ask two questions. Did this remove effort or add it? Did I use it on a bad day?
 5. **Keep, swap or drop.** A tip that only works on good days is not the right one for you.
 
-Several of these can also be handed to software. BearlyMail, which publishes this blog, holds non-urgent email and delivers it two to four times a day (tip 2), and has separate views for starred to-dos (tip 6) and for threads where you are waiting on someone (tip 7). Other tools cover other parts, and [the best email apps for ADHD](/blog/best-email-app-for-adhd/) compares them.
+If a tip helps but you keep forgetting to do it, software may be able to do it for you. [The best email apps for ADHD](/blog/best-email-app-for-adhd/) compares what is available, including the free settings.
 
 ## Tips that often backfire
-
-A few common pieces of advice deserve a warning label.
 
 - **Color-coding everything.** Setting it up is absorbing, and keeping it going is a daily chore. One marker for "I owe a reply" is enough.
 - **Doing any quick email the moment you see it.** It is useful inside a session. Used all day, it turns every new message into an interruption.

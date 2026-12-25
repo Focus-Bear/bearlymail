@@ -23,6 +23,11 @@ faq:
     a: "No. Archived messages still count toward your storage because they remain in your account. To free up space you need to delete mail and then empty Trash, since messages in Trash and Spam count too. Searching for has:attachment larger:10M finds the messages that take up the most room."
   - q: "How often should I clean up my Gmail inbox?"
     a: "A big cleanup should be rare. After the first one, a ten-minute pass each week is usually enough: clear old promotions, unsubscribe from one or two senders and archive finished threads. If the inbox fills again within a month, the problem is what arrives, so spend the time on unsubscribing and filters."
+quote: "At my worst I was subscribed to more than 500 newsletters and archiving at least 50 emails a day unopened. The archiving was quick. Deciding, every single time, whether to read one was what wore me out. I unsubscribed from a few a day, and about two weeks later the flow was much smaller."
+cta:
+  heading: "Clean it once, then slow the refill"
+  text: "BearlyMail works on top of Gmail. It holds non-urgent email and delivers it in two, three or four batches a day, at times you choose, so a cleared inbox is not topped up every few minutes. Mail that scores as urgent still comes through immediately."
+  inline: "A cleanup shows you which mail still needs you. BearlyMail keeps that mail apart from then on: starred to-dos sit in an Action view sorted by priority, and threads where you are waiting on someone sit in Follow Up."
 ---
 
 The fastest way to clean up a Gmail inbox is to search for a whole group of messages, select every match, and archive or delete them in one action. Do that for promotions, social mail, notifications and anything older than three months, and most of a backlog disappears in about half an hour.
@@ -34,7 +39,7 @@ You need a computer, because the bulk steps below are Google's instructions for 
 Two minutes here prevents the usual regrets.
 
 1. **Decide your default.** If you are unsure about a group, archive it. [Archived mail](https://support.google.com/mail/answer/6576?hl=en) leaves the inbox and stays in All Mail. [Deleted mail](https://support.google.com/mail/answer/7401?hl=en) goes to Trash, where you can recover it for up to 30 days. After that it is gone.
-2. **Star what is live.** Skim the last two weeks and star anything that still needs you. Every query below excludes starred mail.
+2. **Star what is live.** Skim the last two weeks and star anything that still needs you. The five main searches below skip starred messages.
 3. **Check for obligations.** On a work account, ask whether you must keep certain email before you delete in bulk. Archiving is the safe choice until you know.
 
 ## How to select every matching email in Gmail
@@ -70,7 +75,9 @@ Updates holds confirmations, statements and reminders. Archive those, because yo
 
 ### Why a few starred threads may still show up
 
-Gmail matches individual messages, then shows the whole conversation. Google gives this exact case: a search for `-is:starred` [can return a conversation](https://support.google.com/mail/answer/7190?hl=en) that contains a starred message, if another message in it has no star. So before search 5, scan the results for threads you starred and untick them. Because you are archiving at that step, a mistake is easy to find again with `is:starred`.
+Gmail matches individual messages, then shows the whole conversation. Google gives this exact case: a search for `-is:starred` [can return a conversation](https://support.google.com/mail/answer/7190?hl=en) that contains a starred message, if another message in it has no star.
+
+This matters most for searches 1 and 2, because they delete. When you have run them, search `in:anywhere is:starred`, which includes Trash, and move back anything you still need. Searches 3 to 5 only archive, so a starred thread caught by mistake is still there under `is:starred`.
 
 ### If three months feels too bold
 
@@ -87,7 +94,7 @@ Next, go after senders one at a time. You probably know the top five without loo
 
 For automated senders whose address varies, use the domain: `from:example.com`. For messages with a repeated phrase, search the phrase in quotation marks, such as `"your weekly report"`.
 
-Some patterns worth checking:
+Some patterns that are usually safe to delete once you have read the first page:
 
 - `subject:"verification code" older_than:1m` for expired login codes
 - `subject:(reminder OR "starts soon") older_than:3m` for past events
@@ -98,7 +105,7 @@ More combinations are in the guide to [Gmail search operators](/blog/gmail-searc
 
 ## Stop the clutter coming back
 
-A purge without this step lasts a few weeks.
+Skip this part and the inbox starts refilling tomorrow.
 
 ### Unsubscribe from the frequent senders
 
@@ -106,7 +113,9 @@ Gmail has a list for this. On a computer, click **More** in the left menu, then 
 
 Senders can take a few days to act on the request. Until then, Gmail sends their new mail to Spam. Some senders make you finish on their own website.
 
-Ten minutes on the top of that list does more than an hour lower down. If you suspect a message is a scam, do not use links inside it. Report it as spam. The guide to [unsubscribing safely](/blog/how-to-unsubscribe-from-emails/) covers the difference.
+Work from the top for ten minutes and stop. Those senders fill your inbox fastest, so the rest of the list can wait. If you suspect a message is a scam, do not use links inside it. Report it as spam. The guide to [unsubscribing safely](/blog/how-to-unsubscribe-from-emails/) covers the difference.
+
+<!-- quote -->
 
 ### Add two filters
 
@@ -127,6 +136,8 @@ After the five searches you should have recent mail and starred threads. Give ea
 
 Do not try to answer everything in the same session. Cleaning and replying are different jobs, and replying will use up the half hour. If the aim is to reach empty and stay there, continue with [how to reach inbox zero in Gmail](/blog/gmail-inbox-zero/).
 
+<!-- cta -->
+
 ## Should you clean up Gmail at all?
 
 It depends on what bothers you.
@@ -135,7 +146,7 @@ If you find what you need through search and the number does not trouble you, an
 
 Cleaning up helps when live messages are buried, when you keep rereading the same dead threads, or when storage is running out. For storage, archiving will not help at all, because archived mail [still counts](https://support.google.com/mail/answer/6374270?hl=en). You have to delete large messages and empty Trash. That job has its own guide: [how to free up Gmail space](/blog/clean-up-gmail-storage/).
 
-A cleanup also does not change how much arrives. If your inbox is back to 500 in a fortnight, the fix is upstream, in subscriptions, notification settings and team habits.
+A cleanup also does not change how much arrives. If your inbox is back to 500 in two weeks, the fix is upstream, in subscriptions, notification settings and team habits.
 
 ## A 30-minute cleanup plan
 

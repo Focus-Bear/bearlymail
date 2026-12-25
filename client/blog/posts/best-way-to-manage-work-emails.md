@@ -21,11 +21,16 @@ faq:
     a: "Most of those messages will not need a reply from you, so reduce what reaches the inbox. Filter newsletters, system notices and cc mail into a separate folder that you skim once a day. Then sort the remainder quickly before answering anything. If real requests still exceed the time you have, that is a workload question to raise with your manager."
   - q: "Should I keep my email open all day?"
     a: "Only if your job requires quick replies. Alerts pull people away for longer than the message takes to read: one small logging study found nearly ten minutes on the diversion, plus further time to get back into the original task. If closing email feels risky, leave it open but turn off alerts and look at set times."
+quote: "During one stressful stretch I went straight to email when I woke up. I got into hyperfocus, looked up, and it was midday. Other people had planned my morning for me. If your first hour is the good one, spend it on something you picked."
+cta:
+  heading: "Give your three sessions less to sort"
+  text: "BearlyMail works on top of Gmail, Outlook or Zoho Mail. It scores each email from 0 to 100 and sorts it into categories, so you can start each session with the highest-scoring messages instead of the newest ones."
+  inline: "Staying out of the inbox between sessions is the hard part. BearlyMail holds non-urgent email and delivers it two, three or four times a day, at times you choose. Anything it scores 75 or more comes through immediately."
 ---
 
 The best way to manage work emails is a routine you repeat every workday: open the inbox at planned times, sort everything before you answer anything, move real work onto your calendar, and spend the last ten minutes checking your promises. For a typical desk job, that means three sessions and roughly an hour and a quarter in total.
 
-Below is the routine hour by hour, the sorting rule, and how to adapt it if your job runs faster or slower. For a full system with folders, tools and follow-up, see [how to manage email](/blog/how-to-manage-email/). This page is about getting through the workday.
+If you have five minutes now, put those sessions in tomorrow's calendar and turn off email alerts. The rest of this page is the routine hour by hour, the sorting rule, and how to adapt both if your job runs faster or slower. For folders, tools and long-term follow-up, see [how to manage email](/blog/how-to-manage-email/).
 
 ## What a normal day of work email looks like
 
@@ -36,7 +41,7 @@ Two figures help set expectations.
 
 The second study also found that days with more time on email went with lower self-rated productivity and higher measured stress. It was observational, so busy days may explain part of that.
 
-If you spend an hour or so a day on email, you are not doing badly. The aim is to gather that hour into a few pieces instead of scattering it across the day.
+So an hour or so a day on email is ordinary. What you can change is whether it comes in three pieces or seventy.
 
 ## The best way to manage work emails, hour by hour
 
@@ -57,6 +62,8 @@ This is an example for someone with a nine-to-five desk job, some meetings and n
 
 You can, if overnight messages often change your plans. In that case, scan for five minutes and then close it. The reason to begin with your own work is simple: the inbox is a list of what other people want, and it is easy to give it your best hour. The arguments on both sides are in [checking email first thing in the morning](/blog/checking-email-first-thing-in-the-morning/).
 
+<!-- quote -->
+
 ### What to do between sessions
 
 Close the tab or the app, and turn off email alerts on your computer and phone. A [two-week logging study of 27 office workers](http://erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf) found that after responding to an email alert, people spent on average nearly ten minutes on the diversion and another 10 to 15 minutes getting back to focused work on the original task. It is an older, small study with wide variation.
@@ -67,7 +74,7 @@ The evidence on checking less is mixed. [One experiment with 124 adults](https:/
 
 ## Sort first, answer second
 
-The most common way to lose a session is to open the top message and start writing. Twenty minutes later you have written one careful reply and seen nothing else.
+An easy way to lose a session is to open the top message and start writing. Twenty minutes later you have one careful reply and no idea what else came in.
 
 Go through everything new once, quickly, and give each message one of four outcomes:
 
@@ -76,7 +83,7 @@ Go through everything new once, quickly, and give each message one of four outco
 3. **Schedule.** It needs thought or work. Put it on your calendar or task list, with a time.
 4. **Hand over.** Someone else should do it. Forward it with one line saying what you need and by when.
 
-Then go back and write the quick replies. If your session runs out, stop. What is left was sorted, so you know nothing in it is on fire.
+Then go back and write the quick replies. If your session runs out, stop. You have seen everything once, so you know what is waiting and that none of it is on fire.
 
 This is a workday version of the [4 Ds of email management](/blog/4-ds-of-email-management/), a rule Microsoft still teaches in its [own Outlook advice](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8).
 
@@ -99,11 +106,13 @@ An email that needs 40 minutes of work is a task. Leaving it in the inbox, marke
 
 Write the task as an action, not a subject line. "Re: Re: Q1 numbers" tells you nothing on Thursday. "Check Q1 travel figure and reply to Aisha, Thu 2 pm" does. Archive the message once the task exists, and include enough detail to find it again.
 
-There is research behind being specific. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on a later task, and making a specific plan removed the effect. An inbox is a different setting, so treat it as a hint. Even so, a time and an action beat a vague intention. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) shows a few ways to set this up.
+There is some research behind being specific. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on a later task, and making a specific plan removed the effect. An inbox is a different setting, so treat it as a hint. [Why your inbox makes a terrible to-do list](/blog/email-to-do-list/) shows a few ways to set this up.
+
+<!-- cta -->
 
 ## Close the day in ten minutes
 
-This is the part people skip, and it is what makes the rest trustworthy.
+This is the easiest part to skip. It is also what lets you stop thinking about email at five o'clock, because you have checked that nothing you promised is loose.
 
 1. **Open your sent folder.** Did you promise anything today? Put each promise on your list with a date.
 2. **Check what you are owed.** Is anyone late with something you need? Send a short reminder, or note when you will.
@@ -115,15 +124,13 @@ If evenings are a struggle, [email after hours](/blog/email-after-hours/) covers
 
 ## Cut what arrives
 
-Better sessions help. Fewer messages help more. Pick one of these each week:
+Every message that never arrives is one you do not have to sort. Make one of these changes each week:
 
 - **Filter the automatic mail.** Send newsletters and system notices to a "Read later" folder and skim it on Fridays.
 - **Filter cc mail.** If you are only copied, it can usually wait. Give it a label and look once a day.
 - **Fix one repeating thread.** If the same question arrives weekly, write the answer in a shared document and link to it.
 - **Ask one better question.** "Would Tuesday at 2 or Wednesday at 10 work?" saves a round of messages compared with "When are you free?"
-- **Send less.** Every message you send can bring one back.
-
-BearlyMail automates part of this. It holds non-urgent email and delivers it at two to four times a day that you choose, while messages scoring 75 or more out of 100 for priority come through immediately. Filters, plus the discipline to close the tab, can get you a similar result for free.
+- **Send less.** Before you write "thanks" to six people, or forward something with "FYI", ask whether anyone would miss it.
 
 ## Agree response times first
 
@@ -133,7 +140,7 @@ Raise it in one sentence with your manager:
 
 > I am going to check email at 10, 1 and 4:20 so I can get the report finished. If something is urgent, call or message me. Does that work for you?
 
-Most people will say yes, because the offer includes a way to reach you. [Team email norms](/blog/team-email-norms/) can help you turn it into an agreement for everyone.
+The offer includes a way to reach you, which makes it easy to agree to. If the answer is no, ask how fast a reply needs to be and add a session. [Team email norms](/blog/team-email-norms/) can help you turn it into an agreement for everyone.
 
 ## Adapt it to your job
 
@@ -149,7 +156,7 @@ The routine will not fix a workload that is too big. If you sort well, close the
 
 ## Try it tomorrow
 
-Put three sessions and a ten-minute close in tomorrow's calendar. Turn off email alerts before you leave today. At 10 am, sort everything before you write a single reply. Do it for a week, then change the times that did not fit. If a particular kind of email keeps causing trouble, you will probably find a guide for it in [email at work](/blog/category/email-at-work/).
+At 10 am, open the inbox for the first time and sort everything before you write a single reply. Finish the day with the ten-minute close, even if the sessions went badly. Do it for a week, then change the times that did not fit. If a particular kind of email keeps causing trouble, you will probably find a guide for it in [email at work](/blog/category/email-at-work/).
 
 ## Sources
 

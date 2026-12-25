@@ -21,11 +21,16 @@ faq:
     a: "Often accurate enough to tell you what a thread is about, but not dependable for details. Google warns that Gemini may suggest inaccurate information, and Microsoft tells people to verify what Copilot creates. We found no independent error rate for email summaries, so check names, numbers, dates and decisions against the original before you act on them."
   - q: "Can AI summarize email attachments?"
     a: "Sometimes. In new Outlook and Outlook on the web, Copilot offers Summarize a file for PDF, Word and PowerPoint attachments. Elsewhere, support varies by product, and a thread summary may leave out what the attachment says. If the important content is in a contract or spreadsheet, open the file and read the relevant section yourself."
+quote: "A chatbot once convinced me I owed a lot of extra tax. I emailed my accountant in a panic, and it turned out the thing had misunderstood the tax code. I still like asking AI to explain things to me. I just want a second source before I panic."
+cta:
+  heading: "Less to read, with the original still there"
+  text: "BearlyMail ranks new email by priority and delivers the non-urgent part in batches, so you decide what to open from a shorter list. When a reply is needed it can draft one, and you press send."
+  inline: "BearlyMail summarizes threads too, and the same checks apply. It works on top of your Gmail, Outlook or Zoho account, so the original email stays where it is for you to compare."
 ---
 
 You can trust an AI email summary to tell you roughly what a thread is about and whether it deserves your time. Do not trust it as a record of what was agreed, when something is due, or how much it costs. For those details, open the original. A useful rule is that the summary decides whether you open the thread, and the thread decides what you do.
 
-The rest of this guide explains why that line falls where it does, which mistakes to look for, and how to check a summary in about a minute.
+If you are about to act on a summary right now, go straight to [the 60-second check](#the-60-second-check). It covers the five details most worth confirming.
 
 ## What is an AI email summary good at?
 
@@ -36,7 +41,7 @@ Summaries earn their place when the cost of a small error is low and the alterna
 - **Skimming newsletters and notifications.** If the summary of a newsletter is slightly off, nothing much happens.
 - **Refreshing your memory.** You read the thread last week and need a reminder before a call. You will probably notice an error, because you know the material.
 
-The last point is worth noticing. A summary is safest when you already know enough to spot a mistake, and riskiest when it is your only source.
+A summary is safest when you already know enough to spot a mistake, and riskiest when it is your only source.
 
 ## What do AI email summaries get wrong?
 
@@ -63,6 +68,8 @@ These examples are invented, to show the shape of each problem.
 | Flattened tone | "I'm fine with it, I suppose" | "Agrees with the plan" |
 
 The missing request and the lost condition are the expensive ones. Nothing in the summary looks wrong, so nothing prompts you to check.
+
+<!-- quote -->
 
 ## The 60-second check
 
@@ -99,6 +106,8 @@ A **digest summary** covers many messages you have not opened, often in place of
 
 That makes a missed item harder to notice. If you use digests, scan the sender names as well as the text, and once a week open a few of the originals to see what was left out. The [guide to email digests](/blog/email-digest/) covers setting them up, and [AI email triage](/blog/ai-email-triage/) covers auditing what a tool has hidden.
 
+<!-- cta -->
+
 ## How to get a summary in the tools you already have
 
 These steps are current as of December 2026.
@@ -117,7 +126,7 @@ If your tool accepts instructions, a structured request is easier to verify than
 
 > List every decision, deadline and open question in this thread. For each one, give the sender, the date of the message and the exact sentence it comes from. Mark anything that is conditional or was only suggested. If something is unclear, say so.
 
-The quoted sentences are the point. You can search for them in the thread, and if one is not there, you have found a mistake. This makes checking faster. It does not guarantee a correct answer.
+Search the thread for each quoted sentence. If one is not there, you have found a mistake. A sentence that is there can still be misread, so check the ones you plan to act on.
 
 ## Test your summarizer on a thread you know
 

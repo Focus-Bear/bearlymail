@@ -23,11 +23,16 @@ faq:
     a: "On a computer, open Gmail and go to Settings, then See all settings, then Inbox, and uncheck Show AI Inbox. On Android, use Menu, Settings, AI Inbox. This hides the view while your normal inbox stays as it was. Turning off Workspace smart features altogether also disables other AI tools, such as the Gemini side panel."
   - q: "What is the best AI inbox?"
     a: "The best one supports your email account and fixes your specific problem. Try the features built into Gmail or Outlook first, since there is nothing new to connect. If you want stronger sorting or batch delivery, compare two dedicated tools on your real mail for a week and count the important messages each one hides."
+quote: "My to-do list has a score: time pressure times opportunity, divided by effort. What I like about it is that I know exactly why something is at the top. When an inbox decides what I should see first, I want to be able to ask it the same question."
+cta:
+  heading: "An inbox that waits until you are ready"
+  text: "BearlyMail gives new mail, starred to-dos and threads awaiting an answer their own views, so each visit has one purpose. It runs on top of Gmail, Outlook or Zoho Mail, and you keep your address."
+  inline: "BearlyMail makes the same trade, with a line you can plan around. Every email gets a score from 0 to 100. At 75 or more it reaches you right away, and non-urgent mail arrives in batches at times you choose."
 ---
 
 An AI inbox is an email view that organizes messages by what they mean to you instead of when they arrived. Software reads your incoming mail, then ranks it, groups it, summarizes it, or pulls out the tasks inside it, so you start with a short list instead of a long one. The term also has a narrower meaning: **AI Inbox** is the name of a specific Gmail feature.
 
-That double meaning causes a lot of confusion. This guide separates the two, shows what changes in daily use, and helps you decide whether you need one. Product details are as of December 2026.
+If you came for the Gmail feature, go to [Gmail's AI Inbox](#gmails-ai-inbox) for who can use it and how to turn it on. If you are deciding whether this kind of inbox would suit you, there is a free three-day test at the end. Product details are as of December 2026.
 
 ## How is an AI inbox different from a normal inbox?
 
@@ -44,11 +49,13 @@ An AI inbox does part of that sorting first.
 | Low-value mail | Mixed in with everything | Grouped, held back or archived |
 | Typical failure | You overlook something in the pile | The software puts something in the wrong pile |
 
-The last row matters most. Both kinds of inbox lose messages. In a normal one, important mail gets buried and you know the pile is there. In an AI inbox, the screen looks calm, so you have to remember to check what it set aside.
+Both kinds of inbox lose messages. In a normal one, important mail gets buried and you know the pile is there. In an AI inbox, the screen looks calm, so you have to remember to check what it set aside.
 
 ### Is it different from filters and tabs?
 
 Yes, though the line is blurry. A filter follows an instruction you wrote: if the sender is X, apply label Y. An AI inbox makes a judgment about a message you did not anticipate. Category tabs such as Gmail's Promotions sit in between, since they sort automatically but only into broad types. If filters already handle your noise, you may not need anything more.
+
+<!-- quote -->
 
 ## What an AI inbox can do
 
@@ -99,7 +106,7 @@ Dedicated products come in two forms.
 
 **Services that reorganize your existing mailbox.** You keep Gmail or Outlook, and the service adds labels, folders, drafts or digests. [SaneBox](https://www.sanebox.com/) moves less important mail to folders and works with most providers. [Fyxer](https://www.fyxer.com/) adds labels such as "to respond" in Gmail and Outlook. [Cora](https://cora.computer/) leaves only mail that needs a reply in a Gmail inbox and sums up the rest twice a day.
 
-**Separate apps that replace the screen you look at.** [Shortwave](https://www.shortwave.com/) builds its Gmail inbox around bundles and splits. [Spark](https://sparkmailapp.com/) offers a Smart Inbox across several accounts. [Superhuman Mail](https://superhuman.com/products/mail) combines split views with automatic labels. BearlyMail, which publishes this blog, scores each email from 0 to 100, holds non-urgent mail for batches at times you choose, and divides the work into Triage, Action and Follow Up views.
+**Separate apps that replace the screen you look at.** [Shortwave](https://www.shortwave.com/) builds its Gmail inbox around bundles and splits. [Spark](https://sparkmailapp.com/) offers a Smart Inbox across several accounts. [Superhuman Mail](https://superhuman.com/products/mail) combines split views with automatic labels. BearlyMail, which publishes this blog, divides the work into Triage, Action and Follow Up views and delivers non-urgent mail in batches.
 
 One name to skip in older lists is Notion Mail, which [shut down in September 2026](https://9to5mac.com/2026/06/25/notion-shutting-down-its-ai-powered-email-client-including-mac-and-ios-apps/). Prices and a longer list are in [the best AI email assistants compared](/blog/best-ai-email-assistants/), and the questions to ask before choosing are in [how to choose an AI email assistant](/blog/ai-email-assistant/).
 
@@ -114,6 +121,8 @@ One name to skip in older lists is Notion Mail, which [shut down in September 20
 **Your data goes through another process.** For built-in features that means your existing provider. For third-party tools it means giving another company access to your mailbox, so read [the privacy questions to ask](/blog/ai-email-privacy/) first.
 
 What stays the same is the volume of mail people send you, and the effort of answering the messages that deserve an answer.
+
+<!-- cta -->
 
 ## Do you need an AI inbox?
 
@@ -132,12 +141,12 @@ It is probably unnecessary if:
 
 ## Try the idea before you pay for it
 
-You can test the concept in five minutes with what you have.
+Setting up this test takes five minutes, with what you already have.
 
 - **In Gmail:** go to **Settings**, choose **Priority Inbox** under "Inbox type", and use it for three days.
 - **In new Outlook:** go to **View > View Settings > Mail > Message List**, and tick **Sort messages into Focused and Other**.
 
-Each evening, look through the lower section and count anything you wish you had seen sooner. If the count is close to zero and the shorter list felt better, an AI inbox suits how you work, and a more capable one may be worth a trial. If you kept going back to the full list, you have learned that at no cost. The [AI and email](/blog/category/ai-email/) section covers each feature in more depth.
+Each evening, look through the lower section and count anything you wish you had seen sooner. If the count is close to zero after three days and the shorter list felt better, a more capable AI inbox may be worth a trial. If you kept going back to the full list, save your money. The [AI and email](/blog/category/ai-email/) section covers each feature in more depth.
 
 ## Sources
 

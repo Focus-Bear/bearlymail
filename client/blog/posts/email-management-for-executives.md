@@ -21,19 +21,24 @@ faq:
     a: "There is no evidence-based number. Two or three scheduled blocks plus a real-time lane for a short list of senders is a workable starting point. Studies of batching are mixed: one experiment found lower self-reported stress with three checks a day, while a field study that logged office workers found no stress benefit."
   - q: "What is a decision email?"
     a: "A message written so the reader can decide in one reply. The first lines state the decision needed, the deadline, the options, the sender's recommendation and what happens if nobody answers. Background goes underneath or in an attachment. It turns a ten-message thread into a one-word answer such as approved or option B."
+quote: "I used to read email in meetings. Stopping was uncomfortable, a bit like leaving the house without my phone. I'm used to it now, and I think my work is better for it. If a meeting is dull enough that I want my inbox, the honest options are to leave it or fix it."
+cta:
+  heading: "Let your first lane through and hold the rest"
+  text: "BearlyMail scores every email from 0 to 100, sorts it into categories and summarizes long threads. Each email block can start with the highest-scoring messages, and starred ones wait in an Action view sorted by priority."
+  inline: "BearlyMail applies the same idea to your existing Gmail, Microsoft 365 or Zoho account. Non-urgent mail is held for two to four deliveries a day at times you set, and anything it scores 75 or more reaches you immediately."
 ---
 
-Email management for executives rests on four moves: sort senders into lanes so a handful of people can always reach you, ask for requests as decision emails you can answer in one line, hand the first pass of the inbox to an assistant, and read everything else at set times. The goal is a calendar where your attention goes to decisions and people, with email as one input among several.
+Email management for executives rests on four moves: sort senders into lanes so a handful of people can always reach you, ask for requests as decision emails you can answer in one line, hand the first pass of the inbox to an assistant, and read everything else at set times.
 
-This guide gives you the lane table, the decision email template and a starting schedule. It also covers what your own sending habits do to the rest of the company, which is the part most executive inbox advice skips.
+This guide gives you the lane table, a decision email template and a starting schedule. It also covers what your own sending habits do to the rest of the company. If you have five minutes, write down the names in lane 1 and switch off notifications for everybody else.
 
 ## Why email management for executives is a different problem
 
-Most email advice assumes the reader's problem is volume. An executive's problem is that nearly every message is somebody waiting on a judgment call. Deleting faster does not help when forty people each need a yes or a no.
+Most email advice assumes the problem is volume. For an executive, a large share of the inbox is somebody waiting on a judgment call, and deleting faster does not help when forty people each need a yes or a no.
 
-There is some evidence about what a heavy email day does to people who lead. In a [diary study of 48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) followed over 10 workdays, days with higher email demands were days when managers reported less progress on their goals and then showed less leadership behavior, such as setting direction and motivating their teams. It is a small, self-reported study of managers in general, so treat it as a signal. It still matches what many senior people describe: the inbox eats the hours that were meant for the work only they can do.
+There is some evidence about what a heavy email day does to people who lead. In a [diary study of 48 managers](https://pubmed.ncbi.nlm.nih.gov/30221954/) followed over 10 workdays, days with higher email demands were days when managers reported less progress on their goals and then showed less leadership behavior, such as setting direction and motivating their teams. It is a small, self-reported study of managers in general, so treat it as a signal.
 
-A second finding is useful because it is counterintuitive. In a study at one organization, [Barley and colleagues](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906) found that time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope. One plausible reading is that clearing the inbox can feel productive even on a day when no strategic work happened. The system below aims for that sense of control in far less of your day.
+A second finding is useful because it is counterintuitive. In a study at one organization, [Barley and colleagues](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906) found that time spent on email went with feeling overloaded, while getting through more email went with feeling better able to cope. One plausible reading is that clearing the inbox can feel productive even on a day when no strategic work happened.
 
 ## Build VIP lanes so the right people always get through
 
@@ -56,27 +61,29 @@ Three rules keep the lanes honest:
 
 Both Gmail and Outlook can enforce lanes with filters, rules and per-sender notifications. If you want the mechanics, see [how to prioritize emails](/blog/how-to-prioritize-emails/).
 
+<!-- cta -->
+
 ## Ask for decision emails
 
 The fastest way to shrink an executive inbox is to change what arrives. A decision email puts everything you need in the first few lines, so your reply can be one word.
 
 Share this template with your team:
 
-> **Subject:** DECISION by Thu 12 noon: renew the warehouse lease for 2 or 5 years
+> **Subject:** DECISION by Thu 12 noon: March customer day in person or online
 >
-> **Decision needed:** Choose a lease term.
-> **Options:** A) 2 years at the current rate. B) 5 years at 8% lower rent, with a break clause in year 3.
-> **Recommendation:** B. Finance and Legal agree.
-> **If I hear nothing by Thursday noon:** I will sign B.
+> **Decision needed:** Choose the format.
+> **Options:** A) Online, two hours. B) In person at our office, half a day, $6,000 for catering and travel.
+> **Recommendation:** B. Sales has 30 customers who say they would come.
+> **If I hear nothing by Thursday noon:** I will plan for B. We can still switch to A at no cost until 1 February.
 > **Background:** two paragraphs or an attachment, only if you want it.
 
 The details in that example are invented. The structure is what matters:
 
 - **The ask comes first.** This is the "bottom line up front" habit, a phrase that comes from [US Army correspondence rules](https://en.wikipedia.org/wiki/BLUF_(communication)).
 - **There is a recommendation.** You are checking a judgment instead of starting the analysis yourself, and your team gets practice at making the call.
-- **There is a default.** A stated default means your silence is an answer. Use defaults only for reversible decisions, and name the exceptions (hiring, firing, legal commitments, anything over a spending limit).
+- **There is a default.** A stated default means your silence is an answer. It is safe here because the choice can be undone. Name the decisions that never get a default: hiring, firing, contracts, anything over a spending limit.
 
-Reply in kind. "Approved, B" is a complete executive email. Long replies from the top teach everyone to write long.
+Reply in kind. "Approved, B" is a complete executive email. If you write long, your team will too.
 
 ## Delegate the first pass
 
@@ -97,15 +104,15 @@ Here is a starting schedule for the hypothetical COO:
 | 4:30, 30 minutes | Final decisions, lane 3 skim, tomorrow's flagged items. |
 | All day | Lane 1 notifications only. |
 
-Be honest with yourself about the evidence. [One two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) found that people reported less daily stress in the week they limited themselves to three email checks a day. But [a study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that habitual batchers were less stressed, though they did rate their productivity higher on heavy email days. The case for batching at your level is mostly practical: a block on the calendar gives decisions your full attention, and it leaves the time between meetings free. The full evidence is in the [email batching guide](/blog/email-batching/).
+<!-- quote -->
 
-BearlyMail is one tool built around this pattern. It scores each email from 0 to 100, holds non-urgent mail for delivery in two to four batches a day at times you choose, and lets anything scoring 75 or more through immediately. It works on top of Gmail, Microsoft 365 and Zoho Mail. A delegate and a set of filters can do a similar job by hand.
+The evidence for set times is mixed. [One two-week experiment with 124 adults](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) found that people reported less daily stress in the week they limited themselves to three email checks a day. But [a study that logged 40 office workers](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf) found no evidence that habitual batchers were less stressed, though they did rate their productivity higher on heavy email days. The case for batching at your level is mostly practical: a block on the calendar gives decisions your full attention, and it leaves the time between meetings free. The studies are compared in the [email batching guide](/blog/email-batching/). A delegate and a set of filters can enforce the schedule by hand.
 
 ## Your sending habits become everyone's norm
 
 A message you send at 10 pm can read as a request for a 10 pm answer, whatever you meant. Across [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), receivers of non-urgent work emails assumed the sender wanted a faster reply than the sender actually did. A short note about when a reply was expected reduced the effect. And in a [survey of 570 working adults](https://doi.org/10.1177/1059601120933143), the expectation of being reachable after hours, more than the time actually spent on email, went with exhaustion and poorer work-life balance.
 
-Three habits cost you nothing:
+Three habits help:
 
 - Write the deadline into the message: "No rush, Thursday is fine."
 - Use schedule send so evening thinking lands in the morning.
@@ -122,7 +129,12 @@ Turning these into shared agreements is covered in [team email norms](/blog/team
 
 ## A first week you can copy
 
-Day one, write your lane table and send it to your assistant and direct reports. Day two, share the decision email template and start replying in one line. Day three, put three email blocks in your calendar and switch notifications to lane 1 only. On Friday, ask your assistant what they had to guess at, and turn each guess into a rule. More role-specific guides are in the [email at work](/blog/category/email-at-work/) section.
+- **Monday:** write your lane table and send it to your assistant and direct reports.
+- **Tuesday:** share the decision email template and start replying in one line.
+- **Wednesday:** put three email blocks in your calendar and limit notifications to lane 1.
+- **Friday:** ask your assistant what they had to guess at, and turn each guess into a rule.
+
+If you have no assistant, spend Friday's slot moving one topic to the person who owns it. More role-specific guides are in the [email at work](/blog/category/email-at-work/) section.
 
 ## Sources
 

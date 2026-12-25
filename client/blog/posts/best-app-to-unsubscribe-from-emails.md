@@ -20,11 +20,16 @@ faq:
     a: "Some delay is normal. US law gives senders 10 business days to honor an opt-out. You may also have left only one of several lists the company runs, or the mail may be a receipt or account notice instead of marketing. If messages continue after two weeks, block the sender or filter their mail to Trash."
   - q: "Can I unsubscribe from everything at once?"
     a: "Paid services come closest, because they gather subscriptions from your accounts into one list so you can move through them quickly. Even then, review before you click. A mass unsubscribe can remove things you want, such as school notices, loyalty points or event tickets, and you would have to sign up again."
+quote: "At one point I was on more than 500 newsletters and archiving at least 50 emails a day without opening them. Deciding about each one was the tiring part. I didn't do a grand purge. I unsubscribed from a few a day, and about two weeks later the flow had dropped right off."
+cta:
+  heading: "For the subscriptions you decide to keep"
+  text: "BearlyMail is not an unsubscribe tool. It sorts the mail you still receive into categories it learns from your inbox and gives each message a priority score, so a store's sale notice does not sit level with a client's question."
+  inline: "Newsletters you chose to keep still do not need to land one at a time. BearlyMail holds non-urgent email and delivers it in batches, 2, 3 or 4 times a day, at hours you set."
 ---
 
-The best app to unsubscribe from emails is often your existing one. Gmail and Outlook.com both have a page that lists your subscriptions with an unsubscribe button beside each. If you want help across several accounts, Leave Me Alone is the most focused paid service, and Clean Email is the better pick if you also want ongoing clean-up rules.
+The best app to unsubscribe from emails is probably the one you already use. Gmail and Outlook.com each have a page that lists your subscriptions with an unsubscribe button beside most senders, so start with your ten most frequent senders. If you want help across several accounts, Leave Me Alone is the most focused paid service, and Clean Email is the better pick if you also want ongoing clean-up rules.
 
-The apps below are compared on published features, policies and pricing, read on 25 December 2026. We have not tested them. BearlyMail, an email client, publishes this blog. It is not an unsubscribe service, so it is not in the list.
+The comparison uses published features, policies and pricing, read on 25 December 2026. We have not tested the apps. BearlyMail, an email client, publishes this blog. It is not an unsubscribe service, so it is not in the list.
 
 ## Start with the free unsubscribe tools you have
 
@@ -34,7 +39,7 @@ The apps below are compared on published features, policies and pricing, read on
 2. Click **Manage subscriptions**.
 3. Click **Unsubscribe** next to a sender.
 
-In the Android app, tap **Menu**, then **Manage subscriptions**. The list puts your [most frequent senders first](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/), so the first ten entries usually deserve the most attention. Google announced it for select countries, so you may not see it.
+In the Android app, tap **Menu**, then **Manage subscriptions**. The list puts your [most frequent senders first](https://blog.google/products-and-platforms/products/gmail/new-manage-subscriptions-unsubscribe/), so start with the first ten. A quick rule for each: if you did not open the last three emails, unsubscribe. Google announced the page for select countries, so you may not see it.
 
 Some senders show **Go to website** or **Block instead**. The first means you finish on the sender's site. The second blocks them, which [does not unsubscribe you](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop). After you unsubscribe, new mail from that sender goes to Spam until they remove you.
 
@@ -47,6 +52,8 @@ Some senders show **Go to website** or **Block instead**. The first means you fi
 [Microsoft notes](https://support.microsoft.com/en-us/outlook/how-to-manage-email-subscriptions-in-outlook-com) that some senders may not offer the option, for example if their mail was filtered to junk or you already blocked them. In that case use the three dots beside the sender to block them.
 
 These pages handle most of the job for one account. For the safe way to deal with suspicious messages, and when to leave a link alone, read [the best way to unsubscribe from emails](/blog/how-to-unsubscribe-from-emails/).
+
+<!-- quote -->
 
 ## When does an unsubscribe app make sense?
 
@@ -62,7 +69,7 @@ A separate service earns its place if you have several inboxes with different pr
 | Unroll.Me | A free daily digest | Commercial-email data | Free |
 | Edison Mail | A free phone app with one-tap unsubscribe | Commercial-email data | Free |
 
-The third column matters most, so there is more on it below.
+Read the third column first. The two free apps are paid for with data drawn from users' commercial email, and the three subscriptions are paid for by you.
 
 ### Leave Me Alone: best focused service
 
@@ -104,13 +111,11 @@ It is free because of how its data is used. Unroll.Me [is owned by NielsenIQ](ht
 
 ## What happened with Unroll.Me?
 
-People still ask, so here is the sourced version.
-
 - **2017:** Reports said Uber had bought anonymized Lyft receipt data from Slice Intelligence, then Unroll.Me's owner. Slice confirmed selling anonymized ride-receipt data and did not name buyers, according to [The Intercept](https://theintercept.com/2017/04/24/stop-using-unroll-me-right-now-it-sold-your-data-to-uber/).
 - **2018:** Unroll.Me [withdrew from the EU](https://techcrunch.com/2018/05/05/unroll-me-to-close-to-eu-users-saying-it-cant-comply-with-gdpr/), saying the service was not designed to meet all GDPR requirements.
 - **2019:** The US Federal Trade Commission alleged it had [falsely told people it would not "touch" their personal emails](https://www.ftc.gov/node/47889) while sharing e-receipts with its parent company. The [final order](https://www.ftc.gov/node/48064) barred misrepresentations about data use and required deletion of some users' stored e-receipts unless they consented.
 
-The ownership has changed since then, and the current policy describes the data use openly. The lasting lesson applies to every free inbox tool: find out who pays for it.
+The ownership has changed since then, and the current policy describes the data use openly. Before you connect any free inbox tool, find out who pays for it.
 
 ## How to vet any unsubscribe service in three minutes
 
@@ -126,11 +131,13 @@ An unsubscribe app needs access to your mailbox, and a mailbox contains far more
 
 An unsubscribe is a request, and someone else has to act on it. Google tells senders to [honor requests within 48 hours](https://support.google.com/mail/answer/15263077?hl=en). The US CAN-SPAM Act gives them [10 business days](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). Real spammers follow neither, so report their mail as spam and skip the link.
 
-New subscriptions will also keep arriving. Untick the marketing box at checkout, and use a filter for the rest.
+New subscriptions will also keep arriving. Untick the marketing box at checkout. For a store that signs you up anyway, unsubscribe from the first email, while you still remember where it came from.
+
+<!-- cta -->
 
 ## A simple plan for today
 
-Open your provider's subscriptions page and work down the list for ten minutes, starting with the most frequent senders. Keep anything you opened in the last month. If you still have accounts left to do, use a free allowance from Leave Me Alone or Clean Email to see whether paying would help. For the newsletters you keep, [newsletter overload](/blog/newsletter-overload/) explains how to stop them crowding your inbox, and the [email tools section](/blog/category/email-tools/) has more comparisons.
+Open your provider's subscriptions page, set a timer for ten minutes and work down from the most frequent sender. Stop when it rings, and put another ten minutes in your calendar for next week. If you have several accounts left to do, use a free allowance from Leave Me Alone or Clean Email to see whether paying would help. For the newsletters you keep, [newsletter overload](/blog/newsletter-overload/) explains how to stop them crowding your inbox, and the [email tools section](/blog/category/email-tools/) has more comparisons.
 
 ## Sources
 

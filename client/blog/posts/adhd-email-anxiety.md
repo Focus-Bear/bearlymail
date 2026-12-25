@@ -23,19 +23,24 @@ faq:
     a: "Many adults with ADHD describe intense distress at perceived criticism, and the term is widely used in the community. It is not an official diagnosis and research on it is at an early stage. The better-studied finding is that emotional regulation difficulties are common in ADHD, which fits the experience people describe."
   - q: "When should I get professional help for email anxiety?"
     a: "When the dread shows up most days, comes with physical symptoms such as a racing heart or lost sleep, spreads to phone calls and post, or has started to cost you work, money or relationships. A clinician can check for an anxiety disorder alongside ADHD and suggest treatment. Inbox habits are not a substitute for that."
+quote: "Even after I'd hired people to watch our support inbox, and asked them to call me if something bad happened, I kept compulsively checking it. The arrangement was fine. It was me that wasn't. It took a lot of journaling and talking with my coach before I could trust it and let go."
+cta:
+  heading: "Get the gist before you open the scary one"
+  text: "BearlyMail summarizes threads, so you can get the gist of a message before you read it in full, and scores every email from 0 to 100 so the ones that matter are easier to pick out from the noise."
+  inline: "If the blank reply box is where the dread comes back, BearlyMail can draft the reply for you to edit. Nothing is sent until you press send."
 ---
 
-ADHD email anxiety tends to come from two things working together: an inbox full of unknowns, and a history of replies that slipped. The unknowns let your mind imagine the worst, the history makes the worst feel likely, and avoiding the inbox brings just enough relief to keep the pattern going. What helps is making the inbox less uncertain in small, timed doses, and separating reading from replying so that opening it stops feeling like a test.
+ADHD email anxiety tends to come from two things working together: an inbox full of unknowns, and a history of replies that slipped. The unknowns let you imagine the worst, and the history makes the worst feel likely. To shrink it, set a ten-minute timer, open the email you fear most, and write down in one line what it asks for. You do not have to answer it in the same sitting.
 
 This article is general information, not medical advice. It cannot tell you whether you have ADHD or an anxiety disorder. A qualified clinician can.
 
 ## Is email anxiety part of ADHD?
 
-Not officially. Anxiety about email is not a diagnostic criterion for ADHD, and plenty of people without ADHD dread their inbox. There are, though, three research threads that explain why the two often travel together.
+Not officially. Anxiety about email is not a diagnostic criterion for ADHD, and plenty of people without ADHD dread their inbox. Three research threads suggest why the two can travel together.
 
 **Regulating emotions is harder, on average.** A meta-analysis of 13 studies found that adults with ADHD report substantially more difficulty regulating emotions than adults without it ([Beheshti et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32164655/)). A major review calls emotion dysregulation common in ADHD at every age and a real contributor to day-to-day impairment, while noting it is not part of the formal criteria ([Shaw et al., 2014](https://doi.org/10.1176/appi.ajp.2013.13070966)). A sharp email is a bigger event when the feeling it sets off is hard to steady.
 
-**Putting things off is more common, so there is more to worry about.** Several small studies link ADHD symptoms, especially inattention, with more procrastination. One cross-sectional survey of 470 adults found that those with more ADHD symptoms reported both more procrastination and more symptoms of depression and anxiety ([Oguchi et al., 2021](https://pubmed.ncbi.nlm.nih.gov/34764902/)). A survey cannot show which causes which. It does fit a familiar sequence: late replies pile up, and the pile becomes something to fear.
+**Putting things off is more common, so there is more to worry about.** Several small studies link ADHD symptoms, especially inattention, with more procrastination. One cross-sectional survey of 470 adults found that those with more ADHD symptoms reported both more procrastination and more symptoms of depression and anxiety ([Oguchi et al., 2021](https://pubmed.ncbi.nlm.nih.gov/34764902/)). A survey cannot show which causes which. It does fit a familiar sequence, in which late replies pile up until the pile itself is something to fear.
 
 **The standard you are failing is often your own.** In one study, adults with ADHD most often described their work difficulties as falling short of their own standards and potential, more than as poor reviews or lost jobs ([Fuermaier et al., 2021](https://pubmed.ncbi.nlm.nih.gov/33528652/)). An inbox is a daily scoreboard for exactly that feeling.
 
@@ -55,6 +60,8 @@ Procrastination researchers argue that we put off tasks mainly to escape the bad
 
 The loop runs on what you imagine, which is why it can keep going for weeks without a single piece of real bad news. The companion article on [ADHD email avoidance](/blog/adhd-email-avoidance/) covers the avoidance side in depth. This one stays with the feeling itself.
 
+<!-- quote -->
+
 ## What the anxious read gets wrong
 
 Dread makes specific predictions. Most can be checked.
@@ -66,20 +73,20 @@ Dread makes specific predictions. Most can be checked.
 | "There are hundreds of things I have to do in there." | Count the messages that need a reply from you this week. | Usually far fewer than the unread count. Receipts and newsletters need nothing from you. |
 | "It is too late to answer now." | Would you be upset to get this reply late, from someone else? | Probably not. A late reply with a clear answer gives the sender what they needed. Silence gives them nothing. |
 
-Two cautions. The urgency research covers non-urgent email, so it does not apply to a message with a real deadline. And the Barley study was correlational, in one company. Take the table as a set of questions to test your own predictions against.
+Two cautions. The urgency research covers non-urgent email, so it does not apply to a message with a real deadline. And the Barley study was correlational, in one company. Your own before-and-after notes are better evidence than either.
 
 ## What helps with ADHD email anxiety: a 10-minute look
 
-The aim of this routine is to replace the imagined inbox with the real one, in a dose small enough to tolerate. You are reading, and nothing else.
+The aim of this routine is to replace the imagined inbox with the real one, in a dose small enough to tolerate. The job is reading. The most you will write is two sentences.
 
-1. **Set the dose before you open anything.** Ten minutes, on a timer you can see. Tell yourself the rule out loud if it helps: "I am only reading. I do not have to reply to anything."
+1. **Set the dose before you open anything.** Ten minutes, on a timer you can see. Tell yourself the rule out loud if it helps: "I am here to read. I do not have to solve anything."
 2. **Go to the feared email first.** Search for the sender's name. Waiting until the end means spending the whole session bracing.
 3. **Read it once, slowly.** Then write one line, on paper or in a note: "They are asking for ___ by ___." Use only what the email says. Leave tone and guesses about mood out of it.
-4. **Choose one of two moves.** If the answer is short, send it. If it is not, send a holding reply (examples below) and star the message.
+4. **Star it, or send two sentences.** If you have it in you, send a holding reply (examples below). If you do not, star the message and leave it for your next session. Both count.
 5. **Scan senders for the past week.** Star anything from a person you work with or care about. Ignore everything else.
 6. **Stop when the timer ends.** Close the tab. Notice how you feel compared with ten minutes ago, and write that down too. It is evidence for next time.
 
-Why write a plan for the starred items? Lab experiments suggest that making a specific plan for an unfinished task can stop it intruding on your thoughts, even before the task is done ([Masicampo & Baumeister, 2011](https://pubmed.ncbi.nlm.nih.gov/21688924/)). Those were lab tasks with students, so treat it as a promising idea. "Friday 10:00, reply to Dana about the invoice" is a plan. "Deal with email" is not.
+Before you close the tab, give each starred item a day and time. Lab experiments suggest that making a specific plan for an unfinished task can stop it intruding on your thoughts, even before the task is done ([Masicampo & Baumeister, 2011](https://pubmed.ncbi.nlm.nih.gov/21688924/)). Those were lab tasks with students, so treat it as a promising idea. "Friday 10:00, reply to Dana about the invoice" is a plan. "Deal with email" is not.
 
 ### Holding replies that take the pressure off
 
@@ -91,13 +98,15 @@ A holding reply turns an open-ended worry into a dated promise. Keep it to two s
 
 Skip the long apology. It costs you energy and gives the reader more to wade through. There is more wording for overdue replies in [Sorry for the Late Reply](/blog/sorry-for-the-late-reply/), and fuller templates in [scripts for faster replies with ADHD](/blog/adhd-replying-to-emails/).
 
+<!-- cta -->
+
 ## Lowering the background dread
 
 The 10-minute look handles a spike. These changes lower the baseline.
 
 - **Give email a place in the day.** Dread spreads when email could happen at any moment. Two or three fixed sessions contain it. Outside them, the inbox is closed and that is allowed.
 - **Remove the unread count from view.** A red badge is a reminder of a threat you cannot act on right now. Turn off the badge on your phone, or move the app off the home screen.
-- **Ask senders what they need.** With a manager or frequent client, one conversation helps: "For normal requests, is a reply within a day or two fine?" If the answer is yes, you have a real standard to replace the imagined one. The same research on response expectations found that a brief note from the sender saying no quick reply was needed reduced the urgency bias, and you can add one to your own emails ("no rush on this").
+- **Ask senders what they need.** With a manager or frequent client, one question helps: "For normal requests, is a reply within a day or two fine?" If the answer is yes, you have a real standard to replace the imagined one. You can return the favor by adding "no rush on this" to your own emails: in the same experiments, a brief note like that reduced the pressure receivers felt to answer fast.
 - **Read hard emails at a good time.** Pick a slot when you are fed, rested and able to act on what you find. Late at night is a poor choice: there is nothing you can do about what you read.
 - **Borrow company.** Some people find that sitting with a friend or joining a quiet video call makes the first open easier. This is a community strategy without controlled trials behind it, and [body doubling for email](/blog/body-doubling-for-email/) explains how to try it.
 

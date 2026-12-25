@@ -21,11 +21,16 @@ faq:
     a: "The decision in one sentence, the date, who made it, the options you rejected, the main reason, and what would make you revisit it. Link the email thread or document where it was discussed. Keep entries to a few lines. A log that takes ten minutes per entry will be abandoned within a month."
   - q: "How long should I wait before following up with a stakeholder?"
     a: "Put the date you need the answer in the first email, then follow up the working day after it passes. Without a date, two or three working days is reasonable for a routine question. If the answer blocks the team, use a call or a chat message sooner, and say what will happen if you hear nothing."
+quote: "I've found people much prefer clarity to empty promises. \"Not this quarter\" can feel rude to type, so it's tempting to say you'll look into it. But then you've made two problems: they're still waiting, and now you have to remember that you said it."
+cta:
+  heading: "Keep the threads that need a decision in view"
+  text: "BearlyMail scores each email from 0 to 100 and summarizes long threads, so you can see what a 19-message debate wants from you. Star the ones that need your call and they sit in the Action view, sorted by priority."
+  inline: "BearlyMail keeps part of this list for you. Its Follow Up view shows the email threads where you are waiting on someone, so an unanswered question to Legal or Design stays visible after you have sent it."
 ---
 
 The way to stay on top of product manager email is to stop using the inbox as the place where product information lives. Put decisions in a log, customer feedback in a tracker, open questions on a waiting-for list, and progress in one weekly update. What stays in the inbox is new mail and the few threads that need your answer today.
 
-This guide shows how to set up all four, with wording you can copy.
+All four are below, with wording you can copy. For a five-minute start, list every answer you are waiting for right now, with a name and a date beside each.
 
 ## Why product manager email gets out of hand
 
@@ -38,11 +43,11 @@ A product manager has little formal authority and many people to keep aligned, s
 - The head of marketing asks, for the third time, when the discount feature ships.
 - A 19-message thread debates a choice that was settled in October.
 
-Each item is a different kind of work, and only two or three of them need a considered reply. The rest need to be stored, routed or answered with a link.
+Only two or three of these need a considered reply. The rest need to be stored, routed or answered with a link.
 
-Using an inbox for all of this is an old habit. A [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) coined the phrase "email overload" for people using email as a task manager and an archive as well as a way to communicate. The sample was small and the software is long gone, but the pattern describes many PMs' inboxes well. The article on [why your inbox makes a terrible to-do list](/blog/email-to-do-list/) goes deeper.
+Using an inbox for all of this is an old habit. A [1996 study of 20 office workers](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) coined the phrase "email overload" for people using email as a task manager and an archive as well as a way to communicate. The sample was small and the software is long gone, but you may recognize the pattern. The article on [why your inbox makes a terrible to-do list](/blog/email-to-do-list/) goes deeper.
 
-Volume of conversation seems to matter too. A [2024 study using two surveys](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that the number of communication-related emails people received, more than task-related ones, went with feeling a high email load. Those are self-reports, and the study was not about product managers. It does suggest that cutting repeat questions is worth more than processing them faster.
+The kind of email seems to matter too. A [2024 study using two surveys](https://pmc.ncbi.nlm.nih.gov/articles/PMC11484023/) found that the number of communication-related emails people received, more than task-related ones, went with feeling a high email load. Those are self-reports, and the study was not about product managers. It is still a reason to look at how many messages arrive, as well as how fast you clear them.
 
 ## Sort stakeholder threads by what they need
 
@@ -78,7 +83,9 @@ A reply that is honest and closes the thread:
 
 > Thanks for passing this on. I have logged it against the address form, where it joins two similar reports. We are not working on that form this quarter, so I cannot promise a date. If that changes, I will tell you.
 
-Avoid "great idea, I'll look into it". It creates a promise you have to track, and the sender will ask again. For requests you know you will decline, [how to say no by email](/blog/how-to-say-no-by-email/) has gentler wording than most of us manage under pressure.
+Avoid "great idea, I'll look into it". It creates a promise you have to track, and the sender will ask again. For requests you know you will decline, [how to say no by email](/blog/how-to-say-no-by-email/) has more wording.
+
+<!-- quote -->
 
 Watch the privacy side. Copy only what you need, and check your company's rules before putting customer names in a shared document.
 
@@ -99,7 +106,7 @@ When the question comes back, and it will, your reply takes one line:
 
 > We settled this on 14 October. Reasons and the conditions for reopening it are here: [link]. If one of those conditions has changed, tell me and I will put it on Thursday's agenda.
 
-That reply is polite, and it moves the burden to new information. Two rules make a log survive. Write the entry within an hour of the decision, and keep it under six lines.
+That reply is polite, and it asks for new information instead of another round of the same argument. Two rules make a log survive. Write the entry within an hour of the decision, and keep it under six lines.
 
 After a decision made in a meeting or a chat, send a two-line email to the people affected and paste the log link. People who were absent hear it from you, in the same words as everyone else.
 
@@ -111,21 +118,21 @@ Keep a waiting-for list with four columns: who, what, asked on, needed by. Add a
 
 Put the consequence in the first message, so the follow-up is easy:
 
-> Hi Priya, could you confirm the consent wording by Friday noon? Without it, we will ship the current text on Monday and change it in the next release.
+> Hi Priya, could you confirm the discount banner text by Friday noon? Without it, we will launch with the current text on Tuesday and change it in the next release.
 
 When Friday passes:
 
-> Hi Priya, following up on the consent wording. We are going ahead with the current text on Monday unless you tell me otherwise today.
+> Hi Priya, following up on the banner text. We are going ahead with the current version on Tuesday unless you tell me otherwise today.
 
 Use a stated default only where going ahead is safe and reversible. Legal, privacy and pricing questions often are not, so for those, pick up the phone.
 
-BearlyMail has this list built in. Its Follow Up view shows the threads where you are waiting on someone, next to an Action view of starred items sorted by priority. There is also a page about it for [product managers](https://app.bearlymail.com/for/product-managers).
+<!-- cta -->
 
 ## Replace status replies with one weekly update
 
 The head of marketing asks a third time because there is no reliable place to look. Send the same short email every Thursday:
 
-> **Subject:** Checkout update, 11 December
+> **Subject:** Checkout update, 10 December
 >
 > **Changed this week:** Discount codes passed testing.
 > **Next:** Release to 10% of customers on Tuesday.
@@ -144,7 +151,7 @@ Expect a few weeks before the habit takes. If one senior person never reads it, 
 | After lunch | 20 minutes | Input, then Capture |
 | Late afternoon | 15 minutes | Decide again, log the day's decisions, archive |
 
-Between sessions, tell engineering and support how to reach you for something that is on fire. If three sessions sound too few for your company, start with five and close the inbox in between. [Email batching](/blog/email-batching/) covers the evidence, which is mixed.
+Between sessions, tell engineering and support how to reach you for something that is on fire. If three sessions sound too few for your company, start with five and close the inbox in between. [Email batching](/blog/email-batching/) covers the evidence, which is mixed. There is also a page on how BearlyMail applies to [product managers](https://app.bearlymail.com/for/product-managers).
 
 ## When this approach is a poor fit
 
@@ -155,7 +162,7 @@ Between sessions, tell engineering and support how to reach you for something th
 
 ## Start with one thread
 
-Find the longest thread in your inbox that argues about something already decided. Write the log entry, reply with the link, and archive it. Then list every answer you are waiting for, with dates. Those two steps take about fifteen minutes and usually clear the messages that bother you most. For other roles, browse [email at work](/blog/category/email-at-work/).
+Find the longest thread in your inbox that argues about something already decided. Write the log entry, reply with the link, and archive it. Do the same with the next one that comes back, and the log will build itself from real questions. For other roles, browse [email at work](/blog/category/email-at-work/).
 
 ## Sources
 

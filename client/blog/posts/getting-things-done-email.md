@@ -22,11 +22,16 @@ faq:
   - q: "How often should I empty my inbox in GTD?"
     a: "David Allen writes that it takes less effort to start from zero every day or two than to keep a pile of undecided mail and reread it. Empty means every message has been decided, not that all the work is done. If a day or two is unrealistic for you, choose a rhythm you can keep."
 related: [two-minute-rule-for-email, email-folder-structure, track-emails-waiting-for-reply]
+quote: "A 20-minute video job once sat on my list for months. It wasn't hard. I just hadn't worked out what the first step was. It only got done once I'd broken it into pieces small enough to be boring. My brain will do boring. It won't do vague."
+cta:
+  heading: "Action and Waiting For, already set up"
+  text: "BearlyMail has a view for each GTD list: Action for the emails you star, Follow Up for threads where the next move is someone else's. The weekly review is still yours, but there are no folders to build first."
+  inline: "GTD leaves @Action as a flat list. BearlyMail ranks its Action view by a priority score from 0 to 100, so the likeliest candidates are at the top when you open it for your daily review."
 ---
 
 To use Getting Things Done for email, treat your inbox as a place where messages get decided, then move on. Delete or file what needs nothing, finish anything that takes under two minutes, and put the rest into one of two folders: @Action for work that is yours, and @Waiting For for things you expect from other people. Then review those folders on a schedule.
 
-That is the whole GTD email system. It takes about 15 minutes to set up in Gmail or Outlook, and the steps for both are below. The harder part is the review habit, so this guide spends some time on that too.
+Setting it up in Gmail or Outlook takes about 15 minutes, and the steps are below. Keeping it going takes a five-minute look at @Action each day and a longer review each week. Skip those and the folders fill up with things you have forgotten.
 
 ## How GTD applies to email
 
@@ -40,13 +45,11 @@ Getting Things Done, or GTD, is David Allen's personal productivity method. The 
 | Reflect | You review the action folders often enough to trust them |
 | Engage | You do the work, chosen from the list and not from the inbox |
 
-Allen has written about email specifically. In [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf), a short paper from 2008, he says inboxes should be processing stations and not storage bins. He is also clear that an empty inbox does not mean the work in your emails is finished. It means you have decided what each message is. The folders and the two-minute advice below follow that paper. The Gmail and Outlook steps, and the suggested timings, are ours.
+Allen has written about email specifically. In [Getting Email Under Control](https://gettingthingsdone.com/wp-content/uploads/2014/10/GettingEmail.pdf), a short paper from 2008, he says inboxes should be processing stations and not storage bins. He is also clear that an empty inbox does not mean the work in your emails is finished. It means you have decided what each message is. The folders and two-minute advice below follow that paper. The Gmail and Outlook steps and the timings are ours.
 
 ## Processing vs doing: the distinction that makes it work
 
-Many email sessions combine two different activities. You decide what a message is, and you also try to complete it. One complicated email then takes over the hour, and 30 others stay undecided.
-
-GTD separates them.
+If you decide what a message is and try to complete it at the same time, one complicated email takes over the hour and 30 others stay undecided. GTD separates the two.
 
 - **Processing** is quick and complete. You go through every message and decide. You end with an empty inbox and a list.
 - **Doing** is slower and selective. You open @Action, choose what matters most right now, and work on it.
@@ -113,6 +116,8 @@ Quick Steps cannot be undone with Ctrl+Z, so test yours on an unimportant messag
 
 Option B gives you proper task names and dates. It works only with mailboxes hosted by Microsoft, and flags in shared mailboxes do not sync.
 
+<!-- cta -->
+
 ## Processing your inbox, step by step
 
 Start at one end and take every message in order.
@@ -135,13 +140,15 @@ Step 3 is where GTD differs from simple sorting. Compare these:
 
 Allen notes that some people edit the subject lines of stored emails to show the action. If your email app does not allow that, use a task name or a note.
 
-There is some indirect evidence for being this specific. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts during other tasks, and making a specific plan removed the effect. Those studies did not involve email, so treat it as a good reason to try the habit, not as proof.
+There is indirect evidence for being this specific. In [lab experiments with students](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts during other tasks, and making a specific plan removed the effect. Those studies did not involve email, so they are a reason to try the habit and not proof of it.
+
+<!-- quote -->
 
 ## The review that keeps it alive
 
 Allen warns about this directly: once emails are out of the inbox, they are out of sight, and an action folder nobody reviews starts to worry you. Two short reviews prevent that.
 
-**Daily, five minutes.** Open @Action before you open your inbox. Choose what you will work on today.
+**Daily, five minutes.** Open @Action before you open your inbox. Choose up to three things you will work on today.
 
 **Weekly, 15 to 20 minutes.** Go through both folders completely.
 
@@ -155,7 +162,7 @@ If you miss a week, do the review on the next day you can. Do not wait for the u
 
 **High volume.** GTD assumes you will decide about every message. At several hundred a day, that alone is a job. Filter and unsubscribe first.
 
-**No built-in priority.** @Action is a flat list. With 40 emails in it, you still have to choose. Limit yourself to picking three a day, or use the approach in [how to prioritize emails](/blog/how-to-prioritize-emails/).
+**No built-in priority.** @Action is a flat list. With 40 emails in it, picking three is hard. Use the scoring approach in [how to prioritize emails](/blog/how-to-prioritize-emails/).
 
 **Out of sight, out of mind.** If moving an email to a folder means you will never think of it again, folders are the wrong container. Keep actions visible on the main screen, as in the Gmail setup, or in a task app with reminders.
 
@@ -171,7 +178,7 @@ If you want a lighter method, the [4 Ds of email management](/blog/4-ds-of-email
 4. Put a daily five-minute review and a weekly 20-minute review on your calendar.
 5. Tomorrow, open @Action before your inbox.
 
-Run it for two weeks before you add anything. Allen's own advice is to use the simplest approach you can get by with, and two folders is about as simple as this gets.
+If you only have five minutes now, create the two folders and move your three oldest open requests into them, each with a next action written down. Run the setup for two weeks before you add anything. Allen's own advice is to use the simplest approach you can get by with.
 
 ## Sources
 

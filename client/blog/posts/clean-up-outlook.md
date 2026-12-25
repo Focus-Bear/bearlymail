@@ -23,11 +23,14 @@ faq:
     a: "Sweep is not supported in classic Outlook for Windows. It is available in new Outlook, Outlook on the web and Outlook.com. Even there, it does not work from Junk Email, Drafts, Sent Items or Deleted Items. If you use classic Outlook with a work account, you can sign in to Outlook on the web and sweep from there."
   - q: "How long does Outlook keep deleted emails?"
     a: "In Outlook.com, mail in Deleted Items is removed automatically after 30 days and mail in Junk after 10 days. Work and school accounts follow whatever retention policy the organization sets, so ask your IT team. Selecting messages and pressing Shift+Delete skips Deleted Items, so use it only when you are certain."
+quote: "I keep a blank sheet of paper next to me for stray thoughts, and a big clean-up produces plenty of them. Every old email is an invitation to go and do something else. Write it on the paper and keep clearing."
+cta:
+  heading: "What happens to tomorrow's mail?"
+  text: "BearlyMail works on top of Outlook and Microsoft 365. New mail that can wait is held and delivered in batches, two, three or four times a day at times you pick, instead of trickling in between them."
+  inline: "Sweep and Archive deal with mail that is already here. For what arrives next, BearlyMail sorts each email into categories it learns from your mail and gives it a priority score, so you can start with the real requests."
 ---
 
-To clean up your Outlook inbox quickly, archive everything older than a cutoff date, use Sweep to clear bulk senders, and then sort the small pile that remains. If your problem is a "mailbox full" warning, that will not be enough, because archived mail still takes up space. For that you need to delete large and old items and empty Deleted Items.
-
-This guide covers both jobs. The tools differ between versions, so start with the table.
+To clean up your Outlook inbox quickly, archive everything older than 30 days, use Sweep to clear your noisiest bulk senders, and then sort the small pile that remains. If you are here because of a "mailbox full" warning, archiving will not help, because archived mail still takes up space. Skip to Part 2, delete the largest messages and empty Deleted Items.
 
 ## Which Outlook cleanup tool do you need?
 
@@ -39,7 +42,7 @@ This guide covers both jobs. The tools differ between versions, so start with th
 | Mailbox Cleanup | Shows folder sizes, finds old or large items | Classic |
 | Storage page | Shows space per folder, deletes by age | New, web, Outlook.com |
 
-Classic Outlook is the older Windows desktop app. If you see a **Try the new Outlook** toggle at the top right, that is the one you have. If you have a work or school account and use classic Outlook, you can usually open the same mailbox in a browser and use the web tools there.
+Classic Outlook is the older Windows desktop app. If you see a **Try the new Outlook** toggle at the top right, that is the one you have. With a work or school account you can usually open the same mailbox in a browser and use Sweep there.
 
 **Before you delete anything from a work account,** check whether your organization has a records or retention policy. Archiving is the safer default until you know.
 
@@ -47,15 +50,15 @@ Classic Outlook is the older Windows desktop app. If you see a **Try the new Out
 
 ### Step 1: Archive everything past a cutoff date
 
-Pick a date. Thirty days is a reasonable start: if an older request still mattered, someone has probably chased it since. Then:
+Pick a date. Thirty days is a reasonable start, because a request older than that has often been chased, answered or overtaken. To catch the exceptions, search the old pile for your manager and your two or three most important contacts, and flag anything still open. That takes five minutes. Then:
 
 1. Sort the inbox by date.
-2. Select the messages older than your cutoff. To select a range, click the first message, hold **Shift** and move down with the arrow key.
+2. Select the messages older than your cutoff. To select a range, click the first message, hold **Shift** and move down with the arrow key. With thousands of messages, work through a month or so at a time.
 3. Select **Archive** on the ribbon. In classic Outlook, the **Backspace** key also archives the selected messages.
 
 [Microsoft's archive page](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows) says archived items stay easy to find from the search box, and that Outlook searches all folders by default. If you archive something by mistake, move it back from the Archive folder.
 
-If a month-old message still nags at you, flag it before you archive it. If you would rather declare the whole backlog closed and tell people so, read [Email Bankruptcy](/blog/email-bankruptcy/) first.
+If you would rather declare the whole backlog closed and tell people so, read [Email Bankruptcy](/blog/email-bankruptcy/) first.
 
 ### Step 2: Sweep bulk senders (new Outlook, web, Outlook.com)
 
@@ -76,6 +79,8 @@ Sweep is not available from Junk Email, Drafts, Sent Items or Deleted Items. Ong
 
 For a sender you recognize, unsubscribing is the longer-lasting fix. [The Best Way to Unsubscribe From Emails](/blog/how-to-unsubscribe-from-emails/) covers when the link is safe to click.
 
+<!-- quote -->
+
 ### Step 3: Collapse long threads (classic Outlook)
 
 [Conversation Clean Up](https://support.microsoft.com/en-us/outlook/use-conversation-clean-up-to-delete-redundant-messages-in-outlook) checks each message in a thread. If a message is completely contained in a later reply, the earlier copy is moved to Deleted Items. A 30-message reply-all chain can shrink to a handful.
@@ -94,11 +99,13 @@ Microsoft's current pages for new Outlook and the web do not document this comma
 
 ### Step 4: Sort what is left
 
-You should now have a few weeks of mail from real people. Go through it once and give each message a decision: delete, archive, reply, or flag. [How to Reach Inbox Zero in Outlook](/blog/outlook-inbox-zero/) sets out that process with keyboard shortcuts.
+What remains is mostly recent mail from real people. Go through it once, newest first, and give each message a decision: delete it, archive it, answer it if that takes under two minutes, or flag it. Do not open a message and leave it where it was. [How to Reach Inbox Zero in Outlook](/blog/outlook-inbox-zero/) sets out that process with keyboard shortcuts.
+
+<!-- cta -->
 
 ## Part 2: Clean up the Outlook mailbox to free space
 
-A tidy inbox and a small mailbox are separate things. Microsoft says plainly that the Archive button [does not reduce your mailbox size](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows). What counts is everything in every folder, including Sent Items and Deleted Items.
+Microsoft says plainly that the Archive button [does not reduce your mailbox size](https://support.microsoft.com/en-us/outlook/mail/archive-in-outlook-for-windows). What counts is everything in every folder, including Sent Items and Deleted Items.
 
 ### Know your limit
 
@@ -113,7 +120,7 @@ At the limit you cannot send or receive, and people who write to you get an erro
 - **Outlook on the web and Outlook.com:** open **Settings** and search for **Storage**.
 - **Classic Outlook:** **File > Tools > Mailbox Cleanup**, which can show the size of the mailbox and of each folder.
 
-The Storage page also lets you [permanently delete everything in a folder](https://support.microsoft.com/en-us/outlook/mailbox-storage-limits-in-outlook-1), or only items older than 3, 6 or 12 months. Those deletions are permanent. They suit a folder of automated notifications. They do not suit an inbox you have not read.
+The Storage page also lets you [permanently delete everything in a folder](https://support.microsoft.com/en-us/outlook/mailbox-storage-limits-in-outlook-1), or only items older than 3, 6 or 12 months. There is no Deleted Items safety net here, so use it on a folder of automated notifications and never on an inbox you have not read.
 
 ### Remove the largest messages first
 
@@ -141,7 +148,7 @@ Classic Outlook can also move old mail into a separate data file on your compute
 - **Sweep on sight.** When a bulk message annoys you, sweep that sender then and there.
 - **Book ten minutes a month** to check the Storage page and empty Deleted Items.
 
-Cleanup removes what has already arrived. It does nothing about how tomorrow's mail is sorted, so if the inbox refills within a week, the setup needs attention. [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) covers that part. If your mail is spread over several services, [How to Clean Up Your Inbox in One Afternoon](/blog/how-to-clean-up-your-inbox/) works in any email app.
+If the inbox refills within a week, the problem is the setup and another cleanup will not fix it. [How to Organize Your Outlook Inbox for Work](/blog/how-to-organize-outlook-inbox/) covers that part. If your mail is spread over several services, [How to Clean Up Your Inbox in One Afternoon](/blog/how-to-clean-up-your-inbox/) works in any email app.
 
 ## If you only have fifteen minutes
 

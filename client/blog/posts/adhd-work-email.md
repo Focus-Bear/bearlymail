@@ -23,11 +23,16 @@ faq:
     a: "Three is a practical starting point, and no study has established an ideal number for adults with ADHD. If your role needs faster replies, add a short check every hour or two and keep one longer quiet block. Judge it after two weeks by whether you missed anything and whether you finished more of your main work."
   - q: "What should I do when my email routine falls apart?"
     a: "Use the fallback version: ten minutes, once, looking only for messages from your manager, your clients and anything due this week. Leave the rest. Then restart the normal routine at the next session, without trying to catch up first. Building the bad-day version in advance keeps one missed day from becoming three missed weeks."
+quote: "During one stressful stretch I went straight to email when I woke up, got into hyperfocus, and suddenly it was midday. Hyperfocus is wonderful when it lands on the right thing. Your inbox will happily take all of it, so I'd much rather start the day somewhere else."
+cta:
+  heading: "Three sessions, with less to sort in each"
+  text: "BearlyMail works on top of Gmail, Microsoft 365 or Zoho Mail. Triage holds new mail for your sort session, Action holds the starred emails you owe, and Follow Up shows the threads where you are waiting on someone."
+  inline: "Once you have agreed on reply times, BearlyMail can match them: non-urgent email arrives at the two, three or four times a day you set, and email scoring 75 or more out of 100 comes through immediately."
 ---
 
-ADHD work email is easier to manage when the workday carries the structure for you. Use three short sessions at fixed points in the day, give each one a single job, and agree with your manager on how fast you reply and how to reach you in an emergency. Add a ten-minute version for bad days, so one rough morning does not end the routine.
+ADHD work email is easier to manage when the workday carries the structure for you. Use three short sessions at fixed points in the day, give each one a single job, and agree with your manager on how fast you reply and how to reach you in an emergency. Add a ten-minute version for bad days, so one rough morning does not end the routine. To start now, put three repeating 15-minute sessions in your calendar with alerts, and adjust the lengths later.
 
-This guide covers the schedule, the scripts for your manager, and the adjustments you can ask for. It is general information, not medical or legal advice.
+This is general information, not medical or legal advice.
 
 ## Why is work email hard to manage with ADHD?
 
@@ -37,13 +42,15 @@ The strain at work is often invisible to others. In a [study of work functioning
 
 ## A workday email schedule with three sessions
 
-Each session has one job. Mixing sorting, replying and planning is what turns ten minutes into an hour.
+Each session has one job. When you sort, reply and plan in the same sitting, a ten-minute check can easily become an hour.
 
 | Session | Attach it to | Job | Length | Stop when |
 | --- | --- | --- | --- | --- |
 | Sort | After your first focused task, or on arrival if your role needs it | Archive noise, flag what you owe, reply only if it takes a minute | 15 minutes | The timer ends |
 | Reply | Straight after lunch | Work through flagged email, nearest deadline first | 30 minutes | The timer ends or flags are done |
 | Close | 20 minutes before you finish | Send holding replies, note tomorrow's first email task | 15 minutes | Tomorrow's task is written down |
+
+<!-- quote -->
 
 ### Tie each session to something that already happens
 
@@ -53,11 +60,9 @@ Clock times are easy to miss. "After I put my lunch things away, I open my flagg
 
 Fixed sessions are a form of [email batching](/blog/email-batching/), and the evidence for it is mixed. In a [one-month trial at a Dutch financial firm](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897209/), workers who batched email reported fewer interruptions. They also reported less emotional exhaustion right after the trial, mainly if they had a heavy inbox and did not feel instant replies were expected. The effects wore off after two weeks.
 
-Two lessons follow. Batching works better where nobody expects an instant answer, which is why the agreement with your manager matters. And routines fade, so plan to restart yours instead of expecting it to run forever.
+So get the agreement with your manager first, because batching did more for people who were not expected to answer instantly. And put a restart date in your calendar two weeks out, since the benefit did not last.
 
 ## ADHD techniques for email and work organization
-
-These four keep the number of moving parts low.
 
 1. **One flag, one meaning.** Flag or star an email only when you owe someone something. If a flag can also mean "interesting" or "read later", the list stops telling you what to do.
 2. **Search before folders.** In an [IBM study of 345 people](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), complex folders did not make old email easier to find than search did. Archive it and move on.
@@ -66,9 +71,7 @@ These four keep the number of moving parts low.
 
 ## Agree on email expectations with your manager
 
-A routine that breaks an unspoken rule will not last. Many of those rules turn out to be guesses. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails overestimated how quickly the sender wanted a reply. Those were mostly imagined scenarios about messages outside working hours, so ask about your own workplace.
-
-You need answers to three questions:
+A routine that breaks an unspoken rule will not last. Many of those rules turn out to be guesses. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people who received non-urgent work emails overestimated how quickly the sender wanted a reply. Those were mostly imagined scenarios, and your workplace may differ, so ask your manager three questions:
 
 - How soon do you expect a reply to a normal email?
 - Which people or topics need a faster one?
@@ -78,11 +81,13 @@ You need answers to three questions:
 
 > Hi Jo, I'd like to protect more focused time for the quarterly report. My plan is to handle email at 10:00, 1:00 and 4:30, so you'd normally hear from me the same day. For anything that can't wait, please call me. Does that work for you, and is there anyone I should answer faster?
 
-It gives a reason, a promise and an emergency route. It does not mention ADHD, and it does not have to.
+The script gives a reason, a promise and an emergency route. It does not mention ADHD, and it does not have to.
 
 ### If the answer is "we need you responsive"
 
 Offer a smaller version: one protected 90-minute block a day, with normal checking around it. Suggest a two-week trial and a date to review it. If the whole team is stuck in fast-reply mode, [team email norms](/blog/team-email-norms/) has agreements that help everyone.
+
+<!-- cta -->
 
 ## Accommodations: what can you ask for?
 
@@ -105,7 +110,7 @@ If you are weighing how openly to talk about ADHD at work, [mentioning ADHD in y
 
 ## The bad-day version
 
-Every routine meets a day when you slept badly, a deadline moved, or starting feels impossible. Decide now what the minimum is.
+You slept badly, a deadline moved, or starting feels impossible. This is the minimum for those days.
 
 1. Set a timer for ten minutes.
 2. Search for your manager's name, then your top two clients or stakeholders.
@@ -124,7 +129,7 @@ The next day, go back to the normal sessions. Do not start by catching up. Older
 
 ## Set it up this week
 
-Today, put three repeating email sessions in your calendar with alerts. Tomorrow, send your manager the script above. On Friday, spend five minutes on two questions: which session did I skip most, and what could I attach it to instead? Change that one thing and run it for another week.
+Today, put the three sessions in your calendar. Tomorrow, send your manager the script above. On Friday, spend five minutes on two questions: which session did I skip most, and what could I attach it to instead? Change that one thing and run it for another week.
 
 For the wider system these routines sit in, read [ADHD email management](/blog/adhd-email-management/), or browse all the [ADHD and email guides](/blog/category/adhd-email/).
 

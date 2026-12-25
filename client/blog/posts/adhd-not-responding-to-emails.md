@@ -23,11 +23,16 @@ faq:
     a: "That is a personal choice and you do not owe anyone an explanation. With close colleagues or friends, some people find it helps to say what works, such as asking for a nudge after three days. You can make the same request without mentioning ADHD at all. Consider privacy carefully at work."
   - q: "How do I stop forgetting to reply to emails?"
     a: "Stop relying on memory. When you open a message that needs an answer, reply immediately, star it, or snooze it to a specific time. Then give the starred list a fixed slot each day, before new mail. A reminder that arrives without your help beats a promise to remember."
+quote: "Beating myself up over small failures used to pass for a productivity method. Praising myself for small wins works better. So a two-line reply to someone I've left hanging goes down as a win. It doesn't go down as evidence of how late I was."
+cta:
+  heading: "See who is still waiting on you"
+  text: "BearlyMail holds non-urgent email for set delivery times, so newsletters are not landing on top of people all day. Star a message and it goes to an Action view, sorted by priority."
+  inline: "When the marker is there but the reply is not, a draft can help. BearlyMail summarizes the thread and drafts an answer, which is only sent when you press send."
 ---
 
-If you have ADHD and are not responding to emails, the cause is often a gap in the process, whatever it looks like from outside. The message was opened and then dropped out of sight, or the reply grew into something that had to be perfect, or it got late and shame took over. You break the cycle by repairing the threads that matter with a three-sentence reply, then changing what happens in the moment you first read a message.
+If you have ADHD and are not responding to emails, the reply usually got lost in one of a few places. You opened the message and it dropped out of sight, or the answer grew into something that had to be perfect, or it got late and shame took over. To break the cycle, send a three-sentence reply (sorry, the answer, what happens next) to the person it matters to most. Then star every message you owe before you close it.
 
-This article covers both: the repair scripts first, then the prevention. It is general information, not medical advice.
+This is general information, not medical advice.
 
 ## Why do people with ADHD not respond to emails?
 
@@ -56,9 +61,11 @@ After a week or two, the task changes. You no longer owe an answer. You owe an a
 
 Many adults with ADHD also find strong feelings harder to regulate. A meta-analysis of 13 studies found substantially more difficulty with emotional regulation in adults with ADHD than in adults without it ([Beheshti et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32164655/)). If dread is the main thing you notice, the piece on [ADHD and email anxiety](/blog/adhd-email-anxiety/) stays with the feeling for longer.
 
+<!-- quote -->
+
 ## Are they as annoyed as you think?
 
-Possibly not. In eight experiments with about 4,000 people, those receiving non-urgent work emails outside working hours assumed the sender wanted a faster reply than the sender did ([Giurge & Bohns, 2021](https://lbsresearch.london.edu/id/eprint/1928/)). Most of these were imagined scenarios, and they were about non-urgent email. They do not show that nobody minds a three-week silence.
+Possibly not. In eight experiments with about 4,000 people, those receiving non-urgent work emails assumed the sender wanted a faster reply than the sender did, especially when the email came outside working hours ([Giurge & Bohns, 2021](https://lbsresearch.london.edu/id/eprint/1928/)). Most of these were imagined scenarios, and they were about non-urgent email. They do not show that nobody minds a three-week silence.
 
 So check instead of guessing. Search for the person's name. Did they give a date? Did they follow up? Did someone else answer? You may find the thread has moved on without you, or that the ask was smaller than you remember.
 
@@ -66,7 +73,7 @@ So check instead of guessing. Search for the person's name. Did they give a date
 
 ### Pick the order by consequence
 
-Guilt points you at the message that feels worst. Consequence is a better guide. Go through your sent and received mail for the last month and list only the threads where silence is costing someone something.
+Guilt points you at the message that feels worst. Consequence is a better guide. Give yourself ten minutes with a timer. Scan the last month of received mail and list only the threads where silence is costing someone something, starting from the top of this list.
 
 1. **Someone is blocked or losing money.** Invoices, approvals, bookings, a colleague who cannot continue.
 2. **There is a date attached.** Applications, renewals, events.
@@ -103,7 +110,7 @@ If you want more wording for different levels of lateness, see [what to write wh
 
 ### When no reply is the right answer
 
-Not every old message deserves a repair. Archive it if it went to a large group, if it was a sales approach, if another person has already dealt with it, or if your reply would only create work for the reader. Crossing something off on purpose is a decision. It is different from letting it haunt you.
+Not every old message deserves a repair. Archive it if it went to a large group, if it was a sales approach, if another person has already dealt with it, or if your reply would only create work for the reader. Decide it once, on purpose, so that it stops coming back to you at night.
 
 ## How to stop the next reply from slipping
 
@@ -124,11 +131,11 @@ If you are standing in a line with no intention of answering anything, do not op
 
 A marker only works if you look at it. Put one 15-minute slot in your day for starred mail and open that list before you look at new messages. An if-then plan helps some people here: "When I get back from lunch, I answer the top two starred emails." Across 94 tests in the general population, plans in this form had a medium-to-large effect on following through ([Gollwitzer & Sheeran, 2006](https://doi.org/10.1016/S0065-2601(06)38002-1)). None were about email, and we found no confirmation in adults with ADHD.
 
+<!-- cta -->
+
 ### Support 2: let the software ask
 
 Gmail can suggest emails you may have forgotten to answer. On a computer, open Settings, then See all settings, then the General tab, and next to "Nudges" choose "Suggest emails to reply to" ([Gmail Help](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). It will not catch everything, so treat it as a net under the starred list.
-
-BearlyMail, which publishes this blog, handles the "buried" problem in a different way: it scores each email for priority from 0 to 100, keeps starred messages in a separate Action view sorted by priority, and drafts replies that are only sent when you press send. A star and a daily slot in the email app you already have cover the same ground with more manual effort.
 
 ### Support 3: tell a few people how to reach you
 
@@ -138,7 +145,7 @@ You can make the request without mentioning ADHD. Whether to disclose is its own
 
 ## Make replies smaller
 
-One practical fix for perfectionism is a lower word count. Before you start, decide which of these the message needs:
+If the reply has to be good before you can send it, make it shorter. Before you start, decide which of these the message needs:
 
 | The email | A complete reply |
 | --- | --- |

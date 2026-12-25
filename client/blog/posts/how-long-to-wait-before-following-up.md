@@ -23,11 +23,16 @@ faq:
     a: "No. Count business days, and check for public holidays where the other person lives. An email sent on Friday afternoon has had almost no working time by Monday morning. If you wrote on a Friday and need a two-day gap, follow up on Wednesday."
   - q: "What is the best time of day to send a follow-up?"
     a: "Send it during the other person's working hours, early enough that they could act on it the same day. I found no independent study showing one best hour. If you write in the evening, schedule the message for the next morning so it does not look like a demand for after-hours work."
+quote: "The trips I enjoy most are the ones where my phone and laptop stay in the bag and an auto-responder tells people I'm offline. Nothing bad happens because a reply took a day or two. That's worth remembering when I'm the one doing the waiting."
+cta:
+  heading: "Stop keeping the waiting list in your head"
+  text: "BearlyMail has a Follow Up view for threads where you are waiting on someone. Star the ones that matter and new replies on them reach you immediately, so you can wait the full three days without checking."
+  inline: "Counting business days is simple for one email and hopeless for twenty. BearlyMail gathers the threads where you are waiting on someone into one view, so you can go down the list and decide who is due a nudge."
 ---
 
 If you are wondering how long to wait before following up on an email, two to three business days is a sensible default for routine work messages. Follow up sooner when a real deadline is close, and wait about a week when you are asking a stranger for a favor or waiting on a hiring decision. These are practical conventions. No study I could find establishes a correct number of days.
 
-The table below gives a starting point for ten common situations. After that comes the reasoning, so you can adjust the numbers for your own case.
+If you have a deadline, count backward from it. Otherwise, find your situation in the table.
 
 ## How long to wait before following up on an email, by situation
 
@@ -44,13 +49,13 @@ The table below gives a starting point for ten common situations. After that com
 | Favor from someone you know | About a week | It is optional for them |
 | Cold email to a stranger | About a week | They owe you nothing, and one reminder is plenty |
 
-All of these count business days, not calendar days. If you and the other person already have an agreement ("I'll get back to you by the 10th"), the agreement wins.
+Where the table gives days, count business days and skip public holidays. If you and the other person already have an agreement ("I'll get back to you by the 10th"), the agreement wins.
 
 ## What the reply-time data says
 
 The best public data on reply speed is a [2015 study of 2 million Yahoo Mail users](https://arxiv.org/abs/1504.00704). Among emails that received a reply, half were answered within 47 minutes, and more than 90 percent within a day.
 
-This gives you one useful idea: when people reply, they usually do it quickly. If three working days have gone by, it is less likely that a reply is moments away and more likely that your message has slipped out of view. Waiting another week may not tell you anything new.
+This gives you one useful idea: when people reply, they usually do it quickly. If three working days have gone by, it is less likely that a reply is moments away and more likely that your message has slipped out of view. Waiting another week is unlikely to tell you anything new.
 
 It also has limits you should keep in mind:
 
@@ -71,7 +76,7 @@ Three questions will get you to a better answer than any table.
 
 Start at your deadline and count backward. Allow the time you need to use the answer, then at least one full working day for the other person to act on the reminder.
 
-Say a report is due on Friday and you need half a day to add a colleague's numbers. You need the numbers by Thursday lunchtime. A reminder on Wednesday morning gives them a full day. A reminder on Thursday morning gives them two hours, and makes your deadline their emergency.
+Say a report is due on Friday and you need half a day to add a colleague's numbers. You need the numbers by Thursday lunchtime. A reminder on Wednesday morning gives them a full day. A reminder on Thursday morning gives them a couple of hours, and makes your deadline their emergency.
 
 ### 2. How much work did you ask for?
 
@@ -96,9 +101,11 @@ Widen the gaps. A practical pattern for work requests looks like this:
 | Second follow-up | About a week later | Smaller question or a stated default |
 | Then | A few days after that | Phone, chat, another person, or a closing note |
 
-The widening gap is a courtesy and also a signal: after two unanswered emails, a third in the same channel is unlikely to change much, so spend the effort on a different route. The [examples for each stage](/blog/follow-up-email-after-no-response/) are in a separate guide.
+After two unanswered emails, put the effort into a different route instead of a third. The [examples for each stage](/blog/follow-up-email-after-no-response/) are in a separate guide.
 
-Urgency is the exception. If the date is close, switch to a call or a message straight away and leave the email gaps as they are.
+Urgency is the exception. If the date is close, switch to a call or a message straight away.
+
+<!-- cta -->
 
 ## When to follow up sooner
 
@@ -114,13 +121,15 @@ Urgency is the exception. If the date is close, switch to a call or a message st
 - **You know they are dealing with something hard.** Illness, bereavement or a crisis at work deserves more room. If you still need an answer, ask someone else on their team.
 - **You wrote at night.** Research on after-hours email suggests receivers assume more urgency than senders intend. In [eight experiments with about 4,000 participants](https://lbsresearch.london.edu/id/eprint/1928/), people overestimated how fast senders of non-urgent work email expected a reply, and a short note about expectations reduced that. Give an evening email the whole next day before you count at all.
 
+<!-- quote -->
+
 ## How to avoid the question next time
 
 The guessing starts because the first email had no date. Add one, with a reason, and tell the reader what happens next:
 
 > Could you send comments by Tuesday? I'm submitting the plan on Wednesday, and I'll check in on Tuesday morning if I haven't seen anything.
 
-Now the follow-up is expected. You told them it was coming, so it cannot feel like pressure from nowhere, and you do not need to decide anything on Tuesday. There is modest evidence for dates as well: in a [Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5), giving a deadline slightly raised the odds that people completed an electronic questionnaire (odds ratio 1.18). Surveys are a different setting, but the direction fits common sense.
+Now the follow-up is expected. You told them it was coming, and you have nothing left to decide on Tuesday. There is modest evidence for dates as well: in a [Cochrane review of randomized trials](https://doi.org/10.1002/14651858.MR000008.pub5), giving a deadline slightly raised the odds that people completed an electronic questionnaire (odds ratio 1.18). Surveys are a different setting, but the direction fits common sense.
 
 Then set the reminder as you send. In Gmail or new Outlook you can snooze the thread to your check-in date, and [email follow-up reminders](/blog/email-follow-up-reminders/) covers the other options. If you want to know what counts as a fair wait from the other side, see [reasonable email response times](/blog/email-response-time-expectations/).
 

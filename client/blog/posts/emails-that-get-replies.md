@@ -21,6 +21,11 @@ faq:
     a: "As short as it can be while still letting the person answer without asking you anything. For a simple request, that is often 50 to 125 words. Boomerang, an email add-on company, reported its best response rates in that range, though that is vendor data. Leave out details the reader does not need to decide."
   - q: "Why do people not reply to my emails?"
     a: "Common reasons are practical: the question was buried, several people received it and each assumed another would answer, or replying needed work they had no time for. Busy inboxes play a part too. In one large study, people who received more email replied to a smaller share of it, so silence is rarely personal."
+quote: "A 20-minute video task of mine once sat undone for months because I hadn't worked out what the steps were. A vague email does the same thing to whoever opens it. If I have to figure out what you want before I can answer, you've given me two jobs."
+cta:
+  heading: "You wrote a good email. Now see who answered"
+  text: "BearlyMail has a Follow Up view for threads where you are waiting on someone. Star a thread that matters and new replies on it come through immediately, even while other mail is held for later."
+  inline: "A deadline only helps if you notice when it passes. BearlyMail lists the threads where you are waiting on someone in one place, so an unanswered question does not vanish into Sent."
 ---
 
 The short version of how to write emails that get responses: write to one named person, ask one specific question in the first two lines, give a date with a reason, and make it possible to answer in a few words. The rest of the email should contain only what the reader needs to give that answer.
@@ -38,7 +43,7 @@ Here is the pattern:
 > Thanks,
 > Leo
 
-The sections below take each part in turn, with the evidence for it. Some of that evidence is good, some is thin, and I have marked which is which.
+If you have an email open now, move your question to line one and add the date. Those two changes take a minute. The rest of this guide covers the other parts and how good the evidence is for each.
 
 ## What does research say about emails that get replies?
 
@@ -51,13 +56,11 @@ There is very little research on ordinary work email. Most controlled trials ask
 | A deadline in the request | [Odds of response up by about 18%](https://doi.org/10.1002/14651858.MR000008.pub5) | Cochrane review of trials, electronic questionnaires |
 | Personalized materials | [Odds of response up by about 24%](https://doi.org/10.1002/14651858.MR000008.pub5) | Same review |
 
-An 18 percent rise in odds is modest. If 20 in 100 people would have replied without a deadline, that is about 23 in 100 with one. None of these techniques is magic, and they add up slowly.
+An 18 percent rise in odds is modest. If 20 in 100 people would have replied without a deadline, that is about 23 in 100 with one. Treat each technique as a small edge.
 
 ## Send it to one person, by name
 
-This has the clearest experimental support. In a [2005 study](https://doi.org/10.1207/s15324834basp2702_8), researchers emailed 400 graduate students asking for a library web address. Some were told they were the only person asked, others that 1, 14 or 49 other people had received the same request. Among those who thought few or no others were asked, 36 percent replied. Among those who thought many were, 14 percent did.
-
-When everyone can answer, everyone can assume someone else will. So:
+This is the largest effect in the table. The [2005 study](https://doi.org/10.1207/s15324834basp2702_8) asked students for something tiny, a library web address, and people who thought many others had been asked were still far less likely to reply. When everyone can answer, everyone can assume someone else will. So:
 
 - Put one person in the To line and use their name.
 - If you need answers from three people, send three emails, or give each person their own question.
@@ -88,6 +91,8 @@ After:
 
 If you have more than one question, number them. If you have more than three, you probably need a meeting, a document or separate emails.
 
+<!-- quote -->
+
 ## Make the reply almost effortless
 
 Work out what the shortest useful reply would be, then write the email so that reply is possible.
@@ -113,6 +118,8 @@ A default helps too, where you have the authority to act: "If I don't hear by We
 - "No rush on this. Any time this month is fine."
 
 The third one is also useful. In [eight experiments](https://lbsresearch.london.edu/id/eprint/1928/), people receiving non-urgent work emails assumed the sender wanted an answer sooner than the sender did, and a short note about expectations reduced that. Being honest when something can wait may also make your real deadlines more believable.
+
+<!-- cta -->
 
 ## Write a subject line that says what you need
 
@@ -140,7 +147,7 @@ For colleagues, the reason is usually obvious. For anyone else, spend one line o
 
 > I'm asking you because you ran the 2025 conference on a similar budget.
 
-Specific beats flattering. A sentence that could be pasted into any email does no work.
+If the sentence could be pasted into an email to anyone else, cut it.
 
 ## A template for an email that gets a response
 

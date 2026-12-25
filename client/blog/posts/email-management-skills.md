@@ -20,11 +20,16 @@ faq:
     a: "Say you open 40 new emails at 9 am. You archive 20 that need nothing, answer eight short ones, turn five into calendar tasks, forward three to the right colleague, and flag four where you are waiting on someone. That single pass uses triage, writing, delegation and follow-up."
   - q: "How can a beginner get better at email management?"
     a: "Start with triage. Twice a day, go through new mail from top to bottom and decide what each message needs before you answer the long ones. Do that for a week, then add one skill at a time: clearer subject lines, a list of replies you are waiting for, then set checking times."
+quote: "Flagging emails is easy, almost fun. Working through the ones I flagged is the actual job, and by then all the novelty has gone. So when someone tells me they're good at triage, I want to know what happened to the pile they made. A timer is what gets me through mine."
+cta:
+  heading: "Practice the judgment, hand off some sorting"
+  text: "BearlyMail does a first sort: a priority score from 0 to 100 for every email, and categories it learns from your mail. You still decide what to answer, what to drop and what deserves a phone call."
+  inline: "If follow-up is your weak spot, BearlyMail keeps the waiting list for you. Its Follow Up view shows threads where someone owes you a reply, and its Action view lists the emails you starred, by priority."
 ---
 
-Email management skills are the abilities that let you handle a steady flow of email without missing important messages or spending the day in your inbox. Six of them matter most: triage, clear writing, follow-up, organizing, time control and judgment. All six can be learned, and most people are already good at two or three.
+Email management skills are the abilities that let you handle a steady flow of email without missing important messages or spending the day in your inbox. Six of them matter most: triage, clear writing, follow-up, organizing, time control and judgment. All six can be learned.
 
-This guide explains what each skill looks like in practice, gives you a way to check your own, and shows how to describe them on a resume without resorting to "excellent communication skills". The six-part breakdown is our own way of organizing the subject and not an official framework.
+If you have five minutes, take the seven-question check below and pick one skill to practice this week. If you came for resume wording, skip to [the examples](#how-to-describe-email-management-skills-on-a-resume). The six-part breakdown is our own way of organizing the subject, not an official framework.
 
 ## The six email management skills
 
@@ -44,6 +49,8 @@ Triage means sorting before answering. Go through new mail once and give every m
 A common method is the four Ds. [Microsoft's own Outlook guidance](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) describes them: delete it, do it if it takes two minutes or less, delegate it, or defer it by flagging it for later.
 
 **Practice:** time a pass through 20 emails. Aim for a decision on each, even when the decision is "Thursday". The full method is in [email triage](/blog/email-triage/).
+
+<!-- quote -->
 
 ### 2. Clear writing
 
@@ -81,7 +88,7 @@ Be realistic about what it does. In [one study of 40 office workers](https://www
 
 ### 6. Judgment
 
-Judgment is the skill that software helps with least. It covers who to include, what not to put in writing, when to call, and when to wait an hour before pressing send.
+Judgment covers who to include, what not to put in writing, when to call, and when to wait an hour before pressing send.
 
 **Practice:** for one week, before each message to more than three people, ask who needs to act. Move everyone else to cc or take them off. The rules are in [CC and reply all etiquette](/blog/reply-all-and-cc-etiquette/).
 
@@ -99,9 +106,11 @@ Answer yes or no, thinking about the past two weeks.
 
 This is a quick prompt for reflection and has not been tested as an assessment. Look at the no answers, find the matching skill in the table above, and start there. If question 1 is a no, start with triage whatever else you answered.
 
+<!-- cta -->
+
 ## A four-week plan to build email management skills
 
-One skill at a time is easier to keep than a full overhaul.
+Change one thing a week, so you can tell what helped.
 
 **Week 1: triage.** Two passes a day, 15 minutes each. Decide on every new message. Do not worry about the old backlog.
 
@@ -113,11 +122,11 @@ One skill at a time is easier to keep than a full overhaul.
 
 Tie each practice to something that already happens: "When I sit down with my first coffee, I triage for 15 minutes." Plans in this if-then form help people follow through. A [meta-analysis of 94 tests](https://doi.org/10.1016/S0065-2601(06)38002-1) found a medium-to-large effect on reaching goals, although none of the tests concerned email and real-life effects may be smaller.
 
-If you miss a few days, pick up at the same week. Nothing here has to be done in 28 days.
+If you miss a few days, pick up at the same week.
 
 ## How to describe email management skills on a resume
 
-"Email management" in a skills list tells an employer very little. A line that names the inbox, the method and the result tells them a lot. Use this pattern:
+"Email management" in a skills list tells an employer very little. Name the inbox, the method and the result instead:
 
 > [Verb] + [what kind of inbox] + [method or tool] + [result you can explain]
 
@@ -126,27 +135,27 @@ These are invented examples to show the shape. Replace every detail with your ow
 | Role | Weak | Stronger |
 | --- | --- | --- |
 | Administrative assistant | Good at email | Managed a director's inbox in Outlook, sorting messages by urgency and drafting routine replies for approval |
-| Customer service | Handled customer emails | Answered customer enquiries from a shared inbox using reply templates, and escalated billing issues the same day |
+| Customer service | Handled customer emails | Answered customer inquiries from a shared inbox using reply templates, and escalated billing issues the same day |
 | Project coordinator | Strong communicator | Tracked supplier replies with a weekly waiting list and followed up on late items before deadlines |
-| Recent graduate | Organized and reliable | Ran the email account for a 60-member student society, including event enquiries and a monthly newsletter |
+| Recent graduate | Organized and reliable | Ran the email account for a 60-member student society, including event inquiries and a monthly newsletter |
 
 Three cautions. Only include a number you could explain if someone asks. Name the tools you have used, such as Gmail filters, Outlook rules or a shared mailbox, since those can be checked. And leave out email altogether if the job would assume it. For a senior role, "managed stakeholder communication across four departments" says more.
 
 ### How to answer "How do you manage a busy inbox?"
 
-Interviewers want to hear a process. A 30-second answer could go like this:
+Describe a process, in order. A 30-second answer could go like this:
 
 > "I go through new email at set times and sort it before I answer anything. Urgent items and quick replies get done then. Bigger ones go on my task list with a date. I keep a list of things I'm waiting for and check it twice a week. If something is truly urgent, I'd expect a call, and I'd agree on that with the team."
 
-Then add one real example of something you caught because of that process.
+Then add one real example: a missed deadline you spotted on your waiting list, or a complaint you answered the same morning because you sorted first.
 
 If the job is managing someone else's inbox, you need extra skills around access, confidentiality and drafting in another person's voice. See [email management for executive assistants](/blog/email-management-for-executive-assistants/).
 
 ## What skills will not fix
 
-Good technique has a ceiling. If your role produces more requests than one person can answer, sharper triage will show you the gap and leave it there. Team habits matter too: you can write perfect emails and still be copied on everything.
+If your role produces more requests than one person can answer, sharper triage will show you the gap and leave it there. Team habits matter too: you can write perfect emails and still be copied on everything.
 
-Tools can carry part of the load, particularly sorting and reminders, but you still need to check their work and make the decisions. And if email causes you real dread, or you avoid it for days, that is a different problem from a missing skill. [Email anxiety](/blog/email-anxiety/) is a better starting point.
+And if email causes you real dread, or you avoid it for days, that is a different problem from a missing skill. [Email anxiety](/blog/email-anxiety/) is a better starting point.
 
 ## Your first practice session
 

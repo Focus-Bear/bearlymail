@@ -11,7 +11,7 @@ takeaways:
   - "The study was about finding messages. It does not show that folders are useless for reminders or shared records."
   - "In an older study, about a third of people's folders held only one or two messages."
   - "Default to one archive plus search, and keep a folder only when it does a job that search cannot."
-  - "Learning four or five search operators will usually repay you faster than building a filing scheme."
+  - "Learning four or five search operators is a better first step than building a filing scheme."
 faq:
   - q: "Should I use email folders at all?"
     a: "Use a few, for jobs that search cannot do: a list of emails that need action, a list of things you are waiting for, and any set of messages you must keep together for legal, client or handover reasons. For general storage, one archive and a good search are enough for most people."
@@ -22,17 +22,20 @@ faq:
   - q: "What should I do with the folders I already have?"
     a: "Leave them. Old folders do no harm, and search covers the messages inside them. Stop adding to them, send new mail to a single archive, and hide or collapse the folder list if it bothers you. Reorganizing years of old email is likely to cost far more time than it ever returns."
 related: [email-folder-structure, gmail-search-operators, does-inbox-zero-work]
+quote: "Filing scratches the same itch as automating a tiny chore. It's very satisfying, and you can easily spend longer building the system than the job was ever going to take. Some things are quick enough that the sensible move is to leave them a bit messy."
+cta:
+  heading: "One archive, plus the few lists search cannot give you"
+  text: "BearlyMail sorts incoming email into categories it learns from your mail, so grouping does not cost you a decision per message. It works on top of Gmail, Outlook or Zoho Mail, and your old folders can stay as they are."
+  inline: "Search cannot tell you what you meant to do. BearlyMail covers that part with two views: Action, for the emails you star, and Follow Up, for threads where you are waiting on someone."
 ---
 
 On email folders vs search, the best evidence favors search. In a field study of 345 people, building complex folder structures did not make people more successful at finding old messages, while search and conversation threads did support better finding. For most mail, one archive and a decent search will serve you better than a filing scheme.
 
-Folders still have uses. They are good at jobs that have nothing to do with finding: reminding you, grouping records and sharing. This article goes through what the research tested, what it did not, and how to decide which folders to keep.
+Folders still earn a place for jobs that have nothing to do with finding: reminding you, keeping a full record and handing work over. If you want to know whether search is good enough for you, test it now. Think of three emails you had to dig for recently and try to find each one with a sender and one word.
 
 ## What the IBM study found about filing email
 
-The key paper has a memorable title: ["Am I wasting my time organizing email?"](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding) Steve Whittaker and colleagues at IBM Research published it in 2011.
-
-The team studied long-term users of an email program that offered search, folders, tags and conversation threads. It recorded what 345 people did when they went looking for a message they had seen before, covering more than 85,000 of those actions.
+The key paper is ["Am I wasting my time organizing email?"](https://research.ibm.com/publications/am-i-wasting-my-time-organizing-email-a-study-of-email-refinding), published in 2011 by Steve Whittaker and colleagues at IBM Research. The team studied long-term users of an email program that offered search, folders, tags and conversation threads. It recorded what 345 people did when they went looking for a message they had seen before, covering more than 85,000 of those actions.
 
 The published summary reports four things:
 
@@ -51,8 +54,6 @@ More importantly, the study measured finding messages again. It did not test whe
 
 ## Older research on email folders
 
-Two earlier studies add useful background.
-
 In 1996, [Whittaker and Sidner](https://www.chi1996.chistatic.hosting.acm.org/proceedings/papers/Whittaker/sw_txt.html) interviewed 20 office workers and looked closely at 18 of their mailboxes. They described three kinds of people:
 
 | Type | Behavior | Average inbox |
@@ -63,7 +64,7 @@ In 1996, [Whittaker and Sidner](https://www.chi1996.chistatic.hosting.acm.org/pr
 
 Frequent filing went with small inboxes. It was less clear that it created useful folders. On average, about 35 percent of a person's folders were what the authors called failed folders, holding only one or two messages. People with more folders also had more failed ones.
 
-You can probably check that in your own account. A folder called "Misc 2019" with two emails in it is a failed folder.
+Check your own account. A folder called "Misc 2019" with two emails in it is a failed folder.
 
 Ten years later, [Fisher and colleagues (2006)](https://doi.org/10.1145/1180875.1180922) examined 600 mailboxes at a technology company. Inboxes were about the same size as in 1996, but archives had grown roughly tenfold. They also found little sign of three neat types. Most people were somewhere in the middle.
 
@@ -71,11 +72,13 @@ Ever larger archives are one more reason to lean on search. A folder scheme that
 
 ## Why filing feels better than it performs
 
-These are our explanations, not findings from the studies above, but they may sound familiar.
+These are our explanations, not findings from the studies above.
 
 - **Filing has a visible result.** The inbox gets shorter and you feel organized. The cost, a few seconds and a small decision per message, is hard to notice.
 - **You file for the person you are today.** Months later you may remember the supplier's name, not that you filed the message under "Office move".
-- **Many messages fit in two places.** An invoice from a contractor on Project Birch could live under Invoices, the contractor or the project. When you search, that does not matter. When you browse folders, you have to guess which one you chose.
+- **Many messages fit in two places.** An invoice from a contractor on Project Birch could live under Invoices, the contractor or the project. Search finds it either way. In folders, you have to guess which one you chose.
+
+<!-- quote -->
 
 ## Email folders vs labels vs search
 
@@ -104,13 +107,13 @@ Keep a folder when it passes one of these tests.
 
 **A rule requires it.** Your employer or profession may set standards for keeping records. Those override any advice here.
 
-**A filter does the filing.** If newsletters skip the inbox and go straight to a Reading folder, the folder costs you nothing per message. That changes the calculation completely.
+**A filter does the filing.** If newsletters skip the inbox and go straight to a Reading folder, the folder costs you nothing per message.
 
 If a folder fails all five, you probably do not need it. For a small set that passes, see [the only email folders you need](/blog/email-folder-structure/).
 
-## How to rely on search with confidence
+<!-- cta -->
 
-Many people file because they do not trust search. A little practice changes that.
+## How to rely on search with confidence
 
 ### Useful Gmail searches
 
@@ -148,7 +151,7 @@ If search fails you more than once or twice, look at which messages it missed. T
 
 ## The short version
 
-Stop filing for the sake of finding. Keep folders that remind, protect or hand over. Archive everything else, and spend the ten minutes you would have used on sorting to learn four search operators. For systems that work well with a single archive, start with [Inbox Zero](/blog/inbox-zero/) or browse our [inbox systems](/blog/category/inbox-systems/) guides.
+Stop filing for the sake of finding. Keep folders that remind, protect or hand over. Archive everything else. Then spend five minutes on the table of searches above: run `from:`, `filename:pdf`, `older_than:` and a phrase in quotation marks against your own mail, so they come to mind when you need them. For systems that work well with a single archive, start with [Inbox Zero](/blog/inbox-zero/) or browse our [inbox systems](/blog/category/inbox-systems/) guides.
 
 ## Sources
 

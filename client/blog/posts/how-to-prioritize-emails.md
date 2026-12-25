@@ -7,7 +7,7 @@ keyword: how to prioritize emails
 keywords: [prioritize emails, email prioritization, which emails to answer first, email priority system]
 imageAlt: "Traffic lights showing amber and green under a sign with arrows pointing ahead and right"
 takeaways:
-  - "Rank by consequence first and deadline second. Who sent it and how long it takes only break ties."
+  - "Rank by consequence first and deadline second. Who sent it counts for less, and how long it takes only breaks ties."
   - "Score each open email 0 to 2 on consequence, deadline, sender and blocking. Six or more gets done today."
   - "Words like URGENT describe the sender's feelings. Look for a date and a consequence instead."
   - "If more than five emails score as top priority, the ranking has failed. Force an order among them."
@@ -23,15 +23,20 @@ faq:
     a: "Partly. Gmail marks messages as important using signals such as who you email and which messages you open, and Priority Inbox groups them at the top. Outlook's Focused Inbox separates likely important mail from bulk mail. Both learn from your corrections. Neither knows your deadlines, so you still make the final call."
   - q: "How many emails should be top priority each day?"
     a: "Keep it to about five. That is a working limit and not a research finding. If fifteen emails are all marked as today's work, you have a list and no order, and you will probably start with the easiest one. Pick the first five, then schedule or renegotiate the rest."
+quote: "I ended up with my own formula: time pressure times opportunity, divided by effort. Effort is in there because I need it. Without it, one enormous important job sits at the top of the list, glaring at me, and the small thing that would really help somebody never gets a look in."
+cta:
+  heading: "Start with the emails already in order"
+  text: "BearlyMail gives every email a priority score from 0 to 100, so the first ranking is done when you sit down. Anything at 75 or more comes through straight away. The rest waits for the delivery times you set."
+  inline: "Scoring seven emails by hand is quick. Scoring 70 is a chore. BearlyMail scores each message as it comes in, which leaves you to correct the order using what only you know: your deadlines, and who is stuck."
 ---
 
-How to prioritize emails, in one sentence: ask what happens if each one waits, and work on the ones where waiting does the most damage. Consequence comes first and deadline second. The sender's rank and the size of the job only settle ties. When everything looks urgent, a small score out of eight gets you to an order faster than rereading the list.
+How to prioritize emails, in one sentence: ask what happens if each one waits, and work on the ones where waiting does the most damage. Consequence comes first and deadline second. The sender's rank counts for less than most people think, and the size of the job only settles ties.
 
-This article gives you the four questions, the score, a worked example and the settings in Gmail and Outlook that can do some of the sorting before you arrive.
+When everything looks urgent, score each email out of eight using the four questions below. With practice it takes a few seconds per message, and it gives you an order you can defend when somebody asks why theirs is not done.
 
 ## Why everything in your inbox looks urgent
 
-Your inbox displays a message about a lunch order and a message about a lost contract in the same font, at the same size, in the order they arrived. The layout carries no information about importance, so you go by tone and recency. Both mislead.
+Your inbox displays a message about a lunch order and a message about a lost contract in the same font, at the same size, in the order they arrived. So you go by tone and recency, and both mislead.
 
 People also read urgency into messages that do not contain it. In eight experiments with 4,004 participants, most of them imagined scenarios about work email sent outside working hours, people who received non-urgent messages [overestimated how quickly the sender wanted an answer](https://lbsresearch.london.edu/id/eprint/1928/). We cover that study in the article on the [email urgency bias](/blog/email-urgency-bias/).
 
@@ -39,13 +44,13 @@ Volume makes it harder. Microsoft reported in 2025 that the average worker in it
 
 ## How to prioritize emails with four questions
 
-First remove what needs no action: newsletters, receipts, notifications, threads where you are only copied. Archive or delete them. That sorting pass is [email triage](/blog/email-triage/), and prioritizing gets much easier once it is done, because you are ranking 12 emails and not 60.
+First remove what needs no action: newsletters, receipts, notifications, threads where you are only copied. Archive or delete them. That sorting pass is [email triage](/blog/email-triage/). It might leave you ranking 12 emails in place of 60.
 
 For each email that is left, ask these in order.
 
 ### 1. What happens if I do nothing?
 
-This is the question that matters most. Finish the sentence "If I ignore this until Friday..." in plain words. "A customer stays locked out" is a real consequence. "Someone will be mildly curious" is not. If you cannot name a consequence, the email is low priority, whoever sent it.
+Finish the sentence "If I ignore this until Friday..." in plain words. "A customer stays locked out" is a real consequence. "Someone will be mildly curious" is not. If you cannot name a consequence, the email is low priority, whoever sent it.
 
 ### 2. When does that happen?
 
@@ -59,7 +64,9 @@ An email that blocks another person costs two people's time. A 30-second approva
 
 Sender matters, but later than most people place it. A customer, your manager or a close collaborator gets extra weight. A senior person's passing thought still ranks below a junior colleague's outage.
 
-Notice that effort is missing from the list. How long a reply takes affects when you do it, not how much it matters. Quick replies feel productive, and that is how a morning disappears into emails that nobody needed.
+Effort is missing from the list on purpose. How long a reply takes affects when you do it, not how much it matters. Rank by effort and a morning can disappear into quick replies that nobody needed.
+
+<!-- quote -->
 
 ## A 0-8 score for email prioritization
 
@@ -100,13 +107,15 @@ The order is now obvious: the login problem, the parts approval, then a slot on 
 
 Sorting by tone would have put the capital letters first. Sorting by rank would have put the director's article near the top.
 
+<!-- cta -->
+
 ## What to do when several emails tie for first
 
-If five or six emails all score seven or eight, use these tie-breakers in order:
+If five or six emails all score six or more, use these tie-breakers in order:
 
-1. **The earliest real deadline goes first.** Compare hours, not days.
+1. **The bigger consequence goes first.** If those match, take the earliest real deadline, and compare hours, not days.
 2. **Then the quickest to unblock.** If one takes three minutes and frees somebody, clear it before starting the one that takes an hour.
-3. **Then reply to the rest with a time.** "I have this and will send it by 3 p.m. tomorrow" takes 20 seconds. It changes the sender's day even though the work is not done.
+3. **Then reply to the rest with a time.** "I have this and will send it by 3 p.m. tomorrow" takes 20 seconds. The sender can plan around it even though the work is not done.
 4. **If they still collide, ask.** When two people with authority over you want the same hour, the choice is theirs. "I can finish A or B today. Which one?" is a fair question.
 
 If this happens every day, the problem is workload or expectations and no ranking method will fix it. That is a conversation with your manager, and [reasonable response times](/blog/email-response-time-expectations/) are a good place to start it.
@@ -121,7 +130,7 @@ No setting knows your deadlines. Several can separate probably-matters from prob
 
 **Outlook Focused Inbox.** It splits mail into Focused and Other based on the people and messages you interact with. If something lands in the wrong tab, right-click it, choose Move, and pick the option to always move that sender ([Microsoft Support](https://support.microsoft.com/en-us/outlook/mail/focused-inbox-for-outlook)). More in [Outlook Focused Inbox](/blog/outlook-focused-inbox/).
 
-**AI scoring.** Some newer clients rate each message for you. BearlyMail, which publishes this blog, gives every email a priority score from 0 to 100 and holds non-urgent mail for delivery at set times, while anything scoring 75 or more comes through immediately. As with any automatic ranking, check the low end now and then for mistakes. [How AI email prioritization decides](/blog/ai-email-prioritization/) explains what these systems look at.
+**AI scoring.** Some newer clients rate each message for you. As with any automatic ranking, check the low end once a week for mistakes. [How AI email prioritization decides](/blog/ai-email-prioritization/) explains what these systems look at.
 
 ## Where scoring does not help
 

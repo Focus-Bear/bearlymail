@@ -24,11 +24,16 @@ faq:
     a: "Default (tabs) suits people with a lot of promotional and social mail. Priority Inbox or Important first suits people whose mail is mostly from colleagues and clients. Multiple inboxes suits people who want action and waiting lists beside the inbox, though it can only be set up on a computer."
   - q: "How long does it take to organize Gmail?"
     a: "The setup in this guide takes roughly an hour: a few minutes for the inbox type, ten for labels, twenty for filters, and the rest for shortcuts and a first pass through the inbox. Clearing an old backlog is a separate job that you can do later with search and bulk actions."
+quote: "Flagging email is the fun part for me. Going back to do the flagged ones is the actual work, because all the novelty has worn off. A timer helps. It turns an endless list into something I only have to face until it rings."
+cta:
+  heading: "If staying organized is the hard part"
+  text: "BearlyMail works on top of Gmail with the lists built in: Triage for new mail, Action for starred to-dos and Follow Up for threads awaiting a reply. Non-urgent email arrives in batches at times you choose, which gives your daily passes a schedule."
+  inline: "Filters handle the mail you can predict. For the rest, BearlyMail gives every email a priority score from 0 to 100 on top of Gmail, including messages that match none of your rules."
 ---
 
-To organize Gmail, make five decisions in this order: choose one inbox type, create a small set of labels, add filters for predictable mail, turn on keyboard shortcuts, and commit to a short routine. That is how to organize Gmail so it stays tidy, because each piece removes a decision you would otherwise make by hand every day.
+Here is how to organize Gmail so it stays that way: choose one inbox type, create four labels, add filters for predictable mail, turn on keyboard shortcuts, and keep a short routine. Each piece removes a decision you would otherwise make by hand every day.
 
-The whole setup takes about an hour. You do not need to clear your backlog first. Set up the system, let it run on new mail, and deal with old mail later.
+The whole setup takes about an hour, and you do not need to clear your backlog first. Let the system run on new mail and deal with old mail later. If you only have five minutes now, create the `action` label and move the emails that need real work into it. That is the piece you will use most.
 
 ## The setup at a glance
 
@@ -39,7 +44,7 @@ The whole setup takes about an hour. You do not need to clear your backlog first
 | 3. Filters | Add five filters for predictable mail | 20 minutes |
 | 4. Archive habit | Stop filing, start archiving | 0 minutes |
 | 5. Shortcuts | Turn on keyboard shortcuts and Send & Archive | 5 minutes |
-| 6. Routine | Two short passes a day, one weekly tidy | Ongoing |
+| 6. Routine | Two or three short passes a day, one weekly tidy | Ongoing |
 
 Every menu path below comes from Google's own help pages, checked in December 2026. Gmail moves things around from time to time, so if a label on your screen differs slightly, look for the nearest match.
 
@@ -112,14 +117,16 @@ You can also select a message, click **More**, then **Filter messages like these
 | Receipts and invoices | `subject:(receipt OR invoice OR "order confirmation")` | Apply the label `receipts`, skip the inbox |
 | Tool notifications | `from:(notifications@github.com OR noreply@yourtool.example)` | Apply a label, skip the inbox |
 | Newsletters you want | `from:(newsletter@example.com OR digest@example.org)` | Apply the label `read-later`, skip the inbox |
-| Calendar responses | To: your address, Has the words: `invite.ics OR invite.vcs`, Has attachment checked | Apply a label, skip the inbox |
+| Calendar responses | To: your address, Has the words: `invite.ics OR invite.vcs`, Has attachment checked | Apply a label, keep in the inbox |
 | Key people | `from:(boss@example.com OR bigclient@example.com)` | Star it, Always mark it as important |
 
-The calendar recipe is [Google's own example](https://support.google.com/a/users/answer/9282734?hl=en). Replace the example addresses with real ones from your inbox.
+The calendar recipe is adapted from [Google's own example](https://support.google.com/a/users/answer/9282734?hl=en), which also skips the inbox. We suggest leaving that off, because the same search can match new invitations that need an answer. Replace the example addresses with real ones from your inbox.
 
-Two cautions. A filter that skips the inbox hides mail from you, so only use that action for mail you are sure can wait. And filters are literal: they match words and addresses, not meaning. A receipt filter will also catch an email from a colleague with the subject "Did you get my invoice?".
+Two cautions. A filter that skips the inbox hides mail from you, so only use that action for mail you are sure can wait. And filters are literal: they match words and addresses, not meaning. A receipt filter will also catch an email from a colleague with the subject "Did you get my invoice?". If paying or sending invoices is part of your job, take that word out.
 
 For a dozen recipes with exact queries, see [12 Gmail filters that sort your inbox for you](/blog/best-gmail-filters/).
+
+<!-- cta -->
 
 ## Step 4: Archive instead of filing
 
@@ -135,13 +142,13 @@ A workable rule:
 - **Delete** mail with no future value: expired offers, notifications about things you have already seen.
 - **Mute** group threads that no longer concern you. [Muted threads](https://support.google.com/mail/answer/16594169?hl=en&co=GENIE.Platform%3DDesktop) skip the inbox when new replies arrive, unless a message is sent only to you or you are added to To or Cc.
 
-The important shift is that nothing gets filed by hand. Mail either carries one of your working labels, because it is still live, or it is archived with no label at all, and search finds it later. A query such as `from:dana invoice older_than:6m` replaces a folder called "Dana / Invoices / 2026". The guide to [Gmail search operators](/blog/gmail-search-operators/) has the full list.
+Nothing gets filed by hand. Mail either carries one of your working labels, because it is still live, or it is archived with no label at all, and search finds it later. A query such as `from:dana invoice older_than:6m` replaces a folder called "Dana / Invoices / 2026". The guide to [Gmail search operators](/blog/gmail-search-operators/) has the full list.
 
 ## Step 5: Turn on shortcuts and Send & Archive
 
 Two settings make the routine faster. Check that both are on.
 
-**Keyboard shortcuts.** Go to **Settings** > **See all settings**, scroll to "Keyboard shortcuts", select **Keyboard shortcuts on**, and click **Save Changes**. With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), four keys cover most of a triage pass:
+**Keyboard shortcuts.** Go to **Settings** > **See all settings**, scroll to "Keyboard shortcuts", select **Keyboard shortcuts on**, and click **Save Changes**. With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), a handful of keys cover most of a triage pass:
 
 | Key | Action |
 | --- | --- |
@@ -172,6 +179,8 @@ Open the inbox at set times instead of leaving it open. For each message, make o
 
 Then work from the `action` label, not from the inbox.
 
+<!-- quote -->
+
 On whether fixed checking times lower stress, the research is mixed. In a two-week experiment with 124 adults, people [reported lower daily stress](https://psych.ubc.ca/news/checking-your-email-less-can-help-reduce-stress-new-study-by-phd-candidate-kostadin-kushlev/) in the week they were asked to check email three times a day. A separate study that logged 40 office workers [found no evidence that people who batched email were less stressed](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/Email20Duration20Camera20Ready20submission3-1.pdf), although batchers rated their own productivity higher on heavy email days. Treat set times as something to try, and keep them if they suit your job.
 
 ### Weekly: a ten-minute tidy
@@ -197,15 +206,13 @@ Filters, nested labels and label colors are documented for the computer only, so
 
 ## Where this setup falls short
 
-It is worth knowing the limits before you invest the hour.
-
 **Filters only know what you tell them.** They match senders and words. They cannot tell that an email from an unknown address is from a customer about to cancel, or that a message from your manager is a forwarded joke. Expect to adjust them.
 
 **Importance markers are a guess.** Gmail [predicts importance](https://support.google.com/mail/answer/186543?hl=en) from signals such as who you email and which messages you open and reply to. Those signals say little about a sender you have never dealt with, so check the rest of the inbox too.
 
 **Organization does not reduce volume.** A tidy inbox that receives 200 emails a day is still 200 emails. If volume is the real problem, unsubscribing and agreeing norms with your team will do more than labels. See [how to clean up your Gmail inbox fast](/blog/clean-up-gmail/) for the purge.
 
-**Some people need more structure than rules can give.** If you want mail ranked for you instead of sorted by rules you write, that is what AI email clients do. BearlyMail, for example, works on top of Gmail, gives each email a priority score from 0 to 100, and holds non-urgent mail for delivery in batches at times you choose. Gmail's own [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) is another route, though it is limited to the US, English and eligible paid plans at the time of writing (December 2026).
+**Some people need more structure than rules can give.** If you want mail ranked for you instead of sorted by rules you write, that is what AI email clients do. Gmail's own [AI Inbox](https://support.google.com/mail/answer/16845247?hl=en&co=GENIE.Platform%3DDesktop) takes a different route, listing suggested to-dos, and is limited to the US, English and eligible paid plans at the time of writing (December 2026).
 
 ## A one-hour plan
 

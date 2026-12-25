@@ -22,17 +22,16 @@ faq:
   - q: "Where does archiving fit into the 4 Ds?"
     a: "Treat archive as the gentle version of delete. Both mean that no action is needed. Delete messages you will never want again, such as expired promotions, and archive anything you might need to look up, such as receipts or decisions. If you hesitate over which to choose, archive and move on."
 related: [two-minute-rule-for-email, email-triage, only-handle-it-once]
+quote: "People would much rather hear a clear no from me than a hopeful maybe I never get to. So if I've put an email off a few times, the kind reply is usually the short one: I'm not going to do this, sorry, don't wait for me."
+cta:
+  heading: "Keep the fourth D from becoming a second inbox"
+  text: "BearlyMail gives deferred mail somewhere to go. Star an email and it lands in an Action view sorted by priority. Threads you have handed to someone else sit in Follow Up, so neither kind depends on your memory."
+  inline: "The 4 Ds do not say which deferred email comes first. BearlyMail scores every message from 0 to 100, so the ones you star for later are listed in priority order and not by the date they arrived."
 ---
 
 The 4 D's of email management are delete, do, delegate and defer. You open a message once, choose one of the four, and move to the next. Delete what you do not need, do what takes two minutes or less, delegate what belongs to someone else, and defer the rest to a specific time.
 
-The value is in the limit. With only four options, you spend less time wondering what to do with each message. The weak point is the last D, and most of this guide's practical advice is about keeping it from turning into a second inbox.
-
-## Where the 4 Ds come from
-
-Nobody can be confirmed as the inventor. In a [2005 post](https://learn.microsoft.com/en-us/archive/blogs/melissamacbeth/4-ds), Melissa MacBeth of Microsoft's Outlook team listed the same four and said many time management philosophies espouse them. She credited Sally McGhee, who wrote about getting organized with Outlook, with describing them especially well.
-
-Microsoft still teaches the rule. Its [best practices for Outlook](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) article tells readers to process each message with the four Ds, and gives the goal as reducing the number of times you touch each message. You may also meet variants, such as do, dump, delay and delegate. The logic is the same.
+Having only four options is what makes it quick. The method tends to break in two places: delegated and deferred mail disappears unless you write down who has it or when you will do it. So each of those steps below comes with a record to keep, and the last section has a ten-minute version to try on your next 20 emails.
 
 ## The 4 D's of email management, one by one
 
@@ -42,11 +41,11 @@ Delete covers everything that asks nothing of you and will not be needed again: 
 
 If you might need to look something up later, archive it. Archiving counts as this D too, because the decision is the same: no action required. In Gmail, [deleted mail stays in Trash for up to 30 days](https://support.google.com/mail/answer/7401?hl=en) before it is removed for good, so a mistaken delete is recoverable for a while. Our guide to [archive vs delete](/blog/archive-vs-delete-email/) has rules for the unclear cases.
 
-One upgrade makes this D much more powerful. When you delete the third message in a row from the same sender, unsubscribe or create a filter. Then the next one never needs a decision.
+When you delete the third message in a row from the same sender, unsubscribe or create a filter. The fourth one then never needs a decision.
 
 ### Do: can I finish this in two minutes?
 
-If the email needs a short action, take it now. Confirm the time, approve the expense, send the file. Microsoft's guidance uses two minutes as the cutoff, the same figure David Allen uses in Getting Things Done.
+If the email needs a short action, take it now. Confirm the time, approve the expense, send the file. [Microsoft's Outlook guidance](https://support.microsoft.com/en-us/office/best-practices-for-outlook-f90e5f69-8832-4d89-95b3-bfdf76c82ef8) uses two minutes as the cutoff, the same figure David Allen uses in Getting Things Done.
 
 Two limits keep this D honest:
 
@@ -55,7 +54,7 @@ Two limits keep this D honest:
 
 ### Delegate: is this really mine?
 
-Forward the message to the right person with enough context to act on it. A useful delegation has three parts: what you need, by when, and what to do if there is a problem. For example:
+Forward the message to the right person with enough context to act on it. Say what you need, by when, and what to do if there is a problem:
 
 > Hi Priya, could you send Marcus the updated price list by Thursday? The thread below has his questions. If the new prices are not approved yet, let me know and I will tell him.
 
@@ -65,11 +64,13 @@ Then record it. A forwarded email with no record depends on your memory. Move th
 
 Defer is for work that is yours and takes longer than two minutes. Microsoft's version is to flag it for later, and it counts long reading as deferrable too.
 
-A flag alone is a weak plan. Lab experiments by [Masicampo and Baumeister (2011)](https://pubmed.ncbi.nlm.nih.gov/21688924/) found that unfinished goals intruded on people's thinking until they made a specific plan for them. Those were students doing lab tasks, but the lesson carries over well enough: write down the next step and the day. "Draft answer to the audit questions, Wednesday 10:00" is a deferral. A red flag among 60 red flags is a pile.
+A flag alone is a weak plan. Lab experiments by [Masicampo and Baumeister (2011)](https://pubmed.ncbi.nlm.nih.gov/21688924/) found that unfinished goals intruded on people's thinking until they made a specific plan for them. Those were students doing lab tasks, so treat it as a hint about email and not proof. The habit it suggests is cheap: write down the next step and the day. "Draft answer to the audit questions, Wednesday 10:00" is a deferral. A red flag among 60 red flags is a pile.
+
+<!-- cta -->
 
 ## The decision order
 
-The name of the method lists the Ds in no particular order. In practice, sequence matters, because the first questions remove the most mail for the least effort.
+Ask the questions in this sequence. The first ones usually remove the most mail for the least effort.
 
 1. **Is any action needed?** No: delete or archive.
 2. **Am I the right person?** No: delegate, and log it under Waiting.
@@ -79,8 +80,6 @@ The name of the method lists the Ds in no particular order. In practice, sequenc
 Asking "is it mine?" before "is it quick?" is deliberate. Otherwise you become the person who does everyone's two-minute jobs.
 
 ## Worked examples
-
-Here is how the four questions play out on a typical batch of messages.
 
 | Email | Decision | What you actually do |
 | --- | --- | --- |
@@ -92,11 +91,13 @@ Here is how the four questions play out on a typical batch of messages.
 | Long thread where you are in Cc | Delete (archive) | Skim the last message, archive |
 | Your manager asks for figures by tomorrow | Defer | Put it on today's Action list, first after lunch |
 
-Two things are worth noticing. The proposal gets a quick reply as well as a deferral, which buys you time and stops a chasing email. And the manager's request is still deferred, even though it is urgent. Deferring means doing it outside the email pass. It can mean in 20 minutes.
+The proposal gets a quick reply as well as a deferral, so the sender has no reason to chase you. The manager's request is deferred even though it is urgent, because deferring only means doing it outside the email pass. That can be 20 minutes from now.
 
 ## Where the 4 Ds fall down
 
-**Defer grows without limit.** Nothing in the method tells you to look at deferred mail again. Add two habits: a daily look at the Action list and a weekly clean-out. When something has been deferred three times, decide whether you will ever do it. If you will not, say so to the sender.
+**Defer grows without limit.** Nothing in the method tells you to look at deferred mail again. Look at the Action list daily and clean it out weekly. When something has been deferred three times, decide whether you will ever do it. If you will not, tell the sender: "I am not going to get to this, so please go ahead without me."
+
+<!-- quote -->
 
 **There is no D for priority.** The rule sorts by what a message needs, and says nothing about which deferred item comes first. If you have 15 deferred emails, you need another tool. [How to prioritize emails](/blog/how-to-prioritize-emails/) offers a simple scoring shortcut.
 
@@ -104,11 +105,17 @@ Two things are worth noticing. The proposal gets a quick reply as well as a defe
 
 **"Read this" does not fit neatly.** Newsletters and reports are neither quick nor urgent. Send them to a reading folder that you are allowed to empty without guilt.
 
-**It assumes you can process in sessions.** If you work through the four Ds on each message as it lands, you get tidy handling and constant interruption. Microsoft suggests reading email as little as once in the morning and once at the end of the day. That is too strict for many jobs, but two or three set times is a reasonable place to start.
+**It assumes you can process in sessions.** If you work through the four Ds on each message as it lands, you get tidy handling and constant interruption. Microsoft suggests reading email as little as once in the morning and once at the end of the day. That is too strict for many jobs. Try two or three set times.
+
+## Where the 4 Ds come from
+
+There is no confirmed inventor. In a [2005 post](https://learn.microsoft.com/en-us/archive/blogs/melissamacbeth/4-ds), Melissa MacBeth of Microsoft's Outlook team listed the same four and said many time management philosophies espouse them. She credited Sally McGhee, who wrote about getting organized with Outlook, with describing them especially well.
+
+Microsoft still teaches the rule in its Outlook guidance, and gives the goal as reducing the number of times you touch each message. You may also meet variants, such as do, dump, delay and delegate.
 
 ## 4 Ds, Inbox Zero and GTD: how they differ
 
-The 4 Ds are a decision rule for a single message. They do not tell you when to check email or how to review your lists. That is why they combine well with fuller systems.
+The 4 Ds are a decision rule for a single message. They do not tell you when to check email or how to review your lists, so they combine well with fuller systems.
 
 - [Inbox Zero](/blog/inbox-zero/) is usually described with five actions, splitting "respond" from "do", and adds the goal of emptying the inbox on a regular rhythm.
 - [Getting Things Done for email](/blog/getting-things-done-email/) uses very similar decisions, then adds Action and Waiting For folders and a review habit.

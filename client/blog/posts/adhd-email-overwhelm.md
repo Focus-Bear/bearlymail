@@ -23,11 +23,16 @@ faq:
     a: "There is no researched ideal length. Twenty minutes works for a rescue because it is short enough to start and long enough to find the important senders. If 20 feels impossible, do 10. The rule that matters is a fixed end point decided before you open the inbox, so the task has an edge."
   - q: "When should I get professional help for email overwhelm?"
     a: "If avoidance of email is costing you work, money or relationships, or it comes with persistent anxiety or low mood, talk to a doctor or a clinician who knows adult ADHD. Structured skills programs and cognitive behavioral therapy have trial evidence in adults with ADHD. An email routine can sit alongside that support and does not replace it."
+quote: "When it all gets too much, I start switching tasks every five minutes and finish none of them. It feels busy, which is the trap. Pushing on doesn't fix it. A short walk around the block with a piece of paper does, or ten minutes on a timer with exactly one job."
+cta:
+  heading: "Start tomorrow with the sorting already done"
+  text: "BearlyMail gives every email a priority score from 0 to 100, sorts mail into categories it learns from your inbox, and shows what is new in one Triage view. The hunt for people who need you starts from a ranked list."
+  inline: "The rescue gets you through today. To slow the refill, BearlyMail holds non-urgent email and brings it in as a batch at two to four set times a day, instead of one message at a time."
 ---
 
 When ADHD email overwhelm has you staring at a full inbox and doing nothing, the way out is to stop trying to clear it. Set a timer for 20 minutes, sort by sender, and put what you find into three piles: needs me this week, can wait, and never needed me. Then stop when the timer rings.
 
-That is the whole plan. The rest of this article gives you the minute-by-minute version, the wording for a holding reply, and an honest account of where the plan runs out.
+If even that sounds like a lot, archive every newsletter from one sender now. It takes under a minute and it is the first step of the plan.
 
 This is general information, not medical advice. If you have questions about ADHD diagnosis or treatment, talk to a qualified clinician.
 
@@ -35,18 +40,20 @@ This is general information, not medical advice. If you have questions about ADH
 
 An inbox is a list of other people's requests in the order they happened to arrive. To do anything with it you have to hold several items in mind, rank them, pick one and start. Those are executive functions, and a [meta-analysis of 83 studies](https://pubmed.ncbi.nlm.nih.gov/15950006/) found that groups with ADHD score moderately lower on them on average, most consistently on planning, working memory, vigilance and response inhibition.
 
-Two cautions belong with that finding. Most of the studies involved children and adolescents, and the authors concluded that these weaknesses do not appear in everyone with ADHD. So the fair statement is that many adults with ADHD find sorting and starting harder than their colleagues do. It is not a universal rule.
+Most of those studies involved children and adolescents, and the authors concluded that these weaknesses do not appear in everyone with ADHD. If sorting and starting are the hard part for you, though, an inbox asks for both at once.
 
 There is an emotional side as well. A [meta-analysis of 13 studies](https://pubmed.ncbi.nlm.nih.gov/32164655/) found that adults with ADHD report substantially more difficulty regulating emotions than adults without it. An inbox full of possible criticism, forgotten promises and unknown demands can set that off. If that part is the main problem for you, [ADHD and email anxiety](/blog/adhd-email-anxiety/) goes deeper, and [ADHD email paralysis](/blog/adhd-email-paralysis/) covers the frozen feeling at the moment of starting.
 
-One piece of research points toward the fix. In a [workplace study by Barley and colleagues](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906), time spent on email was linked to feeling overloaded, yet getting through more email was linked to feeling better able to cope. It was one organization and the data are correlational, but it fits a common experience: a small amount of visible progress changes how the inbox feels long before it is empty.
+One piece of research points toward the fix. In a [workplace study by Barley and colleagues](https://econpapers.repec.org/RePEc:inm:ororsc:v:22:y:2011:i:4:p:887-906), time spent on email was linked to feeling overloaded, yet getting through more email was linked to feeling better able to cope. It was one organization and the data are correlational, but it is a reason to aim for a little visible progress and leave empty for another day.
+
+<!-- quote -->
 
 ## Before you start: two minutes of setup
 
 The rescue works because it removes decisions. Make these before you open your inbox.
 
 1. **Pick the stop time.** Twenty minutes. Use a timer you can see, such as a kitchen timer or the one on your phone placed face up. Meta-analyses find that people with ADHD are, on average, [less accurate at judging short time intervals](https://pubmed.ncbi.nlm.nih.gov/34923055/), and adult research is still thin, so treat a visible timer as a cheap precaution, not a prescription.
-2. **Pick the question.** For this session the only question is: "Who needs something from me this week?" You are not replying, filing or unsubscribing.
+2. **Pick the question.** For this session the only question is: "Who needs something from me this week?" Apart from one holding reply at the end, you are not replying, filing or unsubscribing.
 3. **Get paper and a pen.** You will write down three things at the end. Paper keeps you out of another app.
 4. **Close everything else.** One window, one inbox.
 
@@ -80,7 +87,7 @@ Look at what you flagged. Choose the three with the nearest deadline or the high
 
 > Dana, budget numbers: reply with the Q1 figures, Tuesday 10:00.
 
-The day and time matter. [Lab experiments by Masicampo and Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished task can stop it intruding on your attention, even before the task is done. Those were student participants doing lab tasks, not adults with ADHD managing inboxes, so treat it as a reasonable bet. Put the three time slots in your calendar before the session ends.
+The day and time matter. [Lab experiments by Masicampo and Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/) suggest that making a specific plan for an unfinished task can stop it intruding on your attention, even before the task is done. Those were student participants doing lab tasks, not adults with ADHD managing inboxes, so treat it as a reasonable bet. If you flagged fewer than three, write down what you have. Put the time slots in your calendar before the session ends.
 
 ### Minutes 18 to 20: send one holding reply
 
@@ -91,6 +98,8 @@ Pick the flagged email that worries you most and send two sentences:
 A holding reply does not finish the task. It tells the other person the message landed and gives you a date you chose. If you have fallen far behind with several people, [how to recover from not responding](/blog/adhd-not-responding-to-emails/) has fuller repair scripts.
 
 When the timer rings, stop. Close the inbox.
+
+<!-- cta -->
 
 ## The three piles at a glance
 
@@ -106,7 +115,7 @@ If you are unsure which pile a message belongs in, put it in "can wait". The res
 
 If the session is going well, it is tempting to keep going for two hours. Sometimes that works out. It also turns "check email" back into an open-ended task, and open-ended tasks are hard to start tomorrow.
 
-A fixed end keeps the next session cheap. Before you close the inbox, decide when that session is and tie it to something that already happens: "After I pour my coffee tomorrow, I set the timer for 20 minutes." Psychologists call this an if-then plan, and a [review of the research](https://doi.org/10.1037/0003-066X.54.7.493) found that tying an action to a cue helps people get started. The reviewer was the psychologist who developed the idea, and the work was not about ADHD. It has not been shown specifically for adults with ADHD, so judge it by whether it works for you.
+A fixed end keeps the next session cheap. Before you close the inbox, decide when that session is and tie it to something that already happens: "After I pour my coffee tomorrow, I set the timer for 20 minutes." Psychologists call this an if-then plan, and a [review by the researcher who developed the idea](https://doi.org/10.1037/0003-066X.54.7.493) found that tying an action to a cue helps people get started. It has not been shown specifically for adults with ADHD, so judge it by whether it works for you.
 
 ## Where this plan does not work
 
@@ -114,8 +123,6 @@ A fixed end keeps the next session cheap. Before you close the inbox, decide whe
 - **Legal, tax and medical correspondence.** Sender names can be unfamiliar and the cost of a miss is high. Search for those specific senders before you archive in bulk.
 - **Very large backlogs.** Twenty minutes finds this week's fires in an inbox of 10,000. It does not reset the inbox. For that, see the [shame-free reset for unread email](/blog/adhd-unread-emails/).
 - **When the feeling is the main problem.** If opening the inbox brings panic or dread no matter how small the task, the plan may help you start, but the pattern deserves attention of its own.
-
-Software can do part of the sorting. BearlyMail, for example, gives every email a priority score from 0 to 100 and shows new mail in a Triage view, which shortens the "find the people" step. Your existing email app's search and sort will get you through a rescue without anything new.
 
 ## When to get more help
 

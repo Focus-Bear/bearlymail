@@ -14,8 +14,7 @@ export function escapeHtml(text) {
 export function slugifyHeading(text) {
   return text
     .toLowerCase()
-    .replace(/<[^>]+>/g, '')
-    .replace(/&[a-z#0-9]+;/g, '')
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
@@ -42,9 +41,10 @@ export function renderMarkdown(markdown) {
     renderer: {
       heading({ tokens, depth }) {
         const html = this.parser.parseInline(tokens);
-        const id = uniqueId(slugifyHeading(html), usedIds);
+        const text = this.parser.parseInline(tokens, this.parser.textRenderer);
+        const id = uniqueId(slugifyHeading(text), usedIds);
         if (depth === HEADING_LEVEL_FOR_TOC) {
-          tocEntries.push({ id, text: html.replace(/<[^>]+>/g, '') });
+          tocEntries.push({ id, text });
         }
         return `<h${depth} id="${id}">${html}</h${depth}>\n`;
       },

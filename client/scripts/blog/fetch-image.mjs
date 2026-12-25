@@ -10,8 +10,9 @@
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+
+import { JSDOM } from 'jsdom';
 
 import { ALLOWED_IMAGE_LICENSES, CREDITS_DIR, IMAGE_EXTENSION, IMAGES_DIR } from './config.mjs';
 
@@ -37,14 +38,8 @@ const RETRYABLE_ERROR_PATTERN = /busy|ratelimit|maxlag/i;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-function stripHtml(html = '') {
-  return html
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
+function htmlToText(html = '') {
+  return JSDOM.fragment(html).textContent.replace(/\s+/g, ' ').trim();
 }
 
 async function callCommons(params) {
@@ -87,10 +82,10 @@ function toCandidate(page) {
     thumbWidth: info.thumbwidth,
     thumbHeight: info.thumbheight,
     pageUrl: info.descriptionurl,
-    license: stripHtml(metadata.LicenseShortName?.value),
+    license: htmlToText(metadata.LicenseShortName?.value),
     licenseUrl: metadata.LicenseUrl?.value ?? '',
-    author: stripHtml(metadata.Artist?.value).replace(WIKI_USER_PREFIX_PATTERN, '') || 'Unknown author',
-    description: stripHtml(metadata.ImageDescription?.value),
+    author: htmlToText(metadata.Artist?.value).replace(WIKI_USER_PREFIX_PATTERN, '') || 'Unknown author',
+    description: htmlToText(metadata.ImageDescription?.value),
   };
 }
 
@@ -152,10 +147,10 @@ async function lookUp(title) {
   return candidate;
 }
 
-async function download(url, destination) {
+async function download(url) {
   const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
   if (!response.ok) throw new Error(`Download failed (${response.status}) for ${url}`);
-  fs.writeFileSync(destination, Buffer.from(await response.arrayBuffer()));
+  return Buffer.from(await response.arrayBuffer());
 }
 
 async function pick(slug, title) {
@@ -173,11 +168,9 @@ async function pick(slug, title) {
 
   fs.mkdirSync(IMAGES_DIR, { recursive: true });
   fs.mkdirSync(CREDITS_DIR, { recursive: true });
-  const downloadPath = path.join(os.tmpdir(), `blog-hero-${slug}${path.extname(candidate.thumbUrl) || '.jpg'}`);
   const imagePath = path.join(IMAGES_DIR, `${slug}${IMAGE_EXTENSION}`);
-  await download(candidate.thumbUrl, downloadPath);
-  execFileSync('cwebp', ['-quiet', '-q', String(WEBP_QUALITY), downloadPath, '-o', imagePath]);
-  fs.rmSync(downloadPath);
+  const originalImage = await download(candidate.thumbUrl);
+  execFileSync('cwebp', ['-quiet', '-q', String(WEBP_QUALITY), '-o', imagePath, '--', '-'], { input: originalImage });
 
   const credit = {
     title: candidate.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, ''),

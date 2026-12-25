@@ -5,7 +5,7 @@ date: 2026-12-25
 category: email-overload
 keyword: how to stay on top of emails
 keywords: [keep up with emails, how to deal with emails, weekly email review, daily email routine]
-imageAlt: "Three-month office wall calendar with a red marker frame around one day in the middle month"
+imageAlt: "An open paper planner on a wooden desk, showing a monthly calendar with a few handwritten notes"
 takeaways:
   - "Staying on top of email means every message that needs you has a next step. It does not mean an empty inbox."
   - "Run three layers: short daily sessions, one weekly review, and a bare-minimum version for bad weeks."

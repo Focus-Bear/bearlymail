@@ -107,7 +107,7 @@ Use that as the template. An automatic reply is reasonable when all of these are
 
 Nothing on that list needs AI. An ordinary automatic reply with fixed wording is enough.
 
-We hold our own product to the same list. Once you switch on BearlyMail's auto-responder, it sends templates you have set, at most once a week to each person. Make sure yours say that the reply is automatic. An extra option lets AI answer common questions, using a Q&A list that you add. That goes further than we advise here, so if you use it, have the replies saved as drafts and check them first.
+We hold our own product to the same list. Once you switch on BearlyMail's auto-responder, it writes replies from templates you have set and saves them as drafts for you to send. You can let it send them itself, but only to people you know, and at most once a week to each person. Make sure your templates say that the reply is automatic. An extra option lets AI answer common questions, using a Q&A list that you add. That goes further than we advise here, so if you use it, have the replies saved as drafts and check them first.
 
 Consider what happens without those limits. In *Moffatt v. Air Canada* (2024), a British Columbia tribunal held the airline [liable for wrong information its website chatbot gave a customer](https://barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot/) about bereavement fares. The airline had argued that the chatbot was a separate entity. The tribunal did not accept that. It was a website chatbot (reportedly not even an AI-based one), and the decision comes from one province, so do not read it as a general legal rule. The practical lesson travels well enough: expect to be held to what your software tells people.
 

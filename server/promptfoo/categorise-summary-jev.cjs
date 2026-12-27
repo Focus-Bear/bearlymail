@@ -1,9 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const YAML = require('yaml');
+const YAML = require('js-yaml');
 
 // Reuse every production regression and assertion; do not maintain a friendlier Jev-only dataset.
-const baseline = YAML.parse(fs.readFileSync(path.join(__dirname, 'categorise-summary.yaml'), 'utf8'));
+const baseline = YAML.load(fs.readFileSync(path.join(__dirname, 'categorise-summary.yaml'), 'utf8'));
 module.exports = {
   ...baseline,
   description: 'Jev Choice vs Gemini: unchanged categorisation regressions, with separate generation tests',

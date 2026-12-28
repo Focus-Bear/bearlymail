@@ -1187,6 +1187,9 @@ is the only way those fixes reach you.
 26. **A new way to send Gmail that queues the send itself must check the `gmail_send` grant before it queues**,
     as `mcp-send-tools.service.ts` does (#430): `@RequireGooglePermission` only guards interactive endpoints.
 
+Items 27 to 33 are in [.claude/rules/more-recurring-mistakes.md](.claude/rules/more-recurring-mistakes.md). Claude
+Code loads that file when you open a `.ts` file in `server/src`, or a `.ts` or `.tsx` file in `client/src`.
+
 ---
 
 ## Working in Isolated Git Worktrees (AI assistants)

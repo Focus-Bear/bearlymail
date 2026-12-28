@@ -211,7 +211,7 @@ Our own product is one of the apps that replace the screen. BearlyMail runs in y
 
 **How do you check what was set aside?** Choose "Show all" in the Priority filter. If something is still waiting in Action or Follow Up, it asks for 30 presses of a button first, or for you to say out loud that you want the distraction. We did that on purpose. Mail that is held for a later delivery isn't on that list yet. You can see it in Gmail or Outlook, where nobody asks you for anything.
 
-**What would you still have on April 2?** Your mail, in the mailbox it is in now, and whatever you archived would be archived there too. Your stars too, because we copy them across. You would lose the scores and your private notes, so don't let a note here be the only record of a promise.
+**What would you still have on April 2?** Your mail, in the mailbox it is in now, and whatever you archived would be archived there too. Your stars too, as stars in Gmail or as High importance in Outlook. You would lose the scores and your private notes, so don't let a note here be the only record of a promise.
 
 There is no phone app, and nothing makes a sound when something urgent arrives. Google, OpenAI, Amazon and TypeSafe AI process your email to rank and summarize it, and [our privacy page](/privacy) has the details.
 

@@ -191,7 +191,7 @@ BearlyMail is our own product. It is an email client that runs in the browser an
 
 1. **Open email at a planned time.** Set your deliveries for 10:00 and 3:00, and mail that isn't urgent waits for them. A score of 75 or more, or something time-critical, gets an email in early. BearlyMail never buzzes, on a phone, a watch or anywhere else. Your Gmail or Outlook app still will, until you switch that off there.
 2. **Remove first, answer second.** New mail is grouped by category. Archive All takes out the newsletters together and then the tool notices, and for a single message you press E, then Y.
-3. **Ask the two questions.** A summary of the thread helps you with the first, and a drafted reply with the second. For "Can you resend the contract?" that leaves you attaching the file. An email that needs longer gets a star, and it moves to Action.
+3. **Ask the two questions.** A summary of the thread helps you with the first, and a drafted reply with the second. For "Does Thursday at 10 work?" that leaves you checking the draft and pressing send. An email that needs longer gets a star, and it moves to Action.
 4. **Cap the quick replies.** You bring the timer. When it rings, star what is left, and it waits in Action for the second round.
 5. **Finish completely.** Once you press send, the thread leaves your list. If you need an answer, "Expect a reply within" is already set to 48 hours, and the thread shows up in Follow Up if none has come by then. Before anything goes out, BearlyMail looks for a tone that might land badly and a weekday that doesn't match its date.
 

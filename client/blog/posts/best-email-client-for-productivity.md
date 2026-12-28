@@ -170,7 +170,7 @@ BearlyMail is our own tool, made for two rows of the first table, sorting and ti
 
 **The invoice query she found two days late.** She stars it, and it moves to Action, where the most pressing thread is on top. A summary is there when she opens it, and a suggested answer when she presses Reply. If the answer depends on her bookkeeper, she snoozes the thread until "Fri 10am".
 
-**The proposal nobody chased.** She sends it as a reply to the client's last email and sets "Expect a reply within" to 3 days. If they pass in silence, the thread turns up in Follow Up, and BearlyMail can draft the polite nudge.
+**The proposal nobody chased.** She asks the client about it in a reply and sets "Expect a reply within" to 3 days. If they pass in silence, the thread turns up in Follow Up, and BearlyMail can draft the polite nudge.
 
 **The cc'd thread that broke up a workshop.** Her deliveries are set for 9:00, 1:00 and 4:00, so a discussion that starts at 10:00 waits for the 1:00 batch. A client who cancels that afternoon's session is another matter. That email is there within minutes, marked "Urgent - delivered early", and she sees it if she opens BearlyMail in the coffee break.
 

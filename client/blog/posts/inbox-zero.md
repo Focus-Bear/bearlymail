@@ -199,7 +199,7 @@ Our founder uses the same picture for the inbox he used to have: "My inbox was a
 
 **Before the pass.** You set the delivery times once, say 9:30, 1:00 and 4:30. Mail that isn't urgent is held until then, and a bar at the top shows when the next batch is due. Email that scores 75 or more, and time-critical mail such as a same-day cancellation, comes in between passes.
 
-**18 that need nothing.** New mail lands in Triage, grouped by category, so the tool notifications are one click on Archive All. A stray newsletter takes two keys, E and then Y. Everything you archive leaves your normal inbox too, and nothing is deleted.
+**18 that need nothing.** New mail lands in Triage, grouped by category, so Archive All takes out the tool notifications together. A stray newsletter takes two keys, E and then Y. Everything you archive leaves your normal inbox too, and nothing is deleted.
 
 **6 quick answers.** Open a thread, press Reply, and you get a drafted answer. Fix what's wrong with it and press send. If the tone might land badly, or a weekday doesn't match its date, you hear about it before the customer does.
 

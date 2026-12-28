@@ -121,7 +121,7 @@ After two unanswered follow-ups, put the effort into a different route instead o
 
 Urgency is the exception. If the date is close, switch to a call or a message straight away.
 
-> It is easier to leave someone alone when you can't see the thread. With Gmail or Microsoft 365, BearlyMail takes it off your list when you send a reply, and brings it back when they have answered or your date has passed. [Try BearlyMail free](/login)
+> It is easier to leave someone alone when you can't see the thread. With Gmail or Microsoft 365, BearlyMail takes it off your list when you send a reply, and shows it under Follow Up if your date passes without an answer. [Try BearlyMail free](/login)
 
 ## Two awkward cases
 

@@ -174,16 +174,16 @@ Every email in our own product wears a badge such as "High Priority (42)". Bearl
 
 | Signal | What it does to the score | What you can change |
 | --- | --- | --- |
-| Who sent it | Someone on your VIP list adds 25 points. A senior job title, such as director, adds 15 | Your VIP list |
+| Who sent it | Someone on your VIP list adds 25 points | Your VIP list |
 | What it says | The AI rates how urgent it is. An angry or upset email can gain up to 30 points. Newsletters score lower | What you call urgent |
-| How you've behaved | An email you have read and not starred loses 15. Give one sender your top star twice, and they join the VIP list | What you star |
+| How you've behaved | An email you have read and not starred loses 15. Once two emails from one sender carry your top star, that sender joins the VIP list | What you star |
 | What you've told it | The AI rates how closely the email fits your goals and projects | The goals and projects you name at setup |
 
 You change the list and your idea of urgent under Settings, Guide Our AI. Now take the cancellation notice from the top of this page. If an upset customer on your VIP list wrote it, those two facts alone can add 55 points. The webinar invitation has nobody to speak for it.
 
 **There are two lines.** An email that reaches 75 comes through within minutes, and so does time-critical mail, such as word that this afternoon's meeting is off. The rest waits for the next of two to four deliveries a day, at times you pick. After that, the screen opens on whatever scored 30 or more, and the Priority filter brings up the rest. The 75 is fixed. To get a sender across it, change what's in the right-hand column.
 
-**It will get some wrong.** A stranger's first email has only its wording to go on, and a "Head of Partnerships" with something to sell collects 15 points for seniority like anyone else. Click the badge to see what was counted, and use the form there to correct it, because it learns from that. Or block the sender, which settles the matter.
+**It will get some wrong.** A stranger's first email has only its wording to go on, so a "Head of Partnerships" whose offer ends tonight may rank higher than you'd like. Click the badge to see what was counted, and use the form there to correct it, because it learns from that. Or block the sender, which settles the matter.
 
 Nothing rings when an email crosses the line, so a system that can lose money in 45 minutes should be set up to phone somebody. Scoring means reading, too. Google, OpenAI, Amazon and TypeSafe AI process your mail to do it, and [our privacy page](/privacy) is the one to send to IT.
 

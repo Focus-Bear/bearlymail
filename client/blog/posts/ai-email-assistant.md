@@ -241,7 +241,7 @@ Here is the trial from above, with the screens of our own product in it. BearlyM
 
 **Every day: prioritize.** Triage opens on the high-priority mail, highest score first. Then choose "Show all" in the Priority filter, and spend three minutes looking for your ten important senders among the rest. If one is in there, click its score. You'll see what went into it, and you can put it right. From day 4, add the ones it missed as VIPs, which raises their scores without promising them a place at the top.
 
-**Days 3 to 7: summarize and draft.** Open a long thread and check the summary against the original. Press Reply, and a suggested one is there as well. Edit it and press send. BearlyMail stops an email whose tone might land badly, or one with a weekday that doesn't match its date, and you can overrule it. Names, facts and attachments are yours to check.
+**Days 3 to 7: summarize and draft.** Open a long thread and check the summary against the original. Press Reply, and a suggested answer is there as well. Edit it and press send. BearlyMail stops an email whose tone might land badly, or one with a weekday that doesn't match its date, and you can overrule it. Names, facts and attachments are yours to check.
 
 **Day 7: act.** If you have cleared the same newsletters all week without opening one, BearlyMail may have offered by now to archive them for you. Say yes if none of your ten important senders turned up among them. Leave the auto-responder and automatic workflow replies for later, since you can't take back what they send.
 

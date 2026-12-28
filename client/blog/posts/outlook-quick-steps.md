@@ -216,7 +216,7 @@ It's our own product, and it opens in a browser tab on top of your Microsoft 365
 
 1. **Done.** Press E, then Y. The email is archived, in Outlook too.
 2. **Action.** Click "Get on it" to star the renewal question. It moves to the Action tab, where each thread has a summary and room for private notes, and a suggested answer once you press Reply.
-3. **Waiting.** There is no category to look through on Tuesdays and Thursdays. "Expect a reply within" is set to 48 hours when you answer, and you can change it to 24 hours or 3 days. If they write back, the thread is in front of you again. If they don't, it turns up in Follow Up. Open it and press Reply, and BearlyMail drafts the nudge.
+3. **Waiting.** There is no category to look through on Tuesdays and Thursdays. "Expect a reply within" is set to 48 hours when you answer, and you can change it to 24 hours or 3 days. If they write back, you see the answer with the rest of your mail. If they don't, the thread turns up in Follow Up. Open it and press Reply, and BearlyMail drafts the nudge.
 4. **Read later.** Star the report, snooze it until "Fri 3pm", and it's out of your way until then.
 5. **Forward.** Pass the start date question to HR with a line of your own and a reply time of 3 days. After that the thread is in Follow Up, so you can check that Lena has come back to you.
 

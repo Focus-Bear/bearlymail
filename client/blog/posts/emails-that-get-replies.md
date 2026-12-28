@@ -255,7 +255,7 @@ Fix any "no", starting with the first, then send it. There are more guides in [r
 
 Go back to Leo and the security test. Say Ana asked him last week what it would cost, so there is already a thread. This is how the rest might go in BearlyMail, our own product: an email client that opens in your browser and works with the Gmail, Google Workspace or Microsoft 365 address you have now.
 
-Leo opens the thread and presses Reply. A suggested answer is there, but he knows what he wants to say, so he types it in a sentence: "ask her to approve the security test quote by Thursday, $6,400, the testers release our slot on Friday". He presses Generate, moves the question up to line one, cuts the rest to two facts and attaches the quote.
+Leo opens the thread and presses Reply. A suggested answer is there, but he knows what he wants to say, so he types it in a sentence: "ask her to approve the security test quote by Thursday, $6,400, the testers release our slot on Friday". He presses Generate, moves the question up to line one and cuts the rest to two facts.
 
 In "Expect a reply within" he changes 48 hours to "Thu 9am". Then he presses send, and the email stays where it is. He has written "Thursday, June 18", and Thursday is the 17th. BearlyMail stops an email for that, or for a tone that might come across badly. He can overrule both. What it won't tell him is that a question is hiding in paragraph three, so the one-minute check above is still his job.
 

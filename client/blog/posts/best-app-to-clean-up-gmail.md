@@ -186,9 +186,9 @@ After the clean-up, spend five minutes on two or three [Gmail filters](/blog/bes
 
 BearlyMail is our own product, so here is the entry we would write if it belonged to somebody else. It is an email client for the browser, and your mail stays where it is, in Gmail, Google Workspace or Microsoft 365. It archives and never deletes, so it does not free up storage. Here it is against the four reasons to pay for an app, in the order we gave them.
 
-- **Mail grouped for you: yes, if it's new.** BearlyMail suggests categories from your own email at setup, such as Suppliers, Candidates and Newsletters, and sorts what arrives into them, with the high-priority emails first. A group you don't need goes with one click on Archive All.
+- **Mail grouped for you: yes, if it's new.** BearlyMail suggests categories from your own email at setup, such as Suppliers, Candidates and Newsletters, and sorts what arrives into them, with the high-priority emails first. Archive All clears a group you don't need in one go.
 - **Rules that keep running: some.** If you keep clearing a group unopened, it offers to archive that group for you, and it suggests rules for busy senders you never open. You approve each rule before it runs. These rules archive. To have old offers deleted, or only the newest one kept, choose Clean Email.
-- **Several accounts: with different providers, yes.** One BearlyMail account can hold a Gmail mailbox and a Microsoft 365 one. For two or more Gmail addresses, choose another app.
+- **Several accounts: not our strength.** BearlyMail is at its best with one mailbox. To clean up two or more addresses in one place, choose another app.
 - **A mixed backlog: no.** When you connect it, it goes back 500 emails at most. For the years before that, use Gmail's own search, or Mailstrom.
 
 Two more things it does are not on that list. It has a Newsletter Subscriptions page, with the busiest of the lists it has seen in the past 90 days at the top, where you can leave several at once. It blocks those senders too, so don't tick a supplier who bills you from the same address. And it slows the refill. You set two, three or four deliveries a day, whatever can wait comes with the next one, and email that scores 75 or more is there within minutes.

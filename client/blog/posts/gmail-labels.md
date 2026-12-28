@@ -165,7 +165,7 @@ Action labels only work if you clear them. Select the message, click the **Label
 
 Expect to do this for `waiting` in particular. When someone replies, [the archived thread returns to your inbox](https://support.google.com/mail/answer/6576?hl=en) with the old label still on it.
 
-> A waiting label has no idea that the answer has arrived. BearlyMail notices, and moves the thread back among your to-dos without being asked. [Try BearlyMail free](/login)
+> A waiting label has no idea that the answer has arrived. BearlyMail notices, and puts the thread in front of you again without being asked. [Try BearlyMail free](/login)
 
 ### When a week gets away from you
 

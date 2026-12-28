@@ -116,7 +116,7 @@ The web version has the same menu for work and school accounts, and for Outlook.
 
 With a mailbox hosted by Microsoft, your flags also feed the [Flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) list in Microsoft To Do. You can rename the task there ("Waiting: Priya, March figures") and give it a due date. Flags in a shared mailbox, such as a sales@ address, do not carry over. On an IMAP account, Outlook cannot set a due date on a flag, so use your calendar for the date.
 
-> A label stays on until you take it off, even when the answer came days ago. With Gmail or Microsoft 365, an answered thread leaves BearlyMail's waiting list by itself, and you see it again with your new mail. [Try BearlyMail free](/login)
+> A label stays on until you take it off, even when the answer came days ago. With Gmail, an answered thread leaves BearlyMail's waiting list by itself and turns up in Action, your list of things to do. [Try BearlyMail free](/login)
 
 ## Which method should you use?
 

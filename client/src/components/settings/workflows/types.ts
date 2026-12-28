@@ -73,7 +73,7 @@ export interface WorkflowExecutionLog {
   status: 'pending' | 'running' | 'success' | 'partial_failure' | 'failed';
   actionResults: Array<{
     actionIndex: number;
-    status: 'success' | 'failed' | 'skipped';
+    status: 'success' | 'failed' | 'skipped' | 'sending';
     output?: unknown;
     error?: string;
     durationMs: number;

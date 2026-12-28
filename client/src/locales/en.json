@@ -4455,7 +4455,7 @@
           "section1": {
             "title": "The actions",
             "item0": "🗄️ Archive: archives the matching email. No setup needed.",
-            "item1": "↩️ Auto-Reply: replies for you using a template you write.",
+            "item1": "↩️ Auto-Reply: replies for you using a template you write, once per conversation.",
             "item2": "🌐 Webhook: sends the email's details to a URL you choose.",
             "item3": "🔧 MCP Tool: runs a tool from one of your Connected Apps, like creating a task."
           },

@@ -8,6 +8,7 @@ import { WorkflowExecutionLog } from "../../database/entities/workflow-execution
 import { WorkflowRule } from "../../database/entities/workflow-rule.entity";
 import { EmailArchiveService } from "../../emails/email-archive.service";
 import { EmailProviderManager } from "../../emails/email-provider-manager.service";
+import { EmailsService } from "../../emails/emails.service";
 import { UserEncryptionService } from "../../encryption/user-encryption.service";
 import { LLMCoreService } from "../../llm/llm-core.service";
 import { MCPClientManagerService } from "../../mcp/mcp-client-manager.service";
@@ -38,6 +39,17 @@ const archiveRule: WorkflowRule = {
   updatedAt: new Date(),
 };
 
+const newsletter = {
+  messageId: "received-1",
+  threadId: PROVIDER_THREAD_ID,
+  from: "news@example.com",
+  fromName: "Example",
+  subject: "This week's deals",
+  receivedAt: new Date(),
+  summary: "Weekly deals",
+  body: "Deals",
+};
+
 /**
  * Runs the real WorkflowExecutionService behind the processor so the test
  * covers the whole decision: NL condition verdict → whether the action
@@ -49,31 +61,36 @@ describe("WorkflowProcessor", () => {
   let archiveThreadById: jest.Mock;
   let findMatchingRule: jest.Mock;
   let sendReply: jest.Mock;
+  let findEmail: jest.Mock;
+  let findLogs: jest.Mock;
 
   beforeEach(async () => {
     generateText = jest.fn();
     archiveThreadById = jest.fn().mockResolvedValue(undefined);
     findMatchingRule = jest.fn().mockResolvedValue(archiveRule);
     sendReply = jest.fn().mockResolvedValue({ messageId: "sent-1" });
+    findEmail = jest.fn().mockResolvedValue(newsletter);
+    findLogs = jest.fn().mockResolvedValue([]);
+    const logsRepo = {
+      create: jest.fn().mockReturnValue({ id: "log-1" }),
+      save: jest.fn().mockResolvedValue({ id: "log-1" }),
+      update: jest.fn().mockResolvedValue(undefined),
+      find: findLogs,
+      manager: {
+        transaction: (work: (manager: unknown) => Promise<unknown>) =>
+          work({ query: jest.fn(), getRepository: () => logsRepo }),
+      },
+    };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         WorkflowProcessor,
         WorkflowExecutionService,
+        WorkflowVariableResolver,
         { provide: INJECT_TOKENS.PG_BOSS, useValue: {} },
         {
           provide: getRepositoryToken(Email),
-          useValue: {
-            findOne: jest.fn().mockResolvedValue({
-              threadId: PROVIDER_THREAD_ID,
-              from: "news@example.com",
-              fromName: "Example",
-              subject: "This week's deals",
-              receivedAt: new Date("2026-11-01"),
-              summary: "Weekly deals",
-              body: "Deals",
-            }),
-          },
+          useValue: { findOne: findEmail },
         },
         {
           provide: getRepositoryToken(EmailThread),
@@ -81,22 +98,13 @@ describe("WorkflowProcessor", () => {
         },
         {
           provide: getRepositoryToken(WorkflowExecutionLog),
-          useValue: {
-            create: jest.fn().mockReturnValue({ id: "log-1" }),
-            save: jest.fn().mockResolvedValue({ id: "log-1" }),
-            update: jest.fn().mockResolvedValue(undefined),
-            find: jest.fn().mockResolvedValue([]),
-          },
+          useValue: logsRepo,
         },
         {
           provide: WorkflowsService,
           useValue: { findMatchingRule },
         },
         { provide: UserEncryptionService, useValue: {} },
-        {
-          provide: WorkflowVariableResolver,
-          useValue: { resolve: jest.fn((params) => Promise.resolve(params)) },
-        },
         { provide: MCPClientManagerService, useValue: {} },
         {
           provide: EmailProviderManager,
@@ -109,6 +117,10 @@ describe("WorkflowProcessor", () => {
         {
           provide: UsersService,
           useValue: { findOneForSummary: jest.fn().mockResolvedValue(null) },
+        },
+        {
+          provide: EmailsService,
+          useValue: { getConnectedAccounts: jest.fn().mockResolvedValue([]) },
         },
       ],
     }).compile();
@@ -158,5 +170,45 @@ describe("WorkflowProcessor", () => {
       USER_ID,
       expect.objectContaining({ threadId: PROVIDER_THREAD_ID }),
     );
+  });
+
+  it("mails nothing when the AI can't fill in the reply", async () => {
+    generateText
+      .mockResolvedValueOnce('{"matches": true}')
+      .mockRejectedValueOnce(new Error("LLM provider unavailable"));
+    findMatchingRule.mockResolvedValue({
+      ...archiveRule,
+      actions: [{ type: "reply", templateBody: "Hi {{ai:first name}}" }],
+    });
+
+    await processThread();
+
+    expect(sendReply).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["skips a reply that a workflow sent", "sent-1", 0],
+    ["runs for a mail the user wrote", "sent-by-hand", 1],
+  ])("%s", async (_case, messageId, runs) => {
+    generateText.mockResolvedValue('{"matches": true}');
+    findEmail.mockResolvedValue({ ...newsletter, messageId, labels: ["SENT"] });
+    findLogs.mockResolvedValue([
+      {
+        id: "log-0",
+        actionResults: [
+          {
+            actionIndex: 0,
+            actionType: "reply",
+            status: "success",
+            output: { messageId: "sent-1" },
+            durationMs: 1,
+          },
+        ],
+      },
+    ]);
+
+    await processThread();
+
+    expect(archiveThreadById).toHaveBeenCalledTimes(runs);
   });
 });

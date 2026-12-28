@@ -75,6 +75,8 @@ export const WORKFLOW_RESULT_STATUS = {
   SUCCESS: "success",
   FAILED: "failed",
   SKIPPED: "skipped",
+  /** Claimed just before the send; stays if the process dies during it. */
+  SENDING: "sending",
 } as const;
 
 export type WorkflowResultStatus =
@@ -85,6 +87,7 @@ export const WORKFLOW_REPLY_SKIP_REASON = {
   ALREADY_REPLIED: "already_replied_in_thread",
   AUTOMATIC_MESSAGE: "automatic_message",
   OWN_MESSAGE: "own_message",
+  TOO_OLD: "too_old",
 } as const;
 
 export type WorkflowReplySkipReason =

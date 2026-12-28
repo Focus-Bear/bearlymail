@@ -15,6 +15,7 @@ import {
 } from "class-validator";
 
 import { WorkflowResultStatus } from "../../constants/domain-statuses";
+import { WorkflowStepType } from "../../constants/domain-types";
 
 // ── Condition ─────────────────────────────────────────────────────────────────
 
@@ -122,6 +123,8 @@ export type WorkflowExecutionStatus =
 
 export interface WorkflowActionResult {
   actionIndex: number;
+  /** Stored because the rule's steps can be edited later. Older logs lack it. */
+  actionType?: WorkflowStepType;
   status: WorkflowResultStatus;
   output?: unknown;
   error?: string;
@@ -136,6 +139,8 @@ export interface WorkflowContext {
   emailThreadId: string;
   /** The mail provider's id of the thread, which is what providers reply to. */
   providerThreadId: string;
+  /** True for mail in Gmail's Sent folder, also when sent from an alias. */
+  isSentByUser?: boolean;
   from: string;
   fromName: string;
   subject: string;

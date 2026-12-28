@@ -93,6 +93,51 @@ describe('parseDurationToDate', () => {
 
   it('leaves a day of month that names its month to chrono', () => {
     expect(parseDurationToDate('15th of July 9am', now)).toEqual(new Date(2026, 6, 15, 9, 0, 0));
+    expect(parseDurationToDate('15th July at 9am', now)).toEqual(new Date(2026, 6, 15, 9, 0, 0));
+  });
+
+  // now is Wed 27 May; 1 and 15 June are Mondays.
+  it.each([
+    ['the 15th at 9', new Date(2026, 5, 15, 9, 0, 0)],
+    ['the 15th, 9am', new Date(2026, 5, 15, 9, 0, 0)],
+    ['the 15th at noon', new Date(2026, 5, 15, 12, 0, 0)],
+    ['Monday the 15', new Date(2026, 5, 15, 8, 0, 0)],
+    ['Mon 15th', new Date(2026, 5, 15, 8, 0, 0)],
+    ['Monday, the 15th at 2:30pm', new Date(2026, 5, 15, 14, 30, 0)],
+    ['9am Monday the 1st', new Date(2026, 5, 1, 9, 0, 0)],
+    ['Monday next', new Date(2026, 5, 1, 12, 0, 0)],
+    ['a week after next Monday', new Date(2026, 5, 8, 12, 0, 0)],
+    ['tomorrow, 28 May', new Date(2026, 4, 28, 8, 0, 0)],
+    ['tomorrow (Thu)', new Date(2026, 4, 28, 8, 0, 0)],
+    ['day after tomorrow', new Date(2026, 4, 29, 8, 0, 0)],
+    ['day  after  tomorrow', new Date(2026, 4, 29, 8, 0, 0)],
+    ['9am the day after tomorrow', new Date(2026, 4, 29, 9, 0, 0)],
+    // A bare number after a day name can be a time, also when 12 June is a Friday.
+    ['Fri 12 noon', new Date(2026, 4, 29, 12, 0, 0)],
+    ['Fri 9am this week', new Date(2026, 4, 29, 9, 0, 0)],
+  ])('puts "%s" on the day it names', (text, expected) => {
+    expect(parseDurationToDate(text, now)).toEqual(expected);
+  });
+
+  it.each([
+    'Monday the 16th',
+    'Monday in 2 weeks',
+    'Monday week',
+    'Fri 9am next week',
+    'next week Friday',
+    'first Monday of the month',
+    'first Monday of July',
+    'Monday after next',
+    'the week after next',
+    'a week from tomorrow',
+    'Monday fortnight',
+    'Monday in fifteen days',
+    '3 days 9am',
+    '9am the 15th',
+    // chrono finds nothing in the last word, which must not count as reading "undefined".
+    'the 15th undefined',
+  ])('does not guess the day of "%s"', text => {
+    expect(parseDurationToDate(text, now)).toBeNull();
   });
 
   it('skips months without the requested day', () => {
@@ -134,8 +179,39 @@ describe('parseDurationToDate', () => {
     expect(parseDurationToDate('Thu 9am', now)).toEqual(new Date(2026, 4, 28, 9, 0, 0));
   });
 
+  it('leaves "last Friday" in the past', () => {
+    expect(parseDurationToDate('last Friday', now)).toEqual(new Date(2026, 4, 22, 12, 0, 0));
+  });
+
   it('leaves a clock time that has passed in the past', () => {
     expect(parseDurationToDate('9am', now)).toEqual(new Date(2026, 4, 27, 9, 0, 0));
+  });
+});
+
+describe('parseDurationToDate across a clock change', () => {
+  beforeEach(() => {
+    vi.stubEnv('TZ', 'Australia/Melbourne');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  // The clocks go forward on Sunday 4 October 2026.
+  it.each([
+    ['in 2 weeks', '2026-10-12 08:00:00'],
+    ['next week', '2026-10-05 08:00:00'],
+    ['in 2 weeks at 9am', '2026-10-12 09:00:00'],
+    ['in 168 hours', '2026-10-06 00:22:00'],
+    ['5 October at 9am', '2026-10-05 09:00:00'],
+  ])('reads "%s" as %s', (text, expected) => {
+    const lateOnMonday28September = new Date(2026, 8, 28, 23, 22);
+    expect(parseDurationToDate(text, lateOnMonday28September)?.toLocaleString('sv-SE')).toBe(expected);
+  });
+
+  it('keeps "the day after tomorrow" at 8am when the clocks change tomorrow', () => {
+    const saturday = new Date(2026, 9, 3, 10);
+    expect(parseDurationToDate('the day after tomorrow', saturday)).toEqual(new Date(2026, 9, 5, 8));
   });
 });
 
@@ -171,6 +247,32 @@ describe('parseDurationToDate (Spanish locale)', () => {
     expect(parseDurationToDate('3 días', now, 'es')).toEqual(threeDays);
     expect(parseDurationToDate('3 dias', now, 'es')).toEqual(threeDays);
     expect(parseDurationToDate('2 semanas', now, 'es')).toEqual(new Date(2026, 5, 10, 8, 0, 0));
+  });
+
+  it.each([
+    ['el 15', new Date(2026, 5, 15, 8, 0, 0)],
+    ['día 15', new Date(2026, 5, 15, 8, 0, 0)],
+    ['el día 15 a las 9', new Date(2026, 5, 15, 9, 0, 0)],
+    ['lunes 15', new Date(2026, 5, 15, 8, 0, 0)],
+    ['el lunes 15 a las 9', new Date(2026, 5, 15, 9, 0, 0)],
+    ['viernes de esta semana', new Date(2026, 4, 29, 12, 0, 0)],
+    ['el lunes pasado', new Date(2026, 4, 25, 12, 0, 0)],
+    ['el último lunes', new Date(2026, 4, 25, 12, 0, 0)],
+    ['pasado mañana', new Date(2026, 4, 29, 8, 0, 0)],
+    ['pasado manana a las 9', new Date(2026, 4, 29, 9, 0, 0)],
+  ])('puts "%s" on the day it names', (text, expected) => {
+    expect(parseDurationToDate(text, now, 'es')).toEqual(expected);
+  });
+
+  it.each([
+    '3 días a las 9',
+    'a las 14:30 el sábado',
+    'lunes de la próxima semana',
+    'el primer lunes del mes',
+    'el primer lunes de julio',
+    'lunes en quince días',
+  ])('does not guess the day of "%s"', text => {
+    expect(parseDurationToDate(text, now, 'es')).toBeNull();
   });
 
   it('does not treat English day names as Spanish ones', () => {

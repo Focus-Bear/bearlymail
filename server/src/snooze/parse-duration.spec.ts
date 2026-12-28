@@ -20,8 +20,8 @@ const mockedEsParse = chrono.es.casual.parse as jest.Mock;
  * A chrono result for a phrase that named an explicit time ("5pm"), so the
  * parser leaves the hour exactly as chrono returned it.
  */
-const certainTimeResult = (date: Date) => [
-  { start: { date: () => new Date(date), isCertain: () => true } },
+const certainTimeResult = (date: Date, text?: string) => [
+  { text, start: { date: () => new Date(date), isCertain: () => true } },
 ];
 
 /**
@@ -245,6 +245,80 @@ describe("parse-duration", () => {
       expect(durationToHours("mon 9am", now)).toBe(143);
     });
 
+    describe("with the real chrono", () => {
+      beforeEach(() => {
+        const { en, es } = jest.requireActual<typeof chrono>("chrono-node");
+        mockedParse.mockImplementation(en.casual.parse.bind(en.casual));
+        mockedEsParse.mockImplementation(es.casual.parse.bind(es.casual));
+      });
+
+      // now is Tue 26 May; 1 and 15 June are Mondays.
+      it.each([
+        ["15th July at 9am", "en", new Date(2026, 6, 15, 9)],
+        ["the 15th at 9", "en", new Date(2026, 5, 15, 9)],
+        ["the 15th, 9am", "en", new Date(2026, 5, 15, 9)],
+        ["the 15th at noon", "en", new Date(2026, 5, 15, 12)],
+        ["Monday the 15", "en", new Date(2026, 5, 15, 8)],
+        ["Mon 15th", "en", new Date(2026, 5, 15, 8)],
+        ["Monday, the 15th at 2:30pm", "en", new Date(2026, 5, 15, 14, 30)],
+        ["9am Monday the 1st", "en", new Date(2026, 5, 1, 9)],
+        ["Monday next", "en", new Date(2026, 5, 1, 12)],
+        ["a week after next Monday", "en", new Date(2026, 5, 8, 12)],
+        // A bare number after a day name can be a time, also when 12 June is a Friday.
+        ["Fri 12 noon", "en", new Date(2026, 4, 29, 12)],
+        ["Fri 9am this week", "en", new Date(2026, 4, 29, 9)],
+        ["tomorrow (Wed)", "en", new Date(2026, 4, 27, 8)],
+        ["day after tomorrow", "en", new Date(2026, 4, 28, 8)],
+        ["day  after  tomorrow", "en", new Date(2026, 4, 28, 8)],
+        ["9am the day after tomorrow", "en", new Date(2026, 4, 28, 9)],
+        ["el 15 a las 9", "es", new Date(2026, 5, 15, 9)],
+        ["día 15", "es", new Date(2026, 5, 15, 8)],
+        ["lunes 15", "es", new Date(2026, 5, 15, 8)],
+        ["viernes de esta semana", "es", new Date(2026, 4, 29, 12)],
+        ["pasado mañana", "es", new Date(2026, 4, 28, 8)],
+        ["pasado manana a las 9", "es", new Date(2026, 4, 28, 9)],
+      ])("puts '%s' (%s) on the day it names", (text, locale, expected) => {
+        expect(parseDurationToDate(text, now, locale)).toEqual(expected);
+      });
+
+      it.each([
+        ["Monday the 16th", "en"],
+        ["Monday in 2 weeks", "en"],
+        ["Monday week", "en"],
+        ["next week Friday", "en"],
+        ["first Monday of the month", "en"],
+        ["first Monday of July", "en"],
+        ["Monday after next", "en"],
+        ["the week after next", "en"],
+        ["a week from tomorrow", "en"],
+        ["Monday fortnight", "en"],
+        ["Monday in fifteen days", "en"],
+        ["3 days 9am", "en"],
+        ["3 días a las 9", "es"],
+        ["a las 14:30 el sábado", "es"],
+        ["lunes de la próxima semana", "es"],
+        ["el primer lunes del mes", "es"],
+        ["el primer lunes de julio", "es"],
+        ["lunes en quince días", "es"],
+        // chrono finds nothing in the last word, which must not count as reading "undefined".
+        ["the 15th undefined", "en"],
+      ])("does not guess the day of '%s' (%s)", (text, locale) => {
+        expect(parseDurationToDate(text, now, locale).getTime()).toBe(
+          now.getTime() + MILLISECONDS.HOUR,
+        );
+      });
+
+      it.each([
+        ["last Friday", "en"],
+        ["el lunes pasado", "es"],
+        ["el último lunes", "es"],
+      ])("leaves '%s' (%s) in the past", (text, locale) => {
+        expect(parseDurationToDate(text, now, locale).getTime()).toBeLessThan(
+          now.getTime(),
+        );
+      });
+    });
+
     it("resolves Spanish day names when locale is es", () => {
       // "lun" is Monday.
       const result = parseDurationToDate("lun", now, "es");
@@ -269,7 +343,9 @@ describe("parse-duration", () => {
 
     it("uses chrono's Spanish parser when locale is es", () => {
       const chronoResult = new Date(now.getTime() + 5 * MILLISECONDS.HOUR);
-      mockedEsParse.mockReturnValue(certainTimeResult(chronoResult));
+      mockedEsParse.mockReturnValue(
+        certainTimeResult(chronoResult, "próximo lunes"),
+      );
 
       expect(parseDurationToDate("próximo lunes", now, "es").getTime()).toBe(
         chronoResult.getTime(),

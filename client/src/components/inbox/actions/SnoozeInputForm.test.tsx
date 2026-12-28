@@ -107,6 +107,16 @@ describe('SnoozeInputForm confirm gate (#539)', () => {
       expect(screen.queryByTestId('snooze-hint')).toBeNull();
     });
 
+    it.each(['monday in 2 weeks', '3 days 9am'])('asks again instead of guessing the day of "%s"', value => {
+      const { onConfirm } = renderForm(value);
+
+      fireEvent.keyDown(screen.getByPlaceholderText('emailActions.snoozePlaceholder'), { key: 'Enter' });
+
+      expect(onConfirm).not.toHaveBeenCalled();
+      expect(screen.getByTestId('snooze-hint')).toHaveTextContent('emailActions.snoozeNotUnderstood');
+      expect(screen.queryByTestId('snooze-humanized-preview')).toBeNull();
+    });
+
     it('accepts a time later the same day', () => {
       const { onConfirm } = renderForm('5pm');
 

@@ -46,14 +46,19 @@ const DEFAULT_SNOOZE_TIME: ClockTime = {
   hours: SNOOZE_CONSTANTS.DEFAULT_SNOOZE_HOUR,
   minutes: 0,
 };
+/** A phrase that names one of these is more than a clock time: "June at 9am". */
+const DATE_PARTS = ["day", "month", "weekday"] as const;
+/** Words that move the day when chrono skips them: "Monday week", "Monday in fifteen days". */
+const DAY_CHANGING_REGEX =
+  /\b(?:days|weeks?|fortnight|months?|dias|semanas?|mes)\b/;
 
 // Day-of-month shorthand chrono doesn't parse on its own: "15th", "the 15th",
-// "on the 15th", "the 15", with or without a time ("the 15th at 9am"). A bare
-// number without "the" or a suffix is left alone so it can't be mistaken for a
-// duration or a time. Mirrors the client parser
-// (client/src/utils/parseDuration.ts).
+// "on the 15th", "the 15", "Monday the 15th", and in Spanish "el 15", "día 15"
+// and "lunes 15", with or without a time ("the 15th at 9am"). Any other bare
+// number is left alone so it can't be mistaken for a duration or a time. Mirrors
+// the client parser (client/src/utils/parseDuration.ts).
 const DAY_OF_MONTH_REGEX =
-  /^(?:on\s+)?(?:the\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{1,2})(?:st|nd|rd|th))(?:\s+(?:at\s+)?(.+))?$/;
+  /^(?:on\s+)?(the\s+|(?:el\s+)?dia\s+|el\s+)?(?:([a-z]+),?\s+(the\s+)?)?(\d{1,2})(st|nd|rd|th)?(?:,?\s+(.+))?$/;
 const MIN_DAY_OF_MONTH = 1;
 /** A past or sub-hour follow-up target still schedules a follow-up an hour out. */
 const MIN_FOLLOW_UP_HOURS = 1;
@@ -73,9 +78,14 @@ const WORD_ALIASES: { [alias: string]: string } = {
   "2morrow": "tomorrow",
   "2moro": "tomorrow",
   tod: "today",
+  // chrono reads only "tomorrow" in these, a day early. It knows "the day after tomorrow".
+  "day after tomorrow": "overmorrow",
+  "pasado mañana": "en 2 días",
+  "pasado manana": "en 2 días",
 };
 
-const ALIAS_REGEX = /\b(tom|tomo|tomorow|2morrow|2moro|tod)\b/g;
+const ALIAS_REGEX =
+  /\b(tom|tomo|tomorow|2morrow|2moro|tod|(?:the )?day after tomorrow|pasado ma[ñn]ana)\b/g;
 
 function baseLocale(locale: string): string {
   return locale.toLowerCase().split("-")[0];
@@ -137,17 +147,24 @@ function findDayOfWeek(word: string, dayNames: string[]): number | undefined {
   return index === -1 ? undefined : index;
 }
 
-/** "9am" / "2:30pm" → its hours and minutes; null when `text` says anything else. */
+/** "9am" / "at 9" / "a las 9" → its hours and minutes; null when `text` says anything else. */
 function parseClockTime(
   text: string,
   now: Date,
   parser: chrono.Chrono,
 ): ClockTime | null {
   const [result] = parser.parse(text, now);
+  if (!result) {
+    return null;
+  }
+  // chrono leaves out the "at" of "at noon" and the "a" of "a las 9".
+  const isReadInFull = ["", "at ", "a "].some(
+    (prefix) => text === `${prefix}${result.text}`,
+  );
   const isClockTimeOnly =
-    result?.text === text &&
+    isReadInFull &&
     result.start.isCertain("hour") &&
-    !result.start.isCertain("day");
+    !DATE_PARTS.some((part) => result.start.isCertain(part));
   if (!isClockTimeOnly) {
     return null;
   }
@@ -156,26 +173,37 @@ function parseClockTime(
 }
 
 /**
- * "15th" / "the 15th" / "on the 15th" / "the 15" / "the 15th 9am" → next such
- * day, else null. Left to chrono, "the 15th 9am" keeps the time and loses the day.
+ * "15th" / "the 15th" / "on the 15th" / "the 15" / "the 15th 9am" / "Monday the
+ * 15th" → next such day, else null. Left to chrono, "the 15th 9am" keeps the time
+ * and loses the day, and "Monday the 15th" is just the nearest Monday.
  */
 function parseDayOfMonth(
-  normalized: string,
+  text: string,
   now: Date,
+  dayNames: string[],
   parser: chrono.Chrono,
 ): Date | null {
-  const match = normalized.match(DAY_OF_MONTH_REGEX);
+  const match = text.match(DAY_OF_MONTH_REGEX);
   if (!match) {
     return null;
   }
-  const [, dayAfterThe, dayWithSuffix, timeText] = match;
+  const [, article, dayName, the, day, suffix, timeText] = match;
+  // "Fri 12" may be Friday at 12, but "viernes 12" is always a date.
+  const isSpanishDate =
+    dayName !== undefined && dayNames === DAY_NAMES_BY_LOCALE.es;
+  const isDate = isSpanishDate || Boolean(article ?? the ?? suffix);
   const time = timeText
     ? parseClockTime(timeText, now, parser)
     : DEFAULT_SNOOZE_TIME;
-  return (
-    time &&
-    nextDayOfMonth(now, parseInt(dayAfterThe ?? dayWithSuffix, 10), time)
-  );
+  if (!isDate || !time) {
+    return null;
+  }
+  const date = nextDayOfMonth(now, parseInt(day, 10), time);
+  // "Monday the 16th" when the 16th is a Tuesday: one of the two is wrong.
+  const isOnNamedDay =
+    dayName === undefined ||
+    date?.getDay() === findDayOfWeek(dayName, dayNames);
+  return isOnNamedDay ? date : null;
 }
 
 function addCalendarDays(from: Date, days: number): Date {
@@ -250,22 +278,65 @@ function snapDateOnlyResultToDefaultHour(
 
 /**
  * chrono takes a weekday as the nearest one, so "Mon 9am" typed on a Wednesday
- * was two days ago; people mean the one to come. A clock time on its own ("1pm"
- * typed at 3pm) stays in the past, so a form can say that it has passed.
+ * was two days ago; people mean the one to come, unless they say "last Monday".
+ * A clock time on its own ("1pm" typed at 3pm) stays in the past, so a form can
+ * say that it has passed.
  */
 function moveToComingWeekday(
   date: Date,
+  text: string,
   result: ParsedResult,
   now: Date,
 ): Date {
   const isWeekdayOnly =
     result.start.isCertain("weekday") && !result.start.isCertain("day");
-  if (!isWeekdayOnly || date > now) {
+  const isPastMeant = /\b(?:last|pasado|ultimo)\b/.test(text);
+  if (!isWeekdayOnly || date > now || isPastMeant) {
     return date;
   }
   const comingWeekday = new Date(date);
   comingWeekday.setDate(date.getDate() + SNOOZE_CONSTANTS.DAYS_IN_WEEK);
   return comingWeekday;
+}
+
+/** Does this part of a text name a month, day or day name that `date` doesn't have? */
+function namesOtherDay({ start }: ParsedResult, date: Date): boolean {
+  const own = {
+    day: date.getDate(),
+    month: date.getMonth() + 1,
+    weekday: date.getDay(),
+  };
+  return DATE_PARTS.some(
+    (part) => start.isCertain(part) && start.get(part) !== own[part],
+  );
+}
+
+/**
+ * chrono skips what it can't read: "3 days 9am" is just "9am" to it and "Monday
+ * week" just "Monday". `date` comes from the first part that it read, so it is a
+ * guess when a word that moves the day was skipped (not "this week") or when a later
+ * part names another day ("next week Friday", "Monday in July"). A skipped number
+ * counts too, unless it is the very day of `date` ("9am Monday the 5th") or chrono
+ * is certain of the day anyway ("tomorrow 9").
+ */
+function isGuess(
+  date: Date,
+  text: string,
+  [result, ...others]: ParsedResult[],
+): boolean {
+  const skipped = deaccent(text.replace(result.text, ""))
+    .replace(/this week|esta semana/, "")
+    .trim();
+  // "Monday next" is the coming Monday, "Monday after next" isn't.
+  const isAfterNext = text.includes("after next") && skipped.includes("next");
+  const [, day] = skipped.match(/^(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?$/) ?? [];
+  const isNumberMissed = /\d/.test(skipped) && Number(day) !== date.getDate();
+  return (
+    isAfterNext ||
+    DAY_CHANGING_REGEX.test(skipped) ||
+    others.some((other) => namesOtherDay(other, date)) ||
+    (isNumberMissed && !result.start.isCertain("day"))
+  );
 }
 
 /**
@@ -292,7 +363,7 @@ export function parseDurationToDate(
   now: Date = new Date(),
   locale = "en",
 ): Date {
-  const trimmed = duration.toLowerCase().trim();
+  const trimmed = duration.toLowerCase().trim().replace(/\s+/g, " ");
   const normalized = trimmed.replace(
     ALIAS_REGEX,
     (match) => WORD_ALIASES[match] ?? match,
@@ -325,18 +396,23 @@ export function parseDurationToDate(
   }
 
   const parser = CHRONO_BY_LOCALE[base] ?? CHRONO_BY_LOCALE.en;
-  const dayOfMonth = parseDayOfMonth(normalized, now, parser);
+  const dayOfMonth = parseDayOfMonth(withoutAccents, now, dayNames, parser);
   if (dayOfMonth) {
     return dayOfMonth;
   }
 
-  const [result] = parser.parse(normalized, now);
+  const results = parser.parse(normalized, now);
+  const [result] = results;
   if (result) {
-    return moveToComingWeekday(
+    const date = moveToComingWeekday(
       snapDateOnlyResultToDefaultHour(result, now),
+      withoutAccents,
       result,
       now,
     );
+    if (!isGuess(date, normalized, results)) {
+      return date;
+    }
   }
 
   return new Date(now.getTime() + MILLISECONDS.HOUR);

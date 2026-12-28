@@ -147,8 +147,11 @@ function parseDayOfMonth(text: string, now: Date, dayNames: string[], parser: ch
   // "Fri 12" may be Friday at 12, but "viernes 12" is always a date.
   const isSpanishDate = dayName !== undefined && dayNames === DAY_NAMES_BY_LOCALE.es;
   const isDate = isSpanishDate || Boolean(article ?? the ?? suffix);
+  if (!isDate) {
+    return null;
+  }
   const time = timeText ? parseClockTime(timeText, now, parser) : DEFAULT_SNOOZE_TIME;
-  if (!isDate || !time) {
+  if (!time) {
     return null;
   }
   const date = nextDayOfMonth(now, parseInt(day, 10), time);
@@ -257,6 +260,13 @@ const namesOtherDay = ({ start }: chrono.ParsedResult, date: Date): boolean => {
 };
 
 /**
+ * chrono reads the "mañana" of "a las 9 de la mañana" as tomorrow, but after "la"
+ * it always means the morning.
+ */
+const isMorning = ({ index, text: word }: chrono.ParsedResult, text: string): boolean =>
+  /^ma[ñn]ana$/.test(word) && text.endsWith(' la ', index);
+
+/**
  * chrono skips what it can't read: "3 days 9am" is just "9am" to it and "Monday
  * week" just "Monday". `date` comes from the first part that it read, so it is a
  * guess when a word that moves the day was skipped (not "this week") or when a later
@@ -275,7 +285,7 @@ const isGuess = (date: Date, text: string, [result, ...others]: chrono.ParsedRes
   return (
     isAfterNext ||
     DAY_CHANGING_REGEX.test(skipped) ||
-    others.some(other => namesOtherDay(other, date)) ||
+    others.some(other => !isMorning(other, text) && namesOtherDay(other, date)) ||
     (isNumberMissed && !result.start.isCertain('day'))
   );
 };

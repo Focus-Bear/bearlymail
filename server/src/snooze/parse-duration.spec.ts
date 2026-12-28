@@ -245,6 +245,12 @@ describe("parse-duration", () => {
       expect(durationToHours("mon 9am", now)).toBe(143);
     });
 
+    it("asks chrono only once about a text that isn't a day of the month", () => {
+      parseDurationToDate("2 weeks 3 days", now);
+
+      expect(mockedParse).toHaveBeenCalledTimes(1);
+    });
+
     describe("with the real chrono", () => {
       beforeEach(() => {
         const { en, es } = jest.requireActual<typeof chrono>("chrono-node");
@@ -277,6 +283,10 @@ describe("parse-duration", () => {
         ["viernes de esta semana", "es", new Date(2026, 4, 29, 12)],
         ["pasado mañana", "es", new Date(2026, 4, 28, 8)],
         ["pasado manana a las 9", "es", new Date(2026, 4, 28, 9)],
+        ["pasado mañana por la mañana", "es", new Date(2026, 4, 28, 8)],
+        ["el viernes a las 9 de la mañana", "es", new Date(2026, 4, 29, 9)],
+        ["hoy a las 11:30 de la mañana", "es", new Date(2026, 4, 26, 11, 30)],
+        ["el 5 de junio a las 9 de la manana", "es", new Date(2026, 5, 5, 9)],
       ])("puts '%s' (%s) on the day it names", (text, locale, expected) => {
         expect(parseDurationToDate(text, now, locale)).toEqual(expected);
       });
@@ -300,6 +310,9 @@ describe("parse-duration", () => {
         ["el primer lunes del mes", "es"],
         ["el primer lunes de julio", "es"],
         ["lunes en quince días", "es"],
+        ["en una semana a partir de mañana", "es"],
+        ["el 5 de junio por la mañana a las 9", "es"],
+        ["el viernes a la medianoche", "es"],
         // chrono finds nothing in the last word, which must not count as reading "undefined".
         ["the 15th undefined", "en"],
       ])("does not guess the day of '%s' (%s)", (text, locale) => {

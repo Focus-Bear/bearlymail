@@ -260,6 +260,10 @@ describe('parseDurationToDate (Spanish locale)', () => {
     ['el último lunes', new Date(2026, 4, 25, 12, 0, 0)],
     ['pasado mañana', new Date(2026, 4, 29, 8, 0, 0)],
     ['pasado manana a las 9', new Date(2026, 4, 29, 9, 0, 0)],
+    ['pasado mañana por la mañana', new Date(2026, 4, 29, 8, 0, 0)],
+    ['el viernes a las 9 de la mañana', new Date(2026, 4, 29, 9, 0, 0)],
+    ['hoy a las 11:30 de la mañana', new Date(2026, 4, 27, 11, 30, 0)],
+    ['el 5 de junio a las 9 de la manana', new Date(2026, 5, 5, 9, 0, 0)],
   ])('puts "%s" on the day it names', (text, expected) => {
     expect(parseDurationToDate(text, now, 'es')).toEqual(expected);
   });
@@ -271,6 +275,9 @@ describe('parseDurationToDate (Spanish locale)', () => {
     'el primer lunes del mes',
     'el primer lunes de julio',
     'lunes en quince días',
+    'en una semana a partir de mañana',
+    'el 5 de junio por la mañana a las 9',
+    'el viernes a la medianoche',
   ])('does not guess the day of "%s"', text => {
     expect(parseDurationToDate(text, now, 'es')).toBeNull();
   });

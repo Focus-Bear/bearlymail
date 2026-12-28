@@ -231,15 +231,15 @@ More settings worth changing are in the [Outlook guides](/blog/category/outlook/
 
 ## How BearlyMail covers for the pop-ups you switched off
 
-With the pop-ups gone, one question is left: has anything come in that I should know about? BearlyMail answers it without making a sound. It's our own product, an email client that you open in the browser, on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. Here is how a day in Colette's quarter-end week might go, with Outlook's mail alerts off and deliveries set for 9:30, 1:00 and 4:30.
+With the pop-ups gone, one question is left: has anything come in that I should know about? BearlyMail answers it without making a sound. It's our own product, an email client that you open in the browser, on top of Microsoft 365, Gmail or Google Workspace. Here is how a day in Colette's quarter-end week might go, with Outlook's mail alerts off and deliveries set for 9:30, 1:00 and 4:30.
 
 **9:30.** The first delivery is in. Triage, the view for new mail, opens on the most important part and says how much there is behind it: "5 of 44". She stars the auditor's list of questions, which moves it to Action, the list of what she owes people. The system notices and newsletters are grouped by category, so **Archive All** clears each group in one go.
 
 **11:10.** A supplier she has never dealt with writes that a payment has bounced and that today's shipment is on hold. No list of favorites would have had this sender on it. BearlyMail scores every email, whoever sent it. Under **Settings**, **Guide Our AI**, Colette has written that failed payments are urgent, so it should score high, and anything at 75 or more isn't held. It's in Triage within minutes.
 
-**11:30.** Between two calls, she looks. The supplier's email is there, marked "Urgent - delivered early". Nothing else has come in, and the next batch, says the bar at the top, is due at 1:00. That is the pop-up's job done, in one look.
+**11:30.** Between two calls, she looks. The supplier's email is there, marked "Urgent - delivered early". Nothing else has come in, and the next batch, says the bar at the top, is 1h 30m away. That is the pop-up's job done, in one look.
 
-**4:30.** She opens the auditor's questions in Action, where a suggested reply is waiting. She changes two lines. One answer still has to come from the bank, so she ticks "I still need to take action" before she sends it, and the thread stays on her list.
+**4:30.** She opens the auditor's questions in Action and presses Reply, and a suggested answer is waiting. She changes two lines. One answer still has to come from the bank, so she ticks "I still need to take action" before she sends it, and the thread stays on her list.
 
 Three things stay in Outlook. Meeting reminders do, because BearlyMail doesn't connect to Outlook's calendar. So do the favorites on her phone, because BearlyMail has no alerts of any kind and couldn't make it buzz for the CFO. And invoices@ stays too, because there's no shared inbox. Held mail is still visible in Outlook as well, so she leaves Outlook open on the calendar and reads her mail in BearlyMail.
 

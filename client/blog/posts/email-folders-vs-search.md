@@ -135,7 +135,7 @@ A dropzone is for the few things you can't leave the house without. In your mail
 
 If a folder fails all five tests, you probably do not need it. For a small set that passes, see [the only email folders you need](/blog/email-folder-structure/).
 
-> The easiest email to file is the one that never came. BearlyMail shows you every mailing list that has written in the past 90 days, with the busiest at the top, so you can tick several and unsubscribe from all of them together. [Try BearlyMail free](/login)
+> The easiest email to file is the one that never came. With Gmail or Microsoft 365, BearlyMail shows the mailing lists it has seen in the past 90 days, busiest first, so you can tick several and unsubscribe from them together. [Try BearlyMail free](/login)
 
 ## How to rely on search with confidence
 
@@ -188,13 +188,13 @@ Spend five minutes with the table of searches above. Look for one sender, one at
 
 ## How BearlyMail helps folder people and basket people
 
-BearlyMail has no folders at all. (It's our own product, an email client that opens in the browser on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account.) Whether you hear that as a relief or a threat depends on where you would have sat in Garland's classroom, so start with the paragraph that sounds like you.
+BearlyMail has no folders at all. (It's our own product, an email client that opens in the browser on top of your Gmail, Google Workspace or Microsoft 365 account.) Whether you hear that as a relief or a threat depends on where you would have sat in Garland's classroom, so start with the paragraph that sounds like you.
 
-**If you want things to live somewhere.** What you probably want from a folder is to see similar things together. BearlyMail does that part as mail arrives. New email is grouped by category, and the first categories are suggested from your own mail at setup. Add one with a short description, such as "Project Birch - the contractor, the architect and anything about the site", and make a rule that everything from the contractor's domain belongs in it. When it puts something in the wrong place, click the priority badge and correct it. The folders you have already built stay in Gmail or Outlook.
+**If you want things to live somewhere.** What you probably want from a folder is to see similar things together. BearlyMail does that part as mail arrives. New email is grouped by category, and the first categories are suggested from your own mail at setup. Add one with a short description, such as "Project Birch - the contractor, the architect and anything about the site", and new mail is sorted by that description too. When it puts something in the wrong place, click the priority badge and correct it. The folders you have already built stay in Gmail or Outlook.
 
-**If you are happy with one basket.** Press E, then Y, and an email is archived, in your mailbox as well. Archive All does the same for a category. When you want something back, ask the way you would ask a colleague: "the price list Dana sent last month". You don't have to know what an operator is. While you're reading a thread, Ask AI can look through your other mail too, which is useful for a question such as "what notice period did we agree on with the landlord?"
+**If you are happy with one basket.** Press E, then Y, and an email is archived, in your mailbox as well. Archive All does the same for a category. When you want something back, search for a name or a phrase you remember from it, such as "price list". You don't have to know what an operator is. While you're reading a thread, Ask AI can look through your other recent mail too, which is useful for a question such as "which other emails are about the viewing with the landlord?"
 
-**Whichever you are.** Neither a drawer nor a basket will tell you what you still owe. Star an email and it goes to Action, sorted by priority score. When you send a question, say how long you expect to wait, and if no answer comes, the thread appears in Follow Up.
+**Whichever you are.** Neither a drawer nor a basket will tell you what you still owe. Star an email and it goes to Action, sorted by priority score. When you ask something in a reply, say how long you expect to wait, and if no answer comes, the thread appears in Follow Up.
 
 Two limits. When you need every email in a dispute, don't rely on any AI search: use a real folder and your mail service's own search, and check the set yourself. And you can't hand a category to a colleague, because each person sees only their own mail. For a handover you still need the note above.
 

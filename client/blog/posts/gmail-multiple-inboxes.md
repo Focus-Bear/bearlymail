@@ -196,13 +196,13 @@ If the Action panel keeps growing, the layout is not the problem: you are taking
 
 ## How BearlyMail gives you the dashboard without the searches
 
-BearlyMail is our own product, an email client that runs in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Where this page has panels, it has three views: Triage for new mail, Action for your own work, and Follow Up for the answers you are waiting on. Here is the account manager's sample day in it, with deliveries set for 9:00, 1:30 and 4:30.
+BearlyMail is our own product, an email client that runs in the browser on top of a Gmail, Google Workspace or Microsoft 365 account. Where this page has panels, it has three views: Triage for new mail, Action for your own work, and Follow Up for the answers you are waiting on. Here is the account manager's sample day in it, with deliveries set for 9:00, 1:30 and 4:30.
 
-**9:00.** Triage opens on the high-priority mail, "7 of 52" this morning. The client's contract changes are among the seven. You press 2 to star them and they move to Action, which is all the filing there is. The refund only needs a yes, so you open it, edit the suggested reply and send. The vendor's product update sits lower down with the other newsletters, behind "Show all emails".
+**9:00.** Triage opens on the high-priority mail, "7 of 52" this morning. The client's contract changes are among the seven. You click "Get on it" to star them and they move to Action, which is all the filing there is. The refund only needs a yes, so you open it, press Reply, edit the suggestion and send. The vendor's product update is with the other newsletters, out of sight until you choose "Show all" in the Priority filter.
 
-**9:20.** "Most urgent first" is done for you. Action runs from the highest priority score to the lowest, and the contract is on top. The score comes from how urgent an email is and how closely it relates to the clients and projects you have described.
+**9:20.** "Most urgent first" is done for you. Action puts the highest priority scores on top, and the contract comes first. The score comes from how urgent an email is and how closely it relates to the clients and projects you have described.
 
-**1:30.** The second delivery is in. In Follow Up you find the question you sent to legal about clause 4. You had set "Expect a reply within" to 3 days, and four have gone by. You ask for a draft, change the last line and send it. When legal answers, the thread goes back to Action, and there is no label to clean up.
+**1:30.** The second delivery is in. In Follow Up you find the thread in which you asked legal about clause 4. You had set "Expect a reply within" to 3 days on that reply, and four have gone by. You open it, press Reply, change the last line of the drafted nudge and send it. When legal answers, the thread is in front of you again, and there is no label to clean up.
 
 **4:30.** The last batch. After this, whatever isn't urgent waits for tomorrow. Email that scores 75 or more, or is time-critical, still comes in within minutes.
 

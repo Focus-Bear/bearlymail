@@ -214,15 +214,15 @@ More guides are on the [Outlook category page](/blog/category/outlook/).
 
 ## How BearlyMail does the work of categories and flags
 
-Our own product, BearlyMail, has categories too, and a star where Outlook has a flag. It's an email client that runs in the browser, on top of a Microsoft 365, Gmail or Google Workspace, or Zoho Mail account. What changes is how much of the sorting you do by hand. Here are the five emails from the table again, on a Monday at 9:00.
+Our own product, BearlyMail, has categories too, and a star where Outlook has a flag. It's an email client that runs in the browser, on top of a Microsoft 365, Gmail or Google Workspace account. What changes is how much of the sorting you do by hand. Here are the five emails from the table again, on a Monday at 9:00.
 
-The request for a revised quote is in Triage, where new mail lands. It is already under "Client: Acme", because you once made a rule for everything from Acme's domain. You star it, which moves it to Action. You plan to write the quote tomorrow, so you snooze it by typing "Tue 9am". That is its do date, and until then you won't see it.
+The request for a revised quote is in Triage, where new mail lands. It is already under "Client: Acme", because you once described that category as "anyone writing from Acme". You star it, which moves it to Action. You plan to write the quote tomorrow, so you snooze it by typing "Tue 9am". That is its do date, and until then you won't see it.
 
-The quote you sent last Wednesday is not in a category you have to remember to open. When you sent it you set "Expect a reply within" to 3 days, and nobody has answered. So it has turned up in Follow Up, with a count of the days. BearlyMail drafts a nudge, you change a word, and you press send.
+The quote you sent last Wednesday is not in a category you have to remember to open. You sent it as a reply, with "Expect a reply within" set to 3 days, and nobody has answered. So it has turned up in Follow Up, with a count of the days. You open it and press Reply, BearlyMail drafts a nudge, you change a word, and you press send.
 
-The invoice is under "Receipts and admin", which you described in one line when you set it up: "invoices, bookings and HR forms". It's due on the 30th. Type "the 25th" and it comes back at 8:00 that morning. The flight confirmation is in the same group and needs nothing, so press E, then Y, to archive it. On the day, open BearlyMail in your phone's browser (there is no app) and search for "my flight to the client workshop".
+The invoice is under "Receipts and admin", which you described in one line when you set it up: "invoices, bookings and HR forms". It's due on the 30th, a week from today. Star it, type "Thu 9am" to snooze it, and it comes back on Thursday morning. The flight confirmation is in the same group and needs nothing, so press E, then Y, to archive it. On the day, open BearlyMail in your phone's browser (there is no app) and search for "flight confirmation".
 
-Dana's message about headcount gets a private note, "ask about the two designers", and a snooze until just before you meet.
+Dana's message about headcount gets a star, a private note, "ask about the two designers", and a snooze until just before you meet.
 
 That leaves Action, sorted by priority score. The score can tell that an email is urgent, or that it belongs to a project you have described. How many hours the work will take is still for you to judge, so the 38-hour job needs its own start date here too.
 

@@ -160,7 +160,7 @@ Use that as a first guess. Book 25 minutes for your morning pass and 40 on Monda
 
 If your days are unpredictable, aim for zero once a week, on Friday afternoon for example. In between, skim for anything that cannot wait and leave the rest.
 
-> How many passes do you need? It depends on how much mail you get. BearlyMail has a Stats page with your emails per day, how they split by category, and your average reply time. [Try BearlyMail free](/login)
+> How many passes do you need? It depends on how much mail you get. BearlyMail has a Stats page with your emails per day and how they split by category. [Try BearlyMail free](/login)
 
 ## Where inbox zero in Outlook goes wrong
 
@@ -203,15 +203,15 @@ Once the method feels normal, our [14 Outlook tips](/blog/outlook-email-manageme
 
 ## How BearlyMail helps you reach inbox zero with an Outlook account
 
-The six steps work with nothing but Outlook, and your company may not allow you to connect anything else to its mail, so check that first. If you may, this is what the same method looks like in BearlyMail. It's our own product, an email client that opens in your browser and sits on top of Microsoft 365, Google Workspace, Gmail or Zoho Mail. Zero here means an empty Triage, the tab where new mail waits for a decision. Take the thirteen messages from the table at the top, on a Tuesday.
+The six steps work with nothing but Outlook, and your company may not allow you to connect anything else to its mail, so check that first. If you may, this is what the same method looks like in BearlyMail. It's our own product, an email client that opens in your browser and sits on top of Microsoft 365, Google Workspace or Gmail. Zero here means an empty Triage, the tab where new mail waits for a decision. Take the thirteen messages from the table at the top, on a Tuesday.
 
 At 9:00 the first delivery is in. BearlyMail holds mail that isn't urgent and brings it two to four times a day, at times you set, so you're looking at a batch that has an end. Urgent mail is let through early.
 
 The customer who wants 40 more seats is likely to be near the top, because the list is sorted by priority. Star the thread, and BearlyMail drafts a reply for you to edit. Promise the quote by 4:00, tick "I still need to take action" and send. The thread then stays in Action until the quote has gone out.
 
-"Can you confirm Thursday at 2?" needs one line and no answer. Clear the time under "Expect a reply within", press send, and the thread is archived. The supplier's question goes to finance with that time left at 48 hours. If finance says nothing, the thread turns up in Follow Up, which replaces the flag on your sent message from step 4.
+"Can you confirm Thursday at 2?" needs one line and no answer. Clear the time under "Expect a reply within", press send, and the thread is archived. The supplier's question goes to finance with that time left at 48 hours. After that the thread turns up in Follow Up, so you can check that finance has answered. That replaces the flag on your sent message from step 4.
 
-The candidate's work sample can wait, so snooze it by typing "Thu 9am". That leaves the newsletter, the CC and six ticket updates. Archive All takes the tickets as a group. E, then Y, does the others, and all of it is archived in Outlook as well.
+The candidate's work sample can wait, so star it and snooze it by typing "Thu 9am". That leaves the newsletter, the CC and six ticket updates. Archive All takes the tickets as a group. E, then Y, does the others, and all of it is archived in Outlook as well.
 
 One message is left: the invitation. Accept that in Outlook, because BearlyMail doesn't work with Outlook calendars. Outlook is also better if you run your day from To Do. A flag gets there, and a BearlyMail star doesn't. It only shows in Outlook as High importance, and the snooze doesn't show there at all.
 

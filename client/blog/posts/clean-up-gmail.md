@@ -220,15 +220,15 @@ So make the start too small to put off. Send the note about what you have to kee
 
 ## How BearlyMail helps with the ten-minute repeat
 
-The plan above books ten minutes for next week. Here is how they go in BearlyMail. It is our own product, an email client that you open in the browser and connect to the mailbox you already have: Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Do the big clear-out in Gmail first, because BearlyMail starts from your most recent emails, 500 at most, and won't go through the thousands behind them.
+The plan above books ten minutes for next week. Here is how they go in BearlyMail. It is our own product, an email client that you open in the browser and connect to the mailbox you already have: Gmail, Google Workspace or Microsoft 365. Do the big clear-out in Gmail first, because BearlyMail starts from your most recent emails, 500 at most, and fetches older Gmail messages only when you ask for them.
 
 **Minutes 1 to 3: the groups.** The week's webinar invitations, digests and tool notifications are already sorted into categories. They arrived together, in the two, three or four deliveries a day that you set, and not one by one while you were working. Look down the subjects in a group, then press Archive All. Clear the same group often enough without opening anything in it, and BearlyMail asks whether to archive it for you in the future. It won't start until you say yes.
 
-**Minutes 4 and 5: the senders.** Open Newsletter Subscriptions in Settings. It ranks your mailing lists by how much they have sent in the past 90 days. Tick two or three and unsubscribe from them together. That blocks the senders as well, so leave out any supplier whose invoices come from the same address.
+**Minutes 4 and 5: the senders.** Open Newsletter Subscriptions in Settings. It ranks the mailing lists BearlyMail has seen in the past 90 days by how much they send. Tick two or three and unsubscribe from them together. That blocks the senders as well, so leave out any supplier whose invoices come from the same address.
 
-**Minutes 6 to 9: what is left.** Your four decisions from earlier each get a place. Finished: press E, then Y, and the email is archived in Gmail too. A quick reply: open the thread, fix the suggested answer and send it. Real work: star it, and it joins your other commitments in Action, with the highest priority at the top. Useful on a certain day: type "Thu 9am" into snooze, and it stays away until then.
+**Minutes 6 to 9: what is left.** Your four decisions from earlier each get a place. Finished: press E, then Y, and the email is archived in Gmail too. A quick reply: open the thread, press Reply, fix the suggested answer and send it. Real work: star it, and it joins your other commitments in Action, with the highest priority at the top. Useful on a certain day: star it, type "Thu 9am" into snooze, and it stays away until then.
 
-**Minute 10: what hasn't come.** No search can find an email that nobody sent. When you ask a question from BearlyMail, set "Expect a reply within" to 3 days. If the landlord is still silent by then, the thread is in Follow Up.
+**Minute 10: what hasn't come.** No search can find an email that nobody sent. When you ask something in a reply from BearlyMail, set "Expect a reply within" to 3 days. If the landlord is still silent by then, the thread is in Follow Up.
 
 BearlyMail never deletes anything, so a wrong key costs you a search. It also means that you get no storage back. And it has no alerts, so the ten minutes still need their place in your calendar.
 

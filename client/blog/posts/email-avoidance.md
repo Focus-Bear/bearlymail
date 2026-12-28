@@ -206,7 +206,7 @@ Three of Renata's 412 emails could have hurt her, and in her inbox they looked l
 
 She still starts with harm. Once, under Settings, Guide Our AI, she lists her manager and her main suppliers as VIP contacts and writes that overdue payments are urgent to her. The AI scores her email with that in mind, and a message that sounds upset gains points. When she opens the tab she sees the high-priority part and nothing else, with a count such as "6 of 412". Brandt's second email should be one of the six.
 
-Then the pile. The other 406 wait behind a button, "Show all emails". They are already grouped by category, and Archive All clears a group at a time. What she archives leaves her normal inbox as well, and nothing is deleted. If a thread turns out to have mattered, she can look for it in plain words: "the price list Brandt sent in March".
+Then the pile. The other 406 stay out of sight until she asks for them. They are already grouped by category, and Archive All clears a group at a time. What she archives leaves her normal inbox as well, and nothing is deleted. If a thread turns out to have mattered, she can still search for it by a name or a word, such as "Brandt" or "price list".
 
 Then the replies. The email she has been dreading comes with a summary, which is a gentler way in. For the answer she types what she would say across a table, "sorry, this slipped, it's approved, you'll have the money on Friday", and presses Generate. She corrects the draft and sends it.
 

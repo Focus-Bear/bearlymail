@@ -212,11 +212,11 @@ Four batches a day is the most you can have, and that is a bigger step than the 
 
 ### If you stay away
 
-You don't arrive at the whole pile. You see the high-priority part, with a count such as "3 of 499", and the rest waits behind "Show all emails". A thread has a summary, so you can learn what your manager wants before you read how they put it. One warning: angry or upset email scores higher. If that is the one you have been scrolling past, expect to see it near the top, even on a day when you only meant to look at the list.
+You don't arrive at the whole pile. You see the high-priority part, with a count such as "3 of 499", and the rest stays out of sight until you ask for it. A thread has a summary, so you can learn what your manager wants before you read how they put it. One warning: angry or upset email scores higher. If that is the one you have been scrolling past, expect to see it near the top, even on a day when you only meant to look at the list.
 
 ### If you get stuck on sending
 
-When you open a thread, there is a suggested reply to edit, so you don't start from an empty page. Press send, and BearlyMail reads the email once more for a tone that might land badly or a weekday that doesn't match its date. Let that be your second read-through. There is no undo after that. If you want a way back, schedule the email for an hour from now, and cancel it if you change your mind.
+When you open a thread and press Reply, there is a suggested answer to edit, so you don't start from an empty page. Press send, and BearlyMail reads the email once more for a tone that might land badly or a weekday that doesn't match its date. Let that be your second read-through. There is no undo after that. If you want a way back, schedule the email for an hour from now, and cancel it if you change your mind.
 
 BearlyMail can't treat anxiety, and it can't tell which email you are afraid of. It has no phone app, only the browser, and it never makes a sound.
 

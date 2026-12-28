@@ -151,7 +151,7 @@ Tomlinson's invention had done its job once the note arrived. Whether anybody an
 
 When the answer arrives, take the Waiting marker off, or the list will fill up with settled questions. [Tracking emails while you wait for a reply](/blog/track-emails-waiting-for-reply/) covers other methods, including reminders.
 
-> You can skip making the markers. BearlyMail has both lists built in: Action for what you owe, and Follow Up for sent mail that nobody has answered in the time you set. [Try BearlyMail free](/login)
+> You can skip making the markers. With Gmail or Microsoft 365, BearlyMail has both lists built in: Action for what you owe, and Follow Up for the replies you sent that nobody has answered in the time you set. [Try BearlyMail free](/login)
 
 ## How to run the system in Gmail and Outlook
 
@@ -218,17 +218,17 @@ Run it for a week before you judge it. For related guides on backlogs, unread co
 
 ## How BearlyMail helps you batch, triage, decide and follow up
 
-BearlyMail is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It comes with the pieces this guide has you add by hand. Here is the project lead's sample day again.
+BearlyMail is our own product, an email client that runs in your browser on top of Gmail, Google Workspace or Microsoft 365. It comes with the pieces this guide has you add by hand. Here is the project lead's sample day again.
 
 **Setup.** Sign in with the account you have. BearlyMail reads up to 500 of your most recent emails and suggests categories from them, such as Clients and Newsletters. Nothing in that first batch is held back, so you can sort your recent backlog on the first day. For the thousands behind it, use the afternoon cleanup linked above.
 
 **Step 1: Batch.** Set your deliveries to 11:00, 2:00 and 4:30. In between, whatever isn't urgent is held, and the bar at the top says when the next delivery is due. Time-critical mail, such as a client canceling this afternoon's meeting, comes in within minutes, and so does anything that scores 75 or more.
 
-**Step 2: Triage.** At 11:00 the screen shows the high-priority emails. The rest of the 34 are behind "Show all emails", grouped by category. E and then Y archives a single email. Archive All clears a group, so the vendor newsletters and the tool updates go in bulk. They are archived in your mailbox too, and never deleted.
+**Step 2: Triage.** At 11:00 the screen shows the high-priority emails. The rest of the 34 are out of sight until you ask for them, grouped by category. E and then Y archives a single email. Archive All clears a group, so the vendor newsletters and the tool updates go in bulk. They are archived in your mailbox too, and never deleted.
 
-**Step 3: Decide.** Star the seven that need you. They line up in Action with the highest score on top. A suggested reply is drafted when you open one. Edit it, or write your own. For the two that need usage figures, type "Thu 9am" to snooze them, and they are back on Thursday morning.
+**Step 3: Decide.** Star the seven that need you. They line up in Action with the highest score on top, and BearlyMail drafts a reply to each. Press Reply to edit that draft, or write your own. For the two that need usage figures, type "Thu 9am" to snooze them, and they are back on Thursday morning.
 
-**Step 4: Follow up.** Forward the disputed invoice to finance and choose 3 days under "Expect a reply within". It is off your list until somebody answers or the time is up. An answer puts it back in Action. Silence puts it in Follow Up, with a count of the days gone by, and BearlyMail will draft a nudge for you to edit.
+**Step 4: Follow up.** Forward the disputed invoice to finance and choose 3 days under "Expect a reply within". It is off your list until the time is up. Finance's answer comes in as a new email. After the 3 days the invoice is back in Follow Up, so you can check it and chase finance if they have been quiet.
 
 There is no shared inbox, so a support queue still needs a tool of its own. There are no alerts and no phone app, only the phone's browser, so keep the line that tells people to call you if something can't wait.
 

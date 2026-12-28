@@ -211,11 +211,11 @@ BearlyMail is our own product, and it works by connecting to your mailbox, which
 
 If it's yes, BearlyMail opens in your browser on top of Google Workspace or Microsoft 365. Ask for deliveries at 7:30, 10:30 and 3:30 on school days. They're the same every day, so if your planning period moves, pick times that suit most of the week.
 
-At 10:40 you see the high-priority messages, with the others behind "Show all emails". If you've listed the office as a VIP and any change to dismissal as urgent, the 1:30 dismissal belongs at the top. If it scores 75 or more, or is plainly time-critical, it doesn't even wait for the delivery. The parent who is upset about a grade should be close behind, because upset messages gain points.
+At 10:40 you see the high-priority messages, with the others out of sight until you ask for them. If you've listed the office as a VIP and any change to dismissal as urgent, the 1:30 dismissal belongs at the top. If it scores 75 or more, or is plainly time-critical, it doesn't even wait for the delivery. The parent who is upset about a grade should be close behind, because upset messages gain points.
 
-Open the missed-work question and there's a suggested reply. Or type "the work is on the class page, lab report first, due Friday", press Generate and write your own first line. When a holding reply is all you have time for, tick the box beside "I still need to take action". The thread stays on your Action list, where you'll see it after school.
+Open the missed-work question, press Reply, and there's a suggested answer. Or type "the work is on the class page, lab report first, due Friday", press Generate and write your own first line. When a holding reply is all you have time for, star the thread and tick the box beside "I still need to take action". It stays on your Action list, where you'll see it after school.
 
-Snooze the support plan form by typing "Thu 3pm", and it's out of sight until then. The vendor emails sit in their own category, and Archive All clears it. If you write in the evening, schedule it for 8:00 the next morning.
+Star the support plan form too and snooze it by typing "Thu 3pm", and it's out of sight until then. The vendor emails sit in their own category, and Archive All clears it. If you write in the evening, schedule it for 8:00 the next morning.
 
 ### What it leaves to you
 

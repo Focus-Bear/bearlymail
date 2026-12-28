@@ -159,7 +159,7 @@ If you have heard nothing by Monday morning:
 
 Use a stated default only where going ahead is safe and reversible. Legal, privacy and pricing questions often are not, so for those, pick up the phone.
 
-> BearlyMail can keep the email half of this list. When you press send, you say how long you'll wait. If Legal or Design has gone quiet by then, the question is back in front of you, in a list called Follow Up. [Try BearlyMail free](/login)
+> With Gmail or Microsoft 365, BearlyMail can keep the email half of this list. When you reply, you say how long you'll wait. If Legal or Design has gone quiet by then, the question is back in front of you, in a list called Follow Up. [Try BearlyMail free](/login)
 
 ## Replace status replies with one weekly update
 
@@ -215,17 +215,17 @@ Then pick one feature request that came in this week and phone the person behind
 
 ## How BearlyMail helps you keep stakeholder threads moving
 
-Go back to the request from sales: a prospect wants to pay by invoice, and the subject line says urgent. This is its day in BearlyMail, our own product. (It's an email client, and you use it in a browser with the Google Workspace, Microsoft 365 or Zoho account you already have.)
+Go back to the request from sales: a prospect wants to pay by invoice, and the subject line says urgent. This is its day in BearlyMail, our own product. (It's an email client, and you use it in a browser with the Google Workspace or Microsoft 365 account you already have.)
 
-**It gets a score.** Under Guide Our AI you've written that you own checkout, that discount codes are your current project, and that a blocked release or a customer who can't pay counts as urgent. BearlyMail rates the email with that in mind. If it isn't pressing, it waits for your next delivery. You choose two to four of those a day, so 9:00, 1:00 and 4:30 would match the routine above.
+**It gets a score.** During setup you named discount codes in checkout as your current project, and under Guide Our AI you've written that a blocked release or a customer who can't pay counts as urgent. BearlyMail rates the email with that in mind. If it isn't pressing, it waits for your next delivery. You choose two to four of those a day, so 9:00, 1:00 and 4:30 would match the routine above.
 
-**You ask the question.** At 1:00 you open the thread and read the summary, which is worth even more when the thread is a 19-message debate. A star puts it in Action, where the things you owe people are listed by priority. There's a suggested reply. You'd rather find out what's behind the request, so you type "ask if this is blocking a signature, and by when", press Generate, change a word and send.
+**You ask the question.** At 1:00 you open the thread and read the summary, which is worth even more when the thread is a 19-message debate. A star puts it in Action, where the things you owe people are listed by priority. Press Reply, and there's a suggested answer. You'd rather find out what's behind the request, so you type "ask if this is blocking a signature, and by when", press Generate, change a word and send.
 
-**The wait is written down.** Before it goes, you set "Expect a reply within" to 48 hours. The thread leaves your list. If sales answers, it comes back to Action. If not, the question is waiting in Follow Up, and you can have a nudge drafted.
+**The wait is written down.** Before it goes, you set "Expect a reply within" to 48 hours. The thread leaves your list. If sales answers, it comes back with the rest of your mail. If not, the question is waiting in Follow Up. Open it and press Reply, and BearlyMail drafts a nudge.
 
 **The rest gets captured.** It turns out that no signature depends on it, so it's feedback. If you've added a category such as "Checkout feedback - requests and complaints about checkout", you should find it there beside the three emails about the address form, ready to log together.
 
-The logging is still yours to do. BearlyMail has a connection to GitHub, so you can create an issue from an email, but none to a roadmap tool or a wiki. It has no shared inbox either, and handing a thread to a designer means forwarding it.
+The logging is still yours to do. BearlyMail has a connection to GitHub, so an email that links to an issue shows its current status, but nothing ready-made for a roadmap tool or a wiki. It has no shared inbox either, and handing a thread to a designer means forwarding it.
 
 There's more on our page for [product managers](https://app.bearlymail.com/for/product-managers). The first week is free and nobody asks for a card. If you stay, Starter is $5 a month, and if 100 AI-processed emails a month will do, you can stay for nothing.
 

@@ -195,13 +195,13 @@ Once you know your own numbers, the [email overload guides](/blog/category/email
 
 BearlyMail is our own product: an email client that runs in your browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Your address stays the same, so you can log three days with it and three days without. Take the person from the example, and one number at a time.
 
-**40 visits.** Each visit asks the same question: has anything come in? Set deliveries for 9:00, 12:30 and 4:00, and you know the answer without looking. Until then, email that isn't urgent stays out of sight, and a bar at the top gives the time of the next batch. Anything that scores 75 or more gets through within minutes, and so does mail with a clock on it, such as a same-day cancellation.
+**40 visits.** Each visit asks the same question: has anything come in? Set deliveries for 9:00, 12:30 and 4:00, and you know the answer without looking. Until then, email that isn't urgent stays out of sight, and a bar at the top counts down to the next batch. Anything that scores 75 or more gets through within minutes, and so does mail with a clock on it, such as a same-day cancellation.
 
-**72 emails that needed nothing.** Whatever scores lower waits behind the high-priority mail, sorted into categories, and you can clear a whole category with Archive All. Clear the status notices often enough without opening one, and BearlyMail offers to do it for you. The mailing lists have a page of their own, with the ones that write most at the top, and you can unsubscribe from several together.
+**72 emails that needed nothing.** Whatever scores lower waits behind the high-priority mail, sorted into categories, and you can clear a whole category with Archive All. Clear the status notices often enough without opening one, and BearlyMail offers to do it for you. With Gmail or Microsoft 365, the mailing lists have a page of their own, with the ones that write most at the top, and you can unsubscribe from several together.
 
-**95 minutes.** That leaves the 18 that needed you. A long thread has a summary at hand, so you don't have to scroll back through eleven replies to find the question. BearlyMail drafts a suggested reply when you open the email. If it misses the point, say what you want in a few words, such as "approve it, and ask for the new delivery date", and press Generate.
+**95 minutes.** That leaves the 18 that needed you. A long thread has a summary at hand, so you don't have to scroll back through eleven replies to find the question. Press Reply, and BearlyMail suggests an answer. If it misses the point, say what you want in a few words, such as "approve it, and ask for the new delivery date", and press Generate.
 
-**Then measure again.** The Stats page counts your mail per day, splits it by category and works out your average reply time. It is a quick way to see which category to go after next. For minutes and visits, get out the sheet of paper for another three days.
+**Then measure again.** The Stats page counts your mail per day and splits it by category. It is a quick way to see which category to go after next. For minutes and visits, get out the sheet of paper for another three days.
 
 If some of your 40 visits are on your phone, know that BearlyMail has no app and no alerts. It opens in the phone's browser. Turn off the alerts in your old mail app too, or it will go on calling you back.
 

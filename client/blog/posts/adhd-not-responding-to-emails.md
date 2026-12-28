@@ -163,7 +163,7 @@ If you are walking between meetings and will not answer anything, leave new mess
 
 A marker only works if you look at it. Put one 15-minute slot in your day for starred mail, and open that list before you look at new messages. It helps to hang the slot on something that already happens: "When I get back from lunch, I answer the top two starred emails."
 
-> Stars are only useful if you can find them again. In BearlyMail, everything you star goes into one list called Action, with the most pressing at the top. [Try BearlyMail free](/login)
+> Stars are only useful if you can find them again. With Gmail or Microsoft 365, everything you star in BearlyMail goes into one list called Action, with the most pressing at the top. [Try BearlyMail free](/login)
 
 Gmail can also remind you of emails you may have forgotten to answer. On a computer, go to **Settings** > **See all settings** > **General**. Next to "Nudges", choose **Suggest emails to reply to**, then click **Save Changes** ([Gmail Help](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Platform%3DDesktop)). Conversation view has to be on.
 
@@ -203,15 +203,15 @@ When you are ready to build the wider routine, the [ADHD email management guide]
 
 ## How BearlyMail catches a reply before it goes missing
 
-BearlyMail is our own product: an email client for your browser that works on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. To see what it does at each of the four points, follow one email. On Tuesday morning a client, Priya, asks whether the 14th still works.
+BearlyMail is our own product: an email client for your browser that works on top of your Gmail, Google Workspace or Microsoft 365 account. To see what it does at each of the four points, follow one email. On Tuesday morning a client, Priya, asks whether the 14th still works.
 
 **Never really seen.** Every email gets a priority score. Newsletters score lower than people do, and if Priya is on your VIP list she scores higher still. Tool notifications can sit in a group of their own, away from her. Unless her question is urgent, it comes in with the next of your two to four deliveries a day, so you meet it when you have sat down to answer mail.
 
 **Seen, then out of sight.** Star it, and it moves from the new mail to Action, a view that holds only the threads you have starred. If you can't answer until your supplier calls back, snooze it: type "Wed 3pm" and it goes away until then. A preview shows the date and time, so you can see that you typed what you meant.
 
-**Held back to be perfect.** A suggested reply is drafted when you star or open the thread. It may not be as good as the one in your head. It has the advantage of existing, and you can fix it and press send.
+**Held back to be perfect.** A suggested reply is drafted when you star the thread or press Reply. It may not be as good as the one in your head. It has the advantage of existing, and you can fix it and press send.
 
-**Late, so avoided.** Say three weeks went by anyway. Describe the repair in a sentence, "sorry for the slow reply, yes to the 14th, signed form this afternoon", and BearlyMail writes it out for you to check. If the form still has to be found, tick "I still need to take action", and the thread stays in Action after you send.
+**Late, so avoided.** Say three weeks went by anyway. Describe the repair in a sentence, "sorry for the slow reply, yes to the 14th, signed form this afternoon", and BearlyMail writes it out for you to check. If the form still has to be found, star the thread and tick "I still need to take action", and it stays in Action after you send.
 
 For people who worry when they hear nothing, there is an auto-responder, which is off until you turn it on. It tells them that their email arrived and roughly when to expect an answer. It saves drafts for you to look at, unless you choose automatic sending, and that goes only to people you already know.
 

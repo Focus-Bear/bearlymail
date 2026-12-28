@@ -202,15 +202,15 @@ Do it for a week, then change the times that did not fit. If a particular kind o
 
 ## How BearlyMail helps you keep to three sessions
 
-BearlyMail is our own product. It is an email client that runs in your browser, on top of the Gmail, Google Workspace, Microsoft 365 or Zoho Mail account you already have. Here is the same day with it open.
+BearlyMail is our own product. It is an email client that runs in your browser, on top of the Gmail, Google Workspace or Microsoft 365 account you already have. Here is the same day with it open.
 
 **Before 10:00.** You have asked for deliveries at 10:00, 1:00 and 4:00, Monday to Friday. (Delivery times go in half-hour steps, so 4:00 is the one just ahead of your third session.) Until then, email that isn't urgent stays out of sight, and a bar at the top says when the next batch is due. Wander in at 9:40 out of habit and there is very little to find. A client canceling this afternoon's meeting is another matter. Time-critical mail like that, and anything scoring 75 or more, is let in within minutes under the label "Urgent - delivered early".
 
-**10:00, the sort.** The high-priority emails are on the screen, and the others wait behind "Show all emails". You make one decision per email, which is all the sorting rule asks. E and then Y archives it. Opening it brings up a suggested reply for you to edit and send. A star moves the proposal, the budget question and the complaint to a list called Action. The newsletters and system notices come grouped by category, and Archive All clears a group at a time.
+**10:00, the sort.** The high-priority emails are on the screen, and the others wait until you ask for them. You make one decision per email, which is all the sorting rule asks. E and then Y archives it. Open one and press Reply, and there is a suggested answer for you to edit and send. A star moves the proposal, the budget question and the complaint to a list called Action. The newsletters and system notices come grouped by category, and Archive All clears a group at a time.
 
 **Between sessions.** Action keeps your starred threads in order of priority. Write the task on the thread as a private note ("check Q1 travel figure"), then type "Thu 2pm" to snooze it, and it stays away until Thursday at 2.
 
-**4:40, the close.** Whenever you send something that needs an answer, you say how long you're prepared to wait; it suggests 48 hours. If nobody has replied by then, the thread is in Follow Up with a count of the days. For your own promises, tick "I still need to take action" as you send a holding reply, and the thread stays in Action until you've done the work.
+**4:40, the close.** Whenever you send a reply that needs an answer, you say how long you're prepared to wait; it suggests 48 hours. If nobody has replied by then, the thread is in Follow Up with a count of the days. For your own promises, tick "I still need to take action" as you send a holding reply, and the thread stays in Action, with the rest of what you owe.
 
 It has no alerts at all, so an urgent email is there when you look and silent until you do. Leave the phone number in your note to your manager. There is no phone app either, though it works in a phone's browser.
 

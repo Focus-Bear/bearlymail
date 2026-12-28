@@ -175,7 +175,7 @@ One archive and a search box is therefore a good default. Folders still help whe
 
 If one of these is you, [the only email folders you need](/blog/email-folder-structure/) suggests a small set that is easy to keep up.
 
-> One big archive needs a good search. In BearlyMail you ask in plain English, such as "Lena's approval for the renewal last March", and you don't have to remember which folder you would have chosen. [Try BearlyMail free](/login)
+> One big archive needs a good search. In BearlyMail you type a name or a word from the email, such as "renewal", and you don't have to remember which folder you would have chosen. [Try BearlyMail free](/login)
 
 ## Two kinds of email that need more than a button
 
@@ -197,9 +197,9 @@ More ways to get your inbox under control are in the [email overload](/blog/cate
 
 ## How BearlyMail helps you answer the three questions
 
-The first thing to know about BearlyMail, our own product, is that it never deletes mail. It's an email client that runs in the browser on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already use, and whatever you clear in it is archived in that account, where Gmail or Outlook can find it too. With that settled, take the questions in order.
+The first thing to know about BearlyMail, our own product, is that it never deletes mail. It's an email client that runs in the browser on top of the Gmail, Google Workspace or Microsoft 365 account you already use, and whatever you clear in it is archived in that account, where Gmail or Outlook can find it too. With that settled, take the questions in order.
 
-**Is it finished?** An unpaid invoice is easy to lose in an archive, so it goes somewhere else. Star it, and it joins Action, where the things you owe are kept apart from new mail. If there is nothing to do about it until next week, snooze it by typing "next Monday 9am", or whichever day suits. If you have answered somebody and the work is still ahead of you, tick "I still need to take action" before you send, and it won't leave the list.
+**Is it finished?** An unpaid invoice is easy to lose in an archive, so it goes somewhere else. Star it, and it joins Action, where the things you owe are kept apart from new mail. If there is nothing to do about it until next week, you can then snooze it by typing "next Monday 9am", or whichever day suits. If you have answered somebody and the work is still ahead of you, tick "I still need to take action" before you send, and it won't leave the list.
 
 **Did a person write it, or is there money, a contract or a customer in it?** Press E, then Y to confirm, and it is archived here and in your mailbox. If you do that to the wrong email on a tired Friday, the email still exists.
 

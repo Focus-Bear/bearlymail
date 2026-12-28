@@ -212,13 +212,13 @@ You will find more guides like this on the [Outlook category page](/blog/categor
 
 Quick Steps are part of Outlook, so nobody has to approve them. BearlyMail is a separate tool, and a work account may need a yes from IT before you connect it. Our privacy guide has [a message to send them](/blog/ai-email-privacy/#is-ai-email-safe-for-work-accounts).
 
-It's our own product, and it opens in a browser tab on top of your Microsoft 365, Google Workspace, Gmail or Zoho Mail account. The five decisions are there from the start, with nothing to build:
+It's our own product, and it opens in a browser tab on top of your Microsoft 365, Google Workspace or Gmail account. The five decisions are there from the start, with nothing to build:
 
 1. **Done.** Press E, then Y. The email is archived, in Outlook too.
-2. **Action.** Press 1, 2 or 3 to star the renewal question. It moves to the Action tab, where each thread has a summary, a suggested reply and room for private notes.
-3. **Waiting.** There is no category to look through on Tuesdays and Thursdays. "Expect a reply within" is set to 48 hours when you answer, and you can change it to 3 days or 2 weeks. If they write back, the thread returns to Action. If they don't, it turns up in Follow Up, where BearlyMail can draft the nudge.
-4. **Read later.** Snooze the report until "Fri 3pm" and it's out of your way until then.
-5. **Forward.** Pass the start date question to HR with a line of your own and a reply time of 3 days. If Lena doesn't come back to you, the thread is in Follow Up with the number of days beside it.
+2. **Action.** Click "Get on it" to star the renewal question. It moves to the Action tab, where each thread has a summary and room for private notes, and a suggested answer once you press Reply.
+3. **Waiting.** There is no category to look through on Tuesdays and Thursdays. "Expect a reply within" is set to 48 hours when you answer, and you can change it to 24 hours or 3 days. If they write back, the thread is in front of you again. If they don't, it turns up in Follow Up. Open it and press Reply, and BearlyMail drafts the nudge.
+4. **Read later.** Star the report, snooze it until "Fri 3pm", and it's out of your way until then.
+5. **Forward.** Pass the start date question to HR with a line of your own and a reply time of 3 days. After that the thread is in Follow Up, so you can check that Lena has come back to you.
 
 The larger difference is the order. A Quick Step can't tell you which message to open first. BearlyMail gives each one a priority score, based on how urgent it is and how it relates to the projects you have described, and shows you the high-priority ones first. Click the score to see what it's based on, and correct it if you disagree.
 

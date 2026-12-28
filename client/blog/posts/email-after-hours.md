@@ -184,7 +184,7 @@ If work worries regularly keep you awake, or most evenings are anxious ones, tal
 
 ## How BearlyMail gives your work email a closing time
 
-Volkswagen needed an agreement with its works council. For a single mailbox you can set the hours yourself. BearlyMail, our own product, runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Suppose you have it deliver at 8:30 am, 1:00 pm and 5:30 pm, Monday to Friday, and you stop at 6:30. Here is a Thursday evening and the weekend after it.
+Volkswagen needed an agreement with its works council. For a single mailbox you can set the hours yourself. BearlyMail, our own product, runs in the browser on top of Gmail, Google Workspace or Microsoft 365. Suppose you have it deliver at 8:30 am, 1:00 pm and 5:30 pm, Monday to Friday, and you stop at 6:30. Here is a Thursday evening and the weekend after it.
 
 **5:30 pm.** The last delivery of the day comes in. The renewal quote can wait until tomorrow, so you star it. It goes to Action, where you add a private note, "call Sam about the discount first." That is tomorrow's shutdown note, stuck to the email it belongs to.
 
@@ -196,7 +196,7 @@ Volkswagen needed an agreement with its works council. For a single mailbox you 
 
 If clients write in the evening, there is also an auto-responder. Turn it on and it tells people their email arrived and roughly when to expect an answer. It saves drafts for you to check, unless you choose automatic sending, which goes only to people you already know.
 
-Two gaps are yours to close. Held email is still in Gmail, Outlook or Zoho Mail, so silence the mail app on your phone as well. And BearlyMail makes no sound for the urgent ones, which is one more reason to leave the phone line open.
+Two gaps are yours to close. Held email is still in Gmail or Outlook, so silence the mail app on your phone as well. And BearlyMail makes no sound for the urgent ones, which is one more reason to leave the phone line open.
 
 You can try these hours for seven days without giving us a card number. If the evenings improve, Starter is $5 a month.
 

@@ -183,19 +183,19 @@ Create the remaining one-on-one documents today and tell your team the rule. Blo
 
 ## How BearlyMail helps you sort by direction and lead first
 
-BearlyMail is our own product. It runs in the browser, on top of a Gmail, Google Workspace, Microsoft 365 or Zoho Mail account, and it does the sorting by direction for you once you have told it who is who.
+BearlyMail is our own product. It runs in the browser, on top of a Gmail, Google Workspace or Microsoft 365 account, and it does the sorting by direction for you once you have told it who is who.
 
 | Mail from | What you set up once | What happens then |
 | --- | --- | --- |
 | Your team | Their names as VIP contacts, and "someone on my team can't continue" under what counts as urgent | Their email scores higher, and a blocker that reaches 75 doesn't wait for the next delivery |
 | Your boss | Another VIP | The forwarded thread comes with a summary, so you can answer the question at the bottom of it |
-| Peers | Nothing | Forward it to its owner, set "Expect a reply within", and it leaves your list. No answer by then, and it is in Follow Up |
-| HR and finance systems | A rule that files mail from each system's address under a category called Approvals | One group to clear once a day |
+| Peers | Nothing | Forward it to its owner, set "Expect a reply within", and it leaves your list. When the time is up it is in Follow Up, so you can check that it was dealt with |
+| HR and finance systems | A category called Approvals, with the name of each system in its description | One group to clear once a day |
 | Outside | A category for vendors | You open that group on Friday |
 
 **The leadership block.** With deliveries at 9:30, 1:00 and 4:00, each session in the example day finds a batch waiting. Before 9:30, email that can wait stays out of sight, so there is less to pull you out of the feedback you're writing.
 
-**The one-on-one list.** When Sam emails about something that can wait for Thursday, put your thought in a private note on the thread ("ask what he would cut"), then type "Thu 10am" to snooze it. It comes back in time for the meeting, and there's one reply you never had to write.
+**The one-on-one list.** When Sam emails about something that can wait for Thursday, star it, put your thought in a private note on the thread ("ask what he would cut"), then type "Thu 10am" to snooze it. It comes back in time for the meeting, and there's one reply you never had to write.
 
 **The evening email.** Write it at 10 pm if that's when you think, then schedule it for the morning. A check on send picks up a tone that might land badly, often with a suggested rewrite.
 

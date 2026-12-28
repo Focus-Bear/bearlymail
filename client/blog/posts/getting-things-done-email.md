@@ -122,7 +122,7 @@ There is no undo for a Quick Step, not even Ctrl+Z. Try each one on a message th
 
 Option B gives you proper task names and dates. It works only with mailboxes hosted by Microsoft, and flags in shared mailboxes do not sync.
 
-> A folder shows you what you filed. BearlyMail's Follow Up list shows what has gone quiet: threads where the reply time you set has passed without an answer. [Try BearlyMail free](/login)
+> A folder shows you what you filed. With Gmail or Microsoft 365, BearlyMail's Follow Up list shows what has gone quiet: threads where the reply time you set has passed without an answer. [Try BearlyMail free](/login)
 
 ## Processing your inbox, step by step
 
@@ -222,12 +222,12 @@ From tomorrow, open @Action before your inbox. Run the setup for two weeks befor
 
 ## How BearlyMail helps with each of the five GTD steps
 
-If you'd rather not build @Action and @Waiting For yourself, BearlyMail comes with both, under the names Action and Follow Up. It's our own product. It opens in a browser tab and works with the Gmail, Google Workspace, Microsoft 365 or Zoho Mail account you use now. Here is what it does at each step.
+If you'd rather not build @Action and @Waiting For yourself, BearlyMail comes with both, under the names Action and Follow Up. It's our own product. It opens in a browser tab and works with the Gmail, Google Workspace or Microsoft 365 account you use now. Here is what it does at each step.
 
-- **Capture.** Connect all your work mailboxes and their mail arrives in one place, called Triage. Mail that can wait comes in batches, at times you set, which gives "Process email, 20 min" a natural start: the 9:00 batch is in, and the next is due at 1:00.
-- **Clarify.** Triage wants one decision per email. Open Omar's message about the lease and you can have the AI pull out the action items, or type your own, such as "Call Omar to ask about the notice period". It stays on the thread. If a two-minute reply will do, one has already been suggested for you to edit and send.
-- **Organize.** A star moves the email to Action. E, then Y, archives it, in your mailbox as well. When you ask for the signed NDA, set "Expect a reply within" to 7 days, and the thread is out of sight until it's answered or late.
-- **Reflect.** Action isn't a flat list, because it's sorted by priority score. The daily five minutes start at the top. On Friday, Follow Up shows who hasn't answered and how many days it has been. BearlyMail can write a first draft of the nudge to Ines, for you to edit and send.
+- **Capture.** Connect your work mailbox, and new mail arrives in one place, called Triage. Mail that can wait comes in batches, at times you set, which gives "Process email, 20 min" a natural start: the 9:00 batch is in, and the next is due at 1:00.
+- **Clarify.** Triage wants one decision per email. Open Omar's message about the lease and you can have the AI pull out the action items, or type your own, such as "Call Omar to ask about the notice period". It stays on the thread. If a two-minute reply will do, press Reply, and there's a suggested one for you to edit and send.
+- **Organize.** A star moves the email to Action. E, then Y, archives it, in your mailbox as well. When you reply to ask for the signed NDA, set "Expect a reply within" to 3 days, and the thread is out of sight until it's answered or late.
+- **Reflect.** Action isn't a flat list, because it's sorted by priority score. The daily five minutes start at the top. On Friday, Follow Up shows who hasn't answered and how many days ago they last wrote. Open the thread with Ines and press Reply, and BearlyMail writes a first draft of the nudge, for you to edit and send.
 - **Engage.** Work from Action. While there's still something on that list, browsing the low-priority mail has a toll: 30 presses of a button. If you share Allen's dislike of unnecessary effort, you'll go back to the list.
 
 It sees only your email. If tasks also reach you in meetings and calls, keep one master list elsewhere, as we suggested above. (BearlyMail can send a task to a Focus Bear to-do list.) And it never pops up to say that it's Friday, so the review still needs its place in your calendar.

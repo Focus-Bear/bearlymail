@@ -96,7 +96,7 @@ Timetables, and what to do about urgent mail in between, are covered in [email b
 
 Suppose you move 20 emails to an Action folder, among them a contract the customer wants back by Friday. The inbox is empty and nothing is done. If you do not open the folder before Friday, you would have been better off leaving the contract where you could see it, and so would the customer. Book a time every day to work through the list you moved things to.
 
-> A list hides less when each item says what it wants. In BearlyMail, every thread in your Action list has a summary, and the AI can pull out the action items, down to the contract due on Friday. [Try BearlyMail free](/login)
+> A list hides less when each item says what it wants. With Gmail or Microsoft 365, every thread in BearlyMail's Action list has a summary, and the AI can pull out the action items, down to the contract due on Friday. [Try BearlyMail free](/login)
 
 ## Is Inbox Zero worth it for you?
 
@@ -194,15 +194,15 @@ For more methods to compare against, see everything in [inbox systems](/blog/cat
 
 ## How BearlyMail helps with the parts of Inbox Zero that work
 
-BearlyMail is our own email client. You use it in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have. It was not in any of the studies above, and it can't settle whether Inbox Zero will work for you. It does take over some of the chores on the cut, keep and drop list.
+BearlyMail is our own email client. You use it in the browser, on top of the Gmail, Google Workspace or Microsoft 365 account you already have. It was not in any of the studies above, and it can't settle whether Inbox Zero will work for you. It does take over some of the chores on the cut, keep and drop list.
 
-- **Cut the supply.** The Newsletter Subscriptions page ranks the mailing lists that wrote to you in the last 90 days, with the busiest at the top, and you can leave several in one go. If you keep archiving a whole category unopened, tool notices for example, BearlyMail offers to do that for you. It waits for your yes before it starts.
+- **Cut the supply.** The Newsletter Subscriptions page ranks the mailing lists BearlyMail has seen in the last 90 days, with the busiest at the top, and you can leave several in one go. If you keep archiving a whole category unopened, tool notices for example, BearlyMail offers to do that for you. It waits for your yes before it starts.
 - **Keep deciding.** An email in Triage has four ways out: star it, snooze it, archive it or block the sender. Starred mail goes to Action, sorted by priority score.
-- **Keep the passes.** Mail that isn't urgent comes in two, three or four times a day, at times and on days you pick. In between, an email gets through only if it scores 75 or more, or can't wait, such as a same-day cancellation.
-- **Drop the folders.** Search understands plain English. Type "the invoice from Sam last month" and you never had to file it.
-- **Drop the daily zero.** If Friday is soon enough, type "Fri 8am" into snooze. The email stays out of sight until then.
+- **Keep the passes.** Mail that isn't urgent comes in two, three or four times a day, at times and on days you pick. In between, an email gets through if it scores 75 or more, or can't wait, such as a same-day cancellation.
+- **Drop the folders.** Search looks through the whole mailbox. Type "invoice" or the name of the sender, and you never had to file it.
+- **Drop the daily zero.** If Friday is soon enough, star the email and type "Fri 8am" into snooze. The email stays out of sight until then.
 
-For your log, the Stats page shows how much mail comes in each day, how it splits by category and how long you take to reply on average. The minutes, the rereads and the control score you still write down yourself.
+For your log, the Stats page shows how much mail comes in each day and how it splits by category. The minutes, the rereads and the control score you still write down yourself.
 
 There is no phone app, only the phone's browser, and nothing lights up when an email gets through early. The number in your signature is still how people reach you in a crisis.
 

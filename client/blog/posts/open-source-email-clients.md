@@ -192,13 +192,13 @@ If you are starting today, install Thunderbird, connect one account, and use it 
 
 ## How BearlyMail sorts your mail, on our server or on yours
 
-If your Friday sentence ended with sorting, that is what BearlyMail, our own product, does. It runs in the browser on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Picture a Tuesday for Dana, who installs the updates in the wiki table above.
+If your Friday sentence ended with sorting, that is what BearlyMail, our own product, does. It runs in the browser on top of your Gmail, Google Workspace or Microsoft 365 account. Picture a Tuesday for Dana, who installs the updates in the wiki table above.
 
-She opens her browser at 9:00. Overnight, 64 emails have arrived, most of them written by machines. Triage starts with the ones that score highest, "3 of 64": a certificate that expires tonight, a colleague who can't open the shared files, and a question on a pull request. She has connected GitHub, so the pull request's current status is shown with the email. The other 61 are behind "Show all emails".
+She opens her browser at 9:00. Overnight, 64 emails have arrived, most of them written by machines. Triage starts with the ones that score highest, "3 of 64": a certificate that expires tonight, a colleague who can't open the shared files, and a question on a pull request. She has connected GitHub, so the pull request's current status is shown with the email. The other 61 stay out of sight until she asks for them.
 
-She stars the certificate and the locked-out colleague. Both move to Action, each with a summary and a suggested reply for her to edit. The monitoring notices have a category to themselves, and she clears it with Archive All. When she has done that often enough without opening any, BearlyMail offers to archive them for her from then on. Nothing is archived automatically until she says yes.
+She stars the certificate and the locked-out colleague. Both move to Action, each with a summary. When she presses Reply, there is a suggested answer to edit. The monitoring notices have a category to themselves, and she clears it with Archive All. When she has done that often enough without opening any, BearlyMail offers to archive them for her from then on. Nothing is archived automatically until she says yes.
 
-Letting the colleague back into the files needs Sam's approval. Dana writes to him and sets "Expect a reply within" to 48 hours. If he hasn't answered by Thursday morning, the thread is in Follow Up, where she can have a polite nudge drafted.
+Letting the colleague back into the files needs Sam's approval. Dana asks for it in a reply to his last email and sets "Expect a reply within" to 48 hours. If he hasn't answered by Thursday morning, the thread is in Follow Up. She opens it and presses Reply, and BearlyMail drafts a polite nudge.
 
 Mail that can wait reaches her at 9:00, 12:00 and 3:30, and time-critical mail comes in between, within minutes. No sound or pop-up goes with it, so a server that falls over at 3 a.m. still needs something that rings.
 

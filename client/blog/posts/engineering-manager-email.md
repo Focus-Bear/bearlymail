@@ -229,14 +229,14 @@ Tomorrow's inbox should be mostly people. If they feel out of control too, go on
 
 ## How BearlyMail helps you read people before machines
 
-The GitHub filters above sort the mail from one sender. BearlyMail, our own product, sorts the rest as well. It's an email client you open in a browser, with the Google Workspace, Microsoft 365 or Zoho account you have now. Here is what happens to the four streams.
+The GitHub filters above sort the mail from one sender. BearlyMail, our own product, sorts the rest as well. It's an email client you open in a browser, with the Google Workspace or Microsoft 365 account you have now. Here is what happens to the four streams.
 
-- **People.** Under Guide Our AI, list your engineers, your director and your recruiter as VIPs, name your projects, and describe what's urgent to you, such as "a bug customers can see". Every email gets a priority score with that in mind. Only the high-priority part is on the screen at first, so support's escalation should be in front of you while the interview confirmations wait behind "Show all emails".
-- **Aimed at you by a machine.** Connect GitHub, and an email about a pull request or an issue shows its current status. If the pull request is already merged, archive the review request and move on. An email in which a teammate mentions you is never rated below Urgent, and a failing check on your own pull request adds 20 points to the score. When support describes a bug in prose, you can create the issue from their email.
+- **People.** Under Guide Our AI, list your engineers, your director and your recruiter as VIPs, and describe what's urgent to you, such as "a bug customers can see". Every email gets a priority score with that in mind. Only the high-priority part is on the screen at first, so support's escalation should be in front of you while the interview confirmations stay out of sight until you ask for them.
+- **Aimed at you by a machine.** Connect GitHub, and an email about a pull request or an issue shows its current status. If the pull request is already merged, archive the review request and move on. An email in which a teammate mentions you is never rated below Urgent, and a failing check on your own pull request adds 20 points to the score. When support describes a bug in prose, you open the issue in GitHub yourself.
 - **Ambient machine mail.** It waits for your next delivery. You get two to four a day, so the example week would be 9:00, 1:00 and 4:30. Give the status changes a category of their own, and Archive All gets rid of them together. Do that a few times without opening any, and BearlyMail offers to take the job over.
 - **Alerts.** Leave these in your paging tool. BearlyMail never makes a sound, so an outage would wait in it as politely as Knight's 97 emails did.
 
-When you're the one asking, set "Expect a reply within" as you send. If the platform team has said nothing in three days, you'll find the thread in Follow Up, along with the option of a drafted nudge.
+When you're the one asking, set "Expect a reply within" as you reply. If the platform team has said nothing in three days, you'll find the thread in Follow Up. Open it and press Reply, and BearlyMail drafts a nudge.
 
 GitHub is the only engineering tool with a connection built in. Email from Jira, GitLab or your monitoring is scored and sorted like any other. On a team account each person sees only their own mail, so there's no shared inbox for the on-call rotation.
 

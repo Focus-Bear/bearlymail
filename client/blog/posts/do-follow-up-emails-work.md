@@ -118,7 +118,7 @@ All this is easier to believe once you have been the silent one yourself. Jeremy
 
 Two things were missing: somebody asking, and a first step. A good follow-up supplies both. "Any news on the video?" only asks. "Could you send me three bullet points for the video by Thursday? I'll write the script from those" also tells him where to begin.
 
-> You are somebody's silent investor too. BearlyMail keeps the threads you star in one list, called Action, with the highest priority on top, so you can see who is still waiting for you. [Try BearlyMail free](/login)
+> You are somebody's silent investor too. With Gmail or Microsoft 365, BearlyMail keeps the threads you star in one list, called Action, with the highest priority on top, so you can see who is still waiting for you. [Try BearlyMail free](/login)
 
 ## How many follow-ups should you send?
 
@@ -242,11 +242,11 @@ For the other guides on this subject, see [replies and follow-ups](/blog/categor
 
 ## How BearlyMail helps you follow up twice and then stop
 
-BearlyMail, our own email app, does the remembering and leaves the deciding to you. You use it in a web browser with the address you have now, whether that is on Gmail, Google Workspace, Microsoft 365 or Zoho Mail. Here is Jo's training day again.
+BearlyMail, our own email app, does the remembering and leaves the deciding to you. You use it in a web browser with the address you have now, whether that is on Gmail, Google Workspace or Microsoft 365. Here is Jo's training day again, in a Gmail account.
 
-- **Monday, March 8.** You write to Jo. Before you press send, you change "Expect a reply within" from 48 hours to 3 days. The thread drops out of sight, and you can stop thinking about Jo until Thursday.
+- **Monday, March 8.** You ask Jo in a reply to her last email. Before you press send, you change "Expect a reply within" from 48 hours to 3 days. The thread drops out of sight, and you can stop thinking about Jo until Thursday.
 - **Tuesday or Wednesday.** If Jo picks a date, her answer comes in with one of your deliveries of mail, and the thread joins the rest of your work in Action. That is one follow-up you never have to write.
-- **Thursday, March 11.** No answer, so the thread appears in Follow Up, which shows how long it has been. BearlyMail can draft the nudge. You cut it down to the one question, April 13 or April 20, set the reply time to 7 days and send it.
+- **Thursday, March 11.** No answer, so the thread appears in Follow Up, which shows how long it has been. You open it and press Reply, and BearlyMail drafts the nudge. You cut it down to the one question, April 13 or April 20, set the reply time to 7 days and send it.
 - **Thursday, March 18.** Jo is in Follow Up again. This time you write the default yourself and type "next Monday 9am" as the reply time.
 - **Monday, March 22.** Two follow-ups are sitting in the thread for anyone to count. Book the room, call her or let it go, then archive the thread to take it off the list.
 

@@ -207,23 +207,23 @@ For other ways an inbox gets under your skin, browse the [email psychology](/blo
 
 ## How BearlyMail replaces the unread count
 
-BearlyMail has no badge. It never makes a sound or pops anything up, either. It is our own product, an email client you open in the browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. In place of one big number you get a few small ones that say what to do next.
+BearlyMail has no badge. It never makes a sound or pops anything up, either. It is our own product, an email client you open in the browser, on top of Gmail, Google Workspace or Microsoft 365. In place of one big number you get a few small ones that say what to do next.
 
-Start with the pile. On the first day, BearlyMail reads up to 500 of the most recent emails in your inbox and scores each of them. Your badge may say 4,212. Triage might open with "3 of 499", which means three emails that look important and a button for the rest. That is the detail the badge was hiding. The rest is sorted into groups, and Archive All clears a group you don't need. Mail older than those 500 stays in your mailbox.
+Start with the pile. On the first day, BearlyMail reads up to 500 of the most recent emails in your inbox and scores each of them. Your badge may say 4,212. Triage might open with "3 of 499", which means that three emails look important and the others stay out of sight until you ask for them. That is the detail the badge was hiding. The rest is sorted into groups, and Archive All clears a group you don't need. Mail older than those 500 stays in your mailbox.
 
 From then on, these are the numbers to look at:
 
 | What you see | What it tells you |
 | --- | --- |
 | The count in Triage | How many new emails look important, out of everything waiting there |
-| The bar at the top | When the next delivery is due. If it says 1:00, there is little reason to look at noon |
+| The bar at the top | How long it is until the next delivery. If it says 1h, there is little reason to look now |
 | Action | The people waiting on you, highest priority first. This is your better number |
-| Follow Up | The people you are waiting on, with the days that have passed |
-| Stats | How much mail you get a day, and how long you take to reply on average |
+| Follow Up | The people you are waiting on, with the days since they last wrote |
+| Stats | How much mail you get a day, and how it splits by category |
 
-To fill Action, star an email in Triage. To fill Follow Up, set "Expect a reply within" when you send something, for example 3 days for a quote you need by Friday.
+To fill Action, star an email in Triage. To fill Follow Up, set "Expect a reply within" when you reply to somebody, for example 3 days for a quote you need by Friday.
 
-Then keep the pile from growing back. The 30 automated alerts from the example above arrive together with the next delivery, and Archive All clears them in one go. After a few rounds of that without opening any, BearlyMail asks whether to archive them automatically. If a contract scores too low, click its score. You'll see the reasons, and you can correct them.
+Then keep the pile from growing back. The 30 automated alerts from the example above arrive together with the next delivery, and Archive All clears them in one go. After a few rounds of that without opening any, BearlyMail asks whether to archive them automatically. If a contract scores too low, click its score. You'll see the reasons, and you can correct it.
 
 It can't switch off the badge on your phone, because that belongs to your mail app. The steps above do that. And if your job depends on fast replies, keep that badge. Mail that scores 75 or more is in BearlyMail within minutes, but nothing will call you over to read it.
 

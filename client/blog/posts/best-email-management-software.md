@@ -171,13 +171,13 @@ If the answer is no, ask one more question: "Which tool would you approve for th
 
 ## How BearlyMail manages one person's email
 
-BearlyMail, our own product, opens in the browser and uses the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have. Your address stays as it is. The first table lists it with the AI assistants, but it is also a client, with parts of two other types built in. Take the sentence from step 1, "I miss client emails among notifications", and go down the types.
+BearlyMail, our own product, opens in the browser and uses the Gmail, Google Workspace or Microsoft 365 account you already have. Your address stays as it is. The first table lists it with the AI assistants, but it is also a client, with parts of two other types built in. Take the sentence from step 1, "I miss client emails among notifications", and go down the types.
 
 - **Client.** You open BearlyMail where you used to open Gmail or Outlook. New mail is in Triage, and the high-priority part comes first with a count, such as "6 of 140".
-- **Filter.** Every email gets a priority score and a category. Add a client to your VIP list and their mail scores higher. Make a rule for their domain and all of it is filed under Clients. If a score looks wrong, click it to see how it came about and correct it. Ticket updates that can wait come in with the next delivery.
-- **Cleaner.** Archive All clears a whole category, in your mailbox as well. If you keep doing that to the notifications without opening one, BearlyMail offers to archive them for you from then on. A page of mailing lists from the last 90 days lets you unsubscribe from several together.
-- **AI assistant.** Star the client's email and it moves to Action, with a summary and a suggested reply to edit. As you send, set "Expect a reply within" to 3 days. If the client hasn't answered by then, the thread appears in Follow Up.
-- **Email service.** It isn't one. Your mail stays with Google, Microsoft or Zoho, and if you delete your account, our copy goes and the mailbox is untouched.
+- **Filter.** Every email gets a priority score and a category. Add a client to your VIP list and their mail scores higher. Describe a category as "Clients - anyone writing from acme.com", and BearlyMail sorts their mail into it. If a score looks wrong, click it to see how it came about and correct it. Ticket updates that can wait come in with the next delivery.
+- **Cleaner.** Archive All clears a whole category, in your mailbox as well. If you keep doing that to the notifications without opening one, BearlyMail offers to archive them for you from then on. A page with the mailing lists it has seen in the last 90 days lets you unsubscribe from several together.
+- **AI assistant.** Star the client's email and it moves to Action, with a summary, and a suggested reply to edit once you press Reply. As you send, set "Expect a reply within" to 3 days. If the client hasn't answered by then, the thread appears in Follow Up.
+- **Email service.** It isn't one. Your mail stays with Google or Microsoft, and if you delete your account, our copy goes and the mailbox is untouched.
 
 For one job on its own, a specialist is the better buy. SaneBox lets you keep the email app you like. Clean Email and Mailstrom are made for a backlog of thousands. Fyxer does its drafting inside Gmail or Outlook. And BearlyMail would not have saved the glass company's four emails, because each person sees only their own mailbox and there is no way to assign a thread to a colleague.
 

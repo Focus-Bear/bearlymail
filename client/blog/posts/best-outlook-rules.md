@@ -240,7 +240,7 @@ If you can describe an email in advance, an Outlook rule is the better tool. It 
 
 The consultant's rules did three jobs, and BearlyMail does them like this.
 
-**Filing.** When you connect a mailbox, it reads up to 500 recent emails and suggests categories based on what you receive. New mail is sorted by what it says, so a vendor you signed up with yesterday can land under Newsletters without a rule. Where you want to be certain, set one: everything from acme.com goes under Clients.
+**Filing.** When you connect a mailbox, it reads up to 500 recent emails and suggests categories based on what you receive. New mail is sorted by what it says, so a vendor you signed up with yesterday can land under Newsletters without a rule. Where you want a say in it, describe the category yourself, such as "Clients - anyone writing from acme.com". And where you want to be certain about a whole domain, keep the rule in Outlook.
 
 **Protecting.** Each email gets a priority score for how urgent it is and how closely it relates to the projects you have described. Put the people from rule 6 on your VIP list and they score higher. Email that scores 75 or more is there within minutes. Click a score you disagree with, and you can see what went into it and put it right.
 

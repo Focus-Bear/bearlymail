@@ -110,7 +110,7 @@ Picture a consultant's Friday. She has nine flagged emails. Four are finished, t
 
 If you do a lot of chasing, [tracking emails you're waiting on](/blog/track-emails-waiting-for-reply/) describes a label that saves you reading back through sent mail.
 
-> Reading back through sent mail is the slow part of this review. In BearlyMail you say how long you will wait when you send, and a thread nobody answers turns up in Follow Up. [Try BearlyMail free](/login)
+> Reading back through sent mail is the slow part of this review. With Gmail or Microsoft 365, BearlyMail lets you say how long you will wait when you reply, and a thread nobody answers turns up in Follow Up. [Try BearlyMail free](/login)
 
 ### Wording for the messages you will not get to
 
@@ -199,13 +199,13 @@ For help with a particular sticking point, browse the [email overload guides](/b
 
 ## How BearlyMail helps you keep up, in good weeks and bad ones
 
-The routine works in any email program. BearlyMail does some of the steps for you. It's our own product, an email client that runs in the browser on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Picture the consultant again, with a few weeks of it behind her.
+The routine works in any email program. BearlyMail does some of the steps for you. It's our own product, an email client that runs in the browser on top of your Gmail, Google Workspace or Microsoft 365 account. Picture the consultant again, with a few weeks of it behind her.
 
-**Wednesday, after lunch.** Her deliveries come at 10:30, 1:00 and 4:30, so a batch is there when she sits down and whatever isn't urgent stays away in between. She presses E and then Y to archive what needs nothing. When she opens a client's question, a suggested reply is drafted. She changes two words and sends it. The harder ones get a star, which moves them to Action, or a snooze until "Fri 9am".
+**Wednesday, after lunch.** Her deliveries come at 10:30, 1:00 and 4:30, so a batch is there when she sits down and whatever isn't urgent stays away in between. She presses E and then Y to archive what needs nothing. She opens a client's question and presses Reply, and a suggested answer comes up. She changes two words and sends it. The harder ones get a star, which moves them to Action, and some of those a snooze until "Fri 9am".
 
-**Friday, 3:00.** Step 1 of the review is the Action list. Step 2 is Follow Up. Each question she sent this week went out with "Expect a reply within" set to 48 hours, so the two silent clients are listed there with the number of days that have passed. BearlyMail drafts a nudge to each. She makes them sound like her, and sends them together on Monday morning. For step 3, Archive All clears the leftovers a category at a time. For step 4, the Newsletter Subscriptions page shows which mailing lists have written most in the last 90 days.
+**Friday, 3:00.** Step 1 of the review is the Action list. Step 2 is Follow Up. Each reply with a question in it went out this week with "Expect a reply within" set to 48 hours, so the two silent clients are listed there with the number of days since they last wrote. She opens each thread and presses Reply, and BearlyMail drafts a nudge. She makes both sound like her, and schedules them for Monday morning. For step 3, Archive All clears the leftovers a category at a time. For step 4, the Newsletter Subscriptions page ranks the mailing lists BearlyMail has seen in the last 90 days.
 
-**The week she has the flu.** She opens Triage and it says "3 of 499": three high-priority emails, with the other 496 out of sight behind "Show all emails". Three she can manage with a fever. She can also turn on the auto-responder. It confirms that an email got there and gives a rough idea of when she will answer. Its replies wait as drafts unless she chooses automatic sending, which covers only people she already knows.
+**The week she has the flu.** She opens Triage and it says "3 of 499": three high-priority emails, with the other 496 out of sight until she asks for them. Three she can manage with a fever. She can also turn on the auto-responder. It confirms that an email got there and gives a rough idea of when she will answer. Its replies wait as drafts unless she chooses automatic sending, which covers only people she already knows.
 
 **The Monday after.** New mail and the Action list are both sorted by priority, so she begins with what matters this week, whenever it came in.
 

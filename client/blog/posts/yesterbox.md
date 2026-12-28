@@ -120,7 +120,7 @@ Here is how a morning might go for someone who got 52 emails yesterday. The time
 
 Tasks that take real work do not have to be finished inside the block. The message leaves the list once you have decided what happens to it and written that down somewhere you trust.
 
-> Yesterbox covers what you owe other people. For what they owe you, BearlyMail hides a thread until the reply time you set, 48 hours by default, and lists it under Follow Up if nobody has answered. [Try BearlyMail free](/login)
+> Yesterbox covers what you owe other people. For what they owe you, BearlyMail (with Gmail or Microsoft 365) hides a thread you replied to until the time you set, 48 hours by default, and lists it under Follow Up if nobody has answered. [Try BearlyMail free](/login)
 
 ## Yesterbox pros and cons
 
@@ -179,19 +179,19 @@ Try it for two weeks before judging it, because the first one is the hard one. I
 
 ## How BearlyMail helps you run Yesterbox
 
-BearlyMail is our own product, an email client you open in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. First, what it can't do: it has no "yesterday" view, and the fewest deliveries you can set is two a day. What it runs is the shorter window from the softer versions above, a closed list twice a day. Say you choose 9:00 and 4:00.
+BearlyMail is our own product, an email client you open in the browser on top of Gmail, Google Workspace or Microsoft 365. First, what it can't do: it has no "yesterday" view, and the fewest deliveries you can set is two a day. What it runs is the shorter window from the softer versions above, a closed list twice a day. Say you choose 9:00 and 4:00.
 
 **Overnight.** Email that comes in after 4:00 and isn't urgent is held. It isn't on the screen, so there is no "Today" group to collapse. It is still in Gmail or Outlook if you go and look, so close that tab.
 
-**9:00.** Triage opens on the part that matters most, with a count such as "8 of 52". The 52 is your finish line. A suggested reply is drafted in each thread you open. What needs real work gets a star, which moves it to Action, and the proposal you have to price is snoozed until "2pm".
+**9:00.** Triage opens on the part that matters most, with a count such as "8 of 52". The 52 is your finish line. Press Reply on a thread, and there is a suggested answer to edit. What needs real work gets a star, which moves it to Action, and the proposal you have to price gets a snooze until "2pm" on top of that.
 
-**9:25.** The other 44 sit behind "Show all emails", grouped by category, so Archive All takes the tool notifications in one go and the newsletters in the next. If Action still has work in it, you have to press a button 30 times to get through that door. Hsieh made himself do ten of yesterday's before a look at today's. This is the same idea with more tapping.
+**9:25.** The other 44 wait behind a door until you ask for them, grouped by category, so Archive All takes the tool notifications in one go and the newsletters in the next. If Action still has work in it, you have to press a button 30 times to get through that door. Hsieh made himself do ten of yesterday's before a look at today's. This is the same idea with more tapping.
 
 **9:50.** Triage is empty. The bar at the top shows when the next batch is due, and until then the pile you just finished stays finished.
 
 **The customer who can't log in.** Take the examples you wrote in step 3 and put them under Guide Our AI, as what counts as urgent. Email that scores 75 or more, or is time-critical, is let in within minutes and marked "Urgent - delivered early". You will see it when you look, since BearlyMail has no alerts. Keep the phone number in your signature.
 
-Monday looks after itself if you take Saturday and Sunday off the delivery days: the first batch holds the weekend.
+Monday looks after itself if you leave Saturday and Sunday off the delivery days: the first batch holds the weekend.
 
 A trial week costs nothing and needs no card, and it is about as long as Hsieh said the hard part lasts. Starter is $5 a month from then on. Without a plan you keep the app, with AI on 100 emails a month.
 

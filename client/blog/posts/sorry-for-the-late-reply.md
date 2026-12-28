@@ -240,18 +240,18 @@ Pick one overdue email. Write the line of apology, the answer and the next step,
 
 ## How BearlyMail helps you send the late reply, and fewer of them
 
-Say Elena's question about the March project is two weeks old. BearlyMail is our own product, an email client you use in the browser with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. The four parts of a late reply look like this in it.
+Say Elena's question about the March project is two weeks old. BearlyMail is our own product, an email client you use in the browser with the Gmail, Google Workspace or Microsoft 365 account you have now. The four parts of a late reply look like this in it.
 
 1. **One line of apology.** You describe the email in your own shorthand, "sorry, slow reply, yes to the March project, draft scope on Friday", and press Generate. A complete reply comes back. If it apologizes twice, delete the second one.
-2. **The answer.** Two more messages have come in since the first. The summary of the thread covers all three and shows you whether the question is still open. If you suspect there is more, type "What has Elena asked me since November?" and Ask AI looks through your other mail.
+2. **The answer.** Two more messages have come in since the first. The summary of the thread covers all three and shows you whether the question is still open. If you suspect there is more, choose "Find other emails from this sender" in Ask AI, and it lists what else Elena has sent you.
 3. **What happens next.** Friday is a promise now. Star the thread and tick "I still need to take action" before you send. It stays in Action, your list of open jobs, until the scope has gone out.
-4. **Nothing else.** Two things can stop the email when you press send. One is a tone that might land badly. The other is a weekday that doesn't match its date, such as "Tuesday the 14th" when the 14th is a Monday. You can overrule both. The logo files are still yours to attach.
+4. **Nothing else.** Two things can stop the email when you press send. One is a tone that might land badly. The other is a weekday that doesn't match its date, such as "Tuesday, June 14" when June 14 is a Monday. You can overrule both. The logo files are still yours to attach.
 
-Two more features are for the replies that aren't late yet. The Stats page shows your average reply time, which is worth a look before you promise a client "within two working days". And there is an auto-responder, off until you switch it on, that tells people their email has arrived and roughly when to expect an answer. It saves its replies as drafts for you to check. If you let it send by itself, it only writes to people you already know.
+Two more features are for the replies that aren't late yet. The Stats page shows how many emails reach you in a day, which is worth a look before you promise a client "within two working days". And there is an auto-responder, off until you switch it on, that tells people their email has arrived and roughly when to expect an answer. It saves its replies as drafts for you to check. If you let it send by itself, it only writes to people you already know.
 
 BearlyMail has no saved templates, so keep your favorite examples from this page in a note. And you can't call an email back once it has gone, so read it through once, as in step 6 of the session above.
 
-You get 7 days to clear the overdue ones, with no card. After that, Starter costs $5 a month. If you let the trial lapse, the account stays open with AI on 100 emails a month.
+You get 7 days to clear the overdue ones, with no card. After that, Starter costs $5 a month. If you let the trial lapse, you can go on using it with AI on 100 emails a month.
 
 [Try BearlyMail free](/login)
 

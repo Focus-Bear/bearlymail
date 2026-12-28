@@ -194,15 +194,15 @@ You can find related guides in the [email overload](/blog/category/email-overloa
 
 ## How BearlyMail helps you audit, sort and read newsletters
 
-BearlyMail is our own product: an email client that runs in the browser on top of a Gmail, Google Workspace, Microsoft 365 or Zoho Mail account. It can do the counting and the clearing. Which ones you would miss is still your call.
+BearlyMail is our own product: an email client that runs in the browser on top of a Gmail, Google Workspace or Microsoft 365 account. It can do the counting and the clearing. Which ones you would miss is still your call.
 
-Take the audit first. Under Settings there is a Newsletter Subscriptions page. It goes back 90 days and puts the lists that write most at the top, so you meet the dailies first. Go down the page with the three questions, tick everything that fails, and unsubscribe from all of it together. BearlyMail also archives the issues still sitting in your new mail, and it blocks the senders. Mind the block, because it covers everything from the address. If a vendor's invoices come from the same one, leave it unticked. A few lists will also make you finish on their own website.
+Take the audit first. Under Settings there is a Newsletter Subscriptions page. It covers the lists BearlyMail has seen in the last 90 days and puts the ones that write most at the top, so you meet the dailies first. Go down the page with the three questions, tick everything that fails, and unsubscribe from all of it together. BearlyMail also archives the issues still sitting in your new mail, and it blocks the senders. Mind the block, because it covers everything from the address. If a vendor's invoices come from the same one, leave it unticked. A few lists will also make you finish on their own website.
 
-The keepers don't need a label and a filter. Newsletters score lower than a client's question, so the question comes up first and the essay waits its turn in a category called Newsletters. None of it is urgent, so it arrives with your scheduled deliveries, two to four a day. If one keeps landing in the wrong place, add a rule that sends everything from that sender to Newsletters.
+The keepers don't need a label and a filter. Newsletters score lower than a client's question, so the question comes up first and the essay waits its turn in a category called Newsletters. None of it is urgent, so it arrives with your scheduled deliveries, two to four a day. If one keeps landing in the wrong place, name it in the description of your Newsletters category.
 
-Then comes Friday, 1:30. Open the Newsletters group and read your five. At 2:00, press Archive All, and whatever is left is archived in BearlyMail and in your mailbox. Nothing is deleted, so you can still ask for one in plain English later: "the newsletter about pricing pages". If you keep pressing Archive All without opening a single issue, BearlyMail offers to archive the group for you from then on. You could say yes, or take the hint and do another audit.
+Then comes Friday, 1:30. Open the Newsletters group and read your five. At 2:00, press Archive All, and whatever is left is archived in BearlyMail and in your mailbox. Nothing is deleted, so you can still search for one later by a phrase you remember, such as "pricing pages". If you keep pressing Archive All without opening a single issue, BearlyMail offers to archive the group for you from then on. You could say yes, or take the hint and do another audit.
 
-For the long piece you want to read properly, snooze it. Type "Fri 1pm", and it is back in time for your slot.
+Star the long piece you want to read properly, and snooze it. Type "Fri 1pm", and it is back in time for your slot.
 
 It has no alerts, so the calendar entry from step 4 still has to get you there. It has no phone app either. On the train you would read in your phone's browser.
 

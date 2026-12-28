@@ -220,19 +220,19 @@ After that, [how to manage email](/blog/how-to-manage-email/) sets out a simple 
 
 ## How BearlyMail gives your inbox one job
 
-BearlyMail is our own product: an email client that runs in your browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now.
+BearlyMail is our own product: an email client that runs in your browser, on top of the Gmail, Google Workspace or Microsoft 365 account you have now.
 
-On the first day it reads up to 500 of the most recent emails in your inbox, and learns from them who matters to you and what you're working on. It won't dig through a backlog of thousands, so do step 3 in Gmail or Outlook first. After that, the product manager's 106 emails from step 1 would reach her like this:
+On the first day it reads up to 500 of the most recent emails in your inbox, scores them and sorts them into categories. A backlog of thousands isn't its job, so do step 3 in Gmail or Outlook first. After that, the product manager's 106 emails from step 1 would reach her like this:
 
 | What arrived | What BearlyMail does with it |
 | --- | --- |
 | 36 tool notifications | Holds them for her next delivery and groups them. She stars the two that need her, and Archive All clears the other 34 |
 | 22 threads she is copied on | Summarizes each one, so she can look for a question with her name on it |
-| 18 newsletters and cold pitches | Scores newsletters lower and keeps them behind "Show all emails". She can leave several lists in one go, and block whoever keeps pitching |
+| 18 newsletters and cold pitches | Scores newsletters lower and keeps them out of sight until she asks for them. She can leave several lists in one go, and block whoever keeps pitching |
 | 9 calendar emails | Lets her answer an invitation from the email, if she uses Google Calendar. Outlook calendars aren't supported |
 | 21 from colleagues and customers | Ranks them by urgency and by the projects she has described. Anything that scores 75 or more is there within minutes |
 
-Then the three jobs come apart. New mail sits in Triage until she has decided about it. A star turns an email into a task and moves it to Action, sorted by priority, with room for a private note about the next step. When she sends something that needs an answer, she sets "Expect a reply within". If nobody has written back by then, the thread turns up in Follow Up, which is the "Waiting" label from step 4. The filing cabinet is the archive, and she can search it in plain English: "the launch checklist Priya sent in March".
+Then the three jobs come apart. New mail sits in Triage until she has decided about it. A star turns an email into a task and moves it to Action, sorted by priority, with room for a private note about the next step. When she sends a reply that needs an answer, she sets "Expect a reply within". If nobody has written back by then, the thread turns up in Follow Up, which is the "Waiting" label from step 4. The filing cabinet is the archive, and she can search it for a name or a phrase, such as "launch checklist".
 
 What it can't do is what Suarez did. There is no shared page for the question you've answered three times, and no shared inbox. There are no alerts either, so whoever needs you in an emergency should have your phone number.
 

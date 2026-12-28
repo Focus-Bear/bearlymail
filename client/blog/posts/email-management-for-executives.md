@@ -189,13 +189,13 @@ Without an assistant, use Tuesday and Friday to hand one topic each to the perso
 
 ## How BearlyMail helps you run the lanes
 
-We make BearlyMail, so what follows describes our own product. It's an email client that runs in the browser on top of Google Workspace, Microsoft 365 or Zoho Mail, and you keep your address. It suits an executive who does the first pass alone, because sorting and ranking is what it's for.
+We make BearlyMail, so what follows describes our own product. It's an email client that runs in the browser on top of Google Workspace or Microsoft 365, and you keep your address. It suits an executive who does the first pass alone, because sorting and ranking is what it's for.
 
-You teach it the lanes under Settings, Guide Our AI. List your lane 1 names as VIP contacts. Describe your role, your projects and what you would call urgent. Add a category for lane 2, such as "Decisions - spending, contracts, offers and pricing exceptions that need my approval", and others for reports and for vendors. Then choose your delivery times: 8:30, 1:00 and 4:30, if you like the schedule above.
+You teach it the lanes under Settings, Guide Our AI. List your lane 1 names as VIP contacts. Describe what you would call urgent, and what isn't important to you. Add a category for lane 2, such as "Decisions - spending, contracts, offers and pricing exceptions that need my approval", and others for reports and for vendors. Then choose your delivery times: 8:30, 1:00 and 4:30, if you like the schedule above.
 
-At 1:00 it might go like this. The decisions sit together with the highest score first. You open the customer day thread, read the summary, and find a reply already drafted. It isn't what you want, so you type "approve B, and ask when catering needs a deposit" and press Generate. You change a word and send it. Next is a contract that Priya should own. You forward it, set "Expect a reply within" to 3 days, and it leaves your list. If she hasn't answered by then, you'll find it in Follow Up. A pricing question that needs an hour's thought gets a star, so it moves to Action, the list of what you owe, ranked the same way.
+At 1:00 it might go like this. The decisions sit together with the highest score first. You open the customer day thread, read the summary, press Reply and get a drafted answer. It isn't what you want, so you type "approve B, and ask when catering needs a deposit" and press Generate. You change a word and send it. Next is a contract that Priya should own. You forward it, set "Expect a reply within" to 3 days, and it leaves your list. When the 3 days are up you'll find it in Follow Up, and you can check whether she has dealt with it. A pricing question that needs an hour's thought gets a star, so it moves to Action, the list of what you owe, ranked the same way.
 
-Lanes 3 and 4 need less from you. Whatever isn't high priority stays behind "Show all emails", and Archive All clears a category in one go. You can block a vendor who won't stop, and leave several mailing lists together on the Newsletter Subscriptions page.
+Lanes 3 and 4 need less from you. Whatever isn't high priority stays out of sight until you ask for it, and Archive All clears a category in one go. You can block a vendor who won't stop, and leave several mailing lists together on the Newsletter Subscriptions page.
 
 It also keeps an eye on what you send. You can schedule a 10 pm message for the morning, and when you press send, a check stops a tone that might land badly or a weekday that doesn't match its date.
 

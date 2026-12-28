@@ -178,17 +178,17 @@ There is more on the feelings behind inbox habits in [email psychology](/blog/ca
 
 ## How BearlyMail gives you fewer reasons to keep checking
 
-You keep checking because a look might pay. BearlyMail, our own product, puts most of the pay on a timetable. It is an email client that opens in a browser tab and sits on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Picture a Wednesday with deliveries at 10:00, 1:00 and 4:00, and five looks you hadn't planned, one for each row of the table near the top.
+You keep checking because a look might pay. BearlyMail, our own product, puts most of the pay on a timetable. It is an email client that opens in a browser tab and sits on top of Gmail, Google Workspace or Microsoft 365. Picture a Wednesday with deliveries at 10:00, 1:00 and 4:00, and five looks you hadn't planned, one for each row of the table near the top.
 
-- **10:50, still hoping for the client's yes.** Nothing new since 10:00. A bar at the top of the screen says that the next delivery is due at 1:00.
+- **10:50, still hoping for the client's yes.** Nothing new since 10:00. A bar at the top of the screen says that the next delivery is 2h 10m away.
 - **11:20, because something buzzed.** It wasn't BearlyMail, which has no alerts, sounds or pop-ups. As it happens, a customer has just canceled this afternoon's meeting. Time-critical mail like that, and anything that scores 75 or more, is let in within minutes and marked "Urgent - delivered early".
 - **12:05, because a call ended.** The same list as before, minus whatever you have dealt with.
-- **2:30, because the budget got hard.** Newsletters would be a pleasant way not to do the budget. They sit behind "Show all emails". While there is still work in Action, your list of what you owe, getting to them takes 30 presses of a button. The other way in is to say, out loud, "Please distract me with new emails even though I have existing emails to deal with."
-- **3:40, wondering who is waiting.** Action has the threads you starred, highest priority first. When you were the one who asked, "Expect a reply within" has kept the count, and the thread turns up in Follow Up if nobody has answered in time.
+- **2:30, because the budget got hard.** Newsletters would be a pleasant way not to do the budget. They stay out of sight until you ask for them. While there is still work in Action, your list of what you owe, getting to them takes 30 presses of a button. The other way in is to say, out loud, "Please distract me with new emails even though I have existing emails to deal with."
+- **3:40, wondering who is waiting.** Action has the threads you starred, highest priority first. When you asked something in a reply, "Expect a reply within" has kept the count, and the thread turns up in Follow Up if nobody has answered in time.
 
 Four of those five looks found nothing new, and that is the point of it. Nobody could tell the rats when the next pellet was due. You have a bar at the top of the screen.
 
-Two things can spoil it. Mail that is being held is still in Gmail, Outlook or Zoho Mail, so close that tab, or you will go on checking there. And urgent mail comes early in silence. If somebody may need you within the hour, they should have your phone number.
+Two things can spoil it. Mail that is being held is still in Gmail or Outlook, so close that tab, or you will go on checking there. And urgent mail comes early in silence. If somebody may need you within the hour, they should have your phone number.
 
 Test it on yourself. Count your looks on an ordinary day, then again at the end of the 7-day trial, which asks for no card. If the difference is worth $5 a month to you, that is what Starter costs.
 

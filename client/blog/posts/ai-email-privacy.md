@@ -203,7 +203,7 @@ Repeat this in six months. To choose a tool that passes your checklist, read [AI
 
 Here is the checklist filled in for our own product. BearlyMail is an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
 
-1. **Permissions.** Broad. BearlyMail reads, archives and sends your mail, so it asks for all three. The permission screen has the exact list.
+1. **Permissions.** Broad. BearlyMail reads, archives and sends your mail, so it asks for all three. With Microsoft 365 and Zoho Mail, the permission screen lists them when you sign in. With Gmail it starts with reading, and asks for the rest when you first need it.
 2. **What it stores, and where.** A copy of your email, on Amazon Web Services in Sydney, Australia. It is encrypted with AES-256-GCM, with separate keys for each user. Our software still has to read your mail to sort it.
 3. **The people you write to.** This is the question Superhuman faced in 2019, and we have open tracking too. It puts an invisible image in the HTML email you send, and it is on unless you switch it off, for all your email or for one message. The trial, Growth and Enterprise include it, and Starter doesn't. It misses people who block images, and Apple Mail can show an opening that never happened. Section 2.3 of our [privacy page](/privacy) lists what is recorded, so read that before you leave it on.
 4. **How long.** Until you delete your account. That removes our copy and leaves your mailbox as it is, and you can export your settings and recent email first. An account that nobody uses for 30 days is deleted automatically.

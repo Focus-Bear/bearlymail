@@ -185,14 +185,14 @@ When you have the energy, [how to stay on top of emails](/blog/how-to-stay-on-to
 
 ## How BearlyMail helps you find the urgent few
 
-BearlyMail is our own product, an email client that you open in your browser. It works on top of the mailbox you already have: Gmail or Google Workspace, Microsoft 365 or Zoho Mail. If today is the bad day, do the five steps above and leave this for tomorrow, because new software is the last thing you need right now.
+BearlyMail is our own product, an email client that you open in your browser. It works on top of the mailbox you already have: Gmail, Google Workspace or Microsoft 365. If today is the bad day, do the five steps above and leave this for tomorrow, because new software is the last thing you need right now.
 
-When you do connect it, your old mail stays put. Parked stays as you left it. BearlyMail reads what is still in your inbox, up to 500 of the latest emails, to learn who and what matters to you. From then on it can take over part of each step.
+When you do connect it, your old mail stays put. Parked stays as you left it. BearlyMail reads what is still in your inbox, up to 500 of the latest emails, scores it and sorts it into categories. From then on it can take over part of each step.
 
 1. **Stopping the flow.** You choose when mail arrives, for example at 10:00 and 3:30, Monday to Friday. Whatever isn't urgent waits for the next delivery.
 2. **Finding the few.** Each email gets a priority score. You see the high-priority ones first, with a count such as "3 of 499". It is still getting to know you, so check that part against your paper once. Then add Dana and Lee as VIP contacts under Settings, Guide Our AI, and their mail will score higher.
-3. **Parking the rest.** Everything else stays behind "Show all emails", in groups such as Newsletters and Clients. On a better day, Archive All clears a group from your inbox and deletes nothing.
-4. **Writing two honest lines.** Open Lee's email and a suggested reply is waiting. Or type what you mean, "sorry for the delay, renewal terms by noon Thursday", and press Generate. Tick "I still need to take action" before you send, and the thread stays in Action, the list of what you owe.
+3. **Parking the rest.** Everything else stays out of sight until you ask for it, in groups such as Newsletters and Clients. On a better day, Archive All clears a group from your inbox and deletes nothing.
+4. **Writing two honest lines.** Open Lee's email, press Reply, and a suggested answer is waiting. Or type what you mean, "sorry for the delay, renewal terms by noon Thursday", and press Generate. Star the thread and tick "I still need to take action" before you send, and it stays in Action, the list of what you owe.
 5. **Closing it.** A bar at the top shows when the next delivery is due. Until then there is very little to come back for.
 
 An email that scores 75 or more, or that is time-critical, comes in between deliveries. Nothing will ring when it does, because BearlyMail has no alerts of any kind, so keep asking people to call. It also can't tell you which of the six things on your list should wait. That is still a conversation with a person.

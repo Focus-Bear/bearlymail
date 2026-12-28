@@ -221,11 +221,11 @@ You can find more ways to structure your day in our [focus and batching guides](
 
 ## How BearlyMail gets the mail ready for your block
 
-BearlyMail is our own product: an email client in your browser, on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. It won't put a block on your calendar. It can bring the routine mail in just before each one, and keep it away for the rest of the day. Here is the focused maker's day again, with blocks at 11:45 and 3:45.
+BearlyMail is our own product: an email client in your browser, on top of your Gmail, Google Workspace or Microsoft 365 account. It won't put a block on your calendar. It can bring the routine mail in just before each one, and keep it away for the rest of the day. Here is the focused maker's day again, with blocks at 11:45 and 3:45.
 
 - **11:30, first delivery.** The times go in half-hour steps, and this is the last one before your block. There's no sound and no pop-up. You finish the paragraph you're on.
 - **11:45, sort.** The mail is grouped by category, highest scores first. Archive All clears the supplier newsletters. If you do that often enough without opening one, BearlyMail offers to archive that category for you, and waits for your yes. Star whatever needs an answer.
-- **11:55, reply.** What you starred is now under Action, in order of priority, with a suggested reply in each thread for you to edit.
+- **11:55, reply.** What you starred is now under Action, in order of priority. Press Reply in a thread, and there is a suggested answer for you to edit.
 - **12:20, leftovers.** Sam's venue quotes need half an hour that you don't have. Write "compare price and parking" in a private note and type "Thu 2pm" to snooze the thread. It comes back then, with the note.
 - **3:30, second delivery.** A quarter of an hour later, the same again.
 - **9 p.m., if it comes to that.** Write the reply, then pick a time in the morning for it to go out. If you think better of it overnight, you can cancel it before then.

@@ -289,7 +289,7 @@ Once those three behave, [how to organize Gmail](/blog/how-to-organize-gmail/) s
 
 Two emails arrive on a Wednesday from addresses you have never seen. Both ask for "a quick call". One is selling payroll software. The other is from a customer's new finance director, who can't open your invoice and pays suppliers on Friday. No query will tell them apart.
 
-BearlyMail, our own product, is an email client that runs in your browser on top of the mailbox you have: Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It gives each email a priority score, based on how urgent it is and how closely it relates to the goals and projects you have described under Settings, Guide Our AI. The finance director should land near the top of your list and the payroll pitch well below. If they don't, click the badge with the score, look at the factors behind it and correct them. It learns from that.
+BearlyMail, our own product, is an email client that runs in your browser on top of the mailbox you have: Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It gives each email a priority score, based on how urgent it is and how closely it relates to the goals and projects you named at setup. The finance director should land near the top of your list and the payroll pitch well below. If they don't, click the badge with the score, look at the factors behind it and correct them. It learns from that.
 
 Your filters stay in Gmail, and you can't edit them from BearlyMail. We would divide the work like this.
 
@@ -304,7 +304,7 @@ Your filters stay in Gmail, and you can't edit them from BearlyMail. We would di
 - **Key people (9).** List them as VIP contacts and their email scores higher. So does an angry email from somebody who is on nobody's list.
 - **The timing.** A filter has no say in when you see an email. BearlyMail holds whatever isn't urgent for two to four deliveries a day, at times you pick, and lets the urgent ones through within minutes.
 
-Two cautions. A score can be wrong, so look behind "Show all emails" once a day, as you would open a label. And BearlyMail has no alerts, so an outage still needs its own alarm.
+Two cautions. A score can be wrong, so choose "Show all" in the Priority filter once a day, as you would open a label. And BearlyMail has no alerts, so an outage still needs its own alarm.
 
 You can run the two side by side for 7 days without a card. The Starter plan is $5 a month after that, for up to 3,000 AI-processed emails.
 

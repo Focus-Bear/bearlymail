@@ -148,7 +148,7 @@ There are more guides in our [focus and batching](/blog/category/focus-and-batch
 
 ## How BearlyMail helps you stay near your number
 
-Three checks are hard to keep while every extra look pays off with something new. BearlyMail, which is our own product, takes away most of the payoff. It's an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Mail that can wait is held back and delivered at the times you choose. The rows of the first table translate like this:
+Three checks are hard to keep while every extra look pays off with something new. BearlyMail, which is our own product, takes away most of the payoff. It's an email client that runs in your browser on top of Gmail, Google Workspace or Microsoft 365. Mail that can wait is held back and delivered at the times you choose. The rows of the first table translate like this:
 
 | Your number | In BearlyMail |
 | --- | --- |
@@ -158,9 +158,9 @@ Three checks are hard to keep while every extra look pays off with something new
 | One an hour | Batching switched off, which takes a five-second press of a button. Mail comes in as it arrives, still sorted by priority score |
 | Always watched | Choose something else. A support desk needs a shared inbox, and BearlyMail doesn't have one |
 
-In the test week, keep the Stats page next to your paper tally. It shows how much mail you get a day, how it splits by category and how long you take to reply on average, so you can see how long people are waiting for you now.
+In the test week, keep the Stats page next to your paper tally. It shows how much mail you get a day and how it splits by category, so you can see how much of it was worth an extra check.
 
-On Friday, act on the marks. If one client had to chase you twice, add her as a VIP, and her email scores higher from then on. If something important scored too low, click the score, see the reasons and correct them. BearlyMail learns from that. Mail that scores 75 or more is let in between deliveries, within minutes, and so is time-critical mail such as a same-day cancellation.
+On Friday, act on the marks. If one client had to chase you twice, add her as a VIP, and her email scores higher from then on. If something important scored too low, click the score, see the reasons and correct it. BearlyMail learns from that. Mail that scores 75 or more is let in between deliveries, within minutes, and so is time-critical mail such as a same-day cancellation.
 
 You still need step 4. A VIP's routine question can still wait for the next delivery, and nothing makes a sound when an urgent email comes in early.
 

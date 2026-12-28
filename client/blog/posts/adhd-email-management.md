@@ -149,7 +149,7 @@ When you send something that needs an answer, set a reminder on it at the moment
 
 There is more in [time blindness and email](/blog/adhd-time-blindness-and-email/). If you are the one who went quiet, see [how to repair the thread](/blog/adhd-not-responding-to-emails/).
 
-> Newest first is the order that buried Nagel's important emails in the middle. BearlyMail puts new mail in order of priority, and keeps the replies you owe in a list of their own. [Try BearlyMail free](/login)
+> Newest first is the order that buried Nagel's important emails in the middle. BearlyMail puts new mail in order of priority, and with Gmail or Microsoft 365 it keeps the replies you owe in a list of their own. [Try BearlyMail free](/login)
 
 ### What a day looks like
 
@@ -207,15 +207,15 @@ Star those five replies, set one 20-minute window for tomorrow, and turn off the
 
 ## How BearlyMail runs the four parts of the system
 
-BearlyMail is our own product, the one Nagel built after the inbox he describes at the top. It runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and your address stays as it is.
+BearlyMail is our own product, the one Nagel built after the inbox he describes at the top. It runs in your browser on top of Gmail, Google Workspace or Microsoft 365, and your address stays as it is.
 
 **1. When email happens.** BearlyMail delivers two, three or four times a day, so your 9:30, 1:00 and 4:00 windows can each start with a fresh batch. In between, mail that can wait is out of sight, and a bar at the top of the screen says when to expect it. Look in at 11:00 and you'll mostly find what you left there at 9:50. The exceptions come early: anything that scores 75 or more, and time-critical mail such as a same-day cancellation.
 
 **2. Three decisions.** Triage, the view for new mail, goes by priority score, which weighs how urgent an email is and how closely it fits the projects you've described. So the client moving Thursday's call should sit above the webinar, whenever each of them arrived. Reply, star it, or press E and then Y to archive it. If a score looks wrong, click it to see the reasons and correct them.
 
-**3. One list of what you owe.** A star moves the thread to Action, a view of its own, highest score first. Each thread opens with a suggested reply for you to edit. And if you wander off into the low-priority mail while you still owe a reply, you have to press a button 30 times to get in. If new mail always pulls harder than the reply you owe, that one is for you.
+**3. One list of what you owe.** A star moves the thread to Action, a view of its own, highest score first. Press Reply on a thread, and a suggested answer is there for you to edit. And if you wander off into the low-priority mail while you still owe a reply, you have to press a button 30 times to get in. If new mail always pulls harder than the reply you owe, that one is for you.
 
-**4. Who you're waiting on.** As you send, "Expect a reply within" is already set to 48 hours, or to next Monday on a Friday. The thread then leaves your list. When the time is up and there is still no answer, you'll see it in Follow Up, with a count of the days. BearlyMail can draft the nudge, and you can retire the Waiting label.
+**4. Who you're waiting on.** As you reply, "Expect a reply within" is already set to 48 hours, and on a Friday next Monday is one click away. The thread then leaves your list. When the time is up and there is still no answer, you'll see it in Follow Up, with the number of days since they last wrote. BearlyMail can draft the nudge, and you can retire the Waiting label.
 
 It won't get you to your desk. There are no alerts or sounds, so keep the calendar event for each window. On a phone it runs in the browser, because there is no app.
 

@@ -118,7 +118,7 @@ Gmail has [nudges](https://support.google.com/mail/answer/6585?hl=en&co=GENIE.Pl
 
 For a comparison of approaches, see [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 
-> The weak point of any list is the moment you forget to add something to it. BearlyMail asks for the date while you are sending the email, and keeps the list itself. [Try BearlyMail free](/login)
+> The weak point of any list is the moment you forget to add something to it. With Gmail or Microsoft 365, BearlyMail asks for the date while you are sending a reply, and keeps the list itself. [Try BearlyMail free](/login)
 
 ## Fix 3: check the list once a week
 
@@ -211,21 +211,21 @@ Follow-ups are one piece of a larger routine. [ADHD email management](/blog/adhd
 
 ## How BearlyMail keeps the dates for you
 
-BearlyMail is our own product. You use it in a browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. It can't give anyone a better sense of time. It can look after the dates, and Marcus's contract from the list above shows how.
+BearlyMail is our own product. You use it in a browser, on top of the Gmail, Google Workspace or Microsoft 365 account you have now. It can't give anyone a better sense of time. It can look after the dates, and Marcus's contract from the list above shows how, in a Gmail account.
 
-**Tuesday, December 8.** You ask Marcus for the contract. Before you press send, you set "Expect a reply within". It starts at 48 hours, and you change it to 7 days. If your email says "by Thursday the 18th", you are told before it goes that the 18th is a Friday. Then the thread leaves your list, and you can stop thinking about it.
+**Tuesday, December 8.** You answer Marcus's last email and ask for the contract. Before you press send, you set "Expect a reply within". It starts at 48 hours, and you change it to 7 days. If your email says "by Thursday, December 18", you are told before it goes that December 18 is a Friday. Then the thread leaves your list, and you can stop thinking about it.
 
 **Any day he answers.** The thread goes back to Action, your list of things to do. An ordinary "here it is" waits for the next of your two to four daily deliveries. Something urgent comes sooner.
 
-**Tuesday, December 15.** He hasn't answered. The thread is in Follow Up, with the number of days that have passed beside it. That number stands in for the feeling that it has been a while. BearlyMail can draft the chaser, and you edit it and press send.
+**Tuesday, December 15.** He hasn't answered. The thread is in Follow Up, with the number of days since his last email beside it. That number stands in for the feeling that it has been a while. Open the thread and press Reply, and BearlyMail drafts the chaser. You edit it and press send.
 
-**The Friday check.** Open Follow Up instead of a spreadsheet. The print supplier is there too if the quote never came. You can send the nudges one at a time, or up to 20 together.
+**The Friday check.** Open Follow Up instead of a spreadsheet. The print supplier is there too if the quote never came. Open each thread, and you can nudge from there.
 
-**The emails you owe.** Type "Wed 3pm" or "tomorrow 9am" to snooze one, and a preview shows exactly when it will be back. Give it the time as well as the day. If you leave it out, BearlyMail picks one, and it doesn't know when you do your email.
+**The emails you owe.** Star one, then type "Wed 3pm" or "tomorrow 9am" to snooze it, and a preview shows exactly when it will be back. Give it the time as well as the day. If you leave it out, BearlyMail picks one, and it doesn't know when you do your email.
 
 There is one large gap, and for this article it matters. BearlyMail has no alerts of any kind. On the 15th, Marcus's thread will be in the right place, in silence. Keep the calendar alert for anything with a real deadline, and keep the one for the Friday check. Delivery times go in half-hour steps, so start your sessions on the hour or the half hour if you want a fresh batch waiting.
 
-You can try it for 7 days, and because we don't ask for a card, there is no cancellation date to lose track of. Starter is $5 a month after that. With no plan, your account stays open and the AI covers 100 emails a month.
+You can try it for 7 days, and because we don't ask for a card, there is no cancellation date to lose track of. Starter is $5 a month after that. With no plan, your account stays open as long as you use it at least once every 30 days, and the AI covers 100 emails a month.
 
 [Try BearlyMail free](/login)
 

@@ -9,7 +9,7 @@ imageAlt: "Sand timers with yellow, pink, red and blue sand on a wooden base in 
 takeaways:
   - "Superhuman Mail is built to move you through email faster. BearlyMail, which we make, is built so that less email reaches you during the day."
   - "Superhuman Mail starts at $25 per person a month, billed annually. BearlyMail starts at $5 a month. Both prices are from December 2026."
-  - "Superhuman covers Gmail and Outlook and has desktop and phone apps. BearlyMail also works with Zoho Mail, but it runs only in the browser."
+  - "Superhuman covers Gmail and Outlook and has desktop and phone apps. BearlyMail also works with Zoho Mail, though with fewer features, and it runs only in the browser."
   - "Count one ordinary day before you pay. Many same-day replies point to Superhuman. Many visits to the inbox for few urgent emails point to BearlyMail."
   - "At the end of a trial, ask the question Superhuman's founder asked his users: how would you feel if you could no longer use it? Pay only if the answer is 'very disappointed'."
 faq:
@@ -18,7 +18,7 @@ faq:
   - q: "What is Superhuman pricing in 2026?"
     a: "On December 25, 2026, Superhuman's Mail plans page listed Starter at $25 and Business at $33 per member per month, both billed annually, with Enterprise on request. Its suite page puts Business at $40 if you pay by the month. The monthly price of Starter did not load for us, so check the plans page."
   - q: "Does Superhuman work with Zoho Mail?"
-    a: "Not according to its site. Superhuman's product page names Gmail and Outlook and no other provider. If your company's mail is on Zoho Mail, that settles the choice between these two, because BearlyMail works with Zoho Mail as well as with Gmail and Outlook. A mailbox on another provider can be added to BearlyMail over IMAP once you have signed up."
+    a: "Not according to its site. Superhuman's product page names Gmail and Outlook and no other provider. If your company's mail is on Zoho Mail, that settles the choice between these two, because BearlyMail connects to it. It has fewer features there than with Gmail and Outlook, so try the ones you need during the trial. A mailbox on another provider can be added to BearlyMail over IMAP once you have signed up."
   - q: "Can I try either one for free?"
     a: "BearlyMail has a 7-day trial with no card. After that you can carry on without a plan, but the AI covers just 100 emails a month. Superhuman's Mail plans page mentions no trial, though its Shortwave comparison page had a \"Claim free month\" button when we looked. Superhuman's Free plan does not include the Mail app."
 ---
@@ -41,14 +41,14 @@ So Superhuman was shaped around the people who would miss it most. The rest of t
 
 | | Superhuman Mail | BearlyMail (our product) |
 | --- | --- | --- |
-| Works with | Gmail and Outlook | Gmail, Microsoft 365, Zoho Mail |
+| Works with | Gmail and Outlook | Gmail, Microsoft 365, and Zoho Mail with fewer features |
 | How mail is sorted | Split Inbox views, automatic labels, automatic archiving | A priority score on every email, plus categories learned from your mail |
 | When mail arrives | As it is sent. No batched delivery on its product page | Scores of 75 or more and time-critical mail, within minutes. Non-urgent mail in 2, 3 or 4 batches a day |
 | Replies | Snippets and AI writing on every plan, automatic drafts on Business | AI drafts. A draft is only sent when you press send |
 | Can it send without you? | Its product page says the AI will send for you if you want | Only if you set that up: the auto-responder, a workflow that replies, or an outside AI app that you let send |
-| Chasing replies | A reminder if nobody answers by the time you choose | The thread turns up in Follow Up if nobody answers. The wait is 48 hours (next Monday on a Friday) unless you change it |
+| Chasing replies | A reminder if nobody answers by the time you choose | With Gmail and Microsoft 365, the thread turns up in Follow Up if nobody answers. The wait is 48 hours unless you change it |
 | Calendar | Availability, booking links and new events on every plan | Google Calendar only: invitations, clash checks and a booking link. No Outlook calendar |
-| Work tools | HubSpot, Salesforce and Pipedrive on Business | GitHub, HubSpot, Zoho Bigin and Google Drive. No Salesforce, Slack or Jira |
+| Work tools | HubSpot, Salesforce and Pipedrive on Business | GitHub, HubSpot, Zoho Bigin and Google Drive, plus tools that have an MCP server. Nothing ready-made for Salesforce, Slack or Jira |
 | What IT will ask | SOC 2 Type 2 on every plan, single sign-on on Enterprise only | No SOC 2 report. An outside firm, TAC Security, has assessed it under Google's CASA program. You sign in with Google, Microsoft or Zoho, and [our privacy page](/privacy) names each AI company that processes mail |
 | Shows who opened your email | Yes, on every plan | Yes, in the trial, Growth and Enterprise. It is on until you switch it off |
 | Where it runs | Web, Mac, Windows, iOS, Android | The browser, on a computer or phone. No phone app yet, and no new-mail alerts |
@@ -148,12 +148,12 @@ Choose BearlyMail if most of these describe you:
 1. You check email far more often than you need to, and it breaks up your focused work.
 2. You struggle to tell what is urgent, so everything feels urgent. ([How to prioritize emails](/blog/how-to-prioritize-emails/) explains the manual version.)
 3. You have ADHD, or you simply find an always-open inbox hard to resist. See [the best email apps for ADHD](/blog/best-email-app-for-adhd/) for what to look for.
-4. Your company's mail is on Zoho Mail. Superhuman lists Gmail and Outlook only.
+4. Your company's mail is on Zoho Mail. Superhuman lists Gmail and Outlook only, and BearlyMail works with Zoho Mail, though with fewer features.
 5. You want a lower price, for yourself or for a team of up to five.
 
 Batching has a cost too. A message the scoring takes for non-urgent waits for the next delivery, so if a delay of a few hours on any email would cause trouble in your job, it is a poor fit.
 
-> Recognize yourself in that list? Connect your mailbox, and BearlyMail reads up to 500 of your recent emails to learn your categories, contacts and projects, so the first batch comes sorted. [Try BearlyMail free](/login)
+> Recognize yourself in that list? Connect your mailbox, and BearlyMail reads up to 500 of your recent emails, sorts them into categories and gives each one a score, so you can start with the ones that matter. [Try BearlyMail free](/login)
 
 ## When neither fits
 
@@ -175,12 +175,12 @@ If you land in the middle, try the cheaper fix first: turn off email notificatio
 
 ## How BearlyMail brings down the number of visits
 
-Go back to the person with the sticky note: 80 emails, 6 that needed an answer the same day, 30 visits to the inbox. Our own product goes after the 30. It runs in the browser, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and the 7-day trial is long enough to see whether that number drops.
+Go back to the person with the sticky note: 80 emails, 6 that needed an answer the same day, 30 visits to the inbox. Our own product goes after the 30. It runs in the browser, on top of a Gmail, Google Workspace or Microsoft 365 account, and the 7-day trial is long enough to see whether that number drops.
 
 1. **Set the times.** On Monday, connect the mailbox and pick two, three or four deliveries, such as 9:00, 12:30 and 4:00. Close the Gmail or Outlook tab and turn its notifications off. Mail that BearlyMail is holding back can still be seen there, and you will look. Start a new sticky note.
-2. **Say what matters.** In Settings, under Guide Our AI, name your key customers, your current projects and what you'd call urgent. Scores are based on that.
-3. **Decide once per email.** Triage opens on the few that rank highest. Star what needs work, type "Fri 10am" to snooze what doesn't need it yet, and archive the rest. Archive All clears the vendor newsletters together.
-4. **Answer the six.** They're in Action, in order of priority, with a suggested reply to edit. As you send one, choose how long you'll wait for the answer, and if nobody writes back in that time, the thread turns up in Follow Up.
+2. **Say what matters.** During setup, name your key customers, your current projects and what you'd call urgent. Scores are based on that. Later you can add customers and urgent topics in Settings, under Guide Our AI.
+3. **Decide once per email.** Triage opens on the few that rank highest. Star what needs work. If the work can wait until Friday, type "Fri 10am" as well, and it is snoozed until then. Archive the rest. Archive All clears the vendor newsletters together.
+4. **Answer the six.** They're in Action, in order of priority. Press Reply, and there is a suggested answer to edit. As you send one, choose how long you'll wait for the answer, and if nobody writes back in that time, the thread turns up in Follow Up.
 5. **Look for mistakes.** Go through the low scores once a day. If a complaint is down there, click its score, see why, and correct it.
 
 One thing will feel odd after a fast client. While there is still work in Action or Follow Up, opening the low-priority mail takes 30 presses of a button. It is a keyboard shortcut in reverse, and it gives you 30 chances to go back to what you were doing.

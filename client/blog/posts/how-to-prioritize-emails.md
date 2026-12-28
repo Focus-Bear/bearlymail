@@ -186,12 +186,12 @@ If your trouble is that quiet, important mail never gets a turn at all, sort int
 
 ## How BearlyMail helps you prioritize email
 
-BearlyMail gives every email a priority score before you read it. It's our own product, and it works in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Here is what becomes of the four questions:
+BearlyMail gives every email a priority score before you read it. It's our own product, and it works in the browser on top of Gmail, Google Workspace or Microsoft 365. Here is what becomes of the four questions:
 
 | The question | What BearlyMail does with it | What you tell it once |
 | --- | --- | --- |
-| What happens if I do nothing? | Rates how closely the email relates to your goals and projects. Angry mail gains points, and newsletters score lower | Your role and your current projects |
-| When does that happen? | Rates how urgent it is. Time-critical mail, and mail that scores 75 or more, reaches you within minutes. The rest waits for the next delivery | What counts as urgent in your job, what doesn't, and your two to four delivery times |
+| What happens if I do nothing? | Rates how closely the email relates to your goals and projects. Angry mail gains points, and newsletters score lower | Your goals and your current projects, during setup |
+| When does that happen? | Rates how urgent it is. Time-critical mail, and mail that scores 75 or more, reaches you within minutes. Most of the rest waits for the next delivery | What counts as urgent in your job, what doesn't, and your two to four delivery times |
 | Is someone stuck? | Goes by what the email says | Nothing. This is the one to check yourself |
 | Who is asking? | Scores your VIP contacts higher | Their names |
 

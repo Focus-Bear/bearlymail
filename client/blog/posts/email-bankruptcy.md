@@ -202,17 +202,17 @@ For the wider picture on why inboxes get this full, see the [email overload](/bl
 
 ## How BearlyMail helps you start again and stay solvent
 
-First, what it won't do. BearlyMail is our own product, and it won't archive 6,000 old emails for you, so do steps 1 to 4 in Gmail or Outlook. Connect it when only the last 30 days are left in your inbox. You open it in your browser, and Gmail or Google Workspace, Microsoft 365 or Zoho Mail carries on underneath.
+First, what it won't do. BearlyMail is our own product, and it won't archive 6,000 old emails for you, so do steps 1 to 4 in Gmail or Outlook. Connect it when only the last 30 days are left in your inbox. You open it in your browser, and Gmail, Google Workspace or Microsoft 365 carries on underneath.
 
-**On the first day,** it reads what is there, up to 500 of the most recent emails. It sorts them into categories and shows you the high-priority ones first. The backlog stays in your archive, and you can search it in plain English: "what Marcus asked about volume pricing in October".
+**On the first day,** it reads what is there, up to 500 of the most recent emails. It sorts them into categories and shows you the high-priority ones first. The backlog stays in your archive, and a search for "volume pricing" still finds what Marcus asked in October.
 
 **When you send the notice,** a check runs each time you press send, and it stops the email if the wording might land badly. The name in the greeting is yours to check. That is easy to get wrong on the thirtieth copy, and BearlyMail has no undo send.
 
-**In the week the replies arrive,** do what Lessig's program did and mark the people who write back. In BearlyMail that is a star. The thread leaves the new mail and joins Action, the list of what you owe, with the highest priority at the top. When you open it, a suggested reply is there to edit. If all you can say today is "I'll have this by Wednesday", tick "I still need to take action" before you send, and the thread stays on the list.
+**In the week the replies arrive,** do what Lessig's program did and mark the people who write back. In BearlyMail that is a star. The thread leaves the new mail and joins Action, the list of what you owe, with the highest priority at the top. Open it there and press Reply, and a suggested answer comes up for you to edit. If all you can say today is "I'll have this by Wednesday", tick "I still need to take action" before you send, and the thread stays on the list.
 
 **In the weeks after that,** the aim is to not end up here again. Mail that isn't urgent comes in two, three or four times a day, at times you pick, so sorting it has a beginning and an end. Mail that scores 75 or more doesn't wait for those times. Silence is what you have just apologized for, so consider the auto-responder as well. It tells people that their email arrived and roughly when to expect an answer. Unless you choose automatic sending, it only saves drafts for you to check.
 
-**After three months,** when your calendar says to count, open the Stats page and look at your average reply time. If it is creeping up, do the small reset now, while it is still small.
+**After three months,** when your calendar says to count, do it in Gmail or Outlook, as you did the first time. The Stats page here shows how much mail reaches you in a day and which categories it falls into, so you can see where a new pile would come from. If the count is creeping up, do the small reset now, while it is still small.
 
 BearlyMail has no alerts, so nothing will tell you that a creditor has written back. You have to look.
 

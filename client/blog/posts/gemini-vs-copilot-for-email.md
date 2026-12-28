@@ -190,8 +190,8 @@ BearlyMail is our own product: an email client that runs in the browser, on top 
 | --- | --- |
 | Catch up on a long customer thread | Each thread has a summary. For whatever it skips there is Ask AI: "Did we ever agree to refund the shipping?" |
 | Clear the tool notifications | They arrive together in one category, and Archive All clears it. Keep doing that without opening any, and BearlyMail offers to archive them for you |
-| Find what you promised a customer | Search the way you'd say it: "the delivery date I gave Marta in October" |
-| Answer a supplier about a late payment | Describe the reply ("apologize, we pay on Friday, ask for the invoice again"), press Generate and edit. A tone that might land badly stops the email before it goes, and so does "Friday the 8th" when the 8th is a Thursday. You can overrule it |
+| Find what you promised a customer | Search for a name or a phrase you remember writing, such as "delivery date" |
+| Answer a supplier about a late payment | Describe the reply ("apologize, we pay on Friday, ask for the invoice again"), press Generate and edit. A tone that might land badly stops the email before it goes, and so does "Friday, April 8" when April 8 is a Thursday. You can overrule it |
 
 The fifth job is deciding when an email may interrupt you. Every message gets a priority score, and the ones that aren't urgent wait for two, three or four deliveries a day, at times you pick. Say 9:00, 1:00 and 4:30. At 10:12 a customer writes that the wrong parts came and their line is standing still. Three minutes later you get a webinar invitation and two build notices. An angry or upset email gains points, so this one should pass 75, and anything that does is on your list within minutes. The other three come at 1:00, so the customer isn't lying underneath them.
 

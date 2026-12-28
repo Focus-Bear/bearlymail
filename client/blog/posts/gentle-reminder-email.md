@@ -191,7 +191,7 @@ This is the one place where you can borrow the tax office's sentence almost word
 
 Send it only to those four, or the other 36 will learn to skip your messages. Use the count only when it is true and high. If six people out of 40 have confirmed, leave the number out, because it tells the other 34 that they are in good company. And don't name the four. "We're only waiting for Raj and Ellen" turns a reminder into a public telling-off.
 
-> An early reminder is easier to keep gentle, and that means spotting the silence in time. In BearlyMail, requests that are still unanswered after the time you set get a view of their own, called Follow Up. [Try BearlyMail free](/login)
+> An early reminder is easier to keep gentle, and that means spotting the silence in time. With Gmail or Microsoft 365, BearlyMail gives threads that are still unanswered after the time you set a view of their own, called Follow Up. [Try BearlyMail free](/login)
 
 ## How to get firmer without getting sharp
 
@@ -247,11 +247,11 @@ If you send the same reminder often, save it as a template with the date left bl
 
 ## How BearlyMail helps you keep a reminder gentle
 
-The words are up to you. BearlyMail, which is our own product, helps with the timing and catches the slips. It is an email client you open in your browser, and it works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail address you have now. Take Mei, who needs Ben's paragraph for the release notes, and the four things that make a reminder feel gentle.
+The words are up to you. BearlyMail, which is our own product, helps with the timing and catches the slips. It is an email client you open in your browser, and it works with the Gmail, Google Workspace or Microsoft 365 address you have now. Take Mei, who needs Ben's paragraph for the release notes, and the four things that make a reminder feel gentle.
 
-- **Time to act.** Mei asks Ben on Monday. In the line "Expect a reply within" she types "Wed 9am". Without an answer by then, the thread is in her Follow Up list on Wednesday morning, and Ben still has the whole day to write three sentences.
+- **Time to act.** Mei asks Ben on Monday, in a reply on the release thread. In the line "Expect a reply within" she types "Wed 9am". Without an answer by then, the thread is in her Follow Up list on Wednesday morning, and Ben still has the whole day to write three sentences.
 - **A reason.** She describes the reminder she wants: "tell Ben the notes go out on Thursday morning, and rough notes are fine". She presses Generate, gets a draft, and changes whatever doesn't sound like her.
-- **An easy path.** On send, BearlyMail looks for a weekday that doesn't fit its date. "Wednesday the 11th" stops the email if the 11th is a Thursday, so Ben doesn't have to write back and ask.
+- **An easy path.** On send, BearlyMail looks for a weekday that doesn't fit its date. "Wednesday, March 11" stops the email if March 11 is a Thursday, so Ben doesn't have to write back and ask.
 - **No blame.** It checks the tone as well. If "I still haven't received anything from you" has crept in, Mei is told how that could land and will often see another way to put it. She can ignore the advice. If she is writing late at night, she can schedule the email for the morning.
 
 BearlyMail won't do all of it. There are no saved templates, so keep the wording of your monthly timesheet reminder in a notes file. It shows no alerts, so make Follow Up part of how you start the day. And when the right message is a phone call, the call is yours.

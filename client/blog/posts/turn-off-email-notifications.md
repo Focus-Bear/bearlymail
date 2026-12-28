@@ -249,13 +249,13 @@ You can turn any of these alerts back on in under a minute, which makes this an 
 
 ## How BearlyMail helps once the alerts are off
 
-Three worries have come up on this page, and any one of them can send you back to the settings menu. BearlyMail is our own product, an email client you use in the browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It has no alerts to turn off, because it never had any. This is what it does about each worry.
+Three worries have come up on this page, and any one of them can send you back to the settings menu. BearlyMail is our own product, an email client you use in the browser, on top of Gmail, Google Workspace or Microsoft 365. It has no alerts to turn off, because it never had any. This is what it does about each worry.
 
 **"What if something urgent comes in?"** An email that scores 75 or more, or is time-critical, such as a same-day cancellation, isn't held back. It turns up within minutes, with the label "Urgent - delivered early". You still have to look, because nothing will buzz. If an hour's delay could cost you a customer, keep that customer's alert on your phone, or make sure they have your number.
 
-**"Won't I just check more?"** Eight of the 20 people in the Microsoft study did. In BearlyMail there is less to check for. Everything that isn't urgent arrives two, three or four times a day, say at 10:00, 1:30 and 4:30. Look at 11:30 and a bar at the top tells you that the next batch is due at 1:30. That gets boring quickly, which is the idea.
+**"Won't I just check more?"** Eight of the 20 people in the Microsoft study did. In BearlyMail there is less to check for. Everything that isn't urgent arrives two, three or four times a day, say at 10:00, 1:30 and 4:30. Look at 11:30 and a bar at the top tells you that the next batch is two hours away. That gets boring quickly, which is the idea.
 
-**"Won't opening it pull me into everything?"** Jeremy had the same trouble, as he says above. BearlyMail opens on the high-priority emails only, with a count such as "3 of 499", and the rest wait behind "Show all emails". While there is still work in Action, where your starred emails go, getting into the low-priority pile takes 30 presses of a button.
+**"Won't opening it pull me into everything?"** Jeremy had the same trouble, as he says above. BearlyMail opens on the high-priority emails only, with a count such as "3 of 499", and the rest stay out of sight until you ask for them. While there is still work in Action, where your starred emails go, getting into the low-priority pile takes 30 presses of a button.
 
 Do the steps on this page first, though. The Gmail or Outlook app on your phone still gets every email the moment it is sent, and it will go on announcing them until you tell it not to. BearlyMail has no phone app, so on a phone you would open it in the browser.
 

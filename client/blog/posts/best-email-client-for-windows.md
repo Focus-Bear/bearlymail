@@ -177,21 +177,21 @@ Move two people first, in a week when a bad morning would do no harm, and the re
 
 ## How BearlyMail compares with an installed Windows client
 
-There is nothing to install. BearlyMail, our own product, opens in the browser on your PC, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and your address stays the same. If you come from Windows Mail or Outlook, this is what changes:
+There is nothing to install. BearlyMail, our own product, opens in the browser on your PC, on top of a Gmail, Google Workspace or Microsoft 365 account, and your address stays the same. If you come from Windows Mail or Outlook, this is what changes:
 
 | What you are used to | In BearlyMail |
 | --- | --- |
-| Newest mail at the top | Highest priority at the top, grouped by category. You see the important part first, say "5 of 62", and "Show all emails" has the rest. |
+| Newest mail at the top | Highest priority at the top, grouped by category. You see the important part first, say "5 of 62", and the Priority filter brings up the rest. |
 | A pop-up for every message | No pop-ups. Mail that can wait comes in 2, 3 or 4 times a day. Time-critical mail, and anything that scores 75 or more, is there within minutes, marked "Urgent - delivered early". |
-| Flags | Stars. A starred email moves to Action, your to-do list, with a suggested reply to edit. On Microsoft 365 it also shows up in Outlook, as High importance. |
-| Remembering to chase somebody | "Expect a reply within" on the emails you send. If nobody has answered by then, the thread is in Follow Up. |
-| Rules | A rule can file everything from a customer's domain under one category or, once you approve it, archive mail you never open. Your Outlook rules stay as they are. |
+| Flags | Stars. A starred email moves to Action, your to-do list. Press Reply there, and you get a suggested answer to edit. On Microsoft 365 it also shows up in Outlook, as High importance. |
+| Remembering to chase somebody | "Expect a reply within" on the replies you send. If nobody has answered by then, the thread is in Follow Up. |
+| Rules | You can describe a category so that a customer's mail lands in it, and a rule, once you approve it, archives mail you never open. Your Outlook rules stay as they are. |
 | Working offline | Not possible. Keep an installed client for trains and planes. |
 | Your calendar beside your mail | Google Calendar invitations only. On Microsoft 365, keep Outlook open for meetings. |
 
 Take a Wednesday with deliveries set for 8:30 and 2:00. At 10:15 a customer writes that your van is on its way to the wrong address. That email isn't held, and it is near the top when you open the tab at 10:30. The webinar invitation from a minute earlier waits until 2:00, and you never had to decide to ignore it.
 
-BearlyMail has to pass the exit check too. Your mail stays with Google, Microsoft or Zoho, and what you archive with us is archived there. If you leave, you lose the priority scores, your private notes and, outside Gmail, your snoozes.
+BearlyMail has to pass the exit check too. Your mail stays with Google or Microsoft, and what you archive with us is archived there. If you leave, you lose the priority scores, your private notes and your snooze times.
 
 If two or more lines on the right made you wince, choose an installed client from the first table. If not, try it for 7 days without a card. In a new Microsoft 365 organization, an administrator has to approve it first, as with Mailbird. After the trial it is $5 a month, or free with the AI limited to 100 emails a month.
 

@@ -243,19 +243,19 @@ To see `action` and `waiting` beside your inbox all day, set them up as [multipl
 
 ## How BearlyMail takes over the labels you apply by hand
 
-Four of the seven labels fill themselves. The other three work only if you put them on, and only until you forget to take them off. Those three are where BearlyMail, our own product, helps most. It's an email client that opens in your browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+Four of the seven labels fill themselves. The other three work only if you put them on, and only until you forget to take them off. Those three are where BearlyMail, our own product, helps most. It's an email client that opens in your browser, on top of Gmail, Google Workspace or Microsoft 365.
 
 **`action` becomes a star.** New mail lands in a view called Triage. Star the contract with the 14 comments and it moves to another, called Action, where the email with the highest priority score comes first. The score weighs how urgent an email is and how closely it relates to the projects you have described. Add a private note, such as "clause 4, ask Dana first", and you won't have to read all 14 again.
 
-**`waiting` becomes a date.** Before you send the question about the price, set "Expect a reply within" to 3 days. You won't see the thread in the meantime. If the supplier answers, you'll find it in Action, with no old label to peel off. If nobody does, it is waiting in Follow Up with a count of the days, and you can have the nudge drafted.
+**`waiting` becomes a date.** When you ask about the price in a reply, set "Expect a reply within" to 3 days. You won't see the thread in the meantime. If the supplier answers, it is in front of you again, with no old label to peel off. If nobody does, it is waiting in Follow Up with a count of the days. Open it and press Reply, and the nudge is drafted for you.
 
 **`read-later` becomes a delivery.** Newsletters score low, so they wait for the next of two to four deliveries a day, at times you choose, and sit together in one category. Read the two you want, then press Archive All.
 
-**The filter-fed labels become categories.** The first ones are suggested from your own mail at setup. You can add "Falcon - the agency, the developers and the new website", and a rule that sends everything from the agency's domain there.
+**The filter-fed labels become categories.** The first ones are suggested from your own mail at setup. You can add "Falcon - the agency, the developers and the new website", and new mail that fits that description is sorted there.
 
 Labels are still better at some things. In Gmail the hotel receipt can be `receipts` and `client-acme` at once, while BearlyMail gives each email one category. Labels are also there in the Gmail app, whereas BearlyMail has no phone app and opens in your phone's browser. Keep the labels you like. You may even find one you didn't make: when you snooze an email in BearlyMail, Gmail files it under SnoozedBearlyMail, which breaks our own rule about lowercase and hyphens.
 
-The trial is 7 days, with no card to enter. After that, Starter is $5 a month. Unpaid accounts stay open too, with AI on 100 emails a month.
+The trial is 7 days, with no card to enter. After that, Starter is $5 a month. You can use it without paying too, with AI on 100 emails a month.
 
 [Try BearlyMail free](/login)
 

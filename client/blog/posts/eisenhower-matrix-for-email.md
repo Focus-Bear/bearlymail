@@ -183,15 +183,15 @@ If you found no 2s at all, scroll back a month and check for important messages 
 
 ## How BearlyMail helps you protect the quiet, important email
 
-BearlyMail, which is our own product, puts the matrix's two questions to every email. How urgent is it? And how closely does it relate to the goals and projects you've described? You describe them under Settings, Guide Our AI. The three goals you wrote down belong there, along with what counts as urgent in your job and what doesn't. Out of the answers comes one priority score.
+BearlyMail, which is our own product, puts the matrix's two questions to every email. How urgent is it? And how closely does it relate to the goals and projects you've described? You describe them during setup. The three goals you wrote down belong there, along with what counts as urgent in your job. What doesn't goes under Settings, Guide Our AI. Out of the answers comes one priority score.
 
-It runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. So let's send that Tuesday's mail through it, box by box.
+It runs in your browser on top of Gmail, Google Workspace or Microsoft 365. So let's send that Tuesday's mail through it, box by box.
 
-The payment failure doesn't have to wait for a delivery, and neither does anything else that is time-critical or scores 75 or more. It's there within minutes, marked "Urgent - delivered early". Everything else comes in two to four deliveries a day. Say yours are at 9:00, 1:00 and 4:00, and you've listed internal training reminders as not urgent. One that turns up at 10:20 should then wait its turn, capitals and all.
+The payment failure doesn't have to wait for a delivery, and neither does anything else that is time-critical or scores 75 or more. It's there within minutes, marked "Urgent - delivered early". Nearly everything else comes in two to four deliveries a day. Say yours are at 9:00, 1:00 and 4:00, and you've listed internal training reminders as not urgent. One that turns up at 10:20 should then wait its turn, capitals and all.
 
-Elena's note goes in the second box, so you star it. That takes it out of the new mail and puts it in Action, a list kept in order of priority, where next week's arrivals can't bury it. Write back with a time and tick "I still need to take action" before you send, and the thread stays there. Then type "Thu 10am" in the snooze box. It disappears until Thursday at 10, when your calendar says you're free to call.
+Elena's note goes in the second box, so you star it. That takes it out of the new mail and puts it in Action, a list kept in order of priority, where newer mail can't bury it. Write back with a time and tick "I still need to take action" before you send, and the thread stays there. Then type "Thu 10am" in the snooze box. It disappears until Thursday at 10, when your calendar says you're free to call.
 
-The third box goes quickly. Open the lunch order and a suggested reply is waiting to be edited. Forward the file request to Sam with a reply time of "3pm". If 3 o'clock passes without a word from him, you'll find it in Follow Up. The newsletter and the parking thread belong in the fourth box. New mail is grouped by category, and Archive All empties one category at a time.
+The third box goes quickly. Open the lunch order, press Reply, and a suggested answer is waiting to be edited. Forward the file request to Sam with a reply time of "3pm". At 3 o'clock it turns up in Follow Up, which is your cue to look for his answer among the new mail. The newsletter and the parking thread belong in the fourth box. New mail is grouped by category, and Archive All empties one category at a time.
 
 One weak spot matters here. An angry email gains points in the score, and one as polite as Elena's may not. List the customers you can't afford to lose as VIPs, which lifts their mail, and look over the low-priority pile before you finish for the day. BearlyMail won't tap you on the shoulder on Thursday either, because it has no alerts. The block in your calendar does that.
 

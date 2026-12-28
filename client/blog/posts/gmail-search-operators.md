@@ -200,7 +200,7 @@ For finding old mail, search can replace most hand filing. We go through the evi
 
 **It only answers when asked.** That was true of the one-day version, and it still is. Search cannot tell you what you have forgotten to do. For that you need a list, a label or a reminder.
 
-> BearlyMail keeps that list for you. Star an email and it goes into Action, highest priority score first. A reply that misses the time you set turns up in Follow Up. [Try BearlyMail free](/login)
+> BearlyMail keeps that list for you. Star an email and it goes into Action, highest priority score first. Set a time for the answer when you reply, and a thread that misses it turns up in Follow Up. [Try BearlyMail free](/login)
 
 ## Five to learn first
 
@@ -216,7 +216,7 @@ With [shortcuts on](https://support.google.com/mail/answer/6594?hl=en), press `/
 
 ## How BearlyMail helps when you don't know what to search for
 
-BearlyMail is our own product: an email client for the browser, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. What it adds to search depends on how much you remember.
+BearlyMail is our own product: an email client for the browser, on top of a Gmail, Google Workspace or Microsoft 365 account. What it adds to search depends on how much you remember.
 
 ### You remember exactly
 
@@ -224,11 +224,11 @@ Gmail's own operators are hard to beat here. `has:attachment larger:10M older_th
 
 ### You remember roughly
 
-BearlyMail also takes a search in plain English, so you can describe an email that you can't quote: "the price Amy gave us for the trade show in spring". If you are in the middle of answering her, open Ask AI on the thread. It can search your other mail for the figure while the reply is still on the screen.
+BearlyMail passes what you type on to your mail service, so start with the words you do remember, such as "trade show" for the price Amy gave you in spring. With Gmail, the operators above work there too. If you are in the middle of answering Amy, open Ask AI on the thread and ask which other emails mention the price. It looks through your recent mail and names the ones that fit while the reply is still on the screen.
 
 ### You have forgotten it exists
 
-Nobody searches for a promise they have forgotten making. So when Amy asks for your floor plan, star her email. It moves to a list called Action, where the highest priority score comes first. When the question is yours, choose 3 days under "Expect a reply within" as you send it. If Amy stays quiet, the thread appears in Follow Up with the number of days beside it.
+Nobody searches for a promise they have forgotten making. So when Amy asks for your floor plan, star her email. It moves to a list called Action, where the highest priority score comes first. When the question is yours, ask it in a reply and choose 3 days under "Expect a reply within". If Amy stays quiet, the thread appears in Follow Up with the number of days since she last wrote.
 
 ### You are trying not to look
 

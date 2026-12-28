@@ -208,19 +208,19 @@ Tomorrow's session starts with a much shorter list. For more on each tool, brows
 
 ## How BearlyMail helps you reach inbox zero in Gmail
 
-BearlyMail is our own product, an email client built around the rule in step 4, one decision per email. You open it in a browser tab and it uses the mailbox you have, in Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Here are the seven emails from that table again.
+BearlyMail is our own product, an email client built around the rule in step 4, one decision per email. You open it in a browser tab and it uses the mailbox you have, in Gmail, Google Workspace or Microsoft 365. Here are the seven emails from that table again.
 
 | The email | In Gmail | In BearlyMail |
 | --- | --- | --- |
 | A thread you were only copied on | `e` | E, then Y to confirm. It is archived in Gmail too |
 | A cold sales pitch | `#` | Block the sender. Whatever they send next is archived for you |
-| "Can you do Thursday at 3?" | `r`, then Send & Archive | Open it, correct the suggested reply and send it |
+| "Can you do Thursday at 3?" | `r`, then Send & Archive | Open it, press Reply, correct the suggestion and send it |
 | A client's changes to a contract | `l`, then `e` | Star it. It moves to Action, which is sorted by priority |
-| The price you asked a supplier for | `l`, then `e`, and a search every week | Set "Expect a reply within" when you ask. No price, and the thread turns up in Follow Up |
+| The price you asked a supplier for | `l`, then `e`, and a search every week | Ask in a reply and set "Expect a reply within". No price, and the thread turns up in Follow Up |
 | An industry newsletter | `l`, then `e` | Read what you like in its group, then press Archive All |
-| The agenda for next Tuesday's review | `b` | Snooze it by typing "Tue 9am" |
+| The agenda for next Tuesday's review | `b` | Star it, then snooze it by typing "Tue 9am" |
 
-Step 5 is where the two differ most. In Gmail, zero lasts until the next email arrives. BearlyMail holds whatever isn't urgent until a delivery time you have picked, such as 9:00, 12:30 and 4:00, so an inbox you emptied by 9:30 has a chance of still being empty at noon. Only email that scores 75 or more, or is time-critical, such as a same-day cancellation, comes in between. (The held mail does reach Gmail, so keep that tab closed.)
+Step 5 is where the two differ most. In Gmail, zero lasts until the next email arrives. BearlyMail holds whatever isn't urgent until a delivery time you have picked, such as 9:00, 12:30 and 4:00, so an inbox you emptied by 9:30 has a chance of still being empty at noon. Email that scores 75 or more, or is time-critical, such as a same-day cancellation, still comes in between. (The held mail does reach Gmail, so keep that tab closed.)
 
 It also has an answer to the `action` label that quietly fills up. As long as something is waiting in Action, the low-priority mail sits behind 30 presses of a button. That is meant to send you back to the work.
 

@@ -194,12 +194,12 @@ On Gmail, give the subscriptions page ten minutes, working down from the most fr
 
 ## How BearlyMail handles unsubscribing, by the same five checks
 
-BearlyMail is our own product, so it should answer the questions we told you to ask the others. It's an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and unsubscribing is one page of it. The page is called Newsletter Subscriptions, and it ranks the lists you've heard from in the past 90 days by how often they write. Select everything you're done with, and leave all of those lists together. A few senders will still make you finish on their own website.
+BearlyMail is our own product, so it should answer the questions we told you to ask the others. It's an email client that runs in your browser on top of Gmail, Google Workspace or Microsoft 365, and unsubscribing is one page of it. The page is called Newsletter Subscriptions, and it ranks the lists BearlyMail has seen in the past 90 days by how often they write. On the first day it knows your 500 most recent emails at most, so a monthly newsletter may be missing until its next issue comes. Select everything you're done with, and leave all of those lists together. A few senders will still make you finish on their own website.
 
 1. **How does it make money?** From subscriptions. The prices are below.
 2. **Sell, share, retain?** [Our privacy page](/privacy) says that your data is never sold. Google, OpenAI, Amazon and TypeSafe AI process your mail, because an AI has to read an email to sort it, and the page sets out what each of them gets. If you don't use your account for 30 days, it is deleted along with our copy of your mail.
-3. **What happens to a sender's other mail?** Take care here. As it unsubscribes you, BearlyMail archives what the sender has sent and blocks the address, so invoices from that address would be archived too. Nothing is deleted and a block can be undone, but don't select a supplier.
-4. **How do you sign in?** Through Google, Microsoft or Zoho, so you don't hand over a password.
+3. **What happens to a sender's other mail?** Take care here. As it unsubscribes you, BearlyMail archives whatever that sender still has in your list of new mail and blocks the address, so later invoices from that address would be archived too. Nothing is deleted and a block can be undone, but don't select a supplier.
+4. **How do you sign in?** Through Google or Microsoft, so you don't hand over a password.
 5. **How do you leave?** Delete the account. That removes our copy and doesn't touch your mailbox. Then remove its access, as in step 5 above.
 
 **Pick something else if** leaving lists is all you want. On Gmail the free page will do. On Microsoft 365, Leave Me Alone does that one job without moving you to a new inbox. And if you do your email in a phone app, we don't have one.

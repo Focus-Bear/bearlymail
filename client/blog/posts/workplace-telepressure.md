@@ -204,15 +204,15 @@ There is more on the feelings around email in the [email psychology](/blog/categ
 
 ## How BearlyMail helps when you feel the urge to reply
 
-Some of the BCG teams found ways to hold late-night email until the morning, and their overall email fell. BearlyMail does the holding for one inbox. It is our own product, and it runs in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. The practice is still yours. This is where it takes some of the strain:
+Some of the BCG teams found ways to hold late-night email until the morning, and their overall email fell. BearlyMail does the holding for one inbox. It is our own product, and it runs in the browser on top of a Gmail, Google Workspace or Microsoft 365 account. The practice is still yours. This is where it takes some of the strain:
 
 | What the urge says | What you do instead |
 | --- | --- |
 | "I'll just check" | Look at the bar at the top of the screen. It shows when your next batch of email is due: two, three or four times a day, at the times you picked for your planned checks. |
 | "What if it's the one that matters?" | Tell BearlyMail what matters, under Settings, Guide Our AI. The three kinds of email your manager named go there. An email that scores 75 or more turns up within minutes, marked "Urgent - delivered early", and the rest can wait. |
-| "Priya needs an answer now" | Snooze her email by typing "2pm" and it is back at two. Or star it, and it joins Action, the list of everything you owe someone. |
+| "Priya needs an answer now" | Star her email, and it joins Action, the list of everything you owe someone. Then snooze it by typing "2pm", and it is back at two. |
 | "I can't stop thinking about that client" | Put the thought in a private note on his thread: "He wants Thursday. Offer Friday at 10." Nobody else sees it. |
-| "Why hasn't she replied?" | Set "Expect a reply within" when you send. The thread leaves your list, and if there is no answer by then, it appears in Follow Up with the days counted. |
+| "Why hasn't she replied?" | Set "Expect a reply within" when you write back to her. The thread leaves your list, and if there is no answer by then, it appears in Follow Up with the days counted. |
 | "It's 10 pm, but this is quick" | Write it, and schedule it for the morning. |
 
 You can switch the batches off. It means holding down a button for five seconds, which is about as long as an urge needs to look silly.

@@ -172,18 +172,18 @@ Turn shortcuts on and run one first pass with the day-one keys before you open a
 
 ## How BearlyMail shortens both passes
 
-Picture that Monday again, with the same 60 emails, in BearlyMail. BearlyMail is our own product. It's an email client you open in the browser, and it works on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Your fingers will know part of it already:
+Picture that Monday again, with the same 60 emails, in BearlyMail. BearlyMail is our own product. It's an email client you open in the browser, and it works on top of a Gmail, Google Workspace or Microsoft 365 account. Your fingers will know part of it already:
 
 | To do this | Gmail's list | BearlyMail |
 | --- | --- | --- |
 | Move down or up | `j` / `k` | J / K |
 | Archive | `x`, then `e` | E, then Y to confirm |
-| Keep it for later | `s`, then `e` | 1, 2 or 3, which stars it and moves it to a list called Action |
-| Put it off until a date | `b`, pick the time | Snooze, then type "Tue 9am" |
+| Keep it for later | `s`, then `e` | Ctrl-click it (Cmd-click on a Mac), then 1, 2 or 3, which stars it and moves it to a list called Action |
+| Put it off until a date | `b`, pick the time | Star it, then snooze it by typing "Tue 9am" |
 
-**Most of the first pass is done for you.** The 24 tool notifications, nine newsletters and seven calendar replies took 40 presses of `x`. BearlyMail opens on the high-priority mail only, with a count such as "15 of 60". The rest is behind "Show all emails", grouped by category, and Archive All clears a category in one go.
+**Most of the first pass is done for you.** The 24 tool notifications, nine newsletters and seven calendar replies took 40 presses of `x`. BearlyMail opens on the high-priority mail only, with a count such as "15 of 60". The rest stays out of sight until you ask for it, grouped by category, and Archive All clears a category in one go.
 
-**The second pass starts with something on the page.** Open one of the eight emails that need a short reply, and a suggested one is there to edit and send. For the harder ones, describe the answer in a sentence and press Generate. When you press send, a check stops the email if the tone might land badly, or if you wrote "Thursday the 15th" and the 15th is a Friday. You can overrule it.
+**The second pass starts with something on the page.** Open one of the eight emails that need a short reply, press Reply, and a suggested one is there to edit and send. For the harder ones, describe the answer in a sentence and press Generate. When you press send, a check stops the email if the tone might land badly, or if you wrote "Thursday, January 15" and January 15 is a Friday. You can overrule it.
 
 **You triage less often.** Mail that isn't urgent is held and delivered two to four times a day, at times you choose, so the build notices arrive together instead of one at a time.
 

@@ -170,7 +170,7 @@ For a complete routine that combines several of these, read [how to manage email
 
 ## How BearlyMail helps you try the nine strategies
 
-BearlyMail is our own product, an email client that opens in your browser on top of a Gmail, Google Workspace, Microsoft 365 or Zoho Mail account. It gives you a hand with eight of the nine.
+BearlyMail is our own product, an email client that opens in your browser on top of a Gmail, Google Workspace or Microsoft 365 account. It gives you a hand with eight of the nine.
 
 | Strategy | In BearlyMail |
 | --- | --- |
@@ -178,13 +178,13 @@ BearlyMail is our own product, an email client that opens in your browser on top
 | 2. Checking by choice | There are no alerts at all. Email that scores 75 or more, or is time-critical, comes in within minutes and waits for you to look, marked "Urgent - delivered early" |
 | 3. A limit on total time | It opens on the high-priority email, with a count such as "3 of 499". If you still have work in Action or Follow Up, getting at the rest means pressing a button 30 times |
 | 4. A decision on every message | Each new email asks for one choice out of four: a star, a snooze, the archive or a block on the sender |
-| 5. Search instead of filing | Archive everything, which deletes nothing, and search in plain English: "the contract Lena sent in May" |
-| 6. A time and place for tasks | Put "draft reply to Priya with Q3 numbers" in a private note and snooze the thread until "Wed 10am" |
+| 5. Search instead of filing | Archive everything, which deletes nothing, and search for a name or a word from the email: "contract" |
+| 6. A time and place for tasks | Star the thread, put "draft reply to Priya with Q3 numbers" in a private note and snooze it until "Wed 10am" |
 | 7. A cue for each session | The delivery is the cue: "When the 1:00 batch is in, I answer email for 25 minutes" |
-| 8. Saying how soon you need a reply | When you send, you choose how long to wait under "Expect a reply within", 48 hours by default. If no answer comes, the thread moves to Follow Up. The line that tells the reader is yours to write |
+| 8. Saying how soon you need a reply | When you reply, you choose how long to wait under "Expect a reply within", 48 hours by default. If no answer comes, the thread moves to Follow Up. The line that tells the reader is yours to write |
 | 9. Fewer updates, as a team | This one takes a conversation with your colleagues. BearlyMail can only group their updates for you to archive together |
 
-Put it through the same test as the strategies. Write down your number for two or three ordinary days, then use the free trial as the test week. It lasts 7 days, which makes five working days and a weekend to think it over. The Stats page gives you mail per day, the split by category and your average reply time. Count your visits on paper.
+Put it through the same test as the strategies. Write down your number for two or three ordinary days, then use the free trial as the test week. It lasts 7 days, which makes five working days and a weekend to think it over. The Stats page gives you mail per day and the split by category. Count your visits on paper.
 
 The trial needs no card. Starter is $5 a month afterward, and an account without a plan keeps working, with AI on 100 emails a month. There is no phone app, so on a phone you use the browser.
 

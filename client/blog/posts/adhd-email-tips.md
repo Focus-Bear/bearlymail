@@ -104,7 +104,7 @@ Archive everything you are done with. Skip the folders.
 
 **Why it helps:** filing asks for a small decision on every message, and the research on [folders versus search](/blog/email-folders-vs-search/) gives little reason to make it. Keep any folders your workplace requires.
 
-> Tip 7 is the easiest one to forget, because nothing happens when you do. In BearlyMail the follow-up date is part of sending the email, and it is filled in before you think of it. [Try BearlyMail free](/login)
+> Tip 7 is the easiest one to forget, because nothing happens when you do. With Gmail or Microsoft 365, BearlyMail makes the follow-up date part of every reply, and fills it in before you think of it. [Try BearlyMail free](/login)
 
 ## Start more easily
 
@@ -196,18 +196,18 @@ Look back at the table, find your problem and set up one tip before you do anyth
 
 ## How BearlyMail does seven of these tips for you
 
-BearlyMail is our own product. You open it in a browser, and it works with the mailbox you have, whether that is Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It can't sit beside you while you do your admin (tip 15). It can take over seven of the others, so that they go on working when you forget them.
+BearlyMail is our own product. You open it in a browser, and it works with the mailbox you have, whether that is Gmail, Google Workspace or Microsoft 365. It can't sit beside you while you do your admin (tip 15). It can take over seven of the others, so that they go on working when you forget them.
 
 | Tip | What BearlyMail does | What is left for you |
 | --- | --- | --- |
 | 2. Close the tab between sessions | Holds mail that isn't urgent and delivers it two, three or four times a day. Email that scores 75 or more comes early | Choose the times, once |
-| 3. Unsubscribe | Puts the mailing lists of the last 90 days on one page, Newsletter Subscriptions, with the busiest at the top | Tick the ones you're done with and unsubscribe from them together |
+| 3. Unsubscribe | Puts the mailing lists it has seen in the last 90 days on one page, Newsletter Subscriptions, with the busiest at the top | Tick the ones you're done with and unsubscribe from them together |
 | 4. Send routine notices past the inbox | Groups mail by category, with Archive All for each group. If you keep clearing the same group unopened, it asks whether to archive it for you in future | Say yes |
-| 5 and 6. Mark what you owe and keep it on top | Moves a starred thread to Action, a view of its own, sorted by priority score | Press the star |
-| 7. Set the follow-up when you send | Fills in "Expect a reply within". If that time passes with no answer, the thread is in Follow Up | Send the nudge it drafts, or write your own |
+| 5 and 6. Mark what you owe and keep it on top | Moves a starred thread to Action, a view of its own, sorted by priority score | Press "Get on it" under Priority, which stars it |
+| 7. Set the follow-up when you send | Fills in "Expect a reply within" on every reply. If that time passes with no answer, the thread is in Follow Up | Open the thread, press Reply, and send the nudge it drafts or your own |
 | 10. Answer the question in sentence one | Turns one line, such as "yes to Thursday, ask for the agenda", into a reply | Read it, then press send |
 
-If Roggli's pile sounded like yours, start with tip 3. Unsubscribing there also archives what those lists have already sent and blocks the senders, so if one of them ignores your request, its mail is archived as it arrives. A few companies will want the last click on their own website, where the button may be as hard to find as she says.
+If Roggli's pile sounded like yours, start with tip 3. Unsubscribing there also archives what those lists still have in Triage and blocks the senders, so if one of them ignores your request, its mail is archived as it arrives. A few companies will want the last click on their own website, where the button may be as hard to find as she says.
 
 Tip 1 stays with you. BearlyMail has no alerts at all, but the Gmail or Outlook app on your phone has plenty, and you still have to silence those yourself. There are no saved templates either, so wording you reuse still needs a notes file.
 

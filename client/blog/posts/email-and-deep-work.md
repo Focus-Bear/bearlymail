@@ -204,15 +204,15 @@ There is more on this in our [focus and batching guides](/blog/category/focus-an
 
 ## How BearlyMail keeps email out of a deep work session
 
-Knuth has someone to pick out the urgent letters and a pile for the rest. BearlyMail, our own product, does a plain version of both jobs. It runs in the browser and works on top of the mailbox you have in Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Take the consultant's Wednesday again, with deliveries set for 11:00, 2:00 and 4:30.
+Knuth has someone to pick out the urgent letters and a pile for the rest. BearlyMail, our own product, does a plain version of both jobs. It runs in the browser and works on top of the mailbox you have in Gmail, Google Workspace or Microsoft 365. Take the consultant's Wednesday again, with deliveries set for 11:00, 2:00 and 4:30.
 
 At 9:00 the scan is short. Overnight mail that can wait is still being held, so the client who needs the report before 10:00 is easy to spot. That is the kind of email that skips the wait. If it is time-critical, or scores 75 or more, it comes in within minutes and says so on the label: "Urgent - delivered early". She sends the report. Priya's question, left over from yesterday's last delivery, gets a star, which moves it to a list called Action, and a private note: "reply at 11:30". Then she closes the tab.
 
-At 10:10 she weakens and has a look. Nothing routine has landed, and a bar at the top says the next batch is due at 11:00. Because Action still has work in it, opening yesterday's low-priority mail would take 30 presses of a button. She goes back to the model.
+At 10:10 she weakens and has a look. Nothing routine has landed, and a bar at the top says the next batch is 50 minutes away. Because Action still has work in it, opening yesterday's low-priority mail would take 30 presses of a button. She goes back to the model.
 
-At 11:00 the batch arrives, highest score first and grouped by category. A suggested reply to Priya has been there since she starred the question. She changes one line and sends it at 11:30, as promised.
+At 11:00 the batch arrives, highest score first and grouped by category. BearlyMail drafted an answer to Priya when she starred the question. She presses Reply, changes one line and sends it at 11:30, as promised.
 
-To make the scores fit your work, open Settings, Guide Our AI, and list your current projects and what counts as urgent. The pricing model belongs there until Friday.
+To make the scores fit your work, open Settings, Guide Our AI, and list your VIPs and what counts as urgent. The pricing model belongs there until Friday.
 
 Plan around three limits. BearlyMail is silent, so an email that gets in at 9:45 sits there until you look, and a real emergency still needs a phone call. Delivery times are the same on every delivery day, which is awkward if you focus on Monday mornings and Thursday afternoons. And Gmail or Outlook goes on showing mail as it arrives, so close that tab too.
 

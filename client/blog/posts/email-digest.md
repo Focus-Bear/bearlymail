@@ -243,13 +243,13 @@ Newsletters need a slightly different approach, covered in [newsletter overload]
 
 ## How BearlyMail compares with an email digest
 
-You can't switch a client to weekly. For mail like that, and for tools without a digest setting, there is BearlyMail. It's our own product, an email client in the browser that sits on top of the mailbox you already have, whether that is Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+You can't switch a client to weekly. For mail like that, and for tools without a digest setting, there is BearlyMail. It's our own product, an email client in the browser that sits on top of the mailbox you already have, whether that is Gmail, Google Workspace or Microsoft 365.
 
 It is not a digest. Nothing is merged or shortened into one message, and every email keeps its own thread and its own reply button. What it shares with a digest is the timing. Here is what it does with the three columns of the [sorting table above](#which-emails-should-become-a-digest).
 
 - **Digest it.** Mail that can wait is held back until your next delivery. You pick the times, two, three or four a day, such as 8:00, 12:00 and 4:00. It comes grouped by category, and the categories are suggested from your own mail when you set it up. Twenty page edits and comment notices become one group, and Archive All clears them.
 - **Keep it immediate.** Email that scores 75 or more, or is time-critical, doesn't wait for the batch. You will find it within minutes, marked "Urgent - delivered early". It makes no noise, though, so a production incident still needs an alarm that rings.
-- **Cut it completely.** On the Newsletter Subscriptions page you see every mailing list that has written in the last 90 days, starting with the busiest. Tick the ones you're done with and unsubscribe from all of them together. If you keep archiving a whole category without opening anything, BearlyMail offers to go on doing that for you. It waits for your approval first.
+- **Cut it completely.** The Newsletter Subscriptions page shows the mailing lists BearlyMail has seen in the last 90 days, starting with the busiest. Tick the ones you're done with and unsubscribe from all of them together. If you keep archiving a whole category without opening anything, BearlyMail offers to go on doing that for you. It waits for your approval first.
 
 It works alongside the digests from your apps. Set Confluence to its Daily Digest, and that one email takes its place in the next delivery.
 

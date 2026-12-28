@@ -163,12 +163,12 @@ Stress that lifts when the pressure drops is part of working life. If it does no
 
 ## How BearlyMail helps with each cause of email stress
 
-Go back to your line in [the two-minute check](#what-is-behind-your-email-stress-a-two-minute-check). BearlyMail is our own product, an email client that opens in your browser and uses the mailbox you already have at Google Workspace, Microsoft 365 or Zoho Mail. It does more for some causes than for others.
+Go back to your line in [the two-minute check](#what-is-behind-your-email-stress-a-two-minute-check). BearlyMail is our own product, an email client that opens in your browser and uses the mailbox you already have at Google Workspace or Microsoft 365. It does more for some causes than for others.
 
-- **Expectations.** Software can't change what your manager expects, so have that conversation first. The Stats page gives you a number to bring, your average reply time. For the people who write to you there is an auto-responder, off until you turn it on. It writes to say that their email has arrived and roughly when to expect an answer. You check the drafts, unless you let it send to people you already know.
+- **Expectations.** Software can't change what your manager expects, so have that conversation first. The Stats page gives you a number to bring: how many emails reach you in a day. For the people who write to you there is an auto-responder, off until you turn it on. It writes to say that their email has arrived and roughly when to expect an answer. You check the drafts, unless you let it send to people you already know.
 - **Alerts and habits.** There is no bell and there are no pop-ups. Email that isn't urgent is delivered at the times you set, for example 9:00, 1:00 and 4:30, and only on the days you pick, so a weekend can go without. Anything with a priority score of 75 or more is let in within minutes.
-- **No time set aside.** If your meetings tend to end at 2:30, put a delivery there and book the 20 minutes after it. The emails you starred are in Action, highest priority first, each with a summary and a suggested reply. You spend the time answering.
-- **Noise.** One page lists the newsletters that wrote to you in the last 90 days, busiest first. Tick everything you have stopped reading and unsubscribe in one go. For the rest, Archive All clears a category with one decision.
+- **No time set aside.** If your meetings tend to end at 2:30, put a delivery there and book the 20 minutes after it. The emails you starred are in Action, highest priority first, each with a summary, and with a suggested answer once you press Reply. You spend the time answering.
+- **Noise.** One page lists the newsletters BearlyMail has seen in the last 90 days, busiest first. Tick everything you have stopped reading and unsubscribe in one go. For the rest, Archive All clears a category with one decision.
 - **Workload.** Here BearlyMail can only count. The Stats page shows how many emails arrive each day and what kind they are. Put that number on the list for your manager.
 
 There is also some help with the fourth sharp reply. When you press send, BearlyMail flags a tone that might land badly, and it often suggests other wording. You can send yours anyway.

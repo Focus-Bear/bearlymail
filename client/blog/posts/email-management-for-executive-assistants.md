@@ -183,7 +183,7 @@ Between sessions, close the executive's mailbox and do the rest of your job. If 
 
 Give each item in 4-Waiting a date when you add it, because a missed one embarrasses someone else. The guide on [tracking emails you are waiting on](/blog/track-emails-waiting-for-reply/) covers the methods, and [gentle reminder emails](/blog/gentle-reminder-email/) has wording.
 
-> Every reminder you send is a promise to look again. In BearlyMail you say how long you'll wait as you send it, and the thread turns up in Follow Up if nobody has answered by then. [Try BearlyMail free](/login)
+> Every reminder you send is a promise to look again. With Gmail or Microsoft 365, BearlyMail asks how long you'll wait as you send a reply, and the thread turns up in Follow Up if nobody has answered by then. [Try BearlyMail free](/login)
 
 ## Scripts for awkward moments
 
@@ -237,16 +237,16 @@ Do the sum before you promise anything. At ten seconds each, 1,000 emails take a
 
 ## How BearlyMail helps you prepare the brief and chase replies
 
-BearlyMail is our own product, an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Use it on your own inbox, the one that fills up once you start signing your own name. It has no shared inbox: each person connects their own mailbox and sees only their own mail. So the five labels stay in Gmail or Outlook, where you and your executive can both see them.
+BearlyMail is our own product, an email client that runs in the browser on top of Gmail, Google Workspace or Microsoft 365. Use it on your own inbox, the one that fills up once you start signing your own name. It has no shared inbox: each person connects their own mailbox and sees only their own mail. So the five labels stay in Gmail or Outlook, where you and your executive can both see them.
 
 - **The four sorts.** Mail that isn't urgent can come in up to four deliveries a day, on the hour or the half hour. Set 7:30, 11:00, 2:00 and 4:30, and a batch is waiting each time you sit down to sort. Put the names from question 1 on your VIP list, which raises their score. Then describe your categories in the words of your rulebook, such as "Scheduling - meeting requests, changes and cancellations".
-- **The waiting.** When you write to Legal about the supplier contract, set "Expect a reply within" to 3 days, and the thread leaves your list. If they answer, it goes back to Action, where your open jobs are. If they don't, it shows up in Follow Up with the number of days beside it. BearlyMail can draft a nudge for every thread there. Read them, correct the ones that sound unlike you, and send up to 20 together.
-- **The brief.** Threads have a summary, which gets you most of the way to a line under "Know". If Harbor Hotel deals with you directly, type "What did they offer us last time?" and Ask AI searches your own mail for it. Keep your recommendation in a private note on the thread until you sit down to write.
+- **The waiting.** When you answer Legal about the supplier contract, set "Expect a reply within" to 3 days, and the thread leaves your list. If they write back, you see it again with your mail. If they don't, it shows up in Follow Up with the number of days beside it. Open it there and press Reply, and BearlyMail drafts a nudge. Correct it where it sounds unlike you, and send it.
+- **The brief.** Threads have a summary, which gets you most of the way to a line under "Know". If Harbor Hotel deals with you directly, open its latest email and choose "Find other emails from this sender" in Ask AI, and you get a list in which to look for last time's offer. Keep your recommendation in a private note on the thread until you sit down to write.
 - **The slips.** When you press send, it stops for two of the mistakes an assistant hears about for weeks: a tone that might land badly, and "Wednesday, March 16" in a year when that's a Tuesday. The attachment and the name in the greeting are still yours to check.
 
 There are no saved templates, so your standard replies stay in Gmail, Outlook or a notes file. Ask IT before you connect a work mailbox to any new tool, this one included.
 
-The trial lasts 7 days and doesn't ask for a card. After that, Starter covers one person for $5 a month. If nobody will sign off the expense, the account carries on without a plan, with AI on 100 emails a month.
+The trial lasts 7 days and doesn't ask for a card. After that, Starter covers one person for $5 a month. If nobody will sign off the expense, the account carries on without a plan for as long as you use it, with AI on 100 emails a month.
 
 [Try BearlyMail free](/login)
 

@@ -221,16 +221,16 @@ You will find guides to the other layouts and tools in the [Gmail category](/blo
 
 ## How BearlyMail ranks what Priority Inbox marks
 
-BearlyMail is our own product, an email client that you use in the browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Like Priority Inbox, it guesses which mail matters, and like Priority Inbox it needs teaching. The lessons are different, though.
+BearlyMail is our own product, an email client that you use in the browser, on top of Gmail, Google Workspace or Microsoft 365. Like Priority Inbox, it guesses which mail matters, and like Priority Inbox it needs teaching. The lessons are different, though.
 
-1. **Before the first email, tell it who and what.** Gmail has to work you out from what you do. BearlyMail lets you say it. Under Settings, Guide Our AI, list your VIP contacts, your role, your current projects and what counts as urgent for you. The accountant who writes twice a year goes on the VIP list, so she scores higher without having to build up a history.
-2. **For the first two weeks, correct the scores.** Every email has a badge with a priority score. Click it to see the factors behind the number and change the ones that are wrong. The thread about the office move may score too high at first, and this is where you say so.
-3. **Then settle the regulars with a rule.** Send everything from the CRM's domain to one category. When you keep pressing Archive All on it without opening anything, BearlyMail offers to archive that mail for you.
+1. **Before the first email, tell it who and what.** Gmail has to work you out from what you do. BearlyMail lets you say it. Under Settings, Guide Our AI, list your VIP contacts, what counts as urgent for you and what isn't important. The accountant who writes twice a year goes on the VIP list, so she scores higher without having to build up a history.
+2. **For the first two weeks, correct the scores.** Every email has a badge with a priority score. Click it to see the factors behind the number. If it's wrong, say why and give the score you expected. The thread about the office move may score too high at first, and this is where you say so.
+3. **Then settle the regulars with a category.** Add one with a line that says what belongs in it, such as "CRM - automatic notices from our CRM". When you keep pressing Archive All on it without opening anything, BearlyMail offers to archive that mail for you.
 4. **After that, let it weigh the urgency.** The AI rates how urgent an email is from what it says. Mail that it rates as time-critical comes in within minutes, and so does anything that scores 75 or more. A question that expires at noon should be one or the other. The rest is held for two to four deliveries a day, at times you choose.
 
 The emails you star are listed under Action, highest score first. So if 40 of them are important, one of them is on top.
 
-Priority Inbox still has three things over us. It's free, it's in Gmail's phone app, and on a computer it can put a notification on your screen. BearlyMail has no phone app, only your phone's browser, and no notifications of any kind. It also has its own version of "Everything else", the mail behind "Show all emails", and the rule about opening that every day applies there too.
+Priority Inbox still has three things over us. It's free, it's in Gmail's phone app, and on a computer it can put a notification on your screen. BearlyMail has no phone app, only your phone's browser, and no notifications of any kind. It also has its own version of "Everything else", the mail it keeps out of sight until you ask for it, and the rule about opening that every day applies there too.
 
 The trial is only half as long as the two weeks we suggest for Priority Inbox: 7 days, with no card. Starter is $5 a month after that, or you can go on without a plan and have AI on 100 emails a month.
 

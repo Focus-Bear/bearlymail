@@ -130,7 +130,7 @@ This is the easiest step to skip. Schedule time for the Action list separately f
 
 Once a week, read through Action and Waiting. Chase anything that has stalled, delete what no longer matters, and check that every action item still has a next step. Ten minutes should cover it.
 
-> An action list is easy to avoid. BearlyMail charges a tap tax for that: while there is still work on the list, opening your low-priority mail means pressing a button 30 times. [Try BearlyMail free](/login)
+> An action list is easy to avoid. With Gmail or Microsoft 365, BearlyMail charges a tap tax for that: while there is still work on the list, opening your low-priority mail means pressing a button 30 times. [Try BearlyMail free](/login)
 
 ## Inbox Zero settings in Gmail and Outlook
 
@@ -195,15 +195,15 @@ Give it a week before judging it. If the empty inbox starts to feel like a score
 
 ## How BearlyMail helps you get to Inbox Zero
 
-Our founder uses the same picture for the inbox he used to have: "My inbox was a slot machine." BearlyMail is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Here is the pass of 30 emails from step 4 again, as it goes there.
+Our founder uses the same picture for the inbox he used to have: "My inbox was a slot machine." BearlyMail is our own product, an email client that runs in your browser on top of Gmail, Google Workspace or Microsoft 365. Here is the pass of 30 emails from step 4 again, as it goes there.
 
 **Before the pass.** You set the delivery times once, say 9:30, 1:00 and 4:30. Mail that isn't urgent is held until then, and a bar at the top shows when the next batch is due. Email that scores 75 or more, and time-critical mail such as a same-day cancellation, comes in between passes.
 
 **18 that need nothing.** New mail lands in Triage, grouped by category, so the tool notifications are one click on Archive All. A stray newsletter takes two keys, E and then Y. Everything you archive leaves your normal inbox too, and nothing is deleted.
 
-**6 quick answers.** Open a thread and you find a reply already drafted. Fix what's wrong with it and press send. If you wrote "attached" and attached nothing, you hear about it before the customer does.
+**6 quick answers.** Open a thread, press Reply, and you get a drafted answer. Fix what's wrong with it and press send. If the tone might land badly, or a weekday doesn't match its date, you hear about it before the customer does.
 
-**2 for somebody else.** Forward the billing question to finance and leave "Expect a reply within" at 48 hours. The thread drops out of sight. If finance stays quiet, it turns up in Follow Up with the number of days that have passed, and there is your Waiting list, without the logging.
+**2 for somebody else.** Forward the billing question to finance and leave "Expect a reply within" at 48 hours. The thread drops out of sight. After that it turns up in Follow Up, so you can check on finance, and there is your Waiting list, without the logging.
 
 **4 that are real work.** Star them and they move to Action, highest priority first, which should put the customer who wants a price for 40 seats well above next quarter's budget. The budget can go away for a while: type "next Monday 9am" into snooze, and leave yourself a private note about where to start.
 

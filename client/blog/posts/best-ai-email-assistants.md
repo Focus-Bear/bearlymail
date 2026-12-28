@@ -49,7 +49,7 @@ We compared the features and prices that each vendor published in December 2026.
 | Cora | Archives what needs no reply | Two Briefs a day | In advance | Gmail | [$20 billed yearly](https://cora.computer/) |
 | Shortwave | Bundles, tabs, AI filters | Yes | When you ask | Gmail | [Free; Pro $18, Business $30](https://www.shortwave.com/pricing/) |
 | Superhuman Mail | Labels, archives | Yes | In advance on the $33 plan | Gmail, Outlook | [From $25 billed yearly](https://superhuman.com/plans/mail) |
-| BearlyMail (our product) | Priority scores, batches | Yes | When you open or star an email | Gmail, Microsoft 365, Zoho Mail | $5; 7-day trial, then AI on 100 emails a month |
+| BearlyMail (our product) | Priority scores, batches | Yes | When you star an email or press Reply | Gmail, Microsoft 365, Zoho Mail | $5; 7-day trial, then AI on 100 emails a month |
 
 **In advance** means that a draft is waiting when you open the thread. **When you ask** covers prompts, buttons and one-click suggestions. Prices are per user, as each vendor shows them, and several pages write "$" without saying whose dollar it is.
 
@@ -137,7 +137,7 @@ The free plan includes the assistant, with limited use. Filters written in plain
 
 ### BearlyMail: for fewer interruptions
 
-This is our own product, a mail app in the browser that uses AI mainly to decide what can wait. New email gets a priority score, and what isn't urgent arrives in two to four deliveries a day. It also summarizes threads, and suggests a reply when you open or star one. There is no phone app, only the browser. We answer [our own seven test steps](#how-bearlymail-does-on-the-same-seven-steps) at the end, and [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) compares it with the app above.
+This is our own product, a mail app in the browser that uses AI mainly to decide what can wait. New email gets a priority score, and what isn't urgent arrives in two to four deliveries a day. It also summarizes threads, and suggests a reply when you star one or press Reply. There is no phone app, only the browser. We answer [our own seven test steps](#how-bearlymail-does-on-the-same-seven-steps) at the end, and [BearlyMail vs Superhuman](/blog/bearlymail-vs-superhuman/) compares it with the app above.
 
 **Best for** people who are distracted by email more than slowed down by it. **Look elsewhere if** you want meeting notes, alerts, or an assistant that stays inside Gmail or Outlook.
 
@@ -196,12 +196,12 @@ A built-in assistant takes five minutes to check. Have it summarize three long t
 
 BearlyMail is our own product, so here is the test with our answers filled in. Check them the way you would check anybody else's.
 
-1. **The job** is deciding what can wait. If you need replies drafted before you look, Superhuman's Email Assistant or Fyxer will suit you better, because BearlyMail suggests one only when you open or star an email. For notes from meetings, choose Fyxer.
+1. **The job** is deciding what can wait. If you need replies drafted before you look, Superhuman's Email Assistant or Fyxer will suit you better, because BearlyMail writes one only when you star an email or press Reply. For notes from meetings, choose Fyxer.
 2. **The mailbox** can be Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and you read it in your browser. Holding an email changes nothing in the mailbox itself, so it is in plain sight there. Mute the old app during the trial, or it will go on interrupting you and you'll have tested nothing.
 3. **The privacy page** names the companies whose AI processes your mail: Google, OpenAI, Amazon and TypeSafe AI. [Send it to IT](/privacy), and point out section 3.2, which describes a model trained on your own email.
 4. **The trial** lasts 7 days, includes every paid feature and doesn't ask for a card.
 5. **Your count** pays off on the first day. Setup reads up to 500 recent emails and scores them, so look up the ones you marked and see how high they came. If they are scattered all over the list, you've learned something for free.
-6. **On the third day,** press "Show all emails" and go through 20 with low scores. Clicking a score shows the reasons behind it, and a form to correct it.
+6. **On the third day,** choose "Show all" in the Priority filter and go through 20 emails with low scores. Clicking a score shows the reasons behind it, and a form to correct it.
 7. **The mistake to look for** is a good email that scored low and sat until the next delivery. A score of 75 or more gets a message through within minutes, and so does something like a same-day cancellation. Even then, nothing makes a sound. You see it when you look.
 
 It looks after one person's mail. If your team answers a shared address together and hands the threads around, look for a help desk instead.

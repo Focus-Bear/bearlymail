@@ -168,7 +168,7 @@ Three searches do the work of a folder tree:
 
 The braces mean "either of these". For the full list, see [Gmail search operators](/blog/gmail-search-operators/).
 
-> Operators are quick once you know them by heart. BearlyMail sits on top of Gmail and also takes a plain sentence, such as "the contract Acme signed in March". [Try BearlyMail free](/login)
+> Operators are quick once you know them by heart. BearlyMail sits on top of Gmail, and its search takes the same ones, so nothing you have learned here goes to waste. [Try BearlyMail free](/login)
 
 ## Step 5: Turn on shortcuts and Send & Archive
 
@@ -261,14 +261,14 @@ Put the weekly tidy in your calendar before you close the tab. More guides for e
 
 ## How BearlyMail helps you organize Gmail
 
-BearlyMail is our own product, an email client that you use in the browser while your mail stays in Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Like this guide, it is laid out around mail that is still open, so you will recognize the six steps.
+BearlyMail is our own product, an email client that you use in the browser while your mail stays in Gmail, Google Workspace or Microsoft 365. Like this guide, it is laid out around mail that is still open, so you will recognize the six steps.
 
-1. **Inbox type.** There is one layout and nothing to choose. High-priority emails come first, grouped by category, and the rest wait behind "Show all emails".
-2. **Labels.** The two that matter most are built in. Star an email and it moves to Action. When you send a question, "Expect a reply within" sets the deadline, and a thread that misses it turns up in Follow Up with a count of the days. The other labels become categories. You describe one in a line, such as "Renewals - contracts and subscriptions with an end date", and new mail is sorted into it.
+1. **Inbox type.** There is one layout and nothing to choose. High-priority emails come first, grouped by category, and the rest stay out of sight until you ask for them.
+2. **Labels.** The two that matter most are built in. Star an email and it moves to Action. When you reply with a question, "Expect a reply within" sets the deadline, and a thread that misses it turns up in Follow Up with a count of the days. The other labels become categories. You describe one in a line, such as "Renewals - contracts and subscriptions with an end date", and new mail is sorted into it.
 3. **Filters.** Yours stay in Gmail, where you edit them as before. BearlyMail adds a priority score for the mail they can't describe. The customer about to cancel is still writing from an address no filter knows, but the email is angry, and angry mail gains points.
 4. **Archiving.** E, then Y, archives one email, and Archive All does it for a whole category. They are archived in Gmail as well.
-5. **Shortcuts.** J and K move you through the list, and 1, 2 and 3 set a star.
-6. **Routine.** Your short passes get a timetable: email that can wait is held for the next delivery, and you set two, three or four of those a day. At the weekly tidy, Follow Up is your `waiting` label with half of the chasing done: BearlyMail can draft a nudge for each thread, and you edit it and press send.
+5. **Shortcuts.** J and K move you through the list, and 1, 2 and 3 star the emails you have selected with a Ctrl-click (Cmd-click on a Mac).
+6. **Routine.** Your short passes get a timetable: email that can wait is held for the next delivery, and you set two, three or four of those a day. At the weekly tidy, Follow Up is your `waiting` label with half of the chasing done: open a thread and press Reply, and BearlyMail drafts a nudge for you to edit and send.
 
 On a phone you would open it in the browser, because there is no app, and nothing beeps when mail arrives. If you stop after a month, what you archived is still archived in Gmail, and what you starred still has its star.
 

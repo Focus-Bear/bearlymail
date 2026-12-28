@@ -187,7 +187,7 @@ More articles on working with colleagues over email are in the [email at work](/
 
 BearlyMail, our own product, is an email client for one person at a time. It runs in a browser on the Google Workspace, Microsoft 365 or Zoho account each of you already has. You can't share an inbox in it or assign a thread to a teammate, and nobody sees anyone else's mail. So this is what it does for one of you, clause by clause.
 
-1. **Response windows.** Choose your delivery times, say 9:00, 1:00 and 4:30. With a window of one business day, you don't need to look in between. Your average reply time is on the Stats page, so you'll know if you're keeping your side.
+1. **Response windows.** Choose your delivery times, say 9:00, 1:00 and 4:30. With a window of one business day, you don't need to look in between.
 2. **Urgent.** An email with a score of 75 or more doesn't wait for the next delivery. It is there within minutes. It makes no sound when it arrives, so your rule about calling still stands.
 3. **Cc.** Long threads have a summary. If you were only copied, read that and archive.
 4. **Tags.** Under Guide Our AI, you describe what counts as urgent and what doesn't. Put "[ACTION] emails due today" in the first and "[FYI]" in the second.

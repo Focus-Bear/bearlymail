@@ -213,11 +213,11 @@ Pick ten unread emails. Copy only the sender and subject of each, remove any nam
 
 ## How BearlyMail does the morning triage, and where Claude still fits
 
-Here is the product manager again, on a morning with nothing to paste. She reads her mail in BearlyMail, our own product. It is an email client that opens in a browser tab, and it works on top of Gmail or Google Workspace, Microsoft 365 and Zoho Mail.
+Here is the product manager again, on a morning with nothing to paste. She reads her mail in BearlyMail, our own product. It is an email client that opens in a browser tab, and it works on top of Gmail, Google Workspace and Microsoft 365.
 
-**The day before.** The opening of her prompt goes into the settings once, under Guide Our AI: her role, the April release and what counts as urgent. She adds Client A, her engineering lead and her manager as VIPs, which raises their scores. Then she picks 9:00, 12:30 and 4:00 as her delivery times.
+**The day before.** The opening of her prompt goes in once, while she sets BearlyMail up: the April release as a current project, and what counts as urgent. She adds Client A, her engineering lead and her manager as VIPs, which raises their scores. Then she picks 9:00, 12:30 and 4:00 as her delivery times.
 
-**9:00.** The first delivery is in, and Triage shows her only the high-priority part of it, best score first. Client A's question about exporting data should be near the top. (With a score of 75 or more, it wouldn't have waited for 9:00 at all.) She clicks the score and sees what went into it, which is the reason column from her table. She stars the email, and it moves to Action with a suggested reply. She would rather call, so she leaves the draft alone and adds a private note: "Call before 10." The draft stays a draft unless she presses send.
+**9:00.** The first delivery is in, and Triage shows her only the high-priority part of it, best score first. Client A's question about exporting data should be near the top. (With a score of 75 or more, it wouldn't have waited for 9:00 at all.) She clicks the score and sees what went into it, which is the reason column from her table. She stars the email, and it moves to Action. She opens it there, and if she pressed Reply, a suggested answer would be waiting. She would rather call, so she leaves the draft alone and adds a private note: "Call before 10." The draft stays a draft unless she presses send.
 
 **9:05.** She wants to see the rest as well, for the same reason she read every NO ACTION row. Client A is still waiting in Action, so BearlyMail makes her press a button 30 times, or say out loud that she wants the distraction, before it shows her the lower-priority mail. (It does that on purpose.) BearlyMail can rank the engineering lead's release notes too low as well. If it does, she corrects the score, and the correction teaches it. The webinar invitation goes when she archives its whole category.
 

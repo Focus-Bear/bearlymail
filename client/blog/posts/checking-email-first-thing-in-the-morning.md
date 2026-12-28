@@ -179,14 +179,14 @@ You can find more routines like this in our [focus and batching guides](/blog/ca
 
 ## How BearlyMail helps you get in and out in ten minutes
 
-BearlyMail is our own product, from the founder who once hid his inbox behind a countdown. It's an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. For mornings, one setting matters more than the others: the time of your first delivery. Mail that can wait is held until then.
+BearlyMail is our own product, from the founder who once hid his inbox behind a countdown. It's an email client that runs in the browser on top of Gmail, Google Workspace or Microsoft 365. For mornings, one setting matters more than the others: the time of your first delivery. Mail that can wait is held until then.
 
 **If you work first,** make it 10:00. Give in at 8:55, and the overnight newsletters and tool notices aren't there yet.
 
 **If you scan first,** make it 8:30. Here is the product manager's Wednesday again, with her 31 emails:
 
-- **Minutes 0 to 3.** New mail opens on the high-priority part, with a count: "3 of 31". She reads three subject lines. The other 28 are behind "Show all emails".
-- **Minutes 3 to 7.** She stars the email from the customer who can't log in, which puts it on a list called Action, and tells whoever is on call. There's a suggested reply in the thread. She edits it, ticks "I still need to take action" and sends it, so the thread stays on the list until the login works. The designer gets a line of her own: "Approved, both screens."
+- **Minutes 0 to 3.** New mail opens on the high-priority part, with a count: "3 of 31". She reads three subject lines. The other 28 stay out of sight until she asks for them.
+- **Minutes 3 to 7.** She stars the email from the customer who can't log in, which puts it on a list called Action, and tells whoever is on call. She opens it there and presses Reply, and a suggested answer comes up. She edits it, ticks "I still need to take action" and sends it, so the thread stays on the list until the login works. The designer gets a line of her own: "Approved, both screens."
 - **Minutes 7 to 10.** She stars the renewal quote as well, and writes "10:20" in a private note.
 
 This is where mornings get lost, because the other 28 look like a quick job. With work still waiting in Action, she would have to press a button 30 times to open the low-priority mail. It's the countdown again, in a milder form.

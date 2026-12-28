@@ -223,13 +223,13 @@ BearlyMail is our own email client. It opens in your browser and works on top of
 
 You'll arrive with old mail, so start there. At setup, BearlyMail reads up to 500 of the most recent emails in your inbox and sorts them into categories. Sixty status updates from the past month become one group and one decision: look down the subject lines, then press Archive All. Nothing is deleted, and anything older stays where it is. After that, go by the letter from your log.
 
-- **V, too many updates.** Newsletters score lower, so they stop sitting between you and a customer. The Newsletter Subscriptions page shows who sends you the most, and you can leave several lists together. Clear one category a few times without opening anything, and BearlyMail offers to do it for you from then on. It waits for your yes.
+- **V, too many updates.** Newsletters score lower, so they stop sitting between you and a customer. With Gmail or Microsoft 365, the Newsletter Subscriptions page shows who sends you the most, and you can leave several lists together. Clear one category a few times without opening anything, and BearlyMail offers to do it for you from then on. It waits for your yes.
 - **I, interruptions.** You choose two, three or four delivery times, say 9:30, 1:00 and 4:30. The vendor's newsletter from the log would turn up at 1:00, when that page of the budget is done. Nothing pops up in between, because BearlyMail has no alerts at all.
 - **P, the pressure to answer.** Turn on the auto-responder, and it writes to tell people that their email arrived and roughly when to expect an answer. You check the drafts, unless you choose automatic sending. Mail that is time-critical, or scores 75 or more, doesn't wait for a delivery.
 - **E, evenings.** Make 4:30 the last delivery, and leave Saturday and Sunday out. If you write at night anyway, schedule the email for the morning.
-- **J, the job itself.** No setting fixes this. The Stats page does show how much mail you get a day, which categories it falls into and how long you take to reply on average, and you can take that to your manager.
+- **J, the job itself.** No setting fixes this. The Stats page does show how much mail you get a day and which categories it falls into, and you can take that to your manager.
 
-For the email you have read three times, there's a short summary of the thread and a suggested reply to edit.
+For the email you have read three times, there's a short summary of the thread, and when you press Reply, a suggested answer to edit.
 
 Two warnings. Mail that is being held is still in Gmail or Outlook, so close that tab, or you'll go on checking it there. And there is no phone app. If your letter is E, you may call that a feature.
 

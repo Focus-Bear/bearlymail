@@ -193,17 +193,17 @@ You will find more ways to dig out in our [email overload](/blog/category/email-
 
 ## How BearlyMail keeps "unread" from meaning two things
 
-Suppose you connect BearlyMail on the Monday after your reset. It is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It can't dig you out from under thousands of old emails, which is why the reset comes first. At setup it reads up to 500 of the most recent emails in your inbox, learns your categories and the people you deal with, and leaves everything older alone.
+Suppose you connect BearlyMail on the Monday after your reset. It is our own product, an email client that runs in your browser on top of Gmail, Google Workspace or Microsoft 365. It can't dig you out from under thousands of old emails, which is why the reset comes first. At setup it reads up to 500 of the most recent emails in your inbox, scores them and sorts them into categories, and leaves everything older alone.
 
-At 9:00 you open Triage, which starts with the high-priority emails and nothing else. The first is the client with the renewal question. You star it, and it moves to Action. The second is a thread that was settled on Friday, so you press E, then Y, and it's archived. The third is from a supplier who wants an answer by Thursday. You snooze it, type "Wed 9am", and it's out of the way until then.
+At 9:00 you open Triage, which starts with the high-priority emails and nothing else. The first is the client with the renewal question. You star it, and it moves to Action. The second is a thread that was settled on Friday, so you press E, then Y, and it's archived. The third is from a supplier who wants an answer by Thursday. You star that one too and snooze it by typing "Wed 9am", and it's out of the way until then.
 
-Next comes the noise. You press "Show all emails", and because there is work waiting in Action, BearlyMail makes you press a button 30 times first. It is a polite way of asking whether you're sure. Behind it are the newsletters and the 40 login alerts, in groups, and Archive All clears a group in one go. If you do that to the same group again and again without opening anything, BearlyMail offers to archive those emails for you in the future. You decide whether it may.
+Next comes the noise. You ask to see the rest, and if there was already work waiting in Action when you came in, BearlyMail makes you press a button 30 times first. It is a polite way of asking whether you're sure. Behind it are the newsletters and the 40 login alerts, in groups, and Archive All clears a group in one go. If you do that to the same group again and again without opening anything, BearlyMail offers to archive those emails for you in the future. You decide whether it may.
 
 When you're done, "I haven't looked at this yet" is Triage and "I must come back to this" is Action. You no longer have to mark an email as unread to remember it.
 
 To keep it that way, set the deliveries to your three times, 9:00, 12:00 and 4:30. Mail that isn't urgent waits for the next one, and anything that scores 75 or more comes in within minutes. For your five noisy senders, open Newsletter Subscriptions, tick the lists you never read and leave them together.
 
-It won't change the red number on your phone. That belongs to your mail app, and BearlyMail has no phone app and no badge of its own.
+The red number on your phone belongs to your mail app, because BearlyMail has no phone app and no badge of its own. It does go down as you work, since what you archive here is marked as read in your mailbox too.
 
 You have 7 days to find out whether it suits you, free and without a card. After that, Starter is $5 a month.
 

@@ -184,11 +184,11 @@ The [ADHD and email collection](/blog/category/adhd-email/) has more to test.
 
 ## How BearlyMail helps before, during and after a body doubling session
 
-Your colleague supplies the company, and BearlyMail looks after the list. It's our own email client: you open it in a browser, and it works with the Gmail, Google Workspace, Microsoft 365 or Zoho Mail account you have. This is what it would do around a Thursday like Lena's.
+Your colleague supplies the company, and BearlyMail looks after the list. It's our own email client: you open it in a browser, and it works with the Gmail, Google Workspace or Microsoft 365 account you have. This is what it would do around a Thursday like Lena's.
 
-**Before.** During the week, star any email you would rather not face alone. It moves out of Triage, where new mail lands, and into Action, which is sorted by priority. At 2:00 you open Action and read out the top four. That is your goal, and nobody has spent the first block searching. If an email shouldn't be in your way until then, snooze it by typing "Thu 2pm".
+**Before.** During the week, star any email you would rather not face alone. It moves out of Triage, where new mail lands, and into Action, which is sorted by priority. At 2:00 you open Action and read out the top four. That is your goal, and nobody has spent the first block searching. If one of them shouldn't be in your way until then, snooze it by typing "Thu 2pm".
 
-**During.** Each thread has a summary at hand and a suggested reply to edit. For the supplier, Lena could type "say I'm checking with accounts, answer by Monday" and press Generate, then fix the draft instead of facing an empty box. If she ticks "I still need to take action" before sending, the thread stays in Action for Monday. She also has one delivery set for 1:30 and the next for 4:00, so ordinary email doesn't land in the middle of a quiet block. Something time-critical still can.
+**During.** Each thread has a summary at hand, and a suggested reply to edit once you press Reply. For the supplier, Lena could type "say I'm checking with accounts, answer by Monday" and press Generate, then fix the draft instead of facing an empty box. If she ticks "I still need to take action" before sending, the thread stays in Action for Monday. She also has one delivery set for 1:30 and the next for 4:00, so ordinary email doesn't land in the middle of a quiet block. Something time-critical still can.
 
 **If you wander off.** While there is work left in Action, opening the low-priority mail costs 30 presses of a button. The other way in is to say out loud, "Please distract me with new emails even though I have existing emails to deal with." Check that you're on mute.
 

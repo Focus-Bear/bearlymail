@@ -235,7 +235,7 @@ More guides like this are in the [email at work](/blog/category/email-at-work/) 
 
 ## How BearlyMail helps with cc, reply all and the odd storm
 
-No email program can make your colleagues press Reply, and that includes BearlyMail, our own product. You use it in a browser, over the Google Workspace, Microsoft 365 or Zoho mailbox you have today. What it can do is keep their replies from taking over your morning, and read your own message before it goes.
+No email program can make your colleagues press Reply, and that includes BearlyMail, our own product. You use it in a browser, over the Google Workspace or Microsoft 365 mailbox you have today. What it can do is keep their replies from taking over your morning, and read your own message before it goes.
 
 **A storm has started.** If the replies aren't urgent, they wait for your next delivery, and you have two to four of those a day. The summary should tell you that forty messages all say "please remove me". Archive the thread with E and then Y. Then block a word from its subject line, and new email with that word in the subject is archived too. The block covers every sender, so pick a rare word ("meeting" would be a mistake), and lift it when things have gone quiet.
 

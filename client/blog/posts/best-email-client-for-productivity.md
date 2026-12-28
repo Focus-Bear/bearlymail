@@ -162,15 +162,15 @@ The question at the end does the most work. It gets you two or three names, whil
 
 ## How BearlyMail deals with the five emails that slow you down
 
-BearlyMail is our own tool, made for two rows of the first table, sorting and timing, with some help on a third, follow-up. You open it in a browser and it works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have. Here is what it would do with the consultant's list.
+BearlyMail is our own tool, made for two rows of the first table, sorting and timing, with some help on a third, follow-up. You open it in a browser and it works with the Gmail, Google Workspace or Microsoft 365 account you have. Here is what it would do with the consultant's list.
 
-**The contract buried under ticket notices.** Triage, the view for new mail, opens on the high-priority part and keeps the rest behind "Show all emails". She has described her current projects under Settings, Guide Our AI, so a contract for one of them should score higher than a ticket update. The notices have a category to themselves, and Archive All clears it.
+**The contract buried under ticket notices.** Triage, the view for new mail, opens on the high-priority part and keeps the rest out of sight until she asks for it. She named her current projects at setup, so a contract for one of them should score higher than a ticket update. The notices have a category to themselves, and Archive All clears it.
 
-**The client's question among the newsletters.** Newsletters score lower. A client on her VIP list scores higher. If the newsletters still annoy her, one page lists every mailing list that wrote in the last 90 days, and she can tick a dozen and unsubscribe from them together.
+**The client's question among the newsletters.** Newsletters score lower. A client on her VIP list scores higher. If the newsletters still annoy her, one page shows the mailing lists BearlyMail has seen in the last 90 days, and she can tick a dozen and unsubscribe from them together.
 
-**The invoice query she found two days late.** She stars it, and it moves to Action, where the most pressing thread is on top. A summary and a suggested reply are there when she opens it. If the answer depends on her bookkeeper, she snoozes the thread until "Fri 10am".
+**The invoice query she found two days late.** She stars it, and it moves to Action, where the most pressing thread is on top. A summary is there when she opens it, and a suggested answer when she presses Reply. If the answer depends on her bookkeeper, she snoozes the thread until "Fri 10am".
 
-**The proposal nobody chased.** As she sends it, she sets "Expect a reply within" to 7 days. If the week passes in silence, the proposal turns up in Follow Up, and BearlyMail can draft the polite nudge.
+**The proposal nobody chased.** She sends it as a reply to the client's last email and sets "Expect a reply within" to 3 days. If they pass in silence, the thread turns up in Follow Up, and BearlyMail can draft the polite nudge.
 
 **The cc'd thread that broke up a workshop.** Her deliveries are set for 9:00, 1:00 and 4:00, so a discussion that starts at 10:00 waits for the 1:00 batch. A client who cancels that afternoon's session is another matter. That email is there within minutes, marked "Urgent - delivered early", and she sees it if she opens BearlyMail in the coffee break.
 

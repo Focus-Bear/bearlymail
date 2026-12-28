@@ -336,18 +336,18 @@ If replies still take too long, [how to answer emails faster](/blog/how-to-answe
 
 ## How BearlyMail helps when no template fits
 
-BearlyMail has no saved templates. It is our own product, an email client that runs in your browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and the fifteen above would live in a notes file beside it. What it gives you in their place is a first draft. Open or star an email and a suggested reply is waiting. If it says the wrong thing, describe the right one in a sentence and press Generate.
+BearlyMail has no saved templates. It is our own product, an email client that runs in your browser on top of a Gmail, Google Workspace or Microsoft 365 account, and the fifteen above would live in a notes file beside it. What it gives you in their place is a first draft. Open an email and press Reply, and a suggested answer is waiting. If it says the wrong thing, describe the right one in a sentence and press Generate.
 
 So a template shrinks to about one line, and the part that is only for this person goes straight in:
 
 | In place of template | What you do in BearlyMail |
 | --- | --- |
 | 1, got it | Turn on the auto-responder, and it writes this one for you, with a rough idea of when you'll answer. You check each draft before it goes. You can choose automatic sending instead, and that only writes to people you already know |
-| 2, more time | Check the box "I still need to take action", then send. The thread stays on your Action list, so the day you promised doesn't sink into Sent |
-| 9, more information | Type "congratulate Dana on the second office, ask how many people and which go-live date". Set "Expect a reply within" to 3 days. If she hasn't answered by then, the thread is in Follow Up, where BearlyMail can draft a nudge |
+| 2, more time | Star the email, check the box "I still need to take action", then send. The thread stays on your Action list, so the day you promised doesn't sink into Sent |
+| 9, more information | Type "congratulate Dana on the second office, ask how many people and which go-live date". Set "Expect a reply within" to 3 days. If she hasn't answered by then, the thread is in Follow Up. Open it and press Reply, and BearlyMail drafts a nudge |
 | 13, no thanks to sales | Block the sender. Whatever they send next is archived, and you can undo the block |
 
-When you press send, BearlyMail holds the email back if the tone might land badly, or if you wrote "Tuesday the 14th" and the 14th is a Monday. You can overrule it. It won't stop a greeting that still has the last customer's name in it, and there is no undo send, so read the first line yourself.
+When you press send, BearlyMail holds the email back if the tone might land badly, or if you wrote "Tuesday, June 14" and June 14 is a Monday. You can overrule it. It won't stop a greeting that still has the last customer's name in it, and there is no undo send, so read the first line yourself.
 
 If you send the same five texts all day long, stay with the templates in Gmail or Outlook. BearlyMail suits an inbox where most replies are nearly the same and none of them quite is.
 

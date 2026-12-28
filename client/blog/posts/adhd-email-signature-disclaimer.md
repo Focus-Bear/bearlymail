@@ -192,7 +192,7 @@ The [ADHD and email guides](/blog/category/adhd-email/) cover the rest of the in
 
 ## How BearlyMail helps you keep the promise in your signature
 
-"I read email at 10:00 and 3:00 on weekdays" is a promise to everyone Sam Rivera writes to. Here is a day of keeping it with BearlyMail. It is our own product, an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+"I read email at 10:00 and 3:00 on weekdays" is a promise to everyone Sam Rivera writes to. Here is a day of keeping it with BearlyMail. It is our own product, an email client that runs in the browser on top of Gmail, Google Workspace or Microsoft 365.
 
 **Before the first day.** Sam picks two deliveries, 10:00 and 3:00, Monday to Friday. Email that isn't urgent now waits for one of them.
 

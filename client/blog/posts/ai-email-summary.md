@@ -192,11 +192,11 @@ Repeat with two more threads of different kinds, such as a customer conversation
 
 ## How BearlyMail helps you check a summary before you act on it
 
-A summary from our own product can make all six of the mistakes in the table above. What helps is what sits next to it. BearlyMail is an email client in your browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and it puts a summary on each thread. Here is the booth again, check by check.
+A summary from our own product can make all six of the mistakes in the table above. What helps is what sits next to it. BearlyMail is an email client in your browser, on top of Gmail, Google Workspace or Microsoft 365, and it puts a summary on each thread. Here is the booth again, check by check.
 
 - **Names.** Ask AI answers questions about the thread you have open. Type "Who was asked to confirm the booth?", then find that message and read it. The answer is a summary too, so give it the same treatment.
-- **Numbers.** These are yours to look up. Nothing in BearlyMail compares the $6,400 in a summary with the $6,900 in message 17. If the new price came in a separate email, search the way you would ask a colleague: "the latest booth price from the organizer".
-- **Dates.** If you answer "Friday the 14th" and the 14th is a Thursday, BearlyMail stops the email when you press send and shows you the mismatch. It doesn't compare your date with the ones in the thread, so find the newest message that names one.
+- **Numbers.** These are yours to look up. Nothing in BearlyMail compares the $6,400 in a summary with the $6,900 in message 17. If the new price came in a separate email, search for "booth" or for the organizer's name, and read the figure in the email itself.
+- **Dates.** If you answer "Friday, January 14" and January 14 is a Thursday, BearlyMail stops the email when you press send and shows you the mismatch. It doesn't compare your date with the ones in the thread, so find the newest message that names one.
 - **Decisions.** Once you have found the sentence where Elena said yes, with its "if", copy it into a private note on the thread. Only you can see it. It will still be there in three weeks, when people remember the booth differently.
 - **Requests to you.** Have the AI pull out the action items, and add the one it missed. If you write back that you're checking with finance, tick "I still need to take action" before you send. Otherwise the thread leaves Action, your list of what you owe, as if the booth were settled.
 

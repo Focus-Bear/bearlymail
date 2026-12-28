@@ -239,10 +239,10 @@ If you catch yourself polishing, [how to write shorter emails](/blog/how-to-writ
 
 ## How BearlyMail helps you send the no you've been putting off
 
-BearlyMail can't make the decision for you. What it can do is keep the request where you'll see it and write the first draft. It's our own product, an email client that opens in a browser tab and works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now.
+BearlyMail can't make the decision for you. What it can do is keep the request where you'll see it and write the first draft. It's our own product, an email client that opens in a browser tab and works with the Gmail, Google Workspace or Microsoft 365 account you have now.
 
 - **You know it's a no, and it's still sitting there.** Star Priya's email. That moves it to Action, next to the other people who are waiting for you, and it doesn't sink when forty newer emails arrive.
-- **You don't know yet.** Send Tom the line that promises an answer by Thursday. Check "I still need to take action" first, so that the thread stays with you. Put your real reasons in a private note, which only you can see. Then press snooze and type "Thu 9am". On Thursday morning the thread is back, with your promise and your secret reasons in it.
+- **You don't know yet.** Send Tom the line that promises an answer by Thursday. Star his email and check "I still need to take action" first, so that the thread stays with you. Put your real reasons in a private note, which only you can see. Then press snooze and type "Thu 9am". On Thursday morning the thread is back, with your promise and your secret reasons in it.
 - **You can't find the words.** Open the request and describe your answer: "thank her, no, on the audit until the 30th, Marcus did last year's bid". Press Generate, and you have a draft to cut down to four lines.
 - **You're annoyed.** BearlyMail checks the tone before an email goes. If your no might land badly, it stops there, often with a gentler version beside it, and you can overrule it. Or write it tonight, schedule it for 8:00 in the morning, and cancel it if you wake up kinder.
 - **It's final.** A no doesn't need an answer. Clear "Expect a reply within" before you send, and the thread is archived.

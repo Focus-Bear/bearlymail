@@ -216,15 +216,15 @@ More Gmail guides are in the [Gmail category](/blog/category/gmail/).
 
 ## How BearlyMail puts the whole inbox in order
 
-AI Inbox answers "What have I missed?" BearlyMail works on the other question from the comparison above, "What should I open first?" It is our own product, an email client that runs in the browser on top of a Gmail or Google Workspace account, or one on Microsoft 365 or Zoho Mail. Here is how the three days in that table would go.
+AI Inbox answers "What have I missed?" BearlyMail works on the other question from the comparison above, "What should I open first?" It is our own product, an email client that runs in the browser on top of a Gmail or Google Workspace account, or one on Microsoft 365. Here is how the three days in that table would go.
 
-On Monday, legal's question about clause 4 arrives. You have listed that contract among your current projects, under Settings, Guide Our AI, and the closer an email is to something on that list, the higher it scores. Triage, the screen for new mail, opens on the high scores and says how many there are, such as "6 of 71". You star the question. It moves to Action, the list of what you owe people, and gets a star in Gmail too. If the score had been wrong, you could have clicked it, read the reasons and corrected it.
+On Monday, legal's question about clause 4 arrives. You named that contract as a project when you set BearlyMail up, and the closer an email is to something you named there, the higher it scores. Triage, the screen for new mail, opens on the high scores and says how many there are, such as "6 of 71". You star the question. It moves to Action, the list of what you owe people, and gets a star in Gmail too. If the score had been wrong, you could have clicked it, read the reasons and corrected it.
 
-Tuesday is the quiet day, and BearlyMail helps keep it quiet. Newsletters, receipts and tool notices are held back and arrive together, two to four times a day, at times you choose. An email that scores 75 or more, or that can't wait, is there within minutes. The low scores sit behind "Show all emails", in order, for when you want to check them.
+Tuesday is the quiet day, and BearlyMail helps keep it quiet. Newsletters, receipts and tool notices are held back and arrive together, two to four times a day, at times you choose. An email that scores 75 or more, or that can't wait, is there within minutes. The low scores stay out of sight, in order, until you ask for them.
 
-On Wednesday the supplier's new price is still inside a PDF, and you still have to open it. But the email itself is on your list, even though the digest left it out. If you need a day to think, type "Thu 10am" into snooze. Once you've answered, set "Expect a reply within" to 3 days, and if the supplier has said nothing by then, the thread turns up in Follow Up.
+On Wednesday the supplier's new price is still inside a PDF, and you still have to open it. But the email itself is on your list, even though the digest left it out. If you need a day to think, star it and type "Thu 10am" into snooze. When you answer, set "Expect a reply within" to 3 days, and if the supplier has said nothing by then, the thread turns up in Follow Up.
 
-Open any thread and you'll find a suggested reply, even under bad news from a colleague. Ignore that one and write your own. A draft is only sent when you press send.
+Open any thread and press Reply, and you'll find a suggested answer, even to bad news from a colleague. Ignore that one and write your own. A draft is only sent when you press send.
 
 If all you want is summaries and drafts, you have those in Gmail and don't need us. BearlyMail is a second window to read your mail in, with no phone app and no alerts. If the order of your inbox is what bothers you, try it for 7 days without a card. Then it is $5 a month for Starter, or nothing, with AI on 100 emails a month.
 

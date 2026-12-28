@@ -171,15 +171,15 @@ There are more ways to shrink the flow in the [email overload](/blog/category/em
 
 ## How BearlyMail gets you off many lists at once
 
-BearlyMail is our own product: an email client that sits on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail and runs in the browser. It gives you a subscriptions page even on a Microsoft work account that came without one. The 20-minute sitting looks like this in it:
+BearlyMail is our own product: an email client that sits on top of Gmail, Google Workspace or Microsoft 365 and runs in the browser. It gives you a subscriptions page even on a Microsoft work account that came without one. The 20-minute sitting looks like this in it:
 
-1. **Open the list.** Go to **Settings**, **Email Delivery**, **Newsletter Subscriptions**. You see the mailing lists that have written to you in the last 90 days, with the busiest at the top.
-2. **Pass over the suppliers.** Leaving a list here also archives what it has sent you and blocks the address. That's what you want for a webinar company, and not for the software vendor whose invoices come from the same place. Send that one the wording above.
+1. **Open the list.** Go to **Settings**, **Email Delivery**, **Newsletter Subscriptions**. The page shows the mailing lists BearlyMail has seen in the last 90 days, with the busiest at the top.
+2. **Pass over the suppliers.** Leaving a list here also archives its emails in Triage, the list of new mail, and blocks the address. That's what you want for a webinar company, and not for the software vendor whose invoices come from the same place. Send that one the wording above.
 3. **Tick the rest and unsubscribe in one go.** Many lists have a one-click link, and BearlyMail uses it. Some only take requests by email, which it sends from your account once you've confirmed. A few make you finish on their own page, and that opens in a new tab.
 4. **Block the cold pitches.** If one has no unsubscribe link, open it and choose **Block sender**. From then on, whatever that address sends goes straight to the archive. You can also block a word in the subject line, such as "webinar", but think about who else uses it. A client's "Webinar invoice" would go the same way. Either kind of block can be undone in the settings.
 5. **Let your habits finish the job.** If there's a category you always empty with **Archive All** and never read, BearlyMail will ask whether to archive it from now on. Nothing is archived automatically until you agree.
 
-Two limits. Lists that write twice a year may not be there, because the page only goes back 90 days. And BearlyMail reads your mailbox, like any service of this kind, so put it through the test in this article. Ask IT first. Then ask how we make our money: from subscriptions, and [our privacy page](/privacy) says that we never sell your data.
+Two limits. Lists that write twice a year may not be there, because the page only goes back 90 days, and on your first day it knows no more than your 500 most recent emails. And BearlyMail reads your mailbox, like any service of this kind, so put it through the test in this article. Ask IT first. Then ask how we make our money: from subscriptions, and [our privacy page](/privacy) says that we never sell your data.
 
 If you only want to clear out subscriptions, the free pages in Gmail and Outlook.com will do. If you'd like the rest of your mail to calm down as well, you get 7 days to find out, without a card. After that, plans start at $5 a month, and without one the AI still covers 100 emails a month.
 

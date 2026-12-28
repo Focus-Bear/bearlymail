@@ -171,7 +171,7 @@ An add-on works with the mailbox and app you already use, so there is less to re
 
 ### BearlyMail
 
-This one is ours. It works with Gmail, Microsoft 365 and Zoho Mail, and you keep your address. It ranks email by priority and delivers whatever can wait in batches, two to four times a day. What you owe and what others owe you are kept in separate lists. It costs from $5 a month once a 7-day trial is over.
+This one is ours. It works with Gmail, Microsoft 365 and Zoho Mail, and you keep your address. It ranks email by priority and delivers whatever can wait in batches, two to four times a day. With Gmail and Microsoft 365, what you owe and what others owe you are kept in separate lists. It costs from $5 a month once a 7-day trial is over.
 
 **Watch for:** it runs only in the browser and has no alerts, so nothing tells you that an urgent email has come in. The [last section](#how-bearlymail-does-on-the-five-criteria) holds it to all five criteria.
 
@@ -225,12 +225,12 @@ Finish the sentence "My email goes wrong when I..." and change the one free sett
 
 ## How BearlyMail does on the five criteria
 
-BearlyMail is our own product, so here it is against the list at the top of the page, weak spots included. It runs in a browser, on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account.
+BearlyMail is our own product, so here it is against the list at the top of the page, weak spots included. It runs in a browser, on top of a Gmail, Google Workspace or Microsoft 365 account.
 
 1. **Less noise: its best subject.** This is Nagel's sentence turned into a setting. You choose two, three or four delivery times and the days they apply to, and an email that isn't urgent waits for the next one. A score of 75 or more gets it through early, and so does a same-day cancellation. The Gmail or Outlook app on your phone is out of its reach, so change those settings first.
-2. **Fewer decisions: good, if you correct it at first.** You start with the high-priority mail only, and "Show all emails" is there for the rest. The score will misjudge some. Click it to see the reasons and put them right, and look through the lower-priority mail yourself until you trust it.
+2. **Fewer decisions: good, if you correct it at first.** You start with the high-priority mail only, and the Priority filter is there for the rest. The score will misjudge some. Click it to see the reasons and put them right, and look through the lower-priority mail yourself until you trust it.
 3. **A reply list you can see: yes.** Star an email and it moves to Action, away from the new mail. Try to browse the low-priority pile while work is waiting there, and you have to press a button 30 times. That is on purpose.
-4. **Reminders: half a point.** As you send, you say when you expect an answer. A thread that gets none turns up in Follow Up with the number of days on it, so the consultant above would see each new unanswered proposal without counting. But she has to open BearlyMail to see them. If this is your row, Boomerang or Superhuman Mail may suit you better.
+4. **Reminders: half a point.** As you send a reply, you say when you expect an answer. A thread that gets none turns up in Follow Up with the number of days since they last wrote, so the consultant above would see each client who has gone quiet without counting. A proposal has to go out as a reply in the client's thread, because a brand-new email isn't tracked. But she has to open BearlyMail to see them. If this is your row, Boomerang or Superhuman Mail may suit you better.
 5. **Low upkeep: mostly.** At setup it suggests categories from your own mail, so there are no folders to design. Stay away for more than three days and it stops holding mail back until you return. It is still a new app to learn, which the free settings are not.
 
 Choose something else if you live on your phone, where BearlyMail is a browser tab and nothing more, or if being reachable within minutes is your job. And if one free setting fixed your sentence, you're finished, and we have cost you nothing.

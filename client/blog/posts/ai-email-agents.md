@@ -205,9 +205,9 @@ BearlyMail, our own product, isn't an agent in this article's sense, because it 
 | Level | What BearlyMail does | What is left to you |
 | --- | --- | --- |
 | 1. Suggest | Offers to archive a category that you keep clearing unopened | Approve it or don't. Until you do, nothing is archived |
-| 2. Organize | Gives each new email a score and a category, and holds what isn't urgent for two to four deliveries a day. Mail that scores 75 or more, or is time-critical, isn't held | Click a score to see the reasons, and correct it. Open "Show all emails" once a day |
-| 3. Prepare | Drafts a reply when you star or open a thread, and a nudge when nobody has answered you | Edit, then press send. A draft isn't sent until you do |
-| 4. Ask first | Ask AI searches your mail and answers questions about a thread. It asks before it changes anything | Read the request before you say yes |
+| 2. Organize | Gives each new email a score and a category, and holds what isn't urgent for two to four deliveries a day. Mail that scores 75 or more, or is time-critical, isn't held | Click a score to see the reasons, and correct it. Choose "Show all" in the Priority filter once a day |
+| 3. Prepare | Drafts a reply when you star a thread or press Reply, and a nudge when you press Reply on one that nobody has answered | Edit, then press send. A draft isn't sent until you do |
+| 4. Ask first | Ask AI answers questions about a thread and searches your recent mail. It asks before it changes anything | Read the request before you say yes |
 | 5. Run unattended | Keeps sorting while you're in meetings, archives by the rules you approved, and runs the workflows you saved | Look at what the rules archived, weekly at first |
 
 It doesn't delete mail by itself at any level. Archiving, blocking and auto-archive rules leave the email in your mailbox, where a search finds it.

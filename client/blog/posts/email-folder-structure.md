@@ -162,7 +162,7 @@ Ask what the folders are for. If the worry is that nobody can find anything whil
 
 If the answer is that a client or an auditor will want the full record, that is the third question above, and the project has earned its folder.
 
-> No time to design a filing scheme? At setup, BearlyMail looks through your recent mail (up to 500 emails) and suggests categories based on it. The folders you already have stay where they are. [Try BearlyMail free](/login)
+> No time to design a filing scheme? At setup, BearlyMail suggests categories based on your own mail and sorts up to 500 recent emails into them. The folders you already have stay where they are. [Try BearlyMail free](/login)
 
 ## Email folder management best practices
 
@@ -214,21 +214,21 @@ Add Reference only when you catch yourself searching for the same message a thir
 
 ## How BearlyMail helps you keep the four places without filing
 
-BearlyMail is our own product. It is an email client that runs in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. It has three views and no folders, so there is nothing to drag. An email changes place because of what you decided about it.
+BearlyMail is our own product. It is an email client that runs in the browser, on top of the Gmail, Google Workspace or Microsoft 365 account you have now. It has three views and no folders, so there is nothing to drag. An email changes place because of what you decided about it.
 
 | The place | In BearlyMail | How mail gets there |
 | --- | --- | --- |
 | Inbox | Triage, with high-priority mail first, grouped by category | It arrives |
 | Action | Action, in order of priority score | You star it |
-| Waiting | Follow Up, which counts the days | You sent something, set "Expect a reply within", and nobody answered in time |
-| Reference | Search, in plain English: "steps for the expense system" | You leave it where it is |
+| Waiting | Follow Up, which counts the days | You sent a reply, set "Expect a reply within", and nobody answered in time |
+| Reference | Search, by a word or two from the email: "expense system" | You leave it where it is |
 | Archive | The archive in your own mailbox | You press E, then Y, or Archive All for a whole category |
 
-Waiting is the one that changes most, because it fills itself. Say you ask a supplier for a delivery date. You set the reply time to 3 days as you send, and the thread leaves your list. If they answer, the thread comes back to Action. If they don't, it is in Follow Up on the third day, where BearlyMail can draft a polite nudge for you to edit.
+Waiting is the one that changes most, because it fills itself. Say you answer a supplier's email and ask for a delivery date. You set the reply time to 3 days as you send, and the thread leaves your list. If they write back, the thread is in front of you again. If they don't, it is in Follow Up on the third day. Open it there and press Reply, and BearlyMail drafts a polite nudge for you to edit.
 
 Action has the weakness we described above: you have to open it. Nothing in BearlyMail pops up or makes a sound. What it does have is a toll. While there is still work in Action, getting to the low-priority mail takes 30 presses of a button, or saying out loud that you'd like to be distracted.
 
-A filter-filled folder, such as Receipts, becomes a category. You describe it in a line ("Receipts - orders, bookings and anything I can claim"), or make a rule that sends one domain's mail there.
+A filter-filled folder, such as Receipts, becomes a category. You describe it in a line, "Receipts - orders, bookings and anything I can claim", and BearlyMail sorts new mail by that description.
 
 What it can't replace is the optional fifth line in the box at the top. `Client - Acme`, the contract you must keep whole, still belongs in a Gmail label or an Outlook folder.
 

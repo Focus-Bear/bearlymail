@@ -161,7 +161,7 @@ It would be odd to hand you four questions and excuse our own product from them.
 
 **Can you leave easily?** Yes. Cancel the plan, delete your account in the settings and remove the access in your Google Account. That deletes our copy and leaves your mailbox alone.
 
-What you get in return is mail that arrives on a schedule. Say you choose two deliveries, at 9:00 and 2:00. At 9:00 the list opens on the emails that scored highest. You star the two you owe an answer, and they move to Action, each with a suggested reply. At 10:40 your largest customer reports an outage. That should score 75 or more, so it's there within minutes, while the newsletter that came just before it waits until 2:00. Gmail itself shows both, so keep that tab closed. Nothing makes a sound in BearlyMail, so you see the outage when you next look.
+What you get in return is mail that arrives on a schedule. Say you choose two deliveries, at 9:00 and 2:00. At 9:00 the list opens on the emails that scored highest. You star the two you owe an answer, and they move to Action, where pressing Reply brings up a suggested answer. At 10:40 your largest customer reports an outage. That should score 75 or more, so it's there within minutes, while the newsletter that came just before it waits until 2:00. Gmail itself shows both, so keep that tab closed. Nothing makes a sound in BearlyMail, so you see the outage when you next look.
 
 If that last part worries you, pick a client with notifications. If you want an app on your phone, pick Spark, and for sharing threads with colleagues, Shortwave.
 

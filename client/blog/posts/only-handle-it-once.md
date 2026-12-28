@@ -120,7 +120,7 @@ If you are looking at a message for the third time, stop and ask what is missing
 - **Nerve:** what is the worst sentence you need to write? Draft only that one. ("We can't hold the March date.") Once it exists, the rest is politeness.
 - **Interest:** what happens if you never answer? If nothing does, archive it.
 
-> Sometimes the missing information is already in your own mail. In BearlyMail you can put a question to Ask AI about the thread in front of you, or have it search your other mail, before you close the message. [Try BearlyMail free](/login)
+> Sometimes the missing information is already in your own mail. In BearlyMail you can put a question to Ask AI about the thread in front of you, or have it find other emails from the same sender, before you close the message. [Try BearlyMail free](/login)
 
 ## Examples: literal OHIO vs decide once
 
@@ -171,13 +171,13 @@ If two or three of yours were hard to decide, note why. Those are the types of m
 
 ## How BearlyMail helps you handle each email once
 
-Take the hardest of those ten, the customer who wants a delivery date, and follow her email through BearlyMail. It is our own product, an email client for the browser that works on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+Take the hardest of those ten, the customer who wants a delivery date, and follow her email through BearlyMail. It is our own product, an email client for the browser that works on top of Gmail, Google Workspace or Microsoft 365.
 
 She writes at 10:12 on Tuesday. If her message isn't urgent, it is held for the next of the two to four delivery times you have chosen, so you meet it at 1:00, when you have sat down to decide. If the AI scores it at 75 or more, it is there within minutes instead, whenever you next look.
 
-You open it once. BearlyMail has drafted a reply, but it can't know the date either, so you type what you want to say in a sentence: "we're asking the warehouse, she'll have a date by Thursday". You press Generate, read the result and send it. Then you forward her question to the warehouse and leave "Expect a reply within" at 48 hours. The thread goes off your list, and you are done with it for Tuesday.
+You open it once, star it and press Reply. BearlyMail drafts an answer, but it can't know the date either, so you type what you want to say in a sentence: "we're asking the warehouse, she'll have a date by Thursday". You press Generate, read the result, tick "I still need to take action" and send it. Then you forward her question to the warehouse and leave "Expect a reply within" at 48 hours. The thread goes off your list, and you are done with it for Tuesday.
 
-What happens next is up to the warehouse. If they answer, the thread returns to Action with the date in it. If they don't, it turns up in Follow Up with the number of days that have passed, and you can have a polite nudge drafted. Either way, the second touch comes with something new to act on.
+What happens next is up to the warehouse. If they answer, it comes in as a new email, with the date in it. After the 48 hours her question is back as well, in Follow Up, and if the warehouse has been quiet, that is your cue to chase them. Either way, the second touch comes with something new to act on.
 
 The other four decisions are shorter. When nothing is needed, E and then Y archives the email. A quick answer starts from the draft. Real work gets a star, which sends it to Action, and a private note such as "March sales figures, and confirm the room", so that you never reopen Priya's email to find out what she wanted. Somebody else's job is a forward.
 

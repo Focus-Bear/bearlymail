@@ -195,7 +195,7 @@ For a message that doesn't say when, type the reply you have in mind, such as "y
 
 **When you send.** Write the late idea down tonight and schedule it for the morning, so nobody has a timestamp to misread. When you do press send, BearlyMail looks at the tone too. If your haste has come out as an order it says so, often with a rewrite, and you can overrule it.
 
-**Where it can be fooled.** Angry email gains points, and so does email from people with senior job titles. The polite colleague who is stuck can rank below the loud one who isn't. So press "Show all emails" once a day and look for whoever is apologizing. There are no alerts either, which makes "call me if it's tonight" as useful as ever.
+**Where it can be fooled.** Angry email gains points, and so does email from people with senior job titles. The polite colleague who is stuck can rank below the loud one who isn't. So choose "Show all" in the Priority filter once a day and look for whoever is apologizing. There are no alerts either, which makes "call me if it's tonight" as useful as ever.
 
 Give it a week. That part is free, and we don't ask for a card. From then on, Starter costs $5 a month.
 

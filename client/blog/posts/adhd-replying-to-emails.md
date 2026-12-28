@@ -191,18 +191,18 @@ More on the routine around replying is in the [ADHD and email guides](/blog/cate
 
 ## How BearlyMail fits the three steps
 
-BearlyMail is our own product. It is an email client in your browser, and it works on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. Take the client from earlier, with four paragraphs and three questions about moving the launch.
+BearlyMail is our own product. It is an email client in your browser, and it works on top of the Gmail, Google Workspace or Microsoft 365 account you have now. Take the client from earlier, with four paragraphs and three questions about moving the launch.
 
-1. **Say the answer.** Open the thread and read the summary, which is shorter than the four paragraphs. Then say your decision sentence, to yourself or to the room. If you can't finish it because a fact is missing, type the question into Ask AI, which can look through your other mail: "What did we agree about training?"
-2. **Get it written.** Type the sentence as it stands, "yes to March 10, same price, trainer confirmed by Friday", and press Generate. A worded reply comes back for you to edit. There is a suggested reply in the thread even if you type nothing, but that one has guessed at your decision, so check what it decided on your behalf.
+1. **Say the answer.** Open the thread and read the summary, which is shorter than the four paragraphs. Then say your decision sentence, to yourself or to the room. If you can't finish it because a fact is missing, type the question into Ask AI: "What did we agree about training?" It reads the thread in front of you and can point to other recent emails about training.
+2. **Get it written.** Type the sentence as it stands, "yes to March 10, same price, trainer confirmed by Friday", and press Generate. A worded reply comes back for you to edit. When you press Reply, there is a suggested answer even if you type nothing, but that one has guessed at your decision, so check what it decided on your behalf.
 3. **Ask the three questions, then send.** Those are still yours to ask. When you press the button, BearlyMail runs a check of its own, for wording that might land badly and a date on the wrong weekday. You can overrule it.
-4. **Keep hold of what is still open.** You owe the client a name by Friday. Tick "I still need to take action" before you send, and the thread is still in Action, among your starred mail, once the reply has gone. When the next move is theirs, set "Expect a reply within" to 3 days. The thread leaves your list, and if nobody has answered by then it turns up in Follow Up.
+4. **Keep hold of what is still open.** You owe the client a name by Friday. Star the thread and tick "I still need to take action" before you send, and it is still in Action, among your starred mail, once the reply has gone. When the next move is theirs, set "Expect a reply within" to 3 days. The thread leaves your list, and if nobody has answered by then it turns up in Follow Up.
 
 Two gaps to plan around. BearlyMail has no saved templates, so your seven scripts still live in a notes file or a text expander. And there is no undo send, which is one more reason to do the reread before you press the button.
 
 Cutting stays your job as well. Delete until only the sentence they asked for is left.
 
-Trying it for 7 days is free and takes no card. After that, Starter is $5 a month. If you would rather not pay, your account stays open with AI on 100 emails a month.
+Trying it for 7 days is free and takes no card. After that, Starter is $5 a month. If you would rather not pay, your account stays open for as long as you use it, with AI on 100 emails a month.
 
 [Try BearlyMail free](/login)
 

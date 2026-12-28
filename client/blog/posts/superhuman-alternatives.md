@@ -179,9 +179,9 @@ Looking more widely than fast clients? See [the best email clients for productiv
 
 ## What you trade when you move from Superhuman to BearlyMail
 
-BearlyMail is our own product, and moving to it from Superhuman is a trade. You'd swap one client on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account for another, which runs in the browser. Here are both sides.
+BearlyMail is our own product, and moving to it from Superhuman is a trade. You'd swap one client on top of your Gmail, Google Workspace or Microsoft 365 account for another, which runs in the browser. Here are both sides.
 
-**What you keep.** J and K still move you through the list, 1, 2 and 3 add a star, and E archives, with Y to confirm. Instead of a split inbox you get categories, suggested from your own mail, and you can send everything from one customer's domain to a category you name. A thread has a suggested reply in it when you open it. Superhuman's reminders become a setting called "Expect a reply within": if a supplier hasn't answered in 3 days, the thread shows up in Follow Up.
+**What you keep.** J and K still move you through the list, 1, 2 and 3 star the emails you have selected with a Ctrl-click (Cmd-click on a Mac), and E archives, with Y to confirm. Instead of a split inbox you get categories, suggested from your own mail, and you can add one with a description, such as "Acme - anyone writing from Acme". Press Reply on a thread, and there is a suggested answer in it. Superhuman's reminders become a setting called "Expect a reply within" on every reply you write: if a supplier hasn't answered in 3 days, the thread shows up in Follow Up.
 
 **What you give up.** Snippets, undo send, comments, shared threads and the Salesforce connection. If your team talks about customers inside the thread, choose Missive. If working from the keyboard is what you pay for, choose Shortwave or Tatem. They are built for it and we aren't.
 

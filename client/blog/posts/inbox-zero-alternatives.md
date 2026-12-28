@@ -146,7 +146,7 @@ Here is how a product manager might split 140 emails a day:
 
 She sorts 15 emails with care instead of 140. [Gmail filters](/blog/best-gmail-filters/) or [Outlook rules](/blog/best-outlook-rules/) can add the labels, and the [guide for product managers](/blog/product-manager-email/) covers the feature requests that land among the 15.
 
-> Inbox Infinity gets easier with fewer senders. BearlyMail lists the mailing lists that wrote to you in the last 90 days, busiest first, so you can tick the ones you never read and unsubscribe from them together. [Try BearlyMail free](/login)
+> Inbox Infinity gets easier with fewer senders. With Gmail or Microsoft 365, BearlyMail shows the mailing lists it has seen in the last 90 days, busiest first, so you can tick the ones you never read and unsubscribe from them together. [Try BearlyMail free](/login)
 
 For a comparison that includes the filing-heavy systems, see [how to choose an email management system](/blog/email-management-system/). If all-or-nothing rules are what broke Inbox Zero for you, [why Inbox Zero can fail with ADHD](/blog/adhd-and-inbox-zero/) may be useful whether or not you have a diagnosis.
 
@@ -174,11 +174,11 @@ And if a launch or a sick day wrecks the week, don't make up for it on Saturday.
 
 ## How BearlyMail helps with each alternative to Inbox Zero
 
-BearlyMail is our own product. It is an email client that opens in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have. Priority-only and batching are what it is built around. The other four fit to different degrees.
+BearlyMail is our own product. It is an email client that opens in the browser, on top of the Gmail, Google Workspace or Microsoft 365 account you have. Priority-only and batching are what it is built around. The other four fit to different degrees.
 
 | Method | What it looks like in BearlyMail |
 | --- | --- |
-| Priority-only | Triage opens on the high-priority mail, with a count such as "9 of 143". The other 134 wait behind "Show all emails". Click the score on an email to see what it is based on, and correct it when it's wrong |
+| Priority-only | Triage opens on the high-priority mail, with a count such as "9 of 143". The other 134 stay out of sight until you ask for them. Click the score on an email to see what it is based on, and correct it when it's wrong |
 | Batching | Pick two, three or four delivery times a day. Mail that scores 75 or more, or is time-critical, doesn't wait for them |
 | Triage-only | Star the few that need you and they move to Action, with the highest score on top. The rest can sit there, or go a category at a time with Archive All |
 | Inbox Infinity | Nothing asks you to clear the low end. Go browsing there while Action still has work in it, and you have to press a button 30 times first |

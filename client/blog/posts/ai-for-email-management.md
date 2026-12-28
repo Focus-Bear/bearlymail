@@ -206,21 +206,21 @@ To begin in the next five minutes, pick the job in the first table that annoys y
 
 ## How BearlyMail takes on the ten jobs, one Wednesday morning
 
-Here is what our own product does with the ten on an ordinary Wednesday. BearlyMail runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Say you have set deliveries for 9:00, 1:00 and 4:30. The numbers are the jobs from the table.
+Here is what our own product does with the ten on an ordinary Wednesday. BearlyMail runs in your browser on top of Gmail, Google Workspace or Microsoft 365. Say you have set deliveries for 9:00, 1:00 and 4:30. The numbers are the jobs from the table.
 
 **9:00, the sort (1).** The mail that wasn't urgent arrives now, all of it together, and the screen opens on the part that scored high: "6 of 58". The client who wrote at 7:15 to cancel this morning's call didn't have to wait for this. Time-critical mail comes through within minutes.
 
 **9:05, a long thread (2 and 7).** Somebody has copied you into message 23 of a discussion. You read the summary, then check the names and dates in the thread. One of the questions is for you, so you have the AI pull out the action items and you star the thread. That puts it in Action, the list of what you owe.
 
-**9:15, a price rise (3 and 8).** A supplier wants more money. You ask "What did they quote for March?", and Ask AI goes through your other mail for the answer. Whether you accept is job 8, and the screen has no opinion.
+**9:15, a price rise (3 and 8).** A supplier wants more money. You ask "Which of their emails has the quote for March?", and Ask AI goes through your recent mail and names the ones that fit. The figure you read in the email itself. Whether you accept is job 8, and the screen has no opinion.
 
-**9:20, a customer who wants a demo (4).** Open the email and there is a suggested reply, but it can't know which afternoons suit you. Type "yes to the demo, Tuesday or Wednesday afternoon, ask who else will join", press Generate, read every line and send.
+**9:20, a customer who wants a demo (4).** Open the email, press Reply and there is a suggested answer, but it can't know which afternoons suit you. Type "yes to the demo, Tuesday or Wednesday afternoon, ask who else will join", press Generate, read every line and send.
 
-**9:30, the rest (5 and 10).** Archive All clears 40 tool notices at once. If you do that every morning and never open one, BearlyMail offers to archive the category for you. Say yes, and you have a rule. The Newsletter Subscriptions page shows who has written most in the last 90 days, so you can leave several lists together.
+**9:30, the rest (5 and 10).** Archive All clears 40 tool notices at once. If you do that every morning and never open one, BearlyMail offers to archive the category for you. Say yes, and you have a rule. The Newsletter Subscriptions page ranks the lists BearlyMail has seen in the last 90 days, so you can leave several of them together.
 
 Two jobs are left. When you connect, BearlyMail reads up to 500 recent emails, so a backlog of thousands (6) is work for a clean-up tool. The complaint from Monday (9) is yours to write. If its tone could land badly, BearlyMail stops it when you press send, often with a rewrite to compare. You can overrule it.
 
-Newport's warning holds for us too: once a day, look behind "Show all emails" for mail that scored lower than it should have. There is no phone app and no alert. Google, OpenAI, Amazon and TypeSafe AI process your email, as [our privacy page](/privacy) sets out.
+Newport's warning holds for us too: once a day, choose "Show all" in the Priority filter and look for mail that scored lower than it should have. There is no phone app and no alert. Google, OpenAI, Amazon and TypeSafe AI process your email, as [our privacy page](/privacy) sets out.
 
 The trial runs for 7 days without a card, the length of the sorting week in the plan. If the week goes well, Starter costs $5 a month. Otherwise the AI goes on handling 100 emails a month for nothing.
 

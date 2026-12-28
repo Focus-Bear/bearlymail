@@ -201,7 +201,7 @@ Tuesday's line is the one to act on. Give the accountant a rule, or move her to 
 
 ## BearlyMail as an AI inbox: what you see first, and where the rest goes
 
-Our own product is one of the apps that replace the screen. BearlyMail runs in your browser, on top of the mailbox you have with Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Here are the questions from this article, answered for the same morning.
+Our own product is one of the apps that replace the screen. BearlyMail runs in your browser, on top of the mailbox you have with Gmail, Google Workspace or Microsoft 365. Here are the questions from this article, answered for the same morning.
 
 **What do you see first?** A short list of new mail that scored high, with a count such as "3 of 41". The customer who writes "we may not renew" should be near the top of it. The contract you starred yesterday has moved to Action, a list of what you owe people, with the highest score on top.
 
@@ -209,9 +209,9 @@ Our own product is one of the apps that replace the screen. BearlyMail runs in y
 
 **What about the possible client?** Still a guess, because this sender has no history with you here either. A category called "Inquiries", with the description "new leads, referrals and quote requests", at least puts such mail in one place where you can look. If we guessed wrong, click the score, read the reasons and put it right.
 
-**How do you check what was set aside?** Press "Show all emails". If something is still waiting in Action or Follow Up, it asks for 30 presses of a button first, or for you to say out loud that you want the distraction. We did that on purpose. Mail that is held for a later delivery isn't on that list yet. You can see it in Gmail, Outlook or Zoho Mail, where nobody asks you for anything.
+**How do you check what was set aside?** Choose "Show all" in the Priority filter. If something is still waiting in Action or Follow Up, it asks for 30 presses of a button first, or for you to say out loud that you want the distraction. We did that on purpose. Mail that is held for a later delivery isn't on that list yet. You can see it in Gmail or Outlook, where nobody asks you for anything.
 
-**What would you still have on April 2?** Your mail, in the mailbox it is in now, and whatever you archived would be archived there too. Your stars, if you use Gmail or Microsoft 365, because we copy them across. They aren't copied to Zoho Mail. You would lose the scores and your private notes, so don't let a note here be the only record of a promise.
+**What would you still have on April 2?** Your mail, in the mailbox it is in now, and whatever you archived would be archived there too. Your stars too, because we copy them across. You would lose the scores and your private notes, so don't let a note here be the only record of a promise.
 
 There is no phone app, and nothing makes a sound when something urgent arrives. Google, OpenAI, Amazon and TypeSafe AI process your email to rank and summarize it, and [our privacy page](/privacy) has the details.
 

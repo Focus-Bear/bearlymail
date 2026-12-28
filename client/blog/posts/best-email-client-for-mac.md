@@ -165,11 +165,11 @@ On Friday, ask the Sparrow question: if this app never gets another feature, is 
 
 ## How BearlyMail keeps a Mac quiet without a Mac app
 
-BearlyMail is an email client that opens in a browser tab, on a Mac or anything else. It is our own product, it sits on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have, and it is made for one of the answers in step 3: mail that arrives all day. Picture a Monday with deliveries set for 9:00, 12:30 and 4:00.
+BearlyMail is an email client that opens in a browser tab, on a Mac or anything else. It is our own product, it sits on top of the Gmail, Google Workspace or Microsoft 365 account you already have, and it is made for one of the answers in step 3: mail that arrives all day. Picture a Monday with deliveries set for 9:00, 12:30 and 4:00.
 
-**9:00.** You open the tab. Triage, the list for new mail, shows the high-priority part first and says how much it has left out: "4 of 38". Your biggest customer has a question about the contract. You star the email, and it moves to Action, your list of replies owed. You snooze a hotel confirmation by typing "Thu 9am", because that's when you need it. The 19 tool notices share a category, so Archive All clears them as a group, here and in your mailbox.
+**9:00.** You open the tab. Triage, the list for new mail, shows the high-priority part first and says how much it has left out: "4 of 38". Your biggest customer has a question about the contract. You star the email, and it moves to Action, your list of replies owed. You star a hotel confirmation too, and snooze it by typing "Thu 9am", because that's when you need it. The 19 tool notices share a category, so Archive All clears them as a group, here and in your mailbox.
 
-**9:20.** In Action you open the customer's thread. There is a summary, and a suggested reply that needs two lines changed. Before you press send, you set "Expect a reply within" to 3 days. If no answer comes in that time, the thread turns up in Follow Up, the list of people who owe you one.
+**9:20.** In Action you open the customer's thread. There is a summary, and when you press Reply, a suggested answer that needs two lines changed. Before you press send, you set "Expect a reply within" to 3 days. If no answer comes in that time, the thread turns up in Follow Up, the list of people who owe you one.
 
 **9:30.** You close the tab. Everything that can wait is held until 12:30, and no number climbs in the Dock, because there is no app to put one there.
 

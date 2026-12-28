@@ -198,15 +198,15 @@ If the promotions pile fills up again within days, stop it at the source: see [t
 
 ## How BearlyMail helps you find the eight that matter
 
-This article has answered four questions about unread email with searches and settings. BearlyMail is our own product, an email client for the browser, and it answers the same four without a search box. It sits on top of the mailbox you have, whether that is Gmail or Google Workspace, Microsoft 365 or Zoho Mail.
+This article has answered four questions about unread email with searches and settings. BearlyMail is our own product, an email client for the browser, and it answers the same four without a search box. It sits on top of the mailbox you have, whether that is Gmail, Google Workspace or Microsoft 365.
 
-**Which of these are for me?** When you open it, you see the high-priority new emails and nothing else, with a count above them. After the week described earlier it might say "13 of 640". The others wait behind "Show all emails". An email scores higher when it is urgent and when it has to do with the projects you have told BearlyMail about, so a thread you were only copied on can still be among them. Add your manager as a VIP (under Settings, Guide Our AI), and whatever she sends scores higher. If a score looks wrong, click it, see the reasons and correct it.
+**Which of these are for me?** When you open it, you see the high-priority new emails and nothing else, with a count above them. On an ordinary morning it might say "3 of 42". The others stay out of sight until you ask for them. An email scores higher when it is urgent and when it has to do with the projects you have told BearlyMail about, so a thread you were only copied on can still be among them. Add your manager as a VIP (under Settings, Guide Our AI), and whatever she sends scores higher. If a score looks wrong, click it, see the reasons and correct it.
 
 **How do I keep them on top?** They stay there. The list is sorted by score, and mail that isn't urgent waits for the next delivery instead of pushing in while you work. You choose two, three or four a day, say 9:00, 1:00 and 4:30. An email that scores 75 or more comes through between them.
 
-**How do I clear the rest?** By the group. The tool notifications are together, and so are the promotions. Look down the subjects, press Archive All, and the group leaves your Gmail inbox as well. Nothing is deleted. If somebody asks "Did you see my email?", type what you remember, such as "the seats Dana asked about last week".
+**How do I clear the rest?** By the group. The tool notifications are together, and so are the promotions. Look down the subjects, press Archive All, and the group leaves your Gmail inbox as well. Nothing is deleted. If somebody asks "Did you see my email?", search for a word you remember from it, such as "seats".
 
-**How do I remember the ones I've read?** Star them. That moves them to Action, where the highest score comes first, and Gmail shows the star too, so `is:starred` finds the same emails there. For one that can wait, type "Thu 9am" into snooze.
+**How do I remember the ones I've read?** Star them. That moves them to Action, where the highest score comes first, and Gmail shows the star too, so `is:starred` finds the same emails there. For one that can wait, type "Thu 9am" into snooze as well.
 
 BearlyMail won't clear years of unread mail for you. On the first day it looks at your 500 most recent emails at most, so do the clear-out above before you connect it. It won't make a sound when an important one arrives, either.
 

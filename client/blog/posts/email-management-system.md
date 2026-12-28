@@ -204,17 +204,17 @@ Fill in the paragraph for the way you handle email right now. If a line stays bl
 
 ## How BearlyMail helps you keep the system you chose
 
-BearlyMail comes with an answer to each of the four questions. It's our own product, and it opens in your browser on top of a Gmail, Google Workspace, Microsoft 365 or Zoho Mail account. Here is the earlier paragraph, as somebody using it might fill it in:
+BearlyMail comes with an answer to each of the four questions. It's our own product, and it opens in your browser on top of a Gmail, Google Workspace or Microsoft 365 account. Here is the earlier paragraph, as somebody using it might fill it in:
 
-> I look at email at 9:00, 1:00 and 4:30. If the suggested reply only needs a word changed, I send it on the spot. If not, I star it and it goes on my Action list. Mail I am waiting on lives in Follow Up. Everything else is archived, and I find it by describing it. Every Friday I go through Follow Up and chase.
+> I look at email at 9:00, 1:00 and 4:30. If the suggested reply only needs a word changed, I send it on the spot. If not, I star it and it goes on my Action list. Mail I am waiting on lives in Follow Up. Everything else is archived, and I find it by searching for a word I remember. Every Friday I go through Follow Up and chase.
 
-Question one, when you look, is the one that beat Andreessen, so it gets the most help. Mail comes in batches, two to four a day, at the times you've written in your paragraph. You can still look in between, but there's little to find before the time shown in the bar at the top. The exceptions, which arrive within minutes, are emails with a score of 75 or more and ones that can't wait, such as a same-day cancellation. To switch the batches off you have to hold a button down for five seconds, which is long enough to think about it.
+Question one, when you look, is the one that beat Andreessen, so it gets the most help. Mail comes in batches, two to four a day, at the times you've written in your paragraph. You can still look in between, but there's little to find until the countdown in the bar at the top is over. The main exceptions, which arrive within minutes, are emails with a score of 75 or more and ones that can't wait, such as a same-day cancellation. To switch the batches off you have to hold a button down for five seconds, which is long enough to think about it.
 
 How you decide: one email at a time, highest priority first. Star it, snooze it until "Wed 3pm", archive it or block the sender.
 
-Where unfinished things live: in two lists. Action holds what you owe, which is whatever you've starred. Follow Up holds what others owe you. You put a time limit on the answer when you send something, and if the limit passes in silence, the thread appears there.
+Where unfinished things live: in two lists. Action holds what you owe, which is whatever you've starred. Follow Up holds what others owe you. You put a time limit on the answer when you send a reply, and if the limit passes in silence, the thread appears there.
 
-How you find old mail: ask for it in plain English, such as "the contract Dana sent in spring".
+How you find old mail: search for a name or a phrase from it, such as "service contract".
 
 Of the four systems, it fits triage and Inbox Zero best. If you're in the first row of the matching table, and people need you within the hour all day, held mail will get in your way. It has no alerts, so it can't call you over. And it only sees email, so GTD users need another home for tasks from meetings.
 

@@ -207,17 +207,17 @@ Hold off on new habits until the three days are over, or your baseline will come
 
 ## How BearlyMail works on each line of your log
 
-BearlyMail is our own product. It's an email client that runs in the browser, on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and it has something for each of the four categories.
+BearlyMail is our own product. It's an email client that runs in the browser, on top of Gmail, Google Workspace or Microsoft 365, and it has something for each of the four categories.
 
-**Reading.** Threads come with a summary, so you can see what a 14-message budget discussion came to before you decide whether to read it. To have less to read in the first place, open the Newsletter Subscriptions page. It lists the mailing lists that wrote to you in the last 90 days, busiest first. Tick the ones you always skip and unsubscribe from them together.
+**Reading.** Threads come with a summary, so you can see what a 14-message budget discussion came to before you decide whether to read it. To have less to read in the first place, open the Newsletter Subscriptions page. It shows the mailing lists BearlyMail has seen in the last 90 days, busiest first. Tick the ones you always skip and unsubscribe from them together.
 
-**Replying.** Take the reply to Priya. You type "approved, but move the launch from the 3rd to the 10th, QA needs a full week" and press Generate. What you get is a draft, so cut it before you send it. When you press send, two things can stop it: a tone that might land badly, and a weekday that doesn't match its date, such as "Friday the 10th" when the 10th is a Thursday.
+**Replying.** Take the reply to Priya. You type "approved, but move the launch from the 3rd to the 10th, QA needs a full week" and press Generate. What you get is a draft, so cut it before you send it. When you press send, two things can stop it: a tone that might land badly, and a weekday that doesn't match its date, such as "Friday, June 10" when June 10 is a Thursday.
 
-**Hunting.** Search for what you remember, such as "the contract Dana sent in March". If you've found the thread and still can't see the answer, put the question to Ask AI and spare yourself the rereading.
+**Hunting.** Search for a name or a word you remember, such as "contract". If you've found the thread and still can't see the answer, put the question to Ask AI and spare yourself the rereading.
 
-**Drifting.** Mail that isn't urgent can come in at the start of each session and stay out of sight in between. Open BearlyMail at 2:40 because the report is going slowly, and what you find is a bar at the top saying that the next mail is due at 4:00. If there's still work in Action, the list of threads you've starred, there's a toll as well: 30 presses of a button before the low-priority mail opens.
+**Drifting.** Mail that isn't urgent can come in at the start of each session and stay out of sight in between. Open BearlyMail at 2:40 because the report is going slowly, and what you find is a bar at the top saying that the next batch is 1h 20m away. If there's still work in Action, the list of threads you've starred, there's a toll as well: 30 presses of a button before the low-priority mail opens.
 
-The log itself is still a job for paper. The Stats page shows how much mail arrives, how it splits by category and how fast you answer, and your minutes aren't on it. There are no saved templates either, so keep the three from step 4 in a notes file and paste them in. And an email that scores 75 or more comes in early without a sound, which means that anyone in a real hurry should have your number.
+The log itself is still a job for paper. The Stats page shows how much mail arrives and how it splits by category, and your minutes aren't on it. There are no saved templates either, so keep the three from step 4 in a notes file and paste them in. And an email that scores 75 or more comes in early without a sound, which means that anyone in a real hurry should have your number.
 
 The first 7 days are free, with no card, and that's long enough for the Stats page to show which plan you'd need. Starter covers 3,000 AI-processed emails a month for $5, and Growth covers 10,000 for $15.
 

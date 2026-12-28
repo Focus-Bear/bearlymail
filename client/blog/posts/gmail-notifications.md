@@ -208,13 +208,13 @@ Leave the settings alone for a week, then look back. If something important reac
 
 ## How BearlyMail fits the notification level you picked
 
-Gmail's settings decide whether you hear about an email. How much is waiting when you open the inbox is a separate matter, and that part is what BearlyMail is for. It's our own product, an inbox in your browser that sits on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. How you'd use it depends on the level.
+Gmail's settings decide whether you hear about an email. How much is waiting when you open the inbox is a separate matter, and that part is what BearlyMail is for. It's our own product, an inbox in your browser that sits on top of Gmail, Google Workspace or Microsoft 365. How you'd use it depends on the level.
 
 - **Off everywhere.** This is the level it suits best. Set your deliveries to the checks you planned, such as 10:00, 1:00 and 4:00. What isn't urgent is held until then. Look at 11:15 anyway and you'll find little that's new, and a bar at the top that tells you when to come back. When the batch is in, it's grouped by category, and you clear all the newsletters with one **Archive All**.
-- **High priority or important only.** On the phone, Gmail won't let you adjust what counts. BearlyMail will. Under **Settings**, **Guide Our AI**, you describe your role, your projects and what's urgent, such as "anything about the Hollis launch". Every email gets a priority score. Click it to see what went into it, and correct it if it's wrong. An email that scores 75 or more, or can't wait past today, is there within minutes, marked "Urgent - delivered early".
+- **High priority or important only.** On the phone, Gmail won't let you adjust what counts. BearlyMail will. Under **Settings**, **Guide Our AI**, you describe what's urgent, such as "anything about the Hollis launch", and what isn't important to you. Every email gets a priority score. Click it to see what went into it, and correct it if it's wrong. An email that scores 75 or more, or can't wait past today, is there within minutes, marked "Urgent - delivered early".
 - **Named people only.** Keep this one in Gmail, or in Apple's Mail app. BearlyMail has no alerts, sounds or pop-ups of any kind, so it can't make your phone buzz when Hollis writes. You can enter Hollis and your manager as VIP contacts, which raises the score of their mail, though a routine note from either may still wait for the next batch.
 
-On all three levels, star the emails that need you. The four from the 10:00 check would go to a view called Action, highest score first, each with a suggested reply for you to edit.
+On all three levels, star the emails that need you. The four from the 10:00 check would go to a view called Action, highest score first. Press Reply on one of them, and there's a suggested answer for you to edit.
 
 Held mail is only hidden in BearlyMail. Gmail still has it, so turn off Gmail's alerts on the computer and close its tab. And if your job is to answer within minutes, keep your alerts and skip the batches.
 

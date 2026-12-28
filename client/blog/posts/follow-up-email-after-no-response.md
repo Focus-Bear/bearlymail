@@ -252,13 +252,13 @@ Pick the oldest request you are still waiting on. Open the thread in your Sent f
 
 ## How BearlyMail helps when someone goes quiet
 
-BearlyMail is our own product. You open it in the browser and sign in with your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and your address stays the same. Take example 2, where Ana is waiting for Marcus to approve a design.
+BearlyMail is our own product. You open it in the browser and sign in with your Gmail, Google Workspace or Microsoft 365 account, and your address stays the same. Take example 2, where Ana is waiting for Marcus to approve a design.
 
-1. **Has he really gone quiet?** Ana opens Follow Up, the list of people who haven't answered within the time she gave them. If Marcus had replied in the thread, it would be under Action instead. In case he answered somewhere else, she searches in plain English: "Marcus approved the homepage".
+1. **Has he really gone quiet?** Ana opens Follow Up, the list of people who haven't answered within the time she gave them. If Marcus had replied in the thread, it wouldn't be on that list. In case he answered somewhere else, she searches for his name.
 2. **What did we tell him?** She can't remember which launch date they settled on, so she puts the question to Ask AI, which answers from the thread.
-3. **The email.** She has BearlyMail draft a polite nudge, or she describes her own in a sentence, such as "ask him to reply approved by Friday, or the launch moves by a week". Either way she gets a draft, and she edits it before it goes.
-4. **The check.** When she presses send, BearlyMail looks for the slips that turn a follow-up into a second problem: a sentence that sounds like an accusation, "attached again" with nothing attached, somebody else's name at the top, a Friday that is really a Thursday. She can take the advice or overrule it.
-5. **The next date.** She sets "Expect a reply within" to 7 days. If Marcus answers, the thread goes to Action. If he doesn't, he is back in Follow Up next week with the days counted, and it's time to call.
+3. **The email.** She opens the thread and presses Reply, and BearlyMail drafts a polite nudge. Or she describes her own in a sentence, such as "ask him to reply approved by Friday, or the launch moves by a week". Either way she gets a draft, and she edits it before it goes.
+4. **The check.** When she presses send, BearlyMail looks for two slips that turn a follow-up into a second problem: a sentence that sounds like an accusation, and a Friday that is really a Thursday. She can take the advice or overrule it. "Attached again" with nothing attached, or somebody else's name at the top, won't stop the email, so she looks at those herself.
+5. **The next date.** She sets "Expect a reply within" to 3 days. If Marcus answers, the thread is in front of her again. If he doesn't, he is back in Follow Up with the days counted, and it's time to call.
 
 There are two limits to know about. BearlyMail goes by whether an answer has reached you, and it can't see into anybody else's spam filter, so a bid still needs that "received". And an email you have sent is gone, because there is no undo send, so look at the To line first.
 

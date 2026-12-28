@@ -122,7 +122,7 @@ One apology, one clause, then the content. For complete templates covering commo
 
 A new message has no question to answer, so write the subject line first and put your request in it: "Approval needed by Friday: trade show budget". Then finish one sentence: "I'm writing because ___, and I need ___ by ___." Filled in, it might read: "I'm writing because invoice 1042 was due on December 1, and I need to know by Friday when it will be paid." Add a greeting and your name, and you can send it.
 
-> A bad first sentence is easier to face than none. BearlyMail drafts a reply when you open the thread, and it stays a draft until you press send. [Try BearlyMail free](/login)
+> A bad first sentence is easier to face than none. Press Reply, and BearlyMail drafts an answer, which stays a draft until you press send. [Try BearlyMail free](/login)
 
 ### If the steps do not move you, change the setting
 
@@ -203,14 +203,14 @@ Pick one stuck email and find its row in the table. Do the first step in that ro
 
 ## How BearlyMail helps with each kind of stuck
 
-BearlyMail is our own product: an email client that lives in a browser tab and sits on top of your existing Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. It can't make a decision for you. It can clear away some of what stands between you and the first sentence. In the order of the table above:
+BearlyMail is our own product: an email client that lives in a browser tab and sits on top of your existing Gmail, Google Workspace or Microsoft 365 account. It can't make a decision for you. It can clear away some of what stands between you and the first sentence. In the order of the table above:
 
 - **You don't know what they want.** Each thread has a summary, so the forwarded chain with "Thoughts?" on top shrinks to a few lines. If it's still foggy, put the question to Ask AI: "What is Priya asking me to do?"
-- **You need to find something.** Ask AI can also search your other mail. Type "the March invoice from the printer" and you don't have to leave the thread, go digging and come back an hour later.
-- **You have to decide.** Put your two options in a private note on the thread. Then send a holding reply with "I still need to take action" ticked, and the thread stays in Action, with your other open threads, until you've made up your mind.
+- **You need to find something.** Ask AI can also search your recent mail. Type "the last invoice from the printer" and you don't have to leave the thread, go digging and come back an hour later.
+- **You have to decide.** Put your two options in a private note on the thread. Then star the thread and send a holding reply with "I still need to take action" ticked. The thread stays in Action, with your other open threads.
 - **You feel sick about it.** Describe the reply in a sentence, "apologize for the errors, corrected report by Friday", and press Generate. Now you have a draft to fix. When you press send, BearlyMail looks for a tone that might land badly, and you can overrule it.
-- **There are too many.** You see the high-priority mail first. The rest of the sixty wait behind "Show all emails", and they can stay there while you do one.
-- **It's too dull to start.** When you open the thread, a suggested reply is already there, so "What time suits?" may need nothing from you but a time. With Google Calendar you can also send a booking link and let the other person choose.
+- **There are too many.** You see the high-priority mail first. The rest of the sixty are out of sight, and they can stay there while you do one.
+- **It's too dull to start.** Press Reply and a suggested answer is there, so "What time suits?" may need nothing from you but a time. With Google Calendar you can also send a booking link and let the other person choose.
 
 Two limits. There is no undo send. If pressing the button is the part you dread, use Schedule send and pick a time an hour away, because you can cancel until then. And BearlyMail has no sounds or pop-ups. It won't point out that you have been looking at the same email since lunch.
 

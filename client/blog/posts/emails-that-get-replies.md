@@ -155,7 +155,7 @@ She can answer in one word. Leave out the recommendation and she has to do your 
 
 The third one matters most when you write in the evening or on a weekend, because people tend to [read more urgency into that email](/blog/email-urgency-bias/) than the sender meant. Being honest when something can wait may also make your real deadlines more believable.
 
-> A deadline only helps if you notice when it passes. In BearlyMail you set one for the reply as you press send, and the threads that miss it are listed in one place. [Try BearlyMail free](/login)
+> A deadline only helps if you notice when it passes. With Gmail or Microsoft 365, BearlyMail lets you set one each time you reply, and lists the threads that miss it in one place. [Try BearlyMail free](/login)
 
 ## Write a subject line that says what you need
 
@@ -253,19 +253,19 @@ Fix any "no", starting with the first, then send it. There are more guides in [r
 
 ## How BearlyMail helps you ask well and see who hasn't answered
 
-Go back to Leo and the security test. Say Ana asked him last week what it would cost, so there is already a thread. This is how the rest might go in BearlyMail, our own product: an email client that opens in your browser and works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail address you have now.
+Go back to Leo and the security test. Say Ana asked him last week what it would cost, so there is already a thread. This is how the rest might go in BearlyMail, our own product: an email client that opens in your browser and works with the Gmail, Google Workspace or Microsoft 365 address you have now.
 
-Leo opens the thread. A suggested reply is there, but he knows what he wants to say, so he types it in a sentence: "ask her to approve the security test quote by Thursday, $6,400, the testers release our slot on Friday". He presses Generate, moves the question up to line one, cuts the rest to two facts and attaches the quote.
+Leo opens the thread and presses Reply. A suggested answer is there, but he knows what he wants to say, so he types it in a sentence: "ask her to approve the security test quote by Thursday, $6,400, the testers release our slot on Friday". He presses Generate, moves the question up to line one, cuts the rest to two facts and attaches the quote.
 
-In "Expect a reply within" he changes 48 hours to "Thu 9am". Then he presses send, and the email stays where it is. He has written "Thursday the 18th", and Thursday is the 17th. BearlyMail stops an email for that, or for a tone that might come across badly. He can overrule both. What it won't tell him is that a question is hiding in paragraph three, so the one-minute check above is still his job.
+In "Expect a reply within" he changes 48 hours to "Thu 9am". Then he presses send, and the email stays where it is. He has written "Thursday, June 18", and Thursday is the 17th. BearlyMail stops an email for that, or for a tone that might come across badly. He can overrule both. What it won't tell him is that a question is hiding in paragraph three, so the one-minute check above is still his job.
 
-He fixes the date and sends. The thread is off his list until Thursday morning. If Ana answers, it goes to Action, where he keeps what he has to deal with. If she doesn't, he finds it in Follow Up, marked with how many days it has been, and he can have a polite nudge drafted there. With the slot going on Friday, he may think a nudge is too slow and walk over to her desk. That's why he picked the morning.
+He fixes the date and sends. The thread is off his list until Thursday morning. If Ana answers, he sees it again with his mail. If she doesn't, he finds it in Follow Up, marked with how many days ago she last wrote. He can open it there, press Reply and get a polite nudge to edit. With the slot going on Friday, he may think a nudge is too slow and walk over to her desk. That's why he picked the morning.
 
 There is one more argument here for writing to one person. A thread counts as answered when anybody answers it. Put the same question to Sam and Priya together, and Sam's "fine by me" takes it out of Follow Up while Priya is still quiet.
 
 Follow Up makes no sound and never pops up. You open it, so do that at a fixed moment, such as the start of your first email session.
 
-The trial is free for 7 days and takes no card. Send a few questions on the first day, and by the last one you'll know who answered. After that Starter is $5 a month, or you can carry on without a plan and have AI on 100 emails a month.
+The trial is free for 7 days and takes no card. Put a question into a few replies on the first day, and by the last one you'll know who answered. After that Starter is $5 a month, or you can carry on without a plan and have AI on 100 emails a month.
 
 [Try BearlyMail free](/login)
 

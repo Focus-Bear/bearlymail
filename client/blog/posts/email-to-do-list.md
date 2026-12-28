@@ -115,7 +115,7 @@ Pick one for your own tasks, and use the tracker only for shared work. If you ru
 
 Archive it. Gmail keeps the message under All Mail, and a new reply brings the thread back to your inbox ([Gmail Help](https://support.google.com/mail/answer/6576?hl=en)). The task now carries the reminder. If you worry about finding the message again, put the sender's name in the task and search for it.
 
-> Archiving is easier when you trust the search. BearlyMail takes plain English, so you can type "the Hartley proposal from last week" to get an archived email back. [Try BearlyMail free](/login)
+> Archiving is easier when you trust the search. BearlyMail's search covers archived mail too, so you can type "Hartley proposal" to get an email back. [Try BearlyMail free](/login)
 
 ### Step 4: Put the list in order
 
@@ -185,7 +185,7 @@ Open your inbox and find the five oldest messages you have been keeping as remin
 
 ## How BearlyMail helps you keep your to-do list out of the pile
 
-BearlyMail is our own product, and it keeps new email and promised work apart: new mail in a view called Triage, the emails you have decided to act on in another, called Action. You use it in the browser, with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have now. Here are the five reasons again, in order.
+BearlyMail is our own product, and it keeps new email and promised work apart: new mail in a view called Triage, the emails you have decided to act on in another, called Action. You use it in the browser, with the Gmail, Google Workspace or Microsoft 365 account you have now. Here are the five reasons again, in order.
 
 1. **Other people write the list.** They can write to Triage. An email moves to Action when you star it, so this morning's pitch can't sit on top of the contract.
 2. **A subject line is not an action.** Open the starred email and add the task in your own words, or let the AI pull out what is being asked. "Read the Hartley proposal and send three comments by Thursday" then sits beside the proposal itself.
@@ -193,7 +193,7 @@ BearlyMail is our own product, and it keeps new email and promised work apart: n
 4. **Tasks get buried.** A newsletter can't push anything down in Action. It doesn't even reach Triage until the next delivery, and you decide whether there are two, three or four of those a day.
 5. **One email can hold three tasks, or none.** Three requests get three lines on the thread. The FYI gets E, then Y, and it's archived.
 
-When you send Dana her two slots, set "Expect a reply within", and the thread goes away for that long. If she hasn't picked one by then, it's in Follow Up.
+When you answer Dana with her two slots, set "Expect a reply within", and the thread goes away for that long. If she hasn't picked one by then, it's in Follow Up.
 
 This is a list of emails, so a task that starts in a meeting still needs a home somewhere else. You can send tasks to Focus Bear, our other product, but they aren't copied to Microsoft To Do. And nothing pops up when a task is due: you open Action and look, preferably at 8:50.
 

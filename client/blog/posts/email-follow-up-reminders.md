@@ -107,11 +107,11 @@ The built-in options share a gap. You can have a reminder on your own date, or a
 - **Boomerang** is an add-on for Gmail and Outlook. It can return an email to your inbox on a set date, either in every case or only if nobody has replied. The [Gmail version](https://www.boomeranggmail.com/subscriptions.html) is free for 10 message credits a month. Unlimited credits cost $4.98 a month for a personal Gmail address, or $14.98 for a Google Workspace address, both billed annually.
 - **SaneBox** works with most email accounts and has reminders for messages that get no reply by a time you set. The [cheapest plan](https://www.sanebox.com/) costs $5.42 a month billed annually, or $9.49 month to month. It covers one email account and [any two features](https://www.sanebox.com/help/202-what-do-i-get-with-the-snack-subscription), and reminders can be one of them.
 - **Superhuman Mail** is a full email app for Gmail and Outlook that includes reminders if nobody replies by a chosen date. At [$25 a month per user, billed annually](https://superhuman.com/plans/mail), it makes little sense for reminders alone.
-- **BearlyMail** is our own product, an email client for Gmail, Microsoft 365 and Zoho Mail that asks, each time you send, how long you expect a reply to take. Plans start at $5 a month after a 7-day trial. It is a whole email app too, so don't switch for the reminders alone. [How it works](#how-bearlymail-sets-the-follow-up-reminder-for-you) is at the end of this article.
+- **BearlyMail** is our own product, an email client that asks, each time you reply from Gmail or Microsoft 365, how long you expect the answer to take. Plans start at $5 a month after a 7-day trial. It is a whole email app too, so don't switch for the reminders alone. [How it works](#how-bearlymail-sets-the-follow-up-reminder-for-you) is at the end of this article.
 
 Boomerang's first users offered to pay before anybody asked them to. To find out whether you would, try the free route for two weeks first, and count how often you missed something. Someone who chases three people a week does not need a tool. Someone who chases thirty might. Any add-on also needs access to your mailbox, so read its privacy policy, and get a yes from IT before you connect a work account.
 
-> If setting a reminder on every request is the step you keep skipping, a list may suit you better. BearlyMail has a Follow Up view for threads where the next move is somebody else's. [Try BearlyMail free](/login)
+> If setting a reminder on every request is the step you keep skipping, a list may suit you better. With Gmail or Microsoft 365, BearlyMail has a Follow Up view for threads where the next move is somebody else's. [Try BearlyMail free](/login)
 
 ## The habit: decide at the moment you send
 
@@ -202,13 +202,13 @@ That takes less than five minutes, and unlike Moah you don't have to start a com
 
 ## How BearlyMail sets the follow-up reminder for you
 
-In BearlyMail, setting the reminder is part of sending the email. It's our own product: a web-based email client that sits on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Whenever you send, reply or forward, there is a box marked "Expect a reply within", and it takes the answers to the two questions from earlier.
+In BearlyMail, setting the reminder is part of sending a reply. It's our own product: a web-based email client that sits on top of your Gmail, Google Workspace or Microsoft 365. Whenever you reply, there is a box marked "Expect a reply within", and it takes the answers to the two questions from earlier.
 
-**What happens if I never hear back?** Nothing much, you decide, so you clear the box. The thread is archived as you send, and there's no reminder to dismiss next week. If you leave the box alone it says 48 hours, or next Monday when it's Friday.
+**What happens if I never hear back?** Nothing much, you decide, so you clear the box. The thread is archived as you send, and there's no reminder to dismiss next week. If you leave the box alone it says 48 hours.
 
-**When would that start to hurt?** Sam's order form is due on the 20th, so you type "the 15th". When you send, the thread goes out of sight. Each thread can carry a private note, which only you see, and that's the place for the line you would have put in the reminder: "Not signed: call Sam". If Sam answers, you'll find the thread in Action. If the 15th arrives and he hasn't, you'll see him in Follow Up, and how long it has been.
+**When would that start to hurt?** Sam's order form is due on the 20th, so in the thread with Sam you type "the 15th". When you send, the thread goes out of sight. Each thread can carry a private note, which only you see, and that's the place for the line you would have put in the reminder: "Not signed: call Sam". If Sam answers, the thread is in front of you again. If the 15th arrives and he hasn't, you'll see him in Follow Up, with the date of your last email. (Dates more than a week away are for Gmail accounts.)
 
-Then comes the one sitting. You open Follow Up, take the threads from the top, and have BearlyMail draft a polite nudge for each. After you've edited them you can send them singly, or up to 20 in one go. Whatever no longer matters, you archive.
+Then comes the one sitting. You open Follow Up and take the threads from the top. Open one and press Reply, and BearlyMail drafts a polite nudge. You edit it, send it and go on to the next. Whatever no longer matters, you archive.
 
 It won't suit everybody. Pick something else if:
 

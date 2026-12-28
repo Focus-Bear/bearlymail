@@ -185,13 +185,13 @@ If you want more than a filter, we compare full email apps in [the best email ma
 
 ## How BearlyMail does the work of each Sane folder
 
-BearlyMail, our own product, adds no folders to your mail app. It is an email client of its own, which runs in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Here is what you would use in place of each folder:
+BearlyMail, our own product, doesn't sort your mail into folders in your mail app. It is an email client of its own, which runs in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Here is what you would use in place of each folder:
 
 - **SaneLater and SaneNews: delivery times.** Mail that isn't urgent is held and comes in together, at 10:00, 2:00 and 5:00 if those are the times you pick. Newsletters land in a category of their own, and Archive All clears it.
 - **SaneBlackHole: Block sender.** Later mail from that address goes straight to the archive. Nothing is deleted, so a receipt from the same company is still there when your accountant asks for it. You can undo the block in Settings.
-- **SaneDoNotDisturb: every hour between deliveries.** Only an email that scores 75 or more gets in, or one that can't wait, such as a same-day cancellation. It is marked "Urgent - delivered early".
-- **SaneReminders: "Expect a reply within".** Ask a supplier for a quote and choose 7 days. The thread leaves your list, and if they've said nothing by then, it turns up in Follow Up, where BearlyMail can draft the nudge for you.
-- **Snooze folders: a box you type in.** "Tue 2pm" is enough.
+- **SaneDoNotDisturb: every hour between deliveries.** An email that scores 75 or more still gets in, or one that can't wait, such as a same-day cancellation. It is marked "Urgent - delivered early".
+- **SaneReminders: "Expect a reply within".** With a Gmail account, ask a supplier for a quote in a reply and choose 7 days. The thread leaves your list, and if they've said nothing by then, it turns up in Follow Up. Open it and press Reply, and BearlyMail drafts the nudge for you.
+- **Snooze folders: a star, and a box you type in.** "Tue 2pm" is enough.
 
 Then there's group 3, the supplier you are negotiating with and the ten who only send price lists. Put the first one on your VIP list, under Settings, Guide Our AI, and their mail scores higher. When a price list scores too high, click the score and correct it.
 

@@ -167,7 +167,7 @@ The last one is easier to say with paper in your hand. "Nine of the 15 people I 
 
 **Shrink what you see.** Fewer visible messages means less to compare. Unsubscribe from what you never read, and archive what is older than a month once you have flagged anything still open. Old conversations with new replies can get swept up, so [use steps that check for them](/blog/how-to-clean-up-your-inbox/).
 
-> Fewer emails, fewer choices. BearlyMail shows you which mailing lists write the most, and you can tick the ones you never read and leave them all in one go. [Try BearlyMail free](/login)
+> Fewer emails, fewer choices. With Gmail or Microsoft 365, BearlyMail shows you which mailing lists write the most, and you can tick the ones you never read and leave them all in one go. [Try BearlyMail free](/login)
 
 **Do it while you are fresh.** If your hardest freezes come at the end of the day, move the ritual to late morning and see whether anything changes.
 
@@ -189,16 +189,16 @@ Pick your starting rule now, while the inbox is closed, and write 1, 2, 3 on a p
 
 ## How BearlyMail makes the first choice easier
 
-A full inbox freezes you with questions. BearlyMail, our own product, comes with a first answer to each of them, and you can always give a different one. It is an email client that runs in the browser, on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account.
+A full inbox freezes you with questions. BearlyMail, our own product, comes with a first answer to each of them, and you can always give a different one. It is an email client that runs in the browser, on top of your Gmail, Google Workspace or Microsoft 365 account.
 
 | The question | The answer you start with |
 | --- | --- |
 | Which of these 140 comes first? | New mail is sorted by priority score, and the screen opens on the top part only, with a count such as "5 of 140". The first three can go straight onto your paper |
 | Can I trust that order? | Click a score to see what went into it, and correct it if it's wrong. Put Ravi on your VIP list, and his emails score higher from then on |
 | What does this one want? | Read the summary. Eleven messages about the launch come down to a few lines |
-| How do I start the reply? | Open the thread, and a reply is drafted for you. Or type "yes to the 20th, new plan on Thursday" and press Generate |
-| What if the work isn't done yet? | Star Ravi's email, and tick "I still need to take action" as you send. It stays in Action, the list of what you owe, until the plan is written |
-| Whose job is this? | Forward Noor's question to HR and set "Expect a reply within" to 3 days. If HR stays quiet, you'll find the thread in Follow Up |
+| How do I start the reply? | Open the thread and press Reply, and there is a draft for you. Or type "yes to the 20th, new plan on Thursday" and press Generate |
+| What if the work isn't done yet? | Star Ravi's email, and tick "I still need to take action" as you send. It stays in Action, the list of what you owe |
+| Whose job is this? | Forward Noor's question to HR and set "Expect a reply within" to 3 days. After 3 days the thread is in Follow Up, and you can see whether HR has written back |
 | When am I finished? | Mail that isn't urgent comes in two to four times a day, at times you choose. Get to the end of one delivery, and you have reached a bottom |
 
 New mail, what you owe and what you're waiting for each have a view of their own, so you face one kind of decision at a time.

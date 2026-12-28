@@ -101,7 +101,7 @@ Two cautions about mail you have not received yet. One Sweep option goes on dele
 
 Ten to fifteen senders is plenty. For detail on each mail program, see [how to clean up your Gmail inbox](/blog/clean-up-gmail/) and [how to clean up your Outlook inbox](/blog/clean-up-outlook/).
 
-> Unsubscribing one sender at a time gets old around the fourth. BearlyMail puts the mailing lists of the last 90 days on one page, busiest first, and lets you leave several together. [Try BearlyMail free](/login)
+> Unsubscribing one sender at a time gets old around the fourth. With Gmail or Microsoft 365, BearlyMail puts the mailing lists it has seen in the last 90 days on one page, busiest first, and lets you leave several together. [Try BearlyMail free](/login)
 
 ### Pass 3: Cut by date (15 minutes)
 
@@ -177,12 +177,12 @@ More guides on digging out are in the [email overload](/blog/category/email-over
 
 ## How BearlyMail helps with each pass of the cleanup
 
-BearlyMail is our own product, an email client that runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. When you connect your account, it goes through your most recent emails, 500 at most, to work out your categories. They don't count against your plan. The thousands behind them stay in your mailbox, so some of the work belongs there.
+BearlyMail is our own product, an email client that runs in your browser on top of Gmail, Google Workspace or Microsoft 365. When you connect your account, it goes through your most recent emails, 500 at most, to work out your categories. They don't count against your plan. The thousands behind them stay in your mailbox, so some of the work belongs there.
 
 1. **Rescue, in both.** BearlyMail shows the high-priority emails first, and the counter might read "3 of 499". Star the ones that need you, and they move to a list called Action. In Gmail the star shows up too, so the date cut will pass over them. For older mail, run the searches from pass 1 in Gmail or Outlook.
 2. **Sender sweep, starting in BearlyMail.** Under Settings, open Newsletter Subscriptions, tick the lists you are done with and unsubscribe from all of them together. Their mail in Triage is archived and the senders are blocked, so leave out any vendor whose receipts you need. For ticket updates and other mail that isn't a list, Archive All clears a category in one go.
 3. **Date cut, in Gmail or Outlook.** The search in pass 3 is the right tool for years of old mail.
-4. **Hand sort, in BearlyMail.** It asks for one decision per email. Star it, snooze it until "next Monday 9am", archive it with E and then Y, or block the sender. J and K move you through the list.
+4. **Hand sort, in BearlyMail.** It asks for one decision per email. Star it (and snooze it until "next Monday 9am" if it can wait), archive it with E and then Y, or block the sender. J and K move you through the list.
 
 **Prevention** goes on after you have closed the laptop. When you keep archiving a whole category unopened, BearlyMail asks whether it should do that for you from now on. It also suggests rules for busy senders you never open. Nothing is archived automatically until you approve a rule. New mail that isn't urgent comes in two, three or four deliveries a day, at times you set, and those can be the clearing times you picked in the prevention steps.
 

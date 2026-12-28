@@ -159,7 +159,7 @@ If your inbox brings on dread more than curiosity, [email anxiety](/blog/email-a
 
 If H was your main trigger, email is a break from hard work. Take a real one. Two minutes at the window or a walk to the kitchen ends by itself, while an inbox tends to hand you a new problem. If one particular task sends you there every time, the task may be too big or too vague. Write down the smallest next piece of it and do that.
 
-> BearlyMail has a small brake for this moment. While there is still work on your Action list, opening the low-priority mail takes 30 presses of a button. The hard paragraph starts to look quicker. [Try BearlyMail free](/login)
+> With Gmail or Microsoft 365, BearlyMail has a small brake for this moment. While there is still work on your Action list, opening the low-priority mail takes 30 presses of a button. The hard paragraph starts to look quicker. [Try BearlyMail free](/login)
 
 ### When you slip
 
@@ -209,13 +209,13 @@ For related guides, see [focus and batching](/blog/category/focus-and-batching/)
 
 ## How BearlyMail helps you stop checking, day by day
 
-The plan runs on paper, and you can finish it without us. If you want software to help, BearlyMail is our own product: an email client that opens in your browser and works with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have.
+The plan runs on paper, and you can finish it without us. If you want software to help, BearlyMail is our own product: an email client that opens in your browser and works with the Gmail, Google Workspace or Microsoft 365 account you have.
 
 **Days 1 to 3: leave it out.** The first count has to show your usual days, and a new inbox would change them. BearlyMail doesn't count your looks anyway, so the sheet of paper keeps its job. The if-then plans need a pen and nothing else.
 
 **Day 4: set it up.** This is the day you change your route anyway. Choose delivery times that match your planned checks, say 10:00, 1:00 and 4:00 on weekdays, and mail that isn't urgent will wait for them. Make the two or three people who would hear of trouble first your VIP contacts. Then describe what is urgent in your job, such as "a customer can't log in". Email that scores 75 or more, or is plainly time-critical, comes in within minutes. BearlyMail has no alerts, so there is nothing to turn off. Last, unpin the tab of your old inbox. Held mail is still sitting there, and one look undoes the arrangement.
 
-**Days 5 to 8: look, and find nothing.** You will give in to an urge now and then. Unless something urgent has come in, the list is the way you left it, and a bar at the top says when more is due. The W's need something else. When you send a question, set "Expect a reply within" to the longest you are happy to wait. If nobody has answered by then, the thread turns up in Follow Up, so there is no need to look for the renewal at 9:41.
+**Days 5 to 8: look, and find nothing.** You will give in to an urge now and then. Unless something urgent has come in, the list is the way you left it, and a bar at the top says when more is due. The W's need something else. When you reply with a question, set "Expect a reply within" to the longest you are happy to wait. If nobody has answered by then, the thread turns up in Follow Up, so there is no need to look for the renewal at 9:41.
 
 **Days 9 and 10: decide.** Compare the letters, and keep what helped. If you want all your mail at once in a weak moment, switching the deliveries off means holding down a button for five seconds. That's long enough to ask yourself which letter this is.
 

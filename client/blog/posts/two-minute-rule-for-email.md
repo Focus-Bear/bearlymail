@@ -187,12 +187,12 @@ Then look at the ones that ran over. Did you have to look something up, choose y
 
 ## How BearlyMail helps you keep the two-minute rule inside a session
 
-BearlyMail is our own product. It is an email client that runs in the browser and sits on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you use at work. These are the five steps again, with what it does at each.
+BearlyMail is our own product. It is an email client that runs in the browser and sits on top of the Gmail, Google Workspace or Microsoft 365 account you use at work. These are the five steps again, with what it does at each.
 
 1. **Open email at a planned time.** Set your deliveries for 10:00 and 3:00, and mail that isn't urgent waits for them. A score of 75 or more, or something time-critical, gets an email in early. BearlyMail never buzzes, on a phone, a watch or anywhere else. Your Gmail or Outlook app still will, until you switch that off there.
 2. **Remove first, answer second.** New mail is grouped by category. Archive All takes out the newsletters together and then the tool notices, and for a single message you press E, then Y.
 3. **Ask the two questions.** A summary of the thread helps you with the first, and a drafted reply with the second. For "Can you resend the contract?" that leaves you attaching the file. An email that needs longer gets a star, and it moves to Action.
-4. **Cap the quick replies.** You bring the timer. When it rings, select what is left, snooze it by typing "3pm", and it is back for the second round.
+4. **Cap the quick replies.** You bring the timer. When it rings, star what is left, and it waits in Action for the second round.
 5. **Finish completely.** Once you press send, the thread leaves your list. If you need an answer, "Expect a reply within" is already set to 48 hours, and the thread shows up in Follow Up if none has come by then. Before anything goes out, BearlyMail looks for a tone that might land badly and a weekday that doesn't match its date.
 
 Two limits matter for this method. There are no saved templates, so keep the four lines above in a notes file, or describe the reply you want in a sentence and have it drafted. And a two-minute reply can't be called back, because there is no undo send.

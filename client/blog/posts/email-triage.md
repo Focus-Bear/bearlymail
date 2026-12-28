@@ -237,13 +237,13 @@ When sorting feels routine, build the rest of the habit with [Inbox Zero](/blog/
 
 ## How BearlyMail takes you through a triage pass
 
-BearlyMail is our own product. It runs in your browser, on top of the Gmail, Google Workspace, Microsoft 365 or Zoho Mail account you already have, and new mail goes to a tab called Triage. Here are the six steps again on that same Monday, with deliveries set for 9:00, 1:00 and 4:30.
+BearlyMail is our own product. It runs in your browser, on top of the Gmail, Google Workspace or Microsoft 365 account you already have, and new mail goes to a tab called Triage. Here are the six steps again on that same Monday, with deliveries set for 9:00, 1:00 and 4:30.
 
 1. **Hide the distractions.** Mail that isn't urgent is held between deliveries, so no newsletter lands on the pile while you're sorting it. What does get through, within minutes, is time-critical mail and anything that scores 75 or more, marked "Urgent - delivered early". The locked-out client is the kind of message that rule exists for.
-2. **Clear the obvious mail.** This one works from the other end. Triage shows you the high-priority emails first, "4 of 12" for instance, so you start with the ones that matter. The webinar invitations and the build notice wait behind "Show all emails", grouped by category, and Archive All clears a whole group.
-3. **Go through the rest in order.** J takes you to the next email. Press 2 to star it, and it moves to a list called Action. Press E and then Y to archive it. For the supplier's quote, type "Wed 9am" in the snooze box.
-4. **Don't reply, with one exception.** Open the new hire's question and you'll find a suggested reply. Add the link to the expense form and press send.
-5. **Write the next step.** Put it in a private note on the thread, such as "slides by 12". When you forward the invoice question, set "Expect a reply within" to tomorrow. No answer by then, and the thread turns up in Follow Up.
+2. **Clear the obvious mail.** This one works from the other end. Triage shows you the high-priority emails first, "4 of 12" for instance, so you start with the ones that matter. The webinar invitations and the build notice stay out of sight until you ask for them. They come grouped by category, and Archive All clears a whole group.
+3. **Go through the rest in order.** J takes you to the next email. Click "Get on it" to star it, and it moves to a list called Action. Press E and then Y to archive it. Star the supplier's quote as well, and type "Wed 9am" in its snooze box.
+4. **Don't reply, with one exception.** Open the new hire's question, press Reply, and you'll find a suggested answer. Add the link to the expense form and press send.
+5. **Write the next step.** Put it in a private note on the thread, such as "slides by 12". When you forward the invoice question, set "Expect a reply within" to tomorrow. The thread turns up in Follow Up then, and you can check whether it has been settled.
 6. **Stop.** Action now holds what you owe, highest score first. Come back to browse while there's still work in it, and the low-priority mail will cost you 30 presses of a button. That is our treatment for triage as avoidance.
 
 A score is a guess about your priorities. When one is wrong, click its badge to see what went into it, and correct it. BearlyMail also makes no sound and shows no pop-ups, which means a client with a real emergency still needs your phone number.

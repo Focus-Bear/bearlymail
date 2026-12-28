@@ -207,13 +207,13 @@ You will find related guides under [focus and batching](/blog/category/focus-and
 
 ## How BearlyMail holds your mail between batches
 
-Keeping a tab closed is a decision you have to make again every time the work gets dull. BearlyMail makes it for you until the next batch. It's our own product, an email client that runs in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. The three parts of batching look like this in it:
+Keeping a tab closed is a decision you have to make again every time the work gets dull. BearlyMail makes it for you until the next batch. It's our own product, an email client that runs in the browser on top of Gmail, Google Workspace or Microsoft 365. The three parts of batching look like this in it:
 
 1. **The schedule.** Pick two, three or four delivery times (three is the default) and the days you want them. They go in half-hour steps and are the same on every delivery day. The three-a-day schedule above is 10:00, 1:00 and 4:00, Monday to Friday. If your big client moves abroad, you change the times in Settings, and Russell's 8:30 and 2:30 would both fit.
 2. **The boundary.** Mail that can wait stays out of sight until the next delivery, and a bar at the top shows when that is. You can switch batching off, though you have to hold a button down for five seconds to do it.
 3. **The escape hatch.** An email with a priority score of 75 or more doesn't wait, and neither does time-critical mail, such as a same-day cancellation. It's there within minutes, marked "Urgent - delivered early".
 
-Then comes the batch itself. Say it's 1:00 on Tuesday, and the 24 emails from our example have just been delivered. They're grouped by category, so one press of Archive All can clear the tool notices. Star the client, the candidate and your manager, and their threads move to a list called Action, highest priority first, each with a suggested reply for you to edit. Snooze the 20-page proposal by typing "Thu 10am", and it stays away until you have the time to read it.
+Then comes the batch itself. Say it's 1:00 on Tuesday, and the 24 emails from our example have just been delivered. They're grouped by category, so Archive All can clear the tool notices together, once you have confirmed it. Star the client, the candidate and your manager, and their threads move to a list called Action, highest priority first. Press Reply in one, and there is a suggested answer for you to edit. Star the 20-page proposal as well and snooze it by typing "Thu 10am", and it stays away until you have the time to read it.
 
 Plan for two gaps. Nothing rings when an email comes in early, so people with an emergency should still call. And mail is held only inside BearlyMail. Open Gmail or Outlook at 11:00 and everything is there, so that tab has to stay closed.
 

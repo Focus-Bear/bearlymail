@@ -197,17 +197,17 @@ Run it for two weeks before adding anything. When a manual step starts to annoy 
 
 ## How BearlyMail handles the five stages of your workflow
 
-BearlyMail is our own product. It works in a browser tab on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Here is the consultant's client request again, with the part you set up once and the part that happens every time.
+BearlyMail is our own product. It works in a browser tab on top of your Gmail, Google Workspace or Microsoft 365 account. Here is the consultant's client request again, with the part you set up once and the part that happens every time.
 
-**Capture.** *Once:* choose your delivery times, such as 10:00 and 3:30, and add a category rule that files everything from the client's domain under Clients. *After that:* mail that isn't urgent is held until the next delivery and arrives grouped by category. If one group keeps getting cleared unopened, BearlyMail offers to take over the archiving. It doesn't start until you agree.
+**Capture.** *Once:* choose your delivery times, such as 10:00 and 3:30, and add a category with a description, such as "Clients - anyone writing from acme.com". *After that:* mail that isn't urgent is held until the next delivery and arrives grouped by category. If one group keeps getting cleared unopened, BearlyMail offers to take over the archiving. It doesn't start until you agree.
 
-**Triage.** *Once:* tell it what you do, what you're working on and what you call urgent. *After that:* the 10:00 batch is ranked by priority score, and each email needs one decision. The client's request gets a star, which sends it to your Action list.
+**Triage.** *Once:* during setup, tell it what you're working on and what you call urgent. *After that:* the 10:00 batch is ranked by priority score, and each email needs one decision. The client's request gets a star, which sends it to your Action list.
 
-**Act.** Open the thread and there is a suggested reply. If it isn't what you'd say, type "tell her she'll have it by Thursday", press Generate and edit the result. Tick "I still need to take action" before you send. She gets her answer, and the hour of work stays on your list.
+**Act.** Open the thread and press Reply, and there is a suggested answer. If it isn't what you'd say, type "tell her she'll have it by Thursday", press Generate and edit the result. Tick "I still need to take action" before you send. She gets her answer, and the hour of work stays on your list.
 
-**Wait.** On Thursday the new version goes out with "Expect a reply within" set to 3 days, and you stop seeing the thread. The client's answer brings it back to Action. Silence puts it in Follow Up, where you can see how long it has been and have a nudge drafted.
+**Wait.** On Thursday the new version goes out with "Expect a reply within" set to 3 days, and you stop seeing the thread. The client's answer brings it back in front of you. Silence puts it in Follow Up, where you can see how long it has been. Press Reply there for a drafted nudge.
 
-**Archive.** Press E, then Y. The thread is archived in your mailbox too, and in March you can search for "the report we changed in October".
+**Archive.** Press E, then Y. The thread is archived in your mailbox too, and in March you can still search for it by the client's name or a word from the subject.
 
 For a rule we haven't thought of, there is a Workflows page in the settings: when an email matches, archive it or send a set reply. Go gently with the second kind. It sends without showing you a draft, about a minute after the email arrives.
 

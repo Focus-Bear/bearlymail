@@ -121,7 +121,7 @@ Right-click a newsletter, select **Rules > Create rule** and choose a folder. Th
 
 Mail you are only copied on needs a gentler rule, since the question in reply six may be for you. Give it a color category and leave it in the inbox. Copy the conditions for these three rules, and for seven others, from [10 Best Outlook Rules for a Work Inbox](/blog/best-outlook-rules/).
 
-> Before you write a rule for every newsletter, stop a few. BearlyMail lists the mailing lists that wrote to you in the last 90 days, busiest first, and lets you unsubscribe from several together. [Try BearlyMail free](/login)
+> Before you write a rule for every newsletter, stop a few. BearlyMail shows the mailing lists it has seen in the last 90 days, busiest first, and lets you unsubscribe from several together. [Try BearlyMail free](/login)
 
 ## Tips that shorten each message
 
@@ -223,13 +223,13 @@ Older lists recommend Copilot's **Prioritize my inbox**, which marks messages as
 
 ## What BearlyMail adds to these Outlook tips
 
-The 14 tips use software your company has already approved, so begin there. BearlyMail is for the problems that are still around a month later. It is our own product, and it runs in your browser as an email client on top of the Microsoft 365, Google Workspace, Gmail or Zoho Mail account you already use. Before you sign up, read your company's rules on connecting tools to its mail.
+The 14 tips use software your company has already approved, so begin there. BearlyMail is for the problems that are still around a month later. It is our own product, and it runs in your browser as an email client on top of the Microsoft 365, Google Workspace or Gmail account you already use. Before you sign up, read your company's rules on connecting tools to its mail.
 
 If mail still interrupts you, let it arrive less often. BearlyMail holds what isn't urgent and delivers it two, three or four times a day, at 10:00, 1:00 and 4:00 if you copied tip 2. Each email gets a priority score, and anything at 75 or more skips the wait. BearlyMail has no sounds or pop-ups, so the only alerts to turn off are Outlook's. For a reply-all storm, Ignore Conversation is still the better tool, since it also covers the replies that haven't been sent yet.
 
-If every message still takes too long, open one in BearlyMail. You get a summary of the thread and a suggested reply. You can also type what you want to say, such as "thank her, Thursday is fine, ask for the purchase order number", press Generate and edit the result. J and K move through the list. When the wording has to be the same every time, use My Templates in Outlook, because BearlyMail has no saved templates.
+If every message still takes too long, open one in BearlyMail. You get a summary of the thread and, once you press Reply, a suggested answer. You can also type what you want to say, such as "thank her, Thursday is fine, ask for the purchase order number", press Generate and edit the result. J and K move through the list. When the wording has to be the same every time, use My Templates in Outlook, because BearlyMail has no saved templates.
 
-If things still slip, look at who has the next move. Flags, pins and Search Folders keep track of what you owe. None of the 14 tips watches for an answer that never comes. In BearlyMail you set "Expect a reply within" to 3 days as you send the question, and if nobody has answered by then, the thread is waiting in Follow Up, where BearlyMail can draft a polite nudge. What you owe goes to Action, sorted by priority. The agenda for the 20th can be snoozed until "Thu 9am", although only BearlyMail knows about that snooze. A star does show in Outlook, as High importance.
+If things still slip, look at who has the next move. Flags, pins and Search Folders keep track of what you owe. None of the 14 tips watches for an answer that never comes. In BearlyMail you ask the question in a reply and set "Expect a reply within" to 3 days, and if nobody has answered by then, the thread is waiting in Follow Up. Open it and press Reply, and BearlyMail drafts a polite nudge. What you owe goes to Action, sorted by priority. The agenda for the 20th can be starred and snoozed until "Thu 9am", although only BearlyMail knows about that snooze. A star does show in Outlook, as High importance.
 
 Stay in Outlook for your calendar, which BearlyMail doesn't work with, and for any email you might want back a minute later. BearlyMail has no undo send, and tip 13 only covers mail sent from Outlook.
 

@@ -192,11 +192,11 @@ For the wider system these routines sit in, read [ADHD email management](/blog/a
 
 ## How BearlyMail fits your sort, reply and close sessions
 
-BearlyMail is our own product: an email client in the browser, on top of the Google Workspace or Gmail, Microsoft 365 or Zoho Mail account your work already runs on. Here is the analyst's Tuesday again.
+BearlyMail is our own product: an email client in the browser, on top of the Google Workspace, Gmail or Microsoft 365 account your work already runs on. Here is the analyst's Tuesday again.
 
 **10:00, sort.** She has set her deliveries for 10:00, 1:00 and 4:30, the times she gave Jo. Until then, new mail that can wait is nowhere to be seen. At 10:00 it is in Triage, high priority first. Fifteen emails are archived with two keys (E, then Y), and the four she owes get a star. Jo is on her VIP list, so an email from Jo scores higher. If one of them reaches 75, it comes in early, whatever the time.
 
-**1:00, reply.** What she starred is in Action, in order of priority. Each thread has a summary, so she can see what Jo asked for without rereading eleven messages. Her private note, "figures are in the March tab", is there too, and so is a drafted reply. She puts in the figures and sends it.
+**1:00, reply.** What she starred is in Action, in order of priority. Each thread has a summary, so she can see what Jo asked for without rereading eleven messages. Her private note, "figures are in the March tab", is there too. She presses Reply, finds a drafted answer, puts in the figures and sends it.
 
 **4:30, close.** She writes the holding reply to the client and ticks "I still need to take action" before she sends it. The client has an answer, and the thread is still in Action tomorrow. When the next move belongs to someone else, she sets "Expect a reply within" instead, and the thread stays away until they answer or the time runs out. If she does this at 11:00 at night, she can schedule the email for the morning.
 

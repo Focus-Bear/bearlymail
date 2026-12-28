@@ -190,14 +190,14 @@ Our other [focus and batching guides](/blog/category/focus-and-batching/) go fur
 
 ## How BearlyMail takes the avoidable detours off your log
 
-BearlyMail is our own product, a mail program that runs in the browser and sits on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. Here is the product manager's log again, on a day with deliveries at 8:30, 12:30 and 4:00.
+BearlyMail is our own product, a mail program that runs in the browser and sits on top of Gmail, Google Workspace or Microsoft 365. Here is the product manager's log again, on a day with deliveries at 8:30, 12:30 and 4:00.
 
 | What pulled you away | The same moment in BearlyMail |
 | --- | --- |
 | 9:40, a ticket moved to Done | The email is held until 12:30. It arrives in a group with the other ticket updates, and Archive All clears the group. |
 | 10:15, your largest customer's export is failing | This is mail that should get through. Anything time-critical, or with a score of 75 or more, is there within minutes, marked "Urgent - delivered early". |
 | 11:05, a pricing thread you are copied on | Held until 12:30 as well. When you open it there's a summary, so you don't have to read nine replies to learn that nobody needs you. |
-| 2:20, nothing new, you just looked | There's still nothing new. A bar at the top shows that the next batch is due at 4:00. |
+| 2:20, nothing new, you just looked | There's still nothing new. A bar at the top shows how long it is until the next batch: 1h 40m. |
 
 The second row depends on the score, so help it along. Under Settings, Guide Our AI, add that customer as a VIP and describe what counts as urgent for you. VIPs score higher. When a score is wrong, click the badge to see the reasons and correct it.
 

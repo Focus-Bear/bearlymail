@@ -188,15 +188,15 @@ Ten minutes, one email, one line about what it asks for. If it turns out that so
 
 ## How BearlyMail makes the 10-minute look easier
 
-BearlyMail is our own product, an email client that runs in your browser on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already use. Here are the same ten minutes, spent inside it.
+BearlyMail is our own product, an email client that runs in your browser on top of the Gmail, Google Workspace or Microsoft 365 account you already use. Here are the same ten minutes, spent inside it.
 
-**Minute 0: sit down.** The first screen shows only the high-priority mail, with a count such as "3 of 499". Let the other 496 be. The newsletters and tool updates stay out of sight until you press "Show all emails", and today you have no reason to.
+**Minute 0: sit down.** The first screen shows only the high-priority mail, with a count such as "3 of 499". Let the other 496 be. The newsletters and tool updates stay out of sight unless you ask for them, and today you have no reason to.
 
-**Minute 1: go to the feared email.** Search takes plain English, so "the email from Dana about the invoice" gets you there without scrolling past the rest.
+**Minute 1: go to the feared email.** Type a word you remember into Search, such as "invoice" or Dana's last name, and you get there without scrolling past the rest.
 
 **Minute 2: read it.** Start with the summary, so that you know what is wanted before you meet the tone it was asked in. Then read the email itself, once, because a summary can leave something out. Your "They are asking for ___ by ___" can go in a private note on the thread, which only you can see.
 
-**Minute 5: answer it, or star it.** For a holding reply, tick "I still need to take action", and the thread stays in Action, the list of what you owe. When you press send, BearlyMail looks at how the reply reads. If some of the sting in their email has found its way into yours, it says so, often with a gentler version. You can overrule it.
+**Minute 5: answer it, or star it.** For a holding reply, star the email and tick "I still need to take action", and the thread stays in Action, the list of what you owe. When you press send, BearlyMail looks at how the reply reads. If some of the sting in their email has found its way into yours, it says so, often with a gentler version. You can overrule it.
 
 **Minute 10: stop.** Mail that isn't urgent is held back and delivered two, three or four times a day, at times you set, such as 9:00, 1:00 and 4:30. A bar at the top shows when the next batch is due, which is something to look at when fear has you checking every ten minutes. Email that scores 75 or more, and time-critical mail, still gets through within minutes.
 

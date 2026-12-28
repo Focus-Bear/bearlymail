@@ -192,13 +192,13 @@ Somebody may answer that the whole team loves it. Most of the UK department's us
 
 ## How BearlyMail handles these requests
 
-Copilot answers when you ask. BearlyMail, which is our own product, does some of its jobs for every email without being asked, and the rest with a click or a sentence. It runs in your browser, on top of a Microsoft 365 account (Gmail, Google Workspace and Zoho Mail work too). Take four requests from this page, and one that isn't on it:
+Copilot answers when you ask. BearlyMail, which is our own product, does some of its jobs for every email without being asked, and the rest with a click or a sentence. It runs in your browser, on top of a Microsoft 365 account (Gmail and Google Workspace work too). Take four requests from this page, and one that isn't on it:
 
 - **"Which unread emails from this week ask me a direct question?"** The nearest thing is Triage, the screen for new mail. Each email is scored on how urgent it is and how closely it relates to the projects and goals you've described, and Triage opens on the high scores, with a count such as "5 of 62". It ranks, and doesn't pick out questions as such, but the customer who needs an answer today should be well above the newsletter.
 - **"Draft a polite no to this request."** Type the same sentence on the thread and press Generate. When you've edited it and press send, a tone that might land badly stops the email first, often with a rewrite to look at. You can still send your version.
 - **"Archive all of them except the second one."** Star the second one, and it moves to Action, your list of things to do. Then press Archive All for the rest of the category. Outlook follows along: the star shows up there as High importance, and the others are archived.
 - **"Put customers with a deadline this week first, then my manager."** You write that down once, under Settings, Guide Our AI, with your VIPs and what counts as urgent. Click a score to see the reasons behind it, and correct it when it's off.
-- **"Who hasn't answered me?"** "Expect a reply within" is set to 48 hours each time you write (next Monday on a Friday), unless you change it. A thread that stays silent for longer turns up in Follow Up.
+- **"Who hasn't answered me?"** "Expect a reply within" is set to 48 hours each time you reply, unless you change it. A thread that stays silent for longer turns up in Follow Up.
 
 Mail that isn't urgent also waits for one of two to four deliveries a day.
 

@@ -186,13 +186,13 @@ If something with a date on it might be waiting, do the search first. Otherwise 
 
 ## How BearlyMail makes the first look smaller
 
-BearlyMail is our own product. You open it in a browser, and it shows you the work mailbox you already have, on Google Workspace, Microsoft 365 or Zoho Mail. It can't look for you, but it can put less in front of you when you do. Here is how, in the order of the steps above.
+BearlyMail is our own product. You open it in a browser, and it shows you the work mailbox you already have, on Google Workspace or Microsoft 365. It can't look for you, but it can put less in front of you when you do. Here is how, in the order of the steps above.
 
-1. **The deadline search.** You can search in ordinary words, such as "the letter from the insurance company last month". Do this first, as before.
-2. **The first minute.** You arrive at the high-priority part of your new mail, with a count such as "3 of 499". Three emails are on the screen, and the others stay behind "Show all emails" until you ask for them. Be ready for one thing: angry or upset mail gets a higher score, so the one you dread may be among the three.
+1. **The deadline search.** Search for each name on your list, or for one word, such as "insurance". Do this first, as before.
+2. **The first minute.** You arrive at the high-priority part of your new mail, with a count such as "3 of 499". Three emails are on the screen, and the others stay out of sight until you ask for them. Be ready for one thing: angry or upset mail gets a higher score, so the one you dread may be among the three.
 3. **The one you dread.** Read the summary of the thread first. You can also ask the AI a question about it, such as "What does she need from me, and by when?" Then read the email itself. A summary is there to get you through the door.
 4. **The one-line translation.** Type it into the private notes on the thread, where only you can see it: "She wants the figures by Friday."
-5. **The next step.** Star the email and it waits for you in Action, your list of what you owe. Or snooze it by typing "Wed 10am", and it stays out of sight until then. When you are ready to answer, there is a suggested reply to change as you like.
+5. **The next step.** Star the email and it waits for you in Action, your list of what you owe. You can then snooze it by typing "Wed 10am", and it stays out of sight until that time. When you are ready to answer, press Reply, and there is a suggested one to change as you like.
 
 For tomorrow's visit, choose when the mail comes. Email that isn't urgent is held and delivered two, three or four times a day. If one delivery is at 9:30, take your 10 minutes right after it, and you'll know that the pile won't grow much while you look.
 

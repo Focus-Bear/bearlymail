@@ -139,7 +139,7 @@ If statement 1 is a no, begin with triage whatever else you answered, because mo
 
 If you lead a team, ask everyone to take it and count the noes for each statement. One that most people fail points to a habit the team should agree on, and [team email norms](/blog/team-email-norms/) has wording for that.
 
-> Was statement 5 a no? BearlyMail can keep the Waiting list for you. As you send, say how long you're prepared to wait, and the threads nobody answered are collected in one place. [Try BearlyMail free](/login)
+> Was statement 5 a no? With Gmail or Microsoft 365, BearlyMail can keep the Waiting list for you. When you reply, say how long you're prepared to wait, and the threads nobody answered are collected in one place. [Try BearlyMail free](/login)
 
 ## A four-week plan to build email management skills
 
@@ -217,20 +217,20 @@ More practical guides are in the [email at work](/blog/category/email-at-work/) 
 
 ## What BearlyMail does for each email management skill
 
-BearlyMail is our own app. You open it in a browser and connect the Google Workspace, Microsoft 365 or Zoho mailbox you work in now. Practice week 1 of the plan by hand first. By then you'll have your own idea of what matters, and you can check whether the app agrees.
+BearlyMail is our own app. You open it in a browser and connect the Google Workspace or Microsoft 365 mailbox you work in now. Practice week 1 of the plan by hand first. By then you'll have your own idea of what matters, and you can check whether the app agrees.
 
 | Skill | What it does | What stays with you |
 | --- | --- | --- |
 | Triage | Scores each email by priority and shows the top of the list first. You star, snooze, archive or block | Correcting it. Click the score for the reasons, and fix the ones it got wrong |
 | Clear writing | Type "choose option A, ask if the 14th is firm", press Generate, and there's a draft | Getting the question into the first line |
-| Follow-up | Set "Expect a reply within" as you send. If that time passes in silence, the thread moves to Follow Up | Knowing when to pick up the phone |
-| Organizing | Sorts mail into categories and finds "the invoice from Amy last month" | Remembering, roughly, who sent it and when |
+| Follow-up | Set "Expect a reply within" when you reply. If that time passes in silence, the thread moves to Follow Up | Knowing when to pick up the phone |
+| Organizing | Sorts mail into categories, and Search finds an email by a name or a word in it, such as "invoice" | Remembering, roughly, who sent it and when |
 | Time control | Keeps whatever can wait until the next of your two to four daily deliveries, say 9:00, 11:30 and 3:30 | Staying out of Gmail in between, where held mail still shows |
 | Judgment | Checks as you send: a tone that might land badly, a weekday that doesn't match its date | Who it goes to, and whether to send it at all |
 
 About that last row. The check reads your words, and it won't tell you that the wrong Berenson is in the To line. There's no undo send in BearlyMail either, which is another reason to look at the address first.
 
-For your resume, the Stats page shows how much email you get a day, how it splits by category and your average reply time. "Kept replies under three hours on average, in an inbox of about 90 emails a day" is a line you can back up.
+For your resume, the Stats page shows how much email you get a day, and how it splits by category. "Handled an inbox of about 90 emails a day" is a line you can back up.
 
 The trial lasts 7 days, so it will see you through week 2, and there's no card to enter. Starter costs $5 a month from there, or you can do without a plan, which leaves the AI working on 100 emails a month.
 

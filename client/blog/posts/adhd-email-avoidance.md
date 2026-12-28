@@ -183,16 +183,16 @@ Once ten minutes a day feels ordinary, [routines for work email that hold up](/b
 
 ## How BearlyMail makes each rung smaller
 
-BearlyMail is our own product. It is an email client that opens in your browser and works on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. The ladder works in any inbox. In this one the rungs sit closer together.
+BearlyMail is our own product. It is an email client that opens in your browser and works on top of your Gmail, Google Workspace or Microsoft 365 account. The ladder works in any inbox. In this one the rungs sit closer together.
 
 | Rung | What it looks like in BearlyMail |
 | --- | --- |
-| Before rung 1 | Search in plain English, such as "emails from my manager this month", and the rest stays out of sight |
+| Before rung 1 | Search for your manager's name, and the rest stays out of sight |
 | 1. Look for 60 seconds | You land on the high-priority mail, with a count such as "3 of 140". The other 137 wait behind a button, and three is a number you can look at |
 | 2. Read names and subject lines | Mail comes in groups such as Clients and Newsletters, so two minutes covers the group that matters |
 | 3. Archive one easy email | Press E, then Y. It is archived in your mailbox as well, and never deleted |
 | 4. Open the one you dread | Read the summary before the email. Write what it asks in a private note that only you see |
-| 5. Send two lines | A suggested reply is there when you open the thread. Cut it down, or describe your own: "sorry for the errors, corrected report Friday" |
+| 5. Send two lines | Press Reply and a suggested answer is there. Cut it down, or describe your own: "sorry for the errors, corrected report Friday" |
 | 6. Ten minutes every workday | Mail that isn't urgent arrives two to four times a day, at set times. Put one of them just before your session, and the pile has an end |
 
 One feature is aimed at the avoiding that passes for work. Star an email and it goes into Action, where the things you have promised to deal with are kept. Drift off toward the newsletters while something is waiting there, and BearlyMail makes you press a button 30 times first, or say out loud, "Please distract me with new emails even though I have existing emails to deal with." Thirty presses leave you time to remember what you promised.

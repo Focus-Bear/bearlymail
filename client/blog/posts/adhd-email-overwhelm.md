@@ -189,14 +189,14 @@ For the days that are not an emergency, the wider system in [ADHD email manageme
 
 ## How BearlyMail helps with each part of the rescue
 
-BearlyMail is our own product. It is an email client that opens in your browser, on top of the Google Workspace, Microsoft 365 or Zoho Mail account you already work in. Here is the same plan with BearlyMail open.
+BearlyMail is our own product. It is an email client that opens in your browser, on top of the Google Workspace or Microsoft 365 account you already work in. Here is the same plan with BearlyMail open.
 
 | Minutes | What you see and press |
 | --- | --- |
 | 0 to 5: sweep | New mail is already in groups such as Newsletters or Tool updates, so there is nothing to search for. Archive All clears a whole group. It goes to the archive in your own mailbox, and nothing is deleted |
 | 5 to 13: find the people | You start on the high-priority emails only, with a count such as "3 of 499". Add your manager and your main customers as VIPs, and what they send scores higher |
 | 13 to 18: three next steps | Star an email and it moves to Action, highest priority at the top. Put the line from your paper in the private note on the thread: "Reply with the Q1 figures, Tuesday 10:00" |
-| 18 to 20: one holding reply | Open Dana's thread and edit the suggested reply. Or type "sorry for the delay, figures by Tuesday noon" and press Generate. Tick "I still need to take action" before you send, and the thread stays in Action until the figures are done |
+| 18 to 20: one holding reply | Open Dana's thread, press Reply and edit the suggested answer. Or type "sorry for the delay, figures by Tuesday noon" and press Generate. Tick "I still need to take action" before you send, and the thread stays in Action until the figures are done |
 
 After the timer, two more things help. Email that isn't urgent is held until the next delivery, so tomorrow's pile arrives at two to four set times instead of all day long. Anything time-critical, or with a score of 75 or more, is let in early. And if you drift toward the newsletters while Dana is still in Action, you have to press a button 30 times to get there, or say aloud, "Please distract me with new emails even though I have existing emails to deal with." That is long enough to remember Dana.
 

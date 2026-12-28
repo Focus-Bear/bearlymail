@@ -193,13 +193,13 @@ More guides on working with colleagues are in the [email at work](/blog/category
 
 ## How BearlyMail helps with the email half of the agreement
 
-BearlyMail is our own product, and it won't do a thing about your chat: it has no connection to Slack or Teams. It works in the browser on top of a Gmail or Google Workspace, Microsoft 365 or Zoho Mail account, and it can make email behave the way the agreement says. Piece by piece:
+BearlyMail is our own product, and it won't do a thing about your chat: it has no connection to Slack or Teams. It works in the browser on top of a Gmail, Google Workspace or Microsoft 365 account, and it can make email behave the way the agreement says. Piece by piece:
 
 - **"Anything external."** Add a category for customers and one for suppliers, each with a line of description, and their mail is grouped apart from the internal kind. Then open Settings, Guide Our AI, and write down what counts as urgent for you, such as "a customer can't export their data." Every email gets a priority score. One that scores 75 or more is there within minutes, marked "Urgent - delivered early".
 - **"Internal messages that can wait."** So they wait. The weekly status and the all-company FYI are held until the next of your two, three or four daily deliveries, and a bar at the top shows when that is.
-- **"Reply within one business day."** Star an email that needs an answer and it moves to Action, the list of what you owe people, with a suggested reply for you to edit. If all you can say today is when, tick "I still need to take action" and the thread stays there after you send.
-- **"Whoever makes the decision writes it in the project document."** Still your job. When six people have replied at once, the summary at the top of the thread gives you something to write it from. Months later you can search in plain English for "the email where we moved the export to Thursday."
-- **The people the agreement can't reach.** You can't @mention a supplier. Set "Expect a reply within" to 3 days when you write to one, and if nothing has come by then, the thread shows up in Follow Up with the days counted and a polite nudge you can have drafted.
+- **"Reply within one business day."** Star an email that needs an answer and it moves to Action, the list of what you owe people. Press Reply there, and you get a suggested answer to edit. If all you can say today is when, tick "I still need to take action" and the thread stays there after you send.
+- **"Whoever makes the decision writes it in the project document."** Still your job. When six people have replied at once, the summary at the top of the thread gives you something to write it from. Months later you can search for "export" and find the email in which you moved it to Thursday.
+- **The people the agreement can't reach.** You can't @mention a supplier. Set "Expect a reply within" to 3 days when you reply to one, and if nothing has come by then, the thread shows up in Follow Up with the days counted. Open it and press Reply, and BearlyMail drafts a polite nudge.
 
 BearlyMail has no alerts or sounds, so keep the line about phones and emergencies. It has no shared inbox either, and you can't assign a thread to a colleague. If your team does nearly everything in chat and you get ten emails a day, you don't need it.
 

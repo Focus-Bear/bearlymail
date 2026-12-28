@@ -216,13 +216,13 @@ More help with digging out is in the [email overload](/blog/category/email-overl
 
 ## How BearlyMail helps on your first morning back
 
-BearlyMail is our own product, an email client that sits in the browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail. It rests when you do. After more than three days without you, new email is let in as it arrives and nothing is scored until you return. So on that first morning, start here:
+BearlyMail is our own product, an email client that sits in the browser on top of Gmail, Google Workspace or Microsoft 365. It rests when you do. After more than three days without you, new email is let in as it arrives and nothing is scored until you return. So on that first morning, start here:
 
-1. **Open it, then call your colleague.** Your return sets the scoring going again. While you are hearing what changed, it starts on what came in.
+1. **Sign in, then call your colleague.** Signing in sets the scoring going again. While you are hearing what changed, it starts on what came in.
 2. **Clear by category.** Newsletters and tool notices are grouped, and Archive All takes out a whole group. Your mailbox archives them too, and nothing is deleted. Leave the calendar invitations where they are.
 3. **Sort from the top.** The list runs by priority score instead of newest first. You don't have to hunt for the latest reply, because the summary on a thread tells you where it stands, including the question from Monday that somebody answered on Thursday. Star what still needs you. For the rest, press E, then Y to archive.
 4. **Answer from Action.** Your starred threads are there, highest score first. For Sam, type "ask if he still needs this and offer Thursday," press Generate, and read the draft before you send it.
-5. **Finish in Follow Up.** If you set "Expect a reply within" on something before you left and nobody has answered, it is listed here with the days counted. After a week away, that is an easy list to forget.
+5. **Finish in Follow Up.** If you use Gmail and set "Expect a reply within" on a reply before you left, and nobody has answered, the thread is listed here with the days counted. After a week away, that is an easy list to forget.
 
 Once you are back, new mail that isn't urgent is held for your next delivery time again, so it stays off the pile you are sorting.
 

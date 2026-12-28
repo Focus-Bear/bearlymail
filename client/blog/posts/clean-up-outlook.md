@@ -217,16 +217,16 @@ If the inbox refills within a week, the problem is the setup and another cleanup
 
 ## How BearlyMail helps you keep Outlook clean
 
-You checked your company's rules on deleting mail. Check its rules on connecting mail tools as well, before you add this one. BearlyMail is our own product, an email client that runs in your browser on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. It looks after new mail. The years of old mail are a job for Outlook, and the main cleanup jobs divide up like this:
+You checked your company's rules on deleting mail. Check its rules on connecting mail tools as well, before you add this one. BearlyMail is our own product, an email client that runs in your browser on top of Microsoft 365, Gmail or Google Workspace. It looks after new mail. The years of old mail are a job for Outlook, and the main cleanup jobs divide up like this:
 
 | Job | Outlook is better at | BearlyMail is better at |
 | --- | --- | --- |
 | Flag what is open | Finding a contract from two years ago | Keeping this week's: star an email and it moves to Action, sorted by priority. Outlook shows the star as High importance |
 | Archive by date | Clearing a month in one move | Clearing a category in one move with Archive All, which archives it in Outlook too |
-| Clear a sender | Deleting everything from it, or keeping only the latest message | Doing several at once. Newsletter Subscriptions lists the mailing lists of the last 90 days, busiest first. Tick the ones you're done with and unsubscribe |
+| Clear a sender | Deleting everything from it, or keeping only the latest message | Doing several at once. Newsletter Subscriptions shows the mailing lists BearlyMail has seen in the last 90 days, busiest first. Tick the ones you're done with and unsubscribe |
 | Free up space | All of it | None of it. BearlyMail archives and never deletes |
 
-Unsubscribing there also archives what those lists sent you and blocks the senders. So the caution about Sweep applies here too: leave the supplier who sends your invoices unticked.
+Unsubscribing there also archives whatever those lists still have in Triage, the view for new mail, and blocks the senders. So the caution about Sweep applies here too: leave the supplier who sends your invoices unticked.
 
 The bigger difference comes in the weeks after the cleanup. New mail that isn't urgent is held and delivered in batches, at 10:00 and 3:00 if those hours suit you. It arrives grouped by category, and the category goes by what each email says, which helps with a supplier who sends invoices and promotions from one address. Once you've cleared the same category several times and opened nothing in it, BearlyMail suggests a rule that archives it for you. The rule only starts if you approve it.
 

@@ -107,7 +107,7 @@ Treat it as two items. The reply is a 30-second message with a date in it. The w
 
 Pick a date you can keep, with some slack in it, and make it a weekday. "Tomorrow" won't do. Akerlof got through more than 200 of those. Once you have written "Wednesday" to finance, somebody besides you is expecting Wednesday. If you see that you will miss it, write before it passes and give a new one.
 
-> New mail lands on top of the reply you owe. BearlyMail keeps them apart: what arrives goes to one view, and what you have starred stays in another, highest priority first. [Try BearlyMail free](/login)
+> New mail lands on top of the reply you owe. With Gmail or Microsoft 365, BearlyMail keeps them apart: what arrives goes to one view, and what you have starred stays in another, highest priority first. [Try BearlyMail free](/login)
 
 ### Fixing a reply that feels bad
 
@@ -181,7 +181,7 @@ Open one reply you still owe. If any of them has a date on it, choose that one. 
 
 ## How BearlyMail helps with each of the three snags
 
-Take the three emails from the 25-minute session: Wei's proposal, finance's travel costs and the former colleague's referral. This time they are in BearlyMail, our own product: an email client that opens in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you already have. Star all three, and they leave the new mail for a view called Action, which holds what you owe and nothing else.
+Take the three emails from the 25-minute session: Wei's proposal, finance's travel costs and the former colleague's referral. This time they are in BearlyMail, our own product: an email client that opens in the browser, on top of the Gmail, Google Workspace or Microsoft 365 account you already have. Star all three, and they leave the new mail for a view called Action, which holds what you owe and nothing else.
 
 - **Wei, unclear.** Put the question to Ask AI: "What does Wei want from me in this thread?" If the answer comes back foggy, so was the email, and your reply should be a question. Type "ask whether he wants a yes or no on the budget, or comments on the whole plan", press Generate, tidy the draft and send it. "Expect a reply within" starts at 48 hours. Unless he answers sooner, the thread stays out of your sight for that long, because the next move is his.
 - **Finance, real work.** Tick "I still need to take action", then send "you'll have it by Wednesday". The tick keeps the thread in Action after your message has gone, so the promise doesn't sink along with it. Write the actual job in a private note, "Q3 travel by team, ask Marta", and type "Tue 2pm" to snooze the thread to the slot you have blocked for it.

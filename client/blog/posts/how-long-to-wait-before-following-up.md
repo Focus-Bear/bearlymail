@@ -121,7 +121,7 @@ After two unanswered follow-ups, put the effort into a different route instead o
 
 Urgency is the exception. If the date is close, switch to a call or a message straight away.
 
-> It is easier to leave someone alone when you can't see the thread. BearlyMail takes it off your list when you press send, and brings it back when they have answered or your date has passed. [Try BearlyMail free](/login)
+> It is easier to leave someone alone when you can't see the thread. With Gmail or Microsoft 365, BearlyMail takes it off your list when you send a reply, and brings it back when they have answered or your date has passed. [Try BearlyMail free](/login)
 
 ## Two awkward cases
 
@@ -188,19 +188,19 @@ Now pick one email you are waiting on, find its row in the table, and put the ch
 
 ## How BearlyMail counts the days for you
 
-BearlyMail is our own email app. It opens in a browser tab on top of the Google Workspace or Gmail, Microsoft 365 or Zoho Mail account you have, and your mail stays where it is. Every email you write in it has a line that says "Expect a reply within". The number you worked out on this page goes there:
+BearlyMail is our own email app. It opens in a browser tab on top of the Gmail, Google Workspace or Microsoft 365 account you have, and your mail stays where it is. Every reply you write in it has a line that says "Expect a reply within". The number you worked out on this page goes there:
 
 | You are writing to | What to enter |
 | --- | --- |
-| A colleague, a client or a supplier | 48 hours, which is filled in already, or 3 days. On a Friday it suggests next Monday |
-| Someone weighing up a quote or doing you a favor | 7 days |
-| A company you have applied to | 2 weeks |
+| A colleague, a client or a supplier | 48 hours, which is filled in already, or 3 days. On a Friday you can pick "Next Mon" beside it |
+| Someone weighing up a quote or doing you a favor | 7 days, in a Gmail account |
+| A company you have applied to | 2 weeks, in a Gmail account |
 | Someone who named a day | The morning after that day: "Wed 9am" if they said Tuesday |
 | Someone who has nothing to answer | Nothing. Clear the line, and the thread is archived when you send |
 
-Once you press send, the thread is off your list and there is nothing left to refresh. If they answer, you'll find it in Action, beside the other things you have to do. If the time runs out first, it moves to Follow Up, which shows how many days have gone by. BearlyMail can write a first draft of the reminder there, for you to change and send.
+Once you press send, the thread is off your list and there is nothing left to refresh. If they answer, you see it again with the rest of your mail. If the time runs out first, it moves to Follow Up, which shows how many days ago they last wrote. Open it there and press Reply, and BearlyMail writes a first draft of the reminder, for you to change and send.
 
-For Nadia's usual pace, search in plain English ("what I asked Nadia for last month") and compare the dates.
+For Nadia's usual pace, search for her name, open your last few threads and compare the dates.
 
 Two limits matter here. BearlyMail counts calendar days, weekends included, and it doesn't know about public holidays. On a Thursday, 48 hours runs out on Saturday, so type "next Monday 9am", or "next Tuesday 9am" if Monday is a holiday. And nothing rings when a wait is over. Open Follow Up at the same point every day, for example after your first delivery of mail.
 

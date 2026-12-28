@@ -206,17 +206,17 @@ More on working with colleagues over email is in the [email at work](/blog/categ
 
 ## How BearlyMail helps you answer within one business day
 
-Here is one email going through BearlyMail, our own product, from the day it arrives to the day you promised. BearlyMail opens in your browser and uses the account you have, whether that is Gmail or Google Workspace, Microsoft 365 or Zoho Mail. The email is from Dana, a client, who asks for the March figures on a Tuesday morning.
+Here is one email going through BearlyMail, our own product, from the day it arrives to the day you promised. BearlyMail opens in your browser and uses the account you have, whether that is Gmail, Google Workspace or Microsoft 365. The email is from Dana, a client, who asks for the March figures on a Tuesday morning.
 
 **It arrives.** You have set your deliveries to 9:30, 1:00 and 4:00, the same times as your email sessions. Dana's message isn't urgent, so it waits for the one o'clock delivery. If she had written that her board meets that afternoon, it might have scored 75 or more, and then it would have been there within minutes, marked "Urgent - delivered early".
 
-**You promise a date.** At one o'clock you type what you want to say, "she'll have the figures by Thursday," and press Generate. Read the draft and tick "I still need to take action," so that sending it doesn't take the thread off your list. If you wrote "Thursday the 12th" and Thursday is the 11th, the check on send points it out before Dana does.
+**You promise a date.** At one o'clock you type what you want to say, "she'll have the figures by Thursday," and press Generate. Read the draft, star the thread and tick "I still need to take action," so that sending it doesn't take the thread off your list. If you wrote "Thursday, March 12" and Thursday is the 11th, the check on send points it out before Dana does.
 
-**You need something first.** The figures come from Sam. Email him with "Expect a reply within" set to 24 hours. If he hasn't answered by then, the thread appears in Follow Up with a nudge ready to draft.
+**You need something first.** The figures come from Sam. Ask him in a reply to his last email, with "Expect a reply within" set to 24 hours. If he hasn't answered by then, the thread appears in Follow Up. Open it and press Reply, and you get a drafted nudge.
 
 **Thursday comes.** Dana's thread is in Action, your list of what you owe people, with a summary at the top. Send the figures and it's done.
 
-**You check your record.** The Stats page shows your average reply time for each category, so clients get their own number. It is a mean, so one very late answer drags it up. Count your last 11 by hand when you want the median.
+**You check your record.** The Stats page shows how much mail each category brings in, so you can see how many client emails that business day has to hold. For your reply time, go through your last 11 client replies again and look at the median.
 
 Duke told his whole division himself. A small version of that is the auto-responder, which says an email has arrived and roughly when you will answer. It is off until you turn it on, and it saves drafts unless you let it send to people you already know.
 

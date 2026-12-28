@@ -201,11 +201,11 @@ Then pick one feature you already have, run it in shadow mode for a week, and pu
 
 ## How BearlyMail does the first pass, stage by stage
 
-This is the job we built our own product for. BearlyMail runs in your browser on top of Gmail or Google Workspace, Microsoft 365 or Zoho Mail, and here is what the four stages look like in it.
+This is the job we built our own product for. BearlyMail runs in your browser on top of Gmail, Google Workspace or Microsoft 365, and here is what the four stages look like in it.
 
 **Shadow mode.** On the first day it scores up to 500 emails that you already have, and holds none of them back. You have dealt with that mail, so you know which of it mattered. Mark the software's homework: click a badge to see what went into the score, and correct the ones you disagree with. New mail comes in batches from the start. You can turn that off for the week by holding a button down for 5 seconds. It takes that long because we would rather you didn't.
 
-**Sort.** The screen you open shows the high scores only, with a count: "5 of 64". Star what needs work and it moves to Action, which is your Reply group. Read and Rest sit behind "Show all emails", grouped by category.
+**Sort.** The screen you open shows the high scores only, with a count: "5 of 64". Star what needs work and it moves to Action, which is your Reply group. Read and Rest come up, grouped by category, when you set the Priority filter to "Show all".
 
 **Quiet.** Everything that isn't urgent reaches you in batches, two to four a day, at hours you set. An email that scores 75 or more, or is time-critical, gets through within minutes.
 

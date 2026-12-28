@@ -71,7 +71,7 @@ Defer is for work that belongs to you and takes longer than two minutes. Microso
 
 A flag alone does not say what you meant to do. Microsoft's guidance is to rename the flagged task when the subject line gives no clue about what comes next. In its example, a message about group membership becomes "Reply to Ryan". Go one better and add the topic and the day. "Draft answer to the audit questions, Wednesday 10:00" is a deferral. A red flag among 60 red flags is a pile.
 
-> The 4 Ds do not say which deferred email comes first. BearlyMail gives every message a priority score, so the ones you star for later are listed in priority order and not by the date they arrived. [Try BearlyMail free](/login)
+> The 4 Ds do not say which deferred email comes first. BearlyMail gives every message a priority score, so with Gmail or Microsoft 365 the ones you star for later are listed in priority order and not by the date they arrived. [Try BearlyMail free](/login)
 
 ## The decision order
 
@@ -153,13 +153,13 @@ Mostly deletes means you should unsubscribe and filter. Mostly delegates means m
 
 ## How BearlyMail helps you delete, do, delegate and defer
 
-The 4 Ds give every email an answer. An ordinary inbox gives you nowhere to put it, so the refund you delegated and the proposal you deferred sit in the same list as the backup report. BearlyMail is our own product, an email client that runs in your browser on top of your Gmail or Google Workspace, Microsoft 365 or Zoho Mail account. Its Triage tab asks for one decision per email, and each D has somewhere to go.
+The 4 Ds give every email an answer. An ordinary inbox gives you nowhere to put it, so the refund you delegated and the proposal you deferred sit in the same list as the backup report. BearlyMail is our own product, an email client that runs in your browser on top of your Gmail, Google Workspace or Microsoft 365 account. Its Triage tab asks for one decision per email, and each D has somewhere to go.
 
-**Delete.** Press E and then Y, and the email is archived, in your mailbox too. BearlyMail's archive never deletes mail, so a wrong call costs you a search and nothing more. Mail arrives grouped by category, which means 14 tool notices are one decision: Archive All clears the group. If you keep clearing the same category without opening anything in it, BearlyMail offers to archive it for you from then on. The Newsletter Subscriptions page goes a step further back. It lists the mailing lists that wrote to you in the last 90 days, busiest first, and you can unsubscribe from several together.
+**Delete.** Press E and then Y, and the email is archived, in your mailbox too. BearlyMail's archive never deletes mail, so a wrong call costs you a search and nothing more. Mail arrives grouped by category, which means 14 tool notices are one decision: Archive All clears the group. If you keep clearing the same category without opening anything in it, BearlyMail offers to archive it for you from then on. The Newsletter Subscriptions page goes a step further back. It shows the mailing lists BearlyMail has seen in the last 90 days, busiest first, and you can unsubscribe from several together.
 
-**Do.** Open a short email and a suggested reply is already there. Change what you like and press send. Before it goes, BearlyMail looks for two mistakes that are easy to make in a hurry: a tone that might land badly, and a "Thursday the 15th" when the 15th is a Wednesday.
+**Do.** Open a short email, press Reply, and a suggested answer is there. Change what you like and press send. Before it goes, BearlyMail looks for two mistakes that are easy to make in a hurry: a tone that might land badly, and a "Friday, April 15" when April 15 is a Thursday.
 
-**Delegate.** Forward the email to the right person and fill in "Expect a reply within". It starts at 48 hours, or next Monday if you send on a Friday. The thread then leaves your list. If Priya answers, it comes back to Action, your list of things to do. If she doesn't, it turns up in Follow Up once the time has passed, and BearlyMail can draft the nudge for you to edit and send. That is the Waiting list from this article, kept for you.
+**Delegate.** Forward the email to the right person and fill in "Expect a reply within". It starts at 48 hours, and on a Friday next Monday is one click away. The thread then leaves your list. Priya's answer arrives in Triage as a new email. The thread you forwarded turns up in Follow Up once the time has passed, so that you check whether she has dealt with it. That is the Waiting list from this article, kept for you.
 
 **Defer.** Star an email and it moves from Triage to Action. Action is sorted by priority score, which closes the gap we mentioned above: it shows you which deferred email comes first. If the work can't start yet, snooze the thread by typing "next Monday 9am" or "4h". Write the next step in a private note, so that the subject line "Re: Re: Fwd: question" still means something on Wednesday.
 

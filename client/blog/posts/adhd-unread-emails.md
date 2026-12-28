@@ -194,17 +194,17 @@ If you did the two-minute search at the top, you have already begun. Now put the
 
 ## How BearlyMail keeps unread emails from piling up again
 
-BearlyMail is our own product, an email client you open in the browser, on top of the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you've just reset. It isn't the tool for the old backlog. At setup it reads up to 500 of your most recent emails to learn your categories, contacts and projects, and everything older stays where it is. So do the reset first, and give BearlyMail the mail that comes after.
+BearlyMail is our own product, an email client you open in the browser, on top of the Gmail, Google Workspace or Microsoft 365 account you've just reset. It isn't the tool for the old backlog. At setup it brings in up to 500 of your most recent emails, scores them and sorts them into categories, and everything older stays where it is. So do the reset first, and give BearlyMail the mail that comes after.
 
-**Turning down the tap.** Open Newsletter Subscriptions and you get every mailing list that has written in the last 90 days, with the busiest at the top. Tick your ten and unsubscribe from them together. What they have already sent is archived at the same time, and the senders are blocked.
+**Turning down the tap.** Open Newsletter Subscriptions and you get the mailing lists BearlyMail has seen in the last 90 days, with the busiest at the top. Tick your ten and unsubscribe from them together. What they still have in Triage is archived at the same time, and the senders are blocked.
 
 **A good week.** Set three deliveries, say 9:00, 1:00 and 4:00, and each of your three sessions has a batch waiting. Mail that isn't urgent doesn't trickle in between them. Star what you owe and it goes to Action, which is the starred list from this article in a view of its own, with the highest score on top.
 
-**An ordinary week.** People first is the default. New mail opens on the high-priority part, and the rest waits behind "Show all emails". When you get to the ticket updates, Archive All clears the whole category. Do that often enough without opening any, and BearlyMail offers to archive them for you from then on. Nothing changes until you say yes.
+**An ordinary week.** People first is the default. New mail opens on the high-priority part, and the rest stays out of sight until you ask for it. When you get to the ticket updates, Archive All clears the whole category. Do that often enough without opening any, and BearlyMail offers to archive them for you from then on. Nothing changes until you say yes.
 
 **A bad week.** Open Action, deal with the top thread and close the tab. Email that scores 75 or more isn't held for the next delivery and is marked "Urgent - delivered early", so a five-minute check has somewhere to start. A bill won't always score that high. Keep the money search from this article for those.
 
-Two limits. Nothing in BearlyMail makes a sound or pops up, so Friday's ten minutes still need their calendar entry. And the mail it holds back is still in Gmail, Outlook or Zoho Mail, where the badge on your phone will go on counting it, which is one more reason to turn the badge off.
+Two limits. Nothing in BearlyMail makes a sound or pops up, so Friday's ten minutes still need their calendar entry. And the mail it holds back is still in Gmail or Outlook, where the badge on your phone will go on counting it, which is one more reason to turn the badge off.
 
 You can use it for 7 days without paying or giving a card number. After that it is $5 a month for Starter, or nothing if AI on 100 emails a month is enough for you.
 

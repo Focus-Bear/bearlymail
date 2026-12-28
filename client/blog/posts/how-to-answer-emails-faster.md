@@ -123,7 +123,7 @@ A template should be a skeleton with a gap for the human line:
 
 Both [Gmail](https://support.google.com/mail/answer/14864208?hl=en) and [Outlook](https://support.microsoft.com/en-us/outlook/create-email-templates-in-outlook) can store templates, with a catch in each: Gmail's work only on a computer, and new Outlook and Outlook on the web need a qualifying Microsoft 365 subscription. Our [15 email reply templates](/blog/email-templates-for-common-replies/) have the wording and the setup steps for both. For the specific problem of declining, see [how to say no by email](/blog/how-to-say-no-by-email/).
 
-> Some replies wait because you can't face the first sentence. BearlyMail writes one from the thread when you open it, and you fix that instead of starting cold. [Try BearlyMail free](/login)
+> Some replies wait because you can't face the first sentence. Press Reply, and BearlyMail writes one from the thread, so you can fix that instead of starting cold. [Try BearlyMail free](/login)
 
 ## Step 4: Dictate the long ones
 
@@ -202,17 +202,17 @@ Then do the next two the same way. For habits beyond replying, choose three of o
 
 ## How BearlyMail helps you answer faster, step by step
 
-BearlyMail is our own product, an email client that runs in the browser with the Gmail or Google Workspace, Microsoft 365 or Zoho Mail account you have. Here is its part in each of the five steps.
+BearlyMail is our own product, an email client that runs in the browser with the Gmail, Google Workspace or Microsoft 365 account you have. Here is its part in each of the five steps.
 
 1. **Decide.** Triage shows you new mail, the high-priority part first, and each email gets one of four answers: star it, snooze it, archive it or block the sender. Star the one from Harbor Foods, and it goes to Action, where the replies you owe are sorted by priority. Send the "not yet" line with the box "I still need to take action" checked, and the thread stays there. Then leave yourself a private note: "how low can we go? ask finance".
-2. **Write three lines.** When you open Marcus's email, a suggested reply is already there. If it guessed wrong, type "option 2, fits the March launch, contract by Friday, thank him for the clear options" and press Generate. Cut what comes back to three lines.
+2. **Write three lines.** Open Marcus's email and press Reply, and a suggested answer comes up. If it guessed wrong, type "option 2, fits the March launch, contract by Friday, thank him for the clear options" and press Generate. Cut what comes back to three lines.
 3. **Save templates.** BearlyMail doesn't have them, so your onboarding text stays in a notes file.
-4. **Deal with the long ones.** What holds these up is often a missing fact. Ask AI answers questions about the thread and searches your other mail, so type "what did we tell Harbor Foods about discounts last year?" and skip the hunt through your Sent folder.
+4. **Deal with the long ones.** What holds these up is often a missing fact. Ask AI answers questions about the thread and looks through your recent mail, so type "which other emails mention a discount for Harbor Foods?" before you go hunting through your Sent folder.
 5. **Reply in a batch.** BearlyMail holds back whatever isn't urgent and delivers it two to four times a day. Choose 11:00 and 3:30, and each session starts with a fixed pile that you can get to the bottom of. Anything that scores 75 or higher skips the wait.
 
 Speed has its accidents. BearlyMail checks for two of them when you press send: a tone that could land harder than you meant, often with a rewrite, and a weekday that doesn't go with its date. You can overrule it. There is no undo send. If you have doubts about a reply, set it to go at 8:00 tomorrow, and you can cancel it until then.
 
-It also comes with a small version of Altman's program, pointed at you. On the Stats page you'll find your own average reply time. Look at it after your first day and again on the seventh. That's how long the trial runs, free and without a card. From there, Starter is $5 a month, and without a plan your account keeps working, with AI on 100 emails a month.
+You can also run a small version of Altman's program, pointed at yourself. Write down how long your replies took on your first day, and do it again on the seventh. That's how long the trial runs, free and without a card. From there, Starter is $5 a month, and without a plan your account keeps working, with AI on 100 emails a month.
 
 [Try BearlyMail free](/login)
 

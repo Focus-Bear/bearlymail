@@ -159,7 +159,7 @@ Sooner or later you will miss one. Correct it the same day, in the same thread, 
 
 The last line matters most. Moffatt had bought the tickets before the airline said the answer was wrong.
 
-> In BearlyMail, our own app, a suggested reply is there when you open a thread, and it is only sent when you press send. The end of this article puts a green, an amber and a red email through it. [Try BearlyMail free](/login)
+> In BearlyMail, our own app, a suggested answer is there when you press Reply on a thread, and it is only sent when you press send. The end of this article puts a green, an amber and a red email through it. [Try BearlyMail free](/login)
 
 ## AI email etiquette: common questions
 
@@ -198,9 +198,9 @@ To try it now, open your last ten sent messages and mark each one green, amber o
 
 ## How BearlyMail treats a green, an amber and a red email
 
-When you open or star a thread in BearlyMail, our own product, it drafts a reply, whichever lane the email belongs in. Choosing the lane is your job. (It is an email client that runs in the browser, for mailboxes on Gmail or Google Workspace, Microsoft 365 and Zoho Mail.) Here are the three examples from above.
+When you star a thread or press Reply in BearlyMail, our own product, it drafts an answer, whichever lane the email belongs in. Choosing the lane is your job. (It is an email client that runs in the browser, for mailboxes on Gmail or Google Workspace, Microsoft 365 and Zoho Mail.) Here are the three examples from above.
 
-**Green: the supplier who wants 3 p.m. on Thursday.** The draft is there under the email. Fix anything that doesn't sound like you and press send. Look at your calendar first, because BearlyMail doesn't check a reply against it.
+**Green: the supplier who wants 3 p.m. on Thursday.** Press Reply, and the draft is there under the email. Fix anything that doesn't sound like you and press send. If you have connected Google Calendar, a card on the email can tell you whether you're free then. If you haven't, look at your calendar first.
 
 **Amber: the client whose report is late.** Skip the suggestion, because it can't know what you have decided. Type the decision in a sentence instead ("data came on the 9th, report on the 16th, same fee, offer a call"), press Generate, and edit the result. When you press send, BearlyMail stops the email if the tone might land badly, or if a weekday doesn't match its date. You can overrule it. Promises and recipients are still yours to check, so it won't catch an offer of first results on Thursday.
 
@@ -209,7 +209,7 @@ When you open or star a thread in BearlyMail, our own product, it drafts a reply
 **Automatic replies.** There are two kinds, and you would have to set up either one:
 
 - **The auto-responder** confirms that an email has arrived, and the wording it comes with says that the reply is automated. You have to switch it on. Even then each reply waits as a draft, unless you choose automatic sending, which is limited to people you already know and to one reply per person in seven days. It can also add an answer from a Q&A list you have saved, if it is at least 70% confident. Keep prices and refunds off that list, or you have built a small Air Canada chatbot of your own.
-- **A workflow with an automatic reply** has no draft stage. It sends the wording you wrote to every email that matches, once per thread, from the moment you save it. Go through the six conditions above before you build one.
+- **A workflow with an automatic reply** has no draft stage. It sends the wording you wrote when a new email matches, once per thread, from the moment you save it. Go through the six conditions above before you build one.
 
 There is no undo send, so do the 30-second check first. There are no saved templates, so keep your standard weekly reply in Gmail or Outlook.
 

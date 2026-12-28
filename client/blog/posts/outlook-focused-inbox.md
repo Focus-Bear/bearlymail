@@ -201,17 +201,17 @@ Software that ranks every message is a separate type of tool. [AI Email Prioriti
 
 ## How BearlyMail sorts mail without a second tab
 
-Go back to the operations manager's Thursday. In BearlyMail her 58 messages wouldn't have been in a second tab, because there isn't one. BearlyMail is our own product, and it runs in the browser on top of Microsoft 365, Gmail or Google Workspace, or Zoho Mail. Every email gets a priority score, and the list runs from the highest down.
+Go back to the operations manager's Thursday. In BearlyMail her 58 messages wouldn't have been in a second tab, because there isn't one. BearlyMail is our own product, and it runs in the browser on top of Microsoft 365, Gmail or Google Workspace. Every email gets a priority score, and the list runs from the highest down.
 
-**Wes** is the hard one, since he has no history with her here either. But she can describe him before he writes. Under **Settings**, **Guide Our AI**, she lists what she's working on, "hiring a warehouse supervisor until March", and mail that relates to it scores higher. If one still comes out too low, she clicks the score, sees what went into it and corrects it. Focused Inbox lets you correct a result too, but Microsoft's page doesn't say what it went by.
+**Wes** is the hard one, since he has no history with her here either. But she can describe him before he writes. When she sets BearlyMail up, she names what she's working on, "hiring a warehouse supervisor until March", and mail that relates to it scores higher. If one still comes out too low, she clicks the score, sees what went into it and corrects it. Focused Inbox lets you correct a result too, but Microsoft's page doesn't say what it went by.
 
 **The declined card** is a matter of urgency. In the same place she describes what counts as urgent: "a payment that fails, an account about to lapse". An email that scores 75 or more is in her list within minutes. The rest waits for the next of two, three or four deliveries a day.
 
-**The customer at accounts@** needs a rule. Hers sends everything from that company's domain to a category called Clients, so it covers accounts@, support@ and whoever joins them next year. She stars the question about the delivery, and it moves to Action, the list of what she owes people.
+**The customer at accounts@** needs a category. Hers is called Clients and described as "anyone writing from that company", so it covers accounts@, support@ and whoever joins them next year. She stars the question about the delivery, and it moves to Action, the list of what she owes people.
 
 **The other 55** come sorted into categories, and she empties a category with **Archive All**. She never opens the shipping notices. Once she has cleared them that way a few times, BearlyMail asks whether it should archive them for her.
 
-A score is an opinion too, so the daily look stays. Triage, the list for new mail, opens on the high-priority part ("3 of 58"), and the rest is behind **Show all emails**.
+A score is an opinion too, so the daily look stays. Triage, the list for new mail, opens on the high-priority part ("3 of 58"), and the rest stays out of sight until she asks for it.
 
 If your five-minute test found nothing, stay where you are. Focused Inbox comes with your Outlook account, and it works in the phone app. BearlyMail has no phone app and no alerts, and it doesn't do shared mailboxes. If the test did find something, ask IT whether you may connect a work mailbox, then try ours for 7 days without a card. After that, Starter is $5 a month, and without a plan the AI still covers 100 emails a month.
 

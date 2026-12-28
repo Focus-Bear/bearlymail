@@ -131,7 +131,7 @@ Turning every message into a task gives you a second inbox. These rules keep the
 - **You are waiting for someone:** track it separately, as described in [how to track emails you're waiting on](/blog/track-emails-waiting-for-reply/).
 - **You might need it one day:** archive it and rely on search.
 
-> Some emails need an answer and no task. BearlyMail drafts a reply for each thread you open, so a two-minute email comes down to checking the draft, changing a line and pressing send. [Try BearlyMail free](/login)
+> Some emails need an answer and no task. Press Reply, and BearlyMail drafts one, so a two-minute email comes down to checking the draft, changing a line and pressing send. [Try BearlyMail free](/login)
 
 ## Write the task so you can start it
 
@@ -191,13 +191,13 @@ More setup help is in our [Outlook guides](/blog/category/outlook/).
 
 ## How BearlyMail helps you turn an email into a task
 
-First, who should stay where they are. BearlyMail, our own product, doesn't copy tasks to Microsoft To Do or Planner, so if your team plans its work there, use the methods above. You use BearlyMail in the browser, on top of your Microsoft 365, Gmail or Google Workspace, or Zoho Mail account, and it suits people whose to-do list is mostly email. The same jobs look like this in it:
+First, who should stay where they are. BearlyMail, our own product, doesn't copy tasks to Microsoft To Do or Planner, so if your team plans its work there, use the methods above. You use BearlyMail in the browser, on top of your Microsoft 365, Gmail or Google Workspace account, and it suits people whose to-do list is mostly email. The same jobs look like this in it:
 
 - **Instead of a flag, a star.** Star "RE: RE: Budget" and it moves out of Triage, where new mail lands, to a list called Action. In Outlook it shows as High importance.
 - **Instead of a new name, a line of your own.** The subject stays as it was. On the thread you add "Send Priya the revised travel budget by Thursday", or let the AI pull out what she asked for. An email with three requests gets three lines, and you don't retype any of them.
 - **Instead of My Day, an order.** The highest priority score is at the top of Action. You tell the AI which people and projects matter and what counts as urgent, and if it scores Priya too low, you click the number and correct it. That is Pausch's list sorted by priority, with the sorting done for you.
 - **Instead of a calendar block, a snooze.** Type "Wed 2pm" and the thread comes back on Wednesday at 2. It doesn't work with Outlook calendars, so if the hour needs protecting, block it there yourself.
-- **Instead of Assign Task, a forward.** Send the contract to Sam and set "Expect a reply within" to 3 days. The thread leaves your list. If Sam answers, it returns to Action, and if he doesn't, you will find it in Follow Up.
+- **Instead of Assign Task, a forward.** Send the contract to Sam and set "Expect a reply within" to 3 days. The thread leaves your list. Sam's answer arrives as a new email, and after the 3 days you will find the thread in Follow Up, so you can check that the job is done.
 
 When the budget has gone to Priya, press E and then Y. That archives her email in Outlook as well, so both halves are done from one place.
 

@@ -200,20 +200,20 @@ Open your inbox and find one email you cannot act on until a known date. Snooze 
 
 ## How BearlyMail snoozes an email and sends one later
 
-Our own product has a snooze and a **Schedule send** too. BearlyMail is an email client that runs in the browser, whether your mail is with Gmail or Google Workspace, Microsoft 365 or Zoho Mail. What's different is what surrounds the two buttons. Here are four emails from this article:
+Our own product has a snooze and a **Schedule send** too. BearlyMail is an email client that runs in the browser, whether your mail is with Gmail, Google Workspace or Microsoft 365. What's different is what surrounds the two buttons. Here are four emails from this article:
 
 | The email | What you do | What happens next |
 | --- | --- | --- |
-| A question you can answer after Thursday's meeting | Snooze it and type "Thu 2pm" | A preview shows when it will come back, before you confirm. Until then it's off your list |
-| The numbers you promised for Thursday | Send the holding reply with "I still need to take action" ticked | The thread stays in Action, your list of replies owed, highest priority first |
+| A question you can answer after Thursday's meeting | Star it, snooze it and type "Thu 2pm" | A preview shows when it will come back, before you confirm. Until then it's off your list |
+| The numbers you promised for Thursday | Star it, then send the holding reply with "I still need to take action" ticked | The thread stays in Action, your list of replies owed, highest priority first |
 | A reply you finished at 10 p.m. | Pick **Schedule send** for 8:30 the next morning | It goes out then. Until it does, you can cancel it |
-| A quote you ask for on Tuesday and need by Friday | Set "Expect a reply within" to 3 days as you send | If the supplier answers, the thread is back in Action. If not, it's in Follow Up, with the days that have passed |
+| A quote you ask for in a reply on Tuesday and need by Friday | Set "Expect a reply within" to 3 days before you send | If the supplier answers, the thread is in front of you again. If not, it's in Follow Up, with the days that have passed |
 
-The last row settles a question that Gmail's instructions leave open. You don't have to snooze what you've sent. An early answer still brings the thread back to Action, at the next delivery unless it's urgent. When it's time to chase, BearlyMail drafts the nudge for you to edit and send.
+The last row settles a question that Gmail's instructions leave open. You don't have to snooze what you've sent. An early answer still brings the thread back, at the next delivery unless it's urgent. When it's time to chase, open the thread and press Reply, and BearlyMail drafts the nudge for you to edit and send.
 
 It won't stop you from picking the same Monday for ten emails. When they return, they're at least in order of priority, so the customer's question should be above the webinar recording. And when you press send on an email with a day and a date in it, it compares the two. "Tuesday, March 10" is stopped if the 10th is a Wednesday.
 
-Three limits. Nothing buzzes when a snoozed email comes back, so you have to open BearlyMail to see it. The snooze shows up in Gmail, under a label called SnoozedBearlyMail, but not in Outlook or Zoho Mail. And there's no undo after you press send, so if short regrets are your problem, Gmail's 30 seconds are worth more to you.
+Three limits. Nothing buzzes when a snoozed email comes back, so you have to open BearlyMail to see it. The snooze shows up in Gmail, under a label called SnoozedBearlyMail, but not in Outlook. And there's no undo after you press send, so if short regrets are your problem, Gmail's 30 seconds are worth more to you.
 
 It's free to try for 7 days, with no card. After the trial, $5 a month covers 3,000 AI-processed emails. Pay nothing, and the AI still handles 100 a month.
 

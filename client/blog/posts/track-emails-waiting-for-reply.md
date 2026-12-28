@@ -116,7 +116,7 @@ The web version has the same menu for work and school accounts, and for Outlook.
 
 With a mailbox hosted by Microsoft, your flags also feed the [Flagged email](https://support.microsoft.com/en-us/todo/using-microsoft-to-do-with-flagged-email-from-outlook) list in Microsoft To Do. You can rename the task there ("Waiting: Priya, March figures") and give it a due date. Flags in a shared mailbox, such as a sales@ address, do not carry over. On an IMAP account, Outlook cannot set a due date on a flag, so use your calendar for the date.
 
-> A label stays on until you take it off, even when the answer came days ago. In BearlyMail an answered thread leaves the waiting list by itself and turns up in Action, your list of things to do. [Try BearlyMail free](/login)
+> A label stays on until you take it off, even when the answer came days ago. With Gmail or Microsoft 365, an answered thread leaves BearlyMail's waiting list by itself, and you see it again with your new mail. [Try BearlyMail free](/login)
 
 ## Which method should you use?
 
@@ -137,7 +137,7 @@ Labels and snoozes do not know whether you got an answer. Some tools do.
 - **Apple Mail on a Mac** can move a sent email back to the top of your inbox if nobody responds within three days. The setting is [Follow Up Suggestions](https://support.apple.com/guide/mail/mark-emails-to-revisit-later-mlhlp1052/16.0/mac/27), under **Mail**, **Settings**, **General**.
 - **Boomerang** adds response tracking and reminders if nobody replies, for Gmail and Outlook. The Gmail version has a [free plan](https://www.boomeranggmail.com/subscriptions.html) with 10 message credits a month.
 - **SaneBox** works on top of most providers and offers [reminders](https://www.sanebox.com/) when someone has not replied by a set time. It is a paid service.
-- **BearlyMail** is our own product, an email client for Gmail, Microsoft 365 and Zoho Mail. It keeps a list of threads that have gone past the reply time you set. Paid plans start at $5 a month, and [the last section](#a-tuesday-morning-check-in-bearlymail) goes through one check in it.
+- **BearlyMail** is our own product, an email client. With Gmail and Microsoft 365, it keeps a list of threads that have gone past the reply time you set. Paid plans start at $5 a month, and [the last section](#a-tuesday-morning-check-in-bearlymail) goes through one check in it.
 
 Plans and prices are from the time of writing (December 2026). Any add-on needs access to your mailbox, so find out what it can read, and whether your company allows it, before you connect it. [Email follow-up reminders](/blog/email-follow-up-reminders/) compares the paid tools in more detail.
 
@@ -190,17 +190,17 @@ Open your Sent folder and scroll back two weeks. Find up to three requests you s
 
 ## A Tuesday morning check in BearlyMail
 
-Here is the weekly check again, this time in BearlyMail, our own email client. It runs in a browser and shows the same Gmail, Google Workspace, Microsoft 365 or Zoho Mail account you sent those requests from. The list is the sample from the start of this article, and the day is Tuesday, April 6.
+Here is the weekly check again, this time in BearlyMail, our own email client. It runs in a browser and shows the same Gmail or Google Workspace account you sent those requests from. The list is the sample from the start of this article, and the day is Tuesday, April 6.
 
-You never had to write the list. When you sent each request last week, you filled in "Expect a reply within": "next Tuesday 8am" for Priya, "the 9th" for legal, "the 15th" for Lena.
+You never had to write the list. You sent each request last week as a reply in the thread it belongs to, and filled in "Expect a reply within": "next Tuesday 8am" for Priya, "the 9th" for legal, "the 15th" for Lena.
 
-**8:50.** You open Follow Up. Priya is there, and you can see how many days she has had. Marcus, legal, the supplier and Lena aren't, because their dates haven't come. Anyone who has answered isn't there either. Those threads are in Action, with the rest of your work.
+**8:50.** You open Follow Up. Priya is there, and you can see how many days ago she last wrote. Marcus, legal, the supplier and Lena aren't, because their dates haven't come. Anyone who has answered isn't there either. Those threads are in Action, with the rest of your work.
 
 **8:52.** What were you going to do if Priya was late? You put it in the thread's private note, which only you can see: "Message her, the board report goes out Thursday." That is the last column of the table.
 
 **8:53.** Now you pick one of the four endings.
 
-- **Chase it.** BearlyMail drafts a polite follow-up, and you cut it to three lines and send it. On a morning with several overdue threads, you can edit the drafts and send up to 20 together.
+- **Chase it.** Open the thread and press Reply. BearlyMail drafts a polite follow-up, and you cut it to three lines and send it.
 - **Move it.** Snooze the thread and type "Thu 9am".
 - **Hand it on.** Forward it to somebody in her team, with a reply time of its own.
 - **Drop it.** Archive the thread.

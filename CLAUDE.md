@@ -1014,15 +1014,15 @@ Run these after the last merge of `origin/main`.
 
 ```bash
 # Use Node 24 (.nvmrc): on Node 22 the server specs that load NestJS fail
-cd server && npm run build
-cd server && npm run lint   # rewrites files (--fix): commit what it changes
-cd server && npm test -- src/database/migration-timestamps.spec.ts src/database/entities/all-entities.spec.ts \
-  src/shared/email-intelligence/email-intelligence.boundary.spec.ts
-cd server && npm run build:lambda:prioritisation   # if you touched an entity, src/shared, src/llm or a service the Lambda uses
-cd client && npm run type-check && npm run lint && npm run check-translations && npm test
+(cd server && npm run build)
+(cd server && npm run lint)   # rewrites files (--fix): commit what it changes
+(cd server && npm test -- src/database/migration-timestamps.spec.ts src/database/entities/all-entities.spec.ts \
+  src/shared/email-intelligence/email-intelligence.boundary.spec.ts)
+(cd server && npm run build:lambda:prioritisation)   # if you touched an entity, src/shared, src/llm or a service the Lambda uses
+(cd client && npm run type-check && npm run lint && npm run check-translations && npm test)
 # any test that touches dates, once more outside UTC (the npm scripts force TZ=UTC):
-cd server && TZ=Australia/Perth NODE_OPTIONS=--experimental-vm-modules npx jest <path/to/spec>
-cd client && TZ=Australia/Perth npx vitest run <path/to/test>
+(cd server && TZ=Australia/Perth NODE_OPTIONS=--experimental-vm-modules npx jest <path/to/spec>)
+(cd client && TZ=Australia/Perth npx vitest run <path/to/test>)
 ```
 
 - **After a merge of main, look at what it added to code your branch moved or rewrote, and carry it over.** Git

@@ -104,10 +104,10 @@ export class IncrementalAnalysisService {
     });
 
     try {
-      // Jev answers first. This prompt only runs when Jev was not confident,
-      // and those are the hard cases, so it goes to Gemini (the promptfoo
-      // suite's model) rather than Nova Micro, the cheaper model Jev already
-      // matches on the easy ones.
+      // Jev answers first, and an unsure Jev means "recalculate" (the
+      // decision's `unsureOutput`). This prompt runs when Jev is unavailable,
+      // and in the background for the audit sample. It goes to Gemini (the
+      // promptfoo suite's model) rather than the cheaper Nova Micro.
       const response = await this.llmCoreService.generateText(
         {
           prompt: renderedPrompt,

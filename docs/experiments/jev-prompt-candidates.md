@@ -18,7 +18,7 @@ Call sites attach a typed `jevDecision` to their existing `LLMRequest`. `LLMCore
 | Custom exclusion rules | `EmailClassifierService.checkCustomExclusionRules` | confident exact rule or none | uncertain |
 | Category duplicate | `ProtoCategoriesService.matchAgainstFullList` (thinking pass only) | confident exact candidate or none; reasoning says it was Jev | uncertain |
 | Merge duplicate categories | `identifyDuplicateCategories` | every pair confidently not a duplicate | any duplicate pair (the model picks groups and the canonical name), or >14 categories |
-| Incremental priority | `IncrementalAnalysisService.checkIfRecalcNeeded` | confident recalc verdict, plus a confident urgency change when the recalc is skipped | uncertain |
+| Incremental priority | `IncrementalAnalysisService.checkIfRecalcNeeded` | confident recalc verdict, plus a confident urgency change when the recalc is skipped; uncertain → recalculate (see "Incremental priority threshold" below) | only when Jev is unavailable |
 | Phishing | `LlmSummarizationService.checkPhishingOnly` (primary check only) | confidently legitimate (threshold 0.9) | phishing or unsure → Nova → Gemini confirmation writes the banner reason |
 | Priority scores | `PriorityAnalysisService.analyzePriority` (`prioritise-email.md`) | confident newsletter verdict, urgency and (when the user has goals) goal alignment; explanations say they are Jev verdicts | any uncertain answer → the prioritise-email prompt. Jev also replaces the local model here (see `local-models/README.md`) |
 
@@ -352,6 +352,8 @@ filter @message like "[JEV-ANSWER-METRICS]"
 
 An unneeded recalculation costs one model call; a wrongly skipped one leaves a stale score, and the only one seen was at confidence 0.06. Where both sides skipped at 0.6 or above (174 answers), the urgency deltas were never more than 7 points apart. Nova is not ground truth, and accepted answers are still not re-checked, so re-run the band query below after the change to confirm the 0.6–0.8 band keeps behaving once it stops being logged as below-threshold.
 
+**Unsure answers (2026-12-26).** An answer below 0.6 recalculates the thread instead of asking Gemini (`unsureOutput` in `jev-decisions/priority-and-tools.decisions.ts`), because Gemini said "recalculate" on 123 of 160 of them (18 to 25 December 2026). A 10% sample (`JEV_ACCEPTED_AUDIT`) still runs Gemini in the background, so this decision keeps writing `outcome=below_threshold` lines, at a tenth of the volume.
+
 A rule is worth adopting when its extra accepts (the `below_threshold` rows it now passes) show high agreement on the shadow line in the same bands. Filter on `outcome=below_threshold` for this; the `outcome=accepted` rows come from the audit below. The doc comments on `JEV_ANSWER_METRICS_LOG_TAG` and `JEV_DECISION_SHADOW_LOG_TAG` (`jev-decisions/jev-decision-shadow.ts`) hold more queries: which answer blocks acceptance, and agreement by documented-confidence band.
 
 ## Cost-driven rollout: per-task switches (2026-12-11)
@@ -366,7 +368,7 @@ A rule is worth adopting when its extra accepts (the `below_threshold` rows it n
 [JEV-ROUTE] decision=detect-meeting-proposal operation=detect_meeting_proposal answered_by=jev jev=accepted jev_ms=241 jev_cost_usd=0.000160 fallback_ms=none
 ```
 
-`jev` is `accepted`, `below_threshold`, `needs_generation`, `error` or `skipped` (not asked). `answered_by` is `jev`, the fallback provider, or `none` when the fallback threw. The fallback's cost is on its own token_usage row (same operation, its own model), so the Token Usage dashboard shows each task's spend split by engine. The query is in `jev-decisions/jev-route-log.ts`.
+`jev` is `accepted`, `below_threshold`, `unsure_default` (Jev was unsure and the decision's `unsureOutput` answered), `needs_generation`, `error` or `skipped` (not asked). `answered_by` is `jev`, the fallback provider, or `none` when the fallback threw. The fallback's cost is on its own token_usage row (same operation, its own model), so the Token Usage dashboard shows each task's spend split by engine. The query is in `jev-decisions/jev-route-log.ts`.
 
 **New decisions (opt-in until 2026-12-12, now on).**
 

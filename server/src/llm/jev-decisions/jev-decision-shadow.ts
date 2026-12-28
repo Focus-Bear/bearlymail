@@ -51,7 +51,8 @@ export const JEV_ANSWER_METRICS_LOG_TAG = "[JEV-ANSWER-METRICS]";
  * fallback's, decision-specific `agreed` flags (`agreed` = the outcome would
  * have been materially the same), the same per-answer metrics as
  * `[JEV-ANSWER-METRICS]`, then `outcome`. `outcome=below_threshold`: Jev was
- * not trusted and the fallback decided; agreement per band of any metric is
+ * not trusted and the fallback decided, or a sample (JEV_ACCEPTED_AUDIT) ran
+ * it behind the decision's `unsureOutput`; agreement per band of any metric is
  * the accuracy estimate for accepting that band. `outcome=accepted`: Jev's
  * answer was used and a sample (JEV_ACCEPTED_AUDIT) re-ran the fallback in the
  * background; agreement is the accuracy of the answers BearlyMail applies.

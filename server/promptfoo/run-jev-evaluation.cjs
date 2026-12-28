@@ -14,7 +14,7 @@ const {
   EVALUATION_SUITES,
   ROUTED_SUITES,
 } = require("./providers/jev-decision-plan.cjs");
-const { JEV, JEV_DECISIONS } = require("../src/constants/jev.constants");
+const { JEV } = require("../src/constants/jev.constants");
 const {
   caseIndexOf,
   readAcceptedCases,
@@ -95,7 +95,7 @@ function reportPriorityDetection(rows, decisionLog) {
   if (mode !== "jev") return;
   process.stdout.write(
     formatDetection(
-      `jev, cases production accepts (confidence >= ${JEV_DECISIONS.STANDARD_MIN_CONFIDENCE})`,
+      "jev, cases production accepts",
       highPriorityDetection(
         rows.filter((row) => accepted.has(caseIndexOf(row.testCase))),
       ),

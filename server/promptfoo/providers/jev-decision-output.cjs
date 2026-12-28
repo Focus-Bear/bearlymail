@@ -3,6 +3,9 @@ const { JEV_DECISIONS } = require("../../src/constants/jev.constants");
 const {
   jevAnswerConfidence: confidence,
 } = require("../../src/llm/jev-decisions/jev-answer.helpers");
+const {
+  isAnswerTrusted,
+} = require("../../src/llm/jev-decisions/jev-answer-gate");
 const yes = (answer) => answer.noul >= EVALUATION.YES;
 const verdictText = (value) =>
   `Jev decision: ${value}. No generated explanation.`;
@@ -10,8 +13,8 @@ function composeProduction(plan, answers) {
   const outcome = plan.definition.compose(plan.input, answers);
   return {
     ...outcome,
-    uncertain: outcome.usedKeys.some(
-      (key) => confidence(answers[key]) < plan.definition.minConfidence,
+    uncertain: !outcome.usedKeys.every((key) =>
+      isAnswerTrusted(key, answers[key], plan.definition),
     ),
   };
 }

@@ -26,6 +26,11 @@ describe("isAnswerTrusted", () => {
     expect(isAnswerTrusted("urgency", answer, SETTINGS)).toBe(false);
   });
 
+  it("distrusts a gated Score without probability on any level", () => {
+    const answer = scoreAnswer({ "0": 0, "1": 0, "2": 0, "3": 0, "4": 0 });
+    expect(isAnswerTrusted("urgency", answer, SETTINGS)).toBe(false);
+  });
+
   it("judges an ungated Score on documented confidence", () => {
     const answer = scoreAnswer({ "0": 0, "1": 0, "2": 0.5, "3": 0.5, "4": 0 });
     expect(isAnswerTrusted("goal", answer, SETTINGS)).toBe(false);

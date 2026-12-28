@@ -49,7 +49,8 @@ new email persisted (email-lifecycle.service.ts)
         ▼ (not confident / disabled)
   3. JEV → LLM    priority-analysis.service.ts → llm-priority-result.service.ts
                     urgency + goal alignment are scored by Jev first
-                    (PRIORITY_SCORES decision, ≥0.8 confidence); uncertain
+                    (PRIORITY_SCORES decision; when an answer is accepted is
+                    in experiments/jev-prompt-candidates.md); uncertain
                     or failed answers run the prioritise-email prompt
                     categories are presented as `"Name" [id: <categoryKey>]`
                     (shortlisted first by CategoryShortlistService when the

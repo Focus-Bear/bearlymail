@@ -175,7 +175,12 @@ test("priority skips goal alignment when the user has no goals or current work",
   const plan = createPlan("prioritise-email-prompts", vars, "test");
   assert.equal(plan.questions.goalAlignmentScore, undefined);
   const result = compose(plan, {
-    urgencyScore: { type: "score", score: 2, confidence: 1 },
+    urgencyScore: {
+      type: "score",
+      score: 2,
+      confidence: 1,
+      probabilities: { 2: 1 },
+    },
     newsletter: noul(0),
   });
   assert.equal(result.output.result.goalAlignmentScore, 0);
@@ -186,6 +191,31 @@ test("priority skips goal alignment when the user has no goals or current work",
     "test",
   );
   assert.ok(withGoals.questions.goalAlignmentScore);
+});
+
+test("a routed decision is accepted by the rule production applies to it", () => {
+  const plan = createPlan(
+    "prioritise-email-prompts",
+    { emailCategories: '1. "Work"' },
+    "test",
+  );
+  const isUncertain = (levelProbabilities, newsletter) =>
+    compose(plan, {
+      urgencyScore: {
+        type: "score",
+        score: 2,
+        confidence: Math.max(...levelProbabilities),
+        probabilities: { ...levelProbabilities },
+      },
+      newsletter: noul(newsletter),
+    }).uncertain;
+  // Priority scores are accepted on spread: neighbouring levels are close
+  // together, the two ends of the scale are not. Both answers read as 0.5.
+  assert.equal(isUncertain([0, 0, 0.5, 0.5, 0], 0), false);
+  assert.equal(isUncertain([0.5, 0, 0, 0, 0.5], 0), true);
+  // 0.6 confidence is enough for "not a newsletter", not for "newsletter".
+  assert.equal(isUncertain([0, 0, 1, 0, 0], 0.2), false);
+  assert.equal(isUncertain([0, 0, 1, 0, 0], 0.8), true);
 });
 
 test("the acceptance gate reads back exactly the cases the provider accepted", () => {

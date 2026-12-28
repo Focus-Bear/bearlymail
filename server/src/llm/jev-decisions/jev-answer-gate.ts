@@ -9,6 +9,11 @@ type GateSettings = Pick<
   "minConfidence" | "scoreSpreadGate" | "noAnswerMinConfidence"
 >;
 
+/** Without probability on any level the spread is 0 too, but Jev said nothing. */
+function hasProbability(probabilities: Record<string, number>): boolean {
+  return Object.values(probabilities).some((probability) => probability > 0);
+}
+
 /**
  * Whether one answer is certain enough to use without the LLM fallback: a
  * spread-gated Score answer on its standard deviation in points, a yes/no
@@ -23,8 +28,9 @@ export function isAnswerTrusted(
   const levels = scoreSpreadGate?.levels[key];
   if (levels && answer.type === JEV_QUESTION_TYPES.SCORE)
     return (
+      hasProbability(answer.probabilities) &&
       scoreSpread(answer.probabilities, levels) <=
-      scoreSpreadGate.maxSpreadPoints
+        scoreSpreadGate.maxSpreadPoints
     );
   const noBar = noAnswerMinConfidence?.[key];
   const isNo = answer.type === JEV_QUESTION_TYPES.NOUL && !isYes(answer);

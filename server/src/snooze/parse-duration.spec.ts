@@ -287,6 +287,14 @@ describe("parse-duration", () => {
         ["el viernes a las 9 de la mañana", "es", new Date(2026, 4, 29, 9)],
         ["hoy a las 11:30 de la mañana", "es", new Date(2026, 4, 26, 11, 30)],
         ["el 5 de junio a las 9 de la manana", "es", new Date(2026, 5, 5, 9)],
+        ["el lunes 15 por la mañana", "es", new Date(2026, 5, 15, 8)],
+        ["el 15 por la mañana", "es", new Date(2026, 5, 15, 8)],
+        ["el 15 a las 9 de la mañana", "es", new Date(2026, 5, 15, 9)],
+        ["viernes 10 de la mañana", "es", new Date(2026, 4, 29, 10)],
+        ["viernes 17 h", "es", new Date(2026, 4, 29, 17)],
+        ["el viernes a las 17:30h", "es", new Date(2026, 4, 29, 17, 30)],
+        ["mañana a las 17h", "es", new Date(2026, 4, 27, 17)],
+        ["el 15 a las 17 horas", "es", new Date(2026, 5, 15, 17)],
       ])("puts '%s' (%s) on the day it names", (text, locale, expected) => {
         expect(parseDurationToDate(text, now, locale)).toEqual(expected);
       });
@@ -313,6 +321,9 @@ describe("parse-duration", () => {
         ["en una semana a partir de mañana", "es"],
         ["el 5 de junio por la mañana a las 9", "es"],
         ["el viernes a la medianoche", "es"],
+        ["lunes 15 por la tarde", "es"],
+        ["día 15 por la tarde", "es"],
+        ["viernes 13", "es"],
         // chrono finds nothing in the last word, which must not count as reading "undefined".
         ["the 15th undefined", "en"],
       ])("does not guess the day of '%s' (%s)", (text, locale) => {

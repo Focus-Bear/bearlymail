@@ -42,6 +42,12 @@ const DAY_CHANGING_REGEX = /\b(?:days|weeks?|fortnight|months?|dias|semanas?|mes
 // the server parser (server/src/snooze/parse-duration.ts).
 const DAY_OF_MONTH_REGEX =
   /^(?:on\s+)?(the\s+|(?:el\s+)?dia\s+|el\s+)?(?:([a-z]+),?\s+(the\s+)?)?(\d{1,2})(st|nd|rd|th)?(?:,?\s+(.+))?$/;
+/**
+ * A Spanish day of the month. chrono takes the 15 of "lunes 15 por la tarde" as an hour,
+ * but it is one only in "viernes 10 de la mañana", "viernes 17 h" or "viernes 9 am".
+ */
+const SPANISH_DAY_REGEX =
+  /\b(?:el|dia|dom|lun|mar|mie|jue|vie|sab)[a-z]*,? \d{1,2}\b(?![:.]\d| (?:h|hs|hrs|horas?|[ap]\.? ?m|de la|del)\b)/;
 const MIN_DAY_OF_MONTH = 1;
 const MAX_DAY_OF_MONTH = 31;
 /** Months to look ahead for a day that exists (e.g. "31st" typed in April). */
@@ -150,7 +156,9 @@ function parseDayOfMonth(text: string, now: Date, dayNames: string[], parser: ch
   if (!isDate) {
     return null;
   }
-  const time = timeText ? parseClockTime(timeText, now, parser) : DEFAULT_SNOOZE_TIME;
+  // "el 15 por la mañana", "el 15 a las 9 de la mañana". But "viernes 10 de la mañana" is a time.
+  const clockTime = timeText?.replace(/^por la manana ?| (?:de|por) la manana$/, '');
+  const time = clockTime ? parseClockTime(clockTime, now, parser) : DEFAULT_SNOOZE_TIME;
   if (!time) {
     return null;
   }
@@ -281,12 +289,14 @@ const isGuess = (date: Date, text: string, [result, ...others]: chrono.ParsedRes
   // "Monday next" is the coming Monday, "Monday after next" isn't.
   const isAfterNext = text.includes('after next') && skipped.includes('next');
   const [, day] = skipped.match(/^(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?$/) ?? [];
-  const isNumberMissed = /\d/.test(skipped) && Number(day) !== date.getDate();
+  const isNumberWrong = /\d/.test(skipped)
+    ? Number(day) !== date.getDate()
+    : SPANISH_DAY_REGEX.test(deaccent(text));
   return (
     isAfterNext ||
     DAY_CHANGING_REGEX.test(skipped) ||
     others.some(other => !isMorning(other, text) && namesOtherDay(other, date)) ||
-    (isNumberMissed && !result.start.isCertain('day'))
+    (isNumberWrong && !result.start.isCertain('day'))
   );
 };
 
@@ -304,7 +314,11 @@ export function parseDurationToDate(
   if (!trimmed) {
     return null;
   }
-  const normalized = trimmed.replace(ALIAS_REGEX, match => WORD_ALIASES[match] ?? match);
+  const normalized = trimmed
+    .replace(ALIAS_REGEX, match => WORD_ALIASES[match] ?? match)
+    // chrono reads only the 17 of "17:30h" and nothing of "a las 17h".
+    .replace(/(:\d{2})h(?:r?s)?\b/g, '$1 h')
+    .replace(/\b(at|a las?) (\d{1,2}) ?h(?:r?s|oras?)?\b/g, '$1 $2:00');
 
   const base = baseLocale(locale);
   const dayNames = DAY_NAMES_BY_LOCALE[base] ?? DAY_NAMES_BY_LOCALE.en;

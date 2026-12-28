@@ -27,6 +27,7 @@ module.exports = class JevDecisionProvider {
       recordDecision(
         context.test,
         !result.generationRequired && !result.uncertain,
+        response.answers,
       );
       return {
         output: JSON.stringify(result.output),

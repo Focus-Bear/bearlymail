@@ -7,25 +7,36 @@ const CASE_INDEX_KEY = "jevCaseIndex";
 
 const caseIndexOf = (testCase) => testCase?.metadata?.[CASE_INDEX_KEY];
 
-function recordDecision(testCase, accepted) {
+function recordDecision(testCase, accepted, answers) {
   const log = process.env.JEV_EVAL_DECISION_LOG;
   if (log)
     fs.appendFileSync(
       log,
-      `${JSON.stringify({ caseIndex: caseIndexOf(testCase), accepted })}\n`,
+      `${JSON.stringify({ caseIndex: caseIndexOf(testCase), accepted, answers })}\n`,
     );
 }
 
+function readDecisions(log) {
+  if (!fs.existsSync(log)) return [];
+  return fs
+    .readFileSync(log, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+}
+
 function readAcceptedCases(log) {
-  if (!fs.existsSync(log)) return new Set();
   return new Set(
-    fs
-      .readFileSync(log, "utf8")
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => JSON.parse(line))
+    readDecisions(log)
       .filter((decision) => decision.accepted)
       .map((decision) => decision.caseIndex),
+  );
+}
+
+/** What Jev answered in each case, so a failed check shows how far off it was. */
+function readAnswers(log) {
+  return new Map(
+    readDecisions(log).map(({ caseIndex, answers }) => [caseIndex, answers]),
   );
 }
 
@@ -34,4 +45,5 @@ module.exports = {
   caseIndexOf,
   recordDecision,
   readAcceptedCases,
+  readAnswers,
 };

@@ -18,6 +18,7 @@ const { JEV } = require("../src/constants/jev.constants");
 const {
   caseIndexOf,
   readAcceptedCases,
+  readAnswers,
 } = require("./providers/jev-decision-log.cjs");
 const {
   PRIORITY_SUITE,
@@ -128,9 +129,11 @@ function evaluateSuite(suite) {
   process.stdout.write(
     `${suite}: ${acceptedRows.length - wrong.length}/${acceptedRows.length} Jev-accepted correct, ${rows.length - acceptedRows.length} deferred to the LLM, ${errors} errors\n`,
   );
+  const answers = readAnswers(decisionLog);
   for (const row of wrong)
     process.stdout.write(
-      `  ✗ accepted but wrong: ${row.testCase?.description || JSON.stringify(row.vars)}\n`,
+      `  ✗ accepted but wrong: ${row.testCase?.description || JSON.stringify(row.vars)}\n` +
+        `    Jev answered: ${JSON.stringify(answers.get(caseIndexOf(row.testCase)))}\n`,
     );
   return wrong.length > 0 || errors > 0 || !rows.length;
 }

@@ -226,14 +226,17 @@ test("the acceptance gate reads back exactly the cases the provider accepted", (
     CASE_INDEX_KEY,
     recordDecision,
     readAcceptedCases,
+    readAnswers,
   } = require("./jev-decision-log.cjs");
   const log = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "jev-")), "d");
   const previous = process.env.JEV_EVAL_DECISION_LOG;
   process.env.JEV_EVAL_DECISION_LOG = log;
   try {
-    recordDecision({ metadata: { [CASE_INDEX_KEY]: 0 } }, true);
+    const answers = { isOptOut: noul(0.97) };
+    recordDecision({ metadata: { [CASE_INDEX_KEY]: 0 } }, true, answers);
     recordDecision({ metadata: { [CASE_INDEX_KEY]: 1 } }, false);
     assert.deepEqual([...readAcceptedCases(log)], [0]);
+    assert.deepEqual(readAnswers(log).get(0), answers);
   } finally {
     if (previous === undefined) delete process.env.JEV_EVAL_DECISION_LOG;
     else process.env.JEV_EVAL_DECISION_LOG = previous;

@@ -10,13 +10,6 @@ import { cleanEmailForThread } from "../llm/email-content-cleaner";
 import { LLMService } from "../llm/llm.service";
 import { LLM_OP_MATCH_SUMMARIZATION_RULE } from "../llm/llm-operations";
 import { logWarn } from "../utils/logger";
-import {
-  EMPTY_PHISHING_SIGNALS,
-  extractPhishingSignals,
-  mergePhishingSignalSets,
-  PhishingEmailContext,
-  PhishingSignals,
-} from "./phishing-detection.service";
 import { EmailWithHtmlBody, SummaryDebugInfo } from "./summarization.types";
 
 /**
@@ -61,39 +54,6 @@ export function buildPhishingCacheKey(
 ): string {
   const partLen = QUERY_LIMITS.PHISHING_CACHE_KEY_PART_LENGTH;
   return `${(from ?? "").slice(0, partLen)}::${(subject ?? "").slice(0, partLen)}`;
-}
-
-/** The email fields the phishing signals are derived from. */
-export type PhishingContextEmail = PhishingEmailContext & {
-  from?: string;
-  body?: string | null;
-};
-
-/**
- * Derive combined phishing signals from all emails in a thread.
- * These signals are passed as context to the LLM; only when the deterministic
- * pre-checks' red flags combine (`deterministicVerdict`) do they decide alone.
- */
-export function buildPhishingContext(
-  allThreadEmails: PhishingContextEmail[],
-): {
-  phishingSignals: PhishingSignals;
-} {
-  const phishingSignals = allThreadEmails.reduce(
-    (merged, threadEmail) =>
-      mergePhishingSignalSets(
-        merged,
-        extractPhishingSignals(threadEmail.from, threadEmail.body ?? "", {
-          fromName: threadEmail.fromName,
-          replyTo: threadEmail.replyTo,
-          subject: threadEmail.subject,
-          htmlBody: threadEmail.htmlBody,
-          senderAuthResults: threadEmail.senderAuthResults,
-        }),
-      ),
-    EMPTY_PHISHING_SIGNALS,
-  );
-  return { phishingSignals };
 }
 
 /**

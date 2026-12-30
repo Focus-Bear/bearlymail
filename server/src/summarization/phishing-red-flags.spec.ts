@@ -25,7 +25,15 @@ import {
   findSecurityLures,
   registeredDomainOf,
 } from "./phishing-red-flags";
-import { buildPhishingContext } from "./summarization.helpers";
+import {
+  buildPhishingCheckInput,
+  PhishingThreadEmail,
+} from "./phishing-thread-input";
+
+// None of the fixtures is the inbox owner's own mail.
+const INBOX_OWNER = "inbox-owner@example.test";
+const checkInputFor = (emails: PhishingThreadEmail[]) =>
+  buildPhishingCheckInput(emails, INBOX_OWNER);
 
 const sendgridImpersonation = {
   from: SENDGRID_IMPERSONATION.from,
@@ -40,7 +48,7 @@ const sendgridImpersonation = {
 
 describe("phishing pre-checks — SendGrid impersonation regression", () => {
   it("flags the email even though SPF/DKIM/DMARC all pass for the sender's own domain", () => {
-    const { phishingSignals } = buildPhishingContext([sendgridImpersonation]);
+    const { phishingSignals } = checkInputFor([sendgridImpersonation]);
 
     expect(phishingSignals.senderAuthSummary).toBe(
       "spf=pass, dkim=pass, dmarc=pass",
@@ -61,7 +69,7 @@ describe("phishing pre-checks — SendGrid impersonation regression", () => {
   });
 
   it("reads the link domains from the HTML body, where an HTML-only email keeps them", () => {
-    const { phishingSignals } = buildPhishingContext([sendgridImpersonation]);
+    const { phishingSignals } = checkInputFor([sendgridImpersonation]);
     expect(phishingSignals.linkedDomains).toEqual([
       "u00000000.ct.sendgrid.net",
     ]);
@@ -100,13 +108,13 @@ describe("phishing pre-checks — legitimate controls stay unflagged", () => {
       GENUINE_POSTMARK_USE_CASE_REQUEST,
     ],
   ])("%s has no red flags and no verdict", (_label, email) => {
-    const { phishingSignals } = buildPhishingContext([email]);
+    const { phishingSignals } = checkInputFor([email]);
     expect(phishingSignals.redFlags).toEqual([]);
     expect(phishingSignals.deterministicVerdict).toBeNull();
   });
 
   it("a reseller naming a partner brand is a red flag for the model, not a verdict", () => {
-    const { phishingSignals } = buildPhishingContext([BRAND_PARTNER_MARKETING]);
+    const { phishingSignals } = checkInputFor([BRAND_PARTNER_MARKETING]);
     expect(phishingSignals.redFlags).toEqual([
       PHISHING_RED_FLAGS.BRAND_IMPERSONATION,
     ]);
@@ -116,7 +124,7 @@ describe("phishing pre-checks — legitimate controls stay unflagged", () => {
 
 describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-24-28, 24 Nov)", () => {
   it("decides high confidence on the 'confirm your industry to resume sending' lure", () => {
-    const { phishingSignals } = buildPhishingContext([
+    const { phishingSignals } = checkInputFor([
       SENDGRID_INDUSTRY_CONFIRMATION_LURE,
     ]);
     expect(phishingSignals.deterministicVerdict).toEqual({
@@ -135,7 +143,7 @@ describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-
   });
 
   it("counts an unquoted href as a link", () => {
-    const { phishingSignals } = buildPhishingContext([
+    const { phishingSignals } = checkInputFor([
       {
         ...SENDGRID_INDUSTRY_CONFIRMATION_LURE,
         htmlBody:
@@ -146,7 +154,7 @@ describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-
   });
 
   it("does not count the DOCTYPE or xmlns URL as a link", () => {
-    const { phishingSignals } = buildPhishingContext([
+    const { phishingSignals } = checkInputFor([
       SENDGRID_INDUSTRY_CONFIRMATION_LURE,
     ]);
     expect(phishingSignals.offBrandLinkDomains).toEqual([]);
@@ -156,7 +164,7 @@ describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-
   });
 
   it("decides on a compliance hold and a details request with no 'paused' wording", () => {
-    const { phishingSignals } = buildPhishingContext([MAILGUN_COMPLIANCE_LURE]);
+    const { phishingSignals } = checkInputFor([MAILGUN_COMPLIANCE_LURE]);
     expect(phishingSignals.accountThreats).toEqual([
       "a compliance or verification hold",
       "business details required to keep sending",
@@ -195,16 +203,14 @@ describe("phishing pre-checks — sending-platform hold pretexts (2026-11-20_16-
   });
 
   it("leaves a brand partner's compliance newsletter to the model", () => {
-    const { phishingSignals } = buildPhishingContext([COMPLIANCE_NEWSLETTER]);
+    const { phishingSignals } = checkInputFor([COMPLIANCE_NEWSLETTER]);
     expect(phishingSignals.accountThreats).toEqual([]);
     expect(phishingSignals.deterministicVerdict).toBeNull();
   });
 });
 
 describe("phishing pre-checks — SendGrid support-chat pretext regression (2026-11-20_16-24-28)", () => {
-  const { phishingSignals } = buildPhishingContext([
-    SENDGRID_SUPPORT_CHAT_LURE,
-  ]);
+  const { phishingSignals } = checkInputFor([SENDGRID_SUPPORT_CHAT_LURE]);
 
   it("decides high confidence although there is no threat and auth passes", () => {
     expect(phishingSignals.accountThreats).toEqual([]);
@@ -340,9 +346,7 @@ describe("phishing pre-checks — SendGrid support-chat pretext regression (2026
 });
 
 describe("phishing pre-checks — calendar reply through a Cisco gateway (2026-12-07_11-40-29)", () => {
-  const { phishingSignals } = buildPhishingContext([
-    CALENDAR_REPLY_VIA_CISCO_GATEWAY,
-  ]);
+  const { phishingSignals } = checkInputFor([CALENDAR_REPLY_VIA_CISCO_GATEWAY]);
 
   it("finds no disguised link: every wrapped link opens what its text shows", () => {
     expect(phishingSignals.linkTextMismatches).toEqual([]);

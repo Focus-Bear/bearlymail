@@ -2,10 +2,12 @@ import { Injectable, Logger } from "@nestjs/common";
 
 import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { RATIOS } from "../constants/percentages";
+import { PHISHING_THREAD_MESSAGE_PREFIX } from "../constants/phishing.constants";
 import { QUERY_LIMITS } from "../constants/query-limits";
 import { StructuralError } from "../errors/structural-error";
 import { unwrapLinksInText } from "../summarization/link-unwrap";
 import {
+  PhishingCheckInput,
   PhishingLLMResult,
   PhishingSignals,
   validatePhishingConfidence,
@@ -34,6 +36,10 @@ import {
   SUMMARY_TYPES,
   SummaryType,
 } from "./prompts";
+
+/** Tells the phishing check what a prepared thread body holds (and what it doesn't). */
+const PHISHING_THREAD_CONTEXT_NOTE =
+  "This is an email thread. Only the messages other people wrote are shown, newest first: the user's own messages and the text quoted from earlier messages have been removed.";
 
 /** Fields the structured summary prompts return besides the phishing verdict. */
 export interface StructuredSummary {
@@ -157,7 +163,7 @@ export class LLMSummarizationService {
     emailBody: string,
     emailSubject: string,
     summaryType: SummaryType,
-    phishingSignals: PhishingSignals,
+    phishingInput: PhishingCheckInput,
     provider?: LLMProvider,
     userId?: string,
     isUserSender: boolean = false,
@@ -204,7 +210,7 @@ export class LLMSummarizationService {
     // Run the summary and the dedicated phishing check as separate focused
     // prompts (see checkPhishingOnly); the summary's static system block is
     // identical for every call, so it is cached provider-side.
-    const [response, dedicatedPhishing] = await Promise.all([
+    const [response, phishing] = await Promise.all([
       this.generateText(
         {
           prompt,
@@ -220,26 +226,15 @@ export class LLMSummarizationService {
         userId,
         LLM_OP_SUMMARIZE_EMAIL_WITH_PHISHING,
       ),
-      this.checkPhishingOnly(
-        emailBody,
+      this.checkAndConfirmPhishing({
+        phishingInput,
         emailSubject,
-        phishingSignals,
         provider,
         userId,
-      ),
+      }),
     ]);
 
-    return {
-      ...this.parseStructuredSummary(response),
-      phishing: await this.confirmPhishingVerdict({
-        verdict: dedicatedPhishing,
-        emailBody,
-        emailSubject,
-        phishingSignals,
-        primaryProvider: provider,
-        userId,
-      }),
-    };
+    return { ...this.parseStructuredSummary(response), phishing };
   }
 
   /**
@@ -356,7 +351,7 @@ export class LLMSummarizationService {
     emailBody: string,
     emailSubject: string,
     customPrompt: string,
-    phishingSignals: PhishingSignals,
+    phishingInput: PhishingCheckInput,
     isThread: boolean,
     totalMessageCount: number,
     provider?: LLMProvider,
@@ -384,7 +379,7 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
     // Dedicated phishing check runs alongside the custom summary — this is the
     // path where a combined prompt over-flagged legitimate newsletters, so the
     // focused check-phishing-only prompt is the only phishing judge.
-    const [response, dedicatedPhishing] = await Promise.all([
+    const [response, phishing] = await Promise.all([
       this.generateText(
         {
           prompt: fullPrompt,
@@ -400,26 +395,15 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
         userId,
         LLM_OP_SUMMARIZE_EMAIL_WITH_PHISHING,
       ),
-      this.checkPhishingOnly(
-        emailBody,
+      this.checkAndConfirmPhishing({
+        phishingInput,
         emailSubject,
-        phishingSignals,
         provider,
         userId,
-      ),
+      }),
     ]);
 
-    return {
-      ...this.parseStructuredSummary(response),
-      phishing: await this.confirmPhishingVerdict({
-        verdict: dedicatedPhishing,
-        emailBody,
-        emailSubject,
-        phishingSignals,
-        primaryProvider: provider,
-        userId,
-      }),
-    };
+    return { ...this.parseStructuredSummary(response), phishing };
   }
 
   /** Resolve the structured summary prompt for a summary type (custom is rejected). */
@@ -456,20 +440,20 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
    * parsed: "no verdict", so a verdict stored earlier is kept, not cleared.
    */
   /**
-   * The dedicated phishing check and its confirmation on their own, for mail
-   * that doesn't get a full summary (incremental updates, or a check run on
-   * demand). Same meaning as the full path: null is legitimate, undefined is
-   * no verdict.
+   * The dedicated phishing check and its confirmation, run alongside a full
+   * summary or on their own for mail that doesn't get one (incremental
+   * updates, or a check run on demand): null is legitimate, undefined is no
+   * verdict. A thread nobody but the user wrote in has nothing to judge.
    */
   async checkAndConfirmPhishing(options: {
-    emailBody: string;
+    phishingInput: PhishingCheckInput;
     emailSubject: string;
-    phishingSignals: PhishingSignals;
     provider?: LLMProvider;
     userId?: string;
   }): Promise<PhishingLLMResult | null | undefined> {
-    const { emailBody, emailSubject, phishingSignals, provider, userId } =
-      options;
+    const { phishingInput, emailSubject, provider, userId } = options;
+    const { emailBody, phishingSignals } = phishingInput;
+    if (emailBody === null) return null;
     const verdict = await this.checkPhishingOnly(
       emailBody,
       emailSubject,
@@ -543,19 +527,22 @@ SENTIMENT: Score from -1.0 (very negative/threatening) to 0 (neutral) to 1.0 (ve
       return { ok: false, verdict: null };
     }
 
-    const isThread =
-      emailBody.includes("[Message") && emailBody.includes("---");
-    const cleanedBody = cleanEmailContent(
-      unwrapLinksInText(emailBody),
-      null,
-      QUERY_LIMITS.LLM_BODY_PREVIEW_LENGTH,
-    );
+    // A prepared thread is already cleaned message by message; cleaning it
+    // again as one email would cut it at the first sign-off ("Thanks,") or
+    // separator line, leaving the model only the oldest message.
+    const isThread = emailBody.startsWith(PHISHING_THREAD_MESSAGE_PREFIX);
+    const unwrappedBody = unwrapLinksInText(emailBody);
+    const cleanedBody = isThread
+      ? unwrappedBody.slice(0, QUERY_LIMITS.LLM_BODY_PREVIEW_LENGTH)
+      : cleanEmailContent(
+          unwrappedBody,
+          null,
+          QUERY_LIMITS.LLM_BODY_PREVIEW_LENGTH,
+        );
 
     const prompt = renderPrompt(promptConfig.prompt || "", {
       subject: emailSubject,
-      contextNote: isThread
-        ? "This is an email thread with multiple messages."
-        : "",
+      contextNote: isThread ? PHISHING_THREAD_CONTEXT_NOTE : "",
       body: cleanedBody,
       phishingSignals,
     });

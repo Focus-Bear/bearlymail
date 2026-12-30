@@ -21,14 +21,14 @@ import { UsersService } from "../users/users.service";
 import { logError } from "../utils/logger";
 import { matchAny } from "./pattern-matcher";
 import {
+  PhishingCheckInput,
   PhishingSignal,
-  PhishingSignals,
   toStoredPhishingVerdict,
 } from "./phishing-detection.service";
 import { runPhishingOnlyCheck, toPhishingSignal } from "./phishing-only-check";
+import { buildPhishingCheckInput } from "./phishing-thread-input";
 import {
   buildPhishingCacheKey,
-  buildPhishingContext,
   buildSummaryDebug,
   buildThreadText,
   isEmailFromUser,
@@ -302,8 +302,10 @@ export class SummarizationService {
     userId: string,
     email: Email,
   ): Promise<PhishingCheckResult> {
+    const { email: userEmail } = await this.getUserIdentity(userId);
     return runPhishingOnlyCheck(this.llmService, this.phishingCache, {
       userId,
+      userEmail,
       email,
       loadThreadEmails: () =>
         this.getRecentThreadEmailsChronological(userId, email.threadId),
@@ -348,7 +350,7 @@ export class SummarizationService {
         ? mostRecent?.subject || email.subject || ""
         : email.subject || "";
 
-    const { phishingSignals } = buildPhishingContext(allThreadEmails);
+    const phishingInput = buildPhishingCheckInput(allThreadEmails, userEmail);
 
     const cacheKey = buildPhishingCacheKey(email.from, email.subject);
     const cached = this.phishingCache.get(cacheKey);
@@ -402,7 +404,7 @@ export class SummarizationService {
         bodyForLLM,
         messagesToSummarize,
         allThreadEmails,
-        phishingSignals,
+        phishingInput,
         cacheKey,
         rule,
         llmProvider,
@@ -425,7 +427,7 @@ export class SummarizationService {
       bodyForLLM: string;
       messagesToSummarize: Array<unknown>;
       allThreadEmails: Array<unknown>;
-      phishingSignals: PhishingSignals;
+      phishingInput: PhishingCheckInput;
       cacheKey: string;
       rule: SummarizationRule;
       llmProvider: LLMProvider | undefined;
@@ -444,7 +446,7 @@ export class SummarizationService {
       bodyForLLM,
       messagesToSummarize,
       allThreadEmails,
-      phishingSignals,
+      phishingInput,
       cacheKey,
       rule,
       llmProvider,
@@ -461,7 +463,7 @@ export class SummarizationService {
         rule,
         bodyForLLM,
         subject,
-        phishingSignals,
+        phishingInput,
         messagesToSummarize,
         allThreadEmails,
         llmProvider,
@@ -507,7 +509,8 @@ export class SummarizationService {
         rule,
         userId,
         emailId,
-        deterministicVerdict: phishingSignals.deterministicVerdict,
+        deterministicVerdict:
+          phishingInput.phishingSignals.deterministicVerdict,
       });
     }
   }
@@ -517,7 +520,7 @@ export class SummarizationService {
     rule: SummarizationRule;
     bodyForLLM: string;
     subject: string;
-    phishingSignals: PhishingSignals;
+    phishingInput: PhishingCheckInput;
     messagesToSummarize: Array<unknown>;
     allThreadEmails: Array<unknown>;
     llmProvider: LLMProvider | undefined;
@@ -538,7 +541,7 @@ export class SummarizationService {
         emailBody: params.bodyForLLM,
         emailSubject: params.subject,
         customPrompt: params.rule.customPrompt,
-        phishingSignals: params.phishingSignals,
+        phishingInput: params.phishingInput,
         isThread: params.messagesToSummarize.length > 1,
         totalMessageCount: params.allThreadEmails.length,
         provider: params.llmProvider,
@@ -559,7 +562,7 @@ export class SummarizationService {
       emailBody: params.bodyForLLM,
       emailSubject: params.subject,
       summaryType,
-      phishingSignals: params.phishingSignals,
+      phishingInput: params.phishingInput,
       provider: params.llmProvider,
       userId: params.userId,
       isUserSender: params.isUserSender,

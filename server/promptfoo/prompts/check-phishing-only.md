@@ -29,6 +29,8 @@ Sender authentication that failed (dmarc=fail, or spf=fail without dkim=pass) me
 
 Sender authentication that passed (spf, dkim and dmarc all pass) proves the email came from the sender's own domain. When the display name claims no brand other than that domain's own organisation (a person at a university, a company writing as itself), that lowers suspicion: flag it only for a clear deceptive signal such as a credential or payment request or a link-text mismatch listed below.
 
+You judge only what OTHER people wrote. The user's (mailbox owner's) own messages and any text quoted from earlier messages have been removed before you see the email. Links the user shared themselves earlier in the thread are listed below as trusted: the user chose to send them, so a reply that mentions, reuses or asks about them — including a login the user gave — is NOT phishing, whatever domain they are on (e.g. the user's own app on `*.workers.dev`, `*.vercel.app` or `*.pages.dev`). A sender replying in a thread the user has written in is lower risk, but NOT cleared: contacts' accounts get compromised, so a NEW link or credential/payment request that the sender introduces is judged on its own like any other email.
+
 Red flags from deterministic checks are verified facts about the headers and links, not guesses: when any is listed, do not return `phishing: null`.
 
 If you are uncertain, set is_phishing to false and confidence to low.
@@ -49,6 +51,10 @@ Keyword analysis context (use as signals to inform your judgement, not as a verd
 - Account-security pretexts found: {{ phishingSignals.securityLures | join(', ') }}
 - Linked domains unrelated to the brand the sender name claims: {{ phishingSignals.offBrandLinkDomains | join(', ') }}
 - Red flags from deterministic checks: {{ phishingSignals.redFlags | join(', ') }}
+{% if phishingSignals.userMessageCount %}
+- Messages the user sent in this thread (removed, not to be judged): {{ phishingSignals.userMessageCount }}
+- Link domains the user shared themselves in this thread (trusted): {{ phishingSignals.userSharedLinkDomains | join(', ') }}
+{% endif %}
 {% endif %}
 
 Email to evaluate:

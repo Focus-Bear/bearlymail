@@ -918,6 +918,17 @@ describe("UsersService", () => {
       expect(sql).toContain('"isAdmin" = false');
     });
 
+    it("never selects owners of an org with a live billing subscription", async () => {
+      repository.query.mockResolvedValue([]);
+
+      await service.findUsersForDeletion(30);
+
+      const sql: string = repository.query.mock.calls[0][0];
+      expect(sql).toContain("NOT EXISTS");
+      expect(sql).toContain('"stripeSubscriptionId" IS NOT NULL');
+      expect(sql).toContain('"revenueCatOrgSubscriptionId" IS NOT NULL');
+    });
+
     it("returns an empty array when no users are eligible", async () => {
       repository.query.mockResolvedValue([]);
 

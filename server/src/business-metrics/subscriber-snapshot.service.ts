@@ -8,6 +8,7 @@ import {
   StripeRecurringRevenue,
   StripeService,
 } from "../subscriptions/stripe.service";
+import { StripeBillingReconciliationService } from "../subscriptions/stripe-billing-reconciliation.service";
 import { VOLUME_TIER_IDS } from "../subscriptions/volume-tiers.constants";
 
 /** One row of the org plan breakdown query. */
@@ -22,7 +23,8 @@ interface OrgPlanCountRow {
 /**
  * Builds the daily `subscriber_snapshot` properties: active paid orgs by tier
  * and billing source (from the org table, which the Stripe and RevenueCat
- * webhooks keep current) plus MRR read straight from Stripe.
+ * webhooks keep current) plus MRR read straight from Stripe, and how many
+ * Stripe subscriptions are charging customers BearlyMail shows as unpaid.
  */
 @Injectable()
 export class SubscriberSnapshotService {
@@ -32,6 +34,7 @@ export class SubscriberSnapshotService {
     @InjectRepository(Organization)
     private readonly orgRepository: Repository<Organization>,
     private readonly stripeService: StripeService,
+    private readonly billingReconciliation: StripeBillingReconciliationService,
   ) {}
 
   async buildSnapshot(snapshotDate: string): Promise<Record<string, unknown>> {
@@ -40,6 +43,7 @@ export class SubscriberSnapshotService {
       snapshot_date: snapshotDate,
       ...this.summariseOrgPlans(rows),
       ...this.revenueProperties(await this.readStripeRevenue()),
+      stripe_billing_mismatches: await this.countBillingMismatches(),
     };
   }
 
@@ -96,6 +100,17 @@ export class SubscriberSnapshotService {
       return await this.stripeService.getRecurringRevenue();
     } catch (err) {
       this.logger.error("Could not read MRR from Stripe", err);
+      return null;
+    }
+  }
+
+  /** Each mismatch is also logged as an error by the reconciliation itself. */
+  private async countBillingMismatches(): Promise<number | null> {
+    try {
+      const report = await this.billingReconciliation.reconcile();
+      return report ? report.mismatches.length : null;
+    } catch (err) {
+      this.logger.error("Could not reconcile Stripe billing", err);
       return null;
     }
   }

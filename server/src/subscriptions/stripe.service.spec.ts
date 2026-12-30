@@ -197,4 +197,128 @@ describe("StripeService", () => {
       expect(revenue?.excludedItemCount).toBe(2);
     });
   });
+
+  describe("cancelSubscriptionsNow", () => {
+    const subscription = (id: string, status: string) => ({ id, status });
+
+    /** Fake client: list() yields the customer's subscriptions, retrieve() looks one up by id. */
+    function withCustomerSubscriptions(
+      customerSubscriptions: unknown[],
+      otherSubscriptions: Record<string, unknown> = {},
+    ) {
+      const service = new StripeService(configWith(FULL_ENV));
+      const client = {
+        subscriptions: {
+          list: jest.fn(async function* () {
+            yield* customerSubscriptions;
+          }),
+          retrieve: jest.fn(async (id: string) => otherSubscriptions[id]),
+          cancel: jest.fn(async (id: string) => ({ id, status: "canceled" })),
+        },
+      };
+      (service as unknown as { stripe: unknown }).stripe = client;
+      return { service, client };
+    }
+
+    it("cancels every subscription of the customer that can still charge", async () => {
+      const { service, client } = withCustomerSubscriptions([
+        subscription("sub_fixture_live", "active"),
+        subscription("sub_fixture_duplicate", "past_due"),
+        subscription("sub_fixture_old", "canceled"),
+        subscription("sub_fixture_abandoned", "incomplete_expired"),
+      ]);
+
+      const cancelled = await service.cancelSubscriptionsNow({
+        customerId: "cus_fixture",
+        subscriptionId: "sub_fixture_live",
+      });
+
+      expect(client.subscriptions.list).toHaveBeenCalledWith(
+        expect.objectContaining({ customer: "cus_fixture", status: "all" }),
+      );
+      expect(cancelled).toEqual(["sub_fixture_live", "sub_fixture_duplicate"]);
+      expect(client.subscriptions.cancel).toHaveBeenCalledTimes(2);
+      expect(client.subscriptions.retrieve).not.toHaveBeenCalled();
+    });
+
+    it("also cancels the stored subscription when it sits on another customer", async () => {
+      const { service, client } = withCustomerSubscriptions([], {
+        sub_fixture_elsewhere: subscription("sub_fixture_elsewhere", "active"),
+      });
+
+      const cancelled = await service.cancelSubscriptionsNow({
+        customerId: "cus_fixture",
+        subscriptionId: "sub_fixture_elsewhere",
+      });
+
+      expect(cancelled).toEqual(["sub_fixture_elsewhere"]);
+      expect(client.subscriptions.cancel).toHaveBeenCalledWith(
+        "sub_fixture_elsewhere",
+      );
+    });
+
+    it("cancels nothing when every subscription has already ended", async () => {
+      const { service, client } = withCustomerSubscriptions([
+        subscription("sub_fixture_old", "canceled"),
+      ]);
+
+      await expect(
+        service.cancelSubscriptionsNow({
+          customerId: "cus_fixture",
+          subscriptionId: null,
+        }),
+      ).resolves.toEqual([]);
+      expect(client.subscriptions.cancel).not.toHaveBeenCalled();
+    });
+
+    it("propagates a failed cancellation", async () => {
+      const { service, client } = withCustomerSubscriptions([
+        subscription("sub_fixture_live", "active"),
+      ]);
+      client.subscriptions.cancel.mockRejectedValueOnce(
+        new Error("stripe down"),
+      );
+
+      await expect(
+        service.cancelSubscriptionsNow({
+          customerId: "cus_fixture",
+          subscriptionId: null,
+        }),
+      ).rejects.toThrow("stripe down");
+    });
+
+    it("throws when Stripe is not configured", async () => {
+      const service = new StripeService(configWith({}));
+      await expect(
+        service.cancelSubscriptionsNow({
+          customerId: "cus_fixture",
+          subscriptionId: null,
+        }),
+      ).rejects.toBeInstanceOf(ServiceUnavailableException);
+    });
+  });
+
+  describe("listChargingSubscriptions", () => {
+    it("lists every status that can still charge a customer", async () => {
+      const service = new StripeService(configWith(FULL_ENV));
+      const list = jest.fn(async function* (params: { status: string }) {
+        yield { id: `sub_fixture_${params.status}` };
+      });
+      (service as unknown as { stripe: unknown }).stripe = {
+        subscriptions: { list },
+      };
+
+      const ids: string[] = [];
+      for await (const subscription of service.listChargingSubscriptions()) {
+        ids.push(subscription.id);
+      }
+
+      expect(ids).toEqual([
+        "sub_fixture_active",
+        "sub_fixture_trialing",
+        "sub_fixture_past_due",
+        "sub_fixture_unpaid",
+      ]);
+    });
+  });
 });

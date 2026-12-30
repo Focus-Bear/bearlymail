@@ -1,6 +1,8 @@
 export const ERROR_MESSAGES = {
   EMAIL_NOT_FOUND: "Email not found",
   USER_NOT_FOUND: "User not found",
+  ACCOUNT_DELETION_BILLING_NOT_CANCELLED:
+    "We couldn't cancel your BearlyMail subscription, so your account has not been deleted. Please try again, or contact support.",
   THREAD_NOT_FOUND: "Thread not found",
   CONTACT_NOT_FOUND: "Contact not found",
   DEAL_NOT_FOUND: "Deal not found",

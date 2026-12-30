@@ -69,6 +69,38 @@ export const STRIPE_LIVE_SUB_STATUSES = ["active", "trialing"];
  */
 export const STRIPE_ENDED_SUB_STATUSES = ["canceled", "incomplete_expired"];
 
+/**
+ * Stripe subscription statuses that can still take the customer's money:
+ * live ones, plus past_due/unpaid, which keep retrying the card. Reconciliation
+ * checks these against the org the subscription is meant to be billing.
+ */
+export const STRIPE_CHARGING_SUB_STATUSES = [
+  "active",
+  "trialing",
+  "past_due",
+  "unpaid",
+] as const;
+
+/** `status` filter that lists a customer's subscriptions whatever their state. */
+export const STRIPE_ALL_SUB_STATUSES_FILTER = "all";
+
+/**
+ * Why a charging Stripe subscription doesn't match BearlyMail's records. Each
+ * one means BearlyMail shows the customer something other than "paying" while
+ * Stripe keeps charging them.
+ */
+export const STRIPE_BILLING_MISMATCH_REASONS = {
+  /** No org links to it: the org (or its owner's account) was deleted. */
+  NO_ORG: "no_org",
+  /** The org is billed by a different subscription, so this one is a duplicate. */
+  NOT_ORG_SUBSCRIPTION: "not_org_subscription",
+  /** The org points at it but shows no paid plan (expired, trial, unpaid). */
+  ORG_NOT_ACTIVE: "org_not_active",
+} as const;
+
+export type StripeBillingMismatchReason =
+  (typeof STRIPE_BILLING_MISMATCH_REASONS)[keyof typeof STRIPE_BILLING_MISMATCH_REASONS];
+
 /** Stripe `invoice.billing_reason` value for a recurring renewal (cycle reset). */
 export const STRIPE_BILLING_REASON_CYCLE = "subscription_cycle";
 

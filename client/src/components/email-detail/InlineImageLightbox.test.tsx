@@ -67,6 +67,15 @@ describe('InlineImageLightbox', () => {
     expect(screen.getByText('emailDetail.inlineImage')).toBeInTheDocument();
   });
 
+  it('stays readable on white screenshots and see-through images', () => {
+    render(<Harness startAt={1} />);
+
+    expect(shownImage()).toHaveStyle({ backgroundColor: '#FFFFFF' });
+    for (const name of ['emailDetail.previousImage', 'emailDetail.nextImage']) {
+      expect(screen.getByRole('button', { name })).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0.6)' });
+    }
+  });
+
   it('steps through the email images with the arrow keys, stopping at either end', () => {
     render(<Harness />);
 

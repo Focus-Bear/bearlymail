@@ -12,6 +12,8 @@ import { EVENT_KEYDOWN, KEY_ARROW_LEFT, KEY_ARROW_RIGHT, KEY_ESCAPE, KEY_TAB } f
 const BG_OVERLAY = `rgba(0, 0, 0, 0.85)`;
 const BG_TOOLBAR = `rgba(0, 0, 0, 0.6)`;
 const BG_CONTROL_BUTTON = `rgba(255, 255, 255, 0.15)`;
+/** Dark, because the step buttons can sit on top of a white screenshot. */
+const BG_STEP_BUTTON = `rgba(0, 0, 0, 0.6)`;
 const CONTROL_BUTTON_SIZE_PX = 32;
 const STEP_BUTTON_SIZE_PX = 44;
 const STEP_ICON_SIZE_PX = 24;
@@ -58,7 +60,7 @@ const StepButton: React.FC<StepButtonProps> = ({ label, onClick, side, children 
       justifyContent: 'center',
       width: STEP_BUTTON_SIZE_PX,
       height: STEP_BUTTON_SIZE_PX,
-      backgroundColor: BG_CONTROL_BUTTON,
+      backgroundColor: BG_STEP_BUTTON,
       color: COLOR_WHITE_FULL,
       border: 'none',
       borderRadius: '50%',
@@ -150,6 +152,8 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ src, alt }) => (
       maxWidth: '100%',
       maxHeight: '100%',
       objectFit: 'contain',
+      // Dark text on a see-through image would vanish against the dark overlay.
+      backgroundColor: COLOR_WHITE_FULL,
       borderRadius: theme.borderRadius.sm,
       boxShadow: theme.shadows.xl,
     }}

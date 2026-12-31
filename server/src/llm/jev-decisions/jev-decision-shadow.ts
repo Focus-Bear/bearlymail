@@ -38,7 +38,8 @@ import type {
  *   | filter not ispresent(urgencyAdj) or urgencyAdj >= 0.9
  *   | filter not ispresent(goalAdj) or goalAdj >= 0.9
  *   | stats count(*) as answers by outcome
- * Which answer blocks acceptance:
+ * Which answer blocks acceptance (not for prioritise-email: its Scores are
+ * gated on `.sd`, so compare that with PRIORITY_MAX_SCORE_SPREAD_POINTS):
  *   filter @message like "[JEV-ANSWER-METRICS]" and @message like "outcome=below_threshold"
  *   | parse @message /decision=(?<decision>[a-z_-]+) .* min_key=(?<minKey>[A-Za-z]+)/
  *   | stats count(*) as answers by decision, minKey

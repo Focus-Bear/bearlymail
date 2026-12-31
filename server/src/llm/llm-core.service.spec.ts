@@ -1195,6 +1195,17 @@ describe("LLMCoreService", () => {
       },
       onProviderResolved,
     });
+    const MOST_PROBABLE_URGENCY_LEVEL = 2;
+    const EXTREME_LEVEL_COUNT = 2;
+    const urgencyLevelProbability = (
+      index: number,
+      levelCount: number,
+      confidence: number,
+    ) => {
+      if (index === MOST_PROBABLE_URGENCY_LEVEL) return confidence;
+      const isExtreme = index === 0 || index === levelCount - 1;
+      return isExtreme ? (1 - confidence) / EXTREME_LEVEL_COUNT : 0;
+    };
     const respondWithPriorityScores = (urgencyConfidence: number) =>
       jest.spyOn(global, "fetch").mockResolvedValue(
         new Response(
@@ -1206,11 +1217,17 @@ describe("LLMCoreService", () => {
                 type: "score",
                 score: 2,
                 confidence: urgencyConfidence,
-                // One probability per urgency level, keyed by level index.
+                // One probability per urgency level, keyed by level index. The
+                // rest is split between the extremes, so a low confidence is
+                // also a wide spread.
                 probabilities: Object.fromEntries(
-                  JEV_PRIORITY_LEVELS.URGENCY.map((_, index) => [
+                  JEV_PRIORITY_LEVELS.URGENCY.map((_, index, levels) => [
                     String(index),
-                    index === 2 ? urgencyConfidence : 0,
+                    urgencyLevelProbability(
+                      index,
+                      levels.length,
+                      urgencyConfidence,
+                    ),
                   ]),
                 ),
               },

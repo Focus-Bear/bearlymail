@@ -11,7 +11,7 @@ const ADJACENT_LEVEL_DISTANCE = 1;
  */
 export interface JevAnswerMetrics {
   key: string;
-  /** Jev's documented confidence (what acceptance gates on today). */
+  /** Jev's documented confidence, which acceptance gates on unless the decision sets another rule. */
   confidence: number;
   /** Yes/no answers: the raw P(yes). */
   probabilityYes?: number;

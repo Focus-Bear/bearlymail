@@ -22,7 +22,7 @@ Call sites attach a typed `jevDecision` to their existing `LLMRequest`. `LLMCore
 | Phishing | `LlmSummarizationService.checkPhishingOnly` (primary check only) | confidently legitimate (threshold 0.9) | phishing or unsure → Nova → Gemini confirmation writes the banner reason |
 | Priority scores | `PriorityAnalysisService.analyzePriority` (`prioritise-email.md`) | confident newsletter verdict, urgency and (when the user has goals) goal alignment; explanations say they are Jev verdicts | any uncertain answer → the prioritise-email prompt. Jev also replaces the local model here (see `local-models/README.md`) |
 
-Thresholds are 0.8 on Jev's documented confidence scale, except phishing clearance at 0.9 and the incremental priority check at 0.6 (see "Incremental priority threshold" below). Not routed:
+Thresholds are 0.8 on Jev's documented confidence scale, except phishing clearance at 0.9 and the incremental priority check at 0.6 (see "Incremental priority threshold" below). Priority urgency and goal-alignment Scores are gated on spread instead: each must have a standard deviation of at most 35 points (`JEV_DECISIONS.PRIORITY_MAX_SCORE_SPREAD_POINTS`), because a split between two neighbouring levels is a precise interpolated score that single-level confidence reads as weak. Its newsletter answer needs 0.8 for "yes" but only 0.6 for "no" (`PRIORITY_NOT_NEWSLETTER_MIN_CONFIDENCE`), because a wrong "yes" zeroes urgency while a wrong "no" leaves the email scored normally. Not routed:
 
 - opt-out detection: no production caller
 - batch triage: one fixture

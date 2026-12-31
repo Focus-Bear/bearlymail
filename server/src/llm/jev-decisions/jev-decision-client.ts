@@ -23,6 +23,7 @@ import { LLM_OP_JEV_DECISION_AUDIT, LLM_OP_UNKNOWN } from "../llm-operations";
 import { reportProvider, trackResolvedProvider } from "../provider-report.util";
 import { isAuthFailure, type JevCredentials } from "../user-ai-routing";
 import { jevAnswerConfidence } from "./jev-answer.helpers";
+import { isAnswerTrusted } from "./jev-answer-gate";
 import { JEV_DECISION_REGISTRY } from "./jev-decision.registry";
 import type {
   JevDecisionDefinition,
@@ -309,7 +310,7 @@ export class JevDecisionClient {
       call.userId,
     );
     const outcome = definition.compose(decision.input, response.answers);
-    const verdict = this.judge(outcome, response, definition.minConfidence);
+    const verdict = this.judge(outcome, response, definition);
     logJevConfidence(this.logger, {
       decision: decision.kind,
       outcome: verdict.outcome,
@@ -411,11 +412,15 @@ export class JevDecisionClient {
     return response;
   }
 
-  /** The weakest answer the decision relied on decides whether Jev's result is trusted. */
+  /**
+   * Jev's result is trusted only when every answer it relied on passes its
+   * gate. `confidence` stays the weakest documented confidence, so log lines
+   * keep one scale even when spread-gated answers were accepted below it.
+   */
   private judge(
     outcome: JevDecisionOutcome,
     response: JevResponse,
-    minConfidence: number,
+    definition: AnyJevDecisionDefinition,
   ): JevVerdict {
     const confidences = outcome.usedKeys.map((key) =>
       jevAnswerConfidence(response.answers[key]),
@@ -423,7 +428,10 @@ export class JevDecisionClient {
     const confidence = confidences.length ? Math.min(...confidences) : null;
     if (outcome.generationRequired)
       return { outcome: JEV_OUTCOMES.NEEDS_GENERATION, confidence };
-    if (confidence !== null && confidence < minConfidence)
+    const isTrusted = outcome.usedKeys.every((key) =>
+      isAnswerTrusted(key, response.answers[key], definition),
+    );
+    if (!isTrusted)
       return { outcome: JEV_OUTCOMES.BELOW_THRESHOLD, confidence };
     return { outcome: JEV_OUTCOMES.ACCEPTED, confidence };
   }

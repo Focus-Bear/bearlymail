@@ -14,10 +14,11 @@ const {
   EVALUATION_SUITES,
   ROUTED_SUITES,
 } = require("./providers/jev-decision-plan.cjs");
-const { JEV, JEV_DECISIONS } = require("../src/constants/jev.constants");
+const { JEV } = require("../src/constants/jev.constants");
 const {
   caseIndexOf,
   readAcceptedCases,
+  readAnswers,
 } = require("./providers/jev-decision-log.cjs");
 const {
   PRIORITY_SUITE,
@@ -95,7 +96,7 @@ function reportPriorityDetection(rows, decisionLog) {
   if (mode !== "jev") return;
   process.stdout.write(
     formatDetection(
-      `jev, cases production accepts (confidence >= ${JEV_DECISIONS.STANDARD_MIN_CONFIDENCE})`,
+      "jev, cases production accepts",
       highPriorityDetection(
         rows.filter((row) => accepted.has(caseIndexOf(row.testCase))),
       ),
@@ -128,9 +129,11 @@ function evaluateSuite(suite) {
   process.stdout.write(
     `${suite}: ${acceptedRows.length - wrong.length}/${acceptedRows.length} Jev-accepted correct, ${rows.length - acceptedRows.length} deferred to the LLM, ${errors} errors\n`,
   );
+  const answers = readAnswers(decisionLog);
   for (const row of wrong)
     process.stdout.write(
-      `  ✗ accepted but wrong: ${row.testCase?.description || JSON.stringify(row.vars)}\n`,
+      `  ✗ accepted but wrong: ${row.testCase?.description || JSON.stringify(row.vars)}\n` +
+        `    Jev answered: ${JSON.stringify(answers.get(caseIndexOf(row.testCase)))}\n`,
     );
   return wrong.length > 0 || errors > 0 || !rows.length;
 }

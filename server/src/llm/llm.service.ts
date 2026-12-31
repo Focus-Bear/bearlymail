@@ -1,8 +1,8 @@
 import { Injectable, Logger } from "@nestjs/common";
 
 import {
+  PhishingCheckInput,
   PhishingLLMResult,
-  PhishingSignals,
 } from "../summarization/phishing-detection.service";
 import type { LLMRequest } from "./llm.types";
 import { LLMProvider } from "./llm.types";
@@ -132,7 +132,7 @@ export class LLMService {
     emailBody: string;
     emailSubject: string;
     summaryType: SummaryType;
-    phishingSignals: PhishingSignals;
+    phishingInput: PhishingCheckInput;
     provider?: LLMProvider;
     userId?: string;
     isUserSender?: boolean;
@@ -158,7 +158,7 @@ export class LLMService {
       emailBody,
       emailSubject,
       summaryType,
-      phishingSignals,
+      phishingInput,
       provider,
       userId,
       isUserSender = false,
@@ -172,7 +172,7 @@ export class LLMService {
       emailBody,
       emailSubject,
       summaryType,
-      phishingSignals,
+      phishingInput,
       provider,
       userId,
       isUserSender,
@@ -185,9 +185,8 @@ export class LLMService {
   }
 
   async checkAndConfirmPhishing(options: {
-    emailBody: string;
+    phishingInput: PhishingCheckInput;
     emailSubject: string;
-    phishingSignals: PhishingSignals;
     provider?: LLMProvider;
     userId?: string;
   }): Promise<PhishingLLMResult | null | undefined> {
@@ -198,7 +197,7 @@ export class LLMService {
     emailBody: string;
     emailSubject: string;
     customPrompt: string;
-    phishingSignals: PhishingSignals;
+    phishingInput: PhishingCheckInput;
     isThread: boolean;
     totalMessageCount: number;
     provider?: LLMProvider;
@@ -220,7 +219,7 @@ export class LLMService {
       emailBody,
       emailSubject,
       customPrompt,
-      phishingSignals,
+      phishingInput,
       isThread,
       totalMessageCount,
       provider,
@@ -230,7 +229,7 @@ export class LLMService {
       emailBody,
       emailSubject,
       customPrompt,
-      phishingSignals,
+      phishingInput,
       isThread,
       totalMessageCount,
       provider,

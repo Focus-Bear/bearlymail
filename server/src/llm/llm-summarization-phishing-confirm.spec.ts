@@ -6,7 +6,10 @@
 import { Test, TestingModule } from "@nestjs/testing";
 
 import { JEV_DECISION_KINDS } from "../constants/jev.constants";
-import { PHISHING_RED_FLAGS } from "../constants/phishing.constants";
+import {
+  PHISHING_RED_FLAGS,
+  PHISHING_THREAD_MESSAGE_PREFIX,
+} from "../constants/phishing.constants";
 import { wrapWithCiscoSecureEmail } from "../summarization/__fixtures__/phishing-emails.fixture";
 import {
   EMPTY_PHISHING_SIGNALS,
@@ -274,5 +277,80 @@ describe("LLMSummarizationService — deterministic pre-check verdicts", () => {
     const [request] = generateText.mock.calls[0];
     expect(request.prompt).toContain(destination);
     expect(request.prompt).not.toContain("secure-web.cisco.com");
+  });
+});
+
+describe("LLMSummarizationService — judging only what others wrote", () => {
+  let service: LLMSummarizationService;
+  let generateText: jest.Mock;
+
+  beforeEach(async () => {
+    generateText = jest
+      .fn()
+      .mockResolvedValue(JSON.stringify({ phishing: null }));
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        LLMSummarizationService,
+        {
+          provide: LLMCoreService,
+          useValue: {
+            generateText,
+            getAvailableProviders: () => [LLMProvider.GEMINI],
+            getDefaultProvider: () => LLMProvider.BEDROCK,
+          },
+        },
+      ],
+    }).compile();
+    service = module.get(LLMSummarizationService);
+  });
+
+  it("clears a thread only the user wrote in without asking the model", async () => {
+    const result = await service.checkAndConfirmPhishing({
+      phishingInput: {
+        emailBody: null,
+        phishingSignals: EMPTY_PHISHING_SIGNALS,
+      },
+      emailSubject: "Reviewer access",
+    });
+
+    expect(result).toBeNull();
+    expect(generateText).not.toHaveBeenCalled();
+  });
+
+  it("shows the model every message of a prepared thread, not just the text before the first sign-off", async () => {
+    const threadBody = [
+      `${PHISHING_THREAD_MESSAGE_PREFIX}Dana <dana@uni-example.edu>]:\n"""\nAll good, I'm in.\n\nThanks,\nDana\n"""`,
+      `${PHISHING_THREAD_MESSAGE_PREFIX}Lee <lee@uni-example.edu>]:\n"""\nAdding Dana to this thread.\n"""`,
+    ].join("\n\n");
+
+    await service.checkPhishingOnly(
+      threadBody,
+      "Reviewer access",
+      EMPTY_PHISHING_SIGNALS,
+    );
+
+    const [request] = generateText.mock.calls[0];
+    expect(request.prompt).toContain("Adding Dana to this thread.");
+    expect(request.prompt).toContain("Only the messages other people wrote");
+  });
+
+  it("tells the model which links the user shared themselves", async () => {
+    await service.checkPhishingOnly("All good, I'm in.", "Reviewer access", {
+      ...EMPTY_PHISHING_SIGNALS,
+      userMessageCount: 1,
+      userSharedLinkDomains: ["review-portal.owner-example.workers.dev"],
+    });
+
+    const [request] = generateText.mock.calls[0];
+    expect(request.prompt).toContain(
+      "Link domains the user shared themselves in this thread (trusted): review-portal.owner-example.workers.dev",
+    );
+  });
+
+  it("leaves the user-thread lines out when the user has not written in the thread", async () => {
+    await service.checkPhishingOnly("Hello", "Subject", EMPTY_PHISHING_SIGNALS);
+
+    const [request] = generateText.mock.calls[0];
+    expect(request.prompt).not.toContain("Messages the user sent");
   });
 });

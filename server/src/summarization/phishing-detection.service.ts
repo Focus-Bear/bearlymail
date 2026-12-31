@@ -83,6 +83,21 @@ export interface PhishingSignals {
    * one. It stands on its own: the LLM check is skipped and cannot clear it.
    */
   deterministicVerdict: PhishingSignal | null;
+  /** Messages the user (mailbox owner) sent in this thread */
+  userMessageCount: number;
+  /** Hosts of links the user shared in their own messages in this thread */
+  userSharedLinkDomains: string[];
+}
+
+/**
+ * What the phishing check judges for a thread: the text other people wrote
+ * (never the user's own messages or quoted text) and the signals from it.
+ * `emailBody` is null when nobody but the user wrote in the thread, so there
+ * is nothing to judge.
+ */
+export interface PhishingCheckInput {
+  emailBody: string | null;
+  phishingSignals: PhishingSignals;
 }
 
 /** Header and HTML facts about an email beyond its sender address and text body. */
@@ -92,6 +107,13 @@ export interface PhishingEmailContext {
   subject?: string | null;
   htmlBody?: string | null;
   senderAuthResults?: SenderAuthResults | null;
+  /**
+   * Link hosts the user shared themselves in this thread. A reply that links
+   * to them again is not linking somewhere the user never chose to go, so they
+   * are left out of the domain-mismatch check. Exact hosts only: trusting a
+   * whole registered domain would trust every tenant of `workers.dev`.
+   */
+  trustedLinkDomains?: ReadonlySet<string>;
 }
 
 /** The phishing columns stored on an email. */
@@ -384,12 +406,27 @@ export const EMPTY_PHISHING_SIGNALS: PhishingSignals = {
   offBrandLinkDomains: [],
   redFlags: [],
   deterministicVerdict: null,
+  userMessageCount: 0,
+  userSharedLinkDomains: [],
 };
 
 /** Hostnames of every http(s) link in the HTML body's anchors. */
 function extractHtmlLinkDomains(htmlBody: string | null | undefined): string[] {
   if (!htmlBody) return [];
   return [...extractBodyDomains(htmlBody)];
+}
+
+/** Hosts the links in a message open, from its text and HTML bodies. */
+export function extractMessageLinkHosts(
+  body: string,
+  htmlBody?: string | null,
+): string[] {
+  return [
+    ...new Set([
+      ...extractBodyDomains(body),
+      ...extractHtmlLinkDomains(htmlBody),
+    ]),
+  ];
 }
 
 function replyToDomainDiffering(
@@ -412,10 +449,12 @@ export function extractPhishingSignals(
   context: PhishingEmailContext = {},
 ): PhishingSignals {
   const senderDomain = extractSenderDomain(from);
-  const bodyDomainsSet = new Set([
-    ...extractBodyDomains(body),
-    ...extractHtmlLinkDomains(context.htmlBody),
-  ]);
+  const trustedLinkDomains = context.trustedLinkDomains ?? new Set<string>();
+  const bodyDomainsSet = new Set(
+    extractMessageLinkHosts(body, context.htmlBody).filter(
+      (host) => !trustedLinkDomains.has(host),
+    ),
+  );
   const linkedDomains = [...bodyDomainsSet];
   const suspiciousKeywords = extractSuspiciousKeywordLabels(body);
   const mismatch = senderDomain
@@ -450,6 +489,8 @@ export function extractPhishingSignals(
     offBrandLinkDomains: assessment.offBrandLinkDomains,
     redFlags: assessment.redFlags,
     deterministicVerdict: assessment.verdict,
+    userMessageCount: 0,
+    userSharedLinkDomains: [],
   };
 }
 
@@ -494,6 +535,14 @@ export function mergePhishingSignalSets(
     deterministicVerdict: mergePhishingSignals(
       signalA.deterministicVerdict,
       signalB.deterministicVerdict,
+    ),
+    userMessageCount: Math.max(
+      signalA.userMessageCount,
+      signalB.userMessageCount,
+    ),
+    userSharedLinkDomains: union(
+      signalA.userSharedLinkDomains,
+      signalB.userSharedLinkDomains,
     ),
   };
 }

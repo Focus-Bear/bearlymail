@@ -366,6 +366,68 @@ function cutTextAtReplyQuote(text: string): string {
   return head.trim() ? head : text;
 }
 
+/** Drops `>`-quoted lines (plain string ops: no regex backtracking, CWE-1333). */
+function dropQuotedLines(text: string): string {
+  return text
+    .split("\n")
+    .filter((line) => !line.startsWith(">"))
+    .join("\n");
+}
+
+/** Keeps only the text before the earliest match of any pattern. */
+function cutAtEarliestMatch(text: string, patterns: RegExp[]): string {
+  const scanned = capScanInput(text);
+  const index = earliestMatchIndex(scanned, patterns);
+  return index === null ? text : scanned.slice(0, index);
+}
+
+/** A message's plain-text and HTML bodies. */
+export interface MessageBodies {
+  body: string;
+  htmlBody: string | null;
+}
+
+/**
+ * What the sender of a reply wrote themselves: every quoted earlier message
+ * (reply attributions, Outlook header blocks, Gmail/Outlook/Apple quote
+ * containers, `>` lines) is dropped. Forwarded content is kept — it is the
+ * substance of a forward — as is a "quote" with nothing above it.
+ */
+export function stripQuotedReplies(
+  body: string | null | undefined,
+  htmlBody?: string | null,
+): MessageBodies {
+  return {
+    body: dropQuotedLines(cutTextAtReplyQuote(body ?? "")),
+    htmlBody: htmlBody ? cutHtmlAtReplyQuote(htmlBody) : null,
+  };
+}
+
+/**
+ * Only the words the sender typed: like {@link stripQuotedReplies}, but
+ * forwarded content goes too, and nothing is kept when the whole message is
+ * quoted or forwarded.
+ */
+export function stripQuotedAndForwardedContent(
+  body: string | null | undefined,
+  htmlBody?: string | null,
+): MessageBodies {
+  return {
+    body: dropQuotedLines(
+      cutAtEarliestMatch(body ?? "", [
+        ...TEXT_REPLY_QUOTE_MARKERS,
+        ...FORWARD_MARKER_PATTERNS,
+      ]),
+    ),
+    htmlBody: htmlBody
+      ? cutAtEarliestMatch(htmlBody, [
+          ...HTML_REPLY_QUOTE_MARKERS,
+          ...FORWARD_MARKER_PATTERNS,
+        ])
+      : null,
+  };
+}
+
 /**
  * Remove quoted reply content - detect reply separators and only keep the last reply
  */
@@ -376,14 +438,7 @@ function removeQuotedReplies(text: string): string {
     result = truncateAtSeparator(result, pattern);
   }
 
-  // Drop quoted lines with plain string ops rather than a regex — no backtracking
-  // to worry about at all (ReDoS, CWE-1333).
-  result = result
-    .split("\n")
-    .filter((line) => !line.startsWith(">"))
-    .join("\n");
-
-  return result;
+  return dropQuotedLines(result);
 }
 
 /**

@@ -1,6 +1,5 @@
 import { MILLISECONDS } from "../constants/time-constants";
 import { Email } from "../database/entities/email.entity";
-import { cleanEmailContent } from "../llm/email-content-cleaner";
 import type { LLMService } from "../llm/llm.service";
 import { logError } from "../utils/logger";
 import {
@@ -9,14 +8,9 @@ import {
   StoredPhishingVerdict,
   toStoredPhishingVerdict,
 } from "./phishing-detection.service";
-import {
-  buildPhishingCacheKey,
-  buildPhishingContext,
-} from "./summarization.helpers";
-import type {
-  EmailWithHtmlBody,
-  PhishingCheckResult,
-} from "./summarization.types";
+import { buildPhishingCheckInput } from "./phishing-thread-input";
+import { buildPhishingCacheKey } from "./summarization.helpers";
+import type { PhishingCheckResult } from "./summarization.types";
 
 /** Recent verdicts by sender + subject, shared with the full summary path. */
 export type PhishingVerdictCache = Map<
@@ -45,31 +39,33 @@ export function toPhishingResultFields(
 /**
  * The phishing check alone for one email, for mail that doesn't get a full
  * summary: the incremental summary path, and emails summarised before the
- * verdict was stored. Uses the same thread signals, cache and confirmation as
- * the full path. A failed check is no verdict, never "safe".
+ * verdict was stored. Uses the same thread input, cache and confirmation as
+ * the full path, so it judges what others wrote in the thread — never the
+ * user's own new message. A failed check is no verdict, never "safe".
  */
 export async function runPhishingOnlyCheck(
   llmService: Pick<LLMService, "checkAndConfirmPhishing">,
   cache: PhishingVerdictCache,
   options: {
     userId: string;
+    userEmail: string;
     email: Email;
     loadThreadEmails: () => Promise<Email[]>;
   },
 ): Promise<PhishingCheckResult> {
-  const { userId, email, loadThreadEmails } = options;
+  const { userId, userEmail, email, loadThreadEmails } = options;
   const cacheKey = buildPhishingCacheKey(email.from, email.subject);
   const cached = cache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
     return { phishingSignal: cached.signal, phishingVerdictMissing: false };
   }
   try {
-    const { phishingSignals } = buildPhishingContext(await loadThreadEmails());
-    const emailWithHtml = email as EmailWithHtmlBody;
     const verdict = await llmService.checkAndConfirmPhishing({
-      emailBody: cleanEmailContent(emailWithHtml.body, emailWithHtml.htmlBody),
+      phishingInput: buildPhishingCheckInput(
+        await loadThreadEmails(),
+        userEmail,
+      ),
       emailSubject: email.subject || "",
-      phishingSignals,
       userId,
     });
     if (verdict === undefined) {

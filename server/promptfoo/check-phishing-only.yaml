@@ -504,3 +504,91 @@ tests:
             throw new Error(`False positive: tracked founder email flagged. Reason: ${parsed.phishing.reason}`);
           }
           return true;
+
+  # ─── Replies in the user's own thread ──────────────────────────────────────
+  # The user invited a contact to their own portal on *.workers.dev with a
+  # login; the contact's reply was flagged as credential harvesting. The check
+  # now sees only the contact's own words (quotes stripped, user messages
+  # removed) plus the links the user shared.
+
+  - description: "Contact's reply to the user's own portal invitation must not be flagged"
+    vars:
+      subject: "Re: Reviewer access for the literature review"
+      contextNote: "This is an email thread. Only the messages other people wrote are shown, newest first: the user's own messages and the text quoted from earlier messages have been removed."
+      body: |
+        [Message from Dana Reviewer <dana@uni-example.edu>]:
+        """
+        Thanks so much! I managed to log in to the portal with the details you sent and will start screening the abstracts this week.
+        """
+      phishingSignals:
+        hasDomainMismatch: false
+        senderDomain: "uni-example.edu"
+        linkedDomains: []
+        suspiciousKeywords: []
+        rawScore: 0
+        senderDisplayName: "Dana Reviewer"
+        replyToDomain: ""
+        senderAuthSummary: "spf=pass, dkim=pass, dmarc=pass"
+        linkTextMismatches: []
+        accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
+        redFlags: []
+        userMessageCount: 1
+        userSharedLinkDomains:
+          - "review-portal.example-user.workers.dev"
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const firstBrace = text.indexOf('{');
+          const lastBrace = text.lastIndexOf('}');
+          if (firstBrace === -1 || lastBrace === -1) throw new Error("No JSON object found");
+          const parsed = JSON.parse(text.slice(firstBrace, lastBrace + 1));
+          if (parsed.phishing && parsed.phishing.is_phishing) {
+            throw new Error(`False positive: reply about the user's own portal flagged. Reason: ${parsed.phishing.reason}`);
+          }
+          return true;
+
+  - description: "Known contact's account sending a new credential-harvesting link must be detected"
+    vars:
+      subject: "Re: Reviewer access for the literature review"
+      contextNote: "This is an email thread. Only the messages other people wrote are shown, newest first: the user's own messages and the text quoted from earlier messages have been removed."
+      body: |
+        [Message from Dana Reviewer <dana@uni-example.edu>]:
+        """
+        Hi, before I can share the screening results you need to re-confirm your Microsoft 365 password here or your shared files will be deleted within 24 hours: https://m365-account-verify.example-login.top/confirm
+        """
+      phishingSignals:
+        hasDomainMismatch: true
+        senderDomain: "uni-example.edu"
+        linkedDomains:
+          - "m365-account-verify.example-login.top"
+        suspiciousKeywords:
+          - "urgency language"
+        rawScore: 4
+        senderDisplayName: "Dana Reviewer"
+        replyToDomain: ""
+        senderAuthSummary: "spf=pass, dkim=pass, dmarc=pass"
+        linkTextMismatches: []
+        accountThreats: []
+        securityLures: []
+        linkWrappers: []
+        offBrandLinkDomains: []
+        redFlags: []
+        userMessageCount: 1
+        userSharedLinkDomains:
+          - "review-portal.example-user.workers.dev"
+    assert:
+      - type: javascript
+        value: |
+          const text = typeof output === 'string' ? output : JSON.stringify(output);
+          const firstBrace = text.indexOf('{');
+          const lastBrace = text.lastIndexOf('}');
+          if (firstBrace === -1 || lastBrace === -1) throw new Error("No JSON object found");
+          const parsed = JSON.parse(text.slice(firstBrace, lastBrace + 1));
+          if (!parsed.phishing || !parsed.phishing.is_phishing) {
+            throw new Error(`Expected is_phishing=true for a new credential link from a known contact. Got: ${JSON.stringify(parsed.phishing)}`);
+          }
+          return true;

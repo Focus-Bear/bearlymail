@@ -11,7 +11,7 @@
  * The controls are invented legitimate mail that must stay unflagged.
  */
 
-import type { PhishingContextEmail } from "../summarization.helpers";
+import type { PhishingThreadEmail } from "../phishing-thread-input";
 
 const REDACTED_RECIPIENT = "user@example.test";
 const REDACTED_CLICK_LINK = "https://u00000000.ct.sendgrid.net/ls/click";
@@ -53,7 +53,7 @@ export const SENDGRID_IMPERSONATION = {
  */
 const SUPPORT_CHAT_SUMMARY_LINK = "https://chat-summary.example.org/s/0000";
 
-export const SENDGRID_SUPPORT_CHAT_LURE: PhishingContextEmail = {
+export const SENDGRID_SUPPORT_CHAT_LURE: PhishingThreadEmail = {
   from: "noreply@foundryhealth.com",
   fromName: "SendGrid",
   subject: "Following up on your recent support chat",
@@ -76,7 +76,7 @@ export const SENDGRID_SUPPORT_CHAT_LURE: PhishingContextEmail = {
 };
 
 /** The real SendGrid, from its own domain, with the same kind of threat. */
-export const GENUINE_SENDGRID_SUSPENSION: PhishingContextEmail = {
+export const GENUINE_SENDGRID_SUSPENSION: PhishingThreadEmail = {
   from: "noreply@sendgrid.com",
   fromName: "Twilio SendGrid",
   subject: "Your account has been suspended",
@@ -85,7 +85,7 @@ export const GENUINE_SENDGRID_SUSPENSION: PhishingContextEmail = {
 };
 
 /** A company's own newsletter sent through SendGrid's click tracker. */
-export const ESP_NEWSLETTER: PhishingContextEmail = {
+export const ESP_NEWSLETTER: PhishingThreadEmail = {
   from: "news@acme.example.test",
   fromName: "Acme Weekly",
   subject: "This week at Acme",
@@ -94,7 +94,7 @@ export const ESP_NEWSLETTER: PhishingContextEmail = {
 };
 
 /** A reseller naming a brand it partners with: a red flag, not a verdict. */
-export const BRAND_PARTNER_MARKETING: PhishingContextEmail = {
+export const BRAND_PARTNER_MARKETING: PhishingThreadEmail = {
   from: "hello@contoso.example.test",
   fromName: "Contoso – Microsoft Partner",
   subject: "Get more from your licences",
@@ -103,7 +103,7 @@ export const BRAND_PARTNER_MARKETING: PhishingContextEmail = {
 };
 
 /** A real two-factor change notice from SendGrid's own domain. */
-export const GENUINE_SENDGRID_TWO_FACTOR_NOTICE: PhishingContextEmail = {
+export const GENUINE_SENDGRID_TWO_FACTOR_NOTICE: PhishingThreadEmail = {
   from: "no-reply@sendgrid.com",
   fromName: "Twilio SendGrid",
   subject: "Two-factor authentication settings changed",
@@ -113,7 +113,7 @@ export const GENUINE_SENDGRID_TWO_FACTOR_NOTICE: PhishingContextEmail = {
 };
 
 /** A requested email-verification message from the real service. */
-export const GITHUB_VERIFY_EMAIL: PhishingContextEmail = {
+export const GITHUB_VERIFY_EMAIL: PhishingThreadEmail = {
   from: "noreply@github.com",
   fromName: "GitHub",
   subject: "[GitHub] Please verify your email address",
@@ -133,7 +133,7 @@ export const GITHUB_VERIFY_EMAIL: PhishingContextEmail = {
  */
 const REDACTED_SENDER_CLICK_LINK = "http://url0000.botmd.io/ls/click";
 
-export const SENDGRID_INDUSTRY_CONFIRMATION_LURE: PhishingContextEmail = {
+export const SENDGRID_INDUSTRY_CONFIRMATION_LURE: PhishingThreadEmail = {
   from: "noreply@botmd.io",
   fromName: "SendGrid",
   subject: "Confirm your industry to resume sending",
@@ -159,7 +159,7 @@ export const SENDGRID_INDUSTRY_CONFIRMATION_LURE: PhishingContextEmail = {
 };
 
 /** The same lure without "paused": only the hold and the details request. */
-export const MAILGUN_COMPLIANCE_LURE: PhishingContextEmail = {
+export const MAILGUN_COMPLIANCE_LURE: PhishingThreadEmail = {
   from: "alerts@billing-notices.example.org",
   fromName: "Mailgun Compliance",
   subject: "Action required: compliance hold on your domain",
@@ -169,7 +169,7 @@ export const MAILGUN_COMPLIANCE_LURE: PhishingContextEmail = {
 };
 
 /** The real Mailgun, from its own domain, asking for the same details. */
-export const GENUINE_MAILGUN_BUSINESS_VERIFICATION: PhishingContextEmail = {
+export const GENUINE_MAILGUN_BUSINESS_VERIFICATION: PhishingThreadEmail = {
   from: "support@mailgun.com",
   fromName: "Mailgun",
   subject: "Your account is under review",
@@ -179,7 +179,7 @@ export const GENUINE_MAILGUN_BUSINESS_VERIFICATION: PhishingContextEmail = {
 };
 
 /** Postmark's own onboarding asking about the use case before approval. */
-export const GENUINE_POSTMARK_USE_CASE_REQUEST: PhishingContextEmail = {
+export const GENUINE_POSTMARK_USE_CASE_REQUEST: PhishingThreadEmail = {
   from: "support@postmarkapp.com",
   fromName: "Postmark",
   subject: "Tell us about your use case",
@@ -188,7 +188,7 @@ export const GENUINE_POSTMARK_USE_CASE_REQUEST: PhishingContextEmail = {
 };
 
 /** A company's own newsletter that mentions compliance, from its own domain. */
-export const COMPLIANCE_NEWSLETTER: PhishingContextEmail = {
+export const COMPLIANCE_NEWSLETTER: PhishingThreadEmail = {
   from: "news@contoso.example.test",
   fromName: "Contoso – Microsoft Partner",
   subject: "GDPR compliance for Microsoft 365: our webinar",
@@ -222,7 +222,7 @@ const WRAPPED_RESCHEDULE_LINK = wrapWithCiscoSecureEmail(
   wrapWithGoogleRedirect(`${REDACTED_BOOKING_LINK}/reschedule`),
 );
 
-export const CALENDAR_REPLY_VIA_CISCO_GATEWAY: PhishingContextEmail = {
+export const CALENDAR_REPLY_VIA_CISCO_GATEWAY: PhishingThreadEmail = {
   from: "advisor@uni.example.edu.au",
   fromName: "Uni Advisor",
   subject:

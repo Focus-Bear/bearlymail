@@ -14,6 +14,28 @@ import { UsersService } from "../users/users.service";
 import { SENDGRID_SUPPORT_CHAT_LURE } from "./__fixtures__/phishing-emails.fixture";
 import { SummarizationService } from "./summarization.service";
 
+// Made-up thread: the user (user@example.com in the mocks below) invited a
+// reviewer to their own portal, and the reviewer replied quoting it.
+const OWN_PORTAL_HOST = "review-portal.owner-example.workers.dev";
+const OWN_PORTAL_PASSWORD = "Tulip-Garden-42"; // gitleaks:allow (made-up fixture login)
+const OWN_THREAD_INVITATION = {
+  id: "email-invitation",
+  threadId: "thread-portal",
+  subject: "Reviewer access",
+  from: "Test User <user@example.com>",
+  body: `Here is the review portal: https://${OWN_PORTAL_HOST}/login\nPassword: ${OWN_PORTAL_PASSWORD}`,
+  receivedAt: new Date("2026-12-28T10:00:00Z"),
+} as unknown as Email;
+const OWN_THREAD_REPLY = {
+  id: "email-reply",
+  threadId: "thread-portal",
+  subject: "Re: Reviewer access",
+  from: "dana@uni-example.edu",
+  fromName: "Dana Reviewer",
+  body: `Thanks, I managed to log in.\n\nOn Mon, 28 Dec 2026 at 10:00, Test User <user@example.com> wrote:\n> Here is the review portal: https://${OWN_PORTAL_HOST}/login\n> Password: ${OWN_PORTAL_PASSWORD}`,
+  receivedAt: new Date("2026-12-29T09:00:00Z"),
+} as unknown as Email;
+
 describe("SummarizationService", () => {
   let service: SummarizationService;
 
@@ -175,6 +197,36 @@ describe("SummarizationService", () => {
       await service.checkEmailForPhishing(USER_ID, oldEmail);
 
       expect(mockLLMService.checkAndConfirmPhishing).toHaveBeenCalledTimes(1);
+    });
+
+    it("judges the contact's reply, not the portal link and login the user sent", async () => {
+      mockEmailsService.getThreadEmails.mockResolvedValue([
+        OWN_THREAD_REPLY,
+        OWN_THREAD_INVITATION,
+      ]);
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
+
+      await service.checkEmailForPhishing(USER_ID, OWN_THREAD_REPLY);
+
+      const [{ phishingInput }] =
+        mockLLMService.checkAndConfirmPhishing.mock.calls[0];
+      expect(phishingInput.emailBody).toContain("I managed to log in");
+      expect(phishingInput.emailBody).not.toContain(OWN_PORTAL_HOST);
+      expect(phishingInput.emailBody).not.toContain(OWN_PORTAL_PASSWORD);
+      expect(phishingInput.phishingSignals.hasDomainMismatch).toBe(false);
+    });
+
+    it("has nothing to judge when the user sent the only message", async () => {
+      mockEmailsService.getThreadEmails.mockResolvedValue([
+        OWN_THREAD_INVITATION,
+      ]);
+      mockLLMService.checkAndConfirmPhishing.mockResolvedValue(null);
+
+      await service.checkEmailForPhishing(USER_ID, OWN_THREAD_INVITATION);
+
+      const [{ phishingInput }] =
+        mockLLMService.checkAndConfirmPhishing.mock.calls[0];
+      expect(phishingInput.emailBody).toBeNull();
     });
   });
 
@@ -548,6 +600,37 @@ describe("SummarizationService", () => {
         mockLLMService.summarizeEmailWithPhishingCheck.mock.calls[0][0];
       expect(llmArg.emailBody).toContain("Thread body 1");
       expect(llmArg.emailBody).toContain("Thread body 7");
+    });
+
+    it("sends the phishing check only the contact's words while the summary still sees the whole thread", async () => {
+      mockEmailsService.getEmailById.mockResolvedValue(OWN_THREAD_REPLY);
+      mockEmailsService.getThreadEmails.mockResolvedValue([
+        OWN_THREAD_REPLY,
+        OWN_THREAD_INVITATION,
+      ]);
+      mockLLMService.summarizeEmailWithPhishingCheck.mockResolvedValue({
+        summary: "Dana can log in to the portal.",
+        phishing: null,
+      });
+
+      await service.summarizeEmailWithPhishing(
+        "user-123",
+        OWN_THREAD_REPLY.id,
+        { type: "tldr" as const },
+      );
+
+      const llmArg =
+        mockLLMService.summarizeEmailWithPhishingCheck.mock.calls[0][0];
+      expect(llmArg.emailBody).toContain(OWN_PORTAL_HOST);
+      expect(llmArg.phishingInput.emailBody).toContain("I managed to log in");
+      expect(llmArg.phishingInput.emailBody).not.toContain(OWN_PORTAL_HOST);
+      expect(llmArg.phishingInput.emailBody).not.toContain(OWN_PORTAL_PASSWORD);
+      expect(llmArg.phishingInput.phishingSignals).toMatchObject({
+        hasDomainMismatch: false,
+        senderDomain: "uni-example.edu",
+        userMessageCount: 1,
+        userSharedLinkDomains: [OWN_PORTAL_HOST],
+      });
     });
 
     it("keeps the deterministic phishing verdict when the LLM summary call fails", async () => {

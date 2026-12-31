@@ -430,3 +430,9 @@ export const LINK_TEXT_TLDS: ReadonlySet<string> = new Set([
   "ai",
   "me",
 ]);
+
+/**
+ * Opens each message's header in the thread text the phishing check judges
+ * (see phishing-thread-input.ts); a body starting with it is a prepared thread.
+ */
+export const PHISHING_THREAD_MESSAGE_PREFIX = "[Message from ";

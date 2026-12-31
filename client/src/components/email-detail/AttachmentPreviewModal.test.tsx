@@ -113,10 +113,24 @@ describe('AttachmentPreviewModal', () => {
     const onDownload = vi.fn().mockResolvedValue(undefined);
     render(<AttachmentPreviewModal {...defaultProps} onDownload={onDownload} />);
     await waitFor(() => screen.getByAltText('photo.png'));
-    fireEvent.click(screen.getByLabelText('emailDetail.downloadAttachment'));
+    fireEvent.click(screen.getByLabelText('emailDetail.downloadAttachment:photo.png'));
     await waitFor(() => {
       expect(onDownload).toHaveBeenCalledWith('email-1', 'att-1', 'photo.png');
     });
+  });
+
+  it('keeps the download button focusable while it downloads, and downloads once', async () => {
+    const onDownload = vi.fn(() => new Promise<void>(() => undefined));
+    render(<AttachmentPreviewModal {...defaultProps} onDownload={onDownload} />);
+    const button = screen.getByLabelText('emailDetail.downloadAttachment:photo.png');
+
+    fireEvent.click(button);
+    fireEvent.click(button);
+
+    // A browser takes the focus from a button that becomes `disabled`; jsdom doesn't.
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(onDownload).toHaveBeenCalledTimes(1);
   });
 
   it('revokes blob URL on unmount', async () => {

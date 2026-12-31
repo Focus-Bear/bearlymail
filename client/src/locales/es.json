@@ -1253,6 +1253,7 @@
     "attachFiles": "Adjuntar archivos",
     "previewAttachment": "Vista previa de {{filename}}",
     "downloadAttachment": "Descargar {{filename}}",
+    "downloadAttachmentFailed": "No se pudo descargar el archivo adjunto. Inténtalo de nuevo.",
     "clickToPreview": "clic para previsualizar",
     "download": "Descargar",
     "downloading": "Descargando...",

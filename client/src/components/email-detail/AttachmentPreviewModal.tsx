@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
 import { theme } from 'theme/theme';
+import { fetchAttachmentContent } from 'utils/attachmentContent';
 
-import { API_URL } from 'config/api';
 import { COLOR_ERROR_DARK, COLOR_WHITE_FULL } from 'constants/colors';
 import { EMOJI_DOWNLOAD } from 'constants/emojis';
 import { OPACITY_DISABLED_ALT, OPACITY_FULL } from 'constants/numbers';
+import type { AttachmentDownloader } from 'hooks/useAttachmentDownload';
 
 import { getAttachmentPreviewType, PREVIEW_KIND_IMAGE } from './attachmentPreviewType';
 import { ImagePreview, PreviewLightbox } from './PreviewLightbox';
@@ -22,7 +22,7 @@ interface AttachmentPreviewModalProps {
   emailId: string;
   attachment: EmailAttachment;
   onClose: () => void;
-  onDownload: (emailId: string, attachmentId: string, filename: string) => Promise<void>;
+  onDownload: AttachmentDownloader;
 }
 
 const PreviewLoading: React.FC = () => {
@@ -67,17 +67,20 @@ const PdfPreview: React.FC<PdfPreviewProps> = ({ src, title }) => (
 );
 
 interface DownloadButtonProps {
+  filename: string;
   isDownloading: boolean;
   onDownload: () => void;
 }
-const DownloadButton: React.FC<DownloadButtonProps> = ({ isDownloading, onDownload }) => {
+const DownloadButton: React.FC<DownloadButtonProps> = ({ filename, isDownloading, onDownload }) => {
   const { t } = useTranslation();
   return (
+    // `disabled` would take the keyboard focus away as soon as the download starts.
     <button
       type="button"
       onClick={onDownload}
-      disabled={isDownloading}
-      aria-label={t('emailDetail.downloadAttachment')}
+      aria-disabled={isDownloading}
+      aria-busy={isDownloading}
+      aria-label={t('emailDetail.downloadAttachment', { filename })}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -145,19 +148,10 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
         setIsLoading(true);
         setError(null);
 
-        const response = await axios.get(`${API_URL}/emails/${emailId}/attachments/${attachment.attachmentId}`, {
-          responseType: 'json',
-        });
+        const { bytes } = await fetchAttachmentContent(emailId, attachment.attachmentId);
 
         if (cancelled) {
           return;
-        }
-
-        const base64Data = response.data.base64Content;
-        const binaryString = atob(base64Data);
-        const bytes = new Uint8Array(binaryString.length);
-        for (let i = 0; i < binaryString.length; i++) {
-          bytes[i] = binaryString.charCodeAt(i);
         }
 
         const previewType = getAttachmentPreviewType(attachment.mimeType);
@@ -192,13 +186,16 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
   }, [emailId, attachment.attachmentId, attachment.mimeType, t]);
 
   const handleDownload = useCallback(async () => {
+    if (isDownloading) {
+      return;
+    }
     setIsDownloading(true);
     try {
       await onDownload(emailId, attachment.attachmentId, attachment.filename);
     } finally {
       setIsDownloading(false);
     }
-  }, [onDownload, emailId, attachment.attachmentId, attachment.filename]);
+  }, [isDownloading, onDownload, emailId, attachment.attachmentId, attachment.filename]);
 
   const isImage = getAttachmentPreviewType(attachment.mimeType)?.kind === PREVIEW_KIND_IMAGE;
 
@@ -207,7 +204,9 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
       title={attachment.filename}
       ariaLabel={t('emailDetail.previewTitle', { filename: attachment.filename })}
       onClose={onClose}
-      toolbarActions={<DownloadButton isDownloading={isDownloading} onDownload={handleDownload} />}
+      toolbarActions={
+        <DownloadButton filename={attachment.filename} isDownloading={isDownloading} onDownload={handleDownload} />
+      }
     >
       <AttachmentPreviewContent
         isLoading={isLoading}

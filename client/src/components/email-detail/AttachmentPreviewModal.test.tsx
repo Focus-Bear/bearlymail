@@ -88,6 +88,19 @@ describe('AttachmentPreviewModal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('gives focus back to the attachment it was opened from', () => {
+    const attachmentButton = document.createElement('button');
+    document.body.appendChild(attachmentButton);
+    attachmentButton.focus();
+    const { unmount } = render(<AttachmentPreviewModal {...defaultProps} />);
+    expect(screen.getByRole('dialog')).toHaveFocus();
+
+    unmount();
+
+    expect(attachmentButton).toHaveFocus();
+    attachmentButton.remove();
+  });
+
   it('calls onClose when overlay background is clicked', () => {
     const onClose = vi.fn();
     const { container } = render(<AttachmentPreviewModal {...defaultProps} onClose={onClose} />);
@@ -104,6 +117,20 @@ describe('AttachmentPreviewModal', () => {
     await waitFor(() => {
       expect(onDownload).toHaveBeenCalledWith('email-1', 'att-1', 'photo.png');
     });
+  });
+
+  it('keeps the download button focusable while it downloads, and downloads once', async () => {
+    const onDownload = vi.fn(() => new Promise<void>(() => undefined));
+    render(<AttachmentPreviewModal {...defaultProps} onDownload={onDownload} />);
+    const button = screen.getByLabelText('emailDetail.downloadAttachment:photo.png');
+
+    fireEvent.click(button);
+    fireEvent.click(button);
+
+    // A browser takes the focus from a button that becomes `disabled`; jsdom doesn't.
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(onDownload).toHaveBeenCalledTimes(1);
   });
 
   it('revokes blob URL on unmount', async () => {

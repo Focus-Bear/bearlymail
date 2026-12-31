@@ -18,9 +18,11 @@ import {
 
 import { LANDING_STYLES } from './Landing.styles';
 import { useLandingFonts } from './useLandingFonts';
+import { useScrollToLinkedSection } from './useScrollToLinkedSection';
 
 const Landing: React.FC = () => {
   useLandingFonts();
+  useScrollToLinkedSection();
 
   return (
     <div className="bearlymail-landing">

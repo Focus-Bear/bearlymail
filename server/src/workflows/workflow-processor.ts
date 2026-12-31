@@ -167,7 +167,7 @@ export class WorkflowProcessor implements OnModuleInit {
     // Execute the matched workflow
     const result = await this.executionService.execute(rule, context);
     this.logger.log(
-      `Workflow "${rule.name}" executed for thread ${emailThreadId}: ${result.status}`,
+      `Workflow ${rule.id} executed for thread ${emailThreadId}: ${result.status}`,
     );
     return result;
   }

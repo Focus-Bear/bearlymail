@@ -2,14 +2,23 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
-import { ArchiveRuleKeywords, AutoArchiveProposal } from './autoArchiveProposals.api';
+import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
+
+import { ArchiveRuleKeywords, AutoArchiveProposal, ProposalEdits } from './autoArchiveProposals.api';
 import { ProposalImpact } from './ProposalImpact';
 import { ProposalKeywordEditor } from './ProposalKeywordEditor';
+import { ProposalPreviewImpact } from './ProposalPreviewImpact';
 import { ProposalRuleSummary } from './ProposalRuleSummary';
+import { ProposalSenderNameChoice } from './ProposalSenderNameChoice';
+import { useProposalPreview } from './useProposalPreview';
 
 interface AutoArchiveProposalCardProps {
   proposal: AutoArchiveProposal;
-  onApprove: (proposal: AutoArchiveProposal, keywords?: ArchiveRuleKeywords) => Promise<void>;
+  onApprove: (
+    proposal: AutoArchiveProposal,
+    keywords?: ArchiveRuleKeywords,
+    senderName?: string | null
+  ) => Promise<void>;
   onDismiss: (proposal: AutoArchiveProposal) => Promise<void>;
 }
 
@@ -25,10 +34,15 @@ const keywordsOf = (proposal: AutoArchiveProposal): ArchiveRuleKeywords => ({
 export const AutoArchiveProposalCard: React.FC<AutoArchiveProposalCardProps> = ({ proposal, onApprove, onDismiss }) => {
   const { t } = useTranslation();
   const [editedKeywords, setEditedKeywords] = useState<ArchiveRuleKeywords | null>(null);
+  const [senderName, setSenderName] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [showSamples, setShowSamples] = useState(false);
   const { evidence } = proposal;
   const isEditing = editedKeywords !== null;
+  const isChanged = isEditing || senderName !== null;
+  const keywords = editedKeywords ?? keywordsOf(proposal);
+  const edits: ProposalEdits | null = isChanged ? { keywords, senderName } : null;
+  const previewState = useProposalPreview(proposal.id, edits);
 
   const run = async (action: () => Promise<void>) => {
     setIsBusy(true);
@@ -40,7 +54,9 @@ export const AutoArchiveProposalCard: React.FC<AutoArchiveProposalCardProps> = (
   };
 
   return (
+    // PostHog records this label, which holds the sender's name, with every click inside the card.
     <article
+      className={POSTHOG_NO_CAPTURE_CLASS}
       aria-label={t('settings.autoArchive.card.ariaLabel', { sender: proposal.senderDisplay })}
       style={{
         border: `1px solid ${theme.colors.border.light}`,
@@ -52,15 +68,20 @@ export const AutoArchiveProposalCard: React.FC<AutoArchiveProposalCardProps> = (
         gap: theme.spacing.md,
       }}
     >
-      <ProposalRuleSummary proposal={proposal} keywords={editedKeywords ?? keywordsOf(proposal)} />
+      <ProposalRuleSummary proposal={proposal} keywords={keywords} senderName={senderName} />
 
-      {isEditing ? (
-        <ProposalKeywordEditor
-          proposalId={proposal.id}
-          keywords={editedKeywords}
-          windowDays={evidence.windowDays}
-          onChange={setEditedKeywords}
-        />
+      <ProposalSenderNameChoice
+        proposalId={proposal.id}
+        senderPattern={proposal.condition.senderPattern}
+        senderNames={proposal.senderNames}
+        value={senderName}
+        onChange={setSenderName}
+      />
+
+      {isEditing && <ProposalKeywordEditor keywords={editedKeywords} onChange={setEditedKeywords} />}
+
+      {isChanged ? (
+        <ProposalPreviewImpact state={previewState} windowDays={evidence.windowDays} />
       ) : (
         <>
           <ProposalImpact stats={evidence.window} windowDays={evidence.windowDays} senderTotal={evidence.senderTotal} />
@@ -79,10 +100,10 @@ export const AutoArchiveProposalCard: React.FC<AutoArchiveProposalCardProps> = (
         <button
           type="button"
           disabled={isBusy}
-          onClick={() => run(() => onApprove(proposal, editedKeywords ?? undefined))}
+          onClick={() => run(() => onApprove(proposal, editedKeywords ?? undefined, senderName))}
           style={primaryButton}
         >
-          {isEditing ? t('settings.autoArchive.card.approveEdited') : t('settings.autoArchive.card.approve')}
+          {isChanged ? t('settings.autoArchive.card.approveEdited') : t('settings.autoArchive.card.approve')}
         </button>
         <button
           type="button"

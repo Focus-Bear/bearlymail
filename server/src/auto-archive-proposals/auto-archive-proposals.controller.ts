@@ -15,7 +15,7 @@ import { AutoArchiveProposalsService } from "./auto-archive-proposals.service";
 import {
   ApproveProposalDto,
   AutoArchiveProposalView,
-  ProposalKeywordsDto,
+  ProposalPreviewDto,
   ProposalPreviewResult,
 } from "./auto-archive-proposals.types";
 
@@ -58,9 +58,13 @@ export class AutoArchiveProposalsController {
   async preview(
     @Request() req: AuthenticatedRequest,
     @Param("id", ParseUUIDPipe) id: string,
-    @Body() keywords: ProposalKeywordsDto,
+    @Body() body: ProposalPreviewDto,
   ): Promise<ProposalPreviewResult> {
-    return this.proposalsService.preview(req.user.userId, id, keywords);
+    const { senderName, ...keywords } = body;
+    return this.proposalsService.preview(req.user.userId, id, {
+      keywords,
+      senderName,
+    });
   }
 
   @Post(":id/approve")

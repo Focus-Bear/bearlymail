@@ -12,6 +12,8 @@ export const SENDER_SCOPE = {
 interface ProposalRuleSummaryProps {
   proposal: AutoArchiveProposal;
   keywords: ArchiveRuleKeywords;
+  /** The sender name the rule is narrowed to, or null for any name. */
+  senderName: string | null;
 }
 
 const Keyword: React.FC<{ text: string }> = ({ text }) => (
@@ -47,7 +49,7 @@ const KeywordList: React.FC<{ keywords: string[] }> = ({ keywords }) => {
  * Y". Keywords are OR'd within a field and AND'd across fields, matching the
  * workflow engine.
  */
-export const ProposalRuleSummary: React.FC<ProposalRuleSummaryProps> = ({ proposal, keywords }) => {
+export const ProposalRuleSummary: React.FC<ProposalRuleSummaryProps> = ({ proposal, keywords, senderName }) => {
   const { t } = useTranslation();
   const isDomain = proposal.scope === SENDER_SCOPE.DOMAIN;
   const hasKeywords = keywords.subjectPatterns.length > 0 || keywords.bodyPatterns.length > 0;
@@ -59,6 +61,12 @@ export const ProposalRuleSummary: React.FC<ProposalRuleSummaryProps> = ({ propos
         {isDomain
           ? t('settings.autoArchive.rule.fromDomain', { pattern: proposal.condition.senderPattern })
           : t('settings.autoArchive.rule.fromAddress', { pattern: proposal.condition.senderPattern })}
+        {senderName !== null && (
+          <>
+            {' '}
+            {t('settings.autoArchive.rule.senderNameIs')} <Keyword text={senderName} />
+          </>
+        )}
         {keywords.subjectPatterns.length > 0 && (
           <>
             {' '}
@@ -72,7 +80,8 @@ export const ProposalRuleSummary: React.FC<ProposalRuleSummaryProps> = ({ propos
             {t('settings.autoArchive.rule.bodyContains')} <KeywordList keywords={keywords.bodyPatterns} />
           </>
         )}
-        {!hasKeywords && ` ${t('settings.autoArchive.rule.everything')}`}
+        {!hasKeywords &&
+          ` ${senderName === null ? t('settings.autoArchive.rule.everything') : t('settings.autoArchive.rule.everythingFromName')}`}
       </p>
     </div>
   );

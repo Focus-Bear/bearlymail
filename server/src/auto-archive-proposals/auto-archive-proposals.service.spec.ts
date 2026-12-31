@@ -1,9 +1,12 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
 
 import { AUTO_ARCHIVE_PROPOSAL_STATUS } from "../constants/auto-archive-proposal.constants";
+import { SENDER_NAME_MATCH } from "../constants/workflow-condition.constants";
 import { AutoArchiveProposal } from "../database/entities/auto-archive-proposal.entity";
 import { buildRealisticMailbox } from "./__fixtures__/realistic-mailbox.fixture";
 import { AutoArchiveProposalsService } from "./auto-archive-proposals.service";
+import { AnalysedEmail } from "./auto-archive-proposals.types";
+import { classifyEngagement, EngagementSignals } from "./engagement.helper";
 import { SenderGroupPlan } from "./sender-groups.helper";
 
 const USER = "user-1";
@@ -18,6 +21,54 @@ const githubPlan: SenderGroupPlan = {
   total: mailbox.github.emails.length,
   newSinceScan: 2,
 };
+
+const MEETUP_ADDRESS = "info@email.meetup.com";
+const IGNORED_GROUP = "Men's ADHD Support Group National";
+const KEPT_GROUP = "Melbourne Rust Meetup";
+const MEETUP_EMAILS_PER_GROUP = 30;
+
+/** One shared address, two groups sending through it, none of it opened. */
+function sharedAddressEmails(): AnalysedEmail[] {
+  return [IGNORED_GROUP, KEPT_GROUP].flatMap((fromName, group) =>
+    Array.from({ length: MEETUP_EMAILS_PER_GROUP }, (_, index) => {
+      const signals: EngagementSignals = {
+        receivedAt: new Date(Date.UTC(2026, 10, 1 + index, group)),
+        isRead: false,
+        openedAt: null,
+        archivedAt: null,
+        archivedWhileUnread: false,
+        archivedByWorkflow: false,
+        replied: false,
+        starred: false,
+        userPriorityOverride: null,
+      };
+      return {
+        id: `meetup-${group}-${index}`,
+        from: MEETUP_ADDRESS,
+        fromName: `"${fromName}"`,
+        subject: `New event: meetup ${index}`,
+        body: "Join us",
+        receivedAt: signals.receivedAt,
+        signals,
+        level: classifyEngagement(signals),
+        notificationSubtype: null,
+      };
+    }),
+  );
+}
+
+function meetupProposal(overrides: Partial<AutoArchiveProposal> = {}) {
+  return pendingProposal({
+    senderDisplay: `"${IGNORED_GROUP}" <${MEETUP_ADDRESS}>`,
+    senderNames: [IGNORED_GROUP, KEPT_GROUP],
+    condition: {
+      senderPattern: MEETUP_ADDRESS,
+      subjectPatterns: [],
+      bodyPatterns: [],
+    },
+    ...overrides,
+  });
+}
 
 function pendingProposal(overrides: Partial<AutoArchiveProposal> = {}) {
   return {
@@ -98,6 +149,10 @@ describe("AutoArchiveProposalsService", () => {
       expect(
         saved.map((entity) => entity.condition.subjectPatterns),
       ).toContainEqual(["check translations"]);
+      for (const entity of saved) {
+        expect(entity.senderNames).toEqual(expect.any(Array));
+        expect(entity.condition.senderName).toBeUndefined();
+      }
       expect(scanStateRepository.save).toHaveBeenCalledWith(
         expect.objectContaining({
           userId: USER,
@@ -117,6 +172,46 @@ describe("AutoArchiveProposalsService", () => {
 
       expect(result).toMatchObject({ fullScan: false, groupsAnalysed: 0 });
       expect(mailboxLoader.loadGroupEmails).not.toHaveBeenCalled();
+    });
+
+    it("re-mines a sender whose pending proposal predates sender names", async () => {
+      const {
+        service,
+        scanStateRepository,
+        mailboxLoader,
+        proposalRepository,
+      } = setup();
+      scanStateRepository.findOne.mockResolvedValue({
+        userId: USER,
+        lastScannedAt: new Date(),
+        lastFullScanAt: new Date(),
+      });
+      proposalRepository.find.mockImplementation(async ({ where }) =>
+        where.senderNames ? [pendingProposal({ senderNames: null })] : [],
+      );
+      const result = await service.mineForUser(USER);
+
+      expect(result).toMatchObject({ fullScan: false, groupsAnalysed: 1 });
+      expect(mailboxLoader.loadGroupEmails).toHaveBeenCalled();
+    });
+
+    it("records the display names a shared address sends under", async () => {
+      const { service, proposalRepository, mailboxLoader } = setup();
+      mailboxLoader.findSenderGroups.mockResolvedValue([
+        {
+          ...githubPlan,
+          senderPattern: MEETUP_ADDRESS,
+          senderDisplay: `"${IGNORED_GROUP}" <${MEETUP_ADDRESS}>`,
+        },
+      ]);
+      mailboxLoader.loadGroupEmails.mockResolvedValue(sharedAddressEmails());
+      await service.mineForUser(USER);
+
+      const saved = proposalRepository.save.mock.calls.map(
+        ([entity]) => entity,
+      );
+      expect(saved).toHaveLength(1);
+      expect(saved[0].senderNames).toEqual([KEPT_GROUP, IGNORED_GROUP]);
     });
 
     it("never re-proposes a dismissed rule", async () => {
@@ -203,6 +298,39 @@ describe("AutoArchiveProposalsService", () => {
       expect(view.workflowRuleId).toBe("workflow-1");
     });
 
+    it("narrows the rule to one sender name when the user chooses it", async () => {
+      const { service, proposalRepository, workflowsService } = setup();
+      proposalRepository.findOne.mockResolvedValue(meetupProposal());
+
+      const view = await service.approve(USER, "id", {
+        name: "Auto-archive Men's ADHD",
+        senderName: `  "${IGNORED_GROUP}" `,
+      });
+
+      expect(workflowsService.create.mock.calls[0][1].condition).toEqual({
+        fromPatterns: [MEETUP_ADDRESS],
+        fromNamePatterns: [IGNORED_GROUP],
+        fromNameMatch: SENDER_NAME_MATCH.EXACT,
+        subjectPatterns: [],
+        bodyPatterns: [],
+        categories: [],
+        priorityLevels: [],
+        naturalLanguageCondition: null,
+      });
+      expect(view.condition.senderName).toBe(IGNORED_GROUP);
+    });
+
+    it("keeps an address-only rule when no name (or a blank one) is chosen", async () => {
+      const { service, proposalRepository, workflowsService } = setup();
+      proposalRepository.findOne.mockResolvedValue(meetupProposal());
+
+      await service.approve(USER, "id", { name: "Rule", senderName: "  " });
+
+      const { condition } = workflowsService.create.mock.calls[0][1];
+      expect(condition.fromPatterns).toEqual([MEETUP_ADDRESS]);
+      expect(condition).not.toHaveProperty("fromNamePatterns");
+    });
+
     it("uses the user's edited keywords, cleaned", async () => {
       const { service, proposalRepository, workflowsService } = setup();
       proposalRepository.findOne.mockResolvedValue(pendingProposal());
@@ -257,13 +385,48 @@ describe("AutoArchiveProposalsService", () => {
     );
   });
 
+  it("lists the names a proposal can be narrowed to", async () => {
+    const { service, proposalRepository } = setup();
+    proposalRepository.find.mockResolvedValue([
+      meetupProposal(),
+      pendingProposal({ id: "legacy", senderNames: null }),
+    ]);
+
+    const views = await service.listPending(USER);
+
+    expect(views.map((view) => view.senderNames)).toEqual([
+      [IGNORED_GROUP, KEPT_GROUP],
+      [],
+    ]);
+  });
+
+  it("preview with a sender name counts only that sender's mail", async () => {
+    const { service, proposalRepository, mailboxLoader } = setup();
+    proposalRepository.findOne.mockResolvedValue(meetupProposal());
+    mailboxLoader.loadGroupEmails.mockResolvedValue(sharedAddressEmails());
+    const keywords = { subjectPatterns: [], bodyPatterns: [] };
+
+    const addressOnly = await service.preview(USER, "id", { keywords });
+    const oneName = await service.preview(USER, "id", {
+      keywords,
+      senderName: IGNORED_GROUP,
+    });
+
+    expect(addressOnly.window.matched).toBe(MEETUP_EMAILS_PER_GROUP * 2);
+    expect(oneName.window.matched).toBe(MEETUP_EMAILS_PER_GROUP);
+    expect(oneName.senderTotal).toBe(MEETUP_EMAILS_PER_GROUP * 2);
+    expect(oneName.condition.senderName).toBe(IGNORED_GROUP);
+  });
+
   it("preview replays edited keywords over the sender's mail", async () => {
     const { service, proposalRepository } = setup();
     proposalRepository.findOne.mockResolvedValue(pendingProposal());
 
     const preview = await service.preview(USER, "id", {
-      subjectPatterns: ["[Focus-Bear/Mac-App]"],
-      bodyPatterns: [],
+      keywords: {
+        subjectPatterns: ["[Focus-Bear/Mac-App]"],
+        bodyPatterns: [],
+      },
     });
 
     expect(preview.window.matched).toBeGreaterThan(48);

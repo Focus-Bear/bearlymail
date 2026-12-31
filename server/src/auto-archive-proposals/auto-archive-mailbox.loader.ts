@@ -150,6 +150,7 @@ export class AutoArchiveMailboxLoader {
         "email.id",
         "email.emailThreadId",
         "email.from",
+        "email.fromName",
         "email.subject",
         "email.body",
         "email.receivedAt",
@@ -241,6 +242,7 @@ export class AutoArchiveMailboxLoader {
     return {
       id: email.id,
       from: email.from ?? "",
+      fromName: email.fromName ?? "",
       subject: email.subject ?? "",
       body: (email.body ?? "").slice(0, WORKFLOW_MAX_BODY_CHARS),
       receivedAt: email.receivedAt,

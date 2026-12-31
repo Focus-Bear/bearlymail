@@ -5,8 +5,11 @@ import {
   AUTOMATED_LOCAL_PART_TOKENS,
   DOMAIN_SENDER_KEY_PREFIX,
 } from "../constants/auto-archive-proposal.constants";
+import { MAX_SENDER_NAME_PATTERN_CHARS } from "../constants/workflow-condition.constants";
 import { extractEmailAddress } from "../utils/email-address.utils";
 import { computeEmailHmac } from "../utils/hmac-email";
+import { normalizeSenderName } from "../workflows/workflow-condition-matcher";
+import { AnalysedEmail } from "./auto-archive-proposals.types";
 
 /** One sender address's volume in the window (from SQL, no decryption). */
 export interface SenderVolume {
@@ -156,6 +159,32 @@ export function planSenderGroups(
     identities.map((identity) => [identity.senderKey, identity]),
   );
   return [...addressGroups(volumes, byKey), ...domainGroups(volumes, byKey)];
+}
+
+/**
+ * The display names the emails were sent under, most frequent first (ties
+ * alphabetical), one entry per name ignoring case. A shared address such as
+ * `info@email.meetup.com` yields one name per group, which is what the user
+ * picks from to archive one group and keep the rest. A name too long for a rule
+ * is left out.
+ */
+export function senderNamesByFrequency(emails: AnalysedEmail[]): string[] {
+  const byKey = new Map<string, { name: string; count: number }>();
+  for (const email of emails) {
+    const name = normalizeSenderName(email.fromName);
+    if (!name || name.length > MAX_SENDER_NAME_PATTERN_CHARS) continue;
+    const key = name.toLowerCase();
+    const entry = byKey.get(key) ?? { name, count: 0 };
+    entry.count += 1;
+    byKey.set(key, entry);
+  }
+  return [...byKey.values()]
+    .sort(
+      (left, right) =>
+        right.count - left.count || left.name.localeCompare(right.name),
+    )
+    .slice(0, AUTO_ARCHIVE_PROPOSAL_CONFIG.MAX_SENDER_NAME_OPTIONS)
+    .map((entry) => entry.name);
 }
 
 /** Builds a sender identity from a stored `from` + `fromName`. */

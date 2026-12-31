@@ -69,6 +69,19 @@ export class AutoArchiveProposal {
   })
   senderDisplay: string;
 
+  /**
+   * Display names of the mail the rule matches, most frequent first, so the
+   * user can narrow it to one sender on a shared address. Null on proposals
+   * mined before names were recorded; the next run fills them in.
+   */
+  @Column("text", {
+    nullable: true,
+    transformer: makeEncryptedJsonTransformer(
+      "auto_archive_proposals.senderNames",
+    ),
+  })
+  senderNames: string[] | null;
+
   /** The rule as mined, or as edited when approved. */
   @Column("text", {
     transformer: makeEncryptedJsonTransformer(

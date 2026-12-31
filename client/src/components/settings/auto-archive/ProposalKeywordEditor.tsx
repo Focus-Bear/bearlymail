@@ -5,32 +5,22 @@ import { theme } from 'theme/theme';
 import { PatternTagInput } from 'components/settings/workflows/PatternTagInput';
 
 import { ArchiveRuleKeywords } from './autoArchiveProposals.api';
-import { ProposalImpact } from './ProposalImpact';
-import { useProposalPreview } from './useProposalPreview';
 
 interface ProposalKeywordEditorProps {
-  proposalId: string;
   keywords: ArchiveRuleKeywords;
-  windowDays: number;
   onChange: (keywords: ArchiveRuleKeywords) => void;
 }
 
 type KeywordField = keyof ArchiveRuleKeywords;
 
 /**
- * Edits a proposal's keywords and re-checks the edited rule against the
+ * Edits a proposal's keywords. The card re-checks the edited rule against the
  * user's history as they type, so a broadened rule that would have hidden mail
  * they read shows up before they approve it.
  */
-export const ProposalKeywordEditor: React.FC<ProposalKeywordEditorProps> = ({
-  proposalId,
-  keywords,
-  windowDays,
-  onChange,
-}) => {
+export const ProposalKeywordEditor: React.FC<ProposalKeywordEditorProps> = ({ keywords, onChange }) => {
   const { t } = useTranslation();
   const [inputs, setInputs] = useState<Record<KeywordField, string>>({ subjectPatterns: '', bodyPatterns: '' });
-  const { preview, isLoading, hasError } = useProposalPreview(proposalId, keywords);
 
   const add = (field: KeywordField, value: string) => {
     const trimmed = value.trim();
@@ -71,21 +61,6 @@ export const ProposalKeywordEditor: React.FC<ProposalKeywordEditorProps> = ({
       <p style={{ ...theme.typography.body.small, color: theme.colors.text.tertiary, margin: 0 }}>
         {t('settings.autoArchive.editor.hint')}
       </p>
-      <div aria-live="polite">
-        {isLoading && (
-          <p style={{ ...theme.typography.body.small, color: theme.colors.text.secondary, margin: 0 }}>
-            {t('settings.autoArchive.editor.checking')}
-          </p>
-        )}
-        {hasError && (
-          <p style={{ ...theme.typography.body.small, color: theme.colors.error.dark, margin: 0 }}>
-            {t('settings.autoArchive.editor.previewError')}
-          </p>
-        )}
-        {preview && !isLoading && (
-          <ProposalImpact stats={preview.window} windowDays={windowDays} senderTotal={preview.senderTotal} />
-        )}
-      </div>
     </div>
   );
 };

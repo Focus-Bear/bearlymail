@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { theme } from 'theme/theme';
 
-import { AUTO_ARCHIVE_PROPOSALS_SETTINGS_ANCHOR } from 'constants/autoArchive';
+import { AUTO_ARCHIVE_PROPOSALS_SETTINGS_ANCHOR, AUTO_ARCHIVE_RULE_NAME_MAX_CHARS } from 'constants/autoArchive';
 import { useNotifications } from 'contexts/NotificationContext';
 
 import { AutoArchiveProposalCard } from './AutoArchiveProposalCard';
@@ -30,13 +30,19 @@ export const AutoArchiveProposalsPanel: React.FC<AutoArchiveProposalsPanelProps>
   const { proposals, isLoading, hasLoadError, isScanQueued, approve, dismiss, scan } =
     useAutoArchiveProposals(onRuleCreated);
 
-  const handleApprove = async (proposal: AutoArchiveProposal, keywords?: ArchiveRuleKeywords) => {
+  const handleApprove = async (
+    proposal: AutoArchiveProposal,
+    keywords?: ArchiveRuleKeywords,
+    senderName?: string | null
+  ) => {
     const description = describeKeywords(proposal, keywords);
+    const address = proposal.condition.senderPattern;
+    const sender = senderName ? t('settings.autoArchive.senderWithName', { name: senderName, address }) : address;
     const name = description
-      ? t('settings.autoArchive.ruleName', { sender: proposal.condition.senderPattern, keywords: description })
-      : t('settings.autoArchive.ruleNameSenderOnly', { sender: proposal.condition.senderPattern });
+      ? t('settings.autoArchive.ruleName', { sender, keywords: description })
+      : t('settings.autoArchive.ruleNameSenderOnly', { sender });
     try {
-      await approve(proposal, name, keywords);
+      await approve(proposal, name.slice(0, AUTO_ARCHIVE_RULE_NAME_MAX_CHARS), keywords, senderName);
       showSuccess(t('settings.autoArchive.approved'));
     } catch {
       showError(t('settings.autoArchive.approveError'));

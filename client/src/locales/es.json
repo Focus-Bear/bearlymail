@@ -2783,7 +2783,8 @@
             "content": "No se archiva nada hasta que apruebes una regla.",
             "item0": "BearlyMail revisa cada día tus remitentes más frecuentes buscando tipos de correo que nunca abres.",
             "item1": "Cuando encuentra alguno, aparece un aviso en tu bandeja. Haz clic en Revisar.",
-            "item2": "En cada sugerencia, elige Aprobar regla, Editar palabras clave antes, o No volver a sugerir."
+            "item2": "En cada sugerencia, elige Aprobar regla, Editar palabras clave antes, o No volver a sugerir.",
+            "item3": "Si varios remitentes comparten una dirección (todos los grupos de Meetup escriben desde info@email.meetup.com), elige Solo cuando el nombre del remitente es… para archivar solo ese remitente."
           },
           "section3": {
             "title": "Deshacerlo",
@@ -5881,7 +5882,9 @@
         "bodyContains": "cuyo cuerpo contenga",
         "and": "y",
         "or": "o",
-        "everything": "— todos los correos de este remitente"
+        "everything": "— todos los correos de este remitente",
+        "senderNameIs": "cuando el nombre del remitente es",
+        "everythingFromName": "— todos los correos con este nombre de remitente"
       },
       "impact": {
         "matchedLabel": "Habría archivado (últimos {{days}} días)",
@@ -5913,6 +5916,14 @@
         "hint": "Deja ambos vacíos para archivar todo lo de este remitente. No distingue mayúsculas de minúsculas.",
         "checking": "Comprobando con tus correos recientes…",
         "previewError": "No se pudieron comprobar estas palabras clave. Inténtalo de nuevo."
+      },
+      "senderWithName": "{{name}} <{{address}}>",
+      "senderName": {
+        "legend": "¿Qué correos de esta dirección?",
+        "anyName": "Todos los correos de {{address}}",
+        "onlyName": "Solo cuando el nombre del remitente es «{{name}}»",
+        "onlyNamePicker": "Solo cuando el nombre del remitente es:",
+        "pickerLabel": "Nombre del remitente"
       }
     },
     "emailCategories": {
@@ -6615,7 +6626,11 @@
         "naturalLanguagePlaceholder": "Describe cuándo debe activarse este flujo de trabajo…",
         "bodyLabel": "Patrones del cuerpo",
         "bodyHint": "Glob, regex o texto simple comparado con el inicio del cuerpo del correo. Vacío = cualquier cuerpo.",
-        "bodyPlaceholder": "some jobs were not successful"
+        "bodyPlaceholder": "some jobs were not successful",
+        "fromNameLabel": "De (nombre del remitente)",
+        "fromNameHint": "Coincide con el nombre visible del remitente, junto con los patrones de remitente de arriba — útil cuando varios remitentes comparten una dirección. Glob, regex o texto plano. Vacío = cualquier nombre.",
+        "fromNamePlaceholder": "Grupo de apoyo TDAH",
+        "fromNameExact": "El nombre debe coincidir exactamente (sin distinguir mayúsculas)"
       },
       "editor": {
         "errorNameRequired": "Introduce un nombre para este flujo de trabajo.",
@@ -6657,7 +6672,8 @@
         "conditionInCategory": "En {{category}}",
         "conditionAi": "Comprobación con IA: {{value}}",
         "unknownCategory": "una categoría específica",
-        "conditionBody": "Cuerpo: {{value}}"
+        "conditionBody": "Cuerpo: {{value}}",
+        "conditionFromName": "Nombre del remitente: {{value}}"
       },
       "section": {
         "loadError": "No se pudieron cargar los flujos de trabajo. Actualiza la página.",

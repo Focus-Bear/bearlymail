@@ -36,6 +36,18 @@ describe('describeWorkflowCondition', () => {
     );
   });
 
+  it('names the sender name a rule is narrowed to, after the address', () => {
+    const condition = {
+      ...EMPTY_CONDITION,
+      fromPatterns: ['info@email.meetup.com'],
+      fromNamePatterns: ["Men's ADHD Support Group National"],
+    };
+    expect(describeWorkflowCondition(condition, NAMES, translate)).toBe(
+      'settings.workflows.list.conditionFrom:{"value":"info@email.meetup.com"}; ' +
+        'settings.workflows.list.conditionFromName:{"value":"Men\'s ADHD Support Group National"}'
+    );
+  });
+
   it('puts the category first when the rule also has patterns', () => {
     const condition = { ...EMPTY_CONDITION, categories: ['cat-2'], fromPatterns: ['*@shop.com'] };
     expect(describeWorkflowCondition(condition, NAMES, translate)).toBe(

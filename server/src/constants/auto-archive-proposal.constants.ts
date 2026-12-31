@@ -92,6 +92,8 @@ export const AUTO_ARCHIVE_PROPOSAL_CONFIG = {
   MAX_PENDING_PER_USER: 10,
   /** Sample subjects stored as evidence on a proposal. */
   SAMPLE_SUBJECTS: 5,
+  /** Sender display names offered when narrowing a proposal to one name. */
+  MAX_SENDER_NAME_OPTIONS: 10,
 
   /** Incremental runs re-analyse a sender only after this many new emails... */
   RESCAN_MIN_NEW_EMAILS: 5,

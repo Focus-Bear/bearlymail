@@ -3,6 +3,8 @@ import { getRepositoryToken } from "@nestjs/typeorm";
 import { createServer, Server } from "http";
 import { AddressInfo } from "net";
 
+import { SENDER_NAME_MATCH } from "../../constants/workflow-condition.constants";
+import { Email } from "../../database/entities/email.entity";
 import { WorkflowExecutionLog } from "../../database/entities/workflow-execution-log.entity";
 import { WorkflowRule } from "../../database/entities/workflow-rule.entity";
 import { EmailArchiveService } from "../../emails/email-archive.service";
@@ -57,6 +59,7 @@ describe("WorkflowExecutionService", () => {
   let mcpClient: jest.Mocked<MCPClientManagerService>;
   let archiveService: { archiveThreadById: jest.Mock };
   let logsRepo: { create: jest.Mock; save: jest.Mock; update: jest.Mock };
+  let emailRepo: { find: jest.Mock };
 
   beforeEach(async () => {
     logsRepo = {
@@ -67,6 +70,7 @@ describe("WorkflowExecutionService", () => {
       save: jest.fn().mockResolvedValue({ id: "log-1" }),
       update: jest.fn().mockResolvedValue(undefined),
     };
+    emailRepo = { find: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -75,6 +79,7 @@ describe("WorkflowExecutionService", () => {
           provide: getRepositoryToken(WorkflowExecutionLog),
           useValue: logsRepo,
         },
+        { provide: getRepositoryToken(Email), useValue: emailRepo },
         {
           provide: WorkflowVariableResolver,
           useValue: {
@@ -127,6 +132,54 @@ describe("WorkflowExecutionService", () => {
       { viaWorkflow: true },
     );
     expect(result.status).toBe("success");
+    expect(emailRepo.find).not.toHaveBeenCalled();
+  });
+
+  describe("archiving for one sender name", () => {
+    const GITHUB = "notifications@github.com";
+    const botRule = makeRule({
+      condition: {
+        fromPatterns: [GITHUB],
+        fromNamePatterns: ["review-bot[bot]"],
+        fromNameMatch: SENDER_NAME_MATCH.EXACT,
+        subjectPatterns: [],
+      },
+      actions: [{ type: "archive" }],
+    });
+    const fromBot = { from: GITHUB, fromName: '"review-bot[bot]"' };
+
+    it("leaves a thread that also holds someone else's unread mail", async () => {
+      emailRepo.find.mockResolvedValue([
+        { from: GITHUB, fromName: "Ann Lee" },
+        fromBot,
+      ]);
+
+      const result = await service.execute(botRule, mockContext);
+
+      expect(archiveService.archiveThreadById).not.toHaveBeenCalled();
+      expect(result.actionResults?.[0].output).toEqual({
+        archived: false,
+        reason: "unread_from_other_sender",
+        threadId: mockContext.emailThreadId,
+      });
+    });
+
+    it("archives once only that sender's mail is unread", async () => {
+      emailRepo.find.mockResolvedValue([fromBot, fromBot]);
+
+      await service.execute(botRule, mockContext);
+
+      expect(emailRepo.find).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: {
+            userId: mockContext.userId,
+            emailThreadId: mockContext.emailThreadId,
+            isRead: false,
+          },
+        }),
+      );
+      expect(archiveService.archiveThreadById).toHaveBeenCalled();
+    });
   });
 
   it("returns success when all actions succeed", async () => {

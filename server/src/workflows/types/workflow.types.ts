@@ -7,12 +7,20 @@ import { Type } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
+  IsIn,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  MaxLength,
   ValidateNested,
 } from "class-validator";
+
+import {
+  MAX_SENDER_NAME_PATTERN_CHARS,
+  SENDER_NAME_MATCH,
+  SenderNameMatch,
+} from "../../constants/workflow-condition.constants";
 
 // ── Condition ─────────────────────────────────────────────────────────────────
 
@@ -25,6 +33,17 @@ export interface WorkflowCondition {
    * Empty array = match any sender.
    */
   fromPatterns: string[];
+
+  /**
+   * Optional: patterns matched against the sender's display name ("Meetup"
+   * in `Meetup <info@meetup.com>`), ANDed with `fromPatterns` — so a rule can
+   * archive one sender on a shared address without the others. Empty or
+   * missing = any name (every rule saved before this field existed).
+   */
+  fromNamePatterns?: string[];
+
+  /** How `fromNamePatterns` compare; missing = CONTAINS (pattern syntax). */
+  fromNameMatch?: SenderNameMatch;
 
   /**
    * Glob, regex, or substring patterns matched against the email subject.
@@ -149,6 +168,16 @@ export class WorkflowConditionDto implements WorkflowCondition {
   @IsArray()
   @IsString({ each: true })
   fromPatterns!: string[];
+
+  @IsArray()
+  @IsString({ each: true })
+  @MaxLength(MAX_SENDER_NAME_PATTERN_CHARS, { each: true })
+  @IsOptional()
+  fromNamePatterns?: string[];
+
+  @IsIn(Object.values(SENDER_NAME_MATCH))
+  @IsOptional()
+  fromNameMatch?: SenderNameMatch;
 
   @IsArray()
   @IsString({ each: true })

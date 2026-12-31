@@ -1170,7 +1170,9 @@
         "bodyContains": "whose body contains",
         "and": "and",
         "or": "or",
-        "everything": "— every email from this sender"
+        "everything": "— every email from this sender",
+        "senderNameIs": "when the sender name is",
+        "everythingFromName": "— every email from this sender name"
       },
       "impact": {
         "matchedLabel": "Would have archived (last {{days}} days)",
@@ -1202,6 +1204,14 @@
         "hint": "Leave both empty to archive everything from this sender. Matching ignores upper/lower case.",
         "checking": "Checking against your recent emails…",
         "previewError": "Couldn't check these keywords. Please try again."
+      },
+      "senderWithName": "{{name}} <{{address}}>",
+      "senderName": {
+        "legend": "Which emails from this address?",
+        "anyName": "Every email from {{address}}",
+        "onlyName": "Only when the sender name is “{{name}}”",
+        "onlyNamePicker": "Only when the sender name is:",
+        "pickerLabel": "Sender name"
       }
     },
     "emailCategories": {
@@ -2038,7 +2048,11 @@
         "naturalLanguagePlaceholder": "Describe when this workflow should trigger…",
         "bodyLabel": "Body patterns",
         "bodyHint": "Glob, regex, or plain text matched against the start of the email body. Empty = match any body.",
-        "bodyPlaceholder": "some jobs were not successful"
+        "bodyPlaceholder": "some jobs were not successful",
+        "fromNameLabel": "From (sender name)",
+        "fromNameHint": "Matches the sender's display name, together with the sender patterns above — useful when several senders share one address. Glob, regex, or plain text. Empty = any name.",
+        "fromNamePlaceholder": "Men's ADHD Support Group",
+        "fromNameExact": "Name must match exactly (ignores upper/lower case)"
       },
       "editor": {
         "errorNameRequired": "Please enter a name for this workflow.",
@@ -2080,7 +2094,8 @@
         "conditionInCategory": "In {{category}}",
         "conditionAi": "AI check: {{value}}",
         "unknownCategory": "a specific category",
-        "conditionBody": "Body: {{value}}"
+        "conditionBody": "Body: {{value}}",
+        "conditionFromName": "Sender name: {{value}}"
       },
       "section": {
         "loadError": "Failed to load workflows. Please refresh.",
@@ -4111,7 +4126,8 @@
             "content": "Nothing is archived until you approve a rule.",
             "item0": "BearlyMail checks your busiest senders every day for kinds of email you never open.",
             "item1": "When it finds some, a notice appears in your inbox. Click Review.",
-            "item2": "For each suggestion, choose Approve rule, Edit keywords first, or Don't suggest again."
+            "item2": "For each suggestion, choose Approve rule, Edit keywords first, or Don't suggest again.",
+            "item3": "If several senders share one address (every Meetup group emails from info@email.meetup.com), choose Only when the sender name is… so only that sender is archived."
           },
           "section3": {
             "title": "Undo it",

@@ -19,6 +19,7 @@ import {
   matchingEmails,
   simulateRule,
 } from "./rule-simulation.helper";
+import { senderNamesByFrequency } from "./sender-groups.helper";
 
 /**
  * The per-sender pipeline, pure and in memory:
@@ -232,6 +233,7 @@ export function analyseSenderGroup(
       senderKey: group.senderKey,
       scope: group.scope,
       senderDisplay: group.senderDisplay,
+      senderNames: senderNamesByFrequency(matched),
       condition: candidate.condition,
       evidence,
     };

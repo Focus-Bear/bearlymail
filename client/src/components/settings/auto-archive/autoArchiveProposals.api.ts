@@ -14,6 +14,15 @@ export interface ArchiveRuleKeywords {
 
 export interface ArchiveRuleCondition extends ArchiveRuleKeywords {
   senderPattern: string;
+  /** When set, the sender's display name must also match it exactly. */
+  senderName?: string;
+}
+
+/** The user's changes to a proposal before approving it. */
+export interface ProposalEdits {
+  keywords: ArchiveRuleKeywords;
+  /** Also require this sender name; null = every email from the sender. */
+  senderName: string | null;
 }
 
 export interface RuleSimulationStats {
@@ -53,6 +62,8 @@ export interface AutoArchiveProposal {
   status: AutoArchiveProposalStatus;
   scope: 'address' | 'domain';
   senderDisplay: string;
+  /** Names the sender's matching mail arrived under, most frequent first. */
+  senderNames: string[];
   condition: ArchiveRuleCondition;
   evidence: ProposalEvidence;
   workflowRuleId: string | null;
@@ -86,20 +97,25 @@ export async function requestAutoArchiveScan(): Promise<{ queued: boolean }> {
   return res.data;
 }
 
-export async function previewAutoArchiveProposal(
-  id: string,
-  keywords: ArchiveRuleKeywords
-): Promise<ProposalPreview> {
-  const res = await axios.post<ProposalPreview>(proposalUrl(id, PROPOSAL_ACTIONS.PREVIEW), keywords);
+export async function previewAutoArchiveProposal(id: string, edits: ProposalEdits): Promise<ProposalPreview> {
+  const res = await axios.post<ProposalPreview>(proposalUrl(id, PROPOSAL_ACTIONS.PREVIEW), {
+    ...edits.keywords,
+    senderName: edits.senderName ?? undefined,
+  });
   return res.data;
 }
 
 export async function approveAutoArchiveProposal(
   id: string,
   name: string,
-  keywords?: ArchiveRuleKeywords
+  keywords?: ArchiveRuleKeywords,
+  senderName?: string | null
 ): Promise<AutoArchiveProposal> {
-  const res = await axios.post<AutoArchiveProposal>(proposalUrl(id, PROPOSAL_ACTIONS.APPROVE), { name, keywords });
+  const res = await axios.post<AutoArchiveProposal>(proposalUrl(id, PROPOSAL_ACTIONS.APPROVE), {
+    name,
+    keywords,
+    senderName: senderName ?? undefined,
+  });
   return res.data;
 }
 

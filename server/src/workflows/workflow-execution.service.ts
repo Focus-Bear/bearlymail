@@ -9,6 +9,7 @@ import { WORKFLOW_RESULT_STATUS } from "../constants/domain-statuses";
 import { WORKFLOW_STEP_TYPES } from "../constants/domain-types";
 import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { SAFE_HTTP } from "../constants/safe-http.constants";
+import { Email } from "../database/entities/email.entity";
 import { WorkflowExecutionLog } from "../database/entities/workflow-execution-log.entity";
 import { WorkflowRule } from "../database/entities/workflow-rule.entity";
 import { EmailArchiveService } from "../emails/email-archive.service";
@@ -22,10 +23,12 @@ import {
   WorkflowActionReply,
   WorkflowActionResult,
   WorkflowActionWebhook,
+  WorkflowCondition,
   WorkflowContext,
   WorkflowExecutionResult,
   WorkflowExecutionStatus,
 } from "./types/workflow.types";
+import { matchesSender } from "./workflow-condition-matcher";
 import { WorkflowVariableResolver } from "./workflow-variable-resolver";
 
 const WEBHOOK_TIMEOUT_MS = 15_000;
@@ -71,6 +74,8 @@ export class WorkflowExecutionService {
   constructor(
     @InjectRepository(WorkflowExecutionLog)
     private readonly logsRepo: Repository<WorkflowExecutionLog>,
+    @InjectRepository(Email)
+    private readonly emailRepo: Repository<Email>,
     private readonly variableResolver: WorkflowVariableResolver,
     private readonly mcpClientManager: MCPClientManagerService,
     private readonly emailProviderManager: EmailProviderManager,
@@ -87,7 +92,7 @@ export class WorkflowExecutionService {
     context: WorkflowContext,
   ): Promise<WorkflowExecutionResult> {
     this.logger.log(
-      `Executing workflow "${rule.name}" (${rule.id}) for thread ${context.emailThreadId}`,
+      `Executing workflow ${rule.id} for thread ${context.emailThreadId}`,
     );
 
     const log = this.logsRepo.create({
@@ -106,7 +111,11 @@ export class WorkflowExecutionService {
     for (const [i, action] of rule.actions.entries()) {
       const start = Date.now();
       try {
-        const { output, resolved } = await this.executeAction(action, context);
+        const { output, resolved } = await this.executeAction(
+          rule.condition,
+          action,
+          context,
+        );
         if (resolved) resolvedVariables = { ...resolvedVariables, ...resolved };
         actionResults.push({
           actionIndex: i,
@@ -219,6 +228,7 @@ export class WorkflowExecutionService {
   // ── Private action executors ──────────────────────────────────────────────────
 
   private async executeAction(
+    condition: WorkflowCondition,
     action: WorkflowAction,
     context: WorkflowContext,
   ): Promise<{ output: unknown; resolved?: Record<string, string> }> {
@@ -230,7 +240,7 @@ export class WorkflowExecutionService {
       case WORKFLOW_STEP_TYPES.WEBHOOK:
         return this.executeWebhook(action, context);
       case WORKFLOW_STEP_TYPES.ARCHIVE:
-        return this.executeArchive(context);
+        return this.executeArchive(condition, context);
       default:
         throw new Error(
           `Unknown action type: ${(action as WorkflowAction).type}`,
@@ -244,14 +254,41 @@ export class WorkflowExecutionService {
    * provider — identical to a user archiving it by hand.
    */
   private async executeArchive(
+    condition: WorkflowCondition,
     context: WorkflowContext,
   ): Promise<{ output: unknown }> {
-    await this.emailArchiveService.archiveThreadById(
-      context.userId,
-      context.emailThreadId,
-      { viaWorkflow: true },
+    const { userId, emailThreadId: threadId } = context;
+    if (await this.hasUnreadFromOtherSender(condition, context)) {
+      const reason = "unread_from_other_sender";
+      return { output: { archived: false, reason, threadId } };
+    }
+    await this.emailArchiveService.archiveThreadById(userId, threadId, {
+      viaWorkflow: true,
+    });
+    return { output: { archived: true, threadId } };
+  }
+
+  /**
+   * Archiving takes the whole thread, and one thread can hold several senders:
+   * the comments on a GitHub issue share an address but carry their authors'
+   * names. A rule for one name must not hide what the others wrote.
+   */
+  private async hasUnreadFromOtherSender(
+    condition: WorkflowCondition,
+    { userId, emailThreadId }: WorkflowContext,
+  ): Promise<boolean> {
+    if (!condition.fromNamePatterns?.length) return false;
+    const unread = await this.emailRepo.find({
+      where: { userId, emailThreadId, isRead: false },
+      select: { id: true, from: true, fromName: true },
+    });
+    return unread.some(
+      ({ from, fromName }) =>
+        !matchesSender(condition, {
+          from: from ?? "",
+          fromName: fromName ?? "",
+        }),
     );
-    return { output: { archived: true, threadId: context.emailThreadId } };
   }
 
   private async executeReply(

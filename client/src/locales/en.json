@@ -733,6 +733,7 @@
     "attachFiles": "Attach files",
     "previewAttachment": "Preview {{filename}}",
     "downloadAttachment": "Download {{filename}}",
+    "downloadAttachmentFailed": "Couldn’t download the attachment. Please try again.",
     "clickToPreview": "click to preview",
     "download": "Download",
     "downloading": "Downloading...",

@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
 import { theme } from 'theme/theme';
+import { fetchAttachmentContent } from 'utils/attachmentContent';
 
-import { API_URL } from 'config/api';
 import { COLOR_ERROR_DARK, COLOR_WHITE_FULL } from 'constants/colors';
 import { EMOJI_CLOSE, EMOJI_DOWNLOAD } from 'constants/emojis';
 import { OPACITY_DISABLED_ALT, OPACITY_FULL, Z_INDEX_MODAL_OVERLAY } from 'constants/numbers';
 import { KEY_ESCAPE } from 'constants/strings';
+import type { AttachmentDownloader } from 'hooks/useAttachmentDownload';
 
 import { getAttachmentPreviewType, PREVIEW_KIND_IMAGE } from './attachmentPreviewType';
 
@@ -22,7 +22,7 @@ interface AttachmentPreviewModalProps {
   emailId: string;
   attachment: EmailAttachment;
   onClose: () => void;
-  onDownload: (emailId: string, attachmentId: string, filename: string) => Promise<void>;
+  onDownload: AttachmentDownloader;
 }
 
 const BG_OVERLAY = `rgba(0, 0, 0, 0.85)`;
@@ -109,20 +109,10 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
         setIsLoading(true);
         setError(null);
 
-        const response = await axios.get(
-          `${API_URL}/emails/${emailId}/attachments/${attachment.attachmentId}`,
-          { responseType: 'json' },
-        );
+        const { bytes } = await fetchAttachmentContent(emailId, attachment.attachmentId);
 
         if (cancelled) {
           return;
-        }
-
-        const base64Data = response.data.base64Content;
-        const binaryString = atob(base64Data);
-        const bytes = new Uint8Array(binaryString.length);
-        for (let i = 0; i < binaryString.length; i++) {
-          bytes[i] = binaryString.charCodeAt(i);
         }
 
         const previewType = getAttachmentPreviewType(attachment.mimeType);
@@ -224,7 +214,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
           <button
             onClick={handleDownload}
             disabled={isDownloading}
-            aria-label={t('emailDetail.downloadAttachment')}
+            aria-label={t('emailDetail.downloadAttachment', { filename: attachment.filename })}
             style={{
               display: 'flex',
               alignItems: 'center',

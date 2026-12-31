@@ -425,8 +425,10 @@ export type GooglePermissionGroup =
   | typeof GOOGLE_PERMISSION_CALENDAR
   | typeof GOOGLE_PERMISSION_CONTACTS;
 
-// Server path that starts Google sign-in (always with the consent screen forced)
+// Server path that starts Google sign-in; a returning user goes straight through
 export const GOOGLE_OAUTH_START_PATH = '/auth/google';
+// The same with Google's consent screen, the only way to get a new Gmail grant
+export const GOOGLE_OAUTH_CONSENT_PATH = `${GOOGLE_OAUTH_START_PATH}?consent=1`;
 
 // Sign-in only asks to read Gmail; these are granted later, from the feature or action that needs them
 export type IncrementalGooglePermissionGroup =

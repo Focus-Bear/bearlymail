@@ -12,7 +12,10 @@ import { ZohoAuthGuard } from "./zoho-auth.guard";
  */
 const contextWithQuery = (query: Record<string, unknown>): ExecutionContext =>
   ({
-    switchToHttp: () => ({ getRequest: () => ({ query }) }),
+    switchToHttp: () => ({
+      getRequest: () => ({ query }),
+      getResponse: () => ({ clearCookie: jest.fn() }),
+    }),
   }) as unknown as ExecutionContext;
 
 describe("OAuth connect-state forwarding", () => {
@@ -28,7 +31,9 @@ describe("OAuth connect-state forwarding", () => {
         const options = guard.getAuthenticateOptions(
           contextWithQuery({ state: "signed-state" }),
         );
-        expect(options).toEqual({ state: "signed-state" });
+        expect(options).toEqual(
+          expect.objectContaining({ state: "signed-state" }),
+        );
       });
 
       it("forwards nothing on plain login (no state)", () => {

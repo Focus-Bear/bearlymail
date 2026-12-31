@@ -251,6 +251,31 @@ describe("GoogleStrategy", () => {
     });
   });
 
+  describe("authorizationParams", () => {
+    type WithAuthorizationParams = {
+      authorizationParams: (options: {
+        prompt?: string;
+      }) => Record<string, string>;
+    };
+    const paramsFor = (options: { prompt?: string }) =>
+      (strategy as unknown as WithAuthorizationParams).authorizationParams(
+        options,
+      );
+
+    it("signs a returning user in without forcing the consent screen", () => {
+      expect(paramsFor({})).toEqual({
+        access_type: "offline",
+        include_granted_scopes: "true",
+      });
+    });
+
+    it("shows the consent screen when the guard asks for it", () => {
+      expect(paramsFor({ prompt: "consent" })).toEqual(
+        expect.objectContaining({ prompt: "consent", access_type: "offline" }),
+      );
+    });
+  });
+
   describe("constructor", () => {
     it("should initialize with correct OAuth configuration", () => {
       expect(configService.get).toHaveBeenCalledWith("GOOGLE_CLIENT_ID");

@@ -530,6 +530,7 @@ describe("AuthController", () => {
         "user-1",
         "user@example.com",
         "123456",
+        undefined,
       );
       expect(res.cookie).toHaveBeenCalledWith(
         AUTH_CONSTANTS.COOKIE_NAME,

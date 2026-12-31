@@ -1,12 +1,20 @@
 import { Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { JwtService } from "@nestjs/jwt";
 import { PassportStrategy } from "@nestjs/passport";
 import { Request } from "express";
 import { ExtractJwt, Strategy } from "passport-jwt";
 
 import { AUTH_CONSTANTS } from "../constants/auth-constants";
+import { NODE_ENV_VALUES } from "../constants/domain-types";
 import { MILLISECONDS } from "../constants/time-constants";
 import { UsersService } from "../users/users.service";
+import { jwtCookieOptions } from "./jwt-cookie.util";
+import { readCookie } from "./read-cookie.util";
+import {
+  isSessionPastMaxLifetime,
+  planSessionRenewal,
+} from "./session-renewal";
 
 interface JwtPayload {
   sub: string;
@@ -26,26 +34,16 @@ interface JwtPayload {
    * independent of the token's own (session-length) expiry.
    */
   mfaVerifiedAt?: number;
+  /** Epoch ms of the sign-in that started this session (see session-renewal.ts). */
+  authTime?: number;
 }
 
 /**
- * Extracts the JWT from the HttpOnly cookie by parsing the raw Cookie header.
- * Does not require cookie-parser middleware. Returns null when the cookie is
+ * Extracts the JWT from the HttpOnly cookie. Returns null when the cookie is
  * absent so passport-jwt falls through to the next extractor.
  */
 function extractFromCookie(req: Request): string | null {
-  const cookieHeader = req?.headers?.cookie;
-  if (!cookieHeader) return null;
-  for (const part of cookieHeader.split(";")) {
-    const eqIdx = part.indexOf("=");
-    if (eqIdx > 0) {
-      const name = part.slice(0, eqIdx).trim();
-      if (name === AUTH_CONSTANTS.COOKIE_NAME) {
-        return decodeURIComponent(part.slice(eqIdx + 1).trim());
-      }
-    }
-  }
-  return null;
+  return readCookie(req, AUTH_CONSTANTS.COOKIE_NAME);
 }
 
 @Injectable()
@@ -55,8 +53,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     private configService: ConfigService,
     private usersService: UsersService,
+    private jwtService: JwtService,
   ) {
     super({
+      passReqToCallback: true,
       // Dual-read: HttpOnly cookie first (browser clients), Bearer header as fallback
       // (API clients, mobile apps, backward-compat during transition). OWASP ASVS GAP-4.
       jwtFromRequest: ExtractJwt.fromExtractors([
@@ -68,10 +68,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: JwtPayload) {
+  async validate(req: Request, payload: JwtPayload) {
     // A step-up token only confirms a sensitive action (X-Step-Up-Token); it
     // is signed with the same key but must never work as a session.
-    if (payload.stepUp) {
+    if (payload.stepUp || isSessionPastMaxLifetime(payload, Date.now())) {
       throw new UnauthorizedException();
     }
     const user = await this.usersService.findOneForAuth(payload.sub);
@@ -107,11 +107,36 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       });
     }
 
+    this.renewSessionCookie(req, payload);
+
     return {
       userId: user.id,
       email: user.email,
       mfaVerified: payload.mfaVerified === true,
       mfaVerifiedAt: payload.mfaVerifiedAt,
+      authTime: payload.authTime,
     };
+  }
+
+  /**
+   * Re-issues an ageing session cookie so an active user is not signed out
+   * seven days after signing in. Only the browser cookie is renewed: a Bearer
+   * token belongs to its caller, which has nowhere to receive a new one.
+   */
+  private renewSessionCookie(req: Request, payload: JwtPayload): void {
+    if (!readCookie(req, AUTH_CONSTANTS.COOKIE_NAME)) return;
+    const renewal = planSessionRenewal(payload, Date.now());
+    if (!renewal || !req.res) return;
+    const token = this.jwtService.sign(renewal.claims, {
+      expiresIn: Math.floor(renewal.lifetimeMs / MILLISECONDS.SECOND),
+    });
+    req.res.cookie(
+      AUTH_CONSTANTS.COOKIE_NAME,
+      token,
+      jwtCookieOptions(
+        process.env.NODE_ENV === NODE_ENV_VALUES.PRODUCTION,
+        renewal.lifetimeMs,
+      ),
+    );
   }
 }

@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { API_URL } from 'config/api';
-import { GOOGLE_OAUTH_START_PATH } from 'constants/strings';
 
 import { GMAIL_ACCESS_ALERT_LAYOUT, GmailAccessAlert } from './GmailAccessAlert';
 
@@ -28,11 +27,11 @@ describe('GmailAccessAlert', () => {
     expect(screen.getByText('gmail.accessIssueMessage')).toBeTruthy();
   });
 
-  it('restarts Google sign-in when Reconnect Google is clicked', () => {
+  it('asks for the consent screen when Reconnect Google is clicked', () => {
     render(<GmailAccessAlert layout={GMAIL_ACCESS_ALERT_LAYOUT.PANEL} />);
 
     fireEvent.click(screen.getByText('gmail.reconnectGoogle'));
 
-    expect(window.location.href).toBe(`${API_URL}${GOOGLE_OAUTH_START_PATH}`);
+    expect(window.location.href).toBe(`${API_URL}/auth/google?consent=1`);
   });
 });

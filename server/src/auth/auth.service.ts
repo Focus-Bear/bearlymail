@@ -24,6 +24,7 @@ import {
   STEP_UP_TOKEN_EXPIRY_MINUTES,
 } from "../constants/auth-constants";
 import { ERROR_MESSAGES } from "../constants/error-messages";
+import { GOOGLE_CONSENT_REQUIRED_MESSAGE } from "../constants/google-oauth-scopes";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
 import { SECONDS } from "../constants/time-constants";
@@ -315,14 +316,7 @@ export class AuthService {
       user = await this.emailVerificationService.claimForProviderSignIn(user);
     }
 
-    await this.handleMissingRefreshToken({
-      user,
-      email,
-      isJeremy,
-      accessToken,
-      profileId: profile.id,
-      refreshToken,
-    });
+    this.assertUsableRefreshToken(user, refreshToken);
 
     const grantUpdates = buildGoogleGrantUpdates(refreshToken, grantedScopes);
     if (!user) {
@@ -351,69 +345,32 @@ export class AuthService {
     return result;
   }
 
-  private async handleMissingRefreshToken(options: {
-    user: User | null;
-    email: string;
-    isJeremy: boolean;
-    accessToken: string;
-    profileId: string;
-    refreshToken: string;
-  }): Promise<void> {
-    const { user, email, isJeremy, accessToken, profileId, refreshToken } =
-      options;
+  /**
+   * Sign-in no longer forces Google's consent screen, so a returning user's
+   * callback normally carries no refresh token and the stored one is kept.
+   * When there is no usable stored token (new user, none stored, or the last
+   * one was rejected) only the consent screen can issue one, so ask for it.
+   * A rejected token shows as `gmailAccessIssue` first: `needsRelogin` stays
+   * off for five minutes after any change to the user (`markNeedsRelogin`).
+   */
+  private assertUsableRefreshToken(
+    user: User | null,
+    refreshToken: string,
+  ): void {
     if (refreshToken) return;
-    this.logger.error(
-      `[LOGIN] CRITICAL: Google OAuth did not provide a refresh token for user ${email}`,
-    );
-    writeDebugLog(
-      `[LOGIN] CRITICAL: Google OAuth did not provide a refresh token for user ${email}`,
-    );
-    if (!user) {
-      throw new Error(
-        "Google OAuth did not provide a refresh token. Please try logging in again. If the issue persists, you may need to revoke app access at https://myaccount.google.com/permissions and try again.",
-      );
-    }
-    if (!user.googleCalendarRefreshToken) {
-      this.logger.error(
-        `[LOGIN] User ${user.id} has no refresh token and Google didn't provide one. Email sync will fail.`,
-      );
-      writeDebugLog(
-        `[LOGIN] User ${user.id} has no refresh token and Google didn't provide one. Email sync will fail.`,
-      );
-      const updates: UserUpdateData = {
-        googleId: profileId,
-        googleCalendarAccessToken: accessToken,
-        needsRelogin: true,
-      };
-      if (isJeremy) {
-        updates.isApproved = true;
-        updates.isAdmin = true;
-      }
-      await this.usersService.update(user.id, updates);
-      const refreshedUser = await this.usersService.findOne(user.id);
-      new AuthLogger().logAuthFailure(
-        refreshedUser.id,
-        refreshedUser.email || null,
-        "LOGIN_MISSING_REFRESH_TOKEN",
-        new Error("Google OAuth did not provide refresh token"),
-        {
-          hasAccessToken: true,
-          hasRefreshToken: false,
-          action:
-            "User logged in but Google did not provide refresh token. Email sync will not work until user re-authenticates.",
-        },
-      );
+    if (
+      !user?.googleCalendarRefreshToken ||
+      user.needsRelogin ||
+      user.gmailAccessIssue
+    ) {
       this.logger.warn(
-        `[LOGIN] Login allowed but user ${user.id} will need to re-authenticate for email sync to work`,
+        `[LOGIN] Google sent no refresh token and ${user ? `user ${user.id} has no usable one` : "the account is new"}; asking for consent`,
       );
-    } else {
-      this.logger.log(
-        `[LOGIN] Preserving existing refresh token since Google didn't provide a new one`,
-      );
-      writeDebugLog(
-        `[LOGIN] Preserving existing refresh token since Google didn't provide a new one`,
-      );
+      throw new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     }
+    this.logger.log(
+      `[LOGIN] Preserving existing refresh token since Google didn't provide a new one`,
+    );
   }
 
   private async createGoogleUser(
@@ -422,11 +379,7 @@ export class AuthService {
     grant: GoogleSignInGrant,
   ): Promise<User> {
     const { accessToken, refreshToken, isJeremy, grantUpdates } = grant;
-    if (!refreshToken) {
-      throw new Error(
-        "Google OAuth did not provide a refresh token. Please try logging in again. If the issue persists, you may need to revoke app access at https://myaccount.google.com/permissions and try again.",
-      );
-    }
+    if (!refreshToken) throw new Error(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     const guessedName = profile.displayName || guessNameFromEmail(email);
     return this.usersService.create({
       email,
@@ -715,7 +668,7 @@ export class AuthService {
         ),
       );
 
-    const payload = { email: user.email, sub: user.id };
+    const payload = { email: user.email, sub: user.id, authTime: Date.now() };
     return {
       access_token: this.jwtService.sign(payload),
       user: {
@@ -991,11 +944,14 @@ export class AuthService {
    * enforced as a recency window (MFA_ELEVATION_TTL_MS) by AdminGuard, not by the
    * token/cookie expiring — so a stale elevation prompts re-verification for admin
    * endpoints instead of logging the user out of the whole app (SAQ Q35 / GAP-2).
+   * `authTime` is the session's sign-in time: carrying it over keeps the
+   * absolute session lifetime counting from sign-in, not from this code.
    */
   async verifyMfaAndElevate(
     userId: string,
     email: string,
     token: string,
+    authTime?: number,
   ): Promise<{ access_token: string } | null> {
     const valid = await this.totpService.verifyMfa(userId, token);
     if (!valid) return null;
@@ -1005,6 +961,7 @@ export class AuthService {
       email,
       mfaVerified: true,
       mfaVerifiedAt: Date.now(),
+      ...(authTime === undefined ? {} : { authTime }),
     });
     this.logger.log(`[MFA] Elevated JWT issued for user ${userId}`);
     return { access_token: elevatedToken };

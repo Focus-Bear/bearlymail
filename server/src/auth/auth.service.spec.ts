@@ -4,6 +4,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import * as bcrypt from "bcrypt";
 import type { PgBoss } from "pg-boss";
 
+import { GMAIL_ACCESS_ISSUE } from "../constants/domain-statuses";
+import { GOOGLE_CONSENT_REQUIRED_MESSAGE } from "../constants/google-oauth-scopes";
 import {
   DeletedAccount,
   DeletionReason,
@@ -416,7 +418,7 @@ describe("AuthService", () => {
 
       await expect(
         service.validateGoogleUser(mockProfile, "access-token", ""),
-      ).rejects.toThrow("Google OAuth did not provide a refresh token");
+      ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
     });
 
     it("should update existing user with new tokens", async () => {
@@ -516,24 +518,46 @@ describe("AuthService", () => {
       );
     });
 
-    it("should set needsRelogin when refresh token is missing for existing user", async () => {
-      const userWithoutToken = {
+    it("asks for consent when an existing user has no stored refresh token", async () => {
+      usersService.findByEmail.mockResolvedValue({
         ...mockUser,
         googleCalendarRefreshToken: null,
-      };
-      usersService.findByEmail.mockResolvedValue(userWithoutToken);
-      usersService.update.mockResolvedValue(userWithoutToken);
-      usersService.findOne.mockResolvedValue(userWithoutToken);
+      });
 
-      await service.validateGoogleUser(mockProfile, "access-token", "");
-
-      expect(usersService.update).toHaveBeenCalledWith(
-        mockUser.id,
-        expect.objectContaining({
-          needsRelogin: true,
-        }),
-      );
+      await expect(
+        service.validateGoogleUser(mockProfile, "access-token", ""),
+      ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
+      expect(usersService.update).not.toHaveBeenCalled();
     });
+
+    it("asks for consent when the stored refresh token was rejected", async () => {
+      usersService.findByEmail.mockResolvedValue({
+        ...mockUser,
+        googleCalendarRefreshToken: "dead-refresh-token",
+        needsRelogin: true,
+      });
+
+      await expect(
+        service.validateGoogleUser(mockProfile, "access-token", ""),
+      ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
+    });
+
+    it.each([GMAIL_ACCESS_ISSUE.REVOKED, GMAIL_ACCESS_ISSUE.MISSING])(
+      "asks for consent when Gmail access is %s, before needsRelogin is set",
+      async (gmailAccessIssue) => {
+        usersService.findByEmail.mockResolvedValue({
+          ...mockUser,
+          googleCalendarRefreshToken: "dead-refresh-token",
+          needsRelogin: false,
+          gmailAccessIssue,
+        });
+
+        await expect(
+          service.validateGoogleUser(mockProfile, "access-token", ""),
+        ).rejects.toThrow(GOOGLE_CONSENT_REQUIRED_MESSAGE);
+        expect(usersService.update).not.toHaveBeenCalled();
+      },
+    );
 
     it("should auto-approve a legacy unapproved user on login (no waitlist gate)", async () => {
       const unapprovedUser = { ...mockUser, isApproved: false };
@@ -701,6 +725,7 @@ describe("AuthService", () => {
       expect(jwtService.sign).toHaveBeenCalledWith({
         email: mockUser.email,
         sub: mockUser.id,
+        authTime: expect.any(Number),
       });
     });
 
@@ -1073,6 +1098,23 @@ describe("AuthService", () => {
       );
       const [, signOptions] = jwtService.sign.mock.calls[0];
       expect(signOptions).toBeUndefined();
+    });
+
+    it("keeps the session's sign-in time so elevating does not restart the 30-day cap", async () => {
+      totpService.verifyMfa.mockResolvedValue(true);
+      jwtService.sign.mockReturnValue("elevated-jwt");
+      const authTime = Date.now() - 1000;
+
+      await service.verifyMfaAndElevate(
+        mockUser.id,
+        mockUser.email,
+        "123456",
+        authTime,
+      );
+
+      expect(jwtService.sign).toHaveBeenCalledWith(
+        expect.objectContaining({ mfaVerified: true, authTime }),
+      );
     });
 
     it("should return null when TOTP token is invalid", async () => {

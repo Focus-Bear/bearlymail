@@ -1,3 +1,5 @@
+import { MILLISECONDS } from "./time-constants";
+
 /**
  * Google OAuth scopes requested at sign-in, the subset BearlyMail cannot work
  * without, and the optional groups granted later on demand.
@@ -199,3 +201,35 @@ export const GMAIL_WRITE_ACTION = {
 
 export type GmailWriteAction =
   (typeof GMAIL_WRITE_ACTION)[keyof typeof GMAIL_WRITE_ACTION];
+
+const CONSENT_ROUND_TRIP_MINUTES = 10;
+
+/**
+ * Google sign-in asks for the consent screen only when BearlyMail needs a new
+ * refresh token. A returning user who already granted access signs in
+ * silently; Google then sends no refresh token and the stored one is kept.
+ */
+export const GOOGLE_SIGN_IN_CONSENT = {
+  /** `prompt` value that makes Google show the consent screen and issue a refresh token. */
+  PROMPT: "consent",
+  /** Query flag on GET /auth/google that asks for the consent screen. */
+  QUERY_PARAM: "consent",
+  QUERY_VALUE: "1",
+  /**
+   * Set when the consent screen was requested, so a callback that still lacks
+   * a refresh token shows an error instead of looping back to Google.
+   */
+  COOKIE_NAME: "google_consent_requested",
+  COOKIE_MAX_AGE_MS: CONSENT_ROUND_TRIP_MINUTES * MILLISECONDS.MINUTE,
+} as const;
+
+/** Same-origin redirect that restarts Google sign-in with the consent screen. */
+export const GOOGLE_SIGN_IN_WITH_CONSENT_PATH = `/auth/google?${GOOGLE_SIGN_IN_CONSENT.QUERY_PARAM}=${GOOGLE_SIGN_IN_CONSENT.QUERY_VALUE}`;
+
+/**
+ * Thrown from Google sign-in when Google sent no refresh token and BearlyMail
+ * has no working one stored (new user, none stored, or the stored one was
+ * rejected). AuthController matches it to retry with the consent screen.
+ */
+export const GOOGLE_CONSENT_REQUIRED_MESSAGE =
+  "Google did not provide a refresh token. Please try logging in again. If the issue persists, you may need to revoke app access at https://myaccount.google.com/permissions and try again.";

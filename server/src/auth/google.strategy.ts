@@ -39,6 +39,11 @@ interface GoogleTokenParams {
   scope?: string;
 }
 
+/** Options GoogleAuthGuard passes to passport.authenticate. */
+interface GoogleAuthorizationOptions {
+  prompt?: string;
+}
+
 interface UserWithGoogleData extends Omit<User, "password" | "googleId"> {
   googleProfile?: GoogleOAuthProfile;
   googleAccessToken?: string;
@@ -85,19 +90,21 @@ export class GoogleStrategy extends PassportStrategy(Strategy, "google", true) {
       `[GoogleStrategy] Initialized - clientID: ${clientID ? "SET" : "MISSING"}, clientSecret: ${clientSecret ? "SET" : "MISSING"}, callbackURL: ${callbackURL || "MISSING"}`,
     );
 
-    // Override authorizationParams to ensure refresh token is requested
-    // This is the correct way to pass access_type and prompt to Google's OAuth endpoint
     // The Strategy class has this method but it's not in the TypeScript definition
     type StrategyWithAuthParams = typeof this & {
-      authorizationParams?: (options: unknown) => Record<string, string>;
+      authorizationParams?: (
+        options: GoogleAuthorizationOptions,
+      ) => Record<string, string>;
     };
     // include_granted_scopes: re-running sign-in to grant a permission the
     // user unticked shows Google's checkboxes only for what is still missing,
     // and the token response then reports the full grant.
-    (this as StrategyWithAuthParams).authorizationParams = () => ({
+    // prompt=consent only when GoogleAuthGuard asks for it: forcing it on every
+    // sign-in made returning users re-approve every scope they ever granted.
+    (this as StrategyWithAuthParams).authorizationParams = (options) => ({
       access_type: "offline",
-      prompt: "consent",
       include_granted_scopes: "true",
+      ...(options?.prompt ? { prompt: options.prompt } : {}),
     });
   }
 

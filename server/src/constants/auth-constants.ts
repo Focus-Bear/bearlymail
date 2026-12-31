@@ -10,6 +10,7 @@ const HOURS_PER_DAY = 24;
 const MINUTES_PER_HOUR = 60;
 const SECONDS_PER_MINUTE = 60;
 const MS_PER_SECOND = 1000;
+const SESSION_MAX_LIFETIME_DAYS = 30;
 
 export const AUTH_CONSTANTS = {
   // Minimum password length required for user accounts (OWASP ASVS v4.0 req 2.1.1)
@@ -31,6 +32,18 @@ export const AUTH_CONSTANTS = {
   // makes admin endpoints prompt for re-verification instead of logging the user
   // out entirely (SAQ Q35 / GAP-2).
   MFA_ELEVATION_TTL_MS: HOURS.EIGHT * MILLISECONDS.HOUR,
+} as const;
+
+/**
+ * Sliding browser session. A session cookie older than RENEW_AFTER_MS is
+ * re-issued for another COOKIE_MAX_AGE_MS on the next authenticated request,
+ * so an active user stays signed in. MAX_LIFETIME_MS caps how long that can go
+ * on after the original sign-in (OWASP ASVS 3.3.2: periodic re-authentication
+ * even while active, 30 days at L1).
+ */
+export const SESSION_RENEWAL = {
+  RENEW_AFTER_MS: MILLISECONDS.DAY,
+  MAX_LIFETIME_MS: SESSION_MAX_LIFETIME_DAYS * MILLISECONDS.DAY,
 } as const;
 
 /**

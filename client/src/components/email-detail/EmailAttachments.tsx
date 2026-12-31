@@ -5,8 +5,10 @@ import { getReferencedCidSet } from 'utils/emailBodyUtils';
 
 import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
 import { EMOJI_DOWNLOAD } from 'constants/emojis';
+import { TOUCH_TARGET_MIN_PX } from 'constants/layout';
 import { FONT_WEIGHT_MEDIUM, FONT_WEIGHT_SEMIBOLD, OPACITY_DISABLED_ALT, OPACITY_FULL } from 'constants/numbers';
 import { useAttachmentDownload } from 'hooks/useAttachmentDownload';
+import { useResponsiveBreakpoints } from 'hooks/useResponsiveBreakpoints';
 
 import { AttachmentPreviewModal } from './AttachmentPreviewModal';
 import { getAttachmentPreviewType } from './attachmentPreviewType';
@@ -93,6 +95,7 @@ const AttachmentDownloadButton: React.FC<AttachmentDownloadButtonProps> = ({
   onDownload,
 }) => {
   const { t } = useTranslation();
+  const { isMobile } = useResponsiveBreakpoints();
 
   return (
     // `disabled` would take the keyboard focus away as soon as the download starts.
@@ -119,6 +122,7 @@ const AttachmentDownloadButton: React.FC<AttachmentDownloadButtonProps> = ({
         flexShrink: 0,
         color: theme.colors.primary.main,
         fontSize: theme.typography.fontSize.sm,
+        ...(isMobile ? { minWidth: `${TOUCH_TARGET_MIN_PX}px`, minHeight: `${TOUCH_TARGET_MIN_PX}px` } : {}),
       }}
     >
       <span aria-hidden="true">{EMOJI_DOWNLOAD}</span>
@@ -205,6 +209,7 @@ const AttachmentItem: React.FC<AttachmentItemProps> = ({ attachment, onPreview, 
               fontSize: theme.typography.fontSize.xs,
               color: theme.colors.text.secondary,
               marginTop: theme.spacing.xs,
+              overflowWrap: 'anywhere',
             }}
           >
             {formatFileSize(attachment.size)} • {attachment.mimeType}

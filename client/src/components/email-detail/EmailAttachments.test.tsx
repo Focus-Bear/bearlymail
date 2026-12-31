@@ -246,6 +246,21 @@ describe('EmailAttachments', () => {
       expect((await screen.findByRole('dialog')).closest('.ph-no-capture')).not.toBeNull();
     });
 
+    it.each([
+      { screenName: 'a phone', width: 375, minHeight: '44px' },
+      { screenName: 'a desktop', width: 1280, minHeight: '' },
+    ])('sizes the download button for $screenName', ({ width, minHeight }) => {
+      const originalWidth = window.innerWidth;
+      window.innerWidth = width;
+      try {
+        render(<EmailAttachments emailId="email-1" attachments={[docxAttachment]} />);
+        const { style } = downloadButtonFor(docxAttachment.filename);
+        expect([style.minWidth, style.minHeight]).toEqual([minHeight, minHeight]);
+      } finally {
+        window.innerWidth = originalWidth;
+      }
+    });
+
     it('reports a failed download instead of saving anything', async () => {
       const user = userEvent.setup();
       vi.spyOn(console, 'error').mockImplementation(() => undefined);

@@ -1,3 +1,5 @@
+import { POSTHOG_NO_CAPTURE_CLASS } from 'constants/analytics-events';
+
 /**
  * Revoking the object URL in the same tick as the click can abort a large
  * download before the browser has finished reading the blob, so the URL is
@@ -11,6 +13,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
+  // PostHog would record this click, and the file name in `download` with it.
+  link.className = POSTHOG_NO_CAPTURE_CLASS;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

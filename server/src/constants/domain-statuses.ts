@@ -73,10 +73,25 @@ export type BookingStatus =
 
 export const WORKFLOW_RESULT_STATUS = {
   SUCCESS: "success",
+  FAILED: "failed",
+  SKIPPED: "skipped",
+  /** Claimed just before the send; stays if the process dies during it. */
+  SENDING: "sending",
 } as const;
 
 export type WorkflowResultStatus =
   (typeof WORKFLOW_RESULT_STATUS)[keyof typeof WORKFLOW_RESULT_STATUS];
+
+/** Why a workflow's reply step deliberately sent nothing. */
+export const WORKFLOW_REPLY_SKIP_REASON = {
+  ALREADY_REPLIED: "already_replied_in_thread",
+  AUTOMATIC_MESSAGE: "automatic_message",
+  OWN_MESSAGE: "own_message",
+  TOO_OLD: "too_old",
+} as const;
+
+export type WorkflowReplySkipReason =
+  (typeof WORKFLOW_REPLY_SKIP_REASON)[keyof typeof WORKFLOW_REPLY_SKIP_REASON];
 
 /**
  * Why BearlyMail can't read a user's Gmail. Stored on `users.gmailAccessIssue`

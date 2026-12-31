@@ -14,6 +14,9 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import { WorkflowResultStatus } from "../../constants/domain-statuses";
+import { WorkflowStepType } from "../../constants/domain-types";
+
 // ── Condition ─────────────────────────────────────────────────────────────────
 
 export type WorkflowPriorityLevel =
@@ -120,7 +123,9 @@ export type WorkflowExecutionStatus =
 
 export interface WorkflowActionResult {
   actionIndex: number;
-  status: "success" | "failed" | "skipped";
+  /** Stored because the rule's steps can be edited later. Older logs lack it. */
+  actionType?: WorkflowStepType;
+  status: WorkflowResultStatus;
   output?: unknown;
   error?: string;
   durationMs: number;
@@ -130,7 +135,12 @@ export interface WorkflowActionResult {
 
 export interface WorkflowContext {
   userId: string;
+  /** Our own id of the thread (`email_threads.id`). */
   emailThreadId: string;
+  /** The mail provider's id of the thread, which is what providers reply to. */
+  providerThreadId: string;
+  /** True for mail in Gmail's Sent folder, also when sent from an alias. */
+  isSentByUser?: boolean;
   from: string;
   fromName: string;
   subject: string;

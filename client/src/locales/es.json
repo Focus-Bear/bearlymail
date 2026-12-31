@@ -3127,7 +3127,7 @@
           "section1": {
             "title": "Las acciones",
             "item0": "🗄️ Archivar: archiva el correo. No hay que configurar nada.",
-            "item1": "↩️ Respuesta automática: responde por ti con una plantilla que escribes tú.",
+            "item1": "↩️ Respuesta automática: responde por ti con una plantilla que escribes tú, una vez por conversación.",
             "item2": "🌐 Webhook: envía los datos del correo a la URL que elijas.",
             "item3": "🔧 Herramienta MCP: usa una herramienta de una de tus Apps conectadas, por ejemplo para crear una tarea."
           },

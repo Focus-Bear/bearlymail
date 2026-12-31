@@ -10,6 +10,7 @@ import { WorkflowsService } from "../workflows.service";
 const mockContext: WorkflowContext = {
   userId: "user-1",
   emailThreadId: "thread-1",
+  providerThreadId: "provider-thread-1",
   from: "billing@upwork.com",
   fromName: "Upwork",
   subject: "Your Weekly Billing Summary",

@@ -7,9 +7,11 @@ import { WorkflowExecutionLog } from "../../database/entities/workflow-execution
 import { WorkflowRule } from "../../database/entities/workflow-rule.entity";
 import { EmailArchiveService } from "../../emails/email-archive.service";
 import { EmailProviderManager } from "../../emails/email-provider-manager.service";
+import { EmailsService } from "../../emails/emails.service";
 import { LLMCoreService } from "../../llm/llm-core.service";
 import { MCPClientManagerService } from "../../mcp/mcp-client-manager.service";
-import { WorkflowContext } from "../types/workflow.types";
+import { UsersService } from "../../users/users.service";
+import { WorkflowAction, WorkflowContext } from "../types/workflow.types";
 import {
   truncateResponseSnippet,
   WorkflowExecutionService,
@@ -19,6 +21,7 @@ import { WorkflowVariableResolver } from "../workflow-variable-resolver";
 const mockContext: WorkflowContext = {
   userId: "user-1",
   emailThreadId: "thread-1",
+  providerThreadId: "provider-thread-1",
   from: "billing@upwork.com",
   fromName: "Upwork",
   subject: "Weekly Billing Summary",
@@ -28,6 +31,10 @@ const mockContext: WorkflowContext = {
   category: "Billing",
   priority: "medium",
 };
+
+const OWN_EMAIL = "me@example.com";
+const HOUR_MS = 3_600_000;
+const hoursAgo = (hours: number) => new Date(Date.now() - hours * HOUR_MS);
 
 const makeRule = (overrides: Partial<WorkflowRule> = {}): WorkflowRule => ({
   id: "rule-1",
@@ -52,21 +59,61 @@ const makeNlRule = (): WorkflowRule =>
     },
   });
 
+type LogRow = Partial<WorkflowExecutionLog>;
+
+/**
+ * Keeps its rows like the real table, and runs one transaction at a time like
+ * the advisory lock does.
+ */
+const createLogsRepo = () => {
+  const rows: LogRow[] = [];
+  const lockQuery = jest.fn().mockResolvedValue([]);
+  let lockHeld: Promise<unknown> = Promise.resolve();
+  const repo = {
+    create: jest.fn((row: LogRow) => ({ ...row })),
+    save: jest.fn(async (row: LogRow) => {
+      row.id = `log-${rows.length + 1}`;
+      rows.push({ ...row });
+      return row;
+    }),
+    update: jest.fn(async (id: string, changes: LogRow) => {
+      const row = rows.find((candidate) => candidate.id === id);
+      Object.assign(row ?? {}, JSON.parse(JSON.stringify(changes)));
+    }),
+    find: jest.fn(
+      async ({ where }: { where: LogRow & { id?: { value: string } } }) =>
+        rows.filter(
+          (row) =>
+            row.id !== where.id?.value &&
+            row.workflowRuleId === where.workflowRuleId &&
+            row.emailThreadId === where.emailThreadId,
+        ),
+    ),
+    manager: {
+      transaction: jest.fn((work: (manager: unknown) => Promise<unknown>) => {
+        const run = lockHeld.then(() =>
+          work({ query: lockQuery, getRepository: () => repo }),
+        );
+        lockHeld = run.catch(() => undefined);
+        return run;
+      }),
+    },
+  };
+  return { ...repo, rows, lockQuery };
+};
+
 describe("WorkflowExecutionService", () => {
   let service: WorkflowExecutionService;
   let mcpClient: jest.Mocked<MCPClientManagerService>;
   let archiveService: { archiveThreadById: jest.Mock };
-  let logsRepo: { create: jest.Mock; save: jest.Mock; update: jest.Mock };
+  let logsRepo: ReturnType<typeof createLogsRepo>;
+  let sendReply: jest.Mock;
+  let getConnectedAccounts: jest.Mock;
 
   beforeEach(async () => {
-    logsRepo = {
-      create: jest.fn().mockReturnValue({
-        status: "running",
-        actionResults: [],
-      }),
-      save: jest.fn().mockResolvedValue({ id: "log-1" }),
-      update: jest.fn().mockResolvedValue(undefined),
-    };
+    logsRepo = createLogsRepo();
+    getConnectedAccounts = jest.fn().mockResolvedValue([]);
+    sendReply = jest.fn().mockResolvedValue({ messageId: "sent-1" });
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -93,7 +140,7 @@ describe("WorkflowExecutionService", () => {
           provide: EmailProviderManager,
           useValue: {
             getProvider: jest.fn(),
-            getPrimaryProvider: jest.fn(),
+            getPrimaryProvider: jest.fn().mockResolvedValue({ sendReply }),
           },
         },
         {
@@ -108,6 +155,15 @@ describe("WorkflowExecutionService", () => {
             generateText: jest.fn(),
           },
         },
+        {
+          provide: UsersService,
+          useValue: {
+            findOneForSummary: jest
+              .fn()
+              .mockResolvedValue({ email: OWN_EMAIL }),
+          },
+        },
+        { provide: EmailsService, useValue: { getConnectedAccounts } },
       ],
     }).compile();
 
@@ -199,6 +255,198 @@ describe("WorkflowExecutionService", () => {
     const rule = makeRule({ actions: [] });
     const result = await service.execute(rule, mockContext);
     expect(result.status).toBe("success");
+  });
+
+  describe("executeReply", () => {
+    const archiveStep: WorkflowAction = { type: "archive" };
+    const replyStep: WorkflowAction = { type: "reply", templateBody: "Thanks" };
+    const replyRule = makeRule({ actions: [archiveStep, replyStep] });
+    const REPLY_ACTION_INDEX = 1;
+
+    const executeRule = (
+      rule: WorkflowRule,
+      context: Partial<WorkflowContext> = {},
+    ) =>
+      service.execute(rule, { ...mockContext, date: hoursAgo(1), ...context });
+
+    const executeAndGetReplyResult = async (
+      context: Partial<WorkflowContext> = {},
+    ) => {
+      const result = await executeRule(replyRule, context);
+      return { result, reply: result.actionResults?.[REPLY_ACTION_INDEX] };
+    };
+
+    /** A run from before the step type was stored. */
+    const givenEarlierRun = (replyStatus: "success" | "failed" | "skipped") =>
+      logsRepo.rows.push({
+        id: "log-0",
+        workflowRuleId: replyRule.id,
+        emailThreadId: mockContext.emailThreadId,
+        actionResults: [
+          { actionIndex: 0, status: "success", durationMs: 1 },
+          {
+            actionIndex: REPLY_ACTION_INDEX,
+            status: replyStatus,
+            durationMs: 1,
+          },
+        ],
+      });
+
+    it("replies in the provider's thread", async () => {
+      const { reply } = await executeAndGetReplyResult();
+
+      expect(reply?.status).toBe("success");
+      expect(sendReply).toHaveBeenCalledWith("user-1", {
+        threadId: "provider-thread-1",
+        to: "billing@upwork.com",
+        subject: "Re: Weekly Billing Summary",
+        body: "Thanks",
+      });
+    });
+
+    it("does not stack Re: prefixes", async () => {
+      await executeAndGetReplyResult({ subject: "Re: Invoice" });
+
+      expect(sendReply.mock.calls[0][1].subject).toBe("Re: Invoice");
+    });
+
+    it("sends one reply per thread and still runs the other steps", async () => {
+      givenEarlierRun("success");
+
+      const { result, reply } = await executeAndGetReplyResult();
+
+      expect(sendReply).not.toHaveBeenCalled();
+      expect(reply).toMatchObject({
+        status: "skipped",
+        output: { skipReason: "already_replied_in_thread" },
+      });
+      expect(archiveService.archiveThreadById).toHaveBeenCalledTimes(1);
+      expect(result.status).toBe("success");
+    });
+
+    it.each(["failed", "skipped"] as const)(
+      "still replies when the earlier reply was %s",
+      async (earlierStatus) => {
+        givenEarlierRun(earlierStatus);
+
+        await executeAndGetReplyResult();
+
+        expect(sendReply).toHaveBeenCalledTimes(1);
+      },
+    );
+
+    it("sends one reply when two jobs for the thread overlap", async () => {
+      const runs = await Promise.all([
+        executeAndGetReplyResult(),
+        executeAndGetReplyResult(),
+      ]);
+
+      expect(sendReply).toHaveBeenCalledTimes(1);
+      expect(runs.map(({ reply }) => reply?.status).sort()).toEqual([
+        "skipped",
+        "success",
+      ]);
+    });
+
+    it("looks for an earlier reply under the lock of the rule and thread", async () => {
+      await executeAndGetReplyResult();
+
+      expect(logsRepo.lockQuery).toHaveBeenCalledWith(
+        expect.stringContaining("pg_advisory_xact_lock"),
+        ["workflow-reply:rule-1:thread-1"],
+      );
+      expect(logsRepo.lockQuery.mock.invocationCallOrder[0]).toBeLessThan(
+        logsRepo.find.mock.invocationCallOrder.at(-1)!,
+      );
+    });
+
+    it("does not reply again when the job is retried after the send", async () => {
+      sendReply.mockImplementationOnce(async () => {
+        logsRepo.update.mockRejectedValueOnce(new Error("connection lost"));
+        return { messageId: "sent-1" };
+      });
+      await expect(executeAndGetReplyResult()).rejects.toThrow(
+        "connection lost",
+      );
+
+      const { reply } = await executeAndGetReplyResult();
+
+      expect(sendReply).toHaveBeenCalledTimes(1);
+      expect(reply?.status).toBe("skipped");
+    });
+
+    it("lets another job reply as soon as a send has failed", async () => {
+      sendReply.mockRejectedValueOnce(new Error("provider down"));
+      // The other job gets its turn while the first run is in its last step.
+      archiveService.archiveThreadById.mockImplementationOnce(() =>
+        executeRule(makeRule({ actions: [replyStep] })),
+      );
+
+      const first = await executeRule(
+        makeRule({ actions: [replyStep, archiveStep] }),
+      );
+
+      expect(first.actionResults?.[0]).toMatchObject({
+        status: "failed",
+        error: "provider down",
+      });
+      expect(sendReply).toHaveBeenCalledTimes(2);
+    });
+
+    it("recognises its reply after a step was added before it", async () => {
+      await executeRule(makeRule({ actions: [replyStep] }));
+      await executeRule(makeRule({ actions: [archiveStep, replyStep] }));
+
+      expect(sendReply).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not take another step's success for a reply", async () => {
+      await executeRule(makeRule({ actions: [archiveStep] }));
+      await executeRule(makeRule({ actions: [replyStep] }));
+
+      expect(sendReply).toHaveBeenCalledTimes(1);
+    });
+
+    it("sends both replies of a rule with two reply steps", async () => {
+      await executeRule(makeRule({ actions: [replyStep, replyStep] }));
+
+      expect(sendReply).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+      ["Automatic reply: Invoice", "billing@upwork.com", "automatic_message"],
+      ["Undeliverable: Invoice", "postmaster@upwork.com", "automatic_message"],
+      ["Invoice", "Me <Me@Example.com>", "own_message"],
+      ["Invoice", "Me <Me@Other-Mailbox.com>", "own_message"],
+    ])("sends nothing for %s from %s", async (subject, from, skipReason) => {
+      getConnectedAccounts.mockResolvedValue([
+        { email: "me@other-mailbox.com" },
+      ]);
+
+      const { reply } = await executeAndGetReplyResult({ subject, from });
+
+      expect(sendReply).not.toHaveBeenCalled();
+      expect(reply).toMatchObject({
+        status: "skipped",
+        output: { skipReason },
+      });
+    });
+
+    it.each([
+      ["sent from an alias of the user", { isSentByUser: true }, "own_message"],
+      ["older than a day", { date: hoursAgo(25) }, "too_old"],
+    ])("sends nothing for mail %s", async (_case, context, skipReason) => {
+      const { reply } = await executeAndGetReplyResult(context);
+
+      expect(sendReply).not.toHaveBeenCalled();
+      expect(reply?.output).toEqual({ skipReason });
+    });
+
+    it("still replies to mail that arrived 23 hours ago", async () => {
+      await executeAndGetReplyResult({ date: hoursAgo(23) });
+
+      expect(sendReply).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe("executeWebhook — SSRF protection", () => {

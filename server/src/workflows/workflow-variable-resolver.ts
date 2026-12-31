@@ -7,6 +7,9 @@ import { WorkflowContext } from "./types/workflow.types";
 const AI_PLACEHOLDER_REGEX = /\{\{ai:([^}]+)\}\}/g;
 const BUILTIN_PLACEHOLDER_REGEX = /\{\{([^}]+)\}\}/g;
 
+/** Starts the text that replaces an {{ai:...}} variable the LLM left open. */
+export const UNRESOLVED_AI_PREFIX = "[AI could not resolve: ";
+
 /** Max email body chars sent to the LLM for variable resolution */
 const MAX_BODY_CHARS = 4000;
 
@@ -77,7 +80,7 @@ export class WorkflowVariableResolver {
     // legitimate empty-string response, which is preserved as-is).
     const resolved = { ...afterBuiltins };
     for (const [index, item] of aiInstructions.entries()) {
-      const fallback = `[AI could not resolve: ${item.instruction}]`;
+      const fallback = `${UNRESOLVED_AI_PREFIX}${item.instruction}]`;
       const aiValue = aiResults[index] ?? fallback;
       resolved[item.key] = resolved[item.key].replace(item.fullMatch, aiValue);
     }

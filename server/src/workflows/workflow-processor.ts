@@ -3,6 +3,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import type { PgBoss } from "pg-boss";
 import { Repository } from "typeorm";
 
+import { GMAIL_LABELS } from "../constants/email-labels";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
 import { Email } from "../database/entities/email.entity";
@@ -134,6 +135,8 @@ export class WorkflowProcessor implements OnModuleInit {
     const context: WorkflowContext = {
       userId,
       emailThreadId,
+      providerThreadId: email.threadId,
+      isSentByUser: email.labels?.includes(GMAIL_LABELS.SENT),
       from: email.from ?? "",
       fromName: email.fromName ?? "",
       subject: email.subject ?? "",
@@ -150,6 +153,11 @@ export class WorkflowProcessor implements OnModuleInit {
       this.logger.debug(`No workflow rule matched for thread ${emailThreadId}`);
       return { matched: false };
     }
+
+    const isWorkflowReply =
+      context.isSentByUser &&
+      (await this.executionService.isWorkflowReply(context, email.messageId));
+    if (isWorkflowReply) return { matched: false, reason: "workflow_reply" };
 
     // Optional: evaluate NL condition
     const nlPassed =

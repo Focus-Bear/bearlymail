@@ -1,21 +1,38 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import axios from "axios";
-import { Repository } from "typeorm";
+import { Not, Repository } from "typeorm";
 
+import { EMAIL_AGE_CONFIG } from "../auto-responder/auto-responder-constants";
+import {
+  AUTOMATED_SUBJECT_PATTERNS,
+  matchesAnyPattern,
+} from "../auto-responder/automated-email-patterns";
 import { safeAxiosConfig } from "../common/safe-http/safe-http";
 import { assertSafeOutboundUrl } from "../common/url-validation.utils";
-import { WORKFLOW_RESULT_STATUS } from "../constants/domain-statuses";
+import {
+  WORKFLOW_REPLY_SKIP_REASON,
+  WORKFLOW_RESULT_STATUS,
+  WorkflowReplySkipReason,
+  WorkflowResultStatus,
+} from "../constants/domain-statuses";
 import { WORKFLOW_STEP_TYPES } from "../constants/domain-types";
 import { JEV_DECISION_KINDS } from "../constants/jev.constants";
 import { SAFE_HTTP } from "../constants/safe-http.constants";
+import { MILLISECONDS } from "../constants/time-constants";
 import { WorkflowExecutionLog } from "../database/entities/workflow-execution-log.entity";
 import { WorkflowRule } from "../database/entities/workflow-rule.entity";
 import { EmailArchiveService } from "../emails/email-archive.service";
 import { EmailProviderManager } from "../emails/email-provider-manager.service";
+import { EmailsService } from "../emails/emails.service";
+import { EncryptionHelper } from "../encryption/encryption.helper";
 import { LLMCoreService } from "../llm/llm-core.service";
 import { LLM_OP_EVALUATE_WORKFLOW_CONDITION } from "../llm/llm-operations";
 import { MCPClientManagerService } from "../mcp/mcp-client-manager.service";
+import { isEmailFromUser } from "../summarization/summarization.helpers";
+import { UsersService } from "../users/users.service";
+import { extractEmailAddress } from "../utils/email-address.utils";
+import { buildReplySubject } from "../utils/reply-subject.util";
 import {
   WorkflowAction,
   WorkflowActionMCPTool,
@@ -26,8 +43,12 @@ import {
   WorkflowExecutionResult,
   WorkflowExecutionStatus,
 } from "./types/workflow.types";
-import { WorkflowVariableResolver } from "./workflow-variable-resolver";
+import {
+  UNRESOLVED_AI_PREFIX,
+  WorkflowVariableResolver,
+} from "./workflow-variable-resolver";
 
+const REPLY_LOCK_PREFIX = "workflow-reply:";
 const WEBHOOK_TIMEOUT_MS = 15_000;
 const MAX_NL_BODY_CHARS = 2000;
 
@@ -58,6 +79,32 @@ function parseNaturalLanguageVerdict(response: string): boolean | null {
   return typeof verdict === "boolean" ? verdict : null;
 }
 
+interface ActionOutcome {
+  output: unknown;
+  resolved?: Record<string, string>;
+  /** The step decided to do nothing, which is not a failure. */
+  isSkipped?: boolean;
+}
+
+/** The run a step belongs to. */
+interface WorkflowRun {
+  logId: string;
+  /** Results of the steps before this one. */
+  results: WorkflowActionResult[];
+}
+
+function summarizeStatus(
+  results: WorkflowActionResult[],
+): WorkflowExecutionStatus {
+  const hasResult = (status: WorkflowResultStatus) =>
+    results.some((result) => result.status === status);
+
+  if (!hasResult(WORKFLOW_RESULT_STATUS.FAILED)) return "success";
+  return hasResult(WORKFLOW_RESULT_STATUS.SUCCESS)
+    ? "partial_failure"
+    : "failed";
+}
+
 /**
  * Executes a matched workflow rule: resolves variables, invokes actions,
  * records the execution log.
@@ -76,6 +123,8 @@ export class WorkflowExecutionService {
     private readonly emailProviderManager: EmailProviderManager,
     private readonly emailArchiveService: EmailArchiveService,
     private readonly llmCoreService: LLMCoreService,
+    private readonly usersService: UsersService,
+    private readonly emailsService: EmailsService,
   ) {}
 
   /**
@@ -105,12 +154,20 @@ export class WorkflowExecutionService {
 
     for (const [i, action] of rule.actions.entries()) {
       const start = Date.now();
+      const step = { actionIndex: i, actionType: action.type };
       try {
-        const { output, resolved } = await this.executeAction(action, context);
+        const { output, resolved, isSkipped } = await this.executeAction(
+          action,
+          rule,
+          context,
+          { logId: log.id, results: actionResults },
+        );
         if (resolved) resolvedVariables = { ...resolvedVariables, ...resolved };
         actionResults.push({
-          actionIndex: i,
-          status: "success",
+          ...step,
+          status: isSkipped
+            ? WORKFLOW_RESULT_STATUS.SKIPPED
+            : WORKFLOW_RESULT_STATUS.SUCCESS,
           output,
           durationMs: Date.now() - start,
         });
@@ -119,27 +176,18 @@ export class WorkflowExecutionService {
           `Action ${i} (${action.type}) failed for workflow ${rule.id}: ${(err as Error).message}`,
         );
         actionResults.push({
-          actionIndex: i,
-          status: "failed",
+          ...step,
+          status: WORKFLOW_RESULT_STATUS.FAILED,
           error: (err as Error).message,
           durationMs: Date.now() - start,
         });
         // Continue with remaining actions (partial_failure is acceptable)
       }
+      // Overwrites a reply's claim, so a failed send leaves the thread free.
+      await this.logsRepo.update(log.id, { actionResults });
     }
 
-    const allSucceeded = actionResults.every(
-      (result) => result.status === WORKFLOW_RESULT_STATUS.SUCCESS,
-    );
-    const anySucceeded = actionResults.some(
-      (result) => result.status === WORKFLOW_RESULT_STATUS.SUCCESS,
-    );
-    let status: WorkflowExecutionStatus = "failed";
-    if (allSucceeded) {
-      status = "success";
-    } else if (anySucceeded) {
-      status = "partial_failure";
-    }
+    const status = summarizeStatus(actionResults);
 
     // Persist completed log
     await this.logsRepo.update(log.id, {
@@ -216,15 +264,38 @@ export class WorkflowExecutionService {
     return verdict;
   }
 
+  /**
+   * True for a reply that a workflow sent. Gmail's sync stores it as a new mail
+   * in the thread, and running a rule on it would repeat the rule's other steps.
+   */
+  async isWorkflowReply(
+    context: WorkflowContext,
+    messageId: string,
+  ): Promise<boolean> {
+    const runs = await this.logsRepo.find({
+      where: { userId: context.userId, emailThreadId: context.emailThreadId },
+      select: { id: true, actionResults: true },
+    });
+    return runs
+      .flatMap((run) => run.actionResults ?? [])
+      .some(
+        ({ output }) =>
+          (output as { messageId?: string } | null | undefined)?.messageId ===
+          messageId,
+      );
+  }
+
   // ── Private action executors ──────────────────────────────────────────────────
 
   private async executeAction(
     action: WorkflowAction,
+    rule: WorkflowRule,
     context: WorkflowContext,
-  ): Promise<{ output: unknown; resolved?: Record<string, string> }> {
+    run: WorkflowRun,
+  ): Promise<ActionOutcome> {
     switch (action.type) {
       case WORKFLOW_STEP_TYPES.REPLY:
-        return this.executeReply(action, context);
+        return this.executeReply(action, rule, context, run);
       case WORKFLOW_STEP_TYPES.MCP_TOOL:
         return this.executeMCPTool(action, context);
       case WORKFLOW_STEP_TYPES.WEBHOOK:
@@ -256,13 +327,20 @@ export class WorkflowExecutionService {
 
   private async executeReply(
     action: WorkflowActionReply,
+    rule: WorkflowRule,
     context: WorkflowContext,
-  ): Promise<{ output: unknown; resolved: Record<string, string> }> {
+    run: WorkflowRun,
+  ): Promise<ActionOutcome> {
+    const skipReason = await this.findReplySkipReason(rule, context, run);
+    if (skipReason) return this.skipReply(rule, context, skipReason);
+
     const resolved = await this.variableResolver.resolve(
       { body: action.templateBody },
       context,
     );
     const { body } = resolved;
+    if (body.includes(UNRESOLVED_AI_PREFIX))
+      throw new Error("The AI could not fill in the reply template");
 
     // Use the user's primary connected provider (Gmail, Office 365, Zoho, etc.)
     const provider = await this.emailProviderManager.getPrimaryProvider(
@@ -271,14 +349,123 @@ export class WorkflowExecutionService {
     if (!provider)
       throw new Error("No email provider available for reply action");
 
+    if (!(await this.claimReply(rule, context, run)))
+      return this.skipReply(
+        rule,
+        context,
+        WORKFLOW_REPLY_SKIP_REASON.ALREADY_REPLIED,
+      );
     const result = await provider.sendReply(context.userId, {
-      threadId: context.emailThreadId,
+      threadId: context.providerThreadId,
       to: context.from,
-      subject: `Re: ${context.subject}`,
+      subject: buildReplySubject(context.subject, false),
       body,
     });
 
     return { output: result, resolved };
+  }
+
+  private skipReply(
+    rule: WorkflowRule,
+    context: WorkflowContext,
+    skipReason: WorkflowReplySkipReason,
+  ): ActionOutcome {
+    this.logger.log(
+      `Workflow ${rule.id} sent no reply in thread ${context.emailThreadId}: ${skipReason}`,
+    );
+    return { output: { skipReason }, isSkipped: true };
+  }
+
+  /**
+   * Nobody reads a workflow's reply before it goes out, so it must never be
+   * able to start a loop with another robot: one reply per rule and thread, and
+   * none to an automatic message or to the user's own mail. Old mail gets none
+   * either, or importing it would answer months-old conversations.
+   */
+  private async findReplySkipReason(
+    rule: WorkflowRule,
+    context: WorkflowContext,
+    run: WorkflowRun,
+  ): Promise<WorkflowReplySkipReason | null> {
+    if (matchesAnyPattern(context.subject, AUTOMATED_SUBJECT_PATTERNS))
+      return WORKFLOW_REPLY_SKIP_REASON.AUTOMATIC_MESSAGE;
+    const ageHours = (Date.now() - context.date.getTime()) / MILLISECONDS.HOUR;
+    if (ageHours > EMAIL_AGE_CONFIG.MAX_EMAIL_AGE_HOURS)
+      return WORKFLOW_REPLY_SKIP_REASON.TOO_OLD;
+    if (await this.isFromUser(context))
+      return WORKFLOW_REPLY_SKIP_REASON.OWN_MESSAGE;
+    if (await this.hasRepliedInThread(this.logsRepo, rule, context, run))
+      return WORKFLOW_REPLY_SKIP_REASON.ALREADY_REPLIED;
+    return null;
+  }
+
+  /** The user can sign in with one address and send mail from another. */
+  private async isFromUser(context: WorkflowContext): Promise<boolean> {
+    if (context.isSentByUser) return true;
+    const [user, accounts] = await Promise.all([
+      this.usersService.findOneForSummary(context.userId),
+      this.emailsService.getConnectedAccounts(context.userId),
+    ]);
+    return [
+      EncryptionHelper.tryDecrypt(user?.email),
+      ...accounts.map((account) => account.email),
+    ].some((address) =>
+      isEmailFromUser(context.from, extractEmailAddress(address)),
+    );
+  }
+
+  /**
+   * Takes the thread for this rule's one reply, right before it is sent. The
+   * lock lets one job at a time look and claim, so two jobs for the same thread
+   * can't both send. A crash leaves the claim in place: the thread may then get
+   * no automatic reply, which is better than two.
+   */
+  private claimReply(
+    rule: WorkflowRule,
+    context: WorkflowContext,
+    run: WorkflowRun,
+  ): Promise<boolean> {
+    return this.logsRepo.manager.transaction(async (manager) => {
+      await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
+        `${REPLY_LOCK_PREFIX}${rule.id}:${context.emailThreadId}`,
+      ]);
+      const logs = manager.getRepository(WorkflowExecutionLog);
+      if (await this.hasRepliedInThread(logs, rule, context, run)) return false;
+      const claim: WorkflowActionResult = {
+        actionIndex: run.results.length,
+        actionType: WORKFLOW_STEP_TYPES.REPLY,
+        status: WORKFLOW_RESULT_STATUS.SENDING,
+        durationMs: 0,
+      };
+      await logs.update(run.logId, { actionResults: [...run.results, claim] });
+      return true;
+    });
+  }
+
+  /** Looks at other runs only, so a rule with two reply steps sends both. */
+  private async hasRepliedInThread(
+    logs: Repository<WorkflowExecutionLog>,
+    rule: WorkflowRule,
+    context: WorkflowContext,
+    run: WorkflowRun,
+  ): Promise<boolean> {
+    const otherRuns = await logs.find({
+      where: {
+        id: Not(run.logId),
+        workflowRuleId: rule.id,
+        emailThreadId: context.emailThreadId,
+      },
+      select: { id: true, actionResults: true },
+    });
+    return otherRuns
+      .flatMap((otherRun) => otherRun.actionResults ?? [])
+      .some(
+        (result) =>
+          (result.status === WORKFLOW_RESULT_STATUS.SUCCESS ||
+            result.status === WORKFLOW_RESULT_STATUS.SENDING) &&
+          (result.actionType ?? rule.actions[result.actionIndex]?.type) ===
+            WORKFLOW_STEP_TYPES.REPLY,
+      );
   }
 
   private async executeMCPTool(

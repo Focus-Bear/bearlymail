@@ -56,6 +56,9 @@ function newsletterExplanation(answer: JevAnswer): string {
 
 type PriorityScoreKinds = typeof JEV_DECISION_KINDS.PRIORITY_SCORES;
 
+/** Logged beside `goalAlignmentScore` to measure GOAL_ALIGNMENT_TRIAL; never used. */
+const GOAL_ALIGNMENT_TRIAL_KEY = "goalAlignmentTrial";
+
 /**
  * Urgency and goal alignment for `prioritise-email.md`, in the same JSON
  * contract `PriorityAnalysisService.parsePriorityResponse` reads. The category
@@ -79,6 +82,10 @@ export const PRIORITY_SCORE_DECISIONS: Pick<
         goalAlignmentScore: levelQuestion(
           "Score alignment with the stated user goals under the supplied policy. No evidence of connection means low alignment. Newsletters must stay low.",
           JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT,
+        ),
+        [GOAL_ALIGNMENT_TRIAL_KEY]: levelQuestion(
+          "Score how directly THIS email concerns one of the user's listed goals or current work items, judged only from what the email says. Newsletters and mass email are Not related.",
+          JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT_TRIAL,
         ),
       }),
     }),
@@ -124,7 +131,11 @@ export const PRIORITY_SCORE_DECISIONS: Pick<
       scoreLevels: {
         urgencyScore: levelPoints(JEV_PRIORITY_LEVELS.URGENCY),
         goalAlignmentScore: levelPoints(JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT),
+        [GOAL_ALIGNMENT_TRIAL_KEY]: levelPoints(
+          JEV_PRIORITY_LEVELS.GOAL_ALIGNMENT_TRIAL,
+        ),
       },
+      trialKeys: [GOAL_ALIGNMENT_TRIAL_KEY],
       compare: comparePriorityScores,
     },
   },

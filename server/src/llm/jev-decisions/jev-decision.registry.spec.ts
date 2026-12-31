@@ -198,6 +198,7 @@ describe("JEV_DECISION_REGISTRY", () => {
         "newsletter",
         "urgencyScore",
         "goalAlignmentScore",
+        "goalAlignmentTrial",
       ]);
       expect(
         Object.keys(definition.questions({ ...input, hasGoals: false })),

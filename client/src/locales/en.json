@@ -6155,7 +6155,8 @@
           "security": "Security",
           "pricing": "Pricing"
         },
-        "signIn": "Sign in"
+        "signIn": "Sign in",
+        "openInbox": "Open inbox"
       },
       "cta": {
         "getStarted": "Get started"

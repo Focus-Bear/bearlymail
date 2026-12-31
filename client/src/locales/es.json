@@ -4258,7 +4258,8 @@
           "security": "Seguridad",
           "pricing": "Precios"
         },
-        "signIn": "Sign in"
+        "signIn": "Iniciar sesión",
+        "openInbox": "Abrir bandeja de entrada"
       },
       "cta": {
         "getStarted": "Empezar"

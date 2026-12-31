@@ -4,6 +4,7 @@ import { AuditService } from "../audit/audit.service";
 import { OrganizationsService } from "../organizations/organizations.service";
 import { UsersService } from "../users/users.service";
 import { StripeService } from "./stripe.service";
+import { StripeBillingReconciliationService } from "./stripe-billing-reconciliation.service";
 import { SubscriptionsController } from "./subscriptions.controller";
 import { SubscriptionsService } from "./subscriptions.service";
 
@@ -37,6 +38,10 @@ describe("SubscriptionsController", () => {
     findOne: jest.fn(),
   };
 
+  const mockBillingReconciliation = {
+    reconcile: jest.fn(),
+  };
+
   const mockOrganizationsService = {
     findActiveMembership: jest.fn(),
   };
@@ -64,6 +69,10 @@ describe("SubscriptionsController", () => {
         {
           provide: StripeService,
           useValue: mockStripeService,
+        },
+        {
+          provide: StripeBillingReconciliationService,
+          useValue: mockBillingReconciliation,
         },
       ],
     }).compile();
@@ -283,6 +292,27 @@ describe("SubscriptionsController", () => {
       expect(subscriptionsService.adminResetUsage).toHaveBeenCalledWith(
         "admin-123",
         "target-user-1",
+      );
+    });
+  });
+
+  describe("getStripeReconciliation", () => {
+    it("returns the reconciliation report", async () => {
+      const report = {
+        checkedSubscriptions: 2,
+        mismatches: [
+          {
+            subscriptionId: "sub_fixture_1",
+            organizationId: null,
+            stripeStatus: "active",
+            reason: "no_org",
+          },
+        ],
+      };
+      mockBillingReconciliation.reconcile.mockResolvedValue(report);
+
+      await expect(controller.getStripeReconciliation()).resolves.toEqual(
+        report,
       );
     });
   });

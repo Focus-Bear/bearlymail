@@ -115,6 +115,9 @@ function isOrgEvent(event: RevenueCatEvent): boolean {
   return getVolumeTierFromEvent(event) !== undefined;
 }
 
+/** RevenueCat event types after which the subscription no longer bills. */
+const REVENUECAT_PLAN_ENDING_EVENTS = new Set(["CANCELLATION", "EXPIRATION"]);
+
 /**
  * Generic request data for RevenueCat API calls
  */
@@ -943,6 +946,8 @@ export class SubscriptionsService {
     const eventType = event.type as string;
     const seatQty = (event["quantity"] as number) ?? 1;
 
+    if (this.isRcEndForStripeBilledOrg(org, eventType)) return;
+
     if (eventType === "INITIAL_PURCHASE" || eventType === "PRODUCT_CHANGE") {
       if (productId && productId.startsWith("bearlymail_seat")) {
         org.maxSeats = seatQty;
@@ -973,6 +978,27 @@ export class SubscriptionsService {
     );
 
     await this.syncOrgSeatSubscriptions(org, eventType);
+  }
+
+  /**
+   * A legacy RevenueCat subscription ending says nothing about the Stripe
+   * subscription now billing the org; acting on it would show the org as
+   * expired while Stripe keeps charging.
+   */
+  private isRcEndForStripeBilledOrg(
+    org: Organization,
+    eventType: string,
+  ): boolean {
+    if (
+      !org.stripeSubscriptionId ||
+      !REVENUECAT_PLAN_ENDING_EVENTS.has(eventType)
+    ) {
+      return false;
+    }
+    this.logger.warn(
+      `Ignoring RevenueCat ${eventType} for org ${org.id}: it is billed by Stripe subscription ${org.stripeSubscriptionId}`,
+    );
+    return true;
   }
 
   /**

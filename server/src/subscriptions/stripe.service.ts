@@ -7,6 +7,9 @@ import { ConfigService } from "@nestjs/config";
 import Stripe from "stripe";
 
 import {
+  STRIPE_ALL_SUB_STATUSES_FILTER,
+  STRIPE_CHARGING_SUB_STATUSES,
+  STRIPE_ENDED_SUB_STATUSES,
   STRIPE_ENV,
   STRIPE_INTERVAL_MONTHS,
   STRIPE_LEGACY_PRICE_ENV_BY_TIER,
@@ -27,6 +30,12 @@ export interface CreateCheckoutParams {
   customerEmail: string;
   successUrl: string;
   cancelUrl: string;
+}
+
+/** The Stripe billing an org holds, as stored on the org. */
+export interface StripeBillingRefs {
+  customerId: string | null;
+  subscriptionId: string | null;
 }
 
 /** Monthly recurring revenue across all paying Stripe subscriptions. */
@@ -228,6 +237,57 @@ export class StripeService {
       }
     }
     return revenue;
+  }
+
+  /**
+   * Every subscription that can still charge a customer (see
+   * STRIPE_CHARGING_SUB_STATUSES). Stripe filters by one status at a time,
+   * hence one listing per status.
+   */
+  async *listChargingSubscriptions(): AsyncGenerator<Stripe.Subscription> {
+    const stripe = this.requireClient();
+    for (const status of STRIPE_CHARGING_SUB_STATUSES) {
+      yield* stripe.subscriptions.list({
+        status,
+        limit: STRIPE_LIST_PAGE_SIZE,
+      });
+    }
+  }
+
+  /**
+   * Cancels, immediately and without a refund, every subscription that can
+   * still charge this billing: all of the customer's (a customer can hold more
+   * than one) plus the stored subscription if it sits on another customer.
+   * Returns the ids it cancelled. Throws when Stripe isn't configured or a
+   * cancellation fails, so the caller can refuse to carry on as if billing
+   * had stopped.
+   */
+  async cancelSubscriptionsNow(refs: StripeBillingRefs): Promise<string[]> {
+    const stripe = this.requireClient();
+    const seen = new Set<string>();
+    const toCancel: string[] = [];
+    const consider = (subscription: Stripe.Subscription): void => {
+      seen.add(subscription.id);
+      if (!STRIPE_ENDED_SUB_STATUSES.includes(subscription.status)) {
+        toCancel.push(subscription.id);
+      }
+    };
+    if (refs.customerId) {
+      for await (const subscription of stripe.subscriptions.list({
+        customer: refs.customerId,
+        status: STRIPE_ALL_SUB_STATUSES_FILTER,
+        limit: STRIPE_LIST_PAGE_SIZE,
+      })) {
+        consider(subscription);
+      }
+    }
+    if (refs.subscriptionId && !seen.has(refs.subscriptionId)) {
+      consider(await stripe.subscriptions.retrieve(refs.subscriptionId));
+    }
+    for (const subscriptionId of toCancel) {
+      await stripe.subscriptions.cancel(subscriptionId);
+    }
+    return toCancel;
   }
 
   private monthlyUsdOf(item: Stripe.SubscriptionItem): number | null {

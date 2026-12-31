@@ -29,6 +29,10 @@ import {
 } from "./dto/subscriptions.dto";
 import { StripeService } from "./stripe.service";
 import {
+  StripeBillingReconciliation,
+  StripeBillingReconciliationService,
+} from "./stripe-billing-reconciliation.service";
+import {
   RevenueCatWebhookPayload,
   SubscriptionsService,
 } from "./subscriptions.service";
@@ -41,6 +45,7 @@ export class SubscriptionsController {
     private readonly subscriptionsService: SubscriptionsService,
     private readonly organizationsService: OrganizationsService,
     private readonly stripeService: StripeService,
+    private readonly billingReconciliation: StripeBillingReconciliationService,
   ) {}
 
   /**
@@ -267,6 +272,18 @@ export class SubscriptionsController {
       req.user.userId,
       body.userId,
     );
+  }
+
+  /**
+   * Stripe subscriptions still charging customers whom BearlyMail shows as
+   * having no paid plan (admin only). Read-only: it lists Stripe and org ids
+   * and changes nothing in either. Null when Stripe isn't configured.
+   * GET /subscriptions/admin/stripe-reconciliation
+   */
+  @Get("admin/stripe-reconciliation")
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  async getStripeReconciliation(): Promise<StripeBillingReconciliation | null> {
+    return this.billingReconciliation.reconcile();
   }
 
   /**

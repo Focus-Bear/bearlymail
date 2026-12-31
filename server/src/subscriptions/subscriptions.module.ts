@@ -7,9 +7,11 @@ import { OrganizationMember } from "../database/entities/organization-member.ent
 import { User } from "../database/entities/user.entity";
 import { OrganizationsModule } from "../organizations/organizations.module";
 import { UsersModule } from "../users/users.module";
+import { AccountDeletionBillingService } from "./account-deletion-billing.service";
 import { AiCapacityGuard } from "./ai-capacity.guard";
 import { CrmPlanGuard } from "./crm-plan.guard";
 import { StripeService } from "./stripe.service";
+import { StripeBillingReconciliationService } from "./stripe-billing-reconciliation.service";
 import { SubscriptionGuard } from "./subscription.guard";
 import { SubscriptionsController } from "./subscriptions.controller";
 import { SubscriptionsService } from "./subscriptions.service";
@@ -25,6 +27,8 @@ import { SubscriptionsService } from "./subscriptions.service";
   providers: [
     SubscriptionsService,
     StripeService,
+    StripeBillingReconciliationService,
+    AccountDeletionBillingService,
     SubscriptionGuard,
     AiCapacityGuard,
     CrmPlanGuard,
@@ -35,6 +39,7 @@ import { SubscriptionsService } from "./subscriptions.service";
     AiCapacityGuard,
     CrmPlanGuard,
     StripeService,
+    StripeBillingReconciliationService,
   ],
 })
 export class SubscriptionsModule {}

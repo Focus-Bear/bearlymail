@@ -736,10 +736,20 @@ export class UsersService {
     // COALESCE gives new users a grace period based on createdAt when
     // lastActivityAt has not been recorded yet.  Admin accounts are always
     // excluded so infrastructure access cannot be accidentally deleted.
+    // Owners of an org with a live billing subscription are excluded too: a
+    // paying customer who hasn't opened the app is still a customer, and
+    // deleting the org would leave the provider charging an account that no
+    // longer exists.
     const rows: { id: string }[] = await this.userRepository.query(
       `SELECT id FROM users
        WHERE COALESCE("lastActivityAt", "createdAt") < $1
-         AND "isAdmin" = false`,
+         AND "isAdmin" = false
+         AND NOT EXISTS (
+           SELECT 1 FROM organizations billed
+           WHERE billed."ownerId" = users.id
+             AND (billed."stripeSubscriptionId" IS NOT NULL
+               OR billed."revenueCatOrgSubscriptionId" IS NOT NULL)
+         )`,
       [threshold],
     );
 
@@ -766,7 +776,8 @@ export class UsersService {
     }
 
     // Runs while the mailbox tokens still exist, e.g. to put snoozed threads
-    // back in the provider's inbox. Never throws.
+    // back in the provider's inbox. Throws only when a required step (stopping
+    // the account's billing) fails, which leaves the account in place.
     const report = await this.beforeAccountDeletion.run(userId);
 
     const logMsg = `[UsersService.deleteAccount] Deleting account for user ${userId} (reason: ${reason})`;

@@ -2,6 +2,7 @@ import { Repository } from "typeorm";
 
 import { Organization } from "../database/entities/organization.entity";
 import { StripeService } from "../subscriptions/stripe.service";
+import { StripeBillingReconciliationService } from "../subscriptions/stripe-billing-reconciliation.service";
 import { SubscriberSnapshotService } from "./subscriber-snapshot.service";
 
 const row = (
@@ -20,6 +21,7 @@ const row = (
 function buildService(
   rows: unknown[],
   getRecurringRevenue: jest.Mock,
+  reconcile: jest.Mock = jest.fn().mockResolvedValue(null),
 ): SubscriberSnapshotService {
   const queryBuilder = {
     select: jest.fn().mockReturnThis(),
@@ -32,6 +34,7 @@ function buildService(
   return new SubscriberSnapshotService(
     orgRepository as unknown as Repository<Organization>,
     { getRecurringRevenue } as unknown as StripeService,
+    { reconcile } as unknown as StripeBillingReconciliationService,
   );
 }
 
@@ -83,5 +86,39 @@ describe("SubscriberSnapshotService", () => {
     expect(snapshot.active_subscribers_total).toBe(1);
     expect(snapshot.active_subscribers_bearlymail_starter).toBe(0);
     expect(snapshot.stripe_mrr_usd).toBeNull();
+  });
+
+  it("counts Stripe subscriptions charging customers shown as unpaid", async () => {
+    const service = buildService(
+      [],
+      jest.fn().mockResolvedValue(null),
+      jest.fn().mockResolvedValue({
+        checkedSubscriptions: 3,
+        mismatches: [
+          {
+            subscriptionId: "sub_fixture_1",
+            organizationId: null,
+            stripeStatus: "active",
+            reason: "no_org",
+          },
+        ],
+      }),
+    );
+
+    const snapshot = await service.buildSnapshot("2026-12-29");
+
+    expect(snapshot.stripe_billing_mismatches).toBe(1);
+  });
+
+  it("reports null mismatches when Stripe is unavailable", async () => {
+    const service = buildService(
+      [],
+      jest.fn().mockResolvedValue(null),
+      jest.fn().mockRejectedValue(new Error("stripe down")),
+    );
+
+    const snapshot = await service.buildSnapshot("2026-12-29");
+
+    expect(snapshot.stripe_billing_mismatches).toBeNull();
   });
 });

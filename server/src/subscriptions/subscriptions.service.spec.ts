@@ -635,6 +635,31 @@ describe("SubscriptionsService", () => {
       });
     });
 
+    it("CANCELLATION of a legacy RevenueCat subscription leaves a Stripe-billed org's plan alone", async () => {
+      const stripeBilledOrg = {
+        ...mockOrg,
+        ownerId: ORG_OWNER_ID,
+        volumeTierProductId: "bearlymail_starter",
+        planStatus: "active",
+        stripeSubscriptionId: "sub_fixture_live",
+      };
+      userRepository.findOne
+        .mockResolvedValueOnce(orgOwner)
+        .mockResolvedValueOnce(orgOwner);
+      orgRepository.findOne.mockResolvedValueOnce(stripeBilledOrg);
+
+      await service.handleWebhook({
+        event: {
+          type: "CANCELLATION",
+          app_user_id: ORG_OWNER_ID,
+          product_id: orgProduct,
+        },
+      });
+
+      expect(orgRepository.save).not.toHaveBeenCalled();
+      expect(memberRepository.find).not.toHaveBeenCalled();
+    });
+
     it("EXPIRATION: degrades to the free tier and clears volume tier", async () => {
       const orgWithVolume = {
         ...mockOrg,

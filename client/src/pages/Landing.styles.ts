@@ -81,7 +81,7 @@ export const LANDING_STYLES = `
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
 }
 .bearlymail-landing header.site .brand,
-.bearlymail-landing header.site .nav-cta { flex-shrink: 0; white-space: nowrap; }
+.bearlymail-landing header.site .nav-cta-slot { flex-shrink: 0; white-space: nowrap; }
 .bearlymail-landing header.site .nav a { white-space: nowrap; }
 @media (max-width: ${HEADER_NAV_WRAP_BREAKPOINT_PX}px) {
   .bearlymail-landing header.site .nav { order: 1; flex-basis: 100%; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
@@ -95,6 +95,9 @@ export const LANDING_STYLES = `
 .bearlymail-landing .nav { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--ink-2); }
 .bearlymail-landing .nav a:hover { color: var(--ink); }
 .bearlymail-landing .nav-cta { display: flex; align-items: center; gap: 12px; }
+.bearlymail-landing .nav-cta-slot { display: grid; }
+.bearlymail-landing .nav-cta-slot > .nav-cta { grid-area: 1 / 1; justify-self: end; }
+.bearlymail-landing .nav-cta-slot > .is-inactive { visibility: hidden; }
 .bearlymail-landing .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 40px; padding: 0 16px; border-radius: 10px;

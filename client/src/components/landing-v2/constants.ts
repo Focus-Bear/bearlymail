@@ -7,6 +7,11 @@ export const KEY_ESCAPE = 'Escape';
  * account directly — there is no waitlist gate. */
 export const SIGNUP_PATH = '/login';
 
+/** How long the header waits for the app's session check before settling on the
+ * signed-out buttons. A slower answer is ignored so a button never changes under
+ * a visitor who is about to click it. */
+export const SIGNED_IN_CHECK_TIMEOUT_MS = 2_000;
+
 /** Role-specific landing pages; shared by the router and the "Who it's for" links. */
 export const ENGINEERING_MANAGER_LANDING_PATH = '/for/engineering-managers';
 export const PRODUCT_MANAGER_LANDING_PATH = '/for/product-managers';

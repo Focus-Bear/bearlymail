@@ -18,7 +18,6 @@ This repository has multiple documentation files with clear separation of concer
 | **Architecture.md**              | Server module organization and client architecture file trees (imported by CLAUDE.md) | AI assistants (Claude, etc.)                       |
 | **README.md**                    | Project overview, features, tech stack, quick start                                   | Human developers (first-time visitors)             |
 | **QUICKSTART.md**                | Step-by-step setup guide with commands and troubleshooting                            | Human developers (getting started)                 |
-| **.claude-code/instructions.md** | Development workflow, testing requirements, performance budgets                       | AI assistants (legacy location, may be deprecated) |
 
 **Maintenance Note**: When updating technical details (API endpoints, entities, env vars, etc.), update CLAUDE.md as the canonical source. Other docs can reference this file to avoid duplication.
 
@@ -36,10 +35,8 @@ Monorepo with three main packages:
 BearlyMail/
 ├── client/           # React 19 frontend (Vite build, TypeScript)
 ├── server/           # NestJS backend API + worker (TypeScript, TypeORM, PostgreSQL)
-├── infrastructure/   # AWS CDK stacks (ECS Fargate, RDS, CloudFront, S3)
 ├── e2e/              # Playwright E2E tests (Page Object Model)
-├── .github/workflows # CI/CD (ci.yml, deploy.yml, claude.yml)
-└── .claude-code/     # Claude-specific instructions (legacy location)
+└── .github/workflows # CI/CD (ci.yml, deploy-trigger.yml, claude.yml)
 ```
 
 ## Quick Commands
@@ -100,8 +97,8 @@ All of these must pass on PRs to `main`:
 | `server-lint`       | ESLint on server code                                                  |
 | `client-lint`       | ESLint on client code                                                  |
 | `client-build`      | Client builds successfully                                             |
-| `server-smoke-test` | Server builds, migrations run, health endpoint responds, worker starts |
-| `promptfoo-tests`   | LLM prompt quality tests (needs `OPENAI_API_KEY` secret)               |
+| `smoke-and-e2e`     | Server build, migrations, health check, worker start, Playwright tests |
+| `promptfoo-tests`   | LLM prompt quality tests (needs `GOOGLE_API_KEY` secret)               |
 
 ## Tech Stack
 
@@ -125,7 +122,7 @@ All of these must pass on PRs to `main`:
 - **HTTP**: Axios with `API_URL` env var
 - **Analytics**: PostHog (optional)
 
-### Infrastructure (`infrastructure/`)
+### Infrastructure (`bearlymail-infra` repository)
 
 - **IaC**: AWS CDK (TypeScript)
 - **Compute**: ECS Fargate (web service, worker service, cron tasks)
@@ -533,7 +530,7 @@ When adding/modifying database entities:
 # 2. Generate migration (auto-diffs entity vs DB):
 cd server && npm run migration:generate src/database/migrations/DescriptiveName
 
-# 3. Review the generated migration file
+# 3. Review the generated migration file and check its number (rule 1 of "Mistakes reviewers keep fixing")
 # 4. Run migration:
 cd server && npm run migration:run
 
@@ -910,9 +907,8 @@ All email endpoints require `JwtAuthGuard` + `GmailRequiredGuard`.
 
 | Variable                       | Required | Description                                    |
 | ------------------------------ | -------- | ---------------------------------------------- |
-| `REACT_APP_API_URL`            | Yes      | Backend URL (default: `http://localhost:3001`) |
-| `REACT_APP_POSTHOG_API_KEY`    | No       | PostHog analytics                              |
-| `REACT_APP_REVENUECAT_API_KEY` | No       | RevenueCat public key                          |
+| `VITE_API_URL`                 | No       | Backend URL (default: `http://localhost:3001`, in production `https://api.<host>`) |
+| `VITE_POSTHOG_KEY`             | No       | PostHog analytics                              |
 | `VITE_PUSHER_KEY`              | No       | Pusher key; must match server `PUSHER_KEY`     |
 | `VITE_PUSHER_CLUSTER`          | No       | Pusher cluster; must match `PUSHER_CLUSTER`    |
 
@@ -933,7 +929,7 @@ This table shows what breaks if a required environment variable is missing:
 | **Calendar integration**               | Google OAuth + Calendar API scope                                 | ⚠️ Meeting scheduling replies disabled                 |
 | **GitHub integration**                 | `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`                | ⚠️ GitHub PR/issue metadata extraction disabled        |
 | **Subscriptions**                      | `REVENUECAT_API_KEY`                                              | ⚠️ Subscription features disabled                      |
-| **Analytics**                          | `REACT_APP_POSTHOG_API_KEY`                                       | ⚠️ No usage analytics (app works fine)                 |
+| **Analytics**                          | `VITE_POSTHOG_KEY`                                                | ⚠️ No usage analytics (app works fine)                 |
 | **Realtime events (contact sync, background send outcomes)** | All four `PUSHER_*` server vars **and** both `VITE_PUSHER_*` client vars | ⚠️ `PusherService.trigger()` returns early and every event is silently dropped: contact-sync progress never updates, and a failed background send is never retracted — the user keeps the optimistic "sent" state. |
 | **Waitlist notifications**             | `ZOHO_CLIQ_*` variables                                           | ⚠️ No Slack notifications for signups (app works fine) |
 | **CORS**                               | `FRONTEND_URL`                                                    | ❌ Frontend cannot call API (CORS errors)              |
@@ -964,7 +960,8 @@ When a self-contained change is complete and verified (build, lint, and tests gr
 - **Create the PR when you're confident** the change is correct and verified. Don't stop at "pushed" or leave the work uncommitted waiting for a go-ahead.
 - **Then monitor the PR** and fix what comes back, without being asked:
   - **CI** via `gh pr checks <n>` — fix any failures.
-  - **Automated review feedback** (Gemini / `gemini-code-assist`, or any review bot) via `gh api repos/<owner>/<repo>/pulls/<n>/comments` and `gh pr view <n> --json reviews` — apply valid findings; if a comment is wrong/stale/ambiguous, say why instead of blindly applying it.
+  - **Automated review feedback** (CodeQL comments; the `claude-review` job posts nothing, so a green one is not a review) via `gh api repos/<owner>/<repo>/pulls/<n>/comments` and `.../pulls/<n>/reviews` — apply valid findings; if a comment is wrong/stale/ambiguous, say why instead of blindly applying it.
+  - In cloud sessions `gh pr` answers HTTP 403: use `gh api repos/<owner>/<repo>/...`, with `pulls/<n>` for the state and `commits/<sha>/check-runs` for CI.
   - Poll within the session (CI and bot reviews take minutes) rather than declaring done immediately.
 - **Use an isolated git worktree off `main`** for a self-contained change that is unrelated to the branch currently checked out, on a branch named after the issue. Stay on the current branch only when the work is clearly a continuation of it.
 - **Guardrails:** check a PR's merge state before pushing (never push to a merged/closed branch — branch off fresh `main` and open a new PR instead); never force-push a shared branch unless asked. Merging is the human's call unless they say otherwise.
@@ -1008,6 +1005,190 @@ Skip the auto-PR only if the user explicitly says not to, or the work is clearly
 - Use the `check-and-add-indexes.ts` script to find missing indexes
 - Prefer TypeORM query builder over `.find()` for complex queries
 - Use transactions for atomic multi-table updates
+
+---
+
+## Before you push
+
+Run these after the last merge of `origin/main`.
+
+```bash
+# Use Node 24 (.nvmrc): on Node 22 the server specs that load NestJS fail
+(cd server && npm run build)
+(cd server && npm run lint)   # rewrites files (--fix): commit what it changes
+(cd server && npm test -- src/database/migration-timestamps.spec.ts src/database/entities/all-entities.spec.ts \
+  src/shared/email-intelligence/email-intelligence.boundary.spec.ts)
+(cd server && npm run build:lambda:prioritisation)   # if you touched an entity, src/shared, src/llm or a service the Lambda uses
+(cd client && npm run type-check && npm run lint && npm run check-translations && npm test)
+# any test that touches dates, once more outside UTC (the npm scripts force TZ=UTC):
+(cd server && TZ=Australia/Perth NODE_OPTIONS=--experimental-vm-modules npx jest <path/to/spec>)
+(cd client && TZ=Australia/Perth npx vitest run <path/to/test>)
+```
+
+- **After a merge of main, look at what it added to code your branch moved or rewrote, and carry it over.** Git
+  does not mark the new place: #665 moved a button whose label #648 fixed, so keeping #665's side loses the fix.
+- **Write comments and descriptions for someone who has only the PR open**: no local paths, scratch folders or
+  helper agents. Say what you ran, where, and what you did not run. Write names without "@", which notifies
+  people, and another repository's PR as `Focus-Bear/<repo>#123`: a bare `#123` links to one here.
+- **After editing a PR description, read it back from GitHub.** Saving it from a cloud session turns pictures
+  hosted elsewhere into plain links (#502 lost four): leave such a description alone and write a comment.
+- **Never use `[skip ci]`, an empty commit, or closing and reopening a PR to steer the checks.**
+
+## Mistakes reviewers keep fixing (read before every change)
+
+From 237 AI-written PRs and a review of the open ones. The reviewer fixes your branch and approves, so this list
+is the only way those fixes reach you.
+
+1. **Pick a migration timestamp that is higher than every migration on `origin/main` and in every open PR,
+   and check it again after each merge of main.** The most common fix, 12 PRs. (#356 and #357 used the same
+   number, each passed CI alone, and main went red, #365.) Hand-picked numbers run ahead of the clock here: if
+   the stamp of `migration:generate` is lower, raise it in the file name, the class and its `name`. Never rename
+   a deployed migration.
+   ```bash
+   git fetch origin && git ls-tree --full-tree --name-only origin/main server/src/database/migrations/ | tail -3
+   P=repos/Focus-Bear/bearlymail/pulls   # and the open PRs:
+   for n in $(gh api "$P?per_page=100" --jq '.[].number'); do
+     gh api --paginate "$P/$n/files" --jq '.[].filename' | grep database/migrations/; done
+   ```
+
+2. **A migration must be safe for the previous version, which still serves while it runs.** Add columns as
+   nullable or with a default. Drop or rename a column in two PRs. The first removes the code that uses it,
+   makes the column nullable, and keeps it on the entity (or CI's schema drift check fails) with
+   `nullable: true, select: false, insert: false, update: false` and no `default`, like `workItemNeedsYouAt`.
+   The second drops the column. (An ordinary column is in every query of the running version, which then fails,
+   #607.)
+
+3. **When you fix a bug, add a guard or change a default, find every path that does the same thing and every
+   caller that relied on the old behaviour.** 11 PRs. The usual pairs: first analysis and incremental
+   re-categorise; worker and prioritisation Lambda; reply, compose, forward and scheduled send; web composer
+   and MCP tools; single email and thread endpoint; split view and full view. Grep server and client for
+   callers and writers, and list the paths you checked in the PR. (#576 missed `past_due`, so a retry could bill
+   two subscriptions; #661 stopped forcing Google's consent screen, which "Reconnect Google" relied on; also
+   #209, #402, #519, #648.)
+
+4. **A check that never ran or that failed is not a pass.** Give every status three states (not yet, failed,
+   done), read the code that sets a flag before relying on it, and test the not-yet and the failed case.
+   (#555 showed "No signs of phishing" for mail with no verdict or a failed check; #326 and #606 took
+   `isProcessingPriority = false` for sorted, but it also starts false; #660 logged questions we never sent as
+   `request_failed`.)
+
+5. **Test every hand-written detector on ordinary mail that must not match.** 10 PRs. For a new regex or
+   keyword rule, add spec cases for the legitimate sender's real domains, a mailing-list "via" sender, a
+   quoted reply, a forwarded message and Spanish text, and keep every case the old pattern matched. (#454
+   called real Adobe Sign and PayPal mail "DANGEROUS"; #573 let "URGENT" from a stranger jump the queue.)
+
+6. **Say what happens to users and rows that exist before the deploy.** 6 PRs. Put a line in the PR: existing
+   users, existing rows, grandfathered plans, and whether a backfill or cleanup is needed. (#362 would have
+   taken email tracking from Starter subscribers; #448 moved all AI calls onto a key saved for something else.)
+
+7. **A limit, a dedupe or an "only once" must hold when two requests arrive together or a job is retried.**
+   7 PRs. Claim it before you act, with a unique index, an `UPDATE ... WHERE ... IS NULL` (#382) or a
+   transaction that takes a lock first (`pg_advisory_xact_lock`): a plain transaction or `WHERE NOT EXISTS` lets
+   both through. Test it with `Promise.all` on a real Postgres in a `*.integration.spec.ts`. CI does not run
+   those: run `npm run test:integration` in `server/` and write the result in the PR. Throttle windows are in
+   milliseconds (#487). (#379: two jobs sent two auto-replies; #672: ten at once sent ten.)
+
+8. **New endpoints that create credentials or change account access go behind `StepUpAuthGuard`, and limits
+   are per user** (#431, MCP tokens; #432, OAuth approval). The client must send the `X-Step-Up-Token` header
+   with such a request (#269).
+
+9. **Email content, sender and file names, task text, tokens and URLs with tokens do not go to PostHog, logs,
+   the browser or another AI vendor.** 8 PRs. Check what each new log line, analytics property, response field
+   and LLM call carries, and whether the user's own-AI setting applies (#583 sent mail to Gemini for users on
+   their own AI key). PostHog adds the page address to every event: keep tokens and search text out of it, or cut
+   them in `before_send`. A click sends the element's text and every attribute (`aria-label`, `data-*`, ...) of
+   it and all its parents: put `POSTHOG_NO_CAPTURE_CLASS` on the outermost one that can hold any of the above
+   (#455, #648, #662, #665). Log a rule or category by id, a sender by the mail's id: the names are encrypted in
+   the database (#662).
+
+10. **Do not write a new regex to strip or scan HTML.** CodeQL flagged 6 PRs (#502, #513, #517, #525, #527,
+    #608). Use `stripTags` and `stripElementBlocks` in `server/src/utils/html-strip.util.ts`, anchor every
+    alternative of a pattern, and verify a signed value unconditionally. CodeQL runs only in CI: read its
+    comments after pushing.
+
+11. **Run `cd server && npm run lint` after every merge of main.** The limits are 800 lines per file, 100 per
+    function and 4 nested callbacks, and main's lines can push your file over them (#430, #525, #583). Put new
+    logic in a helper file when the service is near 800, and flatten spec callbacks with named functions.
+
+12. **Build the prioritisation Lambda when you touch code it shares** (see the block above). Four PRs broke it
+    (#394, #445, #448, #614): a new entity missing from `ALL_ENTITIES`, a NestJS import inside
+    `server/src/shared/email-intelligence/`, a new constructor argument the Lambda runtime does not pass.
+
+13. **Every package you import is declared in that package.json, under `dependencies` if production code uses
+    it.** CI installs dev dependencies, so it does not catch this: check each new `import`. (#243 removed a
+    hoisted `dotenv` that `data-source.ts` imported undeclared, and production deploys failed, #248.) A green CI
+    does not make a version bump safe either: read the release notes and grep our code for each change.
+    (`legacy-peer-deps` hides a missing peer version, #653; i18next 27 prints the key of an empty text, #655.)
+
+14. **Put what must exist outside the repo at the top of the PR, and do not rename an env var production
+    sets.** 6 PRs. Add a "Needs before merge" list (Google Cloud, Stripe, Auth0, secrets, `bearlymail-infra`
+    variables), and make the code safe, with a visible error, when the setup is missing. (#430: an unverified
+    Google scope would have shown a warning to every new Gmail user; #242: no Pusher app, so a failed send
+    showed success, #247.)
+
+15. **Help articles, the tour, the landing page and the privacy policy must describe what the code does
+    today.** 7 PRs (#533, #551; in #539 the tour said snooze syncs to Outlook). For each product claim you
+    write, open the code that does it. When you rename or move a control, look for its old name in all texts and
+    the Playwright tests: `git grep -ni "old name" client/src server/src e2e`.
+
+16. **Check every new or changed screen at 390 px wide and with the keyboard.** 12 PRs. Use `min-width`, not a
+    fixed width, on anything holding text; include a 390 px Storybook shot in every UI PR; Tab to each new
+    control and operate it with Enter or Space. A dialog takes the focus, keeps Tab inside and gives the focus
+    back to what opened it (#665). While a button's own action runs, set `aria-disabled` and ignore the press:
+    `disabled` drops the focus to the page body, which jsdom does not show (#648).
+
+17. **If a provider cannot do something, hide the control or fail loudly for that provider.** State in the PR
+    what Gmail, Office 365, Zoho, IMAP and Apple Mail each do, and name no provider in the wording unless the
+    feature really is for one. (Zoho mail went out without its attachments, with only a log line, #515, #543;
+    two Gmail-only features were shown to everyone, #539, #631.)
+
+18. **Compare and store times as `Date` objects in the user's time zone, and never use a fixed calendar date
+    in a test.** Build test dates relative to now, and run date specs with the `TZ=Australia/Perth` commands
+    above. Count "tomorrow" in a mail from its `receivedAt` (#456). (That column is
+    `timestamp without time zone`: #457 compared it with an ISO string and was hours off outside UTC; a fixed
+    date in a spec turned every branch red, #529.)
+
+19. **A mock must behave like the real thing.** The mjml mock was synchronous while the real API is async, so
+    password reset mails went out empty and every test passed (#396). Our prompt renderer treats `[]` as false,
+    Nunjucks in promptfoo as true (#266, #278): gate templates on an explicit boolean such as
+    `hasEmailExamples`, never on an array, and run `npm test -- src/llm/renderer-nunjucks-parity.spec.ts`. When
+    a provider path is tested only with fakes, say so in the PR (#544).
+
+20. **Choose the encryption key scope on purpose.** Data read by more than one user, or outside a request
+    (OAuth callbacks, cron jobs, seeds), uses the global transformers (`makeGlobal*Transformer`). Per-user
+    columns read in a worker or callback must be inside `userEncryptionService.withUserKey(userId, ...)`.
+    (Unreadable otherwise: `organizations.name`, #277; provider accounts in OAuth callbacks, #274.) Never call
+    `EncryptionHelper.encrypt` on a value you then save through an entity: the transformer encrypts again
+    (#488).
+
+21. **`repository.save()` and `usersService.update()` put back every column another request changed since the
+    load.** Write single columns with `repository.update(id, { column })` (it also sets `updatedAt`; with
+    `email`, set `emailHash` too). Mark token columns `select: false`, so that other saves leave them alone, and
+    change every read of them to `addSelect`: a plain load gives `undefined`. (#502: an email sync restored
+    tokens a disconnect had just deleted.)
+
+22. **In the migration of every table that holds a user's data, create the foreign key to `users` with
+    `ON DELETE CASCADE`.** Account deletion finds a user's rows by these keys; `onDelete` in the entity alone
+    creates none, and the schema drift check does not report it. (Copy
+    `1799300000000-AddMcpAttachmentUploads.ts`.)
+
+23. **Archiving acts on the whole thread and marks its unread mail read.** When a rule or automation matched one
+    message, first check who wrote the thread's other unread ones. (#662: a rule for one sender name hid a
+    colleague's unread comment.)
+
+24. **When you remove a component or stop using a package, remove what only it used**: its keys in both locale
+    files, its constants, its `package.json` entry and its endpoint. (#658 updates `i18next` on the server,
+    which never imports it.)
+
+25. **Never add `allow-scripts` to the sandbox in `EmailBodyIframe.tsx`**: only the sanitizer and the CSP would
+    then keep a mail's scripts out of the user's session. Without it, Safari versions with WebKit bug 218086
+    ignore our listeners inside the body, so nothing there may be the only way to do something (#665).
+
+26. **A new way to send Gmail that queues the send itself must check the `gmail_send` grant before it queues**,
+    as `mcp-send-tools.service.ts` does (#430): `@RequireGooglePermission` only guards interactive endpoints.
+
+Items 27 to 33 are in [.claude/rules/more-recurring-mistakes.md](.claude/rules/more-recurring-mistakes.md). Claude
+Code loads that file when you open a `.ts` file in `server/src`, or a `.ts` or `.tsx` file in `client/src`.
 
 ---
 
@@ -1257,14 +1438,13 @@ test("inbox should load within performance budget", async ({ page }) => {
 
 **Location**: `server/promptfoo/` (config, prompts, test cases)
 
-**Requirements**: `OPENAI_API_KEY` environment variable
+**Requirements**: `GOOGLE_API_KEY` environment variable
 
 **Running tests**:
 
 ```bash
 cd server
 npm run promptfoo:test      # Run all prompt tests
-npm run promptfoo:eval      # Evaluate and compare results
 npm run promptfoo:view      # View results in web UI
 ```
 
@@ -1275,14 +1455,14 @@ npm run promptfoo:view      # View results in web UI
 - Regression (did changes break existing behavior?)
 - Edge cases (empty emails, very long emails, special characters)
 
-**Example test case** (in `server/promptfoo/prompts.test.yaml`):
+**Example test case** (`server/promptfoo/<prompt-name>.yaml`):
 
 ```yaml
 prompts:
   - file://prompts/prioritise-email.md
 
 providers:
-  - openai:gpt-4
+  - google:gemini-3.1-flash-lite
 
 tests:
   - description: Should score urgent email high
@@ -1321,15 +1501,13 @@ All tests must pass before merging to `main`:
 
 | CI Job              | What it runs                                | Failure impact               |
 | ------------------- | ------------------------------------------- | ---------------------------- |
-| `server-coverage`   | Backend unit + integration tests            | ❌ PR blocked                |
+| `server-coverage`   | Backend unit tests (no integration specs)   | ❌ PR blocked                |
 | `client-tests`      | Frontend component tests                    | ❌ PR blocked                |
 | `server-lint`       | Backend ESLint                              | ❌ PR blocked                |
 | `client-lint`       | Frontend ESLint                             | ❌ PR blocked                |
 | `client-build`      | Frontend production build                   | ❌ PR blocked                |
-| `server-smoke-test` | Server builds, migrations run, health check | ❌ PR blocked                |
+| `smoke-and-e2e`     | Server smoke test and Playwright tests      | ❌ PR blocked                |
 | `promptfoo-tests`   | LLM prompt quality tests                    | ❌ PR blocked (can be flaky) |
-
-**Note**: E2E tests are NOT run in CI (too slow, too flaky). Run manually before major releases.
 
 ---
 
@@ -1347,15 +1525,15 @@ All tests must pass before merging to `main`:
    - S3 + CloudFront: Frontend hosting
 4. **GitHubActionsStack**: OIDC provider for CI/CD
 
-### Deployment (`.github/workflows/deploy.yml`)
+### Deployment (in `bearlymail-infra`, via `.github/workflows/deploy-trigger.yml`)
 
 Triggered on push to `main`. Steps:
 
 1. Build React client
 2. Build and push Docker image to ECR
-3. CDK deploy infrastructure
-4. Force new ECS deployment
-5. Run database migrations
+3. Run database migrations
+4. CDK deploy infrastructure
+5. Force new ECS deployment
 6. Sync frontend to S3 + invalidate CloudFront
 
 ---
@@ -1500,7 +1678,7 @@ WHERE "userId" = 'user-uuid' AND "lastUserOperationAt" IS NOT NULL;
 - Test user not seeded in database
 - Database not running
 - Backend not started or wrong port
-- `REACT_APP_API_URL` pointing to wrong backend
+- `VITE_API_URL` pointing to wrong backend
 - Frontend not built or running
 
 **Fixes**:
@@ -1509,7 +1687,7 @@ WHERE "userId" = 'user-uuid' AND "lastUserOperationAt" IS NOT NULL;
 2. Start database: `npm run db:up`
 3. Start backend: `cd server && npm run start:dev`
 4. Verify backend is up: `curl http://localhost:3001/health`
-5. Check `REACT_APP_API_URL` in test environment
+5. Check `VITE_API_URL` in test environment
 6. Run tests in headed mode to debug: `cd e2e && npm run test:headed`
 
 #### LLM Request Failures

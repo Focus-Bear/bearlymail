@@ -55,10 +55,10 @@ function isProbability(value: unknown): value is number {
 
 function validateJevAnswer(answer: unknown, question: JevQuestion): void {
   if (!isJevRecord(answer) || answer.type !== question.type)
-    throw new Error("Missing or invalid Jev answer");
+    throw new JevResponseFormatError("Missing or invalid Jev answer");
   if (question.type === JEV_QUESTION_TYPES.NOUL) {
     if (!isProbability(answer.noul))
-      throw new Error("Invalid Jev yes/no probability");
+      throw new JevResponseFormatError("Invalid Jev yes/no probability");
     return;
   }
   const options =
@@ -72,13 +72,13 @@ function validateJevAnswer(answer: unknown, question: JevQuestion): void {
     Object.keys(probabilities).length !== options.length ||
     options.some((option) => !isProbability(probabilities[option]))
   ) {
-    throw new Error("Invalid Jev probability distribution");
+    throw new JevResponseFormatError("Invalid Jev probability distribution");
   }
   if (
     question.type === JEV_QUESTION_TYPES.CHOICE &&
     (typeof answer.choice !== "string" || !options.includes(answer.choice))
   ) {
-    throw new Error("Invalid Jev choice");
+    throw new JevResponseFormatError("Invalid Jev choice");
   }
   if (
     question.type === JEV_QUESTION_TYPES.SCORE &&
@@ -87,7 +87,7 @@ function validateJevAnswer(answer: unknown, question: JevQuestion): void {
       answer.score < 0 ||
       answer.score > question.criteria.length - 1)
   ) {
-    throw new Error("Invalid Jev score");
+    throw new JevResponseFormatError("Invalid Jev score");
   }
 }
 
@@ -101,7 +101,7 @@ export function parseJevResponse(
     !isJevRecord(value.answers) ||
     !isJevRecord(value.usage)
   ) {
-    throw new Error("Invalid Jev response envelope");
+    throw new JevResponseFormatError("Invalid Jev response envelope");
   }
   for (const [key, question] of Object.entries(questions)) {
     validateJevAnswer(value.answers[key], question);
@@ -113,7 +113,7 @@ export function parseJevResponse(
     Number(input_tokens) < 0 ||
     Number(output_tokens) < 0
   ) {
-    throw new Error("Invalid Jev token usage");
+    throw new JevResponseFormatError("Invalid Jev token usage");
   }
   return value as unknown as JevResponse;
 }
@@ -123,6 +123,41 @@ export class JevHttpError extends Error {
   constructor(readonly status: number) {
     super(`Jev HTTP ${status}`);
   }
+}
+
+/** A 2xx TypeSafe response that does not answer the questions asked. Messages are fixed text, never response content. */
+export class JevResponseFormatError extends Error {}
+
+/** A question Jev can't take, so nothing was sent to TypeSafe. Messages are fixed text, never request content. */
+export class JevUnsupportedRequestError extends Error {}
+
+/**
+ * `name` of the DOMException `AbortSignal.timeout` rejects with. Checked by
+ * name: a DOMException from another realm is not `instanceof Error`.
+ */
+const FETCH_TIMEOUT_ERROR_NAME = "TimeoutError";
+
+export const JEV_FAILURE_REASONS = {
+  TIMEOUT: "timeout",
+  INVALID_RESPONSE: "invalid_response",
+  NOT_SENT: "not_sent",
+  REQUEST_FAILED: "request_failed",
+} as const;
+
+/**
+ * A content-free reason a Jev request failed, safe to log: vendor error
+ * bodies may echo email data, so only the status or our own fixed text is used.
+ */
+export function describeJevFailure(error: unknown): string {
+  if (error instanceof JevHttpError) return `http_${error.status}`;
+  if (error instanceof JevResponseFormatError)
+    return `${JEV_FAILURE_REASONS.INVALID_RESPONSE}: ${error.message}`;
+  if (error instanceof JevUnsupportedRequestError)
+    return `${JEV_FAILURE_REASONS.NOT_SENT}: ${error.message}`;
+  if (error instanceof SyntaxError) return JEV_FAILURE_REASONS.INVALID_RESPONSE;
+  if (isJevRecord(error) && error.name === FETCH_TIMEOUT_ERROR_NAME)
+    return JEV_FAILURE_REASONS.TIMEOUT;
+  return JEV_FAILURE_REASONS.REQUEST_FAILED;
 }
 
 export async function requestJev(

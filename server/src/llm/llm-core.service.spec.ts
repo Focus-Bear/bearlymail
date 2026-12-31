@@ -1282,6 +1282,33 @@ describe("LLMCoreService", () => {
       expect(onProviderResolved).toHaveBeenCalledWith(JEV_DECISION_PROVIDER);
     });
 
+    it("logs why Jev failed and scores with the requested provider", async () => {
+      jest
+        .spyOn(global, "fetch")
+        .mockResolvedValue(new Response("{}", { status: 402 }));
+      mockGeminiGenerateContent.mockResolvedValue({
+        text: '{"result":{"urgencyScore":40}}',
+        usageMetadata: undefined,
+      });
+      const warnSpy = jest.spyOn(Logger.prototype, "warn");
+      const onProviderResolved = jest.fn();
+      const { service } = makeService({
+        ...allKeysConfig,
+        [JEV.API_KEY_ENV]: "jev-key",
+      });
+
+      await service.generateText(
+        priorityRequest(onProviderResolved),
+        LLMProvider.GEMINI,
+      );
+
+      expect(onProviderResolved).toHaveBeenCalledWith(LLMProvider.GEMINI);
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Jev prioritise-email-prompts decision unavailable (http_402); using the LLM fallback",
+      );
+      warnSpy.mockRestore();
+    });
+
     it("records the LLM when Jev is unsure and the prompt scores the priority", async () => {
       respondWithPriorityScores(0.4);
       mockGeminiGenerateContent.mockResolvedValue({

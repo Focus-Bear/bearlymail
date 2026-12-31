@@ -1,6 +1,10 @@
 import { JEV, JEV_QUESTION_TYPES } from "../../constants/jev.constants";
 import { PERCENTAGES } from "../../constants/percentages";
-import type { JevAnswer, JevQuestion } from "../jev-system-one";
+import {
+  type JevAnswer,
+  type JevQuestion,
+  JevUnsupportedRequestError,
+} from "../jev-system-one";
 
 const NOUL_YES = 0.5;
 const NO_MATCH_OPTION = "0";
@@ -33,7 +37,7 @@ export function numberedChoiceQuestion(
   options: string[],
 ): JevQuestion {
   if (!options.length || options.length >= JEV.MAX_OPTIONS)
-    throw new Error("Unsupported Jev choice option count");
+    throw new JevUnsupportedRequestError("Unsupported Jev choice option count");
   return {
     type: JEV_QUESTION_TYPES.CHOICE,
     instructions,

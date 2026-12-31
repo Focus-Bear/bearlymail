@@ -20,6 +20,7 @@ import {
   type FamilyConfidence,
   topFamilyConfidence,
 } from "./jev-family-confidence";
+import { describeJevFailure } from "./jev-system-one";
 import {
   type AskJev,
   categoriseInTwoStages,
@@ -115,7 +116,7 @@ export class JevCategoryClient {
       if (isAuthFailure(error)) credentials.onRejected?.();
       // Vendor errors may contain email data; keep fallback logs content-free.
       this.logger.warn(
-        "Jev categorisation unavailable; falling back to Gemini",
+        `Jev categorisation unavailable (${describeJevFailure(error)}); falling back to Gemini`,
       );
       return null;
     }

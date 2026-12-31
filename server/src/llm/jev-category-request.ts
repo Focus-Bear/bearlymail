@@ -2,7 +2,11 @@ import { GITHUB_ACTOR_KINDS } from "../constants/github-notification.constants";
 import { JEV } from "../constants/jev.constants";
 import { isGithubSenderEmail } from "../constants/platform-pinning.constants";
 import { parseGithubFactsFields } from "../github/github-facts-fields";
-import { type JevRequest, requestJev } from "./jev-system-one";
+import {
+  type JevRequest,
+  JevUnsupportedRequestError,
+  requestJev,
+} from "./jev-system-one";
 import type { CategoriseFromSummaryParams } from "./llm-categorise-summary";
 import { getPrompt, UTILITY_PROMPT_IDS } from "./prompts";
 
@@ -27,14 +31,19 @@ export function buildJevCategoryRequest(
     !params.categories.length ||
     params.categories.length >= JEV.MAX_OPTIONS
   ) {
-    throw new Error("Jev category count exceeds Choice capacity or is empty");
+    throw new JevUnsupportedRequestError(
+      "Jev category count exceeds Choice capacity or is empty",
+    );
   }
   const prompt = getPrompt(
     isGithubMail(params)
       ? UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV_GITHUB
       : UTILITY_PROMPT_IDS.CATEGORISE_SUMMARY_JEV,
   );
-  if (!prompt?.prompt) throw new Error("Jev categorisation prompt is missing");
+  if (!prompt?.prompt)
+    throw new JevUnsupportedRequestError(
+      "Jev categorisation prompt is missing",
+    );
   const criteria: Record<string, string> = Object.fromEntries(
     params.categories.map((category, index) => [
       String(index + 1),

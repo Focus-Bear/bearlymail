@@ -1,5 +1,11 @@
 import { JEV, JEV_QUESTION_TYPES } from "../constants/jev.constants";
-import { JevRequest, parseJevResponse } from "./jev-system-one";
+import {
+  describeJevFailure,
+  JEV_FAILURE_REASONS,
+  JevHttpError,
+  JevRequest,
+  parseJevResponse,
+} from "./jev-system-one";
 
 const QUESTIONS: JevRequest["questions"] = {
   category: {
@@ -50,5 +56,41 @@ describe("Jev response boundary", () => {
     expect(() =>
       parseJevResponse({ ...makeResponse(), usage }, QUESTIONS),
     ).toThrow("Invalid Jev token usage");
+  });
+});
+
+describe("describeJevFailure", () => {
+  it("names the HTTP status", () => {
+    expect(describeJevFailure(new JevHttpError(429))).toBe("http_429");
+  });
+
+  it("names our own validation message, never response content", () => {
+    let failure: unknown;
+    try {
+      parseJevResponse({ secret: "email body" }, QUESTIONS);
+    } catch (error) {
+      failure = error;
+    }
+    expect(describeJevFailure(failure)).toBe(
+      `${JEV_FAILURE_REASONS.INVALID_RESPONSE}: Invalid Jev response envelope`,
+    );
+  });
+
+  it("names a body that is not JSON", () => {
+    expect(describeJevFailure(new SyntaxError("Unexpected token <"))).toBe(
+      JEV_FAILURE_REASONS.INVALID_RESPONSE,
+    );
+  });
+
+  it("names a timeout", () => {
+    expect(
+      describeJevFailure(new DOMException("aborted", "TimeoutError")),
+    ).toBe(JEV_FAILURE_REASONS.TIMEOUT);
+  });
+
+  it("falls back to a generic reason for anything else", () => {
+    expect(describeJevFailure(new TypeError("fetch failed"))).toBe(
+      JEV_FAILURE_REASONS.REQUEST_FAILED,
+    );
   });
 });

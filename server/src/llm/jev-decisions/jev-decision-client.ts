@@ -17,7 +17,7 @@ import {
   logJevConfidence,
 } from "../jev-confidence-log";
 import type { JevQuestion, JevResponse } from "../jev-system-one";
-import { requestJev } from "../jev-system-one";
+import { describeJevFailure, requestJev } from "../jev-system-one";
 import type { LLMRequest } from "../llm.types";
 import { LLM_OP_JEV_DECISION_AUDIT, LLM_OP_UNKNOWN } from "../llm-operations";
 import { reportProvider, trackResolvedProvider } from "../provider-report.util";
@@ -266,7 +266,7 @@ export class JevDecisionClient {
       if (isAuthFailure(error)) credentials.onRejected?.();
       // Vendor errors may contain email data; keep fallback logs content-free.
       this.logger.warn(
-        `Jev ${decision.kind} decision unavailable; using the LLM fallback`,
+        `Jev ${decision.kind} decision unavailable (${describeJevFailure(error)}); using the LLM fallback`,
       );
       return {
         ...NO_JEV_ANSWER,

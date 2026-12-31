@@ -314,6 +314,24 @@ describe("JevDecisionClient", () => {
     );
   });
 
+  it("says that nothing was sent when our own check refused the question", async () => {
+    // 15 categories make 105 pairs, more than one Jev request may hold.
+    const categories = Array.from({ length: 15 }, (_, index) => ({
+      name: `Category ${index}`,
+      description: "",
+    }));
+    const kind = JEV_DECISION_KINDS.MERGE_DUPLICATE_CATEGORIES;
+    const request = {
+      ...REQUEST,
+      jevDecision: { kind, input: { categories } },
+    };
+    expect(await decideOutput(request, undefined, CREDENTIALS)).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(logger.warn).toHaveBeenCalledWith(
+      `Jev ${kind} decision unavailable (not_sent: Unsupported category count for pairwise comparison); using the LLM fallback`,
+    );
+  });
+
   describe("route telemetry", () => {
     it("reports the outcome, latency and input-only cost of an answer", async () => {
       respondWith({

@@ -22,8 +22,3 @@ export { HowItWorksSection } from 'components/landing/HowItWorksSection';
 export { IntroSection } from 'components/landing/IntroSection';
 export { LandingFooter } from 'components/landing/LandingFooter';
 export { LandingHeader } from 'components/landing/LandingHeader';
-export { WaitlistForm } from 'components/landing/WaitlistForm';
-export { WaitlistFormContainer } from 'components/landing/WaitlistFormContainer';
-export { WaitlistFormField } from 'components/landing/WaitlistFormField';
-export { WaitlistFormHeader } from 'components/landing/WaitlistFormHeader';
-export { WaitlistSuccess } from 'components/landing/WaitlistSuccess';

@@ -40,7 +40,6 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
       if (error instanceof HttpException) {
         throw error;
       }
-      // If it's an approval error, convert to UnauthorizedException with message
       let errorMessage: string;
       if (error instanceof Error) {
         errorMessage = error.message;
@@ -52,9 +51,6 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
         errorMessage = String((error as { message?: unknown }).message);
       } else {
         errorMessage = "Unknown error";
-      }
-      if (errorMessage.includes("pending approval")) {
-        throw new UnauthorizedException(errorMessage);
       }
       // For other errors, re-throw as UnauthorizedException
       throw new UnauthorizedException(errorMessage || "Authentication failed");

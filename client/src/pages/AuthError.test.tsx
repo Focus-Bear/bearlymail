@@ -2,7 +2,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { startGoogleReconnect } from 'components/gmail-access/GmailAccessAlert';
-import { ERROR_TYPE_MICROSOFT_CONSENT_NEEDED, ERROR_TYPE_MISSING_GMAIL_PERMISSION } from 'constants/strings';
+import { ERROR_TYPE_AUTH_ERROR, ERROR_TYPE_MICROSOFT_CONSENT_NEEDED, ERROR_TYPE_MISSING_GMAIL_PERMISSION } from 'constants/strings';
 
 import AuthError from './AuthError';
 
@@ -44,7 +44,7 @@ describe('AuthError', () => {
     expect(startGoogleReconnect).toHaveBeenCalledTimes(1);
   });
 
-  it('explains Microsoft admin approval instead of showing the raw error and the waitlist', () => {
+  it('explains Microsoft admin approval with next steps instead of the raw error or a waitlist', () => {
     const rawMessage = 'AADSTS65004: User declined to consent to access the app.';
     renderAuthError(
       new URLSearchParams({
@@ -55,15 +55,21 @@ describe('AuthError', () => {
     );
 
     expect(screen.getByText('auth.errors.microsoftConsentNeeded.title')).toBeInTheDocument();
-    expect(screen.getByText('auth.errors.microsoftConsentNeeded.description')).toBeInTheDocument();
+    expect(screen.getByText('auth.errors.microsoftConsentNeeded.stepAskAdmin')).toBeInTheDocument();
+    expect(screen.getByText('auth.errors.microsoftConsentNeeded.stepOtherAccount')).toBeInTheDocument();
     expect(screen.getByText('auth.backToLogin')).toBeInTheDocument();
     expect(screen.queryByText(rawMessage)).not.toBeInTheDocument();
     expect(screen.queryByText('auth.joinWaitlist')).not.toBeInTheDocument();
   });
 
-  it('does not offer the Gmail button for other auth errors', () => {
-    renderAuthError(new URLSearchParams({ error: 'auth_failed', message: 'raw', type: 'auth_error' }).toString());
+  it.each(['pending_approval', 'not_on_waitlist', ERROR_TYPE_AUTH_ERROR])(
+    'never offers a waitlist for %s and keeps retry available',
+    (type) => {
+      renderAuthError(new URLSearchParams({ error: 'auth_failed', message: 'Something went wrong', type }).toString());
 
-    expect(screen.queryByText('auth.errors.missingGmailPermission.grantButton')).not.toBeInTheDocument();
-  });
+      expect(screen.getByText('Something went wrong')).toBeInTheDocument();
+      expect(screen.getByText('auth.backToLogin')).toBeInTheDocument();
+      expect(screen.queryByText('auth.joinWaitlist')).not.toBeInTheDocument();
+    }
+  );
 });

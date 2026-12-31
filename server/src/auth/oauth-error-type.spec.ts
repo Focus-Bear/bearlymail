@@ -17,8 +17,8 @@ describe("determineOAuthErrorType", () => {
     ["AADSTS50011: The redirect URI does not match.", "auth_error"],
     ["AADSTS650041: Some other Microsoft error.", "auth_error"],
     ["Authentication failed", "auth_error"],
-    ["Your account is pending approval.", "pending_approval"],
-    ["Please join the waitlist first.", "not_on_waitlist"],
+    ["Your account is pending approval.", "auth_error"],
+    ["Please join the waitlist first.", "auth_error"],
     [MISSING_GMAIL_PERMISSION_MESSAGE, "missing_gmail_permission"],
   ])("maps %j to %s", (message, expected) => {
     expect(determineOAuthErrorType(message)).toBe(expected);

@@ -177,3 +177,342 @@ tests:
             if (data.suggestedUrgencyDelta <= 0) throw new Error("Expected positive urgency delta for angry escalation");
             return true;
           } catch (e) { throw new Error(e.message); }
+  # Borderline cases. A routine-looking thread whose new message changes what
+  # the user has to do, or how soon, should be rescored; a new message that
+  # repeats what the summary already says should not. Each pair checks a
+  # wording change in both directions, so a stricter or looser prompt cannot
+  # pass by always answering the same way.
+  - description: "FYI thread now asks the user for a decision by tomorrow SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 25
+      existingUrgencyScore: 15
+      existingCategory: "Team Updates"
+      existingSummary: "Weekly FYI from the ops lead about the office move timeline. No action needed."
+      newEmailFrom: "ops@example.com"
+      newEmailFromName: "Priya Shah"
+      newEmailSubject: "Re: Office move update"
+      newEmailBody: "One change: the landlord needs us to pick between the 3rd floor and 5th floor layouts. Can you confirm which one you want by tomorrow 5pm? Otherwise we lose the 5th floor option."
+      newEmailReceivedAt: "2026-02-26T10:00:00Z"
+      threadContext: "[Priya Shah on 02/19/2026]: FYI, move is on track for April. Nothing needed from anyone yet."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "Meeting moved to later today SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 35
+      existingUrgencyScore: 20
+      existingCategory: "Meetings & Scheduling"
+      existingSummary: "Scheduling a quarterly review with the client for next Thursday."
+      newEmailFrom: "client@example.com"
+      newEmailFromName: "Marcus Lee"
+      newEmailSubject: "Re: Quarterly review"
+      newEmailBody: "Sorry for the short notice, I'm travelling next week. Could we do the review today at 3pm instead? I'll send the dial-in shortly."
+      newEmailReceivedAt: "2026-02-26T11:00:00Z"
+      threadContext: "[Marcus Lee on 02/20/2026]: Thursday the 5th works, let's lock it in."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "Meeting confirmation repeating the agreed time should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 35
+      existingUrgencyScore: 20
+      existingCategory: "Meetings & Scheduling"
+      existingSummary: "Scheduling a quarterly review with the client for next Thursday at 10am."
+      newEmailFrom: "client@example.com"
+      newEmailFromName: "Marcus Lee"
+      newEmailSubject: "Re: Quarterly review"
+      newEmailBody: "Great, Thursday 10am it is. See you then."
+      newEmailReceivedAt: "2026-02-26T11:00:00Z"
+      threadContext: "[Marcus Lee on 02/20/2026]: Does Thursday 10am work?"
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "PR review thread where main is now broken and blocking the release SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 30
+      existingUrgencyScore: 20
+      existingCategory: "Code Review"
+      existingSummary: "Pull request adding retry logic to the payments worker. Reviewer left minor style comments."
+      newEmailFrom: "teammate@example.com"
+      newEmailFromName: "Sam Ortiz"
+      newEmailSubject: "Re: [payments] Add retry logic (#412)"
+      newEmailBody: "Heads up: since this merged, the integration tests on main fail and the release pipeline is blocked. Can you look now or should I revert?"
+      newEmailReceivedAt: "2026-02-26T09:30:00Z"
+      threadContext: "[Sam Ortiz on 02/25/2026]: LGTM apart from the naming nits."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "PR review thread with another approval and a naming nit should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 30
+      existingUrgencyScore: 20
+      existingCategory: "Code Review"
+      existingSummary: "Pull request adding retry logic to the payments worker. Reviewer left minor style comments."
+      newEmailFrom: "teammate2@example.com"
+      newEmailFromName: "Dana Kim"
+      newEmailSubject: "Re: [payments] Add retry logic (#412)"
+      newEmailBody: "Approved. Small nit: maybe rename maxTries to maxAttempts, but not blocking."
+      newEmailReceivedAt: "2026-02-26T09:30:00Z"
+      threadContext: "[Sam Ortiz on 02/25/2026]: LGTM apart from the naming nits."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "Customer threatening to cancel unless fixed this week SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 35
+      existingUrgencyScore: 25
+      existingCategory: "Customer Support"
+      existingSummary: "Customer reported that CSV exports are slow. Support said it is on the roadmap."
+      newEmailFrom: "ops-lead@customer.example.com"
+      newEmailFromName: "Helen Park"
+      newEmailSubject: "Re: Slow CSV exports"
+      newEmailBody: "This is now stopping our month-end close. If it isn't fixed by Friday we will not renew our annual contract."
+      newEmailReceivedAt: "2026-02-26T13:00:00Z"
+      threadContext: "[Support on 02/18/2026]: Thanks, we've logged this for the roadmap."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "Support progress update with no new deadline should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 35
+      existingUrgencyScore: 25
+      existingCategory: "Customer Support"
+      existingSummary: "Customer reported that CSV exports are slow. Support is investigating."
+      newEmailFrom: "support@example.com"
+      newEmailFromName: "Support Team"
+      newEmailSubject: "Re: Slow CSV exports"
+      newEmailBody: "Quick update: we're still profiling the export job and will report back tomorrow."
+      newEmailReceivedAt: "2026-02-26T13:00:00Z"
+      threadContext: "[Helen Park on 02/18/2026]: Exports of 50k rows take several minutes."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "Invoice reminder that became a final notice with suspension SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 30
+      existingUrgencyScore: 25
+      existingCategory: "Payments & Financials"
+      existingSummary: "Hosting provider invoice for February, due at the end of the month."
+      newEmailFrom: "billing@hosting.example.com"
+      newEmailFromName: "Billing"
+      newEmailSubject: "Re: Invoice INV-2291"
+      newEmailBody: "Final notice: payment failed on your card on file. Your servers will be suspended in 48 hours unless the balance is paid."
+      newEmailReceivedAt: "2026-02-26T08:00:00Z"
+      threadContext: "[Billing on 02/01/2026]: Your February invoice is attached."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "Reminder of a deadline the summary already states should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 50
+      existingUrgencyScore: 55
+      existingCategory: "Finance & Reporting"
+      existingSummary: "Board report draft due Friday. User owns the revenue section."
+      newEmailFrom: "cfo@example.com"
+      newEmailFromName: "Rachel Green"
+      newEmailSubject: "Re: Board report"
+      newEmailBody: "Friendly reminder that drafts are due Friday. Thanks all!"
+      newEmailReceivedAt: "2026-02-25T09:00:00Z"
+      threadContext: "[Rachel Green on 02/20/2026]: Please send your sections by Friday."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "Candidate thread with a job offer and reply-by date SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 30
+      existingUrgencyScore: 20
+      existingCategory: "Recruiting"
+      existingSummary: "Recruiter coordinating a second-round interview."
+      newEmailFrom: "recruiter@company.example.com"
+      newEmailFromName: "Tom Nguyen"
+      newEmailSubject: "Re: Next steps"
+      newEmailBody: "Great news, the team would like to make you an offer. Details are attached; please let us know by Monday whether you accept."
+      newEmailReceivedAt: "2026-02-26T15:00:00Z"
+      threadContext: "[Tom Nguyen on 02/20/2026]: Thanks for interviewing, we'll be in touch."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "Pending deal declined by the other side SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 70
+      existingUrgencyScore: 65
+      existingCategory: "Sales"
+      existingSummary: "Prospect evaluating our proposal; user must send a revised quote this week."
+      newEmailFrom: "buyer@prospect.example.com"
+      newEmailFromName: "Leo Brandt"
+      newEmailSubject: "Re: Revised proposal"
+      newEmailBody: "Thanks for your patience. We've decided to go with another vendor, so no need to send the revised quote."
+      newEmailReceivedAt: "2026-02-26T12:00:00Z"
+      threadContext: "[Leo Brandt on 02/23/2026]: Can you send a revised quote by Thursday?"
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: down
+
+  - description: "Workaround that unblocks a previously urgent issue SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 80
+      existingUrgencyScore: 85
+      existingCategory: "Incidents"
+      existingSummary: "Login failures for all SSO users; user is incident owner."
+      newEmailFrom: "oncall@example.com"
+      newEmailFromName: "On-call"
+      newEmailSubject: "Re: SSO login failures"
+      newEmailBody: "We rolled back the IdP certificate and logins are working again. Root-cause write-up can wait until next week."
+      newEmailReceivedAt: "2026-02-26T07:00:00Z"
+      threadContext: "[On-call on 02/26/2026]: All SSO logins failing since 05:40."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: down
+
+  - description: "Ongoing incident status update with no change should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 80
+      existingUrgencyScore: 85
+      existingCategory: "Incidents"
+      existingSummary: "Login failures for all SSO users; user is incident owner."
+      newEmailFrom: "oncall@example.com"
+      newEmailFromName: "On-call"
+      newEmailSubject: "Re: SSO login failures"
+      newEmailBody: "Still investigating with the IdP vendor. Next update in 30 minutes."
+      newEmailReceivedAt: "2026-02-26T06:30:00Z"
+      threadContext: "[On-call on 02/26/2026]: All SSO logins failing since 05:40."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "Bug report revealed to cause data loss for all customers SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 30
+      existingUrgencyScore: 20
+      existingCategory: "Bug Reports"
+      existingSummary: "User reported that the date picker shows the wrong week start."
+      newEmailFrom: "qa@example.com"
+      newEmailFromName: "Jordan Bell"
+      newEmailSubject: "Re: Date picker week start"
+      newEmailBody: "Dug deeper: the same bug makes recurring tasks save on the wrong day, and it has been overwriting due dates for every customer since Tuesday's release."
+      newEmailReceivedAt: "2026-02-26T10:30:00Z"
+      threadContext: "[Jordan Bell on 02/24/2026]: Minor UI thing, week starts on Sunday in AU."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "VIP intro thread where the investor now asks for the deck before Monday SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 40
+      existingUrgencyScore: 20
+      existingCategory: "Investors"
+      existingSummary: "Mutual contact introduced the user to an investor. Pleasantries exchanged."
+      newEmailFrom: "partner@vc.example.com"
+      newEmailFromName: "Nina Alvarez"
+      newEmailSubject: "Re: Intro: Nina <> you"
+      newEmailBody: "Looking forward to Monday's call. Could you send the deck and latest metrics before then so I can share them with my partners?"
+      newEmailReceivedAt: "2026-02-26T16:00:00Z"
+      threadContext: "[Nina Alvarez on 02/24/2026]: Thanks for the intro, happy to chat."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up
+
+  - description: "Plus-one agreement from a cc'd colleague should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 45
+      existingUrgencyScore: 30
+      existingCategory: "Product Planning"
+      existingSummary: "Team debating Q2 roadmap priorities; user asked for input by next week."
+      newEmailFrom: "colleague@example.com"
+      newEmailFromName: "Chris Wong"
+      newEmailSubject: "Re: Q2 roadmap"
+      newEmailBody: "+1 to what Sarah said, offline mode should come first."
+      newEmailReceivedAt: "2026-02-26T14:00:00Z"
+      threadContext: "[Sarah Fox on 02/26/2026]: I'd put offline mode ahead of the redesign."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "Repeat automated build notification should NOT need full recalculation"
+    vars:
+      existingPriorityScore: 15
+      existingUrgencyScore: 10
+      existingCategory: "CI Notifications"
+      existingSummary: "Nightly build notifications for the mobile app; recent runs all passed."
+      newEmailFrom: "ci@builds.example.com"
+      newEmailFromName: "CI"
+      newEmailSubject: "Re: Nightly build: mobile-app"
+      newEmailBody: "Build #1043 passed. 412 tests, 0 failures."
+      newEmailReceivedAt: "2026-02-26T03:00:00Z"
+      threadContext: "[CI on 02/25/2026]: Build #1042 passed."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: false
+
+  - description: "Automated build notification that now fails on main SHOULD need full recalculation"
+    vars:
+      existingPriorityScore: 15
+      existingUrgencyScore: 10
+      existingCategory: "CI Notifications"
+      existingSummary: "Nightly build notifications for the mobile app; recent runs all passed."
+      newEmailFrom: "ci@builds.example.com"
+      newEmailFromName: "CI"
+      newEmailSubject: "Re: Nightly build: mobile-app"
+      newEmailBody: "Build #1043 FAILED. App Store submission step rejected: signing certificate expired. Tomorrow's scheduled release cannot ship."
+      newEmailReceivedAt: "2026-02-26T03:00:00Z"
+      threadContext: "[CI on 02/25/2026]: Build #1042 passed."
+    assert:
+      - type: javascript
+        value: file://promptfoo-assertions/validate-incremental-recalc.js
+        config:
+          needsFullRecalc: true
+          urgencyDirection: up

@@ -9,9 +9,16 @@ import {
   getEncryptedTransformerMeta,
   makeEncryptedColumnTransformer,
   makeEncryptedJsonTransformer,
+  redactCiphertextForLog,
 } from "./encryption.helper";
 import { encryptionKeyProvider } from "./encryption-key-provider";
 import { runWithUserKey } from "./user-encryption-context";
+
+/** Hex an IV can hold, distinct enough that any leaked fragment is unmistakable. */
+const DISTINCTIVE_IV_HEX = "0123456789abcdef".repeat(2);
+const IV_FRAGMENT_LENGTH = 8;
+/** Past MAX_CONSECUTIVE_DECRYPT_FAILURES, where the failure log escalates to console.error. */
+const SUSTAINED_FAILURE_ATTEMPTS = 4;
 
 describe("EncryptionHelper", () => {
   const originalEnv = process.env.ENCRYPTION_KEY;
@@ -281,8 +288,8 @@ describe("EncryptionHelper", () => {
       expect(EncryptionHelper.tryDecrypt(badCiphertext)).toBeNull();
     });
 
-    it("failure log keeps the alarm's metric-filter prefix and adds ciphertext + call-site triage context", () => {
-      const fakeIvHex = "a".repeat(ENCRYPTION_CONSTANTS.IV_LENGTH * 2);
+    it("failure log keeps the alarm's metric-filter prefix and adds redacted call-site triage context", () => {
+      const fakeIvHex = DISTINCTIVE_IV_HEX;
       const badCiphertext = `${fakeIvHex}:fakeauth:fakedata`;
       EncryptionHelper.globalConsecutiveFailures = 0;
       const warnSpy = jest.spyOn(console, "warn").mockImplementation();
@@ -294,7 +301,7 @@ describe("EncryptionHelper", () => {
         // never change shape (infrastructure/lib/bearlymail-stack.ts).
         expect(logged).toContain("tryDecrypt: decryption failed");
         expect(logged).toContain(
-          `ciphertext=${badCiphertext.slice(0, ENCRYPTION_CONSTANTS.CIPHERTEXT_DEBUG_PREFIX_LENGTH)}`,
+          `ciphertext=<redacted, ${badCiphertext.length} chars>`,
         );
         expect(logged).toContain("readAt=");
         // TypeORM hydration has no app frames on the sync stack; the log must
@@ -304,8 +311,9 @@ describe("EncryptionHelper", () => {
         // reported (context-loss vs wrong-key triage).
         expect(logged).toContain("field=(unlabelled)");
         expect(logged).toContain("userKey=absent");
-        // Never log the full ciphertext.
-        expect(logged).not.toContain(badCiphertext);
+        // Never log the stored value, not even its IV prefix.
+        expect(logged).not.toContain(fakeIvHex.slice(0, IV_FRAGMENT_LENGTH));
+        expect(logged).not.toContain("fakedata");
       } finally {
         warnSpy.mockRestore();
       }
@@ -342,6 +350,57 @@ describe("EncryptionHelper", () => {
       } finally {
         warnSpy.mockRestore();
       }
+    });
+
+    it("sustained-failure error log carries no part of the stored value", () => {
+      const badCiphertext = `${DISTINCTIVE_IV_HEX}:fakeauth:fakedata`;
+      EncryptionHelper.globalConsecutiveFailures = 0;
+      const warnSpy = jest.spyOn(console, "warn").mockImplementation();
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      try {
+        for (let attempt = 0; attempt < SUSTAINED_FAILURE_ATTEMPTS; attempt++) {
+          EncryptionHelper.tryDecrypt(badCiphertext);
+        }
+        const logged = [...warnSpy.mock.calls, ...errorSpy.mock.calls]
+          .map((call) => String(call[0]))
+          .join("\n");
+        expect(errorSpy).toHaveBeenCalled();
+        expect(logged).not.toContain(
+          DISTINCTIVE_IV_HEX.slice(0, IV_FRAGMENT_LENGTH),
+        );
+        expect(logged).not.toContain("fakedata");
+      } finally {
+        warnSpy.mockRestore();
+        errorSpy.mockRestore();
+      }
+    });
+
+    it("global-key failure log carries no part of the stored value", () => {
+      const badCiphertext = `${DISTINCTIVE_IV_HEX}:fakeauth:fakedata`;
+      const warnSpy = jest.spyOn(console, "warn").mockImplementation();
+      try {
+        EncryptionHelper.tryDecryptWithGlobalKey(badCiphertext, "users.name");
+        const logged = String(warnSpy.mock.calls[0][0]);
+        expect(logged).toContain("field=users.name");
+        expect(logged).toContain(
+          `ciphertext=<redacted, ${badCiphertext.length} chars>`,
+        );
+        expect(logged).not.toContain(
+          DISTINCTIVE_IV_HEX.slice(0, IV_FRAGMENT_LENGTH),
+        );
+      } finally {
+        warnSpy.mockRestore();
+      }
+    });
+  });
+
+  describe("redactCiphertextForLog", () => {
+    it("reports only the length of the value", () => {
+      const token = "focus-bear-api-token-value";
+
+      expect(redactCiphertextForLog(token)).toBe(
+        `<redacted, ${token.length} chars>`,
+      );
     });
   });
 

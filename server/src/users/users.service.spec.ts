@@ -3,6 +3,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { getRepositoryToken } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 
+import { writeDebugLog } from "../auth/auth-logger";
 import { GMAIL_ACCESS_ISSUE } from "../constants/domain-statuses";
 import { INJECT_TOKENS } from "../constants/inject-tokens";
 import { JOB_NAMES } from "../constants/job-names";
@@ -444,6 +445,81 @@ describe("UsersService", () => {
 
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
+    });
+
+    it("traces the update to the console, never to the debug.log file", async () => {
+      repository.findOne.mockResolvedValue({ ...mockUser });
+      repository.save.mockImplementation(saveReturnsUser);
+      const loggerInstance = (service as unknown as { logger: Logger }).logger;
+      const debugSpy = jest
+        .spyOn(loggerInstance, "debug")
+        .mockImplementation(() => undefined);
+
+      await service.update("user-1", { name: "Updated Name" });
+
+      expect(debugSpy).toHaveBeenCalledWith(
+        expect.stringContaining("User user-1 updated"),
+      );
+      expect(writeDebugLog).not.toHaveBeenCalled();
+      debugSpy.mockRestore();
+    });
+  });
+
+  describe("updateFocusBearCredentials", () => {
+    const stored = {
+      id: "user-1",
+      focusBearRefreshToken: "refresh-1",
+    } as User;
+    let query: Record<"select" | "where" | "setLock" | "getOne", jest.Mock>;
+    let updateRow: jest.Mock;
+
+    beforeEach(() => {
+      query = {
+        select: jest.fn().mockReturnThis(),
+        where: jest.fn().mockReturnThis(),
+        setLock: jest.fn().mockReturnThis(),
+        getOne: jest.fn().mockResolvedValue(stored),
+      };
+      updateRow = jest.fn().mockResolvedValue({ affected: 1 });
+      const manager = {
+        getRepository: () => ({
+          createQueryBuilder: () => query,
+          update: updateRow,
+        }),
+      };
+      (repository as unknown as { manager: unknown }).manager = {
+        transaction: (work: (m: typeof manager) => Promise<User>) =>
+          work(manager),
+      };
+    });
+
+    it("decides on the credentials it locked and returns what was stored before", async () => {
+      const decide = jest.fn(() => ({ focusBearRefreshToken: null }));
+
+      await expect(
+        service.updateFocusBearCredentials("user-1", decide),
+      ).resolves.toBe(stored);
+
+      expect(query.setLock).toHaveBeenCalledWith("pessimistic_write");
+      expect(decide).toHaveBeenCalledWith(stored);
+      expect(updateRow).toHaveBeenCalledWith("user-1", {
+        focusBearRefreshToken: null,
+      });
+    });
+
+    it("writes nothing when the decision is to leave them", async () => {
+      await service.updateFocusBearCredentials("user-1", () => null);
+
+      expect(updateRow).not.toHaveBeenCalled();
+    });
+
+    it("fails for a user that no longer exists", async () => {
+      query.getOne.mockResolvedValue(null);
+
+      await expect(
+        service.updateFocusBearCredentials("user-1", () => ({})),
+      ).rejects.toThrow("User with id user-1 not found");
+      expect(updateRow).not.toHaveBeenCalled();
     });
   });
 

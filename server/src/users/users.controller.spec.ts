@@ -341,6 +341,27 @@ describe("UsersController", () => {
       }
     });
 
+    it("omits every Focus Bear token from GET /users/me", async () => {
+      const focusBearTokens = {
+        focusBearRefreshToken: "refresh-token",
+        focusBearAccessToken: "access-token",
+        focusBearApiToken: "pasted-token",
+      };
+      mockUsersService.findOne.mockResolvedValue({
+        id: "user-123",
+        email: "test@example.com",
+        ...focusBearTokens,
+      });
+
+      const result = await controller.getProfile({
+        user: { userId: "user-123" },
+      });
+
+      for (const field of Object.keys(focusBearTokens)) {
+        expect(result).not.toHaveProperty(field);
+      }
+    });
+
     it("ignores AI keys sent to PUT /users/me and never echoes them back", async () => {
       mockUsersService.update.mockResolvedValue({
         id: "user-123",

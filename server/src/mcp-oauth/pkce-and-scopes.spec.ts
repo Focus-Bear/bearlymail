@@ -7,10 +7,18 @@ import {
   parseRequestedScopes,
   resolveGrantedScopes,
 } from "./oauth-scopes";
-import { isValidPkceVerifier } from "./pkce";
+import { isValidPkceVerifier, pkceS256Challenge } from "./pkce";
 
 const VERIFIER = `${"a".repeat(43)}-._~`;
 const CHALLENGE = createHash("sha256").update(VERIFIER).digest("base64url");
+
+describe("pkceS256Challenge", () => {
+  it("matches the RFC 7636 Appendix B example", () => {
+    expect(
+      pkceS256Challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"),
+    ).toBe("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");
+  });
+});
 
 describe("isValidPkceVerifier", () => {
   it("accepts the verifier whose S256 hash is the challenge", () => {

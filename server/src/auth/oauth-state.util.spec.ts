@@ -99,4 +99,9 @@ describe("oauth-state.util", () => {
     expect(parseSignedOAuthState("no-dot")).toBeNull();
     expect(parseSignedOAuthState("a.b.c")).toBeNull();
   });
+
+  it("rejects a callback that carried no state", () => {
+    expect(parseSignedOAuthState(undefined)).toBeNull();
+    expect(parseSignedOAuthState(null)).toBeNull();
+  });
 });

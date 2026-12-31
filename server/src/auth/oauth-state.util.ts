@@ -26,7 +26,7 @@ interface OAuthStatePayload {
   permission?: string;
   /** App path to return to once the grant completes (GRANT_GOOGLE_PERMISSION only). */
   returnTo?: string;
-  /** CONNECT only: must equal the browser's connect-binding cookie. */
+  /** CONNECT: must equal the browser's connect-binding cookie. CONNECT_FOCUS_BEAR: the PKCE code challenge. */
   nonce?: string;
 }
 
@@ -133,7 +133,24 @@ export function createConnectState(userId: string, res: Response): string {
   });
 }
 
-function readCookie(
+/**
+ * Builds the signed state for "Connect Focus Bear". Its nonce is the PKCE code
+ * challenge, so the callback proves both the browser and the verifier at once:
+ * only the browser holding the verifier cookie can produce that challenge.
+ */
+export function createFocusBearConnectState(
+  userId: string,
+  codeChallenge: string,
+): string {
+  return encodeSignedState({
+    userId,
+    action: AUTH_ACTION_TYPES.CONNECT_FOCUS_BEAR,
+    iat: Date.now(),
+    nonce: codeChallenge,
+  });
+}
+
+export function readCookie(
   req: Pick<Request, "headers">,
   name: string,
 ): string | null {
@@ -182,10 +199,15 @@ const optionalString = (value: unknown): string | undefined =>
 
 /**
  * Verifies and decodes a signed connect-state. Returns null on any tampering,
- * signature mismatch, expiry, or malformed input — callers must treat null as
- * "reject this callback".
+ * signature mismatch, expiry, or malformed or missing input — callers must
+ * treat null as "reject this callback". Taking the raw query value keeps every
+ * caller's check in one place, instead of each first branching on whether the
+ * callback carried a state at all.
  */
-export function parseSignedOAuthState(state: string): ParsedOAuthState | null {
+export function parseSignedOAuthState(
+  state: string | null | undefined,
+): ParsedOAuthState | null {
+  if (typeof state !== "string") return null;
   try {
     // Exactly two parts — reject `body.sig.extra` so trailing data can't be
     // smuggled past a valid signature.

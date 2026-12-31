@@ -34,7 +34,7 @@ const USAGE: UsageByOperation[] = [
     htmlCallCount: 6,
     estimatedCostUsd: 0.97,
     unpricedCallCount: 0,
-    models: ['gemini-3.1-flash-lite', 'jev-1.13.0', 'gemini-3.6-flash'],
+    models: ['gemini-3.1-flash-lite', 'jev-1.16.0', 'gemini-3.6-flash'],
   },
   {
     operation: 'search_ranking',
@@ -73,7 +73,7 @@ const USAGE: UsageByOperation[] = [
     htmlCallCount: 0,
     estimatedCostUsd: 0.12,
     unpricedCallCount: 0,
-    models: ['amazon.nova-micro-v1:0', 'jev-1.13.0'],
+    models: ['amazon.nova-micro-v1:0', 'jev-1.16.0'],
   },
   {
     operation: 'check_category_duplicate',

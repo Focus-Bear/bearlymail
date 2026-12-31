@@ -53,6 +53,10 @@ describe("estimateCostUsd", () => {
       0.042,
       6,
     );
+    expect(estimateCostUsd("typesafe", "jev-1.16.0", 1_000_000, 0)).toBeCloseTo(
+      0.042,
+      6,
+    );
   });
 
   it("does not price gemini-3.5-flash-lite as gemini-3.5-flash", () => {
@@ -237,7 +241,7 @@ describe("every configured model has a price", () => {
         "claude-sonnet-4-6",
         "amazon.nova-micro-v1:0",
         "text-embedding-3-small",
-        "jev-1.13.0",
+        "jev-1.16.0",
       ]),
     );
   });

@@ -9,7 +9,10 @@ export const JEV = {
   API_KEY_ENV: "TYPESAFE_AI_API_KEY",
   MODEL_ENV: "TYPESAFE_AI_MODEL",
   ENABLED_ENV: "JEV_CATEGORISATION_ENABLED",
-  DEFAULT_MODEL: "jev-1.13.0",
+  // Always a versioned id, never the moving `jev-latest` alias: the confidence
+  // bars below were tuned on a specific model. 1.16 is TypeSafe's first
+  // long-term-support (LTSafe) release, supported to at least 2028-12-16.
+  DEFAULT_MODEL: "jev-1.16.0",
   PROVIDER: "typesafe",
   REQUEST_TIMEOUT_MS: 5000,
   MAX_OPTIONS: 255,

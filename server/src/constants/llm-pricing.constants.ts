@@ -102,7 +102,8 @@ export const LLM_MODEL_PRICING: Record<string, Record<string, ModelPricing>> = {
     "claude-opus-5-5": { inputPerMillion: 4.0, outputPerMillion: 20.0 },
   },
   // TypeSafe AI's Jev bills input tokens only; output tokens are free. Same
-  // price for jev-1.13.0 and jev-1.14.0.
+  // standard price for jev-1.13.0, jev-1.14.0 and jev-1.16.0 (1.16's
+  // half-price launch rate ends 2026-12-31).
   [JEV.PROVIDER]: {
     "jev-": { inputPerMillion: 0.042, outputPerMillion: 0 },
   },

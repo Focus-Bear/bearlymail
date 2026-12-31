@@ -38,7 +38,7 @@ describe("IncrementalAnalysisService", () => {
   });
 
   describe("checkIfRecalcNeeded", () => {
-    it("asks Jev first and sends its unsure cases to Gemini, not Nova", async () => {
+    it("asks Jev first, with Gemini (not Nova) as the fallback", async () => {
       generateText.mockResolvedValue(JSON.stringify({ result: NO_RECALC }));
 
       const result = await service.checkIfRecalcNeeded(

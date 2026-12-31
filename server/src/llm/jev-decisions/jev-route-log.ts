@@ -22,12 +22,15 @@ export const JEV_ROUTE_OUTCOMES = {
   ERROR: "error",
   /** Jev was not asked: not configured, or switched off globally or for this kind. */
   SKIPPED: "skipped",
+  /** Jev was below threshold; the decision's unsure default answered instead of the fallback. */
+  UNSURE_DEFAULT: "unsure_default",
 } as const;
 
 export type JevRouteOutcome =
   | JevOutcome
   | typeof JEV_ROUTE_OUTCOMES.ERROR
-  | typeof JEV_ROUTE_OUTCOMES.SKIPPED;
+  | typeof JEV_ROUTE_OUTCOMES.SKIPPED
+  | typeof JEV_ROUTE_OUTCOMES.UNSURE_DEFAULT;
 
 /** What the Jev attempt cost, measured inside the decision client. */
 export interface JevAttemptTelemetry {

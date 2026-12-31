@@ -32,7 +32,7 @@ export const JEV = {
  * (decisions that define `shadow`); Jev's answer is used either way.
  */
 export const JEV_ACCEPTED_AUDIT = {
-  /** Fraction of accepted answers re-checked; 0 turns the audit off. */
+  /** Fraction of accepted answers and `unsureOutput` defaults re-checked; 0 turns the audit off. */
   SAMPLE_RATE: 0.1,
   sampleRate(): number {
     return JEV_ACCEPTED_AUDIT.SAMPLE_RATE;

@@ -86,9 +86,10 @@ export interface JevDecisionAttempt {
    */
   runFallback(generate: JevFallbackGenerator): Promise<string>;
   /**
-   * For an accepted answer picked for the JEV_ACCEPTED_AUDIT sample, runs the
-   * fallback with `generate` in the background and shadow-logs whether it
-   * agreed; otherwise does nothing. Never waits, throws, or reports a provider.
+   * For an accepted answer or unsure default picked for the JEV_ACCEPTED_AUDIT
+   * sample, runs the fallback with `generate` in the background and
+   * shadow-logs whether it agreed; otherwise does nothing. Never waits,
+   * throws, or reports a provider.
    */
   auditAccepted(generate: JevFallbackGenerator): void;
 }
@@ -100,7 +101,7 @@ type JevAttemptResult = Omit<
   JevDecisionAttempt,
   "runFallback" | "auditAccepted"
 > & {
-  /** An accepted answer picked for the JEV_ACCEPTED_AUDIT sample. */
+  /** An accepted answer or unsure default picked for the JEV_ACCEPTED_AUDIT sample. */
   isAuditSampled: boolean;
 };
 
@@ -328,6 +329,17 @@ export class JevDecisionClient {
       latencyMs: Date.now() - call.startedAt,
       costUsd: jevCostUsd(response),
     };
+    if (
+      verdict.outcome === JEV_OUTCOMES.BELOW_THRESHOLD &&
+      definition.unsureOutput
+    ) {
+      return this.unsureDefault(
+        request,
+        definition.unsureOutput(decision.input),
+        compareWithFallback,
+        jev,
+      );
+    }
     if (verdict.outcome !== JEV_OUTCOMES.ACCEPTED) {
       return { ...NO_JEV_ANSWER, compareWithFallback, jev };
     }
@@ -338,6 +350,29 @@ export class JevDecisionClient {
       compareWithFallback,
       jev,
       isAuditSampled,
+    };
+  }
+
+  /**
+   * Answers with the decision's default instead of the fallback. A sample is
+   * still checked against the fallback in the background, so the
+   * below-threshold shadow comparison that calibrates the threshold keeps
+   * flowing.
+   */
+  private unsureDefault(
+    request: LLMRequest,
+    unsureOutput: unknown,
+    compareWithFallback: JevFallbackComparer,
+    jev: JevAttemptTelemetry,
+  ): JevAttemptResult {
+    const output = JSON.stringify(unsureOutput);
+    return {
+      output: reportProvider(request, JEV_DECISION_PROVIDER, output),
+      compareWithFallback,
+      jev: { ...jev, outcome: JEV_ROUTE_OUTCOMES.UNSURE_DEFAULT },
+      isAuditSampled:
+        compareWithFallback !== NO_FALLBACK_COMPARISON &&
+        this.random() < JEV_ACCEPTED_AUDIT.sampleRate(),
     };
   }
 

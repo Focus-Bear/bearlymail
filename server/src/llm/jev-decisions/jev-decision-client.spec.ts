@@ -8,6 +8,7 @@ import { ENV_BOOLEAN_STRING } from "../../constants/service-constants";
 import { LLMProvider, type LLMRequest } from "../llm.types";
 import {
   LLM_OP_EVALUATE_WORKFLOW_CONDITION,
+  LLM_OP_INCREMENTAL_PRIORITY_CHECK,
   LLM_OP_JEV_DECISION_AUDIT,
 } from "../llm-operations";
 import { isJevDecisionEnabled, JevDecisionClient } from "./jev-decision-client";
@@ -303,6 +304,123 @@ describe("JevDecisionClient", () => {
       const attempt = await client.decide(REQUEST, undefined, CREDENTIALS);
       attempt.compareWithFallback('{"matches":true}', "gemini");
       expect(logger.log).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("incremental check unsure default", () => {
+    const INCREMENTAL_REQUEST: LLMRequest = {
+      prompt: "A new message arrived in this thread.",
+      operation: LLM_OP_INCREMENTAL_PRIORITY_CHECK,
+      jevDecision: { kind: JEV_DECISION_KINDS.INCREMENTAL_PRIORITY, input: {} },
+    };
+    const respondWithRecalc = (noul: number) =>
+      respondWith({
+        model: JEV.DEFAULT_MODEL,
+        answers: {
+          needsFullRecalc: { type: "noul", noul },
+          categoryMightChange: { type: "noul", noul: 0.01 },
+          urgencyChange: {
+            type: "score",
+            score: 2,
+            confidence: 0.95,
+            probabilities: {
+              "0": 0,
+              "1": 0.025,
+              "2": 0.95,
+              "3": 0.025,
+              "4": 0,
+            },
+          },
+        },
+        usage: { input_tokens: 1, output_tokens: 1 },
+      });
+    const routeLines = () =>
+      logger.log.mock.calls
+        .map(([line]) => line as string)
+        .filter((line) => line.startsWith("[JEV-ROUTE]"));
+
+    it("recalculates instead of asking the fallback when Jev is unsure", async () => {
+      respondWithRecalc(0.4);
+      const attempt = await client.decide(
+        INCREMENTAL_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(JSON.parse(attempt.output ?? "").result).toEqual(
+        expect.objectContaining({
+          needsFullRecalc: true,
+          suggestedUrgencyDelta: 0,
+          categoryMightChange: false,
+        }),
+      );
+      expect(attempt.jev.outcome).toBe("unsure_default");
+      expect(routeLines()).toEqual([
+        expect.stringMatching(
+          /decision=incremental-priority-check .* answered_by=jev jev=unsure_default .* fallback_ms=none$/,
+        ),
+      ]);
+      const generate = jest.fn().mockResolvedValue("{}");
+      attempt.auditAccepted(generate);
+      expect(generate).not.toHaveBeenCalled();
+    });
+
+    it("keeps Jev's own answer when it is confident", async () => {
+      respondWithRecalc(0.01);
+      const attempt = await client.decide(
+        INCREMENTAL_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(JSON.parse(attempt.output ?? "").result.needsFullRecalc).toBe(
+        false,
+      );
+      expect(attempt.jev.outcome).toBe("accepted");
+    });
+
+    it("audits a sampled unsure default against the fallback as below threshold", async () => {
+      respondWithRecalc(0.4);
+      const sampledClient = new JevDecisionClient(
+        (key) => config[key],
+        logger,
+        usage,
+        ALWAYS_SAMPLED,
+      );
+      const attempt = await sampledClient.decide(
+        INCREMENTAL_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      const generate = jest.fn((request: LLMRequest) => {
+        request.onProviderResolved?.(LLMProvider.GEMINI);
+        return Promise.resolve(
+          '{"result":{"needsFullRecalc":true,"suggestedUrgencyDelta":0}}',
+        );
+      });
+      attempt.auditAccepted(generate);
+      await new Promise(setImmediate);
+      expect(generate).toHaveBeenCalledWith(
+        expect.objectContaining({ operation: LLM_OP_JEV_DECISION_AUDIT }),
+      );
+      expect(
+        logger.log.mock.calls
+          .map(([line]) => line as string)
+          .filter((line) => line.startsWith("[JEV-DECISION-SHADOW]")),
+      ).toEqual([
+        expect.stringMatching(
+          /decision=incremental-priority-check .* jev_recalc=false fallback_recalc=true .* outcome=below_threshold$/,
+        ),
+      ]);
+    });
+
+    it("still falls back when Jev errors", async () => {
+      fetchMock.mockRejectedValue(new Error("timeout"));
+      const attempt = await client.decide(
+        INCREMENTAL_REQUEST,
+        undefined,
+        CREDENTIALS,
+      );
+      expect(attempt.output).toBeNull();
+      expect(attempt.jev.outcome).toBe("error");
     });
   });
 
